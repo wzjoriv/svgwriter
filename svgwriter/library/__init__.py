@@ -6,7 +6,7 @@ Sub-packages
 paths
     Composite shapes (star, gear, arrow) and the ``drawing`` decorator.
 graphs
-    Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw_graph``).
+    Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects
     Ready-made paints, filters, line markers and effects for any element.
 interactions
