@@ -8,6 +8,7 @@ import math
 from collections.abc import Callable, Hashable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
+from ._adapters import ADAPTERS, GraphAdapter, adapter_for
 from ._constants import (
     ARROW_LENGTH,
     ARROW_SPREAD,
@@ -22,10 +23,9 @@ from ._constants import (
     NODE_RADIUS,
     NODE_STROKE,
 )
-from ._graph_adapters import ADAPTERS, GraphAdapter, adapter_for
 
 if TYPE_CHECKING:
-    from ..model.elements.structure import Group
+    from ...model.elements.structure import Group
 
 __all__ = ["draw_graph", "is_graph"]
 
@@ -48,7 +48,7 @@ def is_graph(value: object) -> bool:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.ops.graph.is_graph({"a": ["b"]})
+    >>> svg.graphs.is_graph({"a": ["b"]})
     False
     """
     return adapter_for(value) is not None
@@ -152,12 +152,12 @@ def draw_graph(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZ
     --------
     >>> import svgwriter as svg
     >>> import networkx as nx  # doctest: +SKIP
-    >>> picture = svg.ops.draw_graph(nx.path_graph(3), layout="circular")  # doctest: +SKIP
+    >>> picture = svg.graphs.draw_graph(nx.path_graph(3), layout="circular")  # doctest: +SKIP
     >>> len([c for c in picture[1] if c.tag == "circle"])  # doctest: +SKIP
     3
     """
-    from ..model.elements.structure import Group
-    from ..model.elements.text import Text
+    from ...model.elements.structure import Group
+    from ...model.elements.text import Text
 
     adapter = adapter_for(graph)
     if adapter is None:

@@ -20,8 +20,6 @@ __all__ = [
     "ALPHA_ONLY",
     "ARC_HANDLE",
     "ARITHMETIC_TERMS",
-    "ARROW_LENGTH",
-    "ARROW_SPREAD",
     "BLEND",
     "CAPS",
     "CHANNEL_MAX",
@@ -36,33 +34,20 @@ __all__ = [
     "DEFAULT_QUALITY",
     "DEFAULT_STROKE_WIDTH",
     "DISPLAY",
-    "EDGE_STROKE",
-    "EDGE_WIDTH",
     "EFFECTS",
     "EVENODD",
     "FORMATS",
     "GLYPH_CACHE",
-    "GRAPH_LAYOUTS",
-    "GRAPH_SIZE",
-    "GRAPH_TYPES",
-    "IGRAPH_LAYOUT_NAMES",
     "JOINS",
-    "LABEL_BASELINE",
-    "LABEL_SIZE",
     "LINETO",
     "LUMA",
-    "MARGIN",
-    "MUTUAL_BEND",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
     "MISSING_GLYPH",
     "MOVETO",
     "CORNER_TOLERANCE",
     "LENGTH_SEARCH_STEPS",
-    "NODE_FILL",
     "OPEN_BOOLEAN_WARNING",
-    "NODE_RADIUS",
-    "NODE_STROKE",
     "NO_DECORATION",
     "PIXEL_EPSILON",
     "POINTS_PER_UNIT",
@@ -95,7 +80,6 @@ __all__ = [
     "OPACITY",
     "DISPLACEMENT",
     "COVERAGE_WHITE",
-    "SEEDED_LAYOUTS",
 ]
 
 SOURCE_GRAPHIC: Final = "SourceGraphic"
@@ -147,29 +131,6 @@ CONIC_SUBDIVISION: Final = 3
 EVENODD: Final = "evenodd"
 
 ARITHMETIC_TERMS: Final = 4
-
-GRAPH_SIZE: Final = 400.0
-MARGIN: Final = 30.0
-NODE_RADIUS: Final = 12.0
-NODE_FILL: Final = "#4c9be8"
-NODE_STROKE: Final = "#1e1e1e"
-EDGE_STROKE: Final = "#555555"
-EDGE_WIDTH: Final = 1.5
-LABEL_SIZE: Final = 11.0
-ARROW_LENGTH: Final = 9.0
-ARROW_SPREAD: Final = 25.0
-GRAPH_LAYOUTS: Final = {
-    "networkx": ("spring", "kamada_kawai", "circular", "shell", "spectral", "planar", "random", "spiral"),
-    "igraph": ("spring", "circular", "kamada_kawai", "fruchterman_reingold", "drl", "graphopt", "grid", "random",
-               "reingold_tilford", "reingold_tilford_circular", "star", "sugiyama", "mds", "lgl", "davidson_harel"),
-    "rustworkx": ("spring", "kamada_kawai", "circular", "shell", "spiral", "random"),
-}
-GRAPH_TYPES: Final = {"networkx": ("adj", "nodes"), "igraph": ("vs", "es"), "rustworkx": ("node_indices", "weighted_edge_list")}
-IGRAPH_LAYOUT_NAMES: Final = {"spring": "fruchterman_reingold", "circular": "circle"}
-SEEDED_LAYOUTS: Final = ("spring", "random")
-LABEL_BASELINE: Final = 0.35
-MUTUAL_BEND: Final = 0.15
-
 
 DEFAULT_STROKE_WIDTH: Final = 1.0
 MEASURE_PRECISION: Final = 16.0
