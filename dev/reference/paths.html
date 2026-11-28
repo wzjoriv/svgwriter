@@ -1875,6 +1875,107 @@ the crest; sawtooth starts at the trough and ramps up. Defaults to <code class="
 </dd></dl>
 
 </section>
+<section id="graphs">
+<h2>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">¶</a></h2>
+<p>networkx, igraph and rustworkx graphs as node-link diagrams; see <a class="reference internal" href="../guides/documents.html#graphs"><span class="std std-ref">Graphs</span></a>.</p>
+<p id="module-svgwriter.library.graphs">Node-link diagrams from networkx, igraph and rustworkx graphs, drawn as editable SVG.</p>
+<p>Nodes are circles, edges are lines (arcs when a directed edge runs both ways) with arrowheads for
+directed graphs, and labels are <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code> draws a graph with the defaults;
+<code class="docutils literal notranslate"><span class="pre">draw</span></code> takes the options.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">is_graph</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"b"</span><span class="p">]})</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.graphs.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">layout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Layout</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'spring'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">400.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'#4c9be8'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'#555555'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure.Group"><span class="pre">Group</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/graphs/_draw.html#draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.graphs.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Draw a networkx, igraph or rustworkx graph as SVG elements you can restyle afterwards.</p>
+<p>Nodes become <code class="docutils literal notranslate"><span class="pre">&lt;circle&gt;</span></code> elements (id <code class="docutils literal notranslate"><span class="pre">node-&lt;name&gt;</span></code>), edges <code class="docutils literal notranslate"><span class="pre">&lt;line&gt;</span></code>
+elements, or arcs when an edge runs both ways in a directed graph, with
+arrowheads for directed graphs, and labels <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>. Per-node and
+per-edge attributes override the defaults: <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>,
+<code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>; an edge’s <code class="docutils literal notranslate"><span class="pre">label</span></code> (or else its
+<code class="docutils literal notranslate"><span class="pre">weight</span></code>) is written at its middle when <em>edge_labels</em>.</p>
+<p>Each library’s own attributes are read: networkx node and edge data,
+igraph vertex and edge attributes (vertices keyed by <code class="docutils literal notranslate"><span class="pre">name</span></code> when set,
+else by index), and rustworkx payloads (a dict holds attributes; any
+other node payload is its label, any other edge payload its weight).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>graph</strong> (<em>networkx.Graph</em><em>, </em><em>igraph.Graph</em><em>, </em><em>rustworkx.PyGraph</em><em> or </em><em>rustworkx.PyDiGraph</em>) – Directed or not; multigraphs are drawn as simple edges.</p></li>
+<li><p><strong>layout</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>mapping</em><em>, </em><em>sequence</em><em> or </em><em>callable</em><em>, </em><em>optional</em>) – A layout of the graph’s own library: <code class="docutils literal notranslate"><span class="pre">&quot;spring&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;circular&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;kamada_kawai&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> work for all three, plus that
+library’s others (networkx <code class="docutils literal notranslate"><span class="pre">&quot;spectral&quot;</span></code>, igraph <code class="docutils literal notranslate"><span class="pre">&quot;sugiyama&quot;</span></code>,
+rustworkx <code class="docutils literal notranslate"><span class="pre">&quot;spiral&quot;</span></code>, …). Or ready positions: <code class="docutils literal notranslate"><span class="pre">{node:</span> <span class="pre">(x,</span> <span class="pre">y)}</span></code>,
+a library’s own result (an igraph <code class="docutils literal notranslate"><span class="pre">Layout</span></code>, a rustworkx
+<code class="docutils literal notranslate"><span class="pre">Pos2DMapping</span></code>) or points in node order; or a function
+<code class="docutils literal notranslate"><span class="pre">f(graph)</span></code> returning any of these. Defaults to “spring”.</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Side of the square the layout is fitted into. Defaults to 400.</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Write node names (or their <code class="docutils literal notranslate"><span class="pre">label</span></code> attribute). Defaults to True.</p></li>
+<li><p><strong>edge_labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Write each edge’s <code class="docutils literal notranslate"><span class="pre">label</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code> attribute at its middle.
+Defaults to False.</p></li>
+<li><p><strong>node_radius</strong> (<em>optional</em>) – Default node and edge style.</p></li>
+<li><p><strong>node_fill</strong> (<em>optional</em>) – Default node and edge style.</p></li>
+<li><p><strong>edge_stroke</strong> (<em>optional</em>) – Default node and edge style.</p></li>
+<li><p><strong>edge_width</strong> (<em>optional</em>) – Default node and edge style.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed for random layouts, so drawings are reproducible. Defaults to 0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Group</em> – <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with an edges group and a nodes group.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <em>graph</em> is not a graph of a supported library.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the layout name is unknown to the graph’s library, or positions
+    are missing for some nodes.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="document.html#svgwriter.Document.add" title="svgwriter.Document.add"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Document.add</span></code></a></dt><dd><p>Takes graphs directly, drawn with the defaults.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">pysvgwriter[graph]</span></code> installs all three libraries; any one installed
+on its own works too.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">path_graph</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"circular"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">picture</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"circle"</span><span class="p">])</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.graphs.is_graph">
+<span class="sig-name descname"><span class="pre">is_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/graphs/_draw.html#is_graph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.graphs.is_graph" title="Link to this definition">¶</a></dt>
+<dd><p>Whether <em>value</em> is a networkx, igraph or rustworkx graph, checked without importing any of them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – Anything.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em> – True for a graph <a class="reference internal" href="#svgwriter.library.graphs.draw" title="svgwriter.library.graphs.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a> can draw.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">is_graph</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"b"</span><span class="p">]})</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
 </section>
 
         </article>
@@ -2033,6 +2134,11 @@ the crest; sawtooth starts at the trough and ramps up. Defaults to <code class="
 <li><a class="reference internal" href="#svgwriter.library.paths.spiral"><code class="docutils literal notranslate"><span class="pre">spiral()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.star"><code class="docutils literal notranslate"><span class="pre">star()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.wave"><code class="docutils literal notranslate"><span class="pre">wave()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#graphs">Graphs</a><ul>
+<li><a class="reference internal" href="#svgwriter.library.graphs.draw"><code class="docutils literal notranslate"><span class="pre">draw()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.graphs.is_graph"><code class="docutils literal notranslate"><span class="pre">is_graph()</span></code></a></li>
 </ul>
 </li>
 </ul>
