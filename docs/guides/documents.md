@@ -160,7 +160,7 @@ and stay editable there. With `doc.add(fig)` in the other direction, figures and
 ## Graphs
 
 networkx, python-igraph and rustworkx graphs draw themselves: `doc.add(G)`, or
-`svgwriter.ops.draw_graph(G, layout="circular", node_radius=8)` for options. Install the library
+`svgwriter.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
 with `pysvgwriter[graph]` (all three), or install just the one you use.
 Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
 with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,
@@ -173,7 +173,7 @@ g = ig.Graph([(0, 1), (1, 2), (2, 0)], directed=True)
 g.vs["name"] = ["a", "b", "c"]
 g.es["weight"] = [1, 2, 3]
 graph = svg.Document()
-graph.add(svg.ops.draw_graph(g, layout="kamada_kawai", edge_labels=True))
+graph.add(svg.graphs.draw(g, layout="kamada_kawai", edge_labels=True))
 graph.fit(padding=10)                    # the page wraps the drawing, with a margin
 ```
 

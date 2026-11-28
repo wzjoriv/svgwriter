@@ -8,6 +8,7 @@ import math
 from collections.abc import Callable, Hashable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
+from ._adapters import ADAPTERS, GraphAdapter, adapter_for
 from ._constants import (
     ARROW_LENGTH,
     ARROW_SPREAD,
@@ -22,12 +23,11 @@ from ._constants import (
     NODE_RADIUS,
     NODE_STROKE,
 )
-from ._graph_adapters import ADAPTERS, GraphAdapter, adapter_for
 
 if TYPE_CHECKING:
-    from ..model.elements.structure import Group
+    from ...model.elements.structure import Group
 
-__all__ = ["draw_graph", "is_graph"]
+__all__ = ["draw", "is_graph"]
 
 Layout = str | Mapping[Any, Any] | Sequence[Any] | Callable[..., Any]
 
@@ -43,12 +43,12 @@ def is_graph(value: object) -> bool:
     Returns
     -------
     bool
-        True for a graph :func:`draw_graph` can draw.
+        True for a graph :func:`draw` can draw.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.ops.graph.is_graph({"a": ["b"]})
+    >>> svg.graphs.is_graph({"a": ["b"]})
     False
     """
     return adapter_for(value) is not None
@@ -85,7 +85,7 @@ def _attribute(data: Mapping[str, Any], key: str, default: Any) -> Any:
     return default if value is None else value
 
 
-def draw_graph(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, labels: bool = True,
+def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, labels: bool = True,
                edge_labels: bool = False, node_radius: float = NODE_RADIUS, node_fill: Any = NODE_FILL,
                edge_stroke: Any = EDGE_STROKE, edge_width: float = EDGE_WIDTH, seed: int = 0) -> Group:
     """Draw a networkx, igraph or rustworkx graph as SVG elements you can restyle afterwards.
@@ -152,17 +152,17 @@ def draw_graph(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZ
     --------
     >>> import svgwriter as svg
     >>> import networkx as nx  # doctest: +SKIP
-    >>> picture = svg.ops.draw_graph(nx.path_graph(3), layout="circular")  # doctest: +SKIP
+    >>> picture = svg.graphs.draw(nx.path_graph(3), layout="circular")  # doctest: +SKIP
     >>> len([c for c in picture[1] if c.tag == "circle"])  # doctest: +SKIP
     3
     """
-    from ..model.elements.structure import Group
-    from ..model.elements.text import Text
+    from ...model.elements.structure import Group
+    from ...model.elements.text import Text
 
     adapter = adapter_for(graph)
     if adapter is None:
         names = ", ".join(a.library for a in ADAPTERS)
-        raise TypeError(f"draw_graph takes a {names} graph, not {type(graph).__name__}")
+        raise TypeError(f"draw takes a {names} graph, not {type(graph).__name__}")
     data = adapter.read(graph)
     keys = list(data.nodes)
     positions = _fit(_layout(adapter, graph, keys, layout, seed), size) if keys else {}

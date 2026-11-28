@@ -20,7 +20,6 @@ from .along import distribute, frames, sample
 from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
 from .composite import Operator, composite_rgba, resolve_operator
 from .corners import Corner, CornerFilter, Fillet, corners, round_corners
-from .graph import draw_graph
 from .interpolate import interpolate
 from .measure import (
     Cap,
@@ -64,7 +63,6 @@ __all__ = [
     "distribute",
     "frames",
     "difference",
-    "draw_graph",
     "from_skia",
     "interpolate",
     "intersection",

@@ -1,10 +1,12 @@
 """
-Ready-made content: composite shapes, paints, filters, markers, effects, interactions, presets and fonts.
+Ready-made content: composite shapes, graph diagrams, paints, filters, markers, effects, interactions, presets and fonts.
 
 Sub-packages
 ------------
 paths
     Composite shapes (star, gear, arrow) and the ``drawing`` decorator.
+graphs
+    Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects
     Ready-made paints, filters, line markers and effects for any element.
 interactions
