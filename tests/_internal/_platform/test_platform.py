@@ -86,6 +86,31 @@ def test_executables_follow_the_environment(monkeypatch: pytest.MonkeyPatch, tmp
     assert _platform.find_executable("dot") == str(tmp_path) and _platform.available("graphviz")
 
 
+INKSCAPE_FOLDERS = {
+    "windows": ("ProgramFiles", "Inkscape/bin/inkscape.exe"),
+    "macos": ("HOME", "Applications/Inkscape.app/Contents/MacOS/inkscape"),
+    "linux": ("HOME", ".local/share/flatpak/exports/bin/org.inkscape.Inkscape"),
+}
+
+
+@pytest.mark.parametrize("family", sorted(INKSCAPE_FOLDERS))
+def test_inkscape_is_found_in_its_install_folder_when_not_on_path(
+        family: str, monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    variable, relative = INKSCAPE_FOLDERS[family]
+    program = tmp_path / relative
+    program.parent.mkdir(parents=True)
+    program.write_text("")
+    program.chmod(0o755)
+    monkeypatch.delenv("SVGWRITER_INKSCAPE", raising=False)
+    monkeypatch.setenv(variable, str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setattr(_platform._capabilities.shutil, "which", lambda name: None)
+    monkeypatch.setattr(_platform._capabilities, "system", lambda: System(family, None, family, None, None))
+    assert _platform.find_executable("inkscape") == str(program)
+    program.unlink()
+    assert _platform.find_executable("inkscape") is None
+
+
 def test_missing_names_the_capability_and_the_hint() -> None:
     error = _platform.missing("graphviz", "running `dot`", RuntimeError)
     assert isinstance(error, RuntimeError)
