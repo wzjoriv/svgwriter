@@ -47,12 +47,12 @@ orbits to scale, the Sun beside Betelgeuse with 100 Suns counted up, and a quiz 
 question is clicked. Outputs: a video, an animated SVG per slide and one PowerPoint deck
 (`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/planets-explainer/planets-explainer.ipynb).
 
-## Blobs
+## Hero banner
 
-![A website hero banner with gooey blobs](_static/demos/blobs.gif)
+![A website hero banner with gooey blobs](_static/demos/hero-banner.gif)
 
-[`demos/blobs`](https://github.com/wzjoriv/svgwriter/tree/main/demos/blobs): a website hero banner: a headline
-and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/blobs/blobs.ipynb).
+[`demos/hero-banner`](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner): a website hero banner: a headline
+and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
 
 ## Poster
 
