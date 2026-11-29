@@ -492,7 +492,7 @@ class Frame(Group):
                  for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
         background = self.background
         items = self.slots
-        content = self._place(items, inner[0], inner[1], pad, scale)
+        content = self._position_items(items, inner[0], inner[1], pad, scale)
         self._size = (outer[0] if outer[0] is not None else content[0] + pad.horizontal,
                       outer[1] if outer[1] is not None else content[1] + pad.vertical)
         if background is not None:
@@ -501,7 +501,7 @@ class Frame(Group):
             if isinstance(child, Frame):
                 child.arrange()
 
-    def _place(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
+    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         """Place *items* in the content box and return its size; subclasses implement the layout."""
         raise NotImplementedError
