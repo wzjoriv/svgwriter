@@ -1,0 +1,11 @@
+# The lesson: four scenes, written as an animated SVG and a GIF per scene and one PowerPoint deck (a slide each).
+# GIF is the clip format because it builds anywhere; with ffmpeg, `svgwriter build --format mp4` writes video.
+[project]
+name = "solar-system-lesson"
+entry = "main:scenes"     # a list of Scene classes, one clip each
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "gif", "pptx"]
+gif = { fps = 12, scale = 0.5 }
+pptx = { deck = true }   # all scenes in one deck, one slide each

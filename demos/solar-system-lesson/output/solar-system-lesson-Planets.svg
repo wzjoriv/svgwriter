@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" version="1.1">
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#05060f;stroke:none }
-.role-shape { fill:#ffd166;stroke:none }
 .role-title { fill:#ffd166;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:64px;font-weight:700 }
 .role-subtitle { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:26px;font-weight:400 }
 .role-caption { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;font-weight:400 }
-.role-orbit { fill:none;stroke:#2b3150;stroke-width:1.5px }</style>
+.role-orbit { fill:none;stroke:#2b3150;stroke-width:1.5px }
+.role-sun { fill:#ffd166 }</style>
   <defs>
     <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="6" result="feGaussianBlur1-out"/>
@@ -98,11 +98,11 @@
   <text x="433.332" y="540" style="text-anchor:middle" class="role-caption">Saturn</text>
   <text x="780.84" y="514" style="text-anchor:middle" class="role-caption">Uranus</text>
   <text x="1172.52" y="540" style="text-anchor:middle" class="role-caption">Neptune</text>
-  <g transform="translate(80 80)">
-    <text class="role-title" transform="translate(0 62)">Eight planets</text>
-    <text class="role-subtitle" transform="translate(0 112.625)">Orbit distances to scale: 1 AU = 36 px</text>
+  <circle cx="90" cy="470" r="9" class="role-sun" filter="url(#filter1)"/>
+  <text x="90" y="400" style="text-anchor:middle" class="role-caption">Mercury to Mars</text>
+  <g>
+    <text x="80" y="142" class="role-title">Eight planets</text>
+    <text x="80" y="192" class="role-subtitle">Orbit distances to scale: 1 AU = 36 px</text>
     <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>
   </g>
-  <circle cx="90" cy="470" r="9" class="role-shape" filter="url(#filter1)"/>
-  <text x="90" y="400" style="text-anchor:middle" class="role-caption">Mercury to Mars</text>
 </svg>
