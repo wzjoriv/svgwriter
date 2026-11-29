@@ -111,7 +111,7 @@ class TestMeasurement:
 
     def test_simplify(self) -> None:
         bow = svg.Path("M0 0 L10 10 L10 0 L0 10 Z", fill="green")
-        simple = bow.simplified()
+        simple = bow.simplify()
         assert simple.get("fill") == "green" and len(simple.d.subpaths()) == 2
 
     def test_stroke_to_path(self) -> None:
@@ -124,10 +124,10 @@ class TestMeasurement:
 
 
 class TestText:
-    def test_text_to_path(self) -> None:
+    def test_text_outline_as_path(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            path = svg.text_to_path("Hello", FONT, 24, fill="navy", x=10, y=40)
+            path = svg.Path(svg.ops.text_outline("Hello", font_family=FONT, size=24, x=10, y=40), fill="navy")
         assert isinstance(path, svg.Path) and path.get("fill") == "navy"
         box = path.bbox_exact
         assert 10 <= box.x < 14 and box.y < 40 and box.y + box.height <= 41
@@ -135,9 +135,9 @@ class TestText:
     def test_anchor_weight_italic(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            start = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="start"))
-            middle = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="middle"))
-            end = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="end"))
+            start = ops.bbox_exact(ops.text_outline("Mid", font_family=FONT, size=20, anchor="start"))
+            middle = ops.bbox_exact(ops.text_outline("Mid", font_family=FONT, size=20, anchor="middle"))
+            end = ops.bbox_exact(ops.text_outline("Mid", font_family=FONT, size=20, anchor="end"))
             assert start.x > middle.x > end.x
             regular = ops.text_width("Wide", FONT, 20)
             bold = ops.text_width("Wide", FONT, 20, weight="bold")
@@ -146,11 +146,11 @@ class TestText:
 
     def test_unknown_font_warns_and_falls_back(self) -> None:
         with pytest.warns(UserWarning, match="not found"):
-            data = ops.text_outline("A", "No Such Font Family 123", 20)
+            data = ops.text_outline("A", font_family="No Such Font Family 123", size=20)
         assert len(data) > 0
 
     def test_empty_text(self) -> None:
-        assert ops.text_outline("", "sans-serif") == PathData()
+        assert ops.text_outline("", font_family="sans-serif") == PathData()
 
 
 class TestRasterize:
@@ -213,3 +213,11 @@ def test_gradient_on_ellipse_renders() -> None:
     doc.add(svg.ellipse(50, 50, 40, 20, fill=svg.LinearGradient.horizontal("red", "blue")).rotate(10))
     middle = ops.rasterize(doc)[50, 50]
     assert middle[0] > 0.3 and middle[2] > 0.3 and doc[0].tag == "ellipse"
+
+
+def test_fraction_probes_match_the_element_methods() -> None:
+    square = svg.rect(0, 0, 10, 10)
+    assert ops.at(square, 0.25) == square.at(0.25)
+    assert ops.tangent_at(square, 0.3) == square.tangent_at(0.3)
+    assert ops.normal_at(square, 0.125) == square.normal_at(0.125) == (0, -1)
+    assert ops.normal_at_length(square, 15) == square.normal_at_length(15)

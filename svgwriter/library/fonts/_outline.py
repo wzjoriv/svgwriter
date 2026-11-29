@@ -8,7 +8,7 @@ from typing import Any
 
 from ...model.elements import Element, GraphicsContainer, PathOperand
 from ...model.pathdata import ClosePath, CurveTo, LineTo, MoveTo, PathData, QuadTo
-from ...ops import from_skia, simplified, stroked, to_skia, union
+from ...ops import from_skia, simplify, stroked, to_skia, union
 
 __all__ = ["draw_contours", "painted_outline"]
 
@@ -42,7 +42,7 @@ def painted_outline(shape: Element) -> PathData:
     BBox(x=0.0, y=-1.0, width=10.0, height=2.0)
     """
     parts = _parts(shape)
-    return simplified(PathData(union(*parts) if len(parts) > 1 else parts[0]) if parts else PathData())
+    return simplify(PathData(union(*parts) if len(parts) > 1 else parts[0]) if parts else PathData())
 
 
 def _parts(element: Element) -> list[PathData]:

@@ -39,7 +39,7 @@ __all__ = ["emboss", "goo", "outline"]
 
 
 @filter
-def outline(width: float = OUTLINE_WIDTH, color: Color | str | None = None, opacity: Opacity = 1.0, *,
+def outline(width: float = OUTLINE_WIDTH, *, color: Color | str | None = None, opacity: Opacity = 1.0,
             role: str | None = INK_ROLE, **kwargs: Any) -> Filter:
     """A solid ring *width* units wide around the shape, grown from its alpha; text stays text.
 
@@ -65,7 +65,7 @@ def outline(width: float = OUTLINE_WIDTH, color: Color | str | None = None, opac
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.outline(3, "white").children[0].get("operator")
+    >>> svg.filters.outline(3, color="white").children[0].get("operator")
     <MorphologyOperator.DILATE: 'dilate'>
     """
     grown = FeMorphology(MorphologyOperator.DILATE, width, in_=StandardInput.SOURCE_ALPHA)

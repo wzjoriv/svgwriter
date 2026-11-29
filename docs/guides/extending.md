@@ -19,7 +19,7 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.preset.shape` | functions returning an element (`svgwriter shapes`) | `svgwriter.shape` |
 | `svg.preset.size` | page sizes for `Document(size=...)` | `svgwriter.size` |
 | `svg.preset.pattern`, `filter`, `gradient`, `marker` | functions returning that definition, joining `svg.patterns` and the others | `svgwriter.pattern`, ... |
-| `svg.preset.effect` | `f(element, *, option=default)` styling any element (`el.effect(name)`) | `svgwriter.effect` |
+| `svg.preset.effect` | `f(element, *, option=default)` styling any element (`el.effect.<name>()`, `el.effect(name)`) | `svgwriter.effect` |
 | `svg.preset.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
 | `svg.preset.font` | font families from files, folders or bytes (`svg.preset.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
 | `svg.themes` | `svg.Theme` instances | `svgwriter.theme` |

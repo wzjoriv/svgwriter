@@ -15,7 +15,7 @@ from ...attributes.values import format_value
 from ._access import AttributeAccess
 from ._categories import Category, ContentModel
 from ._compose import Composable
-from ._constants import INSTANCE_FIELDS, OPEN_PREFIXES
+from ._constants import GEOMETRY_PROPERTIES, INSTANCE_FIELDS, OPEN_PREFIXES
 from ._construct import Construction
 from ._display import Displayable
 from ._factory import _Shortcut
@@ -25,6 +25,8 @@ from ._query import Queryable
 from ._tree import TreeEditing
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
+    from .._accessors import Interactions
     from ..structure import Use
 
 __all__ = [
@@ -142,6 +144,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             value = self.get(key, _ABSENT)
             if value is not _ABSENT:
                 return value
+        if name in GEOMETRY_PROPERTIES:
+            raise AttributeError(f"<{self.tag}> has no geometry, so it has no {name}; shapes, text, groups, "
+                                 "images and <use> have one", name=name, obj=self)
         if key in KNOWN_ATTRIBUTES:
             return None
         raise UnknownAttributeError(type(self).__name__, name, type(self))
@@ -166,7 +171,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     @property
     def animate(self) -> Any:
-        """Animation presets for this element: ``el.animate.fade_in(1).spin(2, begin=1)``.
+        """Animation presets for this element: ``el.animate.fade_in(1).spin(2, begin=1)`` or ``el.animate("fade_in", 1)``.
 
         Returns
         -------
@@ -183,9 +188,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         return Motion(self)
 
     @property
-    def interact(self) -> Any:
-        """Interaction presets for this element: ``button.interact.button()``; add your own with
-        ``@svg.preset.interaction``.
+    def interact(self) -> Interactions[Self]:
+        """Interaction presets for this element: ``button.interact.button()`` or ``button.interact("button")``;
+        add your own with ``@svg.preset.interaction``.
 
         Returns
         -------
@@ -196,8 +201,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         --------
         >>> import svgwriter as svg
         >>> _ = svg.rect(0, 0, 10, 10).interact.highlight(color="crimson")
+        >>> _ = svg.rect(0, 0, 10, 10).interact("highlight", color="crimson")
         """
-        from .._interactions import Interactions
+        from .._accessors import Interactions
 
         return Interactions(self)
 

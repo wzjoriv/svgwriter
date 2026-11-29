@@ -19,7 +19,39 @@ from ._matrix_text import MatrixText
 if TYPE_CHECKING:
     from ...types import PointLike
 
-__all__ = ["IDENTITY", "Matrix", "Point"]
+__all__ = ["IDENTITY", "Decomposition", "Matrix", "Point"]
+
+
+class Decomposition(NamedTuple):
+    """The parts of a :class:`Matrix`: ``M = translate(tx, ty) rotate(angle) skewX(skew_x) scale(sx, sy)``.
+
+    A named tuple, so it unpacks as ``tx, ty, angle, skew_x, sx, sy``.
+
+    Parameters
+    ----------
+    tx, ty : float
+        Translation.
+    angle : float
+        Rotation in degrees.
+    skew_x : float
+        Skew along x in degrees.
+    sx, sy : float
+        Scale factors.
+
+    Examples
+    --------
+    >>> from svgwriter.model.transform import Matrix
+    >>> tx, ty, angle, skew_x, sx, sy = Matrix.translate(4.5, 0).decompose()
+    >>> tx, Matrix.scale(2, 3).decompose().sy
+    (4.5, 3.0)
+    """
+
+    tx: float
+    ty: float
+    angle: float
+    skew_x: float
+    sx: float
+    sy: float
 
 
 class Point(NamedTuple):
@@ -303,7 +335,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
             raise ValueError(f"expected a 2x3 or 3x3 array, got shape {m.shape}")
         return cls(m[0, 0], m[1, 0], m[0, 1], m[1, 1], m[0, 2], m[1, 2])
 
-    def as_tuple(self) -> Matrix6:
+    def to_tuple(self) -> Matrix6:
         """Return the entries as ``(a, b, c, d, e, f)``.
 
         Returns
@@ -314,7 +346,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.translate(5, 6).as_tuple()
+        >>> Matrix.translate(5, 6).to_tuple()
         (1.0, 0.0, 0.0, 1.0, 5, 6)
         """
         return (self.a, self.b, self.c, self.d, self.e, self.f)
@@ -344,23 +376,23 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
             from .transform import as_transform
 
             other = as_transform(other).to_matrix()  # type: ignore[arg-type]
-        return all(math.isclose(x, y, abs_tol=tolerance) for x, y in zip(self.as_tuple(), other.as_tuple(), strict=False))
+        return all(math.isclose(x, y, abs_tol=tolerance) for x, y in zip(self.to_tuple(), other.to_tuple(), strict=False))
 
-    def decompose(self) -> tuple[float, float, float, float, float, float]:
+    def decompose(self) -> Decomposition:
         """Decompose into translation, rotation, skew and scale.
 
         The parts satisfy ``M = translate rotate skewX scale``.
 
         Returns
         -------
-        tuple of float
-            ``(tx, ty, angle, skew_x, sx, sy)``; angles are in degrees.
+        Decomposition
+            Named parts ``(tx, ty, angle, skew_x, sx, sy)``; angles are in degrees.
 
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
         >>> (Matrix.translate(10, 5) @ Matrix.scale(2)).decompose()
-        (10.0, 5.0, 0.0, 0.0, 2.0, 2.0)
+        Decomposition(tx=10.0, ty=5.0, angle=0.0, skew_x=0.0, sx=2.0, sy=2.0)
         """
         angle = math.atan2(self.b, self.a)
         cos, sin = math.cos(angle), math.sin(angle)
@@ -368,7 +400,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
         shear = cos * self.c + sin * self.d
         sy = -sin * self.c + cos * self.d
         skew = math.degrees(math.atan(shear / sy)) if sy else 0.0
-        return (self.e, self.f, math.degrees(angle), skew, sx, sy)
+        return Decomposition(self.e, self.f, math.degrees(angle), skew, sx, sy)
 
     def __svgwriter__(self) -> Any:
         """A unit grid before and after this transform (``doc.add(matrix)``, notebook display)."""

@@ -47,7 +47,7 @@ def test_svg_text_keeps_svg_units():
 def test_path_tools_take_page_millimetres():
     doc = svg.Document(size="a4")
     square = doc.rect(0, 0, 40, 40)
-    assert square.rounded(svg.mm(3)).bbox.width == pytest.approx(40)
+    assert square.round_corners(svg.mm(3)).bbox.width == pytest.approx(40)
     assert square.between(0, svg.mm(10), by="length").length == pytest.approx(10)
 
 

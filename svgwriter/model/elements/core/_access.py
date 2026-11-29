@@ -12,7 +12,7 @@ from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._ids import next_id
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
-from ...._internal._typing import ElementId
+from ...._internal._typing import ElementId, Self
 from ...attributes.dimensions import check_dimension
 from ...attributes.names import LENGTH_ATTRIBUTES, PRESENTATION_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.reference import IRI, FuncIRI
@@ -198,7 +198,7 @@ class AttributeAccess:
         return IRI("#" + self.ensure_id(), self)
 
     @chainable
-    def set(self, name: str, value: AttrValue) -> None:
+    def set(self, name: str, value: AttrValue) -> Self:
         """Set one attribute; ``None`` removes it.
 
         Attributes in other namespaces use Clark notation: ``"{uri}name"``.
@@ -241,6 +241,7 @@ class AttributeAccess:
         (Style({'fill': 'blue'}), False)
         """
         self._set(name, value)
+        return self
 
     def _set(self, name: str, value: AttrValue) -> None:
         key = name if name.startswith("{") else svg_name(name)
@@ -308,7 +309,7 @@ class AttributeAccess:
             del self.attributes["style"]
 
     @chainable
-    def update(self, attributes: Mapping[str, AttrValue] | None = None, /, **kwargs: AttrValue) -> None:
+    def update(self, attributes: Mapping[str, AttrValue] | None = None, /, **kwargs: AttrValue) -> Self:
         """Set several attributes; ``None`` values are skipped.
 
         Parameters
@@ -334,6 +335,7 @@ class AttributeAccess:
             if value is not None:
                 self._set(name, value)
         self._assign(**kwargs)
+        return self
 
     def _assign(self, **values: AttrValue) -> None:
         """Set each value that is not None: ``update`` without the chaining, for constructors."""

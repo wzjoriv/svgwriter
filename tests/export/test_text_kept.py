@@ -40,8 +40,8 @@ def test_tikz_writes_nodes() -> None:
 
 
 def test_mixed_scripts_shape_each_in_its_own_font() -> None:
-    whole = len(text_outline(MIXED, "sans-serif", 16))
-    parts = sum(len(text_outline(part, "sans-serif", 16)) for part in MIXED.split(" "))
+    whole = len(text_outline(MIXED, font_family="sans-serif", size=16))
+    parts = sum(len(text_outline(part, font_family="sans-serif", size=16)) for part in MIXED.split(" "))
     assert whole >= parts * 0.9
 
 

@@ -105,8 +105,8 @@ def glow(radius: float = DEFAULT_BLUR, *, color: Color | str | None = None, opac
 
 
 @filter
-def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, blur: float = DEFAULT_BLUR,
-                color: Color | str | None = None, opacity: Opacity = 1.0, *, role: str | None = SHADOW_ROLE,
+def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
+                color: Color | str | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
                 **kwargs: Any) -> Filter:
     """A blurred, offset, tinted copy of the element's shape, under the element.
 
@@ -139,7 +139,7 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, blur: fl
     Examples
     --------
     >>> import svgwriter as svg
-    >>> shadow = svg.filters.drop_shadow(3, 3, 1, "navy", 0.4)
+    >>> shadow = svg.filters.drop_shadow(3, 3, blur=1, color="navy", opacity=0.4)
     >>> [child.tag for child in shadow.children]
     ['feGaussianBlur', 'feOffset', 'feFlood', 'feComposite', 'feMerge']
     """
@@ -151,8 +151,8 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, blur: fl
 
 
 @filter
-def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, blur: float = DEFAULT_BLUR,
-                 color: Color | str | None = None, opacity: Opacity = 1.0, *, role: str | None = SHADOW_ROLE,
+def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
+                 color: Color | str | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
                  **kwargs: Any) -> Filter:
     """A shadow cast inside the shape, as if it were pressed in.
 
@@ -181,8 +181,8 @@ def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, blur: f
 
 
 @filter
-def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, color: Color | str | None = None,
-                opacity: Opacity = 1.0, *, role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
+def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, *, color: Color | str | None = None,
+                opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
     """A hard shadow stretched *length* units along *angle*, the flat-design long shadow.
 
     The shape is swept by doubling offsets, so the filter has a handful of primitives for any length.

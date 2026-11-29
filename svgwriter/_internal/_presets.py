@@ -340,7 +340,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
                                 f"not {type(target).__name__}")
             item(element, *args, **kwargs)
             if element.classes:
-                element.to_css()
+                element.inline_style()
             return element
 
         return effect
@@ -457,6 +457,13 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     3.0
     >>> _ = svg.preset.path_effect.unregister("shifted")
     """
+
+    @overload
+    def register(self, item: F, /, *, name: str | None = None, replace: bool = False, fills: bool = False) -> F: ...
+
+    @overload
+    def register(self, *, name: str | None = None, replace: bool = False,
+                 fills: bool = False) -> Callable[[F], F]: ...
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False,
                  fills: bool = False) -> Any:

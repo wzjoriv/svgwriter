@@ -67,7 +67,7 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
     font = machine.state.font
     if current is None or font is None:
         raise _Underflow
-    a, b, c, d, _, _ = font.matrix.as_tuple()
+    a, b, c, d, _, _ = font.matrix.to_tuple()
     size = math.sqrt(abs(a * d - b * c)) or DEFAULT_TEXT_SIZE
     unit = Matrix(a / size, b / size, c / size, d / size, 0.0, 0.0)
     style = font.name.lower()

@@ -33,7 +33,7 @@ def test_round_corners_on_a_stretched_background(background):
     stack = svg.VStack(svg.rect(0, 0, 30, 10), padding=4, background=background)
     doc = svg.Document(100, 100)
     doc += stack
-    rounded = stack.background.rounded(RADIUS)
+    rounded = stack.background.round_corners(RADIUS)
     assert rounded.bbox == stack.bbox
     stack.background = rounded
     text = doc.to_string()

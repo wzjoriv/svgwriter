@@ -298,7 +298,7 @@ class MatrixOp(TransformOp):
 
     @property
     def arguments(self) -> tuple[float, ...]:
-        return self.matrix.as_tuple()
+        return self.matrix.to_tuple()
 
     def to_matrix(self) -> Matrix:
         return self.matrix

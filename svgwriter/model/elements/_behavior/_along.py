@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from ....ops.corners import Corner, CornerFilter, Fillet
     from ....ops.path_effects import StampOrient
     from ...units.lengths import Length
+    from .._accessors import PathEffects
     from ..shapes import Path
 
 __all__ = ["AlongPath"]
@@ -181,7 +182,7 @@ class AlongPath:
 
         See Also
         --------
-        rounded : Replace them with fillets.
+        round_corners : Replace them with fillets.
 
         Examples
         --------
@@ -193,7 +194,7 @@ class AlongPath:
 
         return corners(self)  # type: ignore[arg-type]
 
-    def rounded(self, radius: Length | float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> Path:
+    def round_corners(self, radius: Length | float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with sharp corners replaced by fillets of *radius*.
 
         Parameters
@@ -220,14 +221,14 @@ class AlongPath:
         --------
         >>> import svgwriter as svg
         >>> tri = svg.polygon([(0, 0), (10, 0), (0, 10)])
-        >>> len(tri.rounded(1).corners()), len(tri.rounded(1, where=lambda c: c.angle > 100).corners())
+        >>> len(tri.round_corners(1).corners()), len(tri.round_corners(1, where=lambda c: c.angle > 100).corners())
         (0, 1)
         """
-        from ....ops.corners import rounded
+        from ....ops.corners import round_corners
 
-        return self._result(rounded(self, to_page(radius, self), where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self._result(round_corners(self, to_page(radius, self), where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
 
-    def roughened(self, segment: Length | float = 4.0, deviation: Length | float = 1.5, *, seed: int = 0) -> Path:
+    def roughen(self, segment: Length | float = 4.0, deviation: Length | float = 1.5, *, seed: int = 0) -> Path:
         """A hand-drawn version: the outline broken into short pieces whose ends wobble at random.
 
         Parameters
@@ -251,19 +252,19 @@ class AlongPath:
 
         See Also
         --------
-        svgwriter.ops.path_effects.roughened : The function behind it.
+        svgwriter.ops.path_effects.roughen : The function behind it.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(20, 20, 15, fill="none", stroke="black").roughened(seed=1).tag
+        >>> svg.circle(20, 20, 15, fill="none", stroke="black").roughen(seed=1).tag
         'path'
         """
-        from ....ops.path_effects import roughened
+        from ....ops.path_effects import roughen
 
-        return self._result(roughened(self, to_page(segment, self), to_page(deviation, self), seed))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self._result(roughen(self, to_page(segment, self), to_page(deviation, self), seed))  # type: ignore[arg-type, attr-defined, no-any-return]
 
-    def dashed(self, *intervals: Length | float, offset: Length | float = 0.0) -> Path:
+    def dash(self, *intervals: Length | float, offset: Length | float = 0.0) -> Path:
         """The outline cut into dashes as real geometry, so formats without dash support draw them too.
 
         Parameters
@@ -286,13 +287,13 @@ class AlongPath:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.line(0, 0, 50, 0, stroke="black").dashed(8, 4).tag
+        >>> svg.line(0, 0, 50, 0, stroke="black").dash(8, 4).tag
         'path'
         """
-        from ....ops.path_effects import dashed
+        from ....ops.path_effects import dash
 
         lengths = tuple(to_page(value, self) for value in intervals)
-        return self._result(dashed(self, lengths, to_page(offset, self)))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self._result(dash(self, lengths, to_page(offset, self)))  # type: ignore[arg-type, attr-defined, no-any-return]
 
     def stamp(self, shape: Any, spacing: Length | float, *, offset: Length | float = 0.0,
               orient: StampOrient = "rotate") -> Path:
@@ -330,52 +331,43 @@ class AlongPath:
 
         return self._result(stamp(self, shape, to_page(spacing, self), offset=to_page(offset, self), orient=orient))  # type: ignore[arg-type, attr-defined, no-any-return]
 
-    def path_effect(self, name: str, /, **options: Any) -> Path:
-        """A ``<path>`` made by the path effect registered as *name* (``svg.path_effects`` or your own).
+    @property
+    def path_effect(self) -> PathEffects:
+        """Path effects for this element's outline; each returns a new ``<path>`` and leaves this one as it is.
 
-        Effects registered with ``fills=True`` return an outline to fill, so the stroke paint becomes the fill.
-
-        Parameters
-        ----------
-        name : str
-            A registered effect: ``"roughened"``, ``"dashed"``, ``"stamp"``, ``"tapered"`` or one of your own.
-        **options
-            The effect's options.
+        ``el.path_effect.roughen(seed=1)`` or, with the name as data, ``el.path_effect("roughen", seed=1)``.
+        The built-in effects are ``roughen``, ``dash``, ``stamp`` and ``taper``; ones registered with
+        :data:`svgwriter.preset.path_effect` appear too. Effects registered with ``fills=True`` return an
+        outline to fill, so the stroke paint becomes the fill.
 
         Returns
         -------
-        Path
-            The new outline, with this element's presentation attributes.
+        PathEffects
+            The path effects, bound to this element.
 
         Raises
         ------
         svgwriter.errors.UnknownNameError
-            If no effect has that name.
+            From the call form, if no effect has that name.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(20, 20, 15, fill="none", stroke="black").path_effect("roughened", seed=1).tag
-        'path'
+        >>> ring = svg.circle(20, 20, 15, fill="none", stroke="black")
+        >>> ring.path_effect("roughen", seed=1).tag, ring.path_effect.dash(intervals=(4, 2)).tag
+        ('path', 'path')
         """
-        from ...._internal._presets import PATH_EFFECTS
+        from .._accessors import PathEffects
 
-        function = PATH_EFFECTS.get(name)
-        result = self._result(function(self.outline(), **options))  # type: ignore[attr-defined]
-        if getattr(function, "__svgwriter_fills__", False):
-            paint = result.get("stroke")
-            if paint is not None and str(paint) != "none":
-                result.set("fill", paint)
-            result.set("stroke", "none")
-        return result  # type: ignore[no-any-return]
+        return PathEffects(self)
 
-    def tapered(self, *widths: Length | float, samples: int = 64) -> Path:
+    def taper(self, *widths: Length | float, samples: int = 64) -> Path:
         """A brush stroke along this line: its width changes from start to end, drawn as a filled outline.
 
         Parameters
         ----------
         *widths : float or Length
-            Widths spread evenly along the line: ``tapered(0, 8, 0)`` swells in the middle, ``tapered(6, 0)``
+            Widths spread evenly along the line: ``taper(0, 8, 0)`` swells in the middle, ``taper(6, 0)``
             thins to a point. One width gives an even stroke.
         samples : int, optional
             Points taken along each part of the line. Defaults to 64.
@@ -388,13 +380,13 @@ class AlongPath:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.path("M0 20 C40 0 80 40 120 20", stroke="navy").tapered(0, 8, 0).get("fill"))
+        >>> str(svg.path("M0 20 C40 0 80 40 120 20", stroke="navy").taper(0, 8, 0).get("fill"))
         'navy'
         """
         lengths = tuple(to_page(width, self) for width in widths) or (1.0,)
-        return self.path_effect("tapered", widths=lengths, samples=samples)
+        return self.path_effect("taper", widths=lengths, samples=samples)
 
-    def rounded_corner(self, index: int, radius: Length | float, *, fillet: Fillet = "arc") -> Path:
+    def round_corner(self, index: int, radius: Length | float, *, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with the corner at vertex *index* rounded.
 
         Parameters
@@ -419,7 +411,7 @@ class AlongPath:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.polyline([(0, 0), (10, 0), (10, 10)]).rounded_corner(1, 2).d)
+        >>> str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corner(1, 2).d)
         'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
         """
-        return self.rounded(radius, [index], fillet=fillet)
+        return self.round_corners(radius, [index], fillet=fillet)

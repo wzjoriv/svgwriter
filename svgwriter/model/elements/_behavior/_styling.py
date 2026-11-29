@@ -4,18 +4,18 @@ Methods of the style and presentation attribute groups: classes, ``style`` and C
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._registry import chainable
+from ...._internal._typing import Self
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...attributes.style import Style
 
 if TYPE_CHECKING:
     from ....types import StyleLike
+    from .._accessors import Effects
 
 __all__ = ["PresentationMethods", "StyleMethods"]
-
-E = TypeVar("E")
 
 
 class PresentationMethods:
@@ -39,26 +39,24 @@ class PresentationMethods:
         """
         return {k: v for k, v in self.attributes.items() if k in PRESENTATION_ATTRIBUTES}
 
-    def effect(self: E, name: str, /, **options: Any) -> E:
-        """Apply the effect registered as *name*: paint, a filter and a small animation sized to this element.
+    @property
+    def effect(self) -> Effects[Self]:
+        """Effects for this element: paint, a filter and a small animation sized to it.
 
-        Parameters
-        ----------
-        name : str
-            An effect: ``"fire"``, ``"ice"``, ``"smoke"``, ``"metal"``, ``"wind"``, ``"snow"``, ``"neon"``,
-            ``"glitch"`` or one registered with :data:`svgwriter.preset.effect`.
-        **options
-            The effect's options.
+        ``el.effect.neon(color="deeppink")`` or, with the name as data, ``el.effect("neon", color="deeppink")``.
+        The built-in effects are ``fire``, ``ice``, ``smoke``, ``metal``, ``wind``, ``snow``, ``neon`` and
+        ``glitch``; ones registered with :data:`svgwriter.preset.effect` appear too. Each changes this element
+        and returns it.
 
         Returns
         -------
-        Element
-            This element, styled.
+        Effects
+            The effects, bound to this element.
 
         Raises
         ------
         UnknownNameError
-            If no effect has that name; the message suggests the closest names.
+            From the call form, if no effect has that name; the message suggests the closest names.
 
         See Also
         --------
@@ -69,28 +67,28 @@ class PresentationMethods:
         --------
         >>> import svgwriter as svg
         >>> title = svg.text("Neon", x=0, y=30, font_size=28)
-        >>> title.effect("neon", color="deeppink") is title
+        >>> title.effect("neon", color="deeppink") is title.effect.neon() is title
         True
-        >>> svg.rect(0, 0, 40, 20).effect("metal", animate=False).fill.element.tag
+        >>> svg.rect(0, 0, 40, 20).effect.metal(animate=False).fill.element.tag
         'linearGradient'
         """
-        from ...._internal._presets import EFFECTS
+        from .._accessors import Effects
 
-        return EFFECTS.get(name)(self, **options)  # type: ignore[no-any-return]
+        return Effects(self)
 
     @chainable
-    def to_css(self) -> None:
+    def inline_style(self) -> Self:
         """Move presentation attributes into the ``style`` attribute.
 
         See Also
         --------
-        from_css : The reverse.
+        expand_style : The reverse.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> r = svg.rect(0, 0, 1, 1, fill="red")
-        >>> _ = r.to_css()
+        >>> _ = r.inline_style()
         >>> r.has("fill"), r.style["fill"]
         (False, 'red')
         """
@@ -99,20 +97,21 @@ class PresentationMethods:
             style[name] = value
             del self.attributes[name]
         self.style = style
+        return self
 
     @chainable
-    def from_css(self) -> None:
+    def expand_style(self) -> Self:
         """Move presentation properties out of ``style`` into attributes.
 
         See Also
         --------
-        to_css : The reverse.
+        inline_style : The reverse.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> r = svg.rect(0, 0, 1, 1, style="fill: red")
-        >>> _ = r.from_css()
+        >>> _ = r.expand_style()
         >>> r.get("fill")
         'red'
         """
@@ -121,6 +120,7 @@ class PresentationMethods:
             self.attributes[name] = value
             del style[name]
         self.style = style
+        return self
 
 
 class StyleMethods:
@@ -141,7 +141,7 @@ class StyleMethods:
         return str(self.attributes.get("class", "")).split()
 
     @chainable
-    def add_class(self, *names: str) -> None:
+    def add_class(self, *names: str) -> Self:
         """Add class names that are not already present.
 
         Parameters
@@ -159,9 +159,10 @@ class StyleMethods:
         """
         merged = self.classes + [n for n in names if n not in self.classes]
         self.attributes["class"] = " ".join(merged)
+        return self
 
     @chainable
-    def as_role(self, *roles: str) -> None:
+    def as_role(self, *roles: str) -> Self:
         """Mark this element with theme roles; the document's theme styles it through CSS classes.
 
         Presentation attributes already set move into the inline ``style`` so they keep priority over
@@ -196,8 +197,9 @@ class StyleMethods:
 
         names = [Theme.class_name(role) for role in roles]
         if isinstance(self, PresentationMethods):
-            self.to_css()
+            self.inline_style()
         self.add_class(*names)
+        return self
 
     @property
     def style(self) -> Style:

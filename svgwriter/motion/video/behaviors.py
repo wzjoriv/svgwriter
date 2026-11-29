@@ -64,7 +64,7 @@ def wiggle(element: Transformable, seconds: float, *, angle: float = WIGGLE_ANGL
     ...         self.bell = doc.rect(10, 10, 20, 20).animate.wiggle(angle=10, period=1).element
     >>> scene = Bell()
     >>> wiggle(scene.bell, 0.25, angle=10, period=1)
-    >>> round(scene.bell.matrix.decompose()[2], 6)
+    >>> round(scene.bell.matrix.decompose().angle, 6)
     10.0
     """
     element.matrix = element.home.matrix

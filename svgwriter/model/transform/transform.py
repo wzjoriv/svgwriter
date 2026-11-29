@@ -123,7 +123,7 @@ class Transform(TransformBuilders):
         """
         return self.to_matrix().apply(x, y)
 
-    def simplified(self) -> Transform:
+    def simplify(self) -> Transform:
         """Return an equivalent single ``matrix(...)`` transform.
 
         Returns
@@ -134,7 +134,7 @@ class Transform(TransformBuilders):
         Examples
         --------
         >>> from svgwriter.model.transform import Transform
-        >>> str(Transform().translate(10, 0).scale(2).simplified())
+        >>> str(Transform().translate(10, 0).scale(2).simplify())
         'matrix(2 0 0 2 10 0)'
         """
         return Transform([MatrixOp(self.to_matrix())])

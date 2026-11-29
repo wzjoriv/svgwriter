@@ -17,12 +17,16 @@ from ._skia import Geometry, from_skia, geometry_data, to_skia
 __all__ = [
     "Cap",
     "Join",
+    "at",
     "at_length",
     "bbox_exact",
     "contains",
     "length",
+    "normal_at",
+    "normal_at_length",
     "segment",
     "stroked",
+    "tangent_at",
     "tangent_at_length",
 ]
 
@@ -209,6 +213,141 @@ def tangent_at_length(item: Geometry, distance: float) -> Point:
     Point(x=1.0, y=0.0)
     """
     return _position(item, distance, "tangent at length")[1]
+
+
+def normal_at_length(item: Geometry, distance: float) -> Point:
+    """Unit normal *distance* along the outline: the tangent turned 90 degrees counter-clockwise on screen.
+
+    For outlines drawn clockwise on screen, as rectangles, circles and ellipses are, it points outwards.
+
+    Parameters
+    ----------
+    item : shape, text, PathData or str
+        The outline to walk along.
+    distance : float
+        Distance from the start in user units; clamped to ``0..length``.
+
+    Returns
+    -------
+    Point
+        A unit vector.
+
+    Raises
+    ------
+    ValueError
+        If the outline has zero length.
+
+    See Also
+    --------
+    tangent_at_length : The direction the normal is turned from.
+
+    Examples
+    --------
+    >>> from svgwriter.ops import normal_at_length
+    >>> normal_at_length("M0 0 L30 0", 5)
+    Point(x=0.0, y=-1.0)
+    """
+    tangent = tangent_at_length(item, distance)
+    return Point(tangent.y, -tangent.x)
+
+
+def at(item: Geometry, t: float) -> Point:
+    """Point at fraction *t* (0..1) of the outline's length.
+
+    Parameters
+    ----------
+    item : shape, text, PathData or str
+        The outline to walk along.
+    t : float
+        Fraction of the length; clamped to ``0..1``.
+
+    Returns
+    -------
+    Point
+        The position on the outline.
+
+    Raises
+    ------
+    ValueError
+        If the outline has zero length.
+
+    See Also
+    --------
+    at_length : The same at a distance in user units.
+
+    Examples
+    --------
+    >>> from svgwriter.ops import at
+    >>> at("M0 0 L30 40", 0.5)
+    Point(x=15.0, y=20.0)
+    """
+    return at_length(item, t * length(item))
+
+
+def tangent_at(item: Geometry, t: float) -> Point:
+    """Unit tangent direction at fraction *t* (0..1) of the outline's length.
+
+    Parameters
+    ----------
+    item : shape, text, PathData or str
+        The outline to walk along.
+    t : float
+        Fraction of the length; clamped to ``0..1``.
+
+    Returns
+    -------
+    Point
+        A unit vector pointing along the outline.
+
+    Raises
+    ------
+    ValueError
+        If the outline has zero length.
+
+    See Also
+    --------
+    tangent_at_length : The same at a distance in user units.
+
+    Examples
+    --------
+    >>> from svgwriter.ops import tangent_at
+    >>> tangent_at("M0 0 L0 30", 0.5)
+    Point(x=0.0, y=1.0)
+    """
+    return tangent_at_length(item, t * length(item))
+
+
+def normal_at(item: Geometry, t: float) -> Point:
+    """Unit normal at fraction *t* (0..1) of the outline's length.
+
+    Parameters
+    ----------
+    item : shape, text, PathData or str
+        The outline to walk along.
+    t : float
+        Fraction of the length; clamped to ``0..1``.
+
+    Returns
+    -------
+    Point
+        A unit vector, the tangent turned 90 degrees counter-clockwise on screen.
+
+    Raises
+    ------
+    ValueError
+        If the outline has zero length.
+
+    See Also
+    --------
+    normal_at_length : The same at a distance in user units.
+
+    Examples
+    --------
+    >>> from svgwriter.ops import normal_at
+    >>> normal_at("M0 0 H10 V10 H0 Z", 0.125)
+    Point(x=0.0, y=-1.0)
+    """
+    return normal_at_length(item, t * length(item))
 
 
 def segment(item: Geometry, start: float, end: float) -> PathData:

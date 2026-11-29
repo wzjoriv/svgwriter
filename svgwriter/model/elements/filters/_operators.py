@@ -7,10 +7,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar, NoReturn
 
 from ._constants import (
+    ALPHA_ONLY,
     DEFAULT_BLEND_MODE,
     DEFAULT_REGION,
     ELEMENT_HINT,
     OPERATOR_HINT,
+    SOURCE_ALPHA,
     SOURCE_GRAPHIC,
     SUBREGION,
 )
@@ -290,19 +292,48 @@ def blend(bottom: Filter | FilterPrimitive, top: Filter | FilterPrimitive,
     return _build([*under, *over, FeBlend(chosen, in_=_output(over), in2=_output(under))], attributes)
 
 
-def chain(first: Filter, second: Filter) -> Filter:
+def _graph(value: object) -> tuple[list[FilterPrimitive], dict[str, Any]]:
+    """Copies of *value*'s primitives, as written, and its own filter attributes (no id)."""
+    from ._filter import Filter
+    from .base import FilterPrimitive
+
+    if isinstance(value, Filter):
+        nodes, attributes = value.primitives, {k: v for k, v in value.attributes.items() if k != "id"}
+    elif isinstance(value, FilterPrimitive):
+        nodes, attributes = _upstream(value), {}
+    else:
+        raise TypeError(f"unsupported operand for >>: filter and {type(value).__name__}; {_hint(value)}")
+    return [node.clone() for node in nodes], attributes
+
+
+def _alpha_of(source: str, used: set[str]) -> FilterPrimitive:
+    """A primitive giving the alpha channel of *source* in black, as ``SourceAlpha`` is for the element."""
+    from ._effects import ColorMatrixType, FeColorMatrix
+
+    name = f"{source}-alpha"
+    return FeColorMatrix(ColorMatrixType.MATRIX, ALPHA_ONLY, in_=source, result=_fresh(name, used) if name in used else name)
+
+
+def chain(first: Filter | FilterPrimitive, second: Filter | FilterPrimitive) -> Filter:
     """One filter applying *first*, then *second* to its result, with clashing names kept apart.
 
     Parameters
     ----------
-    first, second : Filter
-        The filters, in order.
+    first, second : Filter or FilterPrimitive
+        The filters, in order; a primitive stands for the filter of its graph.
 
     Returns
     -------
     Filter
         A new filter; copies of *second*'s primitives read *first*'s output wherever they read
-        ``SourceGraphic`` (explicitly or as the first primitive).
+        ``SourceGraphic`` (explicitly or as the first primitive), and its alpha channel wherever they read
+        ``SourceAlpha``. Filter attributes come from *first*, then *second*; the region covers both
+        regions when either sets one.
+
+    Raises
+    ------
+    TypeError
+        If an operand is neither a filter nor a primitive.
 
     Examples
     --------
@@ -311,14 +342,17 @@ def chain(first: Filter, second: Filter) -> Filter:
     >>> soft = svg.Filter(svg.FeGaussianBlur(1, id="soft"))
     >>> [p.get("id") for p in chain(soft, soft).primitives]
     ['soft', 'soft-2']
+    >>> shadow = svg.Filter(svg.FeOffset(2, 2, in_="SourceAlpha"))
+    >>> [p.tag for p in chain(soft, shadow).primitives]
+    ['feGaussianBlur', 'feColorMatrix', 'feOffset']
     """
-    from ._filter import Filter
     from .base import SingleInput
 
-    head = [p.clone() for p in first.primitives]
-    tail = [p.clone() for p in second.primitives]
+    head, own_head = _graph(first)
+    tail, own_tail = _graph(second)
     _separate([head, tail])
     last = head[-1].result if head else SOURCE_GRAPHIC
+    alpha: FilterPrimitive | None = None
     for position, primitive in enumerate(tail):
         for node in primitive.iter():
             for name in _INPUTS:
@@ -326,7 +360,17 @@ def chain(first: Filter, second: Filter) -> Filter:
                 if value == SOURCE_GRAPHIC or (
                         position == 0 and name == "in" and value is None and isinstance(node, SingleInput)):
                     node.set(name, last)
-    return Filter(*head, *tail)
+                elif value == SOURCE_ALPHA and head:
+                    if alpha is None:
+                        used = {str(n.get("result")) for p in (*head, *tail) for n in p.iter()
+                                if n.get("result") is not None}
+                        alpha = _alpha_of(last, used)
+                    node.set(name, alpha.result)
+    attributes = dict(own_head)
+    for key, value in own_tail.items():
+        attributes.setdefault(key, value)
+    attributes.update(_region([own_head, own_tail]) or {})
+    return _build([*head, *([alpha] if alpha is not None else []), *tail], attributes)
 
 
 def _refuse(symbol: str) -> Any:

@@ -5,19 +5,19 @@ import svgwriter as svg
 
 def test_roughen_is_repeatable_per_seed_and_keeps_paint():
     card = svg.rect(0, 0, 60, 30, fill="gold", stroke="black")
-    one, two, other = card.roughened(seed=4), card.roughened(seed=4), card.roughened(seed=5)
+    one, two, other = card.roughen(seed=4), card.roughen(seed=4), card.roughen(seed=5)
     assert str(one.get("d")) == str(two.get("d")) != str(other.get("d"))
     assert one.get("fill") == "gold" and one.tag == "path"
     with pytest.raises(ValueError, match="segment must be positive"):
-        card.roughened(0)
+        card.roughen(0)
 
 
 def test_dashed_cuts_the_outline_into_open_pieces():
-    pieces = svg.line(0, 0, 30, 0, stroke="black").dashed(10, 5)
+    pieces = svg.line(0, 0, 30, 0, stroke="black").dash(10, 5)
     moves = sum(type(command).__name__ == "MoveTo" for command in pieces.get("d"))
     assert moves == 2
     with pytest.raises(ValueError, match="positive length"):
-        svg.line(0, 0, 30, 0).dashed(0)
+        svg.line(0, 0, 30, 0).dash(0)
 
 
 def test_stamp_repeats_the_shape_and_checks_its_options():
@@ -30,10 +30,10 @@ def test_stamp_repeats_the_shape_and_checks_its_options():
 
 
 def test_taper_fills_with_the_stroke_and_follows_its_widths():
-    brush = svg.line(0, 0, 100, 0, stroke="navy").tapered(0, 10, 0)
+    brush = svg.line(0, 0, 100, 0, stroke="navy").taper(0, 10, 0)
     assert str(brush.get("fill")) == "navy" and str(brush.get("stroke")) == "none"
     assert brush.bbox.height == pytest.approx(10, abs=0.5)
-    point = svg.line(0, 0, 100, 0, stroke="red").path_effect("tapered", widths=lambda t: 8 * (1 - t))
+    point = svg.line(0, 0, 100, 0, stroke="red").path_effect("taper", widths=lambda t: 8 * (1 - t))
     assert point.bbox.height == pytest.approx(8, abs=0.5)
 
 
@@ -51,6 +51,6 @@ def test_users_register_their_own_path_effects():
 
 
 def test_built_ins_are_listed_and_unknown_names_suggest():
-    assert {"roughened", "dashed", "stamp", "tapered"} <= set(svg.preset.path_effect.list())
-    with pytest.raises(Exception, match="tapered"):
+    assert {"roughen", "dash", "stamp", "taper"} <= set(svg.preset.path_effect.list())
+    with pytest.raises(Exception, match="taper"):
         svg.line(0, 0, 1, 0).path_effect("tapr")

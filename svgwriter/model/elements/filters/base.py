@@ -4,7 +4,7 @@ Filter primitive bases and how primitives name their inputs.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias, Union
+from typing import TYPE_CHECKING, Any, TypeAlias, Union, overload
 
 from ...._internal._enums import Keyword
 from .._behavior import (
@@ -14,6 +14,9 @@ from .._behavior import (
 )
 from ..core import Category, Child, Element
 from ._operators import FilterOperators
+
+if TYPE_CHECKING:
+    from ._filter import Filter
 
 __all__ = ["FilterInput", "FilterPrimitive", "SingleInput", "StandardInput", "TwoInputs", "remember_source", "resolve_input"]
 
@@ -144,8 +147,21 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
                         pending.append(source)
         return found
 
-    def __rshift__(self, other: FilterPrimitive) -> FilterPrimitive:
-        """``a >> b``: *b* reads *a* (its ``in``, or the next free merge layer) and is returned for chaining."""
+    @overload
+    def __rshift__(self, other: FilterPrimitive) -> FilterPrimitive: ...
+    @overload
+    def __rshift__(self, other: Filter) -> Filter: ...
+    def __rshift__(self, other: FilterPrimitive | Filter) -> FilterPrimitive | Filter:
+        """``a >> b``: *b* reads *a* (its ``in``, or the next free merge layer) and is returned for chaining.
+
+        ``a >> f`` with a :class:`Filter` *f* is a new filter running *a*'s graph, then *f* on its result.
+        """
+        from ._filter import Filter
+
+        if isinstance(other, Filter):
+            from ._operators import chain
+
+            return chain(self, other)
         if not isinstance(other, FilterPrimitive):
             return NotImplemented
         other._feed(self)

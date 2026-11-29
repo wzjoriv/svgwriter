@@ -115,7 +115,8 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 ```
 
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
-flashes it when pressed, and `el.interact.highlight(color=...)` outlines it on hover. Register your own
+flashes it when pressed, and `el.interact.highlight(color=...)` outlines it on hover (`el.interact("button")`
+takes the name as data). Register your own
 with `@svg.preset.interaction`; `on()` also accepts any SVG 1.1 event name (`"mousemove"`, `"activate"`, ...):
 
 ```python
@@ -164,6 +165,8 @@ the function that owns it, built-in presets included; `replace=True` replaces on
 replacement can still call the original as `svg.Motion.spin(motion, ...)`), and unregistering the
 replacement brings the built-in back. `svg.preset.animation.list()` lists the built-in presets and
 yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
+`el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
+answer both forms the same way.
 `Motion.apply` also runs functions that are not registered at all.
 
 In a [project](projects.md), presets live in the `animations/` folder and are registered when it is

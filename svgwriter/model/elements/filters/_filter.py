@@ -296,15 +296,18 @@ class Filter(
         return cls(FeImage(image_link(source), preserve_aspect_ratio=preserve_aspect_ratio),  # type: ignore[arg-type]
                    **kwargs)
 
-    def __rshift__(self, other: Filter) -> Filter:
+    def __rshift__(self, other: Filter | FilterPrimitive) -> Filter:
         """``f1 >> f2``: one filter applying *f1*, then *f2* to its result.
 
         SVG 1.1 allows a single ``filter`` per element, so this is how effects
         stack: copies of *f2*'s primitives read *f1*'s output wherever they
-        read ``SourceGraphic`` (explicitly or as the first primitive). Ids and
-        result names that clash (``f >> f``) are renamed in the copy of *f2*.
+        read ``SourceGraphic`` (explicitly or as the first primitive), and its
+        alpha wherever they read ``SourceAlpha``. Ids and result names that
+        clash (``f >> f``) are renamed in the copy of *f2*. The region covers
+        both filters' regions; other filter attributes come from *f1*, then
+        *f2*. *f2* may be a primitive, standing for the filter of its graph.
         """
-        if not isinstance(other, Filter):
+        if not isinstance(other, (Filter, FilterPrimitive)):
             return NotImplemented
         return chain(self, other)
 
