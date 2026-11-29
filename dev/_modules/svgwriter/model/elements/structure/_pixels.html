@@ -399,9 +399,10 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        array : array-like</span>
+<span class="sd">        array : array-like or Pixels</span>
 <span class="sd">            ``(H, W)`` or ``(H, W, 1|2|3|4)`` values, floats in ``0..1`` or</span>
-<span class="sd">            ``uint8``. Two and four channels carry alpha last.</span>
+<span class="sd">            ``uint8``. Two and four channels carry alpha last. Pixels are</span>
+<span class="sd">            copied, keeping their alpha unless `alpha` replaces it.</span>
 <span class="sd">        alpha : array-like or float, optional</span>
 <span class="sd">            Separate alpha: a scalar, an array of up to two dimensions that</span>
 <span class="sd">            broadcasts against ``(H, W)`` (a row ``(W,)``, a column</span>
@@ -432,6 +433,8 @@
 <span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape</span>
 <span class="sd">        (1, 5, 1)</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">Pixels</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">array</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
