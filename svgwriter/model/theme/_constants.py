@@ -30,6 +30,8 @@ __all__ = [
     "FONT_SIZES",
     "FONT_TABLES",
     "FONT_WEIGHTS",
+    "HEADING_LEVELS",
+    "HEADING_TOP_STEPS",
     "GEOMETRIC_FAMILY",
     "HEX_RE",
     "LENGTH_PROPERTIES",
@@ -60,8 +62,10 @@ __all__ = [
     "ROLE_CLASS_PREFIX",
     "ROLE_NAME_RE",
     "SHEET_THEME_NAME",
+    "SCALE_KEYS",
     "STYLE_ID",
     "THIN_LINE_WIDTH",
+    "TYPE_SCALE",
     "UNSAFE_VALUE_RE",
 ]
 
@@ -73,11 +77,12 @@ STYLE_ID: Final = "svgwriter-theme"
 DOCUMENT_THEME_KEY: Final = "_document_theme"
 SHEET_THEME_NAME: Final = "document"
 """Name of the theme rebuilt from a parsed theme sheet that no registered theme writes."""
-ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
+ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
+"""Role names: a lowercase word, then dotted segments that may be numbers (``heading.1``)."""
 REFERENCE_RE: Final = re.compile(r"\{([a-z_][a-z0-9_]*(?:\.[a-z0-9_]+)+)\}")
 FILE_KEYS: Final = frozenset({"name", "extends", "palette", "fonts", "roles"})
-FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights"})
-FONT_TABLES: Final = ("sizes", "weights")
+FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
+FONT_TABLES: Final = ("sizes", "weights", "scale")
 ARRAY_CHANNELS: Final = (3, 4)
 ARRAY_INTEGER_MAX: Final = 255
 
@@ -111,6 +116,12 @@ SERIF_FAMILY: Final = "Georgia, 'Times New Roman', serif"
 GEOMETRIC_FAMILY: Final = "Inter, system-ui, sans-serif"
 FONT_SIZES: Final = {"text": 14.0, "title": 24.0, "subtitle": 18.0, "caption": 11.0}
 FONT_WEIGHTS: Final = {"regular": 400, "bold": 700}
+TYPE_SCALE: Final = {"base": 14.0, "ratio": 1.25}
+"""The type scale: body text size and the factor between heading levels."""
+SCALE_KEYS: Final = frozenset(TYPE_SCALE)
+HEADING_LEVELS: Final = 6
+HEADING_TOP_STEPS: Final = 4
+"""Scale steps above ``base`` of ``heading.1``; each level below is one step smaller (``heading.5`` is ``base``)."""
 
 LENGTH_PROPERTIES: Final = frozenset({"font-size", "stroke-width", "stroke-dashoffset"})
 OPACITY_PROPERTIES: Final = {"fill": "fill-opacity", "stroke": "stroke-opacity", "stop-color": "stop-opacity",
@@ -148,13 +159,13 @@ BUILTIN_THEMES: Final = {
         "background": "#fbf7ef", "foreground": "#3b3128", "surface": "#f3ecdf",
         "primary": "#8c4a2f", "secondary": "#4a6670", "accent": "#c08a2d",
         "success": "#4d7c3a", "warning": "#b7791f", "error": "#9b2c2c",
-    }},
+    }, "fonts": {"scale": {"ratio": 1.2}}},
     "print": {"palette": {
         "background": "#ffffff", "foreground": "#222222", "surface": "#f8f8f8", "border": "#bbbbbb",
         "muted": "#5f5f5f", "primary": "#004b8d", "secondary": "#e85d04",
-        "accent": "#004b8d", "success": "#2e7d32", "warning": "#b45309", "error": "#b71c1c",
+        "accent": "#004b8d", "link": "#004b8d", "success": "#2e7d32", "warning": "#b45309", "error": "#b71c1c",
         "shadow": "#00000000",
-    }, "fonts": {"family": SERIF_FAMILY}},
+    }, "fonts": {"family": SERIF_FAMILY, "scale": {"base": 13.0, "ratio": 1.2}}},
     "mono": {"palette": {
         "background": "#ffffff", "foreground": "#000000", "surface": "#ffffff", "border": "#000000",
         "primary": "#000000", "secondary": "#000000", "accent": "#000000",
@@ -167,13 +178,14 @@ BUILTIN_THEMES: Final = {
     }},
     "brutalist": {"palette": {
         "background": "#fff9c4", "foreground": "#000000", "surface": "#ffffff", "border": "#000000",
-        "primary": "#1e40ff", "on_primary": "#ffffff", "secondary": "#ef4444", "accent": "#facc15",
+        "primary": "#1e40ff", "on_primary": "#ffffff", "secondary": "#ef4444", "accent": "#facc15", "link": "#1e40ff",
         "success": "#10b981", "warning": "#f59e0b", "error": "#ef4444", "shadow": "#000000",
-    }, "fonts": {"family": GEOMETRIC_FAMILY, "weights": {"regular": 500, "bold": 800}},
+    }, "fonts": {"family": GEOMETRIC_FAMILY, "weights": {"regular": 500, "bold": 800},
+                 "scale": {"ratio": 1.333}},
        "roles": {"box": {"stroke-width": HEAVY_LINE_WIDTH}, "outline": {"stroke-width": HEAVY_LINE_WIDTH}}},
     "dracula": {"palette": {
         "background": "#282a36", "foreground": "#f8f8f2", "surface": "#44475a",
-        "primary": "#bd93f9", "secondary": "#ff79c6", "accent": "#8be9fd",
+        "primary": "#bd93f9", "secondary": "#ff79c6", "accent": "#8be9fd", "link": "#8be9fd",
         "success": "#50fa7b", "warning": "#ffb86c", "error": "#ff5555",
     }},
     "alucard": {"palette": {

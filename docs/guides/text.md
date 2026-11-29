@@ -15,6 +15,26 @@ Fonts come from the computed style: attributes on the text and its `tspan`s, inh
 ancestors, and CSS from `<style>` elements all apply, as in a browser. Whitespace follows SVG's
 `xml:space` rules.
 
+## Titles, headings and body text
+
+`doc.title`, `doc.heading` and `doc.body` add text with the theme role of what it is: `title`,
+`heading.1` to `heading.6` (sized by the theme's [type scale](themes.md#type-scale)) and `body`. They
+take the same keywords as `doc.text`, and changing `doc.theme` restyles them all.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(320, 158, theme="paper")
+doc.rect(0, 0, 320, 158).as_role("background")
+doc.title("Quarterly report", x=16, y=38)
+doc.heading("Revenue", level=2, x=16, y=74)
+doc.body("Up 12% on the last quarter.", x=16, y=98)
+doc.heading("Outlook", level=3, x=16, y=126)
+doc.body("Steady.", x=16, y=144)
+```
+
+The `<title>` element that screen readers announce is `doc.accessible_title("...")`.
+
 ## Characters as handles
 
 `text[i]` is a live {class}`~svgwriter.model.elements.text.Character` and `text[a:b]` a `CharacterRange`. Moving and

@@ -39,7 +39,7 @@ class TestSheet:
 
     def test_title_stays_first(self) -> None:
         doc = _themed()
-        doc.title("Chart")
+        doc.accessible_title("Chart")
         assert [e.tag for e in svg.parse(doc.to_string())][:2] == ["title", "style"]
 
     def test_restyle_parsed_document(self) -> None:

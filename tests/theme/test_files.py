@@ -173,3 +173,23 @@ def test_expressions_saved_as_written() -> None:
 def test_unknown_extends_suggests_a_theme():
     with pytest.raises(ThemeError, match="extends: unknown theme 'drak'; did you mean 'dark'"):
         svg.Theme.from_toml('extends = "drak"\n')
+
+
+def test_type_scale_round_trip_keeps_comments():
+    text = '[fonts.scale]\nratio = 1.5  # dramatic\n\n[roles.heading.2]\nfill = "red"\n'
+    theme = svg.Theme.from_toml(text)
+    assert theme.fonts.scale["ratio"] == 1.5 and theme.style("heading.2")["fill"] == "red"
+    assert theme.to_toml() == text
+    saved = theme.replace(fonts={"scale": {"base": 16}}).to_toml()
+    assert "# dramatic" in saved and "base = 16" in saved
+    assert svg.Theme.from_toml(saved).fonts.scale == {"base": 16, "ratio": 1.5}
+
+
+@pytest.mark.parametrize(("text", "message"), [
+    ("[fonts.scale]\nstep = 2\n", "unknown type scale keys"),
+    ("[fonts.scale]\nratio = -1\n", "fonts.scale.ratio: expected a positive number"),
+    ('[fonts.scale]\nbase = "big"\n', "fonts.scale.base: expected a number"),
+])
+def test_type_scale_errors(text, message):
+    with pytest.raises(ThemeError, match=message):
+        svg.Theme.from_toml(text)
