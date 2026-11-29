@@ -64,8 +64,10 @@ class Image(
     Notes
     -----
     ``color`` is ``float32`` ``(H, W, C)`` (``C`` is 1 for grayscale, else 3)
-    and ``alpha`` is the scalar ``1.0`` when fully opaque, otherwise
-    ``(H, W, 1)``, so ``color * alpha`` always broadcasts. Edit them in
+    and ``alpha`` is the scalar ``1.0`` when fully opaque, else a float or a
+    ``float32`` array that broadcasts against the pixels, kept in the shape
+    given (a row, column or full grid), so ``color * alpha`` always
+    broadcasts. Edit them in
     place or assign new arrays. Pixels are written as a PNG ``data:`` URI.
 
     Examples
@@ -306,18 +308,20 @@ class Image(
 
     @property
     def alpha(self) -> np.ndarray | float:
-        """Alpha: ``1.0`` when opaque, else ``float32`` ``(H, W, 1)``.
+        """Alpha: ``1.0`` when opaque, else a float or ``float32`` array that broadcasts against the pixels.
 
-        Assign a scalar or an array broadcastable to ``(H, W)`` to replace it.
+        Arrays are kept in the shape given (a row, column or full grid) with
+        a trailing axis. Assign a scalar, an array broadcastable to
+        ``(H, W)`` or a 3-D array broadcastable to ``(H, W, 1)`` to replace it.
 
         Examples
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> img = svg.Image(np.zeros((2, 2, 3)))
-        >>> img.alpha = 0.5
+        >>> img = svg.Image(np.zeros((2, 4, 3)))
+        >>> img.alpha = np.linspace(0, 1, 4)  # horizontal fade
         >>> img.alpha.shape
-        (2, 2, 1)
+        (1, 4, 1)
         """
         return self._require().alpha
 
