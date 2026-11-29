@@ -79,6 +79,23 @@ vertically (CSS `justify-items` and `align-items`); both default to `"stretch"`,
 children to the cell. `grid.span(child, columns=, rows=)` lets a child cover several cells; children fill
 the grid row by row, skipping cells already taken.
 
+`span` also fixes a child's cell with `column=` and `row=` (counted from 0). Fixed children are placed
+first and the rest fill the cells left free, so a short row needs no `Spacer` padding. Spans and positions
+may be fractions of a cell, for layouts in key units: a `columns=2.25` key is as wide as 2.25 cells plus
+1.25 gaps, so it lines up with the 1u keys around it.
+
+```python
+import svgwriter as svg
+
+key = lambda label: svg.VStack(svg.text(label, font_size=10), padding=4, align="center", background="box")
+tab, q, w, caps, a, enter = (key(label) for label in ("Tab", "Q", "W", "Caps", "A", "Enter"))
+board = svg.Grid(tab, q, w, caps, a, enter, columns=[24] * 4, rows=[24, 24], gap=2)
+board.span(tab, columns=1.5)
+board.span(caps, columns=1.75, row=1)
+board.span(enter, columns=1.25, column=2.75, row=1)
+print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.0 and 71.5: on the key-unit lattice
+```
+
 ## Sizing children
 
 Each child fits its content unless told otherwise. `svg.layout.item(child, ...)` sets how layouts size and

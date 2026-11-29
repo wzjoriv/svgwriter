@@ -5,7 +5,9 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from fractions import Fraction
 from itertools import accumulate
+from math import lcm
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..elements.core import Element
@@ -16,7 +18,7 @@ from ._items import clamp, constrain, limits, options, prepare
 from ._lengths import Edges, pair
 from ._measure import extent, move, resizable, resize
 from ._stack import Spacer, check_choice
-from ._tracks import auto_place, parse_tracks, size_tracks
+from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, TracksLike
@@ -25,6 +27,29 @@ __all__ = ["Grid"]
 
 E = TypeVar("E", bound=Element)
 SPAN = "_grid_span"
+CELL = "_grid_cell"
+FINEST = 1000
+"""Finest lattice: fractional spans and positions round to 1/FINEST of a cell."""
+
+
+def _number(value: float) -> float:
+    """*value* as an int when whole, so whole-cell grids lay out exactly as before."""
+    return int(value) if float(value).is_integer() else float(value)
+
+
+def _lattice(values: Sequence[float]) -> int:
+    """Lattice cells per grid cell that make every value whole."""
+    parts = 1
+    for value in values:
+        if not float(value).is_integer():
+            parts = lcm(parts, Fraction(value).limit_denominator(FINEST).denominator)
+    if parts > FINEST:
+        raise ValueError(f"grid spans and positions need a common step of at least 1/{FINEST} of a cell")
+    return parts
+
+
+def _steps(value: float, parts: int) -> int:
+    return round(value * parts)
 
 
 def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
@@ -59,7 +84,8 @@ class Grid(Frame):
     Notes
     -----
     ``"stretch"`` resizes rects, images and layout groups to their cell; other children stay
-    at the cell's start. Use :meth:`span` for children covering several cells.
+    at the cell's start. Use :meth:`span` for children covering several (or fractional) cells
+    or fixed to a cell.
 
     Examples
     --------
@@ -179,15 +205,26 @@ class Grid(Frame):
     def justify_items(self, value: str) -> None:
         self._justify = check_choice(value, ALIGNMENTS, "justify")
 
-    def span(self, child: E, columns: int = 1, rows: int = 1) -> E:
-        """Let *child* cover *columns* by *rows* cells.
+    def span(self, child: E, columns: float = 1, rows: float = 1, *, column: float | None = None,
+             row: float | None = None) -> E:
+        """Let *child* cover *columns* by *rows* cells, optionally from a fixed cell.
+
+        Spans and positions may be fractions of a cell (``columns=2.25``), for layouts in key
+        units: the grid then works on a finer lattice whose cells are the same gap apart, so a
+        ``2.25`` span is as wide as 2.25 cells plus 1.25 gaps, like a 2.25u key. Children with a
+        fixed `column` and `row` are placed first; the others fill the cells left free, in order,
+        so short rows need no :class:`Spacer` padding. Each call replaces the earlier settings.
 
         Parameters
         ----------
         child : Element
             A child of this grid.
-        columns, rows : int, optional
-            Number of cells across and down. Defaults to 1.
+        columns, rows : float, optional
+            Number of cells across and down; fractions such as ``1.5`` are allowed. Defaults to 1.
+        column, row : float, optional
+            The first column and row (counted from 0, fractions allowed). Fixing only `row` puts
+            the child in the first free cells of that row; fixing only `column` in the next row
+            with that column free. Defaults to None (placed in order).
 
         Returns
         -------
@@ -197,7 +234,12 @@ class Grid(Frame):
         Raises
         ------
         ValueError
-            If `child` is not in this grid or a span is below one.
+            If `child` is not in this grid, a span is not positive or a position is negative.
+
+        Notes
+        -----
+        Fractions are rounded to the nearest 1/1000 of a cell. A fixed column must leave room for
+        the span; rows past the grid's `rows` are added as needed.
 
         Examples
         --------
@@ -206,19 +248,32 @@ class Grid(Frame):
         >>> grid = svg.Grid(zero, dot, columns=3, gap=2)
         >>> grid.span(zero, columns=2).bbox.width, dot.bbox.x
         (22.0, 24.0)
+
+        Key units: a 1.5u key next to 1u keys, and a key placed in the second row.
+
+        >>> tab, q, a = (svg.rect(0, 0, 1, 1) for _ in range(3))
+        >>> keys = svg.Grid(tab, q, a, columns=[20, 20, 20], rows=[20, 20], gap=2)
+        >>> _ = keys.span(tab, columns=1.5)
+        >>> _ = keys.span(a, column=0, row=1)
+        >>> tab.bbox.width, q.bbox.x, a.bbox.y
+        (31.0, 33.0, 22.0)
         """
         if child.parent is not self:
             raise ValueError(f"<{child.tag}> is not a child of this grid")
-        if columns < 1 or rows < 1:
-            raise ValueError(f"a span covers at least one cell, got {columns} x {rows}")
-        object.__setattr__(child, SPAN, (int(columns), int(rows)))
+        if not columns > 0 or not rows > 0:
+            raise ValueError(f"a span must be positive, got {columns} x {rows}")
+        if (column is not None and column < 0) or (row is not None and row < 0):
+            raise ValueError(f"grid positions count from 0, got column={column}, row={row}")
+        object.__setattr__(child, SPAN, (_number(columns), _number(rows)))
+        object.__setattr__(child, CELL, (None if column is None else _number(column),
+                                         None if row is None else _number(row)))
         return child
 
     def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         gaps = pair(self._gap, scale)
         columns = parse_tracks(self._columns, scale)
-        placed: list[tuple[Element, BBox | None, tuple[int, int]]] = []
+        placed: list[tuple[Element, BBox | None, tuple[float, float]]] = []
         for child in items:
             if not isinstance(child, Spacer):
                 prepare(child, (width, height))
@@ -229,12 +284,21 @@ class Grid(Frame):
             else:
                 box = None
             placed.append((child, box, child.__dict__.get(SPAN, (1, 1))))
-        spans = [(min(wide, len(columns)), tall) for _, _, (wide, tall) in placed]
-        cells = auto_place(spans, len(columns))
+        wanted = [(min(wide, len(columns)), tall) for _, _, (wide, tall) in placed]
+        fixed = [child.__dict__.get(CELL, (None, None)) for child, _, _ in placed]
+        parts = [_lattice([value for cell in (*wanted, *fixed) if (value := cell[axis]) is not None])
+                 for axis in (0, 1)]
+        spans = [(_steps(wide, parts[0]), _steps(tall, parts[1])) for wide, tall in wanted]
+        positions = [(None if column is None else _steps(column, parts[0]),
+                      None if row is None else _steps(row, parts[1])) for column, row in fixed]
+        columns = subdivide(columns, parts[0], gaps[0])
+        cells = auto_place(spans, len(columns), positions if any(c != (None, None) for c in positions) else None)
         rows = parse_tracks(self._rows, scale)
         needed = max((row + tall for (_, row), (_, tall) in zip(cells, spans, strict=True)), default=0)
+        needed = -(-needed // parts[1])
         if needed > len(rows):
             rows += parse_tracks(needed - len(rows))
+        rows = subdivide(rows, parts[1], gaps[1])
         sizes = []
         for axis, (tracks, available) in enumerate(((columns, width), (rows, height))):
             contents = [0.0] * len(tracks)

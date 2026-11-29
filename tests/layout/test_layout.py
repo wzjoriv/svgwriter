@@ -274,3 +274,54 @@ def test_layout_pass_arranges_a_group_whose_id_was_left_by_another():
         done[id(stack)] = stale
         stack.arrange()
     assert stack.bbox.height == 20
+
+
+def test_grid_fractional_spans_use_key_units():
+    keys = boxes(*[(1, 1)] * 5)
+    grid = svg.Grid(*keys, columns=[10] * 4, rows=[10, 10], gap=2)
+    grid.span(keys[0], columns=2.25)
+    grid.span(keys[1], columns=1.75)
+    widths = [round(key.bbox.width, 6) for key in keys]
+    assert widths[:2] == [10 * 2.25 + 2 * 1.25, 10 * 1.75 + 2 * 0.75]
+    assert corner(keys[1])[0] == pytest.approx(10 * 2.25 + 2 * 2.25)
+    assert corner(keys[2]) == (0, 12)
+    assert grid.bbox.width == pytest.approx(46)
+
+
+def test_grid_whole_spans_on_a_lattice_match_whole_cells():
+    plain, fine = boxes(*[(1, 1)] * 3), boxes(*[(1, 1)] * 4)
+    svg.Grid(*plain, columns=3, width=64, gap=2)
+    grid = svg.Grid(*fine, columns=3, width=64, gap=2)
+    grid.span(fine[3], columns=0.5)
+    for a, b in zip(plain, fine, strict=False):
+        assert tuple(a.bbox) == pytest.approx(tuple(b.bbox))
+
+
+def test_grid_explicit_cells_and_auto_fill_around_them():
+    keys = boxes(*[(10, 10)] * 4)
+    grid = svg.Grid(*keys, columns=3, gap=0)
+    grid.span(keys[3], column=0, row=0)
+    grid.span(keys[0], row=1)
+    grid.span(keys[1], column=2)
+    assert [corner(key) for key in keys] == [(0, 10), (20, 0), (10, 10), (0, 0)]
+    short = boxes(*[(10, 10)] * 2)
+    row = svg.Grid(*short, columns=3)
+    row.span(short[1], column=2, row=0)
+    assert [corner(key) for key in short] == [(0, 0), (20, 0)]
+
+
+def test_grid_placement_errors():
+    key = svg.rect(0, 0, 1, 1)
+    grid = svg.Grid(key, columns=2)
+    for bad in ({"columns": 0}, {"column": -1}, {"row": -0.5}):
+        with pytest.raises(ValueError):
+            grid.span(key, **bad)
+    grid.span(key, columns=2, column=1)
+    with pytest.raises(ValueError, match="does not fit"):
+        _ = grid.bbox
+    other = grid.add(svg.rect(0, 0, 1, 1))
+    grid.span(key, columns=1 / 999)
+    grid.span(other, columns=1 / 1000)
+    with pytest.raises(ValueError, match="common step"):
+        _ = grid.bbox
+    assert auto_place([(1, 1), (1, 1)], 2, [(None, 0), (None, 0)]) == [(0, 0), (1, 0)]
