@@ -52,6 +52,15 @@ def test_broadcast_color_onto_image_and_transparent_stays_zero():
     assert composite_rgba(image, image).sum() == 0
 
 
+def test_compact_alpha_composites_like_full_alpha():
+    fade = np.linspace(0, 1, 4)
+    glass = Pixels.from_array(np.ones((3, 4, 3)), alpha=fade)
+    full = Pixels.from_array(np.ones((3, 4, 3)), alpha=np.broadcast_to(fade, (3, 4)).copy())
+    under = Pixels.from_array(np.zeros((3, 4, 3)))
+    assert glass.alpha.shape == (1, 4, 1) and full.alpha.shape == (3, 4, 1)
+    assert np.array_equal((glass | under).rgba(), (full | under).rgba())
+
+
 def test_pixels_operators_and_broadcast():
     glass = Pixels.from_array(np.ones((2, 2, 3)), alpha=0.25)
     under = Pixels.from_array(np.zeros((2, 2, 3)))
