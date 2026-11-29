@@ -5,6 +5,10 @@ refers to it, with a region enlarged so blurs and shadows are not clipped, compu
 colors (shadows, outlines) default to theme roles (``"filter.shadow"``, ``"filter.ink"``), so they follow
 the document theme. Filters registered with :data:`svgwriter.library.preset.filter` answer here too.
 
+Filters combine into new filters: ``f >> g`` chains, ``f + g`` layers, ``f | g`` blends (``screen``),
+``f.blend(g, mode=)`` blends with any mode, and :meth:`svgwriter.Filter.from_image` turns a picture or
+element into a filter.
+
 Example
 -------
 >>> import svgwriter as svg

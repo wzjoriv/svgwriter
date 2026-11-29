@@ -165,7 +165,7 @@ def _fitted(columns: int, rows: int, area: skia.Rect, ratio_text: object) -> ski
 
 
 def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
-    """``<feImage>`` as a skia image filter drawing into *area*; None when its link cannot be drawn.
+    """``<feImage>`` as a skia image filter drawing into *area*; transparent when its link cannot be drawn.
 
     Parameters
     ----------
@@ -178,8 +178,8 @@ def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
 
     Returns
     -------
-    skia.ImageFilter or None
-        The source.
+    skia.ImageFilter
+        The source; an empty picture for a remote URL or a missing element, as the filter spec asks.
     """
     from ...model.elements.structure import Pixels
 
@@ -197,5 +197,7 @@ def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
     if target is None and isinstance(link, str) and link.startswith("#"):
         target = primitive.root().get_element_by_id(link[1:])
     if target is None:
-        return None
+        recorder = skia.PictureRecorder()
+        recorder.beginRecording(area)
+        return skia.ImageFilters.Picture(recorder.finishRecordingAsPicture(), area)
     return skia.ImageFilters.Picture(frame.element_source(target), area)

@@ -12,7 +12,7 @@ import skia
 
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
-from .._constants import ENGINE_PRIMITIVES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
+from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
 from .._raster import concealed, draw_image, hidden, paint_svg, referenced, skia_matrix
 from ._filter_inputs import background_layer, standard_inputs
 
@@ -35,7 +35,7 @@ def needs_engine(element: Element) -> bool:
     -------
     bool
         True for a filtered embedded image, which that renderer cannot draw, for a filter in
-        bounding-box ``primitiveUnits`` and for one holding a primitive it cannot run.
+        bounding-box ``primitiveUnits`` and for one holding a primitive (or blend mode) it cannot run.
 
     Examples
     --------
@@ -51,8 +51,13 @@ def needs_engine(element: Element) -> bool:
         return False
     return (isinstance(element, Image) and element.pixels is not None) or str(
         effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX or any(
-        getattr(child, "tag", None) in ENGINE_PRIMITIVES or any(
+        getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or any(
             str(child.get(name)) in STANDARD_INPUTS for name in ("in", "in2")) for child in effects.iter())
+
+
+def _css_blend(child: Element) -> bool:
+    """Whether *child* is an ``feBlend`` in a CSS mode beyond the five of SVG 1.1, which skia's SVG renderer lacks."""
+    return getattr(child, "tag", None) == "feBlend" and str(child.get("mode", "normal")) not in NATIVE_BLEND_MODES
 
 
 def _painted(root: Element, wrap: Callable[[str], str], others: list[Element], extra: Element | None = None) -> str:
