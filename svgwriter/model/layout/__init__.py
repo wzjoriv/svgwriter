@@ -26,3 +26,8 @@ from ._grid import Grid
 from ._stack import HStack, Spacer, Stack, VStack
 
 __all__ = ["Frame", "Grid", "HStack", "Spacer", "Stack", "VStack", "settle", "settled"]
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

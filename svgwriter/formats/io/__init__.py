@@ -45,3 +45,8 @@ def __getattr__(name: str) -> Any:
         globals()[name] = value
         return value
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals(), _LAZY)

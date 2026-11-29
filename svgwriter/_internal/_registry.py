@@ -47,6 +47,9 @@ class Registry(Generic[T]):
         None, for registries filled at import time.
     group : str, optional
         The entry-point group plugins register into. Defaults to None, which is ``"svgwriter.<kind>"``.
+    adds : str, optional
+        What adds an entry, for the unknown-name message (``"svg.themes.register"``). Defaults to None,
+        which is ``"svg.preset.<kind>"``.
 
     Examples
     --------
@@ -55,9 +58,11 @@ class Registry(Generic[T]):
     (True, 'svgwriter.theme')
     """
 
-    def __init__(self, kind: str, builtins: Callable[[], object] | None = None, *, group: str | None = None) -> None:
+    def __init__(self, kind: str, builtins: Callable[[], object] | None = None, *, group: str | None = None,
+                 adds: str | None = None) -> None:
         self.kind = kind
         self.group = group or ENTRY_POINT_PREFIX + kind
+        self.adds = adds or f"svg.preset.{kind}"
         self.builtins: dict[str, T] = {}
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
@@ -156,7 +161,7 @@ class Registry(Generic[T]):
         if name not in self.user:
             if name in self.builtins:
                 raise UnknownNameError(f"{self.kind} {name!r} is built in; replace it with replace=True instead")
-            raise UnknownNameError(self.unknown(name))
+            raise self.missing(name)
         return self.user.pop(name)
 
     def get(self, name: str) -> T:
@@ -179,7 +184,7 @@ class Registry(Generic[T]):
         """
         found = self.find(name)
         if found is None:
-            raise UnknownNameError(self.unknown(name))
+            raise self.missing(name)
         return found
 
     def find(self, name: str, *, plugins: bool = True) -> T | None:
@@ -212,10 +217,24 @@ class Registry(Generic[T]):
         return [*self.builtins, *(name for name in self.user if name not in self.builtins)]
 
     def unknown(self, name: str) -> str:
-        """The message for an unknown *name*, with the closest names."""
+        """The message for an unknown *name*: the closest names and what adds one.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.preset.effect.unknown("neonn")
+        "unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"
+        """
         close = difflib.get_close_matches(name, self.list(), n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-        return f"unknown {self.kind} {name!r}{hint}"
+        return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
+
+    def missing(self, name: str) -> UnknownNameError:
+        """The error every lookup of an unknown *name* raises (``get``, attribute access, ``unregister``).
+
+        It is an ``AttributeError``, a ``KeyError`` and a ``ValueError``, so each access style catches it.
+        """
+        return UnknownNameError(self.unknown(name))
 
     def state(self) -> dict[str, T]:
         """A copy of the user entries, for :meth:`restore`."""

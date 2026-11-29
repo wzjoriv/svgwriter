@@ -20,6 +20,7 @@ from ..._internal._constants import (
     SUGGESTIONS,
     WRITE_LAG,
 )
+from ..._internal._errors import UnknownNameError
 from ..._internal._presets import ANIMATIONS, BEHAVIORS
 from ..._internal._typing import P
 from ._motion_events import Triggered
@@ -206,8 +207,8 @@ class Motion(TransformPresets):
             return self._attach(name)
         close = difflib.get_close_matches(name, [*ANIMATIONS.list(), *BEHAVIORS.list()], n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-        raise AttributeError(f"no animation preset or behavior {name!r}{hint} (@svg.preset.animation or "
-                             "@svg.preset.behavior adds one)", name=name, obj=self)
+        raise UnknownNameError(f"unknown animation or behavior {name!r}{hint} (svg.preset.animation or "
+                               "svg.preset.behavior adds one)")
 
     def __dir__(self) -> list[str]:
         return sorted({*super().__dir__(), *ANIMATIONS, *BEHAVIORS})

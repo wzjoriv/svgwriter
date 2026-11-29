@@ -95,7 +95,7 @@ class TestScene:
         assert gif.read_bytes()[:6] == b"GIF89a"
         assert "<animate" in sweep.save(tmp_path / "bar.svg").read_text(encoding="utf-8")
         pytest.importorskip("pptx")
-        with pytest.warns(UserWarning, match="PowerPoint cannot play"):
+        with pytest.warns(svg.errors.ExportLossWarning, match="PowerPoint can.t play"):
             assert sweep.save(tmp_path / "bar.pptx").stat().st_size > 0
         assert isinstance(sweep, svg.Scene) and isinstance(sweep, Sweep)
         assert "<animate" in sweep._repr_svg_()

@@ -393,8 +393,9 @@ def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any
     def lookup(name: str) -> Any:
         found = None if name.startswith("__") else registry.find(name)
         if found is None:
-            hint = registry.unknown(name) if not name.startswith("__") else ""
-            raise AttributeError(f"module {module!r} has no attribute {name!r}" + (f" ({hint})" if hint else ""))
+            if name.startswith("__"):
+                raise AttributeError(f"module {module!r} has no attribute {name!r}")
+            raise registry.missing(name)
         return found
 
     def names() -> list[str]:

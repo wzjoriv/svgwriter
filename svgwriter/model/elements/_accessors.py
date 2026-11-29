@@ -5,13 +5,11 @@ Preset accessors: ``el.effect``, ``el.path_effect`` and ``el.interact`` answer b
 
 from __future__ import annotations
 
-import difflib
 import functools
 import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, ClassVar, Concatenate, Generic, TypeVar
 
-from ..._internal._constants import SUGGESTIONS
 from ..._internal._presets import EFFECTS, INTERACTIONS, PATH_EFFECTS
 from ..._internal._typing import P
 
@@ -99,10 +97,7 @@ class PresetAccessor(Generic[R_co]):
             raise AttributeError(name)
         function = self.registry.find(name)
         if function is None:
-            close = difflib.get_close_matches(name, self.registry.list(), n=SUGGESTIONS)
-            hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-            raise AttributeError(f"no {self.registry.kind} preset {name!r}{hint} "
-                                 f"(@svg.preset.{self.registry.kind} adds one)", name=name, obj=self)
+            raise self.registry.missing(name)
 
         @functools.wraps(function)
         def bound(*args: Any, **options: Any) -> Any:
@@ -118,7 +113,8 @@ class PresetAccessor(Generic[R_co]):
         return bound
 
     def __dir__(self) -> list[str]:
-        return sorted({*super().__dir__(), *self.registry.list()})
+        hidden = {"registry", "target"}  # plumbing: completion lists the presets and apply
+        return sorted({*(name for name in super().__dir__() if name not in hidden), *self.registry.list()})
 
     def __repr__(self) -> str:
         return f"<{self.registry.kind} presets: {', '.join(self.registry.list())}>"

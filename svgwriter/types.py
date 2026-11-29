@@ -107,3 +107,8 @@ TrackLike: TypeAlias = float | str | Length
 """One grid track: a size, ``"auto"``, a fraction such as ``"1fr"``, or a :class:`~svgwriter.Length`."""
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]
 """A track count, a track string, or a sequence of :data:`TrackLike`."""
+
+
+from ._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

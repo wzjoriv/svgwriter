@@ -223,3 +223,8 @@ def taper(item: Geometry, widths: Widths, *, samples: int = TAPER_SAMPLES) -> Pa
         if not measure.nextContour():
             break
     return from_skia(outline)
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

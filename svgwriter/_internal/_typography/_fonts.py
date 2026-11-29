@@ -4,6 +4,7 @@ Font resolution: registered faces, generic families and system fallbacks.
 
 from __future__ import annotations
 
+import difflib
 import warnings
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
@@ -26,6 +27,7 @@ from .._constants import (
     NORMAL_WEIGHT,
     NORMAL_WIDTH,
     PERCENT,
+    SUGGESTIONS,
 )
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
@@ -117,11 +119,21 @@ def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: boo
             break
     if typeface is None:
         typeface = skia.Typeface(families[-1], skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
-        warnings.warn(
-            f"font {font_family!r} not found; using {typeface.getFamilyName()!r}",
-            stacklevel=3,
-        )
+        warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
+                      stacklevel=3)
     return skia.Font(typeface, size)
+
+
+def _font_hint(families: list[str]) -> str:
+    """`` (did you mean 'Roboto'?)`` for the first of *families* close to a registered or installed font."""
+    manager = skia.FontMgr.RefDefault()
+    known = [*FONTS.list(), *(manager.getFamilyName(index) for index in range(manager.countFamilies()))]
+    lowered = {name.lower(): name for name in known}
+    for family in families:
+        close = difflib.get_close_matches(family.lower(), list(lowered), n=SUGGESTIONS)
+        if close:
+            return f" (did you mean {' or '.join(repr(lowered[name]) for name in close)}?)"
+    return ""
 
 
 def font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,

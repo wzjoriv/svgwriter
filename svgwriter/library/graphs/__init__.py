@@ -17,3 +17,8 @@ from __future__ import annotations
 from ._draw import draw, is_graph
 
 __all__ = ["draw", "is_graph"]
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

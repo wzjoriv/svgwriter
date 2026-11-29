@@ -98,3 +98,8 @@ def highlight(element: Element, *, color: str = "#f59e0b", width: float = HOVER_
     True
     """
     add_hover_style(element, stroke=color, stroke_width=width)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

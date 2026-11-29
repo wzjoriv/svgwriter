@@ -28,7 +28,7 @@ __all__ = ["themes", "RoleSource", "Theme", "check_roles", "set_document_theme"]
 
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 
-themes: Final[Registry[Theme]] = Registry("theme")
+themes: Final[Registry[Theme]] = Registry("theme", adds="svg.themes.register")
 """Every theme by name: ``svg.themes.register(theme)`` adds one, ``list()``, ``get(name)`` and ``unregister(name)``."""
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())

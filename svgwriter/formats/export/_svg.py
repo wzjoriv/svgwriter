@@ -103,10 +103,11 @@ def read_svg(data: bytes, **options: Any) -> Document:
     return Document.from_string(data, **options)
 
 
-class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False):
+class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
+                interactive=True):
     write = staticmethod(svg_text)
     read = staticmethod(read_svg)
 
 
-class SvgzFormat(Format, name="svgz", extensions=(".svgz",)):
+class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True):
     write = staticmethod(svgz)

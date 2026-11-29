@@ -50,3 +50,8 @@ writer = _FORMATS.writer
 reader = _FORMATS.reader
 writers = _FORMATS.writers
 readers = _FORMATS.readers
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

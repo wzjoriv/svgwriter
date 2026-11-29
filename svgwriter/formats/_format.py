@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final
 
 from .._internal._constants import SUGGESTIONS
+from .._internal._losses import reported
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
 from ._constants import DEFAULT_PAGE_OPTION, EXTENSION_DOT
@@ -48,6 +49,9 @@ class Format:
         returns a list when its page option is None. Defaults to False.
     page_option : str, optional
         The option of :meth:`read` that picks one page of a multi-page file. Defaults to ``"page"``.
+    interactive : bool, optional
+        Whether written files keep hover interactions (SVG, HTML). Defaults to False: an export of a
+        document with hover styles reports them dropped.
     replace : bool, optional
         Replace a format already registered under the name, a built-in one included. Defaults to False.
 
@@ -91,14 +95,19 @@ class Format:
     binary: ClassVar[bool] = True
     multipage: ClassVar[bool] = False
     page_option: ClassVar[str | None] = None
+    interactive: ClassVar[bool] = False
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
-                          page_option: str = DEFAULT_PAGE_OPTION, replace: bool = False, **kwargs: Any) -> None:
+                          page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, replace: bool = False,
+                          **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
         cls.name = name.lower()
+        cls.interactive = interactive
+        if "write" in cls.__dict__:
+            cls.write = reported(cls.__dict__["write"], cls.name, interactive)  # type: ignore[method-assign]
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary
@@ -264,5 +273,5 @@ def _load_builtins() -> None:
     load_formats()
 
 
-FORMATS: Final = FormatRegistry("format", _load_builtins)
+FORMATS: Final = FormatRegistry("format", _load_builtins, adds="svg.formats.register")
 """Every :class:`Format` by name; ``writer(path)`` and ``reader(path)`` pick one by name or extension."""

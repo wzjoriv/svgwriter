@@ -207,3 +207,15 @@ def test_from_string_rejects_unknown_formats_and_svg_only_options() -> None:
         svg.Document.from_string("x", "nope")
     with pytest.raises(TypeError):
         svg.Document.from_string("flowchart LR\n  A --> B", "mermaid", strictness=svg.Strictness.STRICT)
+
+
+def test_attribute_typos_suggest() -> None:
+    doc = svg.Document(10, 10)
+    with pytest.raises(AttributeError, match="'Document' object has no attribute 'sav'; did you mean 'save'"):
+        doc.sav  # noqa: B018
+    with pytest.raises(AttributeError, match="did you mean 'circle'"):
+        doc.circel  # noqa: B018
+    with pytest.raises(AttributeError) as raised:
+        doc._private_missing  # noqa: B018
+    assert "did you mean" not in str(raised.value)
+    assert getattr(doc, "nope", None) is None

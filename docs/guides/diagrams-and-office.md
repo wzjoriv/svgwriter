@@ -75,16 +75,21 @@ an entrance effect are drawn in their visible state, since PowerPoint hides them
 PowerPoint spins and scales about the shape's centre, so a named or custom pivot (`about=`, `anchor`)
 other than the centre is not kept, and motion paths are followed without turning. Anything else
 (`morph`, `draw`, `create`, `write`, `wipe`, `typewriter`, `skew`, `blink`, sync-based `begin`) is
-dropped with one warning that lists it.
+dropped, and listed in the export's one report (see below).
 ## Pictures where an effect has no shape
 
 TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks
-(one warning lists how many); everything else stays editable. `save(..., fallback="drop")` keeps those
-elements as shapes without the effect instead, and `dpi=` sets the pictures' resolution (192 by default).
-The other flattened formats skip masks and filters with a warning; `el.to_image(scale=...)` turns any
-element into a picture by hand.
+filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks;
+everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes without the
+effect instead, and `dpi=` sets the pictures' resolution (192 by default). Text stays editable text boxes,
+so a filter on text (a neon glow) is dropped. The other flattened formats skip masks and filters;
+`el.to_image(scale=...)` turns any element into a picture by hand.
+
+Each export says what it changed in one `svg.errors.ExportLossWarning`, grouped and counted: pictures,
+dropped text effects, animations PowerPoint can't play and hover interactions (shown in their resting
+state), for example `pptx: 1 element with filters or masks drawn as an image (fallback='drop' keeps it as
+shapes); 2 hover interactions dropped (resting state)`.
 
 ```python
 card = svg.Document(width=200, height=100)

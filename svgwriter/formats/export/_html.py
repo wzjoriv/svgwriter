@@ -110,6 +110,6 @@ def read_html(data: bytes) -> Document:
     return Document.from_string(markup)
 
 
-class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False):
+class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False, interactive=True):
     write = staticmethod(html_page)
     read = staticmethod(read_html)

@@ -8,6 +8,7 @@ import difflib
 
 __all__ = [
     "DiagramToolError",
+    "ExportLossWarning",
     "FFmpegError",
     "FFmpegNotFoundError",
     "OfficeExtraError",
@@ -23,16 +24,17 @@ __all__ = [
 ]
 
 
-class UnknownNameError(KeyError, ValueError):
-    """A name that no registry entry has; the message suggests the closest names.
+class UnknownNameError(KeyError, ValueError, AttributeError):
+    """A name that no registry entry has; the message suggests the closest names and what adds one.
 
-    It is both a ``KeyError`` (a failed lookup) and a ``ValueError`` (a bad argument value), so either
+    It is a ``KeyError`` (a failed lookup), a ``ValueError`` (a bad argument value) and an
+    ``AttributeError`` (``element.effect.neonn``), so whichever way the name was looked up, the natural
     ``except`` catches it.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError))
+    >>> isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError, AttributeError))
     True
     """
 
@@ -187,6 +189,28 @@ class ThemeError(ValueError):
     ... except svg.errors.ThemeError as error:
     ...     print(error)
     palette.a: unknown reference {palette.b}
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class ExportLossWarning(UserWarning):
+    """What a format could not keep, said once per export: effects drawn as images, things dropped.
+
+    One warning lists every loss of the export, grouped and counted, so a filter ``warnings.filterwarnings(
+    "ignore", category=svg.errors.ExportLossWarning)`` silences exactly these reports.
+
+    Examples
+    --------
+    >>> import warnings
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(20, 20)
+    >>> _ = doc.rect(0, 0, 10, 10, id="b").interact.hover(fill="red")
+    >>> with warnings.catch_warnings(record=True) as caught:
+    ...     warnings.simplefilter("always")
+    ...     _ = doc.export("pdf")
+    >>> [str(w.message) for w in caught if w.category is svg.errors.ExportLossWarning]
+    ['pdf: 1 hover interaction dropped (resting state)']
     """
 
     __module__ = "svgwriter.errors"
