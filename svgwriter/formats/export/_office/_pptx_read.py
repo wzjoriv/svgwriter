@@ -8,6 +8,7 @@ import colorsys
 import io
 import math
 import warnings
+import weakref
 from typing import TYPE_CHECKING, Any
 
 from . import require
@@ -21,6 +22,8 @@ from ._constants import (
     LINE_HEIGHT,
     M_NS,
     P_NS,
+    PAGE_SIZE_NS,
+    PAGE_SIZE_URI,
     POINTS_PER_UNIT,
     PPTX_SIZE_SCALE,
     ROUND_RECT_ADJUST,
@@ -38,8 +41,8 @@ if TYPE_CHECKING:
     from ....document import Document
 
 
-_SCHEMES: dict[int, dict[str, str]] = {}
-"""Theme colour schemes read so far, by slide master part."""
+_SCHEMES: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
+"""Theme colour schemes read so far, by slide master part; dropped with the deck."""
 
 def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     """Read one slide, or every slide when *index* is None; see :func:`svgwriter.formats.export._office.read_pptx`."""
@@ -51,9 +54,12 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     if index is not None and not -len(slides) <= index < len(slides):
         raise IndexError(f"the deck has {len(slides)} slides, not slide {index}")
     docs = []
+    page = _page_size(deck)
     for slide in slides if index is None else [slides[index]]:
         size = (deck.slide_width / EMU_PER_UNIT, deck.slide_height / EMU_PER_UNIT)
-        doc = Document(*size)
+        doc = Document(*(page or size))
+        if page is not None:
+            doc.root.view_box = (0, 0, *size)
         drawn: dict[int, list[Any]] = {}
         for shape in slide.shapes:
             _read_shape(doc, shape, drawn)
@@ -66,6 +72,18 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
                 _clicked_effect(element, effect, sources[0])
         docs.append(doc)
     return docs if index is None else docs[0]
+
+
+def _page_size(deck: Any) -> tuple[float, float] | None:
+    """The page size an svgwriter deck was drawn from, if it recorded one; slides may be scaled from it."""
+    for extension in deck.part._element.iterfind(f"{{{P_NS}}}extLst/{{{P_NS}}}ext"):
+        page = extension.find(f"{{{PAGE_SIZE_NS}}}page")
+        if extension.get("uri") == PAGE_SIZE_URI and page is not None:
+            try:
+                return float(page.get("width")), float(page.get("height"))
+            except (TypeError, ValueError):
+                return None
+    return None
 
 
 def _clicked_effect(element: Any, effect: Any, source: Any) -> None:
@@ -136,9 +154,9 @@ def _scheme(shape: Any) -> dict[str, str]:
         master = shape.part.slide.slide_layout.slide_master.part
     except AttributeError:
         return {}
-    cached = _SCHEMES.get(id(master))
+    cached = _SCHEMES.get(master)
     if cached is None:
-        cached = _SCHEMES[id(master)] = _read_scheme(master)
+        cached = _SCHEMES[master] = _read_scheme(master)
     return cached
 
 
@@ -279,7 +297,7 @@ def _local_name(node: Any) -> str:
 
 def _custom_path(geometry: Any, left: float, top: float, width: float, height: float) -> Any:
     """The ``<a:path>`` commands mapped from their own ``w``/``h`` box onto the shape."""
-    from ....model.pathdata.builder import PathBuilder
+    from ...._internal._pathbuilder import PathBuilder
 
     builder = PathBuilder()
     for path in geometry.iter(_a("path")):

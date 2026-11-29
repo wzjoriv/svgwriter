@@ -34,6 +34,9 @@ class Backend(Protocol):
     def panel(self, controls: Mapping[str, Control], values: Mapping[str, Any], changed: Changed) -> None:
         """Build one input per control, starting at *values*; call ``changed(name, raw)`` on every edit."""
 
+    def sync(self, values: Mapping[str, Any]) -> None:
+        """Show *values*, changed from code, on their inputs without reporting them back (optional)."""
+
     def draw(self, svg: str) -> None:
         """Show the drawing, given as SVG markup."""
 
@@ -187,6 +190,9 @@ class Interactive:
             if name not in self.controls:
                 raise KeyError(f"no control {name!r}; the controls are {', '.join(self.controls)}")
             self._values[name] = self.controls[name].check(value)
+        sync = getattr(self._backend, "sync", None)
+        if sync is not None:
+            sync({name: self._values[name] for name in values})
         self.redraw()
         return self
 

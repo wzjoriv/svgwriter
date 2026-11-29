@@ -21,7 +21,7 @@ ALIASES = {
     "ColorLike", "ColorSpaceName", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontSource", "FontWeight",
     "FrameData", "Geometry", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
-    "LengthAdjust", "LengthLike", "MarkerOrient", "Operator", "PaddingLike", "PaintLike", "PaletteSource",
+    "LengthAdjust", "LengthLike", "MarkerOrient", "NumbersLike", "Operator", "PaddingLike", "PaintLike", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "PointLike", "PointsLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "Units", "Update", "ViewBoxLike",
@@ -33,7 +33,7 @@ ANY_ALLOWED = {
       for name in ("from_", "to", "by")),
     "Set.__init__(to)",
     # objects of other libraries, or of any kind, handed to converters and registries
-    "Converter.read(item)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
+    "Converter.read(item)", "Converter.draw_on(target)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
     "Document.from_object(item)", "FontPresets.register(item)", "InterpolatorPresets.register(item)",
     "PathEffectPresets.register(item)", "converter(item)", "interpolator(item)", "path_effect(item)",
     "draw(graph)", "from_skia(path)", "Face.__init__(typeface)", "Face.of(typeface)",

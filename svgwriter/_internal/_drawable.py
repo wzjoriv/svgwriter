@@ -20,7 +20,7 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["Drawable", "notebook_markup"]
+__all__ = ["Drawable", "notebook_markup", "shows_on_github"]
 
 
 class Drawable:
@@ -92,6 +92,26 @@ def pixels_picture(pixels: Any) -> Any:
     from ..model.elements.structure import Image
 
     return Image(pixels.rgba())
+
+
+GITHUB_UNSAFE_RE = re.compile(r"""<filter[\s>]|href=["']data:""")
+
+
+def shows_on_github(markup: str) -> bool:
+    """Whether GitHub's notebook preview draws *markup* as Jupyter does.
+
+    Its sanitizer empties every ``<filter>`` (the element then shows unfiltered) and drops ``data:`` URIs
+    from ``<image href>`` (embedded pictures vanish). No attribute rewrite brings those back, so the repo's
+    notebook build stores the PNG rendering of such outputs instead (live Jupyter keeps the SVG).
+
+    Examples
+    --------
+    >>> shows_on_github('<svg><circle r="1"/></svg>')
+    True
+    >>> shows_on_github('<svg><image href="data:image/png;base64,AA"/></svg>')
+    False
+    """
+    return GITHUB_UNSAFE_RE.search(markup) is None
 
 
 def notebook_markup(markup: str) -> str:

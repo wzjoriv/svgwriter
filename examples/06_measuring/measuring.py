@@ -17,8 +17,8 @@ FONT = "Arial, Helvetica, sans-serif"
 doc = svg.Document(360, 240)
 doc.rect(0, 0, 360, 240, rx=16, fill="#ecfccb")
 lake = doc.ellipse(250, 70, 80, 42, fill="#7dd3fc")
-route = svg.PathBuilder().move_to(30, 200).curve_to(90, 220, 110, 130, 170, 150).smooth_curve_to(250, 230, 330, 180)
-trail = doc.path(route, fill="none", stroke="#b45309", stroke_width=4, stroke_linecap="round")
+trail = (doc.path(fill="none", stroke="#b45309", stroke_width=4, stroke_linecap="round")
+         .move_to(30, 200).curve_to(90, 220, 110, 130, 170, 150).smooth_curve_to(250, 230, 330, 180))
 doc
 
 # %% [markdown]

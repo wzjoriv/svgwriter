@@ -17,11 +17,7 @@ Matrices, transform lists, path data and bounding boxes.
 
 .. automodule:: svgwriter.model.pathdata
    :members:
-   :exclude-members: PathBuilder, PathCommand, PathData
-
-.. autoclass:: svgwriter.model.pathdata.PathBuilder
-   :members:
-   :inherited-members:
+   :exclude-members: PathCommand, PathData
 
 .. autoclass:: svgwriter.model.pathdata.PathCommand
    :members:

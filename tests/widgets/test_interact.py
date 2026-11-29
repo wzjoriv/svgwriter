@@ -170,5 +170,80 @@ def test_segmented_layout_by_option_count(count: int, kind: str) -> None:
     from svgwriter.tools.widgets import _ipywidgets
 
     control = svg.widgets.Segmented([str(n) for n in range(count)])
-    shown = _ipywidgets._input(_ipywidgets._widgets(), control, control.initial, print)
+    shown = _ipywidgets._input(_ipywidgets._widgets(), control, control.initial, print)[0]
     assert type(shown).__name__ == kind
+
+
+class TestNotebookSelection:
+    """The notebook panel shows exactly one chosen option, however it was chosen."""
+
+    @pytest.fixture
+    def nb(self):
+        pytest.importorskip("ipywidgets")
+        from svgwriter.tools.widgets import _ipywidgets
+
+        return _ipywidgets
+
+    @staticmethod
+    def checks(box) -> list[int]:
+        from svgwriter.tools.widgets._constants import SWATCH_BLANK, SWATCH_CHECK
+
+        marks = [button.description for button in box.children]
+        # An empty description would leave the old check showing in the browser.
+        assert all(mark in (SWATCH_CHECK, SWATCH_BLANK) for mark in marks)
+        return [position for position, mark in enumerate(marks) if mark == SWATCH_CHECK]
+
+    @pytest.mark.parametrize("count", [1, 2, 50, 200])
+    def test_one_check_after_clicks(self, nb, count: int) -> None:
+        colors = [f"#{position:06x}" for position in range(count)]
+        control = svg.widgets.Swatches(colors)
+        sent = []
+        box, show = nb._input(nb._widgets(), control, control.initial, sent.append)
+        assert self.checks(box) == [0]
+        for position in (count - 1, count // 2, 0, count - 1):
+            box.children[position].click()
+            assert self.checks(box) == [position]
+        show(colors[count // 2])
+        assert self.checks(box) == [count // 2] and sent == [count - 1, count // 2, 0, count - 1]
+
+    def test_check_colour_follows_chip_lightness(self, nb) -> None:
+        control = svg.widgets.Swatches(["yellow", "white", "navy", "black"])
+        box, _ = nb._input(nb._widgets(), control, control.initial, print)
+        assert [button.style.text_color for button in box.children] == ["#000000", "#000000", "#ffffff", "#ffffff"]
+
+    def test_update_from_code_shows_on_every_input(self, nb) -> None:
+        panel = nb.NotebookBackend()
+        controls = {
+            "chip": svg.widgets.Swatches(["red", "lime", "blue"]).titled("chip"),
+            "seg": svg.widgets.Segmented(list("abc")).titled("seg"),
+            "pick": svg.widgets.Dropdown([str(n) for n in range(150)]).titled("pick"),
+            "many": svg.widgets.MultiSelect([str(n) for n in range(120)]).titled("many"),
+            "color": svg.widgets.ColorPicker().titled("color"),
+            "on": svg.widgets.Toggle().titled("on"),
+        }
+        view = Interactive(lambda **kw: svg.circle(5, 5, 5), controls, panel, delay=0)
+        rows = panel._box.children[1].children[0].children
+        inputs = [row.children[1] for row in rows]
+        inputs[0].children[1].click()
+        drawn = panel._image.value
+        view.update(chip="blue", seg="c", pick="149", many=["3", "100"], color="#ff000080", on=True)
+        assert self.checks(inputs[0]) == [2]
+        assert (inputs[1].value, inputs[2].value, inputs[3].value) == (2, 149, (3, 100))
+        assert inputs[3].rows == 8 and inputs[4].value == "#ff0000" and inputs[5].value is True
+        assert view.values["chip"] == "blue" and view.values["color"] == "#ff000080"
+        assert panel._image.value == drawn  # the same circle; the setters did not report back with other values
+        inputs[0].children[0].click()
+        assert self.checks(inputs[0]) == [0] and view.values["chip"] == "red"
+
+    def test_many_controls(self, nb) -> None:
+        panel = nb.NotebookBackend()
+        controls = {f"c{n}": svg.widgets.Swatches(["red", "blue"]).titled(f"c{n}") for n in range(40)}
+        Interactive(lambda **kw: svg.circle(5, 5, 5), controls, panel, delay=0)
+        assert len(panel._box.children[1].children[0].children) == 40
+
+
+def test_recorder_sees_updates() -> None:
+    panel = Recorder()
+    view = svg.explore(badge, color=["#0ea5e9", "#f43f5e"], backend=panel, delay=0)
+    view.update(color="#f43f5e")
+    assert panel.inputs["color"] == "#f43f5e"
