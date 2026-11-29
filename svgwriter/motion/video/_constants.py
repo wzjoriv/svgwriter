@@ -8,7 +8,6 @@ import re
 from typing import Final
 
 __all__ = [
-    "LOOP_SLACK",
     "BAKE_DIGITS",
     "BAKE_DISCRETE",
     "BAKE_DOCUMENTS",
@@ -19,6 +18,8 @@ __all__ = [
     "BAKE_TOLERANCE",
     "BAKE_VISIBILITY",
     "BAKE_VISIBLE",
+    "BOB_HEIGHT",
+    "BOB_PERIOD",
     "BREATHE_AMOUNT",
     "BREATHE_PERIOD",
     "CHANNELS",
@@ -31,8 +32,7 @@ __all__ = [
     "FRAME_PATTERN",
     "FRAME_SUFFIX",
     "GIF_FILTER",
-    "HOVER_HEIGHT",
-    "HOVER_PERIOD",
+    "LOOP_SLACK",
     "OUTPUTS",
     "PNG_SIGNATURE",
     "PNG_SIZE_OFFSET",
@@ -97,8 +97,8 @@ FRAME_SUFFIX: Final = ".png"
 FRAME_PATTERN: Final = "{stem}_%04d{suffix}"
 WIGGLE_ANGLE: Final = 6.0
 WIGGLE_PERIOD: Final = 0.5
-HOVER_HEIGHT: Final = 4.0
-HOVER_PERIOD: Final = 2.0
+BOB_HEIGHT: Final = 4.0
+BOB_PERIOD: Final = 2.0
 BREATHE_AMOUNT: Final = 0.05
 BREATHE_PERIOD: Final = 2.0
 BAKE_TOLERANCE: Final = 0.01

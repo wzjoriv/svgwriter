@@ -22,7 +22,8 @@ if TYPE_CHECKING:
     from .shapes import Path  # noqa: F401 (named in a base class below)
     from .text import CharacterSelection, Text  # noqa: F401 (named in base classes below)
 
-__all__ = ["Effects", "Interactions", "PathEffects", "PresetAccessor", "SelectionEffects", "TextEffects"]
+__all__ = ["Effects", "Interactions", "PathEffects", "PresetAccessor", "SelectionEffects", "SelectionInteractions",
+           "TextEffects"]
 
 R = TypeVar("R")
 R_co = TypeVar("R_co", covariant=True)
@@ -338,3 +339,23 @@ class Interactions(PresetAccessor[R_co]):
         button = _Preset(_interactions.button)
         highlight = _Preset(_interactions.highlight)
         hover = _Preset(_interactions.hover)
+
+
+class SelectionInteractions(Interactions["CharacterSelection"]):
+    """``text.chars("o").interact``: an interaction on every run of the selection; each returns the selection.
+
+    Each run moves onto a layer of its own (:meth:`CharacterRange.isolate <svgwriter.CharacterRange.isolate>`),
+    which the preset makes interactive.
+
+    Parameters
+    ----------
+    target : CharacterSelection
+        The runs to make interactive.
+    """
+
+    __slots__ = ()
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        for run in self.target.ranges:
+            function(run.isolate(), *args, **options)
+        return self.target

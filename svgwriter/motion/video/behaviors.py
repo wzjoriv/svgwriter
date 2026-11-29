@@ -25,15 +25,15 @@ import math
 from ..._internal._presets import BEHAVIORS
 from ...model.elements import Transformable
 from ._constants import (
+    BOB_HEIGHT,
+    BOB_PERIOD,
     BREATHE_AMOUNT,
     BREATHE_PERIOD,
-    HOVER_HEIGHT,
-    HOVER_PERIOD,
     WIGGLE_ANGLE,
     WIGGLE_PERIOD,
 )
 
-__all__ = ["breathe", "hover", "wiggle"]
+__all__ = ["bob", "breathe", "wiggle"]
 
 
 def _wave(seconds: float, period: float) -> float:
@@ -71,8 +71,8 @@ def wiggle(element: Transformable, seconds: float, *, angle: float = WIGGLE_ANGL
     element.rotate(angle * _wave(seconds, period))
 
 
-def hover(element: Transformable, seconds: float, *, height: float = HOVER_HEIGHT,
-          period: float = HOVER_PERIOD) -> None:
+def bob(element: Transformable, seconds: float, *, height: float = BOB_HEIGHT,
+        period: float = BOB_PERIOD) -> None:
     """Float up and down by *height* user units, once every *period* seconds.
 
     Parameters
@@ -92,9 +92,9 @@ def hover(element: Transformable, seconds: float, *, height: float = HOVER_HEIGH
     >>> class Balloon(svg.Scene):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
-    ...         self.balloon = doc.circle(20, 20, 6).animate.hover().element
+    ...         self.balloon = doc.circle(20, 20, 6).animate.bob().element
     >>> scene = Balloon()
-    >>> hover(scene.balloon, 0.5)
+    >>> bob(scene.balloon, 0.5)
     >>> scene.balloon.matrix.f
     -4.0
     """
@@ -133,5 +133,5 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
     element.scale(1.0 + amount * _wave(seconds, period))
 
 
-for _behavior in (wiggle, hover, breathe):
+for _behavior in (wiggle, bob, breathe):
     BEHAVIORS.add_builtin(_behavior.__name__, _behavior)

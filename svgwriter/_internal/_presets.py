@@ -108,7 +108,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and it returns the motion
     for chaining (None is accepted). The function stays an ordinary typed function, so
     :meth:`Motion.apply <svgwriter.Motion.apply>` calls it with full completion; the name works wherever
-    presets are looked up (``element.animate.bob(...)``, :meth:`Motion.stagger <svgwriter.Motion.stagger>`).
+    presets are looked up (``element.animate.rise(...)``, :meth:`Motion.stagger <svgwriter.Motion.stagger>`).
     Use bare, or with ``name=`` and ``replace=``; a replaced built-in stays reachable as a class attribute
     (``svg.Motion.spin(motion, ...)``), so a replacement can wrap it.
 
@@ -116,18 +116,18 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     --------
     >>> import svgwriter as svg
     >>> @svg.registry.animation
-    ... def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -> svg.Motion:
+    ... def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -> svg.Motion:
     ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)
     >>> dot = svg.circle(10, 10, 4)
-    >>> _ = dot.animate.apply(bob, height=4).fade_out(begin=1)
-    >>> _ = dot.animate.bob(begin=2)
+    >>> _ = dot.animate.apply(rise, height=4).fade_out(begin=1)
+    >>> _ = dot.animate.rise(begin=2)
     >>> [child.tag for child in dot.children]
     ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']
-    >>> svg.registry.animation(bob)  # doctest: +ELLIPSIS
+    >>> svg.registry.animation(rise)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
-    ValueError: animation 'bob' is already registered by ...bob; pass replace=True to replace it
-    >>> _ = svg.registry.animation.unregister("bob")
+    ValueError: animation 'rise' is already registered by ...rise; pass replace=True to replace it
+    >>> _ = svg.registry.animation.unregister("rise")
     """
 
     @overload

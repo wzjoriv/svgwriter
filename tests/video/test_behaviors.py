@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import inspect
 import math
 
 import pytest
 
 import svgwriter as svg
-from svgwriter.motion.video.behaviors import breathe, hover, wiggle
+from svgwriter.motion.video.behaviors import bob, breathe, wiggle
 
 
 def sway(element: svg.Element, seconds: float, *, angle: float = 10.0) -> None:
@@ -29,7 +30,7 @@ class Stage(svg.Scene):
 
 class TestRegistry:
     def test_builtins_are_listed(self) -> None:
-        assert {"wiggle", "hover", "breathe"} <= set(svg.registry.behavior.list())
+        assert {"wiggle", "bob", "breathe"} <= set(svg.registry.behavior.list())
         assert svg.registry.behavior.get("wiggle") is wiggle
 
     def test_named_and_replace(self) -> None:
@@ -76,7 +77,7 @@ class TestAttach:
         scene = Stage()
         assert scene.attach(scene.box, sway, angle=5) is scene.box
         home = scene.box.home
-        scene.attach(scene.box, hover)
+        scene.attach(scene.box, bob)
         assert scene.box.home is home and home is not scene.box and home.get("x") == 10
 
     def test_run_in_order_before_update(self) -> None:
@@ -106,11 +107,19 @@ class TestAttach:
         class Built(Stage):
             def build(self, doc: svg.Document) -> None:
                 super().build(doc)
-                self.box.animate.hover(height=6)
+                self.box.animate.bob(height=6)
 
         scene = Built()
         scene.render(0.5)
         assert scene.box.matrix.f == pytest.approx(-6)
+
+    def test_bound_signature_hides_the_element_and_time(self) -> None:
+        bound = svg.rect(0, 0, 1, 1).animate.bob
+        assert list(inspect.signature(bound).parameters) == ["height", "period"]
+        assert bound.__name__ == "bob" and bound.__doc__ == bob.__doc__
+
+    def test_hover_is_not_a_behavior_name(self) -> None:
+        assert "hover" not in svg.registry.behavior.list()
 
     def test_by_name_outside_a_scene(self) -> None:
         with pytest.raises(ValueError, match="runs in a scene"):

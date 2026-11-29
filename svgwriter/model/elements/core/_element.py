@@ -8,7 +8,7 @@ import functools
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeAlias, TypeVar, Union, overload
 
-from ...._internal._constants import DEFAULT_PRECISION
+from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, ISOLATED_LAYERS
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -269,7 +269,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         >>> class Hop(svg.Scene):
         ...     width, height, duration = 40, 40, 1.0
         ...     def build(self, doc):
-        ...         self.dot = doc.circle(20, 30, 4).animate.hover(height=10).element
+        ...         self.dot = doc.circle(20, 30, 4).animate.bob(height=10).element
         >>> scene = Hop()
         >>> scene.dot.cy = 31
         >>> float(scene.dot.home.cy)
@@ -383,6 +383,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             for k, v in self.attributes.items()
         }
         object.__setattr__(duplicate, "_id_owner", None)
+        duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
+        duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.parent = None
         duplicate.children = []
         for child in self.children:
