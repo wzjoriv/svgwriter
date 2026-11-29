@@ -203,11 +203,11 @@ def _filter_reach(filter_: Element, units: tuple[float, float]) -> Reach:
             return ALL
         return results.get(text, previous)
 
-    primitives = [child for child in filter_.children if hasattr(child, "tag") and child.tag.startswith("fe")]
+    primitives = [child for child in filter_.children if not isinstance(child, str) and child.tag.startswith("fe")]
     for primitive in primitives:
         if primitive.tag == "feMerge":
             inputs = [look_up(node.get("in")) for node in primitive.children
-                      if getattr(node, "tag", None) == "feMergeNode"]
+                      if not isinstance(node, str) and node.tag == "feMergeNode"]
         else:
             inputs = [look_up(primitive.get("in")), look_up(primitive.get("in2"))]
             if primitive.get("in2") is None:

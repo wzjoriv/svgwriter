@@ -39,7 +39,7 @@ __all__ = [
 
 E = TypeVar("E", bound="Element")
 T = TypeVar("T")
-C = TypeVar("C", "Element", str)
+C = TypeVar("C", bound="Element | str")
 
 AttrValue = Any
 _ABSENT: Any = object()

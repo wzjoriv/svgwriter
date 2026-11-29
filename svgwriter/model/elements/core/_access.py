@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import difflib
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._ids import next_id
@@ -62,7 +62,13 @@ def _check_paint(key: str, text: str) -> None:
         raise ValueError(f"{key}={text!r} is not a color{hint}") from None
 
 
-class AttributeAccess:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class AttributeAccess(_Host):
     """Ids, references and attribute reads and writes; mixed into :class:`~svgwriter.model.elements.Element`."""
 
     __slots__ = ()
@@ -176,7 +182,7 @@ class AttributeAccess:
         >>> svg.rect(0, 0, 1, 1, id="a").url.svg_value()
         'url(#a)'
         """
-        return FuncIRI("#" + self.ensure_id(), self)
+        return FuncIRI("#" + self.ensure_id(), cast("Element", self))
 
     @property
     def iri(self) -> IRI:
@@ -195,7 +201,7 @@ class AttributeAccess:
         >>> svg.rect(0, 0, 1, 1, id="a").iri.svg_value()
         '#a'
         """
-        return IRI("#" + self.ensure_id(), self)
+        return IRI("#" + self.ensure_id(), cast("Element", self))
 
     @chainable
     def set(self, name: str, value: AttrValue) -> Self:
@@ -274,7 +280,7 @@ class AttributeAccess:
             value = IRI(value.target, value.element)
         self._store(key, value)
         if getattr(value, "element", None) is not None:
-            self._define_references(self)
+            self._define_references(cast("Element", self))
 
     def _page_value(self, key: str, value: AttrValue) -> AttrValue:
         """A length attribute given in Python, in user units of the page this element is on."""
@@ -287,7 +293,7 @@ class AttributeAccess:
                 return value
             value = parsed if parsed.absolute and parsed.unit is not Unit.NONE else value
         if isinstance(value, Length) and self.parent is not None:
-            return page_length(value, page_unit(self))
+            return page_length(value, page_unit(cast("Element", self)))
         return value
 
     def _inline_style(self) -> Style | None:

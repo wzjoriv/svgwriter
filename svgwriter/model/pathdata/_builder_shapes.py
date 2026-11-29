@@ -5,10 +5,16 @@ Whole-figure helpers of the path builder: existing data, circles and polygons.
 from __future__ import annotations
 
 import math
+from typing import TYPE_CHECKING
 
 from ..._internal._typing import Self
 from ._constants import FULL_CIRCLE, QUARTER_TURN
 from .data import PathData
+
+if TYPE_CHECKING:
+    from ..transform.matrix import Point
+    from .commands import PathCommand
+
 
 __all__ = ["ShapeCommands"]
 
@@ -17,6 +23,16 @@ class ShapeCommands:
     """Appending existing data, circles and regular polygons to :class:`~svgwriter.model.pathdata.PathBuilder`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        _current: Point
+
+        def _push(self, command: PathCommand) -> None: ...
+        def move_to(self, x: float, y: float, *, relative: bool = False) -> Self: ...
+        def line_to(self, x: float, y: float, *, relative: bool = False) -> Self: ...
+        def arc_to(self, rx: float, ry: float, rotation: float, large_arc: bool, sweep: bool, x: float, y: float, *,
+                   relative: bool = False) -> Self: ...
+        def close(self) -> Self: ...
 
     def extend(self, data: PathData | str) -> Self:
         """Append existing path data.

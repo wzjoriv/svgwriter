@@ -15,6 +15,7 @@ from ..model.elements.core import Element
 from .ingest import SupportsSVG, to_element
 
 if TYPE_CHECKING:
+    from ..model.elements.structure import Svg
     from ..types import SortKey
 
 __all__ = ["Access"]
@@ -22,6 +23,8 @@ __all__ = ["Access"]
 
 class Access:
     """Sequence-like access to the top-level content; mixed into :class:`~svgwriter.Document`."""
+
+    root: Svg
 
     def __iadd__(self, elements: Element | SupportsSVG | Iterable[Element]) -> Self:
         for element in element_list(to_element(elements)):

@@ -320,7 +320,7 @@ class Frame(Group):
         return child
 
     def _slot_list(self) -> list[Element]:
-        slots: list[Element] = self.__dict__.setdefault("_slots", [])
+        slots: list[Element] = vars(self).setdefault("_slots", [])
         return slots
 
     @property
