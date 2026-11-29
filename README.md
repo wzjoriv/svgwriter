@@ -13,26 +13,31 @@ rotate and scale through one transform; geometry has boolean operations and meas
 and colors are first-class (numpy-backed); documents render with skia and export to PNG, PDF, TikZ, DXF
 and more.
 
-[![Game title screen](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/demos/game-title-screen.gif)](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb)
-
 ## Quick start
 
-`pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit), then:
+`pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit), then draw a pine forest at dusk:
 
 ```python
 import svgwriter as svg
 
-doc = svg.Document()                                    # sized to its content when saved or shown
-doc.rect(0, 0, 160, 60, rx=12, fill=svg.LinearGradient.horizontal("gold", "tomato"))
-doc.circle(30, 30, 18, fill=(1, 1, 1, 0.8))             # colors: names, CSS, or 0-1 tuples (alpha too)
-title = doc.text("svgwriter", x=104, y=35, font_size=15.3, text_anchor="middle")
-title[3:].fill = "navy"                                  # style a character range (becomes a <tspan>)
-doc += svg.paths.star(0, 0, 10, points=5, fill="navy").place(30, 30).rotate(15)
-doc.save("badge.svg")                                    # also .pdf .tex .eps .dxf .ico ...
-doc.save("badge.png", scale=2)
+doc = svg.Document(160, 60)                                                         # a 160 x 60 scene
+doc.rect(0, 0, 160, 60, fill=svg.LinearGradient.vertical("#16224f", "#7a5c9e", "#f6b39a"))   # dusk sky
+doc.circle(122, 14, 5.5, fill="#fff4cc", filter=svg.filters.glow())                 # a glowing moon
+for x, h, shade, mist in [(8, 30, "#5b4b86", 1), (72, 32, "#5b4b86", 1), (124, 28, "#5b4b86", 1),   # far, hazy
+                          (30, 40, "#2c4f63", 0.5), (96, 38, "#2c4f63", 0.5), (140, 42, "#2c4f63", 0.5),
+                          (14, 52, "#0f2d33", 0), (58, 56, "#0f2d33", 0), (112, 54, "#0f2d33", 0)]:  # near, sharp
+    pine = svg.Group(fill=shade, filter=svg.filters.blur(mist) if mist else None)
+    pine += svg.rect(x - 0.8, 53, 1.6, 7)                                           # trunk
+    for k in range(4):                                                              # four tiers of needles
+        w, top = h * (0.26 - 0.045 * k), 58 - h * (1 - 0.2 * k)
+        pine += svg.polygon([(x - w, top + h * 0.34), (x + w, top + h * 0.34), (x, top)])
+    doc += pine
+doc.ellipse(80, 66, 100, 11, fill="#0a2024")                                        # the hill in front
+doc.save("forest.svg")                                                              # also .png .pdf .pptx ...
+doc.save("forest.png", scale=2)
 ```
 
-<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/readme.png" alt="The badge drawn by the code above" width="320">
+<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/readme.png" alt="A pine forest at dusk, drawn by the code above" width="320">
 
 ## Geometry in one minute
 
