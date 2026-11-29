@@ -249,7 +249,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     return default
 
 
-def resolve_styles(root: Element) -> None:
+def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
     """Rewrite a tree so CSS and inline styles become presentation attributes.
 
     The tree is modified in place: matching rule declarations and inline
@@ -263,6 +263,10 @@ def resolve_styles(root: Element) -> None:
     ----------
     root : Element
         The root of the tree to rewrite.
+    keep_css : bool, optional
+        Keep the ``style`` attributes and ``<style>`` sheets next to the new attributes. CSS outranks presentation
+        attributes, so viewers that apply CSS show the same picture (and keep ``:hover`` rules), while viewers that
+        strip CSS, such as sanitized notebook previews, still see every resolved value. Defaults to False.
 
     Examples
     --------
@@ -272,6 +276,10 @@ def resolve_styles(root: Element) -> None:
     >>> resolve_styles(doc)
     >>> next(doc.iter("rect")).attributes["fill"]
     'red'
+    >>> doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:red"/></svg>')
+    >>> resolve_styles(doc, keep_css=True)
+    >>> sorted(next(doc.iter("rect")).attributes)
+    ['fill', 'style']
     """
     rules = rules_of(root)
     for element in root.iter():
@@ -281,11 +289,14 @@ def resolve_styles(root: Element) -> None:
             values = {**dict.fromkeys(MARKER_LONGHANDS, shorthand), **values}
         if not values:
             continue
-        element.attributes.pop("style", None)
+        if not keep_css:
+            element.attributes.pop("style", None)
         for name, value in values.items():
             if name in PRESENTATION_ATTRIBUTES or name in ("transform",):
                 dimension = CSS_DIMENSION_RE.match(str(value))
                 element.attributes[name] = (dimension[1] + dimension[2].lower()) if dimension else value
+    if keep_css:
+        return
     for sheet in list(root.iter("style")):
         if sheet.parent is not None:
             sheet.parent.remove(sheet)
