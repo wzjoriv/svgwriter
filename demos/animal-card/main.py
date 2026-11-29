@@ -14,7 +14,8 @@ from components import DRAWINGS, MARGIN, Animal, card_face
 
 import svgwriter as svg
 
-DATA = Path("assets/data/animals.csv")
+DATA = svg.Project.current().asset("data/animals.csv")
+"""The card data; ``asset`` finds it from the project folder whatever the current folder is."""
 STATS = ("speed", "size", "smarts")
 
 
@@ -62,4 +63,4 @@ outputs = [card, sweep]
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

@@ -66,4 +66,4 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

@@ -34,4 +34,4 @@ cards = {"link": link_card, "square": square_card}
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

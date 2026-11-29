@@ -2,11 +2,9 @@
 
 import csv
 from collections.abc import Callable
-from pathlib import Path
 
 import svgwriter as svg
 
-DATA = Path("assets/data")
 LAYOUTS = {"60%": "60.csv", "65%": "65.csv", "75%": "75.csv", "TKL": "tkl.csv", "full-size": "full.csv",
            "numpad": "numpad.csv", "ortholinear": "ortho.csv"}
 """Layout name to its ANSI file in ``assets/data``: one line per key with its row, legends, size in key units
@@ -21,7 +19,7 @@ ALWAYS_ACCENT = frozenset({"ESC", "ENTER"})
 
 def read_layout(name: str, *, iso: bool = False) -> list[dict[str, str]]:
     """The keys of layout *name*, in reading order, turned into its ISO variant when *iso* is set."""
-    with (DATA / LAYOUTS[name]).open(encoding="utf-8") as file:
+    with svg.Project.current().asset("data", LAYOUTS[name]).open(encoding="utf-8") as file:
         keys = list(csv.DictReader(file))
     return to_iso(keys) if iso else keys
 

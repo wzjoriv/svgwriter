@@ -36,4 +36,4 @@ def lesson(doc: svg.Document, *, scene: str = "Eight planets", speed: float = 1.
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

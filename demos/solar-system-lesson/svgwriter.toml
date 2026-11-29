@@ -9,3 +9,10 @@ theme = "theme.toml"
 formats = ["svg", "gif", "pptx"]
 gif = { fps = 12, scale = 0.5 }
 pptx = { deck = true }   # all scenes in one deck, one slide each
+
+# The stills the generated notebook shows below its live panel: control values, one table per picture.
+[tool.demo-notebooks]
+stills = [
+    {scene = "Quiz"},
+    {scene = "700× wider"},
+]

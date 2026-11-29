@@ -87,4 +87,4 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

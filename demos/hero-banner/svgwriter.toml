@@ -6,4 +6,11 @@ theme = "theme.toml"
 
 [outputs]
 formats = ["gif", "svg"]
-gif = { fps = 15 }
+gif = { fps = 15, expected_losses = ["hover"] }   # a GIF plays, it cannot react to the pointer
+
+# The stills the generated notebook shows below its live panel: control values, one table per picture.
+[tool.demo-notebooks]
+stills = [
+    {count = 3, melt = 8},
+    {count = 9, melt = 24, speed = 2.0},
+]
