@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <style type="text/css">.sa602d7-filtered-1{filter:url(#sa602d7-filter4)}.sa602d7-filtered-2{filter:url(#sa602d7-filter3)}</style>
+  <style type="text/css">.s218857-filtered-1{filter:url(#s218857-filter4)}.s218857-filtered-2{filter:url(#s218857-filter3)}</style>
   <defs>
-    <filter id="sa602d7-filter1" x="-8.595" y="9.085" width="28.752" height="30.822" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="sa602d7-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="sa602d7-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur1" in="feComposite1-out" stdDeviation="3.096" result="feGaussianBlur1-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur2" in="feComposite1-out" stdDeviation="1.032" result="feGaussianBlur2-out"/>
-      <feColorMatrix id="sa602d7-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+    <filter id="s218857-filter1" x="-8.595" y="9.085" width="28.752" height="30.822" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood id="s218857-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s218857-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur1" in="feComposite1-out" stdDeviation="3.096" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur2" in="feComposite1-out" stdDeviation="1.032" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="s218857-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
       <feMerge>
         <feMergeNode in="feGaussianBlur1-out"/>
         <feMergeNode in="feGaussianBlur2-out"/>
@@ -14,12 +14,12 @@
         <feMergeNode in="feColorMatrix1-out"/>
       </feMerge>
     </filter>
-    <filter id="sa602d7-filter2" x="34.369" y="13.939" width="26.833" height="23.669" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="sa602d7-feFlood2" flood-color="#fbbf24" flood-opacity="1" result="feFlood2-out"/>
-      <feComposite id="sa602d7-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur3" in="feComposite2-out" stdDeviation="2.376" result="feGaussianBlur3-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur4" in="feComposite2-out" stdDeviation="0.792" result="feGaussianBlur4-out"/>
-      <feColorMatrix id="sa602d7-feColorMatrix2" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix2-out"/>
+    <filter id="s218857-filter2" x="34.369" y="13.939" width="26.833" height="23.669" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood id="s218857-feFlood2" flood-color="#fbbf24" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="s218857-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur3" in="feComposite2-out" stdDeviation="2.376" result="feGaussianBlur3-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur4" in="feComposite2-out" stdDeviation="0.792" result="feGaussianBlur4-out"/>
+      <feColorMatrix id="s218857-feColorMatrix2" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix2-out"/>
       <feMerge>
         <feMergeNode in="feGaussianBlur3-out"/>
         <feMergeNode in="feGaussianBlur4-out"/>
@@ -27,7 +27,7 @@
         <feMergeNode in="feColorMatrix2-out"/>
       </feMerge>
     </filter>
-    <linearGradient id="sa602d7-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s218857-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="0.05" stop-color="#f5fcfe"/>
       <stop offset="0.1" stop-color="#eaf9fc"/>
@@ -50,22 +50,22 @@
       <stop offset="0.95" stop-color="#005097"/>
       <stop offset="1" stop-color="#023e8a"/>
     </linearGradient>
-    <filter id="sa602d7-filter3" x="-8.595" y="9.085" width="28.752" height="30.822" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sa602d7-feGaussianBlur5" in="SourceAlpha" stdDeviation="0.86" result="feGaussianBlur5-out"/>
-      <feFlood id="sa602d7-feFlood3" flood-color="#bde0fe" flood-opacity="1" result="feFlood3-out"/>
-      <feComposite id="sa602d7-feComposite3" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite3-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur6" in="SourceAlpha" stdDeviation="0.516" result="feGaussianBlur6-out"/>
-      <feSpecularLighting id="sa602d7-feSpecularLighting1" in="feGaussianBlur6-out" surfaceScale="0.516" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
+    <filter id="s218857-filter3" x="-8.595" y="9.085" width="28.752" height="30.822" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s218857-feGaussianBlur5" in="SourceAlpha" stdDeviation="0.86" result="feGaussianBlur5-out"/>
+      <feFlood id="s218857-feFlood3" flood-color="#bde0fe" flood-opacity="1" result="feFlood3-out"/>
+      <feComposite id="s218857-feComposite3" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite3-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur6" in="SourceAlpha" stdDeviation="0.516" result="feGaussianBlur6-out"/>
+      <feSpecularLighting id="s218857-feSpecularLighting1" in="feGaussianBlur6-out" surfaceScale="0.516" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
         <feDistantLight azimuth="150" elevation="35"/>
       </feSpecularLighting>
-      <feComposite id="sa602d7-feComposite4" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite4-out"/>
-      <feComposite id="sa602d7-feComposite5" in="SourceGraphic" in2="feComposite4-out" operator="arithmetic" k2="1" k3="1" result="feComposite5-out"/>
+      <feComposite id="s218857-feComposite4" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite4-out"/>
+      <feComposite id="s218857-feComposite5" in="SourceGraphic" in2="feComposite4-out" operator="arithmetic" k2="1" k3="1" result="feComposite5-out"/>
       <feMerge>
         <feMergeNode in="feComposite3-out"/>
         <feMergeNode in="feComposite5-out"/>
       </feMerge>
     </filter>
-    <linearGradient id="sa602d7-linearGradient2" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s218857-linearGradient2" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="0.05" stop-color="#f5fcfe"/>
       <stop offset="0.1" stop-color="#eaf9fc"/>
@@ -88,16 +88,16 @@
       <stop offset="0.95" stop-color="#005097"/>
       <stop offset="1" stop-color="#023e8a"/>
     </linearGradient>
-    <filter id="sa602d7-filter4" x="34.369" y="13.939" width="26.833" height="23.669" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sa602d7-feGaussianBlur7" in="SourceAlpha" stdDeviation="0.66" result="feGaussianBlur7-out"/>
-      <feFlood id="sa602d7-feFlood4" flood-color="#bde0fe" flood-opacity="1" result="feFlood4-out"/>
-      <feComposite id="sa602d7-feComposite6" in="feFlood4-out" in2="feGaussianBlur7-out" operator="in" result="feComposite6-out"/>
-      <feGaussianBlur id="sa602d7-feGaussianBlur8" in="SourceAlpha" stdDeviation="0.396" result="feGaussianBlur8-out"/>
-      <feSpecularLighting id="sa602d7-feSpecularLighting2" in="feGaussianBlur8-out" surfaceScale="0.396" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting2-out">
+    <filter id="s218857-filter4" x="34.369" y="13.939" width="26.833" height="23.669" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s218857-feGaussianBlur7" in="SourceAlpha" stdDeviation="0.66" result="feGaussianBlur7-out"/>
+      <feFlood id="s218857-feFlood4" flood-color="#bde0fe" flood-opacity="1" result="feFlood4-out"/>
+      <feComposite id="s218857-feComposite6" in="feFlood4-out" in2="feGaussianBlur7-out" operator="in" result="feComposite6-out"/>
+      <feGaussianBlur id="s218857-feGaussianBlur8" in="SourceAlpha" stdDeviation="0.396" result="feGaussianBlur8-out"/>
+      <feSpecularLighting id="s218857-feSpecularLighting2" in="feGaussianBlur8-out" surfaceScale="0.396" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting2-out">
         <feDistantLight azimuth="150" elevation="35"/>
       </feSpecularLighting>
-      <feComposite id="sa602d7-feComposite7" in="feSpecularLighting2-out" in2="SourceAlpha" operator="in" result="feComposite7-out"/>
-      <feComposite id="sa602d7-feComposite8" in="SourceGraphic" in2="feComposite7-out" operator="arithmetic" k2="1" k3="1" result="feComposite8-out"/>
+      <feComposite id="s218857-feComposite7" in="feSpecularLighting2-out" in2="SourceAlpha" operator="in" result="feComposite7-out"/>
+      <feComposite id="s218857-feComposite8" in="SourceGraphic" in2="feComposite7-out" operator="arithmetic" k2="1" k3="1" result="feComposite8-out"/>
       <feMerge>
         <feMergeNode in="feComposite6-out"/>
         <feMergeNode in="feComposite8-out"/>
@@ -105,6 +105,6 @@
     </filter>
   </defs>
   <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
-  <text x="0" y="30" fill="url(#sa602d7-linearGradient2) #79c1dd" stroke="#fbbf24" stroke-width="0.264" class="sa602d7-filtered-1"><tspan visibility="hidden"><tspan visibility="hidden">H</tspan></tspan><tspan visibility="hidden">ello </tspan>w<tspan visibility="hidden">orld</tspan></text>
-  <text x="0" y="30" fill="url(#sa602d7-linearGradient1) #79c1dd" stroke="#fbbf24" stroke-width="0.344" class="sa602d7-filtered-2">H<tspan visibility="hidden">ello world</tspan></text>
+  <text x="0" y="30" fill="url(#s218857-linearGradient2) #79c1dd" stroke="#fbbf24" stroke-width="0.264" class="s218857-filtered-1"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text x="0" y="30" fill="url(#s218857-linearGradient1) #79c1dd" stroke="#fbbf24" stroke-width="0.344" class="s218857-filtered-2">H<tspan visibility="hidden">ello world</tspan></text>
 </svg>

@@ -428,6 +428,18 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_font_of</span><span class="p">(</span><span class="n">typeface</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A skia font of *typeface*.</span>
+
+<span class="sd">    skia-python cannot hand a typeface that the font manager shares (and that an earlier call returned as a plain</span>
+<span class="sd">    reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="Face">
 <a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.ops.Face">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -593,7 +605,7 @@
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">units</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">typeface</span><span class="o">.</span><span class="n">getUnitsPerEm</span><span class="p">()</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typeface</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="o">.</span><span class="n">getMetrics</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">_font_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typeface</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="o">.</span><span class="n">getMetrics</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">FaceMetrics</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="n">found</span><span class="o">.</span><span class="n">fAscent</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fDescent</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fXHeight</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fCapHeight</span><span class="p">)))</span></div>
 
 
