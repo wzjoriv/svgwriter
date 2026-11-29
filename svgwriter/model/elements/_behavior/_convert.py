@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 
     from ....types import ColorLike
     from ...pathdata.data import BBox
+    from ..filters import Filter
     from ..paint import ClipPath
     from ..shapes import Path
     from ..structure import Group, Image
@@ -27,7 +28,7 @@ E = TypeVar("E", bound="Convertible")
 
 
 class Convertible(Transformable):
-    """Conversions (``to_path``, ``to_group``, ``rasterize``) and ``clip``.
+    """Conversions (``to_path``, ``to_group``, ``rasterize``), ``filtered`` and ``clip``.
 
     Every conversion returns a new element or array and leaves this one
     unchanged. A conversion that cannot be done raises ``TypeError`` naming
@@ -135,6 +136,35 @@ class Convertible(Transformable):
         ((20, 20), (5.0, 5.0, 10.0))
         """
         return _to_image(self, scale, padding, background)
+
+    def filtered(self: E, filter: Filter | str) -> E:
+        """A copy of this element drawn through *filter*; ``el.filter = f`` sets it in place instead.
+
+        Parameters
+        ----------
+        filter : Filter or str
+            The filter, or a ``url(#id)`` reference to one.
+
+        Returns
+        -------
+        Convertible
+            A new element; this one keeps its own filter.
+
+        See Also
+        --------
+        svgwriter.Filter : Filters and the operators that combine them.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 40, 20, fill="gold")
+        >>> soft = card.filtered(svg.filters.blur(2))
+        >>> soft.get("filter").element.tag, card.get("filter")
+        ('filter', None)
+        """
+        copy = self.clone()
+        copy.set("filter", filter)
+        return copy
 
     def clip(self: E, *shapes: Element, units: str | None = None) -> E:
         """Clip to the union of *shapes* (or a ``ClipPath``) and return ``self``.

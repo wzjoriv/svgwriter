@@ -13,6 +13,7 @@ from .._behavior import (
     PresentationAttributes,
 )
 from ..core import Category, Child, Element
+from ._operators import FilterOperators
 
 __all__ = ["FilterInput", "FilterPrimitive", "SingleInput", "StandardInput", "TwoInputs", "remember_source", "resolve_input"]
 
@@ -67,7 +68,7 @@ def resolve_input(value: FilterInput | None) -> StandardInput | str | None:
     return value
 
 
-class FilterPrimitive(Positioned, PresentationAttributes, CoreAttributes, category=Category.FILTER_PRIMITIVE):
+class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreAttributes, category=Category.FILTER_PRIMITIVE):
     """Base of every ``fe*`` element: sub-region and ``result`` name.
 
     Parameters
