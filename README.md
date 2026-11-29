@@ -83,7 +83,7 @@ copy with matrix `M` applied. Baking is explicit: `el.to_path()` folds the trans
 
 ## Examples
 
-[`examples/`](https://github.com/wzjoriv/svgwriter/tree/main/examples) is a 27-step learning path, from a first drawing to paths, paint, formats, animation, themes, PowerPoint, widgets and fonts; each step is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see its [README](https://github.com/wzjoriv/svgwriter/blob/main/examples/README.md)).
+[`examples/`](https://github.com/wzjoriv/svgwriter/tree/main/examples) is a 28-step learning path, from a first drawing to paths, paint, formats, animation, themes, PowerPoint, widgets and fonts; each step is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see its [README](https://github.com/wzjoriv/svgwriter/blob/main/examples/README.md)).
 
 | | | | |
 |:---:|:---:|:---:|:---:|

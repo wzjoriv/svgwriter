@@ -63,6 +63,7 @@ GALLERY = {
     "filter_catalogue": Picture("24_presets", "24_filters.svg"),
     "filter_gallery": Picture("24_presets", "24_filter_gallery.svg"),
     "marker_catalogue": Picture("24_presets", "24_markers.svg", background="white"),
+    "photo_poster": Picture("28_photos", "28_poster.svg"),
 }
 
 
@@ -130,7 +131,7 @@ def example_script(name: str) -> Path:
 
 
 def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
-    """Run each gallery example into a temporary folder and write its picture to *out*.
+    """Run each gallery example in a temporary copy of its folder and write its picture to *out*.
 
     Parameters
     ----------
@@ -155,11 +156,13 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
             if picture.scenes:
                 written.append(_scenes_gif(picture, out / f"{name}.gif"))
                 continue
+            folder = Path(work) / picture.example
             if picture.example not in ran:
                 script = example_script(picture.example)
-                subprocess.run([sys.executable, str(script)], cwd=work, env=env, check=True, capture_output=True)
+                shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
+                subprocess.run([sys.executable, script.name], cwd=folder, env=env, check=True, capture_output=True)
                 ran.add(picture.example)
-            source = Path(work) / picture.file
+            source = folder / picture.file
             if source.suffix == ".gif":
                 target = out / f"{name}.gif"
                 shutil.copyfile(source, target)
