@@ -77,6 +77,22 @@ doc.rect(0, 0, 200, 100, fill=fade)          # fade is now in doc.defs, with an 
 doc.defs += svg.Symbol(id="spare")           # or add definitions explicitly
 ```
 
+## Sharing between documents
+
+Definitions are shared live: one gradient, filter, pattern or marker can fill shapes in several
+documents, and each document writes its current state, under ids numbered within that document.
+Drawn elements live in one place: adding a shape that is already in another document raises
+`svg.errors.OtherDocumentError`, so add a `clone()` instead.
+
+```python
+light, dark = svg.Document(100, 50), svg.Document(100, 50)
+sky = svg.LinearGradient.horizontal("skyblue", "navy")
+badge = light.rect(0, 0, 100, 50, fill=sky)
+dark.rect(0, 0, 100, 50, fill=sky)
+sky[0].set("stop-color", "white")           # both documents show the new colour
+dark.add(badge.clone())                     # dark.add(badge) would raise
+```
+
 ## Auto-size
 
 A document created without a size takes it from its content whenever it is written, rendered or

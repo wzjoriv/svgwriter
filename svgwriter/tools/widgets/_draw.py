@@ -78,4 +78,6 @@ def morph(target: Element, source: Element, *, attributes: bool = True) -> None:
     for child in list(old):
         target.remove(child)
     for child in new:
+        if not isinstance(child, str):
+            source.remove(child)  # moves out of the throwaway drawing, so it can join target's document
         target.append(child)
