@@ -18,31 +18,19 @@ and more.
 `pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit), then draw a pine forest at dusk:
 
 ```python
-import random
 import svgwriter as svg
 
-doc = svg.Document(160, 60)
-doc.rect(0, 0, 160, 60, fill=svg.LinearGradient.vertical("#16224f", "#7a5c9e", "#f6b39a"))   # dusk sky
-rng = random.Random(7)                                                              # the same stars every run
-for _ in range(9):
-    doc.circle(rng.uniform(4, 120), rng.uniform(3, 22), 0.35, fill=(1, 1, 1, rng.uniform(0.3, 0.7)))
-doc.circle(142, 13, 5, fill="#fff4cc", filter=svg.filters.glow())                   # a glowing moon
-for x, h, shade, mist in [(8, 24, "#5b4b86", 1), (74, 28, "#5b4b86", 1), (128, 26, "#5b4b86", 1),   # far, hazy
-                          (42, 34, "#2c4f63", 0.5), (96, 32, "#2c4f63", 0.5), (150, 30, "#2c4f63", 0.5),
-                          (18, 40, "#0f2d33", 0), (64, 44, "#0f2d33", 0), (116, 36, "#0f2d33", 0)]:  # near, sharp
-    pine = svg.Group(fill=shade, filter=svg.filters.blur(mist) if mist else None)
-    pine += svg.rect(x - 0.8, 53, 1.6, 7)                                           # trunk
-    for k in range(4):                                                              # four tiers, widest at the bottom
-        w, top = h * 0.28 * (0.34 + 0.22 * k), 58 - h * (1 - 0.2 * k)
-        pine += svg.polygon([(x - w, top + h * 0.34), (x + w, top + h * 0.34), (x, top)])
-    doc += pine
-doc.ellipse(80, 66, 100, 11, fill="#0a2024")                                        # the hill in front
-doc.ellipse(80, 56, 60, 1.3, fill=(1, 1, 1, 0.1), filter=svg.filters.blur(1.5))     # a soft highlight on it
-doc.save("forest.svg")                                                              # also .png .pdf .pptx ...
-doc.save("forest.png", scale=2)
+doc = svg.Document()                                    # sized to its content when saved or shown
+doc.rect(0, 0, 160, 60, rx=12, fill=svg.LinearGradient.horizontal("gold", "tomato"))
+doc.circle(30, 30, 18, fill=(1, 1, 1, 0.8))             # colors: names, CSS, or 0-1 tuples (alpha too)
+doc += svg.paths.star(0, 0, 10, points=5, fill="navy").place(30, 30).rotate(15)
+title = doc.text("svgwriter", x=104, y=35, font_size=15.3, text_anchor="middle")
+title[3:].fill = "navy"                                  # style a character range
+
+doc.save("badge.svg")                                    # also .png .pdf .pptx .tex ...
 ```
 
-<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/readme.png" alt="A pine forest at dusk, drawn by the code above" width="320">
+<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/readme.png" alt="The badge drawn by the code above" width="320">
 
 ## Geometry in one minute
 
@@ -97,13 +85,9 @@ copy with matrix `M` applied. Baking is explicit: `el.to_path()` folds the trans
 
 [`examples/`](https://github.com/wzjoriv/svgwriter/tree/main/examples) is a 27-step learning path, from a first drawing to paths, paint, formats, animation, themes, PowerPoint, widgets and fonts; each step is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see its [README](https://github.com/wzjoriv/svgwriter/blob/main/examples/README.md)).
 
-[![One drawing in every built-in theme](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/themes.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/18_themes/themes.ipynb)
-
-[One drawing in every built-in theme](https://github.com/wzjoriv/svgwriter/blob/main/examples/18_themes/themes.ipynb)
-
 | | | | |
 |:---:|:---:|:---:|:---:|
-| [![Shapes, gradients, text](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/basic_shapes.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/01_first_drawing/first_drawing.ipynb)<br>[Shapes, gradients, text](https://github.com/wzjoriv/svgwriter/blob/main/examples/01_first_drawing/first_drawing.ipynb) | [![Transforms](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/transforms.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/02_transforms/transforms.ipynb)<br>[Transforms](https://github.com/wzjoriv/svgwriter/blob/main/examples/02_transforms/transforms.ipynb) | [![Alignment](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/alignment.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/03_alignment/alignment.ipynb)<br>[Alignment](https://github.com/wzjoriv/svgwriter/blob/main/examples/03_alignment/alignment.ipynb) | [![Paths and markers](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/paths_and_markers.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/04_paths/paths.ipynb)<br>[Paths and markers](https://github.com/wzjoriv/svgwriter/blob/main/examples/04_paths/paths.ipynb) |
+| [![Shapes, gradients, text](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/basic_shapes.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/01_first_drawing/first_drawing.ipynb)<br>[Shapes, gradients, text](https://github.com/wzjoriv/svgwriter/blob/main/examples/01_first_drawing/first_drawing.ipynb) | [![Transforms](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/transforms.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/02_transforms/transforms.ipynb)<br>[Transforms](https://github.com/wzjoriv/svgwriter/blob/main/examples/02_transforms/transforms.ipynb) | [![Every built-in theme](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/themes.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/18_themes/themes.ipynb)<br>[Every built-in theme](https://github.com/wzjoriv/svgwriter/blob/main/examples/18_themes/themes.ipynb) | [![Paths and markers](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/paths_and_markers.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/04_paths/paths.ipynb)<br>[Paths and markers](https://github.com/wzjoriv/svgwriter/blob/main/examples/04_paths/paths.ipynb) |
 | [![Boolean operations](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/boolean_ops.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/05_booleans/booleans.ipynb)<br>[Boolean operations](https://github.com/wzjoriv/svgwriter/blob/main/examples/05_booleans/booleans.ipynb) | [![Typography](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/typography.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/07_typography/typography.ipynb)<br>[Typography](https://github.com/wzjoriv/svgwriter/blob/main/examples/07_typography/typography.ipynb) | [![Fonts and icon fonts](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/fonts.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/26_fonts/fonts.ipynb)<br>[Fonts and icon fonts](https://github.com/wzjoriv/svgwriter/blob/main/examples/26_fonts/fonts.ipynb) | [![Gradients, patterns, masks, clips](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/paint.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/08_paint/paint.ipynb)<br>[Gradients, patterns, masks, clips](https://github.com/wzjoriv/svgwriter/blob/main/examples/08_paint/paint.ipynb) |
 | [![All 43 filters](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/filter_gallery.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/24_presets/presets.ipynb)<br>[All 43 filters](https://github.com/wzjoriv/svgwriter/blob/main/examples/24_presets/presets.ipynb) | [![Effects that keep text as text](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/effect_looks.gif)](https://github.com/wzjoriv/svgwriter/blob/main/examples/25_effects/effects.ipynb)<br>[Effects that keep text as text](https://github.com/wzjoriv/svgwriter/blob/main/examples/25_effects/effects.ipynb) | [![Animation presets](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/animation.gif)](https://github.com/wzjoriv/svgwriter/blob/main/examples/15_animation/animation.ipynb)<br>[Animation presets](https://github.com/wzjoriv/svgwriter/blob/main/examples/15_animation/animation.ipynb) | [![Scenes](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/scenes.gif)](https://github.com/wzjoriv/svgwriter/blob/main/examples/16_scenes/scenes.ipynb)<br>[Scenes](https://github.com/wzjoriv/svgwriter/blob/main/examples/16_scenes/scenes.ipynb) |
 | [![Layout that resizes itself](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/layout.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/22_layout/layout.ipynb)<br>[Layout that resizes itself](https://github.com/wzjoriv/svgwriter/blob/main/examples/22_layout/layout.ipynb) | [![LaTeX math](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/math.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/13_math_and_diagrams/math_and_diagrams.ipynb)<br>[LaTeX math](https://github.com/wzjoriv/svgwriter/blob/main/examples/13_math_and_diagrams/math_and_diagrams.ipynb) | [![PowerPoint with an editable equation](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/powerpoint.png)](https://github.com/wzjoriv/svgwriter/blob/main/examples/21_powerpoint/powerpoint.ipynb)<br>[PowerPoint with an editable equation](https://github.com/wzjoriv/svgwriter/blob/main/examples/21_powerpoint/powerpoint.ipynb) | [![Live widgets and sweeps](https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/examples/widgets.gif)](https://github.com/wzjoriv/svgwriter/blob/main/examples/23_widgets/widgets.ipynb)<br>[Live widgets and sweeps](https://github.com/wzjoriv/svgwriter/blob/main/examples/23_widgets/widgets.ipynb) |
