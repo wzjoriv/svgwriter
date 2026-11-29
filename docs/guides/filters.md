@@ -133,6 +133,25 @@ pictured.rect(170, 10, 60, 40, fill="gold", filter=(backdrop + dot) >> svg.filte
 Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 `<defs>`: PNG/PDF export and Chromium draw it, Firefox does not.
 
+## Filters and effects
+
+A filter is a building block: one `<filter>`, set as `el.filter`. An effect is a look that may combine
+several things at once, such as a gradient or pattern fill, a stroke, a filter built from filter presets and an
+animation, applied with `el.effect.<name>()`. Every filter also works as an effect of the same name that
+just sets it, so the two lines below make the same picture:
+
+```python
+building = svg.Document(200, 60)
+building.circle(40, 30, 20, fill="#0ea5e9").effect.glow(4)              # filter as an effect
+building.circle(110, 30, 20, fill="#0ea5e9", filter=svg.filters.glow(4))  # the same filter, set directly
+building.circle(170, 30, 20, fill="#0ea5e9").effect.sticker()            # an effect: stroke + shadow + lift
+```
+
+This holds for plugin filters and ones you register later with `@svg.preset.filter`. Where an effect and a
+filter share a name, the effect builds on the filter and wins in `el.effect`: `el.effect.neon()` paints a
+tube, adds the `neon` filter sized to the element and flickers, while `svg.filters.neon()` is only the glow.
+The effects are in the [Presets guide](presets.md#effects).
+
 ## Ready-made filters
 
 `svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
@@ -150,6 +169,7 @@ text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/examples
 | Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
 | Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
 | Shadows and edges | `drop_shadow`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
+| Motion | `glitch` (animated, `animate=False` keeps it still) |
 
 The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
 values: `grayscale`, `sepia` and `invert` a fraction where 1 is the full effect, `saturate`, `brightness`,

@@ -115,3 +115,140 @@ class TestAnyElement:
     def test_unknown_name_suggests(self) -> None:
         with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'neon'"):
             svg.rect(0, 0, 1, 1).effect("nein")
+
+
+def _filter_tags(element: svg.Element) -> list[str]:
+    return [child.tag for child in element.get("filter").element.iter()]
+
+
+class TestFiltersAsEffects:
+    @pytest.mark.parametrize("name", [name for name in svg.filters.__all__ if name not in svg.effects.__all__])
+    def test_every_filter_is_an_effect_setting_it(self, name: str) -> None:
+        by_effect = svg.Document(60, 40)
+        dot = by_effect.circle(20, 20, 10, fill="teal")
+        assert dot.effect(name) is dot and getattr(svg.circle(0, 0, 1).effect, name)().tag == "circle"
+        direct = svg.Document(60, 40)
+        direct.circle(20, 20, 10, fill="teal", filter=getattr(svg.filters, name)())
+        assert by_effect.to_string() == direct.to_string()
+
+    def test_options_reach_the_filter(self) -> None:
+        dot = svg.circle(20, 20, 10).effect.glow(5, color="gold")
+        tags = [(child.tag, child.get("stdDeviation"), child.get("flood-color")) for child in dot.get("filter").element]
+        assert tags == [(child.tag, child.get("stdDeviation"), child.get("flood-color"))
+                        for child in svg.filters.glow(5, color="gold")]
+
+    def test_listed_with_signatures(self) -> None:
+        import inspect
+
+        accessor = svg.circle(0, 0, 1).effect
+        assert {"glow", "glitch", "blur"} <= set(dir(accessor)) & set(svg.preset.effect.list()) & set(dir(svg.effects))
+        assert list(inspect.signature(accessor.glow).parameters)[:2] == ["radius", "color"]
+        assert "glow" in repr(accessor)
+
+    def test_on_a_range_of_text(self) -> None:
+        _, line = _line()
+        layer = line[9:13].effect.blur(1)
+        assert layer is not line and _filter_tags(layer)[1] == "feGaussianBlur"
+
+    def test_filters_registered_later_answer(self) -> None:
+        @svg.preset.filter
+        def haze(amount: float = 2.0) -> svg.Filter:
+            return svg.Filter(svg.FeGaussianBlur(amount))
+
+        try:
+            dot = svg.circle(5, 5, 4).effect("haze", 3)
+            assert dot.get("filter").element.children[0].get("stdDeviation") == 3
+            assert "haze" in dir(dot.effect) and svg.effects.haze(svg.rect(0, 0, 2, 2)).tag == "rect"
+
+            @svg.preset.filter(name="haze", replace=True)
+            def thicker(amount: float = 2.0) -> svg.Filter:
+                return svg.Filter(svg.FeMorphology("dilate", amount))
+
+            assert svg.circle(5, 5, 4).effect.haze().get("filter").element.children[0].tag == "feMorphology"
+        finally:
+            svg.preset.filter.unregister("haze")
+        with pytest.raises(AttributeError):
+            svg.circle(5, 5, 4).effect.haze  # noqa: B018
+
+    def test_an_effect_wins_over_a_filter_of_its_name(self) -> None:
+        @svg.preset.effect(name="blur")
+        def tinted_blur(element: svg.Element) -> None:
+            element.fill = "red"
+            element.filter = svg.filters.blur(1)
+
+        try:
+            dot = svg.circle(5, 5, 4).effect.blur()
+            assert dot.get("fill") == "red"
+        finally:
+            svg.preset.effect.unregister("blur")
+        assert svg.circle(5, 5, 4).effect.blur().get("fill") is None
+
+
+class TestNeonBuildsOnTheFilter:
+    def test_effect_includes_the_filter_and_adds_paint_and_flicker(self) -> None:
+        dot = svg.circle(0, 0, 16).effect.neon(color="deeppink")
+        effect_tags = [child.tag for child in dot.get("filter").element]
+        filter_tags = [child.tag for child in svg.filters.neon("deeppink")]
+        assert effect_tags == filter_tags
+        assert dot.stroke.hex == "#ff1493" and dot.find(svg.Animate).get("attributeName") == "opacity"
+
+    def test_follows_a_replaced_neon_filter(self) -> None:
+        @svg.preset.filter(name="neon", replace=True)
+        def plain(color: object = None, *, blur: float = 1, **kwargs: object) -> svg.Filter:
+            return svg.Filter(svg.FeGaussianBlur(blur), **kwargs)
+
+        try:
+            dot = svg.circle(0, 0, 16).effect.neon(animate=False)
+            assert [child.tag for child in dot.get("filter").element] == ["feGaussianBlur"]
+        finally:
+            svg.preset.filter.unregister("neon")
+
+
+LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")
+
+
+class TestCombinedLooks:
+    def test_glass(self) -> None:
+        card = svg.rect(0, 0, 120, 80, rx=10).effect.glass(tint="white")
+        assert card.fill.element.tag == "linearGradient" and card.stroke is not None
+        assert "feOffset" in _filter_tags(card) and card.fill.element.find(svg.Animate) is not None
+
+    def test_embossed(self) -> None:
+        badge = svg.circle(40, 40, 30).effect.embossed(base="gold")
+        tags = _filter_tags(badge)
+        assert badge.fill.element.tag == "linearGradient"
+        assert {"feSpecularLighting", "feTurbulence", "feDistantLight", "animate"} <= set(tags)
+
+    def test_sticker(self) -> None:
+        label = svg.text("NEW", x=0, y=30, font_size=30).effect.sticker(color="tomato")
+        assert label.get("paint-order") == "stroke" and label.fill.hex == "#ff6347"
+        assert label.stroke.hex == "#ffffff" and "feOffset" in _filter_tags(label)
+
+    def test_sticker_keeps_its_fill(self) -> None:
+        assert svg.rect(0, 0, 10, 10, fill="navy").effect.sticker().fill.hex == "#000080"
+
+    def test_retro_print(self) -> None:
+        poster = svg.rect(0, 0, 80, 40).effect.retro_print(ink="crimson", seed=2)
+        assert poster.fill.element.tag == "pattern"
+        turbulence = poster.get("filter").element.find(svg.FeTurbulence)
+        assert turbulence.get("seed") == 2 and turbulence.find(svg.Animate).get("values") == "2;3;4;5"
+
+    def test_spotlight_sweeps(self) -> None:
+        stage = svg.rect(0, 0, 80, 40).effect.spotlight()
+        lamp = stage.get("filter").element.find(svg.FeSpotLight)
+        assert {child.get("attributeName") for child in lamp.children} == {"x", "pointsAtX"}
+
+    def test_colors_follow_the_theme(self) -> None:
+        with svg.themes.get("dark"):
+            accent = svg.Theme.current().palette.primary
+            poster = svg.rect(0, 0, 80, 40).effect.retro_print()
+        assert poster.stroke.hex == accent.hex != svg.Theme.current().palette.primary.hex
+
+    @pytest.mark.parametrize("name", LOOKS)
+    def test_renders_and_moves(self, name: str) -> None:
+        doc = svg.Document(160, 100)
+        doc.rect(0, 0, 160, 100, fill="#7c3aed")
+        doc.rect(20, 15, 120, 70, rx=10, fill="#0ea5e9").effect(name)
+        doc.text("Hi", x=60, y=60, font_size=24).effect(name)
+        first, later = (svg.Document.from_string(doc.at(time).to_string()).rasterize() for time in (0, 1.0))
+        assert first.shape == (100, 160, 4) and (first != later).any()

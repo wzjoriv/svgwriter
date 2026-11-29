@@ -18,6 +18,7 @@ from ..._internal._typing import P
 if TYPE_CHECKING:
     from ..._internal._registry import Registry
     from ...library import effects as _effects
+    from ...library import filters as _filters
     from ...library import interactions as _interactions
     from ...library import path_effects as _path_effects
     from .shapes import Path  # noqa: F401 (named in a base class below)
@@ -33,6 +34,16 @@ class _Preset(Generic[P]):
     """Type-checking stand-in for one registered preset: the function's signature without its first parameter."""
 
     def __init__(self, function: Callable[Concatenate[Any, P], object]) -> None:
+        self.function = function
+
+    def __get__(self, accessor: PresetAccessor[R], owner: type | None = None) -> Callable[P, R]:
+        raise NotImplementedError  # pragma: no cover
+
+
+class _FilterPreset(Generic[P]):
+    """Type-checking stand-in for a filter preset reached as an effect: the filter's own signature."""
+
+    def __init__(self, function: Callable[P, object]) -> None:
         self.function = function
 
     def __get__(self, accessor: PresetAccessor[R], owner: type | None = None) -> Callable[P, R]:
@@ -125,7 +136,7 @@ class PresetAccessor(Generic[R_co]):
 
 
 class _EffectNames(PresetAccessor[R_co]):
-    """The built-in effects, typed for editors."""
+    """The built-in effects, and the built-in filters reached as effects, typed for editors."""
 
     __slots__ = ()
     registry = EFFECTS
@@ -139,13 +150,56 @@ class _EffectNames(PresetAccessor[R_co]):
         smoke = _Preset(_effects.smoke)
         snow = _Preset(_effects.snow)
         wind = _Preset(_effects.wind)
+        bevel = _FilterPreset(_filters.bevel)
+        blur = _FilterPreset(_filters.blur)
+        brightness = _FilterPreset(_filters.brightness)
+        chromatic_aberration = _FilterPreset(_filters.chromatic_aberration)
+        contrast = _FilterPreset(_filters.contrast)
+        cool = _FilterPreset(_filters.cool)
+        dilate = _FilterPreset(_filters.dilate)
+        displace = _FilterPreset(_filters.displace)
+        drop_shadow = _FilterPreset(_filters.drop_shadow)
+        duotone = _FilterPreset(_filters.duotone)
+        emboss = _FilterPreset(_filters.emboss)
+        erode = _FilterPreset(_filters.erode)
+        faded = _FilterPreset(_filters.faded)
+        frosted = _FilterPreset(_filters.frosted)
+        glow = _FilterPreset(_filters.glow)
+        goo = _FilterPreset(_filters.goo)
+        grain = _FilterPreset(_filters.grain)
+        grayscale = _FilterPreset(_filters.grayscale)
+        hue_rotate = _FilterPreset(_filters.hue_rotate)
+        inner_shadow = _FilterPreset(_filters.inner_shadow)
+        invert = _FilterPreset(_filters.invert)
+        long_shadow = _FilterPreset(_filters.long_shadow)
+        mosaic = _FilterPreset(_filters.mosaic)
+        noir = _FilterPreset(_filters.noir)
+        noise = _FilterPreset(_filters.noise)
+        opacity = _FilterPreset(_filters.opacity)
+        outline = _FilterPreset(_filters.outline)
+        point_light = _FilterPreset(_filters.point_light)
+        posterize = _FilterPreset(_filters.posterize)
+        relief = _FilterPreset(_filters.relief)
+        ripple = _FilterPreset(_filters.ripple)
+        saturate = _FilterPreset(_filters.saturate)
+        sepia = _FilterPreset(_filters.sepia)
+        sharpen = _FilterPreset(_filters.sharpen)
+        sketch = _FilterPreset(_filters.sketch)
+        solarize = _FilterPreset(_filters.solarize)
+        spot_light = _FilterPreset(_filters.spot_light)
+        threshold = _FilterPreset(_filters.threshold)
+        vignette = _FilterPreset(_filters.vignette)
+        warm = _FilterPreset(_filters.warm)
+        watercolor = _FilterPreset(_filters.watercolor)
+        wave = _FilterPreset(_filters.wave)
 
 
 class Effects(_EffectNames[R_co]):
     """``element.effect``: paint, a filter and a small animation sized to the element; each returns the element.
 
     ``el.effect.neon(color="deeppink")`` and ``el.effect("neon", color="deeppink")`` are the same call. Effects
-    registered with :data:`svgwriter.preset.effect` appear here too.
+    registered with :data:`svgwriter.preset.effect` appear here too, and so does every filter preset:
+    ``el.effect.glow(4)`` sets ``el.filter = svg.filters.glow(4)`` (an effect of the same name wins).
 
     Parameters
     ----------

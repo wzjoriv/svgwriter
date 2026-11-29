@@ -27,7 +27,7 @@ from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _su
 
 if TYPE_CHECKING:
     from ._css import brightness, contrast, grayscale, hue_rotate, invert, opacity, saturate, sepia
-    from ._distortions import dilate, displace, erode, ripple, wave
+    from ._distortions import dilate, displace, erode, glitch, ripple, wave
     from ._edges import emboss, goo, outline
     from ._lights import point_light, spot_light
     from ._looks import mosaic, noise, posterize, sharpen, solarize, threshold, vignette
@@ -50,6 +50,7 @@ __all__ = [
     "erode",
     "faded",
     "frosted",
+    "glitch",
     "glow",
     "goo",
     "grain",

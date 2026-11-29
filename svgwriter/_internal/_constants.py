@@ -157,6 +157,7 @@ __all__ = [
     "SUGGESTIONS",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
+    "FILTER_LIBRARY",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "SHAKE_DISTANCE",
@@ -405,6 +406,7 @@ FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
 ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
+FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 
 PAGE_LENGTH_DIGITS: Final = 9

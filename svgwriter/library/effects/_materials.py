@@ -1,11 +1,12 @@
 """
-Effects of materials and motion: metal, wind, neon and glitch.
+Effects of materials and motion: metal, wind and neon.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..._internal._presets import FILTERS
 from ...model.color.color import as_color
 from ...model.elements import (
     ColorMatrixType,
@@ -24,18 +25,15 @@ from ...model.theme import Theme
 from ..gradients import blend, metallic
 from ..preset import effect
 from ._constants import (
-    GLITCH_COLORS,
-    GLITCH_DURATION,
-    GLITCH_SHIFTS,
     METAL_DURATION,
     METAL_EDGE,
     METAL_LIGHT,
     METAL_ROUNDING,
     METAL_SHADOW,
     METAL_SWEEP,
+    NEON_BLUR,
     NEON_DURATION,
     NEON_FLICKER,
-    NEON_GLOWS,
     NEON_STROKE,
     NEON_TUBE,
     WIND_COLORS,
@@ -48,7 +46,7 @@ from ._parts import fit, loop, tinted
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["glitch", "metal", "neon", "wind"]
+__all__ = ["metal", "neon", "wind"]
 
 
 @effect
@@ -123,7 +121,9 @@ def wind(element: Element, *, animate: bool = True) -> None:
 
 @effect
 def neon(element: Element, *, color: ColorLike | None = None, animate: bool = True) -> None:
-    """A neon tube: a pale core in *color*'s tint, layered glows of *color*, and the odd flicker.
+    """A neon tube: the ``neon`` filter in *color*, on a pale core with a colored rim, and the odd flicker.
+
+    Builds on :func:`svgwriter.filters.neon` (sized to the element), adding the tube's paint and the flicker.
 
     Parameters
     ----------
@@ -139,51 +139,15 @@ def neon(element: Element, *, color: ColorLike | None = None, animate: bool = Tr
     >>> import svgwriter as svg
     >>> title = svg.text("Open", x=0, y=30, font_size=30)
     >>> sum(child.tag == "feGaussianBlur" for child in svg.effects.neon(title).get("filter").element)
-    3
+    2
+    >>> title.stroke.hex
+    '#fbbf24'
     """
     size = fit(element)
     tube = as_color(color if color is not None else Theme.current().palette.accent)
     element.fill = tube.mix("white", NEON_TUBE)
     element.stroke = tube
     element.stroke_width = size(NEON_STROKE)
-    primitives = []
-    glows = []
-    for radius in reversed(NEON_GLOWS):
-        halo = FeGaussianBlur(size(radius), in_=StandardInput.SOURCE_ALPHA)
-        flood, glow = tinted(tube, halo)
-        primitives += [halo, flood, glow]
-        glows.append(glow)
-    element.filter = size.filter(*primitives, FeMerge(*glows, StandardInput.SOURCE_GRAPHIC))
+    element.filter = FILTERS.get("neon")(tube, blur=size(NEON_BLUR), **size.area)
     if animate:
         loop(element, "opacity", NEON_FLICKER, NEON_DURATION, discrete=True)
-
-
-@effect
-def glitch(element: Element, *, animate: bool = True) -> None:
-    """A digital glitch: red and cyan copies of the outline jump apart and back.
-
-    Parameters
-    ----------
-    element : Element
-        The element, or a range of a text.
-    animate : bool, optional
-        Jitter the copies. Defaults to True.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> title = svg.text("Error", x=0, y=30, font_size=30)
-    >>> sum(child.tag == "feOffset" for child in svg.effects.glitch(title).get("filter").element)
-    2
-    """
-    size = fit(element)
-    primitives = []
-    copies = []
-    for color, sign in zip(GLITCH_COLORS, (1, -1), strict=True):
-        flood, copy = tinted(color, StandardInput.SOURCE_ALPHA)
-        shift = FeOffset(size(sign * GLITCH_SHIFTS[0]), 0, in_=copy)
-        if animate:
-            loop(shift, "dx", size.values(sign * value for value in GLITCH_SHIFTS), GLITCH_DURATION, discrete=True)
-        primitives += [flood, copy, shift]
-        copies.append(shift)
-    element.filter = size.filter(*primitives, FeMerge(*copies, StandardInput.SOURCE_GRAPHIC))

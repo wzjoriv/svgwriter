@@ -10,7 +10,7 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 | `svg.gradients` | `fill=svg.gradients.sunset()` | `<linearGradient>`, `<radialGradient>` or a `<pattern>` of blends |
 | `svg.filters` | `el.filter = svg.filters.glow(4)` | `<filter>` |
 | `svg.markers` | `marker_end=svg.markers.arrow()` | `<marker>` |
-| `svg.effects` | `shape.effect("neon")`, `text[4:9].effect("fire")` | paint, a filter and an animation on any element, text staying text |
+| `svg.effects` | `shape.effect("neon")`, `text[4:9].effect("fire")` | looks combining paint, a filter and an animation on any element, text staying text; every filter works here too |
 
 Every definition goes into the document's `<defs>` when an element refers to it; you never add it there
 yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
@@ -104,7 +104,7 @@ doc.save("sparks.gif")
 
 ![Smoke, metal, wind, fire and snow on one sentence](../_static/examples/effects.gif)
 
-`fire`, `ice`, `smoke`, `metal`, `wind`, `snow`, `neon` and `glitch` each set a gradient or color, a
+`fire`, `ice`, `smoke`, `metal`, `wind`, `snow` and `neon` each set a gradient or color, a
 filter and a small SMIL animation (`animate=False` leaves it still), on any element: a shape, group, image
 or text (`svg.circle(0, 0, 20).effect.neon()`, or `.effect("neon")` when the name is data). The glyphs of a text are never turned into outlines: the
 text stays selectable and searchable, and keeps its font. Effects size themselves to the element (a text to
@@ -115,6 +115,34 @@ On a whole text the effect styles it directly. On a range the characters move on
 placed just above it (`text[a:b].isolate()`): the copy hides every other character and the original
 hides the range, both with `visibility="hidden"` so every character keeps its place. Filters then reach
 exactly the range. The text has to be in a document or group first, so the copy has somewhere to go.
+
+### Filters and effects
+
+Filters are building blocks; effects are looks that may combine several things. Any filter works as an
+effect of the same name that just sets it (`el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`, and
+`el.effect.glitch()` is the animated `glitch` filter), including plugin filters and ones registered later.
+Where both exist (`neon`), the effect builds on the filter of that name, adds its paint and flicker, and wins.
+
+`glass`, `embossed`, `sticker`, `retro_print` and `spotlight` show what combining buys: each sets paint, a
+stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
+theme roles (`tint=`, `base=`, `ink=`, `color=` override them).
+
+```python
+looks = svg.Document(640, 120)
+looks.rect(0, 0, 640, 120, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
+for column, look in enumerate(["glass", "embossed", "sticker", "retro_print", "spotlight"]):
+    looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
+```
+
+![Glass, embossed metal, sticker, retro print and spotlight](../_static/examples/effect_looks.gif)
+
+| Effect | Combines |
+| --- | --- |
+| `glass` | a translucent gradient of the surface color, a bright rim, a soft `drop_shadow` and a gliding sheen |
+| `embossed` | a `metallic` gradient, `bevel >> grain` and a swinging light |
+| `sticker` | a thick border painted under the fill, a `drop_shadow` and a lift now and then |
+| `retro_print` | a halftone `dots` pattern on paper, `posterize >> grain` and flickering grain |
+| `spotlight` | a `spot_light` over a dark stage, sweeping across and back |
 
 ## Exporting
 

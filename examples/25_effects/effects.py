@@ -40,6 +40,24 @@ shapes.save("25_shapes.svg")
 shapes
 
 # %% [markdown]
+# Effects are looks that combine several things at once: `glass`, `embossed`, `sticker`, `retro_print` and
+# `spotlight` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
+# Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
+
+# %%
+LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")
+looks = svg.Document(760, 150)
+looks.rect(0, 0, 760, 150, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
+for column, look in enumerate(LOOKS):
+    x = 20 + column * 148
+    looks.rect(x, 20, 128, 84, rx=14, fill="#0ea5e9").effect(look)
+    looks.text(look.replace("_", " "), x=x + 64, y=134, font_size=17, font_weight="bold", fill="white",
+               text_anchor="middle").effect.drop_shadow(1, 1, blur=1)
+looks.save("25_looks.svg")
+looks.save("25_looks.gif")
+looks
+
+# %% [markdown]
 # `svg.filters.goo` melts shapes that come close: two drops stretch a bridge before they part.
 
 # %%
