@@ -472,3 +472,8 @@ def test_setters_return_the_element() -> None:
     box = svg.rect(0, 0, 1, 1, fill="red")
     assert box.set("stroke", "blue").update(opacity=0.5).as_role("box").inline_style() is box
     assert box.expand_style().get("fill") == "red"
+def test_animate_is_typed_as_motion():
+    import typing
+
+    from svgwriter.model.elements import Element, Motion
+    assert typing.get_type_hints(Element.animate.fget, localns={"Motion": Motion})["return"] is Motion

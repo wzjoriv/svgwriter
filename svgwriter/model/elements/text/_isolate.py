@@ -20,25 +20,52 @@ if TYPE_CHECKING:
 __all__ = ["RangeEffects", "hide", "isolate", "visible_bbox"]
 
 HIDDEN = "hidden"
+ISOLATION_HIDE = "_isolation_hide"
+
+
+def _hidden(char: Any) -> bool:
+    return any(str(element.get("visibility", "")) == HIDDEN for element in char.chain)
 
 
 def hide(text: Text, start: int, stop: int) -> None:
     """Wrap characters ``[start, stop)`` of *text* in ``visibility="hidden"`` spans, one per run they cross.
 
-    Hidden characters keep their advance, so the rest of the line does not move.
+    Hidden characters keep their advance, so the rest of the line does not move. Characters that are
+    already hidden are left alone.
     """
     from ._character import CharacterRange
 
     chars = collect(text)
     runs: list[tuple[int, int]] = []
     for index in range(start, stop):
+        if _hidden(chars[index]):
+            continue
         key = (id(chars[index].chain[0]), chars[index].child)
         if runs and index == runs[-1][1] and (id(chars[runs[-1][0]].chain[0]), chars[runs[-1][0]].child) == key:
             runs[-1] = (runs[-1][0], index + 1)
         else:
             runs.append((index, index + 1))
     for first, last in reversed(runs):
-        CharacterRange(text, first, last).wrap(visibility=HIDDEN)
+        CharacterRange(text, first, last).wrap(visibility=HIDDEN).__dict__[ISOLATION_HIDE] = True
+
+
+def _unhide(layer: Text) -> None:
+    """Remove the hiding spans an earlier isolation put on *layer*, a copy of the text; user spans stay."""
+    for element in list(layer.iter()):
+        if element.__dict__.get(ISOLATION_HIDE) and element.parent is not None:
+            owner = element.parent
+            at = owner.children.index(element)
+            for child in element.children:
+                if not isinstance(child, str):
+                    child.parent = owner
+            owner.children[at:at + 1] = element.children
+            merged: list[Any] = []
+            for child in owner.children:
+                if merged and isinstance(child, str) and isinstance(merged[-1], str):
+                    merged[-1] += child
+                else:
+                    merged.append(child)
+            owner.children[:] = merged
 
 
 def visible_bbox(text: Text) -> BBox | None:
@@ -66,6 +93,10 @@ def isolate(text: Text, start: int, stop: int) -> Text:
     layer = text.clone()
     for element in layer.iter():
         element.attributes.pop("id", None)
+    _unhide(layer)  # the copy shows its own range, not what other layers took
+    for (first, last), earlier in layers.items():  # a later range wins where ranges overlap
+        if max(first, start) < min(last, stop):
+            hide(earlier, max(first, start), min(last, stop))
     count = len(collect(text))
     hide(layer, stop, count)
     hide(layer, 0, start)
