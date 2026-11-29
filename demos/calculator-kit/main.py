@@ -7,16 +7,13 @@ to its content.
 
 # %%
 from animations import press
-from components import FONTS, LAYOUTS, SHAPES, SHELLS, display, key, keypad, shell
+from components import FONTS, LAYOUTS, SHAPES, SHELLS, desk, display, key, keypad, shell
 
 import svgwriter as svg
 
 PALETTES = {"tangerine": "#f97316", "indigo": "#4f46e5", "teal": "#0d9488", "rose": "#e11d48",
             "graphite": "#3f3f46"}
 WEIGHTS = {"light": 300, "regular": 400, "medium": 500, "bold": 700}
-DESK = 40          # desk margin around the calculator
-GLASS_BLOBS = (("#f472b6", 0.15, 0.2, 0.45), ("#38bdf8", 0.85, 0.35, 0.5), ("#facc15", 0.4, 0.9, 0.4))
-# colour, x, y (shares of the desk) and radius (share of the width) of the blobs behind a glass shell
 
 # %% [markdown]
 # The controls: rows of buttons for the styles, sliders for the spacing, a toggle for the history line and
@@ -55,24 +52,13 @@ def calculator(doc: svg.Document, *, style: str = "default", shape: str = "round
     def make_key(label: str) -> svg.VStack:
         return key(label, shape=shape, height=key_height, colors=colors, font=FONTS[key_font], weight=weight)
 
-    pad = keypad(layout, make_key, gap=gap, align="center" if shape == "circle" else "stretch")
+    pad, equals = keypad(layout, make_key, gap=gap, align="center" if shape == "circle" else "stretch")
     screen = display("1,234.56", "1,200 + 34.56" if history else None, font=font, size=size, align=align,
                      radius=max(radius - padding / 2, 0))
     body = svg.VStack(screen, pad, gap=gap * 1.6, padding=padding, align="stretch", width=width,
-                      background=shell(style, radius=radius, accent=tint))
+                      background=shell(style, radius=radius, accent=tint, palette=palette))
 
-    desk = doc.rect(0, 0, 1, 1).as_role("desk")
-    blobs = doc.group() if style == "glass" else None
-    doc += body
-    body.matrix = svg.Matrix.translate(DESK, DESK)
-    box = body.bbox
-    desk.width, desk.height = box.width + 2 * DESK, box.height + 2 * DESK
-    doc.fit()
-    if blobs is not None:
-        for color, x, y, r in GLASS_BLOBS:
-            blobs += svg.circle(desk.width * x, desk.height * y, width * r, fill=color)
-        blobs.filter = svg.filters.blur(width * 0.12)
-    equals = next(child for child in pad.children if "=" in child.to_string())
+    desk(doc, body, style=style, width=width)
     equals.animate.apply(press, begin=1)
     return doc
 
