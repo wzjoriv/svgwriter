@@ -7,12 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Widgets - svgwriter 2.22.0</title>
+        <title>Widgets - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -371,6 +371,12 @@ animation over time (<a class="reference internal" href="#svgwriter.tools.widget
 <dt class="sig sig-object py" id="svgwriter.tools.widgets.Backend.panel">
 <span class="sig-name descname"><span class="pre">panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">controls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.tools.widgets.Control" title="svgwriter.tools.widgets._control.Control"><span class="pre">Control</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/widgets/_interact.html#Backend.panel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.widgets.Backend.panel" title="Link to this definition">¶</a></dt>
 <dd><p>Build one input per control, starting at <em>values</em>; call <code class="docutils literal notranslate"><span class="pre">changed(name,</span> <span class="pre">raw)</span></code> on every edit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.widgets.Backend.sync">
+<span class="sig-name descname"><span class="pre">sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/widgets/_interact.html#Backend.sync"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.widgets.Backend.sync" title="Link to this definition">¶</a></dt>
+<dd><p>Show <em>values</em>, changed from code, on their inputs without reporting them back (optional).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -732,7 +738,7 @@ its starting value.</p>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If there are no options or <cite>value</cite> is not one of them.</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If there are no options, an option is given twice or <cite>value</cite> is not one of them.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1655,6 +1661,11 @@ its starting value.</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.widgets.Recorder.sync">
+<span class="sig-name descname"><span class="pre">sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/widgets/_recorder.html#Recorder.sync"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.widgets.Recorder.sync" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.tools.widgets.Recorder.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">svg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/widgets/_recorder.html#Recorder.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.widgets.Recorder.draw" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
@@ -2265,7 +2276,8 @@ and transforms squashed flat with a skew.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-widgets-66-0-0.svg" />
+<a class="reference internal image-reference" href="../_images/api-reference-widgets-66-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-widgets-66-0-0.svg" style="width: 160px;" />
+</a>
 </figure>
 </dd></dl>
 
@@ -2404,6 +2416,9 @@ and transforms squashed flat with a skew.</p>
 <li><p><strong>options</strong> (<em>sequence</em><em> of </em><em>colour</em>) – The colours, as given to the drawing function.</p></li>
 <li><p><strong>value</strong> (<em>colour</em><em>, </em><em>optional</em>) – The starting colour. Defaults to the first.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If an option is not a colour, or two options are the same colour in any spelling.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -2965,6 +2980,7 @@ controls (<a class="reference internal" href="#svgwriter.tools.widgets.controls"
 <li><a class="reference internal" href="#">Widgets</a><ul>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Backend"><code class="docutils literal notranslate"><span class="pre">Backend</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Backend.panel"><code class="docutils literal notranslate"><span class="pre">Backend.panel()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.widgets.Backend.sync"><code class="docutils literal notranslate"><span class="pre">Backend.sync()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Backend.draw"><code class="docutils literal notranslate"><span class="pre">Backend.draw()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Backend.fail"><code class="docutils literal notranslate"><span class="pre">Backend.fail()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Backend.show"><code class="docutils literal notranslate"><span class="pre">Backend.show()</span></code></a></li>
@@ -3069,6 +3085,7 @@ controls (<a class="reference internal" href="#svgwriter.tools.widgets.controls"
 </li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder"><code class="docutils literal notranslate"><span class="pre">Recorder</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder.panel"><code class="docutils literal notranslate"><span class="pre">Recorder.panel()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder.sync"><code class="docutils literal notranslate"><span class="pre">Recorder.sync()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder.draw"><code class="docutils literal notranslate"><span class="pre">Recorder.draw()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder.fail"><code class="docutils literal notranslate"><span class="pre">Recorder.fail()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Recorder.show"><code class="docutils literal notranslate"><span class="pre">Recorder.show()</span></code></a></li>
@@ -3160,7 +3177,7 @@ controls (<a class="reference internal" href="#svgwriter.tools.widgets.controls"
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,12 +6,12 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter._internal._presets - svgwriter 2.22.0</title>
+        <title>svgwriter._internal._presets - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,10 +321,11 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">._broadcast</span><span class="w"> </span><span class="kn">import</span> <span class="n">broadcast_shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BUILTIN_EVENTS</span><span class="p">,</span>
     <span class="n">CONVERTER_LIBRARY</span><span class="p">,</span>
@@ -339,7 +340,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motion</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span><span class="p">,</span> <span class="n">LinearGradient</span><span class="p">,</span> <span class="n">Marker</span><span class="p">,</span> <span class="n">Motion</span><span class="p">,</span> <span class="n">Pattern</span><span class="p">,</span> <span class="n">RadialGradient</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Character</span><span class="p">,</span> <span class="n">CharacterRange</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
@@ -382,6 +383,7 @@
 
 <span class="n">F</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span>
 <span class="n">E</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"E"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Element"</span><span class="p">)</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Element"</span><span class="p">)</span>
 <span class="n">K</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"K"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"type[Converter] | Converter"</span><span class="p">)</span>
 
 <span class="n">_POSITIONAL</span> <span class="o">=</span> <span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">)</span>
@@ -524,7 +526,9 @@
 
 <span class="sd">    The registered wrapper checks the return type, so plugins fail loudly, and marks the element with a theme</span>
 <span class="sd">    role (``role=``, default ``"shape"``; None leaves it unthemed); presentation keywords the caller passes</span>
-<span class="sd">    move into the inline style so they keep priority over the role. Use bare, or with ``name=``, ``role=``</span>
+<span class="sd">    move into the inline style so they keep priority over the role. Numeric parameters (annotated ``float``,</span>
+<span class="sd">    ``int`` or ``NumbersLike``, or not annotated) broadcast: arrays give one ``&lt;path&gt;`` with a subpath per item.</span>
+<span class="sd">    Every registered shape is also a drawing method of ``svg.path()``. Use bare, or with ``name=``, ``role=``</span>
 <span class="sd">    and ``replace=``.</span>
 
 <span class="sd">    Examples</span>
@@ -535,6 +539,10 @@
 <span class="sd">    ...     return svg.Circle(cx, cy, r, **kwargs)</span>
 <span class="sd">    &gt;&gt;&gt; str(disc(0, 0, 2, stroke="red"))</span>
 <span class="sd">    '&lt;circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/&gt;'</span>
+<span class="sd">    &gt;&gt;&gt; str(disc([0, 5], 0, 2))</span>
+<span class="sd">    '&lt;path d="M-2 0 A2 2 0 0 1 2 0 A2 2 0 0 1 -2 0 Z M3 0 A2 2 0 0 1 7 0 A2 2 0 0 1 3 0 Z" class="role-shape"/&gt;'</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.path().disc(0, 0, 1).d)</span>
+<span class="sd">    'M-1 0 A1 1 0 0 1 1 0 A1 1 0 0 1 -1 0 Z'</span>
 <span class="sd">    &gt;&gt;&gt; svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
@@ -566,7 +574,7 @@
                     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shape </span><span class="si">{</span><span class="n">label</span><span class="si">!r}</span><span class="s2"> returned </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">with_role</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
 
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">wrapper</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[return-value]</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">broadcast_shape</span><span class="p">(</span><span class="n">wrapper</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[return-value]</span>
 
         <span class="k">return</span> <span class="n">decorate</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">decorate</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
 
@@ -577,7 +585,7 @@
 
 <div class="viewcode-block" id="DefinitionPresets">
 <a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.DefinitionPresets">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">DefinitionPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"Element"</span><span class="p">]]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DefinitionPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">D</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Pattern, filter, gradient or marker presets: functions building a reusable definition.</span>
 
 <span class="sd">    Each registered function joins its catalogue (``svg.patterns``, ``svg.filters``, ``svg.gradients``,</span>
@@ -626,11 +634,11 @@
 
 <div class="viewcode-block" id="DefinitionPresets.prepare">
 <a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.DefinitionPresets.prepare">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">D</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">D</span><span class="p">]:</span>
         <span class="n">kind</span><span class="p">,</span> <span class="n">types</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_types</span>
 
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">D</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">..model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">remember_definition</span><span class="p">,</span> <span class="n">theme_probe</span>
 
             <span class="k">with</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">:</span>
@@ -687,7 +695,7 @@
 <span class="sd">    'feGaussianBlur'</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filters</span><span class="p">:</span> <span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filters</span><span class="p">:</span> <span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Filter</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span> <span class="o">=</span> <span class="n">filters</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_from_filters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -1309,7 +1317,8 @@
 <span class="sd">    Subclass it and override what the converter supports: :meth:`to` makes an object from a document</span>
 <span class="sd">    (``doc.to(name, **options)``); :meth:`reads` says whether :meth:`read` takes an object, which</span>
 <span class="sd">    ``doc.add(obj)``, ``group.add(obj)`` and ``svg.Document.from_object(obj)`` then turn into an element or</span>
-<span class="sd">    document. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in</span>
+<span class="sd">    document; :meth:`draws_on` says whether :meth:`draw_on` paints onto a target (a canvas, axes, ...),</span>
+<span class="sd">    which ``doc.draw_on(target, **options)`` then does. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in</span>
 <span class="sd">    live objects such as images, canvases and figures.</span>
 
 <span class="sd">    Attributes</span>
@@ -1354,6 +1363,20 @@
 <span class="w">        </span><span class="sd">"""Whether :meth:`read` takes *item*. Defaults to False (the converter only makes objects)."""</span>
         <span class="k">return</span> <span class="kc">False</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">draws_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether :meth:`draw_on` paints onto *target*. Defaults to False (the converter draws on nothing)."""</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Paint *document* onto *target* (``doc.draw_on(target, **options)``) and return what was drawn.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If the converter draws on nothing.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> converter draws on nothing"</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="n">Document</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""*item* as an element (added as is) or a document (added as a ``&lt;g&gt;`` holding its ``&lt;svg&gt;``)."""</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> converter does not read objects"</span><span class="p">)</span>
@@ -1368,6 +1391,11 @@
 <span class="w">        </span><span class="sd">"""Whether the converter reads objects (overrides :meth:`read`)."""</span>
         <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">read</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Converter</span><span class="o">.</span><span class="n">read</span>
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the converter draws onto targets (overrides :meth:`draw_on`)."""</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">draw_on</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Converter</span><span class="o">.</span><span class="n">draw_on</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> converter&gt;"</span>
 
@@ -1381,10 +1409,12 @@
 <span class="sd">    defaults to its ``name`` attribute, else the class name in lower case); the registry keeps one instance</span>
 <span class="sd">    and the decorator returns the class. ``doc.to(name, **options)`` calls its</span>
 <span class="sd">    :meth:`~svgwriter.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each</span>
-<span class="sd">    converter whether it :meth:`~svgwriter.Converter.reads` the object, yours first (newest first), then the</span>
-<span class="sd">    built-in ones in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA</span>
-<span class="sd">    array out, pixel arrays in), ``matplotlib`` (draws onto ``ax=``; figures in), ``pil`` (``PIL.Image``</span>
-<span class="sd">    out and in), ``skia`` (``skia.Picture`` out; ``skia.Picture`` and ``skia.Path`` in) and ``ipython``</span>
+<span class="sd">    converter whether it :meth:`~svgwriter.Converter.reads` the object, and ``doc.draw_on(target)`` whether</span>
+<span class="sd">    it :meth:`~svgwriter.Converter.draws_on` the target, yours first (newest first), then the built-in ones</span>
+<span class="sd">    in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA array out,</span>
+<span class="sd">    pixel arrays in), ``matplotlib`` (draws onto axes and figures as artists; figures in), ``pil``</span>
+<span class="sd">    (``PIL.Image`` out and in), ``skia`` (``skia.Picture`` out; draws onto a ``skia.Canvas``;</span>
+<span class="sd">    ``skia.Picture`` and ``skia.Path`` in) and ``ipython``</span>
 <span class="sd">    (objects with ``_repr_svg_``, ``_repr_png_`` or ``_repr_jpeg_`` in). Packages add converters through</span>
 <span class="sd">    the ``svgwriter.converter`` entry-point group.</span>
 
@@ -1392,7 +1422,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; svg.registry.converter.list()</span>
-<span class="sd">    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'ipython']</span>
+<span class="sd">    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']</span>
 <span class="sd">    &gt;&gt;&gt; svg.Document(4, 2).to("numpy").shape</span>
 <span class="sd">    (2, 4, 4)</span>
 <span class="sd">    """</span>
@@ -1443,18 +1473,35 @@
         <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">writable</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="ConverterPresets.reader">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ConverterPresets.reader">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Converter</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The first converter that reads *item*: yours newest first, then the built-in ones in order."""</span>
+<div class="viewcode-block" id="ConverterPresets.drawers">
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ConverterPresets.drawers">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">drawers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The names of the converters that draw onto targets (``doc.draw_on(target)``)."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">drawing</span><span class="p">]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ordered</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Converter</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Every converter, yours newest first, then the built-in ones in order."""</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">ordered</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="nb">reversed</span><span class="p">([</span><span class="n">label</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">label</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">builtins</span><span class="p">]),</span>
                    <span class="o">*</span><span class="p">(</span><span class="n">label</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">builtins</span><span class="p">)]</span>
         <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">ordered</span><span class="p">:</span>
             <span class="n">converter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">builtins</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">converter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">converter</span><span class="o">.</span><span class="n">readable</span> <span class="ow">and</span> <span class="n">converter</span><span class="o">.</span><span class="n">reads</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">converter</span>
-        <span class="k">return</span> <span class="kc">None</span></div>
+            <span class="k">if</span> <span class="n">converter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">yield</span> <span class="n">converter</span>
+
+<div class="viewcode-block" id="ConverterPresets.reader">
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ConverterPresets.reader">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Converter</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The first converter that reads *item*: yours newest first, then the built-in ones in order."""</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ordered</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">readable</span> <span class="ow">and</span> <span class="n">c</span><span class="o">.</span><span class="n">reads</span><span class="p">(</span><span class="n">item</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ConverterPresets.drawer">
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ConverterPresets.drawer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">drawer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Converter</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The first converter that draws onto *target*: yours newest first, then the built-in ones in order."""</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ordered</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">drawing</span> <span class="ow">and</span> <span class="n">c</span><span class="o">.</span><span class="n">draws_on</span><span class="p">(</span><span class="n">target</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span></div>
 </div>
 
 
@@ -1463,10 +1510,11 @@
 <span class="n">BEHAVIORS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">BehaviorPresets</span><span class="p">(</span><span class="s2">"behavior"</span><span class="p">)</span>
 <span class="n">SHAPES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">ShapePresets</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span>
 <span class="n">SIZES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">SizePresets</span><span class="p">(</span><span class="s2">"size"</span><span class="p">)</span>
-<span class="n">PATTERNS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Pattern"</span><span class="p">))</span>
-<span class="n">FILTERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Filter"</span><span class="p">))</span>
-<span class="n">GRADIENTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"gradient"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"LinearGradient"</span><span class="p">,</span> <span class="s2">"RadialGradient"</span><span class="p">,</span> <span class="s2">"Pattern"</span><span class="p">))</span>
-<span class="n">MARKERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"marker"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Marker"</span><span class="p">))</span>
+<span class="n">PATTERNS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">DefinitionPresets</span><span class="p">[</span><span class="n">Pattern</span><span class="p">]]</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Pattern"</span><span class="p">))</span>
+<span class="n">FILTERS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">DefinitionPresets</span><span class="p">[</span><span class="n">Filter</span><span class="p">]]</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Filter"</span><span class="p">))</span>
+<span class="n">GRADIENTS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">DefinitionPresets</span><span class="p">[</span><span class="n">LinearGradient</span> <span class="o">|</span> <span class="n">RadialGradient</span> <span class="o">|</span> <span class="n">Pattern</span><span class="p">]]</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span>
+    <span class="s2">"gradient"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"LinearGradient"</span><span class="p">,</span> <span class="s2">"RadialGradient"</span><span class="p">,</span> <span class="s2">"Pattern"</span><span class="p">))</span>
+<span class="n">MARKERS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">DefinitionPresets</span><span class="p">[</span><span class="n">Marker</span><span class="p">]]</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"marker"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Marker"</span><span class="p">))</span>
 <span class="n">EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EffectPresets</span><span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="n">FILTERS</span><span class="p">)</span>
 <span class="n">INTERACTIONS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">InteractionPresets</span><span class="p">(</span><span class="s2">"interaction"</span><span class="p">)</span>
 <span class="n">PATH_EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">PathEffectPresets</span><span class="p">(</span><span class="s2">"path_effect"</span><span class="p">)</span>
@@ -1512,7 +1560,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../../../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

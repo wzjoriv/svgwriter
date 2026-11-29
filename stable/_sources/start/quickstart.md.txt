@@ -77,7 +77,7 @@ the script; open it in a browser or image viewer. In a project, `svgwriter previ
 
 ## Next steps
 
-- The [examples](https://github.com/wzjoriv/svgwriter/tree/main/examples): a 27-step learning path, from a
+- The [examples](https://github.com/wzjoriv/svgwriter/tree/main/examples): a 28-step learning path, from a
   first drawing to animation, PowerPoint and fonts, each a script with a notebook of pictures.
 - {doc}`../guides/geometry` to move, rotate and align, {doc}`../guides/text` for type,
   {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move, and

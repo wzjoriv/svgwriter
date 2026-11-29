@@ -7,12 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Paths, boolean operations and measurement - svgwriter 2.22.0</title>
+        <title>Paths, boolean operations and measurement - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -339,7 +339,78 @@
 </figure>
 <p>Drawing methods: <code class="docutils literal notranslate"><span class="pre">move_to</span></code>, <code class="docutils literal notranslate"><span class="pre">line_to</span></code>, <code class="docutils literal notranslate"><span class="pre">horizontal_to</span></code>, <code class="docutils literal notranslate"><span class="pre">vertical_to</span></code>, <code class="docutils literal notranslate"><span class="pre">curve_to</span></code>, <code class="docutils literal notranslate"><span class="pre">smooth_curve_to</span></code>,
 <code class="docutils literal notranslate"><span class="pre">quad_to</span></code>, <code class="docutils literal notranslate"><span class="pre">smooth_quad_to</span></code>, <code class="docutils literal notranslate"><span class="pre">arc_to(rx,</span> <span class="pre">ry,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">rotation=0,</span> <span class="pre">large=False,</span> <span class="pre">clockwise=True)</span></code>, <code class="docutils literal notranslate"><span class="pre">close</span></code>.
-Each takes <code class="docutils literal notranslate"><span class="pre">relative=True</span></code> for the lowercase command. Path data text works too: <code class="docutils literal notranslate"><span class="pre">svg.path(&quot;M0</span> <span class="pre">0</span> <span class="pre">H10&quot;)</span></code>.</p>
+Each takes <code class="docutils literal notranslate"><span class="pre">relative=True</span></code> for the lowercase command. Path data text works too: <code class="docutils literal notranslate"><span class="pre">svg.path(&quot;M0</span> <span class="pre">0</span> <span class="pre">H10&quot;)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.path()</span></code> is the one way to build path data step by step; <code class="docutils literal notranslate"><span class="pre">doc.path(...)</span></code> does the same inside a document.</p>
+</section>
+<section id="several-shapes-in-one-path">
+<h2>Several shapes in one path<a class="headerlink" href="#several-shapes-in-one-path" title="Link to this heading">¶</a></h2>
+<p>Shape methods append a whole shape as a new subpath, so a chain of them draws one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">circle</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">rect</span></code> (with <code class="docutils literal notranslate"><span class="pre">rx</span></code>/<code class="docutils literal notranslate"><span class="pre">ry</span></code>), <code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">polyline</span></code> and every shape of <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> (<code class="docutils literal notranslate"><span class="pre">star</span></code>,
+<code class="docutils literal notranslate"><span class="pre">regular_polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">gear</span></code>, <code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">heart</span></code>, <code class="docutils literal notranslate"><span class="pre">callout</span></code>, <code class="docutils literal notranslate"><span class="pre">cross</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">wave</span></code>). Shapes you register
+with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code> (plugins included) become path methods too, under their registered name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badges</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">heart</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">badges</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>   <span class="c1"># 3 subpaths, one &lt;path&gt;</span>
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">diamond</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Polygon</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">r</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span> <span class="o">+</span> <span class="n">r</span><span class="p">,</span> <span class="n">cy</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">r</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span> <span class="o">-</span> <span class="n">r</span><span class="p">,</span> <span class="n">cy</span><span class="p">)],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">diamond</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"diamond"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-paths-1-0.svg" />
+</figure>
+<p>A path has one style, so shape methods take geometry only: <code class="docutils literal notranslate"><span class="pre">svg.path().star(0,</span> <span class="pre">0,</span> <span class="pre">10,</span> <span class="pre">fill=&quot;red&quot;)</span></code> raises
+a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>; style the path instead (<code class="docutils literal notranslate"><span class="pre">svg.path(fill=&quot;red&quot;).star(0,</span> <span class="pre">0,</span> <span class="pre">10)</span></code>). The typed methods win over a
+registered shape of the same name, so the registered <code class="docutils literal notranslate"><span class="pre">polygon</span></code> (a regular polygon) is reached as
+<code class="docutils literal notranslate"><span class="pre">regular_polygon</span></code>, and <code class="docutils literal notranslate"><span class="pre">polygon(points)</span></code> takes vertices. The themed presets <code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> are styling over <code class="docutils literal notranslate"><span class="pre">circle</span></code>, <code class="docutils literal notranslate"><span class="pre">rect</span></code> and <code class="docutils literal notranslate"><span class="pre">line</span></code>, so the path uses those.</p>
+</section>
+<section id="broadcasting">
+<h2>Broadcasting<a class="headerlink" href="#broadcasting" title="Link to this heading">¶</a></h2>
+<p>Every <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> function, and every shape method of a path, takes arrays for its numeric arguments
+and broadcasts them with numpy rules: the result is one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> with a subpath per item. With scalars
+only, a function returns what it always has (a <code class="docutils literal notranslate"><span class="pre">Polygon</span></code> from <code class="docutils literal notranslate"><span class="pre">star</span></code>, a <code class="docutils literal notranslate"><span class="pre">Circle</span></code> from <code class="docutils literal notranslate"><span class="pre">dot</span></code>, …).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>         <span class="c1"># path 5</span>
+<span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>   <span class="c1"># 3 x 3 squares</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>                 <span class="c1"># 9</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-paths-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-2-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-2-2.svg" />
+</figcaption>
+</figure>
+<p>Shapes registered with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code> broadcast the same way: parameters annotated <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code> or
+<code class="docutils literal notranslate"><span class="pre">svg.types.NumbersLike</span></code>, or not annotated, take arrays. Point arguments such as <code class="docutils literal notranslate"><span class="pre">callout(tail=...)</span></code> do not.</p>
+</section>
+<section id="joining-shapes-with">
+<span id="joining-shapes-with-"></span><h2>Joining shapes with <code class="docutils literal notranslate"><span class="pre">+</span></code><a class="headerlink" href="#joining-shapes-with" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code> with two shapes (<code class="docutils literal notranslate"><span class="pre">Rect</span></code>, <code class="docutils literal notranslate"><span class="pre">Circle</span></code>, <code class="docutils literal notranslate"><span class="pre">Ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Polyline</span></code>, <code class="docutils literal notranslate"><span class="pre">Polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">Path</span></code>) joins their
+outlines into one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code>, no <code class="docutils literal notranslate"><span class="pre">to_path()</span></code> needed. The result keeps the left operand’s attributes and each
+shape is placed as drawn (transforms are baked in). The subpaths are kept as they are, not merged: use
+<code class="docutils literal notranslate"><span class="pre">|</span></code> for a boolean union. <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">+</span> <span class="pre">(dx,</span> <span class="pre">dy)</span></code> still moves a shape, and <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">+</span> <span class="pre">text</span></code> or <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">+</span> <span class="pre">group</span></code>
+still groups; <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+=</span> <span class="pre">b</span></code> puts the joined path where <code class="docutils literal notranslate"><span class="pre">a</span></code> was in its parent.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">icon</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">)</span> <span class="o">+</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="o">+</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">icon</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">icon</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>      <span class="c1"># path 3</span>
+<span class="n">moved</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>        <span class="c1"># still a moved circle</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">moved</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-paths-3-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-3-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-paths-3-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-3-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
 </section>
 <section id="ready-made-shapes">
 <h2>Ready-made shapes<a class="headerlink" href="#ready-made-shapes" title="Link to this heading">¶</a></h2>
@@ -364,8 +435,8 @@ own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.r
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-1-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-4-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -375,17 +446,20 @@ own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.r
 numpy broadcasting edits the whole path at once:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">wave</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">wave</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
     <span class="n">wave</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">wave</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">wave</span><span class="o">.</span><span class="n">nodes</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">11</span><span class="p">),</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">11</span><span class="p">))])</span>
-<span class="n">poly</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polyline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span><span class="p">]))</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">poly</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polyline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span><span class="p">]),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">poly</span><span class="o">.</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>        <span class="c1"># (50, 2), read-only</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-2-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-2-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-paths-5-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-5-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-paths-5-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-5-1.svg" style="width: 160px;" />
+</a>
 </figcaption>
 </figure>
 </section>
@@ -410,7 +484,7 @@ numpy broadcasting edits the whole path at once:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-6-0.svg" />
 </figure>
 <p>Results are <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements carrying the left operand’s style. <code class="docutils literal notranslate"><span class="pre">simplify()</span></code> removes overlaps, and
 <code class="docutils literal notranslate"><span class="pre">stroked()</span></code> turns a stroke into a filled outline.</p>
@@ -434,7 +508,7 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-7-0.svg" />
 </figure>
 </section>
 <section id="measurement">
@@ -449,7 +523,8 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-5-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-paths-8-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-8-0.svg" style="width: 160px;" />
+</a>
 </figure>
 </section>
 <section id="walking-along-a-path">
@@ -468,7 +543,8 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-6-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-paths-9-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-9-0.svg" style="width: 160px;" />
+</a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">normal_at</span></code> is the tangent turned a quarter counter-clockwise on screen, which points outwards on
 rectangles, circles and ellipses. <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">distribute</span></code> on a closed outline do not repeat the start.</p>
@@ -491,7 +567,7 @@ quadratics with <code class="docutils literal notranslate"><span class="pre">fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-10-0.svg" />
 </figure>
 </section>
 <section id="path-effects">
@@ -516,7 +592,7 @@ or one function of the position 0..1), filled with the element’s stroke paint.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-11-0.svg" />
 </figure>
 <p>Each effect has one name and one set of parameters in three places: the element method (<code class="docutils literal notranslate"><span class="pre">el.dash(6,</span> <span class="pre">4)</span></code>),
 the registered preset (<code class="docutils literal notranslate"><span class="pre">el.path_effect.dash(6,</span> <span class="pre">4)</span></code>, or <code class="docutils literal notranslate"><span class="pre">el.path_effect(&quot;dash&quot;,</span> <span class="pre">6,</span> <span class="pre">4)</span></code> with the name held in
@@ -539,8 +615,8 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-9-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-12-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -555,9 +631,10 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-10-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-10-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-10-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-13-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-paths-13-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-13-1.svg" style="width: 160px;" />
+</a>
+<img alt="What the code above draws" src="../_images/guides-paths-13-2.svg" />
 </figcaption>
 </figure>
 <p>The clip shapes are in the element’s local coordinates, so the clip moves with the element.</p>
@@ -652,6 +729,9 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
             <ul>
 <li><a class="reference internal" href="#">Paths, boolean operations and measurement</a><ul>
 <li><a class="reference internal" href="#building-paths">Building paths</a></li>
+<li><a class="reference internal" href="#several-shapes-in-one-path">Several shapes in one path</a></li>
+<li><a class="reference internal" href="#broadcasting">Broadcasting</a></li>
+<li><a class="reference internal" href="#joining-shapes-with">Joining shapes with <code class="docutils literal notranslate"><span class="pre">+</span></code></a></li>
 <li><a class="reference internal" href="#ready-made-shapes">Ready-made shapes</a></li>
 <li><a class="reference internal" href="#nodes-as-arrays">Nodes as arrays</a></li>
 <li><a class="reference internal" href="#boolean-operations">Boolean operations</a></li>
@@ -672,7 +752,7 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

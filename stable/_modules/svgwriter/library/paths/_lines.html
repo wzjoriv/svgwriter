@@ -6,12 +6,12 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._lines - svgwriter 2.22.0</title>
+        <title>svgwriter.library.paths._lines - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -316,10 +316,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pathbuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FULL_TURN</span><span class="p">,</span>
@@ -330,6 +330,9 @@
     <span class="n">WAVE_CYCLES</span><span class="p">,</span>
     <span class="n">WAVE_KINDS</span><span class="p">,</span>
 <span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"grid"</span><span class="p">,</span> <span class="s2">"spiral"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">]</span>
 
@@ -344,6 +347,30 @@
     <span class="k">return</span> <span class="p">[</span><span class="n">origin</span> <span class="o">+</span> <span class="n">spacing</span> <span class="o">*</span> <span class="n">index</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">total</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">grid</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">cols</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">grid</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">height</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">cols</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="grid">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.grid">[docs]</a>
 <span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"grid"</span><span class="p">)</span>
@@ -391,6 +418,11 @@
 <span class="sd">    --------</span>
 <span class="sd">    svgwriter.library.paths.dashed_line : A single dashed line.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.grid(0, 0, 100, 100, rows=[2, 4])``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import grid</span>
@@ -417,6 +449,26 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">turns</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">start_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">end_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="spiral">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.spiral">[docs]</a>
 <span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">)</span>
@@ -451,6 +503,11 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    wave : A smooth line along a straight axis.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.spiral(0, 0, turns=[2, 3], start_radius=1, end_radius=20)``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -556,6 +613,28 @@
         <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">wave</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">amplitude</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">wave</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">amplitude</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="wave">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.wave">[docs]</a>
 <span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">)</span>
@@ -604,6 +683,11 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    spiral : A smooth curve around a center.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.wave(0, [0, 20], 100, amplitude=5, wavelength=20)``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -658,7 +742,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../../../../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <style id="s746e84-svgwriter-theme" type="text/css">.s746e84-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s746e84-role-title { fill:#ff6600;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="10" y="10" width="100" height="40" rx="6" class="s746e84-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+  <text x="60" y="36" style="font-size:20;text-anchor:middle" class="s746e84-role-title" fill="#ff6600" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Brand</text>
+  <rect x="0" y="0" width="20" height="20" fill="gold"/>
+</svg>

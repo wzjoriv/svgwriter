@@ -7,12 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Extending svgwriter - svgwriter 2.22.0</title>
+        <title>Extending svgwriter - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -397,7 +397,7 @@ the same way:</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.event</span></code> (an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>) and in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>) and live targets drawn on (<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
@@ -504,7 +504,7 @@ adding one always goes through its registry, <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
   <style type="text/css">.sd493ed-filtered-1{filter:url(#sd493ed-filter1)}</style>
   <style id="sd493ed-svgwriter-hover" type="text/css">#sd493ed-circle1:hover { stroke:orange !important;stroke-width:3 !important }</style>
   <style id="sd493ed-svgwriter-theme" type="text/css">.sd493ed-role-shape { fill:#0f766e;stroke:none }</style>
@@ -557,7 +557,8 @@ adding one always goes through its registry, <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-1-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-extending-1-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-1-0.svg" style="width: 160px;" />
+</a>
 </figure>
 </section>
 <section id="formats">
@@ -574,7 +575,8 @@ adding one always goes through its registry, <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-2-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-extending-2-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-2-0.svg" style="width: 160px;" />
+</a>
 </figure>
 <p>See <a class="reference internal" href="export.html#your-own-formats"><span class="std std-ref">Export and import</span></a> for reading, multi-page formats and lookups.</p>
 <p>A plugin format that reads can also recognize its files, so <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> finds it without the
@@ -623,8 +625,31 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-extending-4-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" style="width: 160px;" />
+</a>
 </figure>
+<p>Override <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> with <code class="docutils literal notranslate"><span class="pre">draw_on</span></code> to add a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target,</span> <span class="pre">**options)</span></code>; the first converter
+whose <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> accepts the target draws on it, and its options are yours to choose:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Plotter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pages</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plotter"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draws_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Plotter</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pen</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">pages</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">document</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="n">pen</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">pages</span><span class="p">)</span>
+
+
+<span class="n">plotter</span> <span class="o">=</span> <span class="n">Plotter</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="n">pen</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"plotter"</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="events">
 <h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
@@ -636,7 +661,8 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-5-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-extending-6-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-6-0.svg" style="width: 160px;" />
+</a>
 </figure>
 </section>
 <section id="renderers">
@@ -788,7 +814,7 @@ svgwriter keeps working.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

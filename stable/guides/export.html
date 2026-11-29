@@ -7,12 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.22.0</title>
+        <title>Export and import - svgwriter 2.23.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.22.0</span>
+  <span class="sidebar-versions-label">2.23.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -338,7 +338,8 @@
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-0-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-0-0.svg"><img alt="What the code above draws" src="../_images/guides-export-0-0.svg" style="width: 160px;" />
+</a>
 <img alt="What the code above draws" src="../_images/guides-export-0-1.svg" />
 <img alt="What the code above draws" src="../_images/guides-export-0-2.svg" />
 </figcaption>
@@ -480,6 +481,18 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>)</p></td>
 </tr>
+<tr class="row-odd"><td><p>GeoJSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.geojson</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>each top-level element a Feature with its id and <code class="docutils literal notranslate"><span class="pre">data-*</span></code> properties; import draws geometries, Features and FeatureCollections (<code class="docutils literal notranslate"><span class="pre">flip</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>); no shapely needed</p></td>
+</tr>
+<tr class="row-even"><td><p>WKT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.wkt</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>well-known text of every shape as one geometry (<code class="docutils literal notranslate"><span class="pre">flip</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>); import reads WKT and EWKT, dropping Z and M</p></td>
+</tr>
 <tr class="row-odd"><td><p>HTML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> <code class="docutils literal notranslate"><span class="pre">.htm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
@@ -583,9 +596,12 @@ requirement:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-1-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-1-2.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-1-0.svg"><img alt="What the code above draws" src="../_images/guides-export-1-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-export-1-1.svg"><img alt="What the code above draws" src="../_images/guides-export-1-1.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-export-1-2.svg"><img alt="What the code above draws" src="../_images/guides-export-1-2.svg" style="width: 160px;" />
+</a>
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Document.open(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.export.load</span></code> choose like this:</p>
@@ -1044,6 +1060,13 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 <span class="n">second</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"deck.pptx"</span><span class="p">,</span> <span class="n">slide</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>        <span class="c1"># one slide, as before</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-5-2.svg"><img alt="What the code above draws" src="../_images/guides-export-5-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centred on their slides. Other formats
 hold one drawing and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a list. The low-level <code class="docutils literal notranslate"><span class="pre">load</span></code> returns the list too when
@@ -1080,8 +1103,10 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-6-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-6-0.svg"><img alt="What the code above draws" src="../_images/guides-export-6-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-export-6-1.svg"><img alt="What the code above draws" src="../_images/guides-export-6-1.svg" style="width: 160px;" />
+</a>
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">binary=True</span></code> (the default) means <code class="docutils literal notranslate"><span class="pre">write</span></code> returns <code class="docutils literal notranslate"><span class="pre">bytes</span></code>; <code class="docutils literal notranslate"><span class="pre">multipage=True</span></code> means <code class="docutils literal notranslate"><span class="pre">write</span></code> also takes a
@@ -1180,7 +1205,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
+</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
