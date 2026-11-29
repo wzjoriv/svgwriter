@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, NoReturn
 
-from ...attributes.names import PRESENTATION_ATTRIBUTES, svg_name
+from ...attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, svg_name
 from ._clusters import cluster_bounds
 from ._isolate import RangeEffects
 from ._textlayout import collect, number_list
@@ -280,7 +280,7 @@ class _Characters(RangeEffects):
 
     def __setattr__(self, name: str, value: Any) -> None:
         """``rng.fill = "red"`` (any presentation attribute) wraps the range in a styled ``<tspan>``."""
-        if svg_name(name) in PRESENTATION_ATTRIBUTES:
+        if svg_name(name) in PRESENTATION_ATTRIBUTES or svg_name(name) in CSS_PROPERTIES:
             self.wrap(**{name: value})
             return
         raise AttributeError(f"{type(self).__name__} has no attribute {name!r}")

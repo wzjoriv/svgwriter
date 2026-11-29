@@ -14,7 +14,13 @@ from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
 from ...._internal._typing import ElementId, Self
 from ...attributes.dimensions import check_dimension
-from ...attributes.names import LENGTH_ATTRIBUTES, PRESENTATION_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
+from ...attributes.names import (
+    CSS_PROPERTIES,
+    LENGTH_ATTRIBUTES,
+    PRESENTATION_ATTRIBUTES,
+    UNSUPPORTED_ATTRIBUTES,
+    svg_name,
+)
 from ...attributes.reference import IRI, FuncIRI
 from ...attributes.style import Style
 from ...color.color import Color, as_color
@@ -261,6 +267,10 @@ class AttributeAccess(_Host):
             return
         if key == "font" and _is_typeface(value):
             key = "font-family"
+        if key == "font-variation-settings":
+            from ...._internal._typography._variations import variation_css
+
+            value = variation_css(value)
         check_dimension(key, value)
         value = self._page_value(key, value)
         if key in COLOR_ATTRIBUTES and isinstance(value, str):
@@ -302,9 +312,10 @@ class AttributeAccess(_Host):
         return None if raw is None else Style(raw)
 
     def _store(self, key: str, value: AttrValue) -> None:
-        """Write *value* where it takes effect: the inline style when it declares *key* or the element has a theme
-        role (whose rule would override the attribute), else the attribute."""
-        style = self._inline_style() if key in PRESENTATION_ATTRIBUTES else None
+        """Write *value* where it takes effect: the inline style when it declares *key*, when *key* is a CSS-only
+        property, or when the element has a theme role (whose rule would override the attribute), else the
+        attribute."""
+        style = self._inline_style() if key in PRESENTATION_ATTRIBUTES or key in CSS_PROPERTIES else None
         if key in ROLE_OVERRIDABLE and value is not None and (style is None or key not in style) and _has_role(
                 self.attributes.get("class")):
             style = style if style is not None else Style()
@@ -312,7 +323,9 @@ class AttributeAccess(_Host):
             self.attributes.pop(key, None)
             self.attributes["style"] = style
             return
-        if style is None or key not in style:
+        if key in CSS_PROPERTIES and value is not None:
+            style = style if style is not None else Style()
+        elif style is None or key not in style:
             if value is not None:
                 self.attributes[key] = value
             return
@@ -389,7 +402,7 @@ class AttributeAccess(_Host):
         'blue'
         """
         key = svg_name(name)
-        style = self._inline_style() if key in PRESENTATION_ATTRIBUTES else None
+        style = self._inline_style() if key in PRESENTATION_ATTRIBUTES or key in CSS_PROPERTIES else None
         if style is not None and key in style:
             return style[key]
         return self.attributes.get(key, default)

@@ -9,7 +9,7 @@ import dataclasses
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -24,6 +24,9 @@ from ..._internal._typography._font_match import FaceStyle, FontStyle, Range, ax
 from ..._internal._typography._font_names import face_count
 from ..._internal._typography._sfnt import font_format, sfnt_bytes
 from .._constants import DEFAULT_FONT_SIZE, FAMILY_IDENTIFIER
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 __all__ = ["Face", "FaceMetrics", "css_family"]
 
@@ -121,6 +124,9 @@ class Face(Drawable):
         The file the face came from; None for installed or in-memory fonts.
     subfamily : str
         The style name inside the font (typographic name first), such as ``"SemiBold Italic"``.
+    variation : dict of str to float
+        The axis values the face is set to beyond its weight (``{"GRAD": 50, "opsz": 12}``), as
+        ``font_variation_settings`` sets them on text; empty for the font's defaults.
 
     Examples
     --------
@@ -139,6 +145,7 @@ class Face(Drawable):
     subfamily: str = REGULAR_SUBFAMILY
     typeface: Any = field(default=None, repr=False, compare=False)
     blob: bytes | None = field(default=None, repr=False, compare=False)
+    variation: dict[str, float] = field(default_factory=dict)
 
     def __svgwriter__(self) -> Any:
         """A sample line set in the face (``doc.add(face)``, notebook display)."""
@@ -249,18 +256,26 @@ class Face(Drawable):
         found = skia.Font(self.typeface, units).getMetrics()
         return FaceMetrics(units, *(round(value) for value in (-found.fAscent, found.fDescent, found.fXHeight, found.fCapHeight)))
 
-    def at(self, weight: float) -> Face:
-        """This face pinned to one weight of its range (a variable instance).
+    def at(self, weight: float | None = None, *, axes: Mapping[str, float] | None = None) -> Face:
+        """This face pinned to one weight of its range and to other axis values (a variable instance).
 
         Parameters
         ----------
-        weight : float
-            The weight; clamped to the face's range.
+        weight : float, optional
+            The weight; clamped to the face's range. Defaults to the current weight range.
+        axes : mapping of str to float, optional
+            Values of other axes by tag (``{"GRAD": 50, "opsz": 12}``), clamped to their ranges and
+            merged over the values already set; ``wght`` here sets the weight. Defaults to None.
 
         Returns
         -------
         Face
-            The same file with a single weight.
+            The same file at the requested position.
+
+        Raises
+        ------
+        ValueError
+            If *axes* names an axis the face does not have.
 
         Examples
         --------
@@ -268,8 +283,22 @@ class Face(Drawable):
         >>> svg.Typeface("sans-serif").face().at(400).weight[0] > 0
         True
         """
-        pinned = min(max(float(weight), self.weight[0]), self.weight[1])
-        return dataclasses.replace(self, weight=(pinned, pinned))
+        values = dict(axes or {})
+        unknown = sorted(set(values) - set(self.axes))
+        if unknown:
+            known = sorted(self.axes) or "none (a static face)"
+            raise ValueError(f"{self.family!r} has no {', '.join(map(repr, unknown))} axis; its axes are {known}")
+        if AXIS_WEIGHT in values:
+            weight = values.pop(AXIS_WEIGHT)
+        variation = dict(self.variation)
+        variation.update({tag: min(max(float(value), self.axes[tag][0]), self.axes[tag][2])
+                          for tag, value in values.items()})
+        if weight is None:
+            pinned = self.weight
+        else:
+            value = min(max(float(weight), self.weight[0]), self.weight[1])
+            pinned = (value, value)
+        return dataclasses.replace(self, weight=pinned, variation=variation)
 
     def measure(self, text: str, size: float = DEFAULT_FONT_SIZE) -> float:
         """Shaped advance width of *text* set in this face.
@@ -297,7 +326,8 @@ class Face(Drawable):
 
         weight = self.axes[AXIS_WEIGHT][1] if AXIS_WEIGHT in self.axes and self.weight[0] != self.weight[1] \
             else self.weight[0]
-        return text_width(text, css_family(self.family), size, weight=round(weight), italic=self.style != "normal")
+        return text_width(text, css_family(self.family), size, weight=round(weight), italic=self.style != "normal",
+                          font_variation_settings=self.variation or None)
 
     def to_css(self, *, embed: bool = True) -> str:
         """An ``@font-face`` rule for this face.

@@ -21,6 +21,7 @@ from ..._internal._escape import escape_attribute, escape_text
 from ..._internal._sentinels import MISSING, MissingType
 from ..._internal._typing import AnyPath
 from ...model.attributes.protocols import TextSink
+from ...model.attributes.rules import frozen_rules
 from ...model.attributes.values import format_value
 from ...model.batch import Batch
 from ...model.elements.core import Element, UnknownElement
@@ -274,7 +275,8 @@ class Writer:
         >>> Writer(pretty=False).to_string(Circle(5, 5, 2), xml_declaration=False)
         '<circle cx="5" cy="5" r="2"/>'
         """
-        return "".join(self.iter_chunks(element, **kwargs))
+        with frozen_rules():
+            return "".join(self.iter_chunks(element, **kwargs))
 
     def write(self, element: Element, target: AnyPath | TextSink, **kwargs: Any) -> None:
         """Write to a filesystem path or any object with ``write(str)``.
@@ -319,8 +321,9 @@ class Writer:
             self._write_stream(element, stream, **kwargs)
 
     def _write_stream(self, element: Element, stream: TextSink, **kwargs: Any) -> None:
-        for chunk in self.iter_chunks(element, **kwargs):
-            stream.write(chunk)
+        with frozen_rules():
+            for chunk in self.iter_chunks(element, **kwargs):
+                stream.write(chunk)
 
 
 def iter_chunks(element: Element, **kwargs: Any) -> Iterator[str]:

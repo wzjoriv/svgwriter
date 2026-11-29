@@ -12,7 +12,7 @@ dark = "theme-dark.toml"
 retro = "theme-retro.toml"
 
 [outputs]
-formats = ["svg", "png"]
+formats = ["svg", "png", "pdf"]
 png = { scale = 2 }
 
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
