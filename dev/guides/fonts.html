@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -345,6 +345,9 @@ private-use code points, kerning pairs, and files in OpenType (<code class="docu
 <span class="n">fb</span><span class="o">.</span><span class="n">cheatsheet</span><span class="p">()</span>                                       <span class="c1"># every glyph on a sheet, to check the drawing</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-fonts-0-0.svg" />
+</figure>
 <p>The coordinate convention follows svgwriter, not the font file:</p>
 <ul class="simple">
 <li><p>Drawings keep y pointing down. The drawing’s <code class="docutils literal notranslate"><span class="pre">y=0</span></code> is the baseline, so letters sit at negative y and
@@ -369,6 +372,9 @@ characters or icon names; negative values pull the pair together.</p>
 <span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">()</span>                                     <span class="c1"># the SVG carries the font</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-fonts-1-0.svg" />
+</figure>
 <p><code class="docutils literal notranslate"><span class="pre">fb.to_bytes(&quot;.ttf&quot;)</span></code> returns the file’s content without writing it.</p>
 <p>To reach the font by name everywhere, register the file (or its bytes) as a font preset; a plugin can
 ship it through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group (see <a class="reference internal" href="text.html#registering-fonts-by-name"><span class="std std-ref">Typography</span></a>):</p>
@@ -376,6 +382,9 @@ ship it through the <code class="docutils literal notranslate"><span class="pre"
 <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"lo"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-fonts-2-0.svg" />
+</figure>
 </section>
 <section id="formats">
 <h2>Formats<a class="headerlink" href="#formats" title="Link to this heading">¶</a></h2>
@@ -420,6 +429,9 @@ ship it through the <code class="docutils literal notranslate"><span class="pre"
 <span class="n">sheet</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"icons.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-fonts-3-0.svg" />
+</figure>
 <p>Each icon gets the next private-use code point from U+E000 in the order it is added, and adding a name
 again keeps its code point, so pages that use the font stay valid. The drawing may use any coordinates: it
 is scaled to fit the em (ascent plus descent, or <code class="docutils literal notranslate"><span class="pre">size=</span></code>) and centered in a square advance. <code class="docutils literal notranslate"><span class="pre">icon()</span></code> returns

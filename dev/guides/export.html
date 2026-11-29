@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -1064,6 +1064,13 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 <span class="n">second</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"deck.pptx"</span><span class="p">,</span> <span class="n">slide</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>        <span class="c1"># one slide, as before</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-5-2.svg"><img alt="What the code above draws" src="../_images/guides-export-5-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centred on their slides. Other formats
 hold one drawing and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a list. The low-level <code class="docutils literal notranslate"><span class="pre">load</span></code> returns the list too when

@@ -159,7 +159,9 @@ keyword options; patterns, gradients, markers and effects sit beside them in the
 The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
 text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/examples/24_presets/presets.py) builds it):
 
-![Every filter on the same sample](../_static/examples/filter_gallery.png)
+```{svg-figure} filter_gallery
+:alt: Every filter on the same sample
+```
 
 | Group | Filters |
 |---|---|

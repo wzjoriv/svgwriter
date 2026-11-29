@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -549,6 +549,10 @@ proportions on screen and centres it in the extent; <code class="docutils litera
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"plot.pdf"</span><span class="p">)</span>                           <span class="c1"># the badge stays vector</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-documents-8-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" style="width: 160px;" />
+</a>
+</figure>
 <p>Gradient fills become a small image clipped to their shape, and elements with filters or masks become a
 picture of how they look (<code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> keeps them as plain shapes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the picture’s
 resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything matplotlib cannot show is
@@ -621,6 +625,10 @@ applied and curves flattened to within <code class="docutils literal notranslate
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-documents-11-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" style="width: 160px;" />
+</a>
+</figure>
 <p>Files go through the <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats (<a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>), which need no shapely:
 <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;parks.geojson&quot;)</span></code> draws each Feature as one element, and <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;parks.geojson&quot;)</span></code>
 writes each top-level element as a Feature.</p>

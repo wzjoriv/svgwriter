@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
     
     
 
@@ -362,6 +362,9 @@ with arrowheads for directed graphs, and node or edge attributes (<code class="d
 <span class="n">graph</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>                    <span class="c1"># the page wraps the drawing, with a margin</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-0-0.svg" />
+</figure>
 <p>Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
 vertices keyed by <code class="docutils literal notranslate"><span class="pre">name</span></code> when set (else by index); rustworkx payloads, where a dict holds the
 attributes and any other node payload is the label (any other edge payload the weight).</p>
@@ -405,6 +408,9 @@ characters as plain text, without its layout.</p>
 <span class="n">slide</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"formula.pptx"</span><span class="p">)</span>      <span class="c1"># an editable equation, not shapes</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+</figure>
 <p>Without the extra these formats raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command.</p>
 </section>
 <section id="slide-effects">
