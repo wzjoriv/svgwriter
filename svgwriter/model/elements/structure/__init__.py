@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ._containers import Defs, Group
+from ._containers import Defs, Group, Layer
 from ._descriptive import Desc, Metadata, Title
 from ._external import ColorProfile, StyleElement, View
 from ._image import Image
@@ -17,6 +17,7 @@ __all__ = [
     "Defs",
     "Desc",
     "Group",
+    "Layer",
     "Image",
     "Pixels",
     "Metadata",

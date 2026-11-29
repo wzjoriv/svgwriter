@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import Any
 
 from ...model.elements.core import Element
-from ...model.elements.structure import Group
+from ...model.elements.structure import Layer
 from ._constants import GROUP_MODE, LABEL, LAYER
 
 __all__ = ["by_label", "is_layer", "layers", "new_layer"]
@@ -32,10 +32,10 @@ def is_layer(element: Element) -> bool:
     >>> svg.inkscape.is_layer(svg.inkscape.new_layer("Sky")), svg.inkscape.is_layer(svg.group())
     (True, False)
     """
-    return element.tag == "g" and element.attributes.get(GROUP_MODE) == LAYER
+    return isinstance(element, Layer) or element.tag == "g" and element.attributes.get(GROUP_MODE) == LAYER
 
 
-def new_layer(label: str, **kwargs: Any) -> Group:
+def new_layer(label: str, **kwargs: Any) -> Layer:
     """Build an empty Inkscape layer.
 
     Parameters
@@ -47,7 +47,7 @@ def new_layer(label: str, **kwargs: Any) -> Group:
 
     Returns
     -------
-    Group
+    Layer
         The layer.
 
     See Also
@@ -60,12 +60,10 @@ def new_layer(label: str, **kwargs: Any) -> Group:
     >>> svg.inkscape.new_layer("Sky").label
     'Sky'
     """
-    layer = Group(**kwargs)
-    layer.attributes.update({GROUP_MODE: LAYER, LABEL: label})
-    return layer
+    return Layer(name=label, **kwargs)
 
 
-def layers(root: Element) -> dict[str, Group]:
+def layers(root: Element) -> dict[str, Layer]:
     """Every layer and sublayer under *root*, in document order, by label.
 
     Parameters
@@ -75,7 +73,7 @@ def layers(root: Element) -> dict[str, Group]:
 
     Returns
     -------
-    dict of str to Group
+    dict of str to Layer
         Layers by ``inkscape:label`` (their id when unlabelled); when two share a
         label, the first one is kept.
 
@@ -86,7 +84,7 @@ def layers(root: Element) -> dict[str, Group]:
     >>> list(svg.inkscape.layers(root))
     ['Back', 'Front']
     """
-    found: dict[str, Group] = {}
+    found: dict[str, Layer] = {}
     for element in root.iter("g"):
         if is_layer(element):
             found.setdefault(element.label or element.id or "", element)  # type: ignore[arg-type]
