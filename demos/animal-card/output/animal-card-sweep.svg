@@ -8,52 +8,117 @@
     <rect x="12" y="12" width="240" height="336" rx="16" style="stroke:#dbe2ea;stroke-width:1" class="role-surface"/>
     <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title"><set attributeName="visibility" begin="1s" fill="freeze" to="hidden"/>Fox</text>
     <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>Owl</text>
-    <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>Turtle</text>
+    <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>Panda</text>
+    <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title" visibility="hidden"><set attributeName="visibility" begin="3s" fill="freeze" to="visible"/><set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>Whale</text>
+    <text x="30" y="48" style="fill:#1e293b;font-weight:bold" class="role-title" visibility="hidden"><set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>Bee</text>
     <rect x="174" y="32" width="60" height="20" rx="10" fill-opacity="0.14" fill="#0d9488">
-      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
-      <animate attributeName="width" values="60;60;81;81;46;46" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
-      <animate attributeName="x" values="174;174;153;153;188;188" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
+      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
+      <animate attributeName="width" values="60;60;81;81;53;53;60;60" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
+      <animate attributeName="x" values="174;174;153;153;181;181;174;174" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
     </rect>
-    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488"><set attributeName="visibility" begin="1s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;211;211" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>Forest</text>
-    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;211;211" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>Night sky</text>
-    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;211;211" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>Pond</text>
+    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488"><set attributeName="visibility" begin="1s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;207.5;207.5;204;204" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>Forest</text>
+    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;207.5;207.5;204;204" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>Night sky</text>
+    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;207.5;207.5;204;204" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>Mountains</text>
+    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="3s" fill="freeze" to="visible"/><set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;207.5;207.5;204;204" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>Ocean</text>
+    <text x="204" y="46" style="font-weight:600;text-anchor:middle" class="role-caption" fill="#0d9488" visibility="hidden"><set attributeName="visibility" begin="4s" fill="freeze" to="visible"/><animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/><animate attributeName="x" values="204;204;193.5;193.5;207.5;207.5;204;204" keyTimes="0;0.183333;0.2;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>Meadow</text>
     <rect x="30" y="64" width="204" height="146.88" rx="10" fill-opacity="0.12" fill="#0d9488">
-      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
+      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
     </rect>
     <g transform="translate(70.3104 75.7504) scale(1.0282)">
-      <rect x="26" y="80" width="14" height="20" rx="6" fill="#86efac" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </rect>
-      <rect x="48" y="80" width="14" height="20" rx="6" fill="#86efac" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </rect>
-      <rect x="70" y="80" width="14" height="20" rx="6" fill="#86efac" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </rect>
-      <polygon points="6,84 20,78 20,88" fill="#86efac" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+      <ellipse cx="52" cy="38" rx="14" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="2" transform="rotate(-20 52 38)" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </ellipse>
+      <ellipse cx="74" cy="38" rx="14" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="2" transform="rotate(20 74 38)" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </ellipse>
+      <polygon points="92,66 112,72 92,78" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
       </polygon>
-      <circle cx="100" cy="68" r="14" fill="#86efac" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </circle>
-      <circle cx="104" cy="64" r="3" fill="#1e293b" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </circle>
-      <path d="M14 86 A44 44 0 0 1 98 86 Z" fill="#16a34a" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </path>
-      <circle cx="56" cy="64" r="11" fill="#4ade80" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </circle>
-      <circle cx="34" cy="76" r="7" fill="#4ade80" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </circle>
-      <circle cx="78" cy="76" r="7" fill="#4ade80" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
-      </circle>
-      <rect x="10" y="84" width="92" height="7" rx="3.5" fill="#15803d" visibility="hidden">
-        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+      <ellipse cx="62" cy="72" rx="34" ry="26" fill="#facc15" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </ellipse>
+      <rect x="52" y="48" width="8" height="48" rx="4" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
       </rect>
+      <rect x="72" y="48" width="8" height="48" rx="4" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </rect>
+      <circle cx="24" cy="70" r="15" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </circle>
+      <circle cx="19" cy="66" r="4" fill="#ffffff" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </circle>
+      <path d="M20 56 Q14 42 6 40" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </path>
+      <path d="M28 56 Q28 42 22 36" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" visibility="hidden">
+        <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      </path>
+      <path d="M8 72 Q10 34 56 34 Q96 34 102 64 L118 48 L114 70 L118 92 L102 78 Q94 100 56 100 Q8 100 8 72 Z" fill="#3b82f6" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </path>
+      <path d="M12 82 Q60 94 100 78 Q92 96 56 96 Q20 96 12 82 Z" fill="#bfdbfe" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </path>
+      <circle cx="30" cy="64" r="4" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </circle>
+      <path d="M22 78 Q30 84 38 78" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </path>
+      <rect x="50" y="16" width="5" height="16" rx="2.5" fill="#93c5fd" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </rect>
+      <circle cx="44" cy="12" r="5" fill="#93c5fd" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </circle>
+      <circle cx="61" cy="12" r="5" fill="#93c5fd" visibility="hidden">
+        <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>
+      </circle>
+      <circle cx="26" cy="30" r="15" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </circle>
+      <circle cx="94" cy="30" r="15" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </circle>
+      <circle cx="60" cy="66" r="44" fill="#ffffff" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </circle>
+      <ellipse cx="42" cy="62" rx="10" ry="14" fill="#1e293b" transform="rotate(30 42 62)" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </ellipse>
+      <circle cx="42" cy="59" r="4" fill="#ffffff" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </circle>
+      <ellipse cx="78" cy="62" rx="10" ry="14" fill="#1e293b" transform="rotate(-30 78 62)" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </ellipse>
+      <circle cx="78" cy="59" r="4" fill="#ffffff" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </circle>
+      <ellipse cx="60" cy="82" rx="8" ry="5" fill="#1e293b" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </ellipse>
+      <path d="M52 92 Q60 98 68 92" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" visibility="hidden">
+        <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+        <set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>
+      </path>
       <polygon points="26,30 30,6 48,26" fill="#a16207" visibility="hidden">
         <set attributeName="visibility" begin="1s" fill="freeze" to="visible"/>
         <set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>
@@ -129,28 +194,32 @@
     <text x="30" y="238.88" style="fill:#64748b" class="role-text">speed</text>
     <rect x="91.2" y="230.88" width="142.8" height="8" rx="4" fill="#e8edf3"/>
     <rect x="91.2" y="230.88" width="114.24" height="8" rx="4" fill="#0d9488">
-      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
-      <animate attributeName="width" values="114.24;114.24;85.68;85.68;28.56;28.56" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
+      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
+      <animate attributeName="width" values="114.24;114.24;85.68;85.68;28.56;28.56;71.4;71.4;85.68;85.68" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
     </rect>
     <text x="30" y="260.88" style="fill:#64748b" class="role-text">size</text>
     <rect x="91.2" y="252.88" width="142.8" height="8" rx="4" fill="#e8edf3"/>
     <rect x="91.2" y="252.88" width="57.12" height="8" rx="4" fill="#0d9488">
-      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
-      <animate attributeName="width" values="57.12;57.12;42.84;42.84;71.4;71.4" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
+      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
+      <animate attributeName="width" values="57.12;57.12;42.84;42.84;114.24;114.24;142.8;142.8;14.28;14.28" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
     </rect>
     <text x="30" y="282.88" style="fill:#64748b" class="role-text">smarts</text>
     <rect x="91.2" y="274.88" width="142.8" height="8" rx="4" fill="#e8edf3"/>
     <rect x="91.2" y="274.88" width="128.52" height="8" rx="4" fill="#0d9488">
-      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
-      <animate attributeName="width" values="128.52;128.52;99.96;99.96;71.4;71.4" keyTimes="0;0.305556;0.333333;0.638889;0.666667;1" begin="0s" dur="3s" fill="freeze"/>
+      <animate attributeName="fill" values="#0d9488;#0d9488;#0284c7;#0284c7;#7c3aed;#7c3aed;#e11d48;#e11d48;#d97706;#d97706" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
+      <animate attributeName="width" values="128.52;128.52;99.96;99.96;71.4;71.4;114.24;114.24;57.12;57.12" keyTimes="0;0.183333;0.2;0.383333;0.4;0.583333;0.6;0.783333;0.8;1" begin="0s" dur="5s" fill="freeze"/>
     </rect>
     <line x1="30" y1="298.88" x2="234" y2="298.88" stroke="#dbe2ea" stroke-width="1"/>
     <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption"><set attributeName="visibility" begin="1s" fill="freeze" to="hidden"/>Uses the Earth's magnetic field</text>
-    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>Can turn its head about</text>
-    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>Some kinds can breathe</text>
+    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>Can turn its head about 270</text>
+    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>Spends 10 to 16 hours a day</text>
+    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="3s" fill="freeze" to="visible"/><set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>A blue whale's heart weighs</text>
+    <text x="30" y="314.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>Bees dance to tell each other</text>
     <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption"><set attributeName="visibility" begin="1s" fill="freeze" to="hidden"/>to aim its pounce.</text>
-    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>270 degrees.</text>
-    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>through their tail end.</text>
+    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>degrees to look behind it.</text>
+    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="3s" fill="freeze" to="hidden"/>eating bamboo.</text>
+    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="3s" fill="freeze" to="visible"/><set attributeName="visibility" begin="4s" fill="freeze" to="hidden"/>about as much as a piano.</text>
+    <text x="30" y="332.88" style="font-style:italic;fill:#64748b" class="role-caption" visibility="hidden"><set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>where the flowers are.</text>
     <animateTransform attributeName="transform" values="0 -40;0 0" additive="sum" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
     <animate attributeName="opacity" values="0;1" begin="0s" dur="0.8s" fill="freeze"/>
   </g>

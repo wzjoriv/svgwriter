@@ -1,13 +1,27 @@
 """The card face: stock, name and habitat badge, the framed drawing, the stat bars and the fun fact."""
 
+import textwrap
+from typing import NamedTuple
+
 import svgwriter as svg
 
-from .animals import INK, Animal
+from .animals import Drawing
+from .animals._colors import INK
 from .stats import BORDER, MUTED, stat_bar
 
 MARGIN = 12       # clear space around the card
 PAD = 18          # inner padding of the card
 ART = 0.72        # height of the drawing panel, as a share of the card width
+FACT_CHARS = 32   # the fun fact wraps at about this many characters a line
+
+
+class Animal(NamedTuple):
+    """One card's content: the habitat badge, the stats out of ten, the fun fact and the drawing."""
+
+    habitat: str
+    stats: dict[str, int]
+    fact: str
+    draw: Drawing
 
 
 def card_face(doc: svg.Document, name: str, animal: Animal, accent: svg.Color, *, width: float,
@@ -38,7 +52,7 @@ def card_face(doc: svg.Document, name: str, animal: Animal, accent: svg.Color, *
             y += 22
 
         doc.line(left, y + 2, left + inner, y + 2, stroke=BORDER, stroke_width=1)
-        for line in animal.fact:
+        for line in textwrap.wrap(animal.fact, FACT_CHARS):
             y += 18
             doc.text(line, x=left, y=y, fill=MUTED, font_style="italic").as_role("caption")
     return group

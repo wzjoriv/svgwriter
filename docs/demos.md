@@ -16,7 +16,7 @@ values. `python scripts/dev.py svgwriter demo-notebooks build` writes them.
 ![Animal trading cards: a fox, an owl and a turtle](_static/demos/animal-card.png)
 
 [`demos/animal-card`](https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card): a trading card for an
-animal drawn from flat shapes, with buttons for the animal, swatches for the accent colour and a corner radius
+animal drawn from flat shapes, with a menu of ten animals (one drawing module and one CSV row each), swatches for the accent colour and a corner radius
 slider (`@svg.widgets.controls`), a habitat badge, stat bars and a fun fact, and a sweep through the animals
 written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb).
 
