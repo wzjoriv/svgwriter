@@ -36,6 +36,7 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
+    from ...._internal._flat._text_runs import TextRun
     from ....document import Document
     from ....model.color.color import Color
 
@@ -124,14 +125,14 @@ def _shfill(shading: Shading, height: float) -> str:
             f"/Function {_function(shading.stops)} >> shfill")
 
 
-def _postscript_font(run: Any) -> str:
+def _postscript_font(run: TextRun) -> str:
     names = run.family.lower()
     kind = "mono" if any(w in names for w in MONOSPACE_WORDS) else (
         "serif" if any(w in names for w in SERIF_WORDS) or ("serif" in names and "sans" not in names) else "sans")
     return POSTSCRIPT_FONTS[(kind, run.bold, run.italic)]
 
 
-def _text(run: Any, height: float) -> str:
+def _text(run: TextRun, height: float) -> str:
     """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII."""
     from ....ops.text import text_outline
 

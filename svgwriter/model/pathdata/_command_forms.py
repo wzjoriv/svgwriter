@@ -6,13 +6,16 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import fields, replace
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
 from ..._internal._typing import Self
 from ..transform.matrix import Point
+
+if TYPE_CHECKING:
+    from dataclasses import Field
 
 __all__ = ["CommandForms", "PathCommand", "XYEnd"]
 
@@ -146,6 +149,8 @@ class PathCommand(CommandForms, ABC, Drawable):
     code: ClassVar[str]
     coordinates: ClassVar[tuple[str, ...]] = ()
     relative: bool
+    if TYPE_CHECKING:
+        __dataclass_fields__: ClassVar[dict[str, Field[Any]]]
 
     def __svgwriter__(self) -> Any:
         """The command drawn from the origin, which is marked (``doc.add(command)``, notebook display)."""

@@ -5,7 +5,7 @@ Vector page formats: PDF (via skia), TikZ and EPS, out and in.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -336,8 +336,15 @@ def read_eps(data: bytes) -> Document:
 
 
 class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
-    write = staticmethod(pdf)
-    read = staticmethod(read_pdf)
+    def write(self, document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
+              text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
+              **options: Any) -> bytes:
+        """Vector PDF drawn by skia: shapes stay vector, text stays selectable, images are embedded."""
+        return pdf(document, title=title, author=author, text=text, units_per_inch=units_per_inch, icc=icc, **options)
+
+    def read(self, data: bytes, *, page: int | None = 0, **options: Any) -> Document | list[Document]:
+        """The paths, images, clips and text of a PDF page as elements."""
+        return read_pdf(data, page=page, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """The ``%PDF-`` header within the first kilobyte."""
@@ -346,8 +353,14 @@ class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=
 
 class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False,
                  extension_options={".tex": {"standalone": True}}, priority=PRIORITY_TEX):
-    write = staticmethod(tikz)
-    read = staticmethod(read_tikz)
+    def write(self, document: Document, *, standalone: bool = False, text: bool = True,
+              units_per_inch: float = PX_PER_INCH, **options: Any) -> str:
+        """A TikZ picture of the flattened vector content (gradients as shadings; images skipped)."""
+        return tikz(document, standalone=standalone, text=text, units_per_inch=units_per_inch, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        r"""TikZ ``\draw``, ``\fill``, ``\filldraw`` and ``\path`` commands as paths."""
+        return read_tikz(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``tikzpicture`` environment, ``\\tikz`` command or the ``tikz`` package."""
@@ -356,8 +369,14 @@ class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False
 
 
 class EpsFormat(Format, name="eps", extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
-    write = staticmethod(eps)
-    read = staticmethod(read_eps)
+    def write(self, document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH,
+              **options: Any) -> bytes:
+        """Encapsulated PostScript of the flattened vector content (solid paints; images skipped)."""
+        return eps(document, text=text, units_per_inch=units_per_inch, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """EPS and PostScript drawings as paths, run by a small PostScript interpreter."""
+        return read_eps(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """The ``%!PS`` PostScript header (EPS and plain PostScript)."""

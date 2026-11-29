@@ -188,7 +188,7 @@ POSTSCRIPT_FONTS: Final = {
 }
 MONOSPACE_WORDS: Final = ("mono", "courier", "consolas", "menlo")
 SERIF_WORDS: Final = ("times", "georgia", "garamond")
-PS_ESCAPES: Final = {"\\": "\\\\", "(": "\\(", ")": "\\)"}
+PS_ESCAPES: Final[dict[str, str]] = {"\\": "\\\\", "(": "\\(", ")": "\\)"}
 PS_HEADER: Final = b"%!"
 DOS_EPS_MAGIC: Final = b"\xc5\xd0\xd3\xc6"
 DOS_EPS_HEADER: Final = struct.Struct("<4sII")

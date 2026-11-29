@@ -84,7 +84,9 @@ def parse_tracks(spec: TracksLike | None, scale: float = 1.0) -> list[Track]:
     """
     if spec is None:
         return []
-    if isinstance(spec, int) and not isinstance(spec, bool):
+    if isinstance(spec, bool):
+        raise TypeError(f"tracks need a count, a string or a sequence of sizes, got {spec!r}")
+    if isinstance(spec, int):
         if spec < 1:
             raise ValueError(f"a grid needs at least one track, got {spec}")
         return [_track(IMPLICIT_TRACK, scale)] * spec

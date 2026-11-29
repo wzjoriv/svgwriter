@@ -70,7 +70,7 @@ def morph(target: Element, source: Element, *, attributes: bool = True) -> None:
     old, new = target.children, list(source.children)
     if len(old) == len(new) and all(_matches(a, b) for a, b in zip(old, new, strict=True)):
         for position, (a, b) in enumerate(zip(old, new, strict=True)):
-            if isinstance(a, str):
+            if isinstance(a, str) or isinstance(b, str):
                 old[position] = b
             else:
                 morph(a, b)

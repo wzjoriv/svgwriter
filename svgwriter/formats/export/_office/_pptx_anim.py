@@ -74,7 +74,7 @@ class SlideAnimations:
 
     def write(self, slide: Any, size: tuple[float, float]) -> list[str]:
         """Add the queued effects to *slide*; return the animations that had no shape to play on."""
-        from lxml import etree
+        from lxml import etree  # type: ignore[attr-defined]
 
         missing = [f"animation on <{tag}>" for key, tag in self.targets.items() if key not in self.used]
         if self.shapes:

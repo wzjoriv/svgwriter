@@ -134,7 +134,7 @@ def typing_gate(kind: str = typer.Argument(..., help="sources: the package again
         raise typer.Exit(1 if found else 0)
     current = counts(found)
     if update:
-        BASELINE.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8")
+        BASELINE.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8", newline="\n")
         typer.echo(f"wrote {BASELINE.name}: {len(found)} errors")
         return
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
