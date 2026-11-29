@@ -1,0 +1,15 @@
+# The card's look: white card stock, slate ink and the font of the card text; the page around it stays clear.
+name = "animal-card"
+extends = "light"
+
+[palette]
+surface = "#ffffff"        # the card stock
+foreground = "#1e293b"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+
+[fonts.sizes]
+title = 22                 # the animal's name
+text = 12                  # stat labels
+caption = 11               # the badge and the fun fact

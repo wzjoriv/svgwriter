@@ -13,7 +13,7 @@ SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 CONTROLLED = {
     "hero-banner": {"count", "melt", "speed"},
     "calculator-kit": {"style", "shape", "layout", "accent"},
-    "playing-card": {"rank", "suit", "hue", "iridescence"},
+    "animal-card": {"animal", "accent"},
     "beach-cleanup-poster": {"theme", "hue", "title"},
     "game-title-screen": {"title", "first", "second", "buttons"},
 }
