@@ -79,6 +79,103 @@ vertically (CSS `justify-items` and `align-items`); both default to `"stretch"`,
 children to the cell. `grid.span(child, columns=, rows=)` lets a child cover several cells; children fill
 the grid row by row, skipping cells already taken.
 
+## Sizing children
+
+Each child fits its content unless told otherwise. `svg.layout.item(child, ...)` sets how layouts size and
+place one child and returns it, so it works inline. The options stay with the child, before or after it
+joins a layout; each call replaces the earlier options.
+
+| Option | Meaning |
+| --- | --- |
+| `grow` | share of a stack's free space along its axis, shared with spacers by weight |
+| `width`, `height` | the size the layout gives the child; `"50%"` is half the parent's inner box |
+| `min_width`, `max_width`, `min_height`, `max_height` | limits when the child grows, stretches or starts outside them |
+| `align` | the child's own alignment, in place of the parent's (`justify` too, in a grid) |
+| `pin`, `offset` | float the child over its parent; see [Overlays and pins](#overlays-and-pins) |
+
+```python
+import svgwriter as svg
+
+item = svg.layout.item
+search = item(svg.rect(0, 0, 10, 24, rx=4).as_role("box"), grow=1, max_width=240)
+bar = svg.HStack(svg.text("Find", font_size=14), search, item(svg.circle(0, 0, 6), align="center"),
+                 width=320, gap=8, padding=8)
+print(search.bbox.width)                      # the field takes the free width, up to 240
+```
+
+Growing stretches rects, images, text blocks and nested layouts; a shape that cannot stretch keeps its size
+and the space goes to its slot. A growing child capped by its `max_width` hands the rest to the other
+growing children and spacers.
+
+Layout groups take the same limits as arguments: `min_width`, `max_width`, `min_height` and `max_height`
+bound the outer size, whether it fits the content, is fixed, grows or is stretched by the parent.
+`aspect_ratio` (width divided by height) gives a frame its other side from one known side, or grows the
+short side of a frame that fits its content.
+
+A percentage (`width="50%"`, `max_width="25%"`) refers to the parent layout's inner box: its size minus
+padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
+
+```python
+import svgwriter as svg
+
+half = svg.VStack(svg.text("Left", font_size=12), width="50%", padding=8, background="box")
+tile = svg.VStack(svg.text("Square", font_size=12), aspect_ratio=1, padding=8, background="surface")
+page = svg.HStack(half, tile, width=400, gap=10)
+print(half.bbox.width, tile.bbox.width == tile.bbox.height)
+```
+
+## Wrapped text
+
+`svg.TextBlock` is text that breaks into lines to fit the width it is given: its own `width`, its
+`max_width`, or the width a stack gives it. It stays real SVG text, one `<text>` with a `<tspan>` per line,
+measured with the same font measurement the layout uses for every label. Font settings go on the block and
+the text inherits them.
+
+```python
+import svgwriter as svg
+
+caption = svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
+                        font_size=12, max_lines=2)
+card = svg.VStack(svg.rect(0, 0, 160, 90).as_role("accent"), caption, width=160, gap=6)
+print(caption.lines)                          # two lines, the second ending in an ellipsis
+```
+
+| Argument | Meaning |
+| --- | --- |
+| `max_lines` | most lines to show; the last one ends in `ellipsis` when words are left over |
+| `ellipsis` | the mark, `"…"` by default; `""` cuts without one |
+| `line_height` | baseline distance as a multiple of the font size (1.2) |
+| `align` | `"start"`, `"center"` or `"end"` for each line |
+
+In a `VStack` with a width the block wraps to that width; in a `VStack` sized by its content it wraps to
+the widest other child, so a caption never widens its card. In an `HStack` that is too narrow, text blocks
+narrow down to their longest word before the row overflows, and `item(block, grow=1)` lets a block take
+the free width. Newlines always break; a word longer than the width stays whole on its own line.
+
+## Overlays and pins
+
+`svg.Overlay` puts its children on top of each other, later ones painted over earlier ones, each aligned
+within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, `"center"` (the default),
+`"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The overlay is as large as its largest child.
+
+A pinned child floats over its parent instead of being laid out, so it does not change the parent's size or
+take room from neighbours. `pin="top_right"` puts the child's top-right corner on the parent's; a pair names
+the child's point and the parent's point, so `pin=("center", "top_right")` centres a badge on the corner.
+`offset` shifts it. Pins work in every layout group.
+
+`clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
+
+```python
+import svgwriter as svg
+
+item = svg.layout.item
+photo = svg.rect(0, 0, 160, 100).as_role("accent")
+badge = item(svg.circle(0, 0, 10).as_role("title"), pin=("center", "top_right"), offset=(-6, 6))
+card = svg.Overlay(photo, svg.text("Lagoon", font_size=14), badge, align="bottom_left", padding=8,
+                   clip=True, background=svg.rect(0, 0, 1, 1, rx=10).as_role("surface"))
+print(card.bbox)
+```
+
 ## Changes re-lay the group out
 
 Layout is lazy. Nothing is computed while you build or edit: a group arranges itself when it or one of its

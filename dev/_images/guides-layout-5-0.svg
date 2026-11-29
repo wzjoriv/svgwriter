@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="78.88" height="30.88" viewBox="-5.44 -5.44 78.88 30.88" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="157.0732" viewBox="-2 -2 164 128.8" version="1.1">
+  <style id="s8447dc-svgwriter-theme" type="text/css">.s8447dc-role-accent { fill:#fbbf24;stroke:none }</style>
   <g>
-    <rect x="0" y="0" width="20" height="20" fill="gold"/>
-    <rect x="0" y="0" width="20" height="20" fill="teal" transform="translate(24)"/>
-    <rect x="0" y="0" width="20" height="20" fill="tomato" transform="translate(48)"/>
+    <rect x="0" y="0" width="160" height="90" class="s8447dc-role-accent" fill="#fbbf24" stroke="none"/>
+    <g font-size="12" transform="translate(0 96)">
+      <text><tspan x="0" y="11.3602">Reef fish gather where the</tspan><tspan x="0" y="25.7602">current brings plankton pas&#8230;</tspan></text>
+    </g>
   </g>
 </svg>

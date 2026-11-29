@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <g>
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 180 120" version="1.1">
+  <style id="s735c40-svgwriter-theme" type="text/css">.s735c40-role-surface { fill:#f4f6f8;stroke:none }
+.s735c40-role-accent { fill:#fbbf24;stroke:none }
+.s735c40-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+  <defs>
+    <clipPath id="s735c40-clipPath1">
+      <rect x="0" y="0" width="176" height="116"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#s735c40-clipPath1)">
+    <rect x="0" y="0" width="176" height="116" rx="10" class="s735c40-role-surface" fill="#f4f6f8" stroke="none"/>
+    <rect x="0" y="0" width="160" height="100" class="s735c40-role-accent" transform="translate(8 8)" fill="#fbbf24" stroke="none"/>
+    <text font-size="14" transform="translate(8 105.0332)">Lagoon</text>
+    <circle cx="0" cy="0" r="10" class="s735c40-role-title" transform="translate(170 6)" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700"/>
   </g>
 </svg>

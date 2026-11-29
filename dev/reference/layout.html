@@ -328,8 +328,8 @@
 <p>Stacks and grids that place their children by size; see the <a class="reference internal" href="../guides/layout.html"><span class="std std-doc">Layout guide</span></a>.
 <code class="docutils literal notranslate"><span class="pre">svg.VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Grid</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Spacer</span></code> are also available at the top level.</p>
 <p id="module-svgwriter.model.layout">Layout groups: stacks and grids that place their children by size.</p>
-<p><a class="reference internal" href="#svgwriter.model.layout.VStack" title="svgwriter.model.layout.VStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VStack</span></code></a>, <a class="reference internal" href="#svgwriter.model.layout.HStack" title="svgwriter.model.layout.HStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">HStack</span></code></a> and <a class="reference internal" href="#svgwriter.model.layout.Grid" title="svgwriter.model.layout.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a> are <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> elements that move their
-children (and stretch rects, images and nested layouts) from their measured boxes, with gaps,
+<p><a class="reference internal" href="#svgwriter.model.layout.VStack" title="svgwriter.model.layout.VStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VStack</span></code></a>, <a class="reference internal" href="#svgwriter.model.layout.HStack" title="svgwriter.model.layout.HStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">HStack</span></code></a>, <a class="reference internal" href="#svgwriter.model.layout.Grid" title="svgwriter.model.layout.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a>, <a class="reference internal" href="#svgwriter.model.layout.Overlay" title="svgwriter.model.layout.Overlay"><code class="xref py py-class docutils literal notranslate"><span class="pre">Overlay</span></code></a> and <a class="reference internal" href="#svgwriter.model.layout.TextBlock" title="svgwriter.model.layout.TextBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">TextBlock</span></code></a> are
+<code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> elements that move their children (and stretch rects, images and nested layouts) from their measured boxes, with gaps,
 padding, alignment and an optional background. Changing a child, the gap or the size re-lays
 the group out the next time it is measured or written. The output is plain groups with
 transforms, so every exporter keeps the layout.</p>
@@ -350,7 +350,7 @@ transforms, so every exporter keeps the layout.</p>
 </figure>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Frame">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Child" title="svgwriter.types.Child"><span class="pre">Child</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PaddingLike" title="svgwriter.types.PaddingLike"><span class="pre">PaddingLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutMeasure" title="svgwriter.types.LayoutMeasure"><span class="pre">LayoutMeasure</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'visual'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/layout/_frame.html#Frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Frame" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Child" title="svgwriter.types.Child"><span class="pre">Child</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PaddingLike" title="svgwriter.types.PaddingLike"><span class="pre">PaddingLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutMeasure" title="svgwriter.types.LayoutMeasure"><span class="pre">LayoutMeasure</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'visual'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/layout/_frame.html#Frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Frame" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
 <p>A <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> that places its children itself; the base of <a class="reference internal" href="#svgwriter.model.layout.VStack" title="svgwriter.model.layout.VStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VStack</span></code></a>, <a class="reference internal" href="#svgwriter.model.layout.HStack" title="svgwriter.model.layout.HStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">HStack</span></code></a> and <a class="reference internal" href="#svgwriter.model.layout.Grid" title="svgwriter.model.layout.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a>.</p>
 <p>The frame’s box starts at its local origin and is sized by its content plus padding, unless
@@ -363,8 +363,24 @@ measured and before any output, and never on attribute writes.</p>
 <li><p><strong>*children</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The content, in order.</p></li>
 <li><p><strong>padding</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="document.html#svgwriter.PageSize.lengths" title="svgwriter.PageSize.lengths"><em>lengths</em></a><em>, </em><em>optional</em>) – Space inside the edges, like CSS: one length, <code class="docutils literal notranslate"><span class="pre">(vertical,</span> <span class="pre">horizontal)</span></code> or
 <code class="docutils literal notranslate"><span class="pre">(top,</span> <span class="pre">right,</span> <span class="pre">bottom,</span> <span class="pre">left)</span></code>. Defaults to 0.</p></li>
-<li><p><strong>width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Fixed outer size; None sizes the frame to its content. Defaults to None.</p></li>
-<li><p><strong>height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Fixed outer size; None sizes the frame to its content. Defaults to None.</p></li>
+<li><p><strong>width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Fixed outer size; None sizes the frame to its content. A percentage (<code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code>) is a
+share of the parent layout’s inner box, and fits the content while the parent itself
+sizes to its content. Defaults to None.</p></li>
+<li><p><strong>height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Fixed outer size; None sizes the frame to its content. A percentage (<code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code>) is a
+share of the parent layout’s inner box, and fits the content while the parent itself
+sizes to its content. Defaults to None.</p></li>
+<li><p><strong>min_width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+by the parent; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>max_width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+by the parent; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>min_height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+by the parent; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>max_height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+by the parent; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>aspect_ratio</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Width divided by height: a frame given one side takes the other from it, and a frame
+fitting its content grows the short side to the ratio. Defaults to None.</p></li>
+<li><p><strong>clip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Clip the content to the frame’s box, so nothing paints outside it and the parent
+measures the frame by its box alone. Defaults to False.</p></li>
 <li><p><strong>background</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.model.color.Color" title="svgwriter.model.color.Color"><em>Color</em></a><em> or </em><em>paint</em><em>, </em><em>optional</em>) – A shape sized to the frame and drawn behind the children, or a plain rect filled with
 a paint: a theme role name (<code class="docutils literal notranslate"><span class="pre">&quot;surface&quot;</span></code>), a colour (<code class="docutils literal notranslate"><span class="pre">&quot;#eef&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tomato&quot;</span></code>, a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code>) or a gradient or pattern. A string that parses as a colour
@@ -462,6 +478,94 @@ paints over which, never where it sits. <a class="reference internal" href="#svg
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.min_width">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.min_width" title="Link to this definition">¶</a></dt>
+<dd><p>Smallest outer width, or None.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">min_width</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">30.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-5-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.max_width">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.max_width" title="Link to this definition">¶</a></dt>
+<dd><p>Largest outer width, or None; text blocks inside wrap to fit.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">max_width</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">30.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-6-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.min_height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min_height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.min_height" title="Link to this definition">¶</a></dt>
+<dd><p>Smallest outer height, or None.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">min_height</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span>
+<span class="go">25.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.max_height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.max_height" title="Link to this definition">¶</a></dt>
+<dd><p>Largest outer height, or None.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">max_height</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span>
+<span class="go">25.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.aspect_ratio">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">aspect_ratio</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.aspect_ratio" title="Link to this definition">¶</a></dt>
+<dd><p>Width divided by height, or None for no ratio.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tile</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">aspect_ratio</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tile</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span>
+<span class="go">20.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-9-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.clipped">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clipped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.clipped" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the content is clipped to the frame’s box (the <cite>clip</cite> argument).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">window</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">window</span><span class="o">.</span><span class="n">clipped</span><span class="p">,</span> <span class="n">window</span><span class="o">.</span><span class="n">visual_bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">(True, 20.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-10-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Frame.measure">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">measure</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutMeasure" title="svgwriter.types.LayoutMeasure"><span class="pre">LayoutMeasure</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.measure" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">&quot;visual&quot;</span></code> (stroke and effects included) or <code class="docutils literal notranslate"><span class="pre">&quot;geometry&quot;</span></code>.</p>
@@ -477,7 +581,7 @@ paints over which, never where it sits. <a class="reference internal" href="#svg
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-5-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-11-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -507,7 +611,7 @@ paints over which, never where it sits. <a class="reference internal" href="#svg
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-12-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -535,7 +639,7 @@ paints over which, never where it sits. <a class="reference internal" href="#svg
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-13-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -556,7 +660,7 @@ a swap with another group) takes over its slot.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-8-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -598,9 +702,9 @@ a swap with another group) takes over its slot.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-9-0-0.svg" style="width: 84px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-15-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-15-0-0.svg" style="width: 84px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-9-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-9-0-1.svg" style="width: 84px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-15-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-15-0-1.svg" style="width: 84px;" />
 </a>
 </figcaption>
 </figure>
@@ -625,7 +729,7 @@ that parses as a colour (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -647,7 +751,31 @@ that parses as a colour (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-17-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.visual_bbox">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">visual_bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Frame.visual_bbox" title="Link to this definition">¶</a></dt>
+<dd><p>Bounding box of what is painted, in parent coordinates, leaving out pinned children.</p>
+<p>A frame that is <a class="reference internal" href="#svgwriter.model.layout.Frame.clipped" title="svgwriter.model.layout.Frame.clipped"><code class="xref py py-attr docutils literal notranslate"><span class="pre">clipped</span></code></a> paints only inside its box. Pinned children float over
+the frame without changing its size, so its parent leaves no room for them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>BBox or None</em> – The box.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">item</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">pin</span><span class="o">=</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="s2">"top_right"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">badge</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">visual_bbox</span>
+<span class="go">BBox(x=0.0, y=0.0, width=40.0, height=20.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-18-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -721,7 +849,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Grid.columns">
@@ -736,7 +864,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -752,7 +880,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -769,7 +897,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -791,7 +919,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -807,7 +935,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-26-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -839,7 +967,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-27-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -858,12 +986,72 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-28-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.HStack.axis">
 <span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#svgwriter.model.layout.HStack.axis" title="Link to this definition">¶</a></dt>
 <dd><p>0 lays children out left to right, 1 top to bottom.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Overlay">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Overlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Child" title="svgwriter.types.Child"><span class="pre">Child</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'center'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/layout/_overlay.html#Overlay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Overlay" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.model.layout.Frame" title="svgwriter.model.layout._frame.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a></p>
+<p>Children on top of each other, later ones painted over earlier ones, aligned within the box.</p>
+<p>The overlay is as large as its largest child (plus padding) unless <cite>width</cite> or <cite>height</cite> fix
+it; see <a class="reference internal" href="#svgwriter.model.layout.Frame" title="svgwriter.model.layout.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a> for <cite>padding</cite>, the size options, <cite>clip</cite> and <cite>background</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>*children</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The content, bottom first.</p></li>
+<li><p><strong>align</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Where each child sits in the box: <code class="docutils literal notranslate"><span class="pre">&quot;top_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;bottom_right&quot;</span></code>. A child’s own <code class="docutils literal notranslate"><span class="pre">svg.layout.item(child,</span> <span class="pre">align=...)</span></code> wins.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – <cite>padding</cite>, <cite>width</cite>, <cite>height</cite>, <cite>background</cite> and <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> attributes.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.layout.item</span></code></dt><dd><p>Pin a child to a corner (<code class="docutils literal notranslate"><span class="pre">pin=</span></code>) or give it its own alignment.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.layout.item(child,</span> <span class="pre">width=&quot;100%&quot;,</span> <span class="pre">height=&quot;100%&quot;)</span></code> makes a rect, image or layout group fill
+the box; in an overlay sized by its content, percentages refer to the largest of the other children.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tag</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="n">dot</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tag</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">dot</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span>
+<span class="go">(60.0, Point(x=30.0, y=15.0))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-29-0-0.svg" />
+</figure>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Overlay.align_items">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">align_items</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Overlay.align_items" title="Link to this definition">¶</a></dt>
+<dd><p>Where the children sit in the box (the <cite>align</cite> argument), a point such as <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">dot</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span><span class="o">.</span><span class="n">align_items</span> <span class="o">=</span> <span class="s2">"bottom_right"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">dot</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">y</span>
+<span class="go">(16.0, 16.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-30-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -890,7 +1078,7 @@ distribute. In the output a spacer is an empty <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-31-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Spacer.grow">
@@ -935,7 +1123,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-33-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Stack.axis">
@@ -956,7 +1144,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-34-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -973,7 +1161,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-35-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -995,8 +1183,155 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-36-0-0.svg" />
 </figure>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TextBlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ellipsis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'…'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'start'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/layout/_text.html#TextBlock"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.TextBlock" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.model.layout.Frame" title="svgwriter.model.layout._frame.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a></p>
+<p>Text that breaks into lines to fit the width it is given, as real <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code> lines.</p>
+<p>Words wrap at spaces to the block’s <cite>width</cite>, its <cite>max_width</cite>, or the width a stack gives it
+(a <a class="reference internal" href="#svgwriter.model.layout.VStack" title="svgwriter.model.layout.VStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">VStack</span></code></a> with a width, a growing or crowded <a class="reference internal" href="#svgwriter.model.layout.HStack" title="svgwriter.model.layout.HStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">HStack</span></code></a>); newlines always
+break. Lines are measured with the font that renders them. Font settings (<code class="docutils literal notranslate"><span class="pre">font_size</span></code>,
+<code class="docutils literal notranslate"><span class="pre">font_family</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, …) go on the block and the text inherits them. See
+<a class="reference internal" href="#svgwriter.model.layout.Frame" title="svgwriter.model.layout.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a> for <cite>padding</cite>, the size options and <cite>background</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The words; <code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code> starts a new line.</p></li>
+<li><p><strong>max_lines</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Most lines to show; the last one shown ends in <cite>ellipsis</cite> when words are left over.
+Defaults to None (no limit).</p></li>
+<li><p><strong>ellipsis</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Mark ending text cut short by <cite>max_lines</cite>; <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> cuts without one. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;…&quot;</span></code>.</p></li>
+<li><p><strong>line_height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Distance between baselines as a multiple of the font size. Defaults to 1.2.</p></li>
+<li><p><strong>align</strong> (<em>{&quot;start&quot;</em><em>, </em><em>&quot;center&quot;</em><em>, </em><em>&quot;end&quot;}</em><em>, </em><em>optional</em>) – Placement of each line across the block. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – <cite>padding</cite>, <cite>width</cite>, <cite>min_width</cite>, <cite>max_width</cite>, <cite>background</cite>, … and <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> attributes.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A word longer than the width stays whole on its own line. In a crowded <a class="reference internal" href="#svgwriter.model.layout.HStack" title="svgwriter.model.layout.HStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">HStack</span></code></a> a
+text block narrows down to its longest word before the row overflows.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"one two three four five six"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">note</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="n">note</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">(True, 60.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">column</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"a rather long caption under a picture"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span>
+<span class="gp">... </span>                    <span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">column</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">80</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-layout-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-37-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-layout-37-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-37-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.wraps">
+<span class="sig-name descname"><span class="pre">wraps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.wraps" title="Link to this definition">¶</a></dt>
+<dd><p>Layouts may narrow a text block to fit; it wraps its lines.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.text_content">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">text_content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.text_content" title="Link to this definition">¶</a></dt>
+<dd><p>The words, before wrapping.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"hi"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="s2">"hello there"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span><span class="o">.</span><span class="n">lines</span>
+<span class="go">['hello there']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-38-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.max_lines">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.max_lines" title="Link to this definition">¶</a></dt>
+<dd><p>Most lines to show, or None for no limit.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"a b c d e f g h"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">max_lines</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">note</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-39-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.ellipsis">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ellipsis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.ellipsis" title="Link to this definition">¶</a></dt>
+<dd><p>Mark ending text cut short by <a class="reference internal" href="#svgwriter.model.layout.TextBlock.max_lines" title="svgwriter.model.layout.TextBlock.max_lines"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_lines</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"a b c d"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">max_lines</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ellipsis</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span><span class="o">.</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"..."</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.line_height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">line_height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.line_height" title="Link to this definition">¶</a></dt>
+<dd><p>Distance between baselines as a multiple of the font size.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"a</span><span class="se">\n</span><span class="s2">b"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">line_height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span>
+<span class="go">40.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-41-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.text_align">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">text_align</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.text_align" title="Link to this definition">¶</a></dt>
+<dd><p>start, center or end.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"centred"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">settle</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">note</span><span class="o">.</span><span class="n">text_align</span><span class="p">,</span> <span class="n">note</span><span class="o">.</span><span class="n">slots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text-anchor"</span><span class="p">)</span>
+<span class="go">('center', 'middle')</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-42-0-0.svg" />
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Placement of each line across the block (the <cite>align</cite> argument)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.TextBlock.lines">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.model.layout.TextBlock.lines" title="Link to this definition">¶</a></dt>
+<dd><p>The lines as laid out now (a new list).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"first</span><span class="se">\n</span><span class="s2">second"</span><span class="p">)</span><span class="o">.</span><span class="n">lines</span>
+<span class="go">['first', 'second']</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -1015,7 +1350,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-44-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.VStack.axis">
@@ -1023,6 +1358,84 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 <dd><p>0 lays children out left to right, 1 top to bottom.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.layout.item">
+<span class="sig-name descname"><span class="pre">item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">E</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">grow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">justify</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">E</span></span></span><a class="reference internal" href="../_modules/svgwriter/model/layout/_items.html#item"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.item" title="Link to this definition">¶</a></dt>
+<dd><p>Set how layouts size and place <em>child</em>, and return it.</p>
+<p>The options stay with the child, so it can be set before or after the child joins a layout,
+inline (<code class="docutils literal notranslate"><span class="pre">svg.HStack(a,</span> <span class="pre">svg.layout.item(b,</span> <span class="pre">grow=1))</span></code>). Each call replaces the earlier
+options; <code class="docutils literal notranslate"><span class="pre">item(child)</span></code> clears them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>child</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – Any element a layout may hold.</p></li>
+<li><p><strong>grow</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Share of a stack’s free space along its axis, shared with the other growing children and
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Spacer</span></code> children by their shares. Rects, images, text blocks and layout
+groups stretch; other shapes keep their size and the space goes to their slot. Defaults to 0.</p></li>
+<li><p><strong>width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – The size the layout gives the child (resizable children only); <code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> is half of the
+parent’s inner width or height, and is ignored while the parent sizes to its content.
+Defaults to None.</p></li>
+<li><p><strong>height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – The size the layout gives the child (resizable children only); <code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> is half of the
+parent’s inner width or height, and is ignored while the parent sizes to its content.
+Defaults to None.</p></li>
+<li><p><strong>min_width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the size the layout gives a resizable child, when it grows, stretches or
+starts outside them; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>max_width</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the size the layout gives a resizable child, when it grows, stretches or
+starts outside them; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>min_height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the size the layout gives a resizable child, when it grows, stretches or
+starts outside them; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>max_height</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><em>optional</em>) – Limits on the size the layout gives a resizable child, when it grows, stretches or
+starts outside them; percentages as for <cite>width</cite>. Defaults to None.</p></li>
+<li><p><strong>align</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The child’s own alignment in place of the parent’s: <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;stretch&quot;</span></code> across a stack (vertically in a grid cell), or a point such
+as <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code> in an <code class="xref py py-class docutils literal notranslate"><span class="pre">Overlay</span></code>. Defaults to None.</p></li>
+<li><p><strong>justify</strong> (<em>{&quot;start&quot;</em><em>, </em><em>&quot;center&quot;</em><em>, </em><em>&quot;end&quot;</em><em>, </em><em>&quot;stretch&quot;}</em><em>, </em><em>optional</em>) – The child’s own horizontal placement in a grid cell. Defaults to None.</p></li>
+<li><p><strong>pin</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>)</em><em>, </em><em>optional</em>) – Float the child over its parent instead of laying it out: <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code> puts the
+child’s top-right corner on the parent’s, <code class="docutils literal notranslate"><span class="pre">(&quot;center&quot;,</span> <span class="pre">&quot;top_right&quot;)</span></code> the child’s centre
+on the parent’s top-right corner. Points: <code class="docutils literal notranslate"><span class="pre">&quot;top_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;bottom_right&quot;</span></code>. A pinned child does not change the parent’s size. Defaults to None.</p></li>
+<li><p><strong>offset</strong> (<em>(</em><a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>, </em><a class="reference internal" href="units.html#svgwriter.model.units.Quantity.length" title="svgwriter.model.units.Quantity.length"><em>length</em></a><em>)</em><em>, </em><em>optional</em>) – Shift of a pinned child, right and down. Defaults to <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Element</em> – <cite>child</cite>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – For a negative <cite>grow</cite>, an unknown alignment or point, or a minimum above its maximum.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Spacer</span></code></dt><dd><p>Empty space that grows.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The parent reads the options each time it arranges; changing them re-lays the parent out on
+the next measure.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">field</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">item</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">grow</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">field</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">76.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">item</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">pin</span><span class="o">=</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="s2">"top_right"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">badge</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">badge</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span>
+<span class="go">(40.0, 36.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-layout-45-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-45-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-layout-45-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-45-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1047,7 +1460,7 @@ children’s transforms (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-46-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1082,7 +1495,7 @@ Joins an enclosing block.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-47-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1150,6 +1563,12 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.padding"><code class="docutils literal notranslate"><span class="pre">Frame.padding</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.width"><code class="docutils literal notranslate"><span class="pre">Frame.width</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.height"><code class="docutils literal notranslate"><span class="pre">Frame.height</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.min_width"><code class="docutils literal notranslate"><span class="pre">Frame.min_width</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.max_width"><code class="docutils literal notranslate"><span class="pre">Frame.max_width</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.min_height"><code class="docutils literal notranslate"><span class="pre">Frame.min_height</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.max_height"><code class="docutils literal notranslate"><span class="pre">Frame.max_height</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.aspect_ratio"><code class="docutils literal notranslate"><span class="pre">Frame.aspect_ratio</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.clipped"><code class="docutils literal notranslate"><span class="pre">Frame.clipped</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.measure"><code class="docutils literal notranslate"><span class="pre">Frame.measure</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.append"><code class="docutils literal notranslate"><span class="pre">Frame.append()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.insert"><code class="docutils literal notranslate"><span class="pre">Frame.insert()</span></code></a></li>
@@ -1157,6 +1576,7 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.move"><code class="docutils literal notranslate"><span class="pre">Frame.move()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.background"><code class="docutils literal notranslate"><span class="pre">Frame.background</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.arrange"><code class="docutils literal notranslate"><span class="pre">Frame.arrange()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Frame.visual_bbox"><code class="docutils literal notranslate"><span class="pre">Frame.visual_bbox</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_bbox"><code class="docutils literal notranslate"><span class="pre">Frame.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_outline"><code class="docutils literal notranslate"><span class="pre">Frame.local_outline()</span></code></a></li>
 </ul>
@@ -1174,6 +1594,10 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.HStack.axis"><code class="docutils literal notranslate"><span class="pre">HStack.axis</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Overlay"><code class="docutils literal notranslate"><span class="pre">Overlay</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.model.layout.Overlay.align_items"><code class="docutils literal notranslate"><span class="pre">Overlay.align_items</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Spacer"><code class="docutils literal notranslate"><span class="pre">Spacer</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.layout.Spacer.grow"><code class="docutils literal notranslate"><span class="pre">Spacer.grow</span></code></a></li>
 </ul>
@@ -1185,10 +1609,21 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Stack.justify_content"><code class="docutils literal notranslate"><span class="pre">Stack.justify_content</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock"><code class="docutils literal notranslate"><span class="pre">TextBlock</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.wraps"><code class="docutils literal notranslate"><span class="pre">TextBlock.wraps</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.text_content"><code class="docutils literal notranslate"><span class="pre">TextBlock.text_content</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.max_lines"><code class="docutils literal notranslate"><span class="pre">TextBlock.max_lines</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.ellipsis"><code class="docutils literal notranslate"><span class="pre">TextBlock.ellipsis</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.line_height"><code class="docutils literal notranslate"><span class="pre">TextBlock.line_height</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.text_align"><code class="docutils literal notranslate"><span class="pre">TextBlock.text_align</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.TextBlock.lines"><code class="docutils literal notranslate"><span class="pre">TextBlock.lines</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.model.layout.VStack"><code class="docutils literal notranslate"><span class="pre">VStack</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.layout.VStack.axis"><code class="docutils literal notranslate"><span class="pre">VStack.axis</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.model.layout.item"><code class="docutils literal notranslate"><span class="pre">item()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.settle"><code class="docutils literal notranslate"><span class="pre">settle()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.settled"><code class="docutils literal notranslate"><span class="pre">settled()</span></code></a></li>
 </ul>
