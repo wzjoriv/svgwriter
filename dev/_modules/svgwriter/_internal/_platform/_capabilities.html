@@ -327,10 +327,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENV_PREFIX</span><span class="p">,</span> <span class="n">PYTHON_CAPABILITIES</span><span class="p">,</span> <span class="n">TOOL_CAPABILITIES</span><span class="p">,</span> <span class="n">VERSION_END</span><span class="p">,</span> <span class="n">VERSION_TIMEOUT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ENV_PREFIX</span><span class="p">,</span>
+    <span class="n">INSTALL_DIRS</span><span class="p">,</span>
+    <span class="n">PYTHON_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">TOOL_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">VERSION_END</span><span class="p">,</span>
+    <span class="n">VERSION_TIMEOUT</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._hints</span><span class="w"> </span><span class="kn">import</span> <span class="n">install_hint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._system</span><span class="w"> </span><span class="kn">import</span> <span class="n">system</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Capabilities"</span><span class="p">,</span> <span class="s2">"Capability"</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">,</span> <span class="s2">"capabilities"</span><span class="p">,</span> <span class="s2">"capability_of"</span><span class="p">,</span> <span class="s2">"find_executable"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">]</span>
 
@@ -479,7 +488,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">find_executable</span><span class="p">(</span><span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The path of a program, from ``SVGWRITER_&lt;NAME&gt;`` or ``PATH``; looked up afresh each call.</span>
+<span class="w">    </span><span class="sd">"""The path of a program, from ``SVGWRITER_&lt;NAME&gt;``, ``PATH`` or a standard install folder; looked up afresh.</span>
+
+<span class="sd">    Programs whose installers skip ``PATH`` (Inkscape in Program Files, ``/Applications`` or flatpak,</span>
+<span class="sd">    Graphviz on Windows) are also looked for where those installers put them.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -498,7 +510,15 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">override</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ENV_PREFIX</span><span class="si">}{</span><span class="n">executable</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">override</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">override</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_installed</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_installed</span><span class="p">(</span><span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">INSTALL_DIRS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">executable</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">system</span><span class="p">()</span><span class="o">.</span><span class="n">os</span><span class="p">,</span> <span class="p">()):</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expandvars</span><span class="p">(</span><span class="n">entry</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">available</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
