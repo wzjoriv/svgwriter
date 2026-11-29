@@ -77,7 +77,13 @@ guides/extending
 
 explanation/design
 explanation/conformance
-contributing
+```
+
+```{toctree}
+:caption: Development
+:maxdepth: 1
+
+development/index
 ```
 
 ```{toctree}
