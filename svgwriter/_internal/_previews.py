@@ -360,7 +360,7 @@ def registry_picture(registry: Any) -> Any:
         except Exception:  # noqa: BLE001 - a preset that needs arguments still gets its name on the sheet
             sample = None
         if sample is not None:
-            box = sample.render_bounds() if hasattr(sample, "render_bounds") else None
+            box = getattr(sample, "visual_bbox", None)
             if box is not None and box.width > 0 and box.height > 0:
                 scale = min(SHEET_SAMPLE / box.width, SHEET_SAMPLE / box.height)
                 holder = cell.group()

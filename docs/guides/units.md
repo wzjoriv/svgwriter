@@ -29,7 +29,8 @@ everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, layout gaps and 
 browsers scale the millimetres a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
-`svg.inch(1) == svg.mm(25.4)`.
+`svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
+gets `viewBox="0 0 60 40"` and counts in millimetres, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
 
 ## Units in transforms and motion
 

@@ -211,14 +211,15 @@ class Svg(
         )
 
     @classmethod
-    def with_size(cls, width: float, height: float, **kwargs: Any) -> Self:
+    def with_size(cls, width: LengthLike, height: LengthLike, **kwargs: Any) -> Self:
         """Create a root with a size and a matching viewBox.
 
         Parameters
         ----------
-        width, height : float
-            Size in user units; the viewBox is ``0 0 width height`` unless
-            `view_box` is passed in `kwargs`.
+        width, height : float, str or Length
+            Size in user units, or lengths with a unit (``svg.mm(60)``, ``"60mm"``); the viewBox
+            is ``0 0 width height`` in the first side's unit (``0 0 60 40`` for ``"60mm"``,
+            ``"40mm"``) unless `view_box` is passed in `kwargs`.
         **kwargs
         Presentation, core and other SVG attributes in Python spelling.
 
@@ -232,9 +233,12 @@ class Svg(
         >>> import svgwriter as svg
         >>> str(svg.Svg.with_size(100, 50))
         '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100 50" version="1.1"/>'
+        >>> svg.Svg.with_size("60mm", "40mm").view_box
+        ViewBox(min_x=0, min_y=0, width=60.0, height=40.0)
         """
         from ...units.lengths import Length
 
+        width, height = (Length.parse(side) if isinstance(side, str) else side for side in (width, height))
         if isinstance(width, Length) or isinstance(height, Length):
             first = width if isinstance(width, Length) else Length(float(width))
             second = Length.parse(height).to(first.unit) if first.absolute else Length.parse(height)

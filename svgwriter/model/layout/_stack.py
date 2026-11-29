@@ -22,6 +22,7 @@ from ._constants import (
     STACK_ALIGN,
     START,
     STRETCH,
+    VISUAL,
 )
 from ._frame import Frame
 from ._lengths import Edges, resolve
@@ -242,7 +243,7 @@ class Stack(Frame):
                 entries.append((child, None, child.grow))
                 continue
             release(child)
-            box = extent(child)
+            box = extent(child, self.measure == VISUAL)
             if box is not None:
                 entries.append((child, box, 0.0))
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]

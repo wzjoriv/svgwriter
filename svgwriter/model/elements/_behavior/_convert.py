@@ -7,9 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ...._internal._constants import SVG_NS, XLINK_NS
-from ...units.lengths import Length
 from ..core import Element, references_of
-from ._constants import DEFAULT_STROKE_WIDTH
 from ._transformable import Transformable
 
 if TYPE_CHECKING:
@@ -251,28 +249,62 @@ class Convertible(Transformable):
         region = resolve(self, self.attributes.get("clip-path"))
         return region if isinstance(region, ClipPath) else None
 
-    def render_bounds(self) -> BBox | None:
-        """:attr:`bbox` grown by half the stroke width.
+    @property
+    def visual_bbox(self) -> BBox | None:
+        """Bounding box of what is painted, in parent coordinates: :attr:`bbox` plus the effects.
+
+        The geometric box grows by half the stroke width, by markers and by the filter's effects
+        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
+        union of their children's visual boxes. Layouts and :meth:`Document.fit` measure this box,
+        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.
 
         Returns
         -------
         BBox or None
-            The box including the stroke, or None when :attr:`bbox` is unknown.
+            The box, or None when :attr:`bbox` is unknown and no child paints.
+
+        See Also
+        --------
+        bbox : The geometric box.
+
+        Notes
+        -----
+        A blur counts two standard deviations, past which it is too faint to see; floods, turbulence and lighting fill the filter
+        region (``-10%``/``120%`` of the bounding box unless the filter sets ``x``, ``y``,
+        ``width`` and ``height``). Markers count by their full size on every side, an upper bound.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).render_bounds()
+        >>> svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).visual_bbox
         BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)
+        >>> card = svg.rect(0, 0, 40, 20)
+        >>> card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+        >>> card.bbox, card.visual_bbox
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))
         """
-        box = self.bbox
+        from ...._internal._tree import settle_parent
+        from ...._internal._visual import CONTAINER_TAGS, filter_box, painted_box
+
+        settle_parent(self)
+        geometry = self.local_bbox()
+        if self.tag in CONTAINER_TAGS:
+            painted = geometry
+            for child in self.children:
+                part = getattr(child, "visual_bbox", None) if isinstance(child, Element) else None
+                if part is not None:
+                    painted = part if painted is None else painted.union(part)
+        else:
+            painted = None if geometry is None else painted_box(self, geometry)
+        box = filter_box(self, geometry, painted)
         if box is None:
             return None
-        stroke = self.get("stroke")
-        half = 0.0
-        if stroke is not None and str(stroke) != "none":
-            half = Length.parse(self.get("stroke-width", DEFAULT_STROKE_WIDTH)).to_user_units() / 2
-        return type(box)(box.x - half, box.y - half, box.width + 2 * half, box.height + 2 * half)
+        m = self.matrix
+        if m.is_identity:
+            return box
+        corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
+                   (box.x + box.width, box.y + box.height)]
+        return type(box).from_points(m.apply(*p) for p in corners)
 
     def rasterize(
         self, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
@@ -280,7 +312,7 @@ class Convertible(Transformable):
     ) -> np.ndarray:
         """Render this element alone into an RGBA array.
 
-        The canvas is the element's :meth:`render_bounds` in parent
+        The canvas is the element's :attr:`visual_bbox` in parent
         coordinates, plus *padding* on every side.
 
         Parameters
@@ -312,7 +344,7 @@ class Convertible(Transformable):
         >>> svg.rect(0, 0, 8, 4, fill="red").rasterize(scale=2).shape
         (8, 16, 4)
         """
-        box = self.render_bounds()
+        box = self.visual_bbox
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size; give it width and height or rasterize the document")
         canvas = type(box)(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
@@ -379,7 +411,7 @@ def render_box(element: Element, box: BBox, scale: float, background: ColorLike 
 def _to_image(element: Convertible, scale: float, padding: float, background: ColorLike | None) -> Image:
     from ..structure import Image
 
-    box = element.render_bounds()
+    box = element.visual_bbox
     pixels = element.rasterize(scale=scale, padding=padding, background=background)
     assert box is not None
     return Image(pixels, box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)

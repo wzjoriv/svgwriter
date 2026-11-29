@@ -164,7 +164,7 @@ def test_add_draws_the_preview(name):
     doc = svg.Document()
     added = doc.add(OBJECTS[name])
     assert isinstance(added, svg.Element) and added.parent is doc.root
-    assert added.render_bounds() is not None
+    assert added.visual_bbox is not None
     assert svg.Document.from_object(OBJECTS[name]).root.children
 
 

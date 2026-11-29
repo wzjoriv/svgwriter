@@ -42,6 +42,7 @@ __all__ = [
     "Coordinates",
     "EaseLike",
     "LayoutLength",
+    "LayoutMeasure",
     "LengthLike",
     "MarkerOrient",
     "PaddingLike",
@@ -101,6 +102,8 @@ RepeatCount: TypeAlias = float | Literal["indefinite"]
 # layout
 LayoutLength: TypeAlias = float | str | Length
 """A layout size: user units, a CSS length string, or a :class:`~svgwriter.Length`."""
+LayoutMeasure: TypeAlias = Literal["visual", "geometry"]
+"""What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""
 PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
 """One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""
 TrackLike: TypeAlias = float | str | Length

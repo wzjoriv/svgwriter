@@ -17,7 +17,7 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AngleLike", "Clock", "ColorLike", "Coordinates", "EaseLike", "LayoutLength", "LengthLike", "MarkerOrient",
+    "AngleLike", "Clock", "ColorLike", "Coordinates", "EaseLike", "LayoutLength", "LayoutMeasure", "LengthLike", "MarkerOrient",
     "PaddingLike", "PathDataLike", "Pivot", "PointLike", "PointsLike", "RepeatCount", "StopSpec", "StyleLike",
     "TrackLike", "TracksLike", "TransformLike", "ViewBoxLike",
 }

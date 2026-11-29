@@ -58,8 +58,9 @@ label.to_front()
 
 A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<style>`, `<title>`,
 `<desc>`, `<metadata>`), so `to_back()` never moves anything in front of the definitions. In a layout
-group (`HStack`, `VStack`, `Grid`, ...), the child order is the layout order too. Moving a child also
-moves it in the row or grid, while the frame's background stays behind everything. Moving an element
+group (`HStack`, `VStack`, `Grid`, ...), these methods change only the drawing order: the child keeps
+its place in the row or grid, and the frame's background stays behind everything. Use
+`stack.move(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
 that has no parent, or swapping an element with one it contains, raises `ValueError`.
 
 ```{note}

@@ -116,7 +116,7 @@ class DrawingOrder:
         -----
         Text nodes and non-drawing children (``<defs>``, ``<style>``, ``<title>``, ...) keep their
         places. In a layout group (:class:`~svgwriter.HStack`, :class:`~svgwriter.Grid`, ...) the
-        order of the children is also their layout order, so moving one moves it in the layout too.
+        layout order is kept apart: only the drawing order changes (``frame.move`` changes the slot).
 
         Examples
         --------
