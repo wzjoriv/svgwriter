@@ -25,13 +25,14 @@ from ._constants import (
     FONT_TABLES,
     MAX_MAGNITUDE,
     PAINT_SPEC_PROPERTIES,
+    THEME_FILE_SUFFIX,
 )
 from ._validate import suggest
 
 if TYPE_CHECKING:
     from .theme import Theme
 
-__all__ = ["parse_document", "read_property", "read_roles", "read_value", "theme_from_toml"]
+__all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "read_value", "theme_from_toml"]
 
 
 def parse_document(text: str) -> tomlkit.TOMLDocument:
@@ -148,24 +149,53 @@ def read_roles(table: Mapping[str, Any], prefix: str = "") -> dict[str, dict[str
     return roles
 
 
-def theme_from_toml(text: str, folder: Path | None = None) -> Theme:
-    """Build a theme from TOML text; see :meth:`Theme.from_toml`. Font files resolve against *folder*."""
+def load_theme_file(path: Path, chain: tuple[Path, ...] = ()) -> Theme:
+    """Read the theme file at *path*; *chain* holds the files that extend it, to catch cycles."""
+    resolved = path.resolve()
+    if resolved in chain:
+        cycle = " -> ".join(str(p) for p in (*chain[chain.index(resolved):], resolved))
+        raise ThemeError(f"extends: cycle {cycle}")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise ThemeError(f"{path}: {error.strerror or error}") from None
+    try:
+        return theme_from_toml(text, path.parent, (*chain, resolved))
+    except ThemeError as error:
+        message = str(error)
+        raise ThemeError(message if message.startswith(("extends: cycle", f"{path}")) else f"{path}: {message}") from None
+
+
+def _base(name: str, folder: Path | None, chain: tuple[Path, ...]) -> Theme:
+    """The theme ``extends = name`` names: a registered theme, or a ``.toml`` file relative to *folder*."""
     from .theme import themes
 
+    if name.lower().endswith(THEME_FILE_SUFFIX):
+        if folder is None:
+            raise ThemeError(f"extends: {name!r} is a file; read the theme with Theme.load so it resolves against "
+                             "the theme file's folder")
+        return load_theme_file(folder / name, chain)
+    try:
+        return themes.get(name)
+    except KeyError:
+        raise ThemeError(f"extends: unknown theme {name!r}{suggest(name, themes.list())}") from None
+
+
+def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ...] = ()) -> Theme:
+    """Build a theme from TOML text; see :meth:`Theme.from_toml`. Font files and ``extends`` files resolve against
+    *folder*."""
     data = parse_document(text).unwrap()
     unknown = sorted(set(data) - FILE_KEYS)
     if unknown:
         raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}")
     base_name = _text("extends", data.get("extends", DEFAULT_THEME))
-    try:
-        base = themes.get(base_name)
-    except KeyError:
-        raise ThemeError(f"extends: unknown theme {base_name!r}{suggest(base_name, themes.list())}") from None
+    base = _base(base_name, folder, chain)
+    is_file = base_name.lower().endswith(THEME_FILE_SUFFIX)
     changes = _changes(data, folder)
     if "dark" in data:
         changes["dark"] = _dark(data["dark"], folder)
     theme = base.replace(name=_text("name", data.get("name", base.name)), **changes)
-    return theme._from_file(base_name, text)
+    return theme._from_file(base_name, text, base if is_file else None)
 
 
 def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> dict[str, Any]:

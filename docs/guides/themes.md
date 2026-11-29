@@ -609,6 +609,21 @@ Values are text (colors, CSS, references or `=` expressions), numbers, or color 
 sizes and weights are numbers. `fonts.family` and `fonts.monospace` are a family name or a list of font
 files, relative to the theme file, loaded as an `svg.Typeface` (see [Typography](text.md#typography)).
 
+`extends` may also name another theme file: a value ending in `.toml` is a path relative to the file
+that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
+extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
+`svg.Theme.load` reads such files, since `from_toml` has no folder to resolve against.
+
+```toml
+# theme-dark.toml: everything else comes from theme.toml
+name = "kit-dark"
+extends = "theme.toml"
+
+[palette]
+background = "#111827"
+text = "#f9fafb"
+```
+
 `save` writes what differs from the theme it `extends`: a variant made with `replace` on a registered theme
 extends that theme, so `svg.themes.get("dark").replace(name="night").save(path)` writes two lines. References
 and expressions are written as given, so they stay live; only values given as Python functions are written

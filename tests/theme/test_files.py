@@ -193,3 +193,36 @@ def test_type_scale_round_trip_keeps_comments():
 def test_type_scale_errors(text, message):
     with pytest.raises(ThemeError, match=message):
         svg.Theme.from_toml(text)
+
+
+def test_extends_a_theme_file_chains_and_saves_only_changes(tmp_path: Path) -> None:
+    (tmp_path / "base.toml").write_text('name = "brand"\nextends = "paper"\n[palette]\nprimary = "#123456"\n'
+                                        '[roles.badge]\nfill = "{palette.primary}"\n', encoding="utf-8")
+    (tmp_path / "dark").mkdir()
+    (tmp_path / "dark" / "mid.toml").write_text('extends = "../base.toml"\n[palette]\naccent = "#00ff00"\n',
+                                                encoding="utf-8")
+    (tmp_path / "top.toml").write_text('name = "brand-dark"\nextends = "dark/mid.toml"\n[palette]\n'
+                                       'primary = "#abcdef"\n', encoding="utf-8")
+    theme = svg.Theme.load(tmp_path / "top.toml")
+    assert theme.name == "brand-dark"
+    assert theme.extends == "dark/mid.toml"
+    assert theme.style("badge")["fill"].hex == "#abcdef"
+    assert theme.palette["accent"].hex == "#00ff00"
+    assert theme.palette["background"] == svg.themes.get("paper").palette["background"]
+    edited = theme.replace(palette={"accent": "#ff0000"})
+    text = edited.to_toml()
+    assert 'extends = "dark/mid.toml"' in text and "#ff0000" in text and "fill" not in text
+    edited.save(tmp_path / "top.toml")
+    assert svg.Theme.load(tmp_path / "top.toml") == edited
+
+
+def test_extends_file_cycle_and_missing_file(tmp_path: Path) -> None:
+    (tmp_path / "a.toml").write_text('extends = "b.toml"\n', encoding="utf-8")
+    (tmp_path / "b.toml").write_text('extends = "a.toml"\n', encoding="utf-8")
+    with pytest.raises(ThemeError, match=r"extends: cycle .*a\.toml -> .*b\.toml -> .*a\.toml"):
+        svg.Theme.load(tmp_path / "a.toml")
+    (tmp_path / "c.toml").write_text('extends = "nope.toml"\n', encoding="utf-8")
+    with pytest.raises(ThemeError, match="nope.toml"):
+        svg.Theme.load(tmp_path / "c.toml")
+    with pytest.raises(ThemeError, match="Theme.load"):
+        svg.Theme.from_toml('extends = "a.toml"\n')

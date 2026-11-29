@@ -202,8 +202,8 @@ def theme_to_toml(theme: Theme) -> str:
 
     loaded = theme._document is not None
     document = parse_document(theme._document) if loaded else tomlkit.document()
-    base = None
-    if theme.extends is not None:
+    base = theme._extends_theme
+    if base is None and theme.extends is not None:
         try:
             from .theme import themes
 
