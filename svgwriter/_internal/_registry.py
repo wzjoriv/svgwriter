@@ -9,9 +9,10 @@ import difflib
 import functools
 import warnings
 from collections.abc import Callable, Iterator
-from typing import Concatenate, Generic, TypeVar, overload
+from typing import Any, Concatenate, Generic, TypeVar, overload
 
 from ._constants import ENTRY_POINT_PREFIX, SUGGESTIONS
+from ._drawable import Drawable
 from ._errors import UnknownNameError
 from ._typing import P
 
@@ -29,7 +30,7 @@ def owner_of(item: object) -> str:
     return f"{getattr(item, '__module__', None) or '?'}.{qualname}"
 
 
-class Registry(Generic[T]):
+class Registry(Generic[T], Drawable):
     """Entries of one kind by name: built-in ones, and user ones that add to or replace them.
 
     Every registry works the same way: :meth:`register` as a decorator (bare or with ``name=`` and
@@ -57,6 +58,12 @@ class Registry(Generic[T]):
     >>> "dark" in svg.themes.list(), svg.themes.group
     (True, 'svgwriter.theme')
     """
+
+    def __svgwriter__(self) -> Any:
+        """A catalogue sheet: each entry's name under a sample of it (``doc.add(svg.registry.effect)``, notebook display)."""
+        from ._previews import registry_picture
+
+        return registry_picture(self)
 
     def __init__(self, kind: str, builtins: Callable[[], object] | None = None, *, group: str | None = None,
                  adds: str | None = None) -> None:

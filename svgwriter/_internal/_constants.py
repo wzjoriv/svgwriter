@@ -172,6 +172,25 @@ __all__ = [
     "SYNC_DEPTH",
     "SVG_VERSION",
     "SWATCH",
+    "ACCENT",
+    "PREVIEW_FONT",
+    "LABEL_SIZE",
+    "HEADING_SIZE",
+    "EASE_BOX",
+    "EASE_PLOT_SAMPLES",
+    "RULER_MIN",
+    "RULER_MAX",
+    "RULER_TICKS",
+    "ARC_RADIUS",
+    "CHIP",
+    "SHEET_CELL",
+    "SHEET_SAMPLE",
+    "SHEET_COLUMNS",
+    "SHEET_LIMIT",
+    "SPECIMEN_TEXT",
+    "SPECIMEN_FACES",
+    "SAMPLE_SIZE",
+    "PAGE_PREVIEW",
     "TEXT_TABLE",
     "TEX_SIZE",
     "TIMECOUNT_RE",
@@ -228,6 +247,25 @@ GRID_STEP: Final = 10.0
 OUTLINE: Final = "#1e1e1e"
 GHOST: Final = "#bbbbbb"
 STROKE: Final = 1.0
+ACCENT: Final = "crimson"
+PREVIEW_FONT: Final = "Helvetica, Arial, sans-serif"
+LABEL_SIZE: Final = 10.0
+HEADING_SIZE: Final = 16.0
+EASE_BOX: Final = 100.0
+EASE_PLOT_SAMPLES: Final = 64
+RULER_MIN: Final = 20.0
+RULER_MAX: Final = 400.0
+RULER_TICKS: Final = 10
+ARC_RADIUS: Final = 40.0
+CHIP: Final = 20.0
+SHEET_CELL: Final = 84.0
+SHEET_SAMPLE: Final = 56.0
+SHEET_COLUMNS: Final = 6
+SHEET_LIMIT: Final = 36
+SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
+SPECIMEN_FACES: Final = 8
+SAMPLE_SIZE: Final = 80.0
+PAGE_PREVIEW: Final = 120.0
 
 TEXT_TABLE = str.maketrans({"&": "&amp;", "<": "&lt;", ">": "&gt;"})
 ATTRIBUTE_TABLE = str.maketrans(

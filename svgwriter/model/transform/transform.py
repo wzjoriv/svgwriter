@@ -5,9 +5,10 @@ Transform lists: parsing, building and composition.
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, overload
+from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ._constants import ARITY, FUNCTION_RE, NUMBER_RE
 from ._transform_builders import TransformBuilders
 from .matrix import Matrix, Point
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
 __all__ = ["Transform", "as_transform", "parse_transform"]
 
 
-class Transform(TransformBuilders):
+class Transform(TransformBuilders, Drawable):
     """An ordered list of transform operations.
 
     Builder methods append and return ``self``; called on the class they
@@ -48,6 +49,12 @@ class Transform(TransformBuilders):
     """
 
     __slots__ = ("_ops",)
+
+    def __svgwriter__(self) -> Any:
+        """A unit grid before and after the transform (``doc.add(transform)``, notebook display)."""
+        from ..._internal._previews import matrix_picture
+
+        return matrix_picture(self.to_matrix())
 
     def __init__(self, ops: Iterable[TransformOp] = ()) -> None:
         self._ops: list[TransformOp] = list(ops)

@@ -20,6 +20,7 @@ from ..._internal._constants import (
     PX_PER_INCH,
     Q_PER_INCH,
 )
+from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SCALES, LENGTH_SPELLINGS
@@ -81,7 +82,7 @@ _ABSOLUTE_PER_INCH: Final = {
 
 
 @dataclass(frozen=True, slots=True, eq=False)
-class Length:
+class Length(Drawable):
     """A number with an optional unit.
 
     The unit may be spelled out (``"millimetres"``, ``"inches"``); metres and
@@ -116,6 +117,12 @@ class Length:
 
     value: float
     unit: Unit = Unit.NONE
+
+    def __svgwriter__(self) -> Any:
+        """A ruler as long as the length (``doc.add(length)``, notebook display)."""
+        from ..._internal._previews import length_picture
+
+        return length_picture(self)
 
     def __post_init__(self) -> None:
         if isinstance(self.unit, Unit):

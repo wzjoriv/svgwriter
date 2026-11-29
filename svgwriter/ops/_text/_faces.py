@@ -13,6 +13,7 @@ from typing import Any
 
 import skia
 
+from ..._internal._drawable import Drawable
 from ..._internal._typography._font_constants import (
     AXIS_WEIGHT,
     FONT_MIME,
@@ -95,7 +96,7 @@ class FaceMetrics:
 
 
 @dataclass(frozen=True)
-class Face:
+class Face(Drawable):
     """One face of a :class:`~svgwriter.ops.Typeface`: a font file and the styles it covers.
 
     Faces are made by :class:`~svgwriter.ops.Typeface`; read them from
@@ -138,6 +139,12 @@ class Face:
     subfamily: str = REGULAR_SUBFAMILY
     typeface: Any = field(default=None, repr=False, compare=False)
     blob: bytes | None = field(default=None, repr=False, compare=False)
+
+    def __svgwriter__(self) -> Any:
+        """A sample line set in the face (``doc.add(face)``, notebook display)."""
+        from ..._internal._previews import face_picture
+
+        return face_picture(self)
 
     @classmethod
     def of(cls, family: str, typeface: Any, described: FaceStyle, source: Path | None = None,

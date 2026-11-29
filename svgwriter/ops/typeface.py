@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .._internal._constants import NORMAL_WEIGHT
+from .._internal._drawable import Drawable
 from .._internal._presets import FONTS
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
@@ -43,7 +44,7 @@ def known_typefaces() -> list[Typeface]:
     return list(_KNOWN.values())
 
 
-class Typeface:
+class Typeface(Drawable):
     """A font family: the faces (weights, styles, widths) that share one name.
 
     Use it wherever a family name goes (``font_family=``, ``font=``, theme
@@ -90,6 +91,12 @@ class Typeface:
     """
 
     __slots__ = ("_faces", "_installed", "_name")
+
+    def __svgwriter__(self) -> Any:
+        """A specimen: the family name and a sample line in each face (``doc.add(typeface)``, notebook display)."""
+        from .._internal._previews import typeface_picture
+
+        return typeface_picture(self)
 
     def __init__(self, name: str, faces: Iterable[FontSource] | Mapping[tuple[float, str], FontSource] | None = None
                  ) -> None:

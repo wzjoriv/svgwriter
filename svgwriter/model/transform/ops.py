@@ -6,16 +6,17 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
 from .matrix import Matrix
 
 __all__ = ["MatrixOp", "Rotate", "Scale", "SkewX", "SkewY", "TransformOp", "Translate"]
 
 
-class TransformOp(ABC):
+class TransformOp(ABC, Drawable):
     """One entry of a ``transform`` list.
 
     Base class of the six SVG transform functions. Each operation knows its
@@ -38,6 +39,12 @@ class TransformOp(ABC):
     """
 
     keyword: ClassVar[str]
+
+    def __svgwriter__(self) -> Any:
+        """A unit grid before and after the operation (``doc.add(op)``, notebook display)."""
+        from ..._internal._previews import matrix_picture
+
+        return matrix_picture(self.to_matrix())
 
     @property
     @abstractmethod
