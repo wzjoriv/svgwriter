@@ -13,10 +13,9 @@ def route(stations: Sequence[tuple[str, float, float]], *, family: svg.Typeface)
     for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
         middle = (x0 + x1) / 2
         data += f" C{middle:g} {y0:g} {middle:g} {y1:g} {x1:g} {y1:g}"
-    group += svg.path(data, marker_start=svg.markers.dot(2.4, color="#e2703a"),
-                      marker_mid=svg.markers.dot(2.4, color="#e2703a"),
-                      marker_end=svg.markers.arrow(3, color="#e2703a")).as_role("route")
+    group += svg.path(data, marker_start=svg.markers.dot(2.4, role="route.marker"),
+                      marker_mid=svg.markers.dot(2.4, role="route.marker"),
+                      marker_end=svg.markers.arrow(3, role="route.marker")).as_role("route")
     for name, x, y in stations:
-        group += svg.text(name, x=x, y=y - 3.5, text_anchor="middle", font_family=family,
-                          fill="#ffffff").as_role("caption")
+        group += svg.text(name, x=x, y=y - 3.5, text_anchor="middle", font_family=family).as_role("caption", "on_photo")
     return group

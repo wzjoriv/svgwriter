@@ -1,6 +1,6 @@
 # An A4 print poster drawn in millimetres: a true-size PDF and a 300 dpi PNG.
 [project]
-name = "poster"
+name = "beach-cleanup-poster"
 entry = "main:poster"
 size = "a4"               # 210 x 297 mm; every coordinate in main.py is a millimetre
 theme = "theme.toml"
