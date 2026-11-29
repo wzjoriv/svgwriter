@@ -201,6 +201,12 @@ class Gradient(
     (True, 2)
     """
 
+    def __svgwriter__(self) -> Any:
+        """A sample rectangle filled with the gradient (``doc.add(gradient)``, notebook display); ``doc.define`` adds it undrawn."""
+        from ...._internal._previews import definition_sample
+
+        return definition_sample(self)
+
     def __init__(
         self,
         *stops: Stop,

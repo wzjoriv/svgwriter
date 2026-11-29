@@ -53,6 +53,15 @@ class Decomposition(NamedTuple):
     sx: float
     sy: float
 
+    def __svgwriter__(self) -> Any:
+        """A unit grid before and after the recomposed transform (``doc.add(parts)``, notebook display)."""
+        from ..._internal._previews import decomposition_picture
+
+        return decomposition_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
+
 
 class Point(NamedTuple):
     """A 2-D point that is also a vector.
@@ -80,6 +89,15 @@ class Point(NamedTuple):
 
     x: float
     y: float
+
+    def __svgwriter__(self) -> Any:
+        """A dot at the point with its coordinates (``doc.add(point)``, notebook display)."""
+        from ..._internal._previews import point_picture
+
+        return point_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def __add__(self, other: object) -> Point:  # type: ignore[override]
         ox, oy = _pair(other)

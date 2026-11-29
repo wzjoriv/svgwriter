@@ -5,8 +5,9 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
+from ..._internal._drawable import Drawable
 from ...errors import ThemeError
 from ..color.color import Color, as_color
 from ._constants import MAX_REFERENCE_DEPTH, REFERENCE_RE
@@ -21,7 +22,7 @@ __all__ = ["Palette", "PaletteSource"]
 PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
 
 
-class Palette(Mapping[str, Color]):
+class Palette(Mapping[str, Color], Drawable):
     """Immutable color roles, resolved once from literals, references, expressions and functions.
 
     Parameters
@@ -60,6 +61,12 @@ class Palette(Mapping[str, Color]):
     """
 
     __slots__ = ("_resolving", "_sources", "_values")
+
+    def __svgwriter__(self) -> Any:
+        """A chip, name and hex value for every color (``doc.add(palette)``, notebook display)."""
+        from ..._internal._previews import palette_picture
+
+        return palette_picture(self)
 
     def __init__(self, sources: Mapping[str, PaletteSource]) -> None:
         self._sources: dict[str, PaletteSource] = dict(sources)

@@ -359,6 +359,10 @@ class Scene(SceneMotion):
             return self.bake()
         return self.document
 
+    def __svgwriter__(self) -> Document:
+        """What the notebook shows, for ``doc.add(scene)``: the baked animation, else the drawing (copied)."""
+        return self._shown()
+
     def _repr_svg_(self) -> str:
         return self._shown()._repr_svg_()
 

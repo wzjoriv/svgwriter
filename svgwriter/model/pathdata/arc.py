@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Any
 
+from ..._internal._drawable import Drawable
 from ..transform.matrix import Point
 from ._constants import FULL_TURN
 
@@ -14,7 +16,7 @@ __all__ = ["CenterArc", "endpoint_to_center"]
 
 
 @dataclass(frozen=True)
-class CenterArc:
+class CenterArc(Drawable):
     """An elliptical arc in center parameterization.
 
     Describes the arc by the ellipse centre, radii and rotation plus a start
@@ -53,6 +55,12 @@ class CenterArc:
     rotation: float
     start_angle: float
     sweep: float
+
+    def __svgwriter__(self) -> Any:
+        """The arc traced around its marked center (``doc.add(arc)``, notebook display)."""
+        from ..._internal._previews import center_arc_picture
+
+        return center_arc_picture(self)
 
     def point_at(self, t: float) -> Point:
         """Return the point at parameter `t` along the arc.

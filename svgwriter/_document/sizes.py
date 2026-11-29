@@ -5,8 +5,9 @@ Named canvas sizes: paper, slides, video, social images and icons (``Document(si
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
+from .._internal._drawable import Drawable
 from .._internal._presets import SIZES
 from ..model.units.lengths import Length, Unit
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
@@ -26,7 +27,7 @@ def _identifier(name: str) -> str:
 
 
 @dataclass(frozen=True, slots=True)
-class PageSize:
+class PageSize(Drawable):
     """A canvas size: a width and a height counted in one unit.
 
     Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own
@@ -60,6 +61,12 @@ class PageSize:
     width: float
     height: float
     units: Unit = Unit.NONE
+
+    def __svgwriter__(self) -> Any:
+        """The page to scale with its size (``doc.add(size)``, notebook display)."""
+        from .._internal._previews import page_picture
+
+        return page_picture(self)
 
     @classmethod
     def of(cls, width: LengthLike, height: LengthLike) -> PageSize:

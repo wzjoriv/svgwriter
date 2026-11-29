@@ -77,6 +77,9 @@ doc.rect(0, 0, 200, 100, fill=fade)          # fade is now in doc.defs, with an 
 doc.defs += svg.Symbol(id="spare")           # or add definitions explicitly
 ```
 
+`doc.define(gradient)` and `doc.defs +=` add a definition without drawing it. `doc.add(gradient)` (or a
+filter, pattern or marker) draws a small sample that uses it, which is what a notebook shows for one.
+
 ## Sharing between documents
 
 Definitions are shared live: one gradient, filter, pattern or marker can fill shapes in several
@@ -249,6 +252,44 @@ doc.add(Network([3, 5, 2]))
 `add` also takes objects from other libraries: matplotlib figures (`savefig`), ziaplot plots, anything with
 `_repr_svg_` (parsed into elements), anything with only `_repr_png_` or `_repr_jpeg_` (an `<image>`),
 and numpy pixel arrays.
+
+## Seeing objects in notebooks
+
+Every svgwriter object shows a picture when it is the last line of a notebook cell, and `doc.add(obj)`
+draws the same picture, so a sheet of previews is one loop away:
+
+| Object | Picture |
+| --- | --- |
+| `Color`, `Palette` | a swatch; a chip, name and hex for every color |
+| `Theme` (`svg.themes.get("dark")`) | its palette and a sample of each role, on its own background |
+| `Typeface`, a font `Face`, theme `Fonts` | a specimen of each face, size or weight |
+| `Ease` | the curve over time, with its name |
+| `Length`, unit factories (`svg.mm`) | a ruler of that length |
+| `Angle`, unit factories (`svg.deg`) | an arc through the angle |
+| `Point`, `BBox`, `ViewBox`, `PageSize` | a labelled dot; a dashed box; the page to scale |
+| `Matrix`, `Transform`, `Rotate` and the other operations, a `decompose()` result | a grid before and after |
+| `PathData`, `PathBuilder`, a path command, `CenterArc` | the outline |
+| filters, gradients, patterns, markers | a sample shape using them |
+| `Scene` | the baked animation (or the drawing) |
+| registries (`svg.registry.effect`, `svg.themes`) | a catalogue sheet: each name under a sample, 36 at most |
+
+```python
+doc = svg.Document()
+doc.add(svg.themes.get("dark"))
+doc.fit(padding=10)
+```
+
+```python
+sheet = svg.Document()
+for x, ease in enumerate(["linear", "ease-in", "ease-out", (0.3, -0.5, 0.7, 1.5)]):
+    sheet.add(svg.Ease(ease)).translate(150 * x, 0)
+sheet.fit(padding=10)
+```
+
+The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
+viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
+it all (CSS styles, references, keywords, settings) or that live in a drawing already (`el.animate`,
+characters of a text).
 
 ## Back into matplotlib
 

@@ -9,6 +9,7 @@ from dataclasses import fields, replace
 from typing import Any, ClassVar
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
 from ..._internal._typing import Self
 from ..transform.matrix import Point
@@ -114,7 +115,7 @@ class XYEnd:
         return _values(self)
 
 
-class PathCommand(CommandForms, ABC):
+class PathCommand(CommandForms, ABC, Drawable):
     """One segment of path data.
 
     Base class of the ten SVG path commands. Each command knows its letter, its
@@ -145,6 +146,12 @@ class PathCommand(CommandForms, ABC):
     code: ClassVar[str]
     coordinates: ClassVar[tuple[str, ...]] = ()
     relative: bool
+
+    def __svgwriter__(self) -> Any:
+        """The command drawn from the origin, which is marked (``doc.add(command)``, notebook display)."""
+        from ..._internal._previews import command_picture
+
+        return command_picture(self)
 
     @property
     @abstractmethod

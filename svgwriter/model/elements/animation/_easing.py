@@ -18,6 +18,7 @@ from ...._internal._constants import (
     EASE_SAMPLES,
     EPSILON,
 )
+from ...._internal._drawable import Drawable
 
 if TYPE_CHECKING:
     from ....types import EaseLike
@@ -48,7 +49,7 @@ def _number(value: float) -> float:
     return round(value, 6) + 0.0
 
 
-class Ease:
+class Ease(Drawable):
     """A timing curve: how an animation's progress runs over its duration.
 
     Every animation element and every ``element.animate`` preset takes one as
@@ -110,6 +111,12 @@ class Ease:
     """
 
     __slots__ = ("_function", "_label", "_spline", "_steps")
+
+    def __svgwriter__(self) -> Any:
+        """The curve plotted over time with its name (``doc.add(ease)``, notebook display)."""
+        from ...._internal._previews import ease_picture
+
+        return ease_picture(self)
 
     def __init__(self, curve: EaseLike = "linear") -> None:
         self._spline: tuple[float, float, float, float] | None = None
