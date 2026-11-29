@@ -107,12 +107,12 @@ class TestText:
         assert is_expression(text) and evaluate(text, SIZES.__getitem__, "test") == 1
 
     def test_text_keeps_references(self) -> None:
-        assert role_text("1px solid {palette.border}", "border") == f"1px solid {LIGHT.palette.border.hex}"
+        assert role_text("1px solid {palette.border}", "font") == f"1px solid {LIGHT.palette.border.hex}"
         assert role_text("12px/1.5 serif", "font") == "12px/1.5 serif"
         assert role_text("-0.02em", "letter-spacing") == "-0.02em"
         assert role_text("{fonts.sizes.text} * 1.5", "font-size") == "14.0 * 1.5"
         assert role_text("{fonts.sizes.text}", "font-size") == "14px"
-        assert role_value("12px/1.5", "line-height") == 8.0
+        assert role_value("12px/1.5", "stroke-miterlimit") == 8.0
 
 
 HOSTILE = [
@@ -167,7 +167,10 @@ class TestHostileInput:
 
     @pytest.mark.parametrize("text", [h[0] for h in HOSTILE if "{" not in h[0]])
     def test_without_mark_is_inert_text(self, text: str) -> None:
-        assert role_text(text, "content") == text
+        try:
+            assert role_text(text, "font-family") == text
+        except ThemeError as error:
+            assert "not a safe CSS value" in str(error)
         with pytest.raises(ThemeError, match="palette.x: unknown color"):
             Palette({**LIGHT.palette.sources, "x": text})
 

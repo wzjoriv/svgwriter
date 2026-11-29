@@ -12,19 +12,26 @@ from ._constants import HOVER_SHEET_ID, HOVER_STYLE
 
 if TYPE_CHECKING:
     from ..model.elements.core import Element
+    from ..model.theme.theme import Theme
 
 __all__ = ["add_hover_style", "hover_sheet"]
 
 
 @contextmanager
-def hover_sheet(root: Element) -> Generator[None, None, None]:
-    """Insert ``#id:hover`` rules for every element under *root* with a hover style; removed on exit."""
+def hover_sheet(root: Element, theme: Theme | None = None) -> Generator[None, None, None]:
+    """Insert ``#id:hover`` rules for every element under *root* with a hover style; removed on exit.
+
+    Values with ``{palette.name}`` references or ``=`` expressions resolve against *theme*.
+    """
     from ..model.elements.structure import StyleElement, Title
+    from ..model.theme.sheet import themed_properties
 
     rules = []
     for element in root.iter():
         style = element.__dict__.get(HOVER_STYLE)
         if style and element.id:
+            if theme is not None:
+                style = themed_properties(theme, f"#{element.id}.interact.hover", style)
             body = ";".join(f"{name}:{value} !important" for name, value in style.items())
             rules.append(f"#{element.id}:hover {{ {body} }}")
     if not rules:

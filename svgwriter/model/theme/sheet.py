@@ -9,14 +9,19 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 from ...errors import ThemeError
+from ..color.color import Color
 from ._constants import ROLE_CLASS_PREFIX, SHEET_THEME_NAME, STYLE_ID
+from ._expression import is_expression
+from ._resolve import resolve_role
+from ._validate import suggest
 from .theme import Theme, themes
 
 if TYPE_CHECKING:
     from ..attributes.rules import Rule
     from ..elements.core import Element
 
-__all__ = ["STYLE_ID", "applied", "role_rules", "sheet_theme", "used_roles"]
+__all__ = ["STYLE_ID", "applied", "role_rules", "sheet_theme", "themed_properties", "unknown_role_message",
+           "used_roles"]
 
 
 def used_roles(theme: Theme, root: Element) -> list[str]:
@@ -54,9 +59,36 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
             if not name.startswith(ROLE_CLASS_PREFIX):
                 continue
             if name not in by_class:
-                raise ThemeError(f"<{element.tag}> has class {name!r} but theme {theme.name!r} has no such role")
+                raise ThemeError(unknown_role_message(theme, element, name))
             found.add(by_class[name])
     return [role for role in theme.roles if role in found]
+
+
+def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> dict[str, str]:
+    """CSS *properties* with ``{palette.name}`` references and ``=`` expressions resolved against *theme*.
+
+    Values are checked like a role's; errors start with *where*. Properties without references come
+    back unchanged.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import themed_properties
+    >>> themed_properties(svg.themes.get("light"), "hover", {"fill": "{palette.accent}"})
+    {'fill': '#fbbf24'}
+    """
+    if not any("{" in value or is_expression(value) for value in properties.values()):
+        return properties
+    resolved = resolve_role(theme, where, properties, where)
+    return {name: value.svg_value() if isinstance(value, Color) else str(value) for name, value in resolved.items()}
+
+
+def unknown_role_message(theme: Theme, element: Element, name: str) -> str:
+    """Why *element*'s class *name* has no role in *theme*, naming the ``as_role`` call and close roles."""
+    role = name.removeprefix(ROLE_CLASS_PREFIX).replace("-", ".")
+    label = f"<{element.tag} id={element.id!r}>" if element.id else f"<{element.tag}>"
+    return (f"{label}.as_role({role!r}): theme {theme.name!r} has no role {role!r}"
+            f"{suggest(role, theme.roles)}")
 
 
 @contextmanager
