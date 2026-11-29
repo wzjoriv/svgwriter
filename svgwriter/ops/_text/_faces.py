@@ -98,6 +98,18 @@ class FaceMetrics:
                            self.x_height * scale, self.cap_height * scale)
 
 
+def _font_of(typeface: Any, size: float) -> Any:
+    """A skia font of *typeface*.
+
+    skia-python cannot hand a typeface that the font manager shares (and that an earlier call returned as a plain
+    reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.
+    """
+    try:
+        return skia.Font(typeface, size)
+    except RuntimeError:
+        return skia.Font(skia.Typeface(typeface.getFamilyName(), typeface.fontStyle()), size)
+
+
 @dataclass(frozen=True)
 class Face(Drawable):
     """One face of a :class:`~svgwriter.Typeface`: a font file and the styles it covers.
@@ -253,7 +265,7 @@ class Face(Drawable):
         True
         """
         units = self.typeface.getUnitsPerEm()
-        found = skia.Font(self.typeface, units).getMetrics()
+        found = _font_of(self.typeface, units).getMetrics()
         return FaceMetrics(units, *(round(value) for value in (-found.fAscent, found.fDescent, found.fXHeight, found.fCapHeight)))
 
     def at(self, weight: float | None = None, *, axes: Mapping[str, float] | None = None) -> Face:
