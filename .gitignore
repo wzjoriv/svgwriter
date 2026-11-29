@@ -37,6 +37,7 @@ htmlcov/
 # ---- Sphinx documentation ----
 docs/_build/
 docs/_snippets/
+docs/_gallery/
 
 # ---- Environments ----
 .env
