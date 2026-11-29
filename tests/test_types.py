@@ -21,7 +21,7 @@ ALIASES = {
     "ColorLike", "ColorSpaceName", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontSource", "FontWeight",
     "FrameData", "Geometry", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
-    "LengthAdjust", "LengthLike", "MarkerOrient", "Operator", "PaddingLike", "PaintLike", "PaletteSource",
+    "LengthAdjust", "LengthLike", "MarkerOrient", "NumbersLike", "Operator", "PaddingLike", "PaintLike", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "PointLike", "PointsLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "Units", "Update", "ViewBoxLike",

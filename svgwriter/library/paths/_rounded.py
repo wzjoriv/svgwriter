@@ -8,8 +8,8 @@ import math
 from collections.abc import Sequence
 from typing import Any
 
+from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path
-from ...model.pathdata.builder import PathBuilder
 from ._constants import ROUNDING_EPSILON
 
 __all__ = ["rounded_outline"]

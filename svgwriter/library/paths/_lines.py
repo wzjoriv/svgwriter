@@ -5,10 +5,10 @@ Line presets: grid, spiral and wave.
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path
-from ...model.pathdata.builder import PathBuilder
 from ..registry import shape
 from ._constants import (
     FULL_TURN,
@@ -19,6 +19,9 @@ from ._constants import (
     WAVE_CYCLES,
     WAVE_KINDS,
 )
+
+if TYPE_CHECKING:
+    from ...types import NumbersLike
 
 __all__ = ["grid", "spiral", "wave"]
 
@@ -33,6 +36,30 @@ def _steps(origin: float, extent: float, count: int | None, spacing: float | Non
     return [origin + spacing * index for index in range(total + 1)]
 
 
+@overload
+def grid(
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    *,
+    rows: int | None = ...,
+    cols: int | None = ...,
+    spacing: float | tuple[float, float] | None = ...,
+    **kwargs: Any,
+) -> Path: ...
+@overload
+def grid(
+    x: NumbersLike,
+    y: NumbersLike,
+    width: NumbersLike,
+    height: NumbersLike,
+    *,
+    rows: NumbersLike | None = ...,
+    cols: NumbersLike | None = ...,
+    spacing: float | tuple[float, float] | None = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape(role="grid")
 def grid(
     x: float,
@@ -78,6 +105,11 @@ def grid(
     --------
     svgwriter.library.paths.dashed_line : A single dashed line.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.grid(0, 0, 100, 100, rows=[2, 4])``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import grid
@@ -103,6 +135,26 @@ def grid(
     return Path(builder, **kwargs)
 
 
+@overload
+def spiral(
+    cx: float,
+    cy: float,
+    *,
+    turns: float,
+    start_radius: float,
+    end_radius: float,
+    **kwargs: Any,
+) -> Path: ...
+@overload
+def spiral(
+    cx: NumbersLike,
+    cy: NumbersLike,
+    *,
+    turns: NumbersLike,
+    start_radius: NumbersLike,
+    end_radius: NumbersLike,
+    **kwargs: Any,
+) -> Path: ...
 @shape(role="line")
 def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path:
     """Build an Archimedean spiral from smooth cubic segments.
@@ -135,6 +187,11 @@ def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radiu
     See Also
     --------
     wave : A smooth line along a straight axis.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.spiral(0, 0, turns=[2, 3], start_radius=1, end_radius=20)``.
 
     Examples
     --------
@@ -239,6 +296,28 @@ def _polyline(
         index += 1
 
 
+@overload
+def wave(
+    x: float,
+    y: float,
+    width: float,
+    *,
+    amplitude: float,
+    wavelength: float,
+    kind: str = ...,
+    **kwargs: Any,
+) -> Path: ...
+@overload
+def wave(
+    x: NumbersLike,
+    y: NumbersLike,
+    width: NumbersLike,
+    *,
+    amplitude: NumbersLike,
+    wavelength: NumbersLike,
+    kind: str = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape(role="line")
 def wave(
     x: float,
@@ -285,6 +364,11 @@ def wave(
     See Also
     --------
     spiral : A smooth curve around a center.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.wave(0, [0, 20], 100, amplitude=5, wavelength=20)``.
 
     Examples
     --------
