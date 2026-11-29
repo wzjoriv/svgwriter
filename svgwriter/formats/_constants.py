@@ -25,6 +25,7 @@ __all__ = [
     "EXTENSION_DOT",
     "FRONT_MATTER_RE",
     "GCODE_RE",
+    "GEOJSON_RE",
     "GIF_MAGICS",
     "GZIP_WINDOW",
     "HPGL_RE",
@@ -57,6 +58,7 @@ __all__ = [
     "TIKZ_RE",
     "TIKZ_SNIFF_SIZE",
     "WEBP_MAGIC",
+    "WKT_RE",
     "ZIP_MAGIC",
 ]
 
@@ -107,6 +109,13 @@ SVG_ROOT_RE: Final = re.compile(r"\A(?:\s|<\?xml[^>]*\?>|<!--.*?-->|<!DOCTYPE[^>
                                 re.DOTALL)
 HTML_RE: Final = re.compile(r"\A(?:\s|<!--.*?-->)*<(?:!doctype\s+html|html[\s>])", re.DOTALL | re.IGNORECASE)
 EXCALIDRAW_RE: Final = re.compile(r'\A\s*\{.*?"type"\s*:\s*"excalidraw"', re.DOTALL)
+GEOJSON_RE: Final = re.compile(
+    r'\A\s*\{.*?"type"\s*:\s*"(?:FeatureCollection|Feature|GeometryCollection|(?:Multi)?(?:Point|LineString|Polygon))"',
+    re.DOTALL)
+"""A JSON object with a GeoJSON ``"type"``; asked after Excalidraw, whose scenes also hold ``"type"`` keys."""
+WKT_RE: Final = re.compile(r"\A\s*(?:SRID=\d+;\s*)?(?:(?:MULTI)?(?:POINT|LINESTRING|POLYGON)|GEOMETRYCOLLECTION|LINEARRING)"
+                           r"\s*(?:ZM?\s*|M\s*)?(?:\(|EMPTY\b)", re.IGNORECASE)
+"""Well-known text: a geometry keyword, then its coordinates or ``EMPTY``."""
 TIKZ_RE: Final = re.compile(r"\\begin\{tikzpicture\}|\\usepackage(?:\[[^\]]*\])?\{[^}]*\btikz\b[^}]*\}|\\tikz\b")
 PLANTUML_RE: Final = re.compile(r"\A@start[a-z]+\b")
 DOT_RE: Final = re.compile(r"\A(?:strict\s+)?(?:di)?graph\b[^{};]*\{", re.IGNORECASE)

@@ -14,7 +14,7 @@ from svgwriter.errors import UnknownNameError
 READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "image", "jpeg": "image",
              "webp": "image", "bmp": "image", "gif": "image", "ppm": "pnm", "ico": "icon", "icns": "icon",
-             "excalidraw": "excalidraw", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
+             "excalidraw": "excalidraw", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
 # Hand-written samples of the read-only formats.
 SOURCES = {
     "dot": b"/* graph */\n// note\ndigraph G {\n  a -> b;\n}\n",

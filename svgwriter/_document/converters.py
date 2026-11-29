@@ -2,7 +2,7 @@
 The built-in converters of ``svg.registry.converter``: Python objects in and out of documents.
 
 Registered in the order ``doc.add`` tries them (after yours): graphs, numpy arrays, matplotlib figures, PIL
-images, skia pictures and paths, then objects with an IPython ``_repr_*_`` method.
+images, skia pictures and paths, shapely (and other ``__geo_interface__``) geometries, then objects with an IPython ``_repr_*_`` method.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ __all__ = [
     "MatplotlibConverter",
     "NumpyConverter",
     "PilConverter",
+    "ShapelyConverter",
     "SkiaConverter",
 ]
 
@@ -170,13 +171,46 @@ class SkiaConverter(Converter):
 
 
 @CONVERTERS.register
+class ShapelyConverter(Converter):
+    """A shapely geometry of every shape out (``flip=True``, ``scale=``, ``tolerance=``); geometries in.
+
+    In, anything with ``__geo_interface__`` (shapely, geopandas) is drawn by :func:`svgwriter.geo.draw`
+    with its defaults: north up, coordinates kept.
+    """
+
+    name = "shapely"
+
+    def to(self, document: Document, **options: Any) -> Any:
+        try:
+            from shapely.geometry import shape
+        except ImportError as error:
+            raise missing("shapely", "doc.to('shapely')") from error
+        from ..library.geo import geometry
+
+        return shape(geometry(document, **options))
+
+    def reads(self, item: object) -> bool:
+        from ..library.geo import is_geometry
+
+        return is_geometry(item)
+
+    def read(self, item: Any) -> Element:
+        from ..library.geo import draw
+
+        return draw(item)
+
+
+@CONVERTERS.register
 class IPythonConverter(Converter):
     """Objects with ``_repr_svg_`` (parsed into elements), or only ``_repr_png_`` or ``_repr_jpeg_`` (an image)."""
 
     name = "ipython"
 
     def reads(self, item: object) -> bool:
-        return any(hasattr(item, name) for name in ("_repr_svg_", *RASTER_REPRS))
+        from ..library.geo import is_geometry
+
+        # geometries display through _repr_svg_ too, but draw as shapes (the shapely converter)
+        return any(hasattr(item, name) for name in ("_repr_svg_", *RASTER_REPRS)) and not is_geometry(item)
 
     def read(self, item: Any) -> Element:
         if hasattr(item, "_repr_svg_"):

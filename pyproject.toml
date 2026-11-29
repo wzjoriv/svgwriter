@@ -65,6 +65,9 @@ graph = [
     "python-igraph>=0.11",
     "rustworkx>=0.15",
 ]
+geo = [
+    "shapely>=2.0",
+]
 math = [
     "ziamath>=0.11",
 ]
@@ -84,7 +87,7 @@ notebook = [
     "ipykernel>=6",
 ]
 test = [
-    "pysvgwriter[office,plot,graph,math,widget,cli]",
+    "pysvgwriter[office,plot,graph,geo,math,widget,cli]",
     "pytest>=7",
     "ezdxf>=1.0",
     "pillow>=10",

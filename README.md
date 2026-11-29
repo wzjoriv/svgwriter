@@ -97,7 +97,7 @@ copy with matrix `M` applied. Baking is explicit: `el.to_path()` folds the trans
 Formats are found by name or file extension: `doc.save("figure.pdf")`, `svg.Document.open("figure.pdf")`,
 `doc.export("eps")` for bytes.
 
-- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, HTML, PowerPoint, Word and video frames.
+- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
 - **Out only:** Excel.
 - **In only:** Markdown, plain text, Graphviz DOT, Mermaid, PlantUML, D2 and LaTeX math (`svg.latex(...)`).
 

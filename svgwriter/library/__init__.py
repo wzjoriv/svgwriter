@@ -5,6 +5,8 @@ Sub-packages
 ------------
 paths
     Composite shapes (star, gear, arrow) and the ``drawing`` decorator.
+geo
+    Maps and geometry: GeoJSON and shapely geometries in and out (``svg.geo.draw``).
 graphs
     Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects

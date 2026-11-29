@@ -950,7 +950,7 @@ class ConverterPresets(Registry[Converter]):
     --------
     >>> import svgwriter as svg
     >>> svg.registry.converter.list()
-    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'ipython']
+    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']
     >>> svg.Document(4, 2).to("numpy").shape
     (2, 4, 4)
     """
