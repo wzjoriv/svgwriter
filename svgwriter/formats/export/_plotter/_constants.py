@@ -12,10 +12,17 @@ from ...._internal._constants import MM_PER_INCH, PX_PER_INCH
 __all__ = [
     "ARC_STEP_DEGREES",
     "DEFAULT_TOLERANCE",
+    "DXF_BAD_NAME_RE",
+    "DXF_DEFPOINTS",
+    "DXF_FROZEN",
+    "DXF_LAYER_SEPARATOR",
+    "DXF_LOCKED",
+    "DXF_TRUE_COLOR",
     "DXF_POINT_FIELDS",
     "DXF_VARIABLE",
     "DXF_X",
     "DXF_Y",
+    "GCODE_LAYER_RE",
     "GCODE_PAGE_RE",
     "GCODE_WORD_RE",
     "HEX_RE",
@@ -23,6 +30,7 @@ __all__ = [
     "HPGL_RE",
     "HPGL_UNITS_PER_MM",
     "MAX_PAGE_MM",
+    "OUTSIDE_LAYERS",
     "MM_PER_USER_UNIT",
     "PRECISION",
 ]
@@ -42,3 +50,11 @@ DXF_POINT_FIELDS: Final = 4
 MAX_PAGE_MM: Final = 1e7
 GCODE_PAGE_RE: Final = re.compile(r"\(page ([\d.]+) x ([\d.]+) mm\)")
 GCODE_WORD_RE: Final = re.compile(r"([A-Z])\s*([-+]?\d*\.?\d+)")
+DXF_DEFPOINTS: Final = "defpoints"
+DXF_FROZEN: Final = 1
+DXF_LAYER_SEPARATOR: Final = "$"
+DXF_LOCKED: Final = 4
+DXF_TRUE_COLOR: Final = 420
+DXF_BAD_NAME_RE: Final = re.compile(r'[<>\\":;?*|=,`]')
+OUTSIDE_LAYERS: Final = "0"
+GCODE_LAYER_RE: Final = re.compile(r"^\(layer (.*)\)$")
