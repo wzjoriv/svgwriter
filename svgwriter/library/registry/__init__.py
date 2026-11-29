@@ -84,8 +84,8 @@ if TYPE_CHECKING:
     from ...motion.video.animation import RENDERERS as renderer
     from ...tools.project import ProjectPresets
 
-    format: Final[FormatRegistry]  # noqa: A001
-    project_preset: Final[ProjectPresets]
+    format: FormatRegistry  # noqa: A001
+    project_preset: ProjectPresets
 
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),

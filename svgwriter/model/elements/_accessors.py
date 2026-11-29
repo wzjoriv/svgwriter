@@ -49,6 +49,16 @@ class _FilterPreset(Generic[P]):
         raise NotImplementedError  # pragma: no cover
 
 
+def _preset(function: Callable[Concatenate[Any, P], object]) -> _Preset[P]:
+    """Type a registered preset for editors (a function, so stub generators leave these typing-only names out)."""
+    return _Preset(function)
+
+
+def _filter_preset(function: Callable[P, object]) -> _FilterPreset[P]:
+    """Type a filter preset reached as an effect for editors (see ``_preset``)."""
+    return _FilterPreset(function)
+
+
 class PresetAccessor(Generic[R_co]):
     """The presets of one registry, bound to a target: ``accessor.name(**options)`` or ``accessor(name, **options)``.
 
@@ -139,56 +149,56 @@ class _EffectNames(PresetAccessor[R_co]):
     registry = EFFECTS
 
     if TYPE_CHECKING:
-        fire = _Preset(_effects.fire)
-        glitch = _Preset(_effects.glitch)
-        ice = _Preset(_effects.ice)
-        metal = _Preset(_effects.metal)
-        neon = _Preset(_effects.neon)
-        smoke = _Preset(_effects.smoke)
-        snow = _Preset(_effects.snow)
-        wind = _Preset(_effects.wind)
-        bevel = _FilterPreset(_filters.bevel)
-        blur = _FilterPreset(_filters.blur)
-        brightness = _FilterPreset(_filters.brightness)
-        chromatic_aberration = _FilterPreset(_filters.chromatic_aberration)
-        contrast = _FilterPreset(_filters.contrast)
-        cool = _FilterPreset(_filters.cool)
-        dilate = _FilterPreset(_filters.dilate)
-        displace = _FilterPreset(_filters.displace)
-        drop_shadow = _FilterPreset(_filters.drop_shadow)
-        duotone = _FilterPreset(_filters.duotone)
-        emboss = _FilterPreset(_filters.emboss)
-        erode = _FilterPreset(_filters.erode)
-        faded = _FilterPreset(_filters.faded)
-        frosted = _FilterPreset(_filters.frosted)
-        glow = _FilterPreset(_filters.glow)
-        goo = _FilterPreset(_filters.goo)
-        grain = _FilterPreset(_filters.grain)
-        grayscale = _FilterPreset(_filters.grayscale)
-        hue_rotate = _FilterPreset(_filters.hue_rotate)
-        inner_shadow = _FilterPreset(_filters.inner_shadow)
-        invert = _FilterPreset(_filters.invert)
-        long_shadow = _FilterPreset(_filters.long_shadow)
-        mosaic = _FilterPreset(_filters.mosaic)
-        noir = _FilterPreset(_filters.noir)
-        noise = _FilterPreset(_filters.noise)
-        opacity = _FilterPreset(_filters.opacity)
-        outline = _FilterPreset(_filters.outline)
-        point_light = _FilterPreset(_filters.point_light)
-        posterize = _FilterPreset(_filters.posterize)
-        relief = _FilterPreset(_filters.relief)
-        ripple = _FilterPreset(_filters.ripple)
-        saturate = _FilterPreset(_filters.saturate)
-        sepia = _FilterPreset(_filters.sepia)
-        sharpen = _FilterPreset(_filters.sharpen)
-        sketch = _FilterPreset(_filters.sketch)
-        solarize = _FilterPreset(_filters.solarize)
-        spot_light = _FilterPreset(_filters.spot_light)
-        threshold = _FilterPreset(_filters.threshold)
-        vignette = _FilterPreset(_filters.vignette)
-        warm = _FilterPreset(_filters.warm)
-        watercolor = _FilterPreset(_filters.watercolor)
-        wave = _FilterPreset(_filters.wave)
+        fire = _preset(_effects.fire)
+        glitch = _preset(_effects.glitch)
+        ice = _preset(_effects.ice)
+        metal = _preset(_effects.metal)
+        neon = _preset(_effects.neon)
+        smoke = _preset(_effects.smoke)
+        snow = _preset(_effects.snow)
+        wind = _preset(_effects.wind)
+        bevel = _filter_preset(_filters.bevel)
+        blur = _filter_preset(_filters.blur)
+        brightness = _filter_preset(_filters.brightness)
+        chromatic_aberration = _filter_preset(_filters.chromatic_aberration)
+        contrast = _filter_preset(_filters.contrast)
+        cool = _filter_preset(_filters.cool)
+        dilate = _filter_preset(_filters.dilate)
+        displace = _filter_preset(_filters.displace)
+        drop_shadow = _filter_preset(_filters.drop_shadow)
+        duotone = _filter_preset(_filters.duotone)
+        emboss = _filter_preset(_filters.emboss)
+        erode = _filter_preset(_filters.erode)
+        faded = _filter_preset(_filters.faded)
+        frosted = _filter_preset(_filters.frosted)
+        glow = _filter_preset(_filters.glow)
+        goo = _filter_preset(_filters.goo)
+        grain = _filter_preset(_filters.grain)
+        grayscale = _filter_preset(_filters.grayscale)
+        hue_rotate = _filter_preset(_filters.hue_rotate)
+        inner_shadow = _filter_preset(_filters.inner_shadow)
+        invert = _filter_preset(_filters.invert)
+        long_shadow = _filter_preset(_filters.long_shadow)
+        mosaic = _filter_preset(_filters.mosaic)
+        noir = _filter_preset(_filters.noir)
+        noise = _filter_preset(_filters.noise)
+        opacity = _filter_preset(_filters.opacity)
+        outline = _filter_preset(_filters.outline)
+        point_light = _filter_preset(_filters.point_light)
+        posterize = _filter_preset(_filters.posterize)
+        relief = _filter_preset(_filters.relief)
+        ripple = _filter_preset(_filters.ripple)
+        saturate = _filter_preset(_filters.saturate)
+        sepia = _filter_preset(_filters.sepia)
+        sharpen = _filter_preset(_filters.sharpen)
+        sketch = _filter_preset(_filters.sketch)
+        solarize = _filter_preset(_filters.solarize)
+        spot_light = _filter_preset(_filters.spot_light)
+        threshold = _filter_preset(_filters.threshold)
+        vignette = _filter_preset(_filters.vignette)
+        warm = _filter_preset(_filters.warm)
+        watercolor = _filter_preset(_filters.watercolor)
+        wave = _filter_preset(_filters.wave)
 
 
 class Effects(_EffectNames[R_co]):
@@ -288,10 +298,10 @@ class PathEffects(PresetAccessor["Path"]):
     registry = PATH_EFFECTS
 
     if TYPE_CHECKING:
-        dash = _Preset(_path_effects.dash)
-        roughen = _Preset(_path_effects.roughen)
-        stamp = _Preset(_path_effects.stamp)
-        taper = _Preset(_path_effects.taper)
+        dash = _preset(_path_effects.dash)
+        roughen = _preset(_path_effects.roughen)
+        stamp = _preset(_path_effects.stamp)
+        taper = _preset(_path_effects.taper)
 
     def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
         from ..._internal._page import on_page, page_unit
@@ -336,9 +346,9 @@ class Interactions(PresetAccessor[R_co]):
     registry = INTERACTIONS
 
     if TYPE_CHECKING:
-        button = _Preset(_interactions.button)
-        highlight = _Preset(_interactions.highlight)
-        hover = _Preset(_interactions.hover)
+        button = _preset(_interactions.button)
+        highlight = _preset(_interactions.highlight)
+        hover = _preset(_interactions.hover)
 
 
 class SelectionInteractions(Interactions["CharacterSelection"]):

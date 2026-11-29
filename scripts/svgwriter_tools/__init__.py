@@ -7,6 +7,7 @@ python scripts/dev.py svgwriter gallery
 python scripts/dev.py svgwriter formats [--format pdf --format tikz] [--out build/formats]
 python scripts/dev.py svgwriter signatures write|check
 python scripts/dev.py svgwriter demo-notebooks build|check
+python scripts/dev.py svgwriter typing sources [--update] | stubs
 """
 
 from __future__ import annotations
@@ -108,3 +109,46 @@ def signatures(action: str = typer.Argument(..., help="write: regenerate; check:
         typer.echo("element signatures are current")
     else:
         raise typer.BadParameter("use write or check", param_hint="ACTION")
+
+
+@app.command("typing")
+def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs."),
+           update: bool = typer.Option(False, help="sources: rewrite the baseline with the current counts."),
+           show: bool = typer.Option(False, help="List every error, not only the counts that changed.")) -> None:
+    """Run pyright (basic): the sources may not add errors over the baseline; the generated stubs may have none."""
+    import json
+
+    from ._typing import BASELINE, compare, counts, describe, run
+
+    if kind not in ("sources", "stubs"):
+        raise typer.BadParameter("use sources or stubs", param_hint="KIND")
+    found = run(kind)
+    if show or kind == "stubs":
+        for diagnostic in found:
+            typer.echo(describe(diagnostic))
+    if kind == "stubs":
+        if not any(Path("svgwriter").rglob("*.pyi")):
+            typer.echo("no stubs; run: python scripts/dev.py stub generate", err=True)
+            raise typer.Exit(2)
+        typer.echo(f"stubs: {len(found)} pyright errors")
+        raise typer.Exit(1 if found else 0)
+    current = counts(found)
+    if update:
+        BASELINE.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8")
+        typer.echo(f"wrote {BASELINE.name}: {len(found)} errors")
+        return
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    worse, better = compare(current, baseline)
+    total = sum(sum(rules.values()) for rules in baseline.values())
+    typer.echo(f"sources: {len(found)} pyright errors (baseline {total})")
+    for line in better:
+        typer.echo(f"fewer: {line}")
+    if better and not worse:
+        typer.echo("lower the baseline: python scripts/dev.py svgwriter typing sources --update")
+    if worse:
+        for diagnostic in found:
+            if any(line.startswith(f"{diagnostic['file']}: {diagnostic['rule']} ") for line in worse):
+                typer.echo(describe(diagnostic), err=True)
+        for line in worse:
+            typer.echo(f"more: {line}", err=True)
+        raise typer.Exit(1)

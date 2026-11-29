@@ -11,6 +11,7 @@ from .names import svg_name
 
 if TYPE_CHECKING:
     from ..elements.core import Element
+    from ..units.lengths import Length  # noqa: F401  (named in the string type argument below)
 
 __all__ = ["Attr", "LengthAttr"]
 

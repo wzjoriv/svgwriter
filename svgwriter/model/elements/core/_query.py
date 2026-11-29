@@ -5,7 +5,7 @@ Tree queries shared by every element: length, iteration, find, ids and the root.
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import TYPE_CHECKING, TypeVar, overload
+from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 if TYPE_CHECKING:
     from ._element import Element
@@ -98,7 +98,7 @@ class Queryable:
     def find_all(self, match: type[E]) -> list[E]: ...
     @overload
     def find_all(self, match: str) -> list[Element]: ...
-    def find_all(self, match: type[Element] | str) -> list[Element]:
+    def find_all(self, match: type[Element] | str) -> list[Any]:
         """Every descendant (and self) matching a tag or class.
 
         Parameters

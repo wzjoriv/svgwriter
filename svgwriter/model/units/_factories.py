@@ -4,6 +4,8 @@ Unit factories: ``mm(5)``, ``5 * mm``, ``length(5, "mm")``, ``deg(30)``, ``angle
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from .angles import Angle
 from .lengths import Length, Unit
 
@@ -98,6 +100,7 @@ def angle(value: float, unit: str = "deg") -> Angle:
     return Angle(float(value), unit)
 
 
+@dataclass(frozen=True, eq=False, init=False, repr=False)  # frozen like its base, so type checkers accept it
 class LengthUnit(Length):
     """One of a unit, usable as a length or as a factory: ``mm(5)``, ``5 * mm`` and ``height=inch``.
 
@@ -130,6 +133,7 @@ class LengthUnit(Length):
         return f"LengthUnit({str(self.unit)!r})" if self.value == 1 else f"LengthUnit({self.value:g}{self.unit})"
 
 
+@dataclass(frozen=True, eq=False, init=False, repr=False)  # frozen like its base, so type checkers accept it
 class AngleUnit(Angle):
     """One of a unit, usable as an angle or as a factory: ``deg(30)``, ``30 * deg`` and ``rotate=turn``.
 

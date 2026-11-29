@@ -1,6 +1,6 @@
 name: Tests
 
-# quick: every pull request / push (lint, stubs generate, the suite on one Python).
+# quick: every pull request / push (lint, stubs generate, pyright on stubs and sources, the suite on one Python).
 # full: every supported CPython on Linux plus the oldest and newest on Windows / macOS, and coverage;
 # runs on pushes to main, when a maintainer adds the `full-tests` label to a pull request,
 # or when the workflow is started by hand. skia-python ships no wheels for PyPy,
@@ -49,6 +49,10 @@ jobs:
         run: python scripts/dev.py svgwriter signatures check
       - name: Stubs generate
         run: python scripts/dev.py stub generate
+      - name: Stubs type-check clean
+        run: python scripts/dev.py svgwriter typing stubs
+      - name: Sources add no type errors over the baseline
+        run: python scripts/dev.py svgwriter typing sources
       - name: Notebooks match their scripts
         run: python scripts/dev.py notebooks check
       - name: Demo notebooks match their scripts

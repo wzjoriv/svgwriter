@@ -19,7 +19,9 @@ from typing import (
     TypeVar,
 )
 
-if TYPE_CHECKING or sys.version_info >= (3, 11):
+if TYPE_CHECKING:  # type checkers know typing_extensions on every Python; it is not needed at run time
+    from typing_extensions import NotRequired, Required, Self
+elif sys.version_info >= (3, 11):
     from typing import NotRequired, Required, Self
 else:
 

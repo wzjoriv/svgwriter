@@ -119,7 +119,7 @@ class Dropdown(Control):
     options: Sequence[Any] | Mapping[str, Any]
     value: Any = None
 
-    choices: tuple[tuple[str, Any], ...] = field(init=False, repr=False, compare=False)
+    choices: tuple[tuple[str, Any], ...] = field(default=(), init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "choices", _pairs(self.options))

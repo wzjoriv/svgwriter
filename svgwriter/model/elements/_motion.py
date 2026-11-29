@@ -47,6 +47,11 @@ class _Behavior(Generic[P]):
         raise NotImplementedError  # pragma: no cover
 
 
+def _behavior(function: Callable[Concatenate[Any, float, P], object]) -> _Behavior[P]:
+    """Type a behavior for editors (a function, so stub generators leave these typing-only names out)."""
+    return _Behavior(function)
+
+
 def _longest_contour(element: Element) -> float:
     from ...ops.measure import length
 
@@ -128,9 +133,9 @@ class Motion(TransformPresets):
     __slots__ = ("element",)
 
     if TYPE_CHECKING:
-        bob = _Behavior(_behaviors.bob)
-        breathe = _Behavior(_behaviors.breathe)
-        wiggle = _Behavior(_behaviors.wiggle)
+        bob = _behavior(_behaviors.bob)
+        breathe = _behavior(_behaviors.breathe)
+        wiggle = _behavior(_behaviors.wiggle)
 
     def __init__(self, element: Element) -> None:
         self.element = element
