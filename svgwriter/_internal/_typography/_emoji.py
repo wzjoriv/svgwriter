@@ -236,7 +236,7 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
                     end += 1
                 if key[3]:
                     corners = [(column, row), (end, row), (end, row + 1), (column, row + 1)]
-                    cells.setdefault(key, []).extend(tuple(matrix.map(x, y)) for x, y in corners)
+                    cells.setdefault(key, []).extend((point.x, point.y) for point in (matrix.map(x, y) for x, y in corners))
                 column = end
         for (red, green, blue, alpha), points in cells.items():
             builder = PathBuilder()

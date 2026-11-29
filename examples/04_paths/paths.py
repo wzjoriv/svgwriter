@@ -13,7 +13,7 @@ import svgwriter as svg
 # A map background: grass, a lake and a few trees.
 
 # %%
-WIDTH, HEIGHT = 360, 240
+WIDTH, HEIGHT = 360, 224
 FONT = "Arial, Helvetica, sans-serif"
 trail = svg.Document(WIDTH, HEIGHT)
 trail.rect(0, 0, WIDTH, HEIGHT, rx=16, fill="#ecfccb")

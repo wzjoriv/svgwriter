@@ -67,7 +67,8 @@ def native_text(text: Text) -> bool:
     for source in {id(e): e for e in [text, *text.iter()]}.values():
         for name in ("fill", "stroke"):
             value = computed(source, name, "black" if name == "fill" else "none", [])
-            if "url(" in str(value.svg_value() if hasattr(value, "svg_value") else value):
+            svg_value = getattr(value, "svg_value", None)
+            if "url(" in str(svg_value() if svg_value is not None else value):
                 return False
         if str(computed(source, "text-decoration", "", [])).strip() not in NO_DECORATION:
             return False

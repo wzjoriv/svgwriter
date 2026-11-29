@@ -125,9 +125,9 @@ def _ziamath(source: str, display: bool) -> Group | None:
     from ..model.elements.structure import Group
 
     if "$" in source:
-        rendered = ziamath.Latex(source, size=ZIAMATH_SIZE).svg()
+        rendered = ziamath.Latex(source, size=ZIAMATH_SIZE).svg()  # type: ignore[attr-defined]
     else:
-        rendered = ziamath.Math.fromlatex(source, size=ZIAMATH_SIZE,
+        rendered = ziamath.Math.fromlatex(source, size=ZIAMATH_SIZE,  # type: ignore[attr-defined]
                                           mathstyle="display" if display else "text").svg()
     root = parse(rendered)
     group = Group()

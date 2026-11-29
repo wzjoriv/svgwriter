@@ -8,7 +8,7 @@ import difflib
 import functools
 import inspect
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Concatenate, Generic
+from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import (
@@ -429,7 +429,8 @@ class Motion(TransformPresets):
                ease: EaseLike | None = None) -> Motion:
         """Travel along *path* (an element or path data), turning with it when *rotate*."""
         dur, ease = motion_defaults(self.element, dur, ease)
-        data = path.outline() if hasattr(path, "outline") else path
+        outline = getattr(path, "outline", None)
+        data = outline() if outline is not None else path
         return self._add(AnimateMotion(path=str(data), rotate="auto" if rotate else None,
                                        **timing(dur, begin, repeat, freeze, ease)))
 
@@ -520,16 +521,18 @@ class Motion(TransformPresets):
         if step is None:
             from ..theme.theme import motion_of
 
-            step = motion_of(self.element)["stagger"]
+            gap: float = motion_of(self.element)["stagger"]
+        else:
+            gap = step
         begin = float(options.pop("begin", 0.0))
         for index, child in enumerate(list(self.element)):
-            getattr(Motion(child), preset)(begin=begin + index * step, **options)
+            getattr(Motion(child), preset)(begin=begin + index * gap, **options)
         return self
 
 
 for _name, _member in vars(Motion).items():
     if not _name.startswith("_") and _name not in MOTION_HELPERS and callable(_member):
-        ANIMATIONS.add_builtin(_name, _member)
+        ANIMATIONS.add_builtin(_name, cast("Callable[..., Motion | None]", _member))
 for _name, _member in vars(TransformPresets).items():
     if not _name.startswith("_") and callable(_member):
-        ANIMATIONS.add_builtin(_name, _member)
+        ANIMATIONS.add_builtin(_name, cast("Callable[..., Motion | None]", _member))

@@ -75,8 +75,7 @@ def motion_defaults(element: Element, dur: float | None, ease: EaseLike | None,
     if dur is not None and ease is not None:
         return dur, ease
     motion = motion_of(element)
-    if dur is None:
-        dur = motion["duration"] * scale
+    duration: float = motion["duration"] * scale if dur is None else dur
     if ease is None and motion["easing"] != _LINEAR:
         ease = motion["easing"]
-    return dur, ease
+    return duration, ease

@@ -49,7 +49,7 @@ def _rows(batch: Batch) -> Iterator[dict[str, Any]]:
     values = [batch._columns[name].tolist() for name in names]
     matrices = None if batch._matrix is None else [Matrix(*row) for row in batch._matrix.tolist()]
     for index, row in enumerate(zip(*values, strict=True) if values else ([()] * batch._count)):
-        attributes = dict(zip(names, row, strict=True))
+        attributes: dict[str, Any] = dict(zip(names, row, strict=True))
         if matrices is not None:
             attributes["transform"] = matrices[index]
         yield attributes

@@ -4,7 +4,7 @@ Shortcut constructors for ``<feColorMatrix>``: saturate, hue rotation, luminance
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import Self
 from ._constants import LUMA_BLUE, LUMA_GREEN, LUMA_RED
@@ -16,6 +16,10 @@ class ColorMatrixShortcuts:
     """Common color matrices; mixed into :class:`~svgwriter.model.elements.filters.FeColorMatrix`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            """Declared for type checkers: the element class this mixes into takes the arguments."""
 
     @classmethod
     def saturate(cls, amount: float, **kwargs: Any) -> Self:

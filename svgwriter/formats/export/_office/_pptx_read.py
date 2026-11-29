@@ -143,7 +143,7 @@ def _scheme(shape: Any) -> dict[str, str]:
 
 
 def _read_scheme(master: Any) -> dict[str, str]:
-    from lxml import etree
+    from lxml import etree  # type: ignore[attr-defined]
 
     try:
         theme = etree.fromstring(master.part_related_by(THEME_RELATIONSHIP).blob)
@@ -238,7 +238,8 @@ def _solid(fill: Any, scheme: dict[str, str] | None = None) -> Any:
     if rgb is not None:
         value, source = Color.parse("#" + rgb.get("val")), rgb
     elif slot is not None and scheme:
-        code = scheme.get(SCHEME_ALIASES.get(slot.get("val"), slot.get("val")))
+        name: str = slot.get("val", "")
+        code = scheme.get(SCHEME_ALIASES.get(name, name))
         if code is None:
             return None
         value, source = Color.parse(code), slot

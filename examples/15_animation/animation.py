@@ -12,7 +12,7 @@ import svgwriter as svg
 # `element.animate` adds ready-made animations that play in any browser. `draw` traces a ring like a pen.
 
 # %%
-WIDTH, HEIGHT = 300, 200
+WIDTH, HEIGHT = 300, 184
 NAVY, GOLD, CORAL, TEAL = "#14213d", "#fca311", "#ff6b6b", "#2ec4b6"
 
 doc = svg.Document(WIDTH, HEIGHT)

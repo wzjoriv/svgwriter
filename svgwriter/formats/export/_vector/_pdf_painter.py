@@ -10,7 +10,16 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any, Final
 
 from ....model.transform.matrix import Matrix
-from ._constants import BLACK, CAP_NAMES, CLIP_TOLERANCE, HAIRLINE, JOIN_NAMES, PAINTS, PDF_MAX_DEPTH
+from ._constants import (
+    BLACK,
+    CAP_NAMES,
+    CLIP_TOLERANCE,
+    DEFAULT_TEXT_SIZE,
+    HAIRLINE,
+    JOIN_NAMES,
+    PAINTS,
+    PDF_MAX_DEPTH,
+)
 from ._pdf_content import CONTENT_HANDLERS, draw_image
 from ._pdf_objects import Name, Stream, _decode, _numbers, _operations, _resolve
 from ._pdf_paint import fill_with_pattern, paint_shading
@@ -56,6 +65,10 @@ class _Painter:
         self.leading = 0.0
         self.base = ctm
         self.page: list[Op] = []
+        self.text_font: tuple[str, bool, bool] = ("serif", False, False)
+        self.text_size: float = DEFAULT_TEXT_SIZE
+        self.text_codes: tuple[int, dict[int, str]] = (1, {})
+        self.last_text: tuple[Any, Any, Any, Matrix] | None = None
 
     def run(self, content: bytes, resources: dict[str, Any]) -> None:
         """Execute *content* with *resources*; malformed operations are skipped."""
@@ -144,7 +157,7 @@ def _color(operands: list[Any]) -> RGB:
     """An RGB colour from 1 (gray), 3 (RGB) or 4 (CMYK) numeric operands, as in DeviceGray/RGB/CMYK."""
     values = [float(v) for v in operands if isinstance(v, (int, float)) and not isinstance(v, bool)]
     if len(values) == 1:
-        return (values[0],) * 3
+        return (values[0], values[0], values[0])
     if len(values) == 3:
         return (values[0], values[1], values[2])
     if len(values) == 4:
@@ -200,7 +213,7 @@ def _setter(attribute: str, convert: Callable[[float], Any]) -> Callable[[_Paint
     return handler
 
 
-_HANDLERS: Final[dict[str, Callable[[_Painter, list[Any], dict[str, Any]], None]]] = {
+_HANDLERS: Final[dict[str, Callable[[_Painter, list[Any], dict[str, Any]], object]]] = {
     "m": lambda p, o, _: p.outline.move(p.state.ctm, *_numbers(o, 2)),
     "l": lambda p, o, _: p.outline.line(p.state.ctm, *_numbers(o, 2)),
     "c": lambda p, o, _: p.outline.curve(p.state.ctm, *_numbers(o, 6)),

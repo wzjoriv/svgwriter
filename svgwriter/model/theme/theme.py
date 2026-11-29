@@ -461,7 +461,7 @@ class Theme(ThemeFiles, Drawable):
         return StyleSheet((self.selector(k), {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
                           for k, v in self._styles.items() if k in wanted)
 
-    def attributes(self, role: str) -> dict[str, str]:
+    def attributes(self, role: str) -> dict[str, object]:
         """The geometry a role sets as attributes (``rx``, ``ry``, ``r``); SVG 1.1 CSS cannot style them.
 
         Parameters
@@ -471,7 +471,7 @@ class Theme(ThemeFiles, Drawable):
 
         Returns
         -------
-        dict of str to str
+        dict of str to object
             Attribute names and values; empty when the role sets no geometry.
 
         Raises

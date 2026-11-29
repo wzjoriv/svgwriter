@@ -82,7 +82,7 @@ def sample(doc: svg.Document, x: float, y: float) -> svg.Group:
 
 
 names = ["none", *svg.filters.__all__]
-columns = 8
+columns = 10
 width = columns * (TILE + TILE_GAP) + TILE_GAP
 height = -(-len(names) // columns) * (TILE + TILE_GAP + LABEL) + TILE_GAP
 gallery = svg.Document(width, height)

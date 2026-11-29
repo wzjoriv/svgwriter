@@ -113,7 +113,8 @@ class ColorTones(ColorChannels):
         if steps < MIN_POSTERIZE_STEPS:
             raise ValueError(f"posterize needs at least {MIN_POSTERIZE_STEPS} steps, got {steps}")
         top = steps - 1
-        return Color(*(round(c * top) / top for c in self.rgb), self.a)
+        r, g, b = (round(c * top) / top for c in self.rgb)
+        return Color(r, g, b, self.a)
 
     def sepia(self, amount: Opacity = 1.0) -> Color:
         """Tone the color brown like an old photograph, as the CSS ``sepia()`` filter does.
@@ -140,8 +141,8 @@ class ColorTones(ColorChannels):
 
         rows = [[i + (s - i) * amount for i, s in zip(ident, sep, strict=True)]
                 for ident, sep in zip(IDENTITY, SEPIA, strict=True)]
-        return Color(*(min(max(sum(m * c for m, c in zip(row, self.rgb, strict=True)), 0.0), 1.0)
-                       for row in rows), self.a)
+        r, g, b = (min(max(sum(m * c for m, c in zip(row, self.rgb, strict=True)), 0.0), 1.0) for row in rows)
+        return Color(r, g, b, self.a)
 
     def gamma(self, exponent: float) -> Color:
         """Raise every sRGB channel to a power, as an SVG ``feFuncX type="gamma"`` does.
@@ -174,4 +175,5 @@ class ColorTones(ColorChannels):
 
         if exponent <= 0:
             raise ValueError(f"the gamma exponent must be above 0, got {exponent}")
-        return Color(*(c ** exponent for c in self.rgb), self.a)
+        r, g, b = (c ** exponent for c in self.rgb)
+        return Color(r, g, b, self.a)

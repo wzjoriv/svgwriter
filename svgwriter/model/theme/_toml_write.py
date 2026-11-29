@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 __all__ = ["theme_to_toml"]
 
 _MISSING: Final = object()
-TomlValue = str | int | float | list[float] | dict[str, Any]
+TomlValue = str | int | float | list[float] | list[str] | dict[str, Any]
 
 
 def _color(color: Color) -> str | list[float]:
