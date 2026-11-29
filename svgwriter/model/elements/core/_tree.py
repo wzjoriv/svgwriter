@@ -15,7 +15,7 @@ from ._constants import FILTER_INPUTS
 if TYPE_CHECKING:
     from ._element import C, Child, Element
 
-__all__ = ["TreeEditing", "references_of"]
+__all__ = ["TreeEditing", "check_same_document", "document_of", "foreign_definition", "references_of", "refresh_shared", "share_definition"]
 
 
 def references_of(element: Element) -> Iterator[Element]:
@@ -43,26 +43,128 @@ def _rename_result(element: Element, old: Any, new: Any) -> None:
                 node.attributes[key] = renamed
 
 
-def _foreign_definition(target: Element, root: Element) -> bool:
-    """Whether *target* is a top-level definition of another document that this one has no copy of."""
+def foreign_definition(target: Element, root: Element) -> bool:
+    """Whether *target* is a top-level definition of another document, to share with this one.
+
+    A definition with an explicit id that this document already defines keeps this document's own.
+    """
     owner = target.root()
     if owner is root or owner.tag != "svg" or target.parent is None or target.parent.tag != "defs":
         return False
-    return target.id is None or root.get_element_by_id(target.id) is None  # type: ignore[attr-defined]
+    source = root.__dict__.get("_clone_source")
+    while source is not None:
+        if source is owner:
+            return False  # a copy of the owner (a snapshot, or made for rendering) has its own under the same id
+        source = source.__dict__.get("_clone_source")
+    return target.id is None or target._auto_id or root.get_element_by_id(target.id) is None  # type: ignore[attr-defined]
 
 
 def _point_at_copy(element: Element, target: Element, root: Element) -> None:
-    """Point *element* at this document's copy of *target*, a definition owned by another document."""
-    copies = root.__dict__.setdefault("_foreign_definitions", {})
-    copy = copies.get(id(target))
-    if copy is None:
-        copy = copies[id(target)] = deepcopy(target)
-        root.defs().append(copy)  # type: ignore[attr-defined]
+    """Point *element* at this document's copy of *target*, a definition shared with another document."""
+    copy = share_definition(target, root)
     for name, value in list(element.attributes.items()):
         if isinstance(value, Mapping):
             element.attributes[name] = type(value)({key: _swap(item, target, copy) for key, item in value.items()})
         else:
             element.attributes[name] = _swap(value, target, copy)
+
+
+def share_definition(target: Element, root: Element) -> Element:
+    """This document's copy of *target*, a definition shared with another document, made on first use.
+
+    The copy carries this document's ids; :func:`refresh_shared` brings it up to date with *target*
+    before every output, so edits to the shared definition show in every document that uses it.
+    """
+    copies: dict[int, tuple[Element, Element]] = root.__dict__.setdefault("_foreign_definitions", {})
+    entry = copies.get(id(target))
+    if entry is None:
+        entry = copies[id(target)] = (target, deepcopy(target))
+        root.defs().append(entry[1])  # type: ignore[attr-defined]
+    return entry[1]
+
+
+def refresh_shared(root: Element) -> None:
+    """Bring this document's copies of shared definitions up to date with the originals."""
+    copies: dict[int, tuple[Element, Element]] | None = root.__dict__.get("_foreign_definitions")
+    if not copies:
+        return
+    done: set[int] = set()
+    while pending := [key for key in copies if key not in done]:
+        for key in pending:
+            done.add(key)
+            source, copy = copies[key]
+            if copy.root() is root:
+                _refresh(copy, source, root)
+
+
+def _refresh(copy: Element, source: Element, root: Element) -> None:
+    """Rewrite *copy* from *source*'s current state, keeping the ids this document gave it."""
+    from ._element import Element
+
+    fresh = source.clone()
+    old, new = list(copy.iter())[1:], list(fresh.iter())[1:]
+    if len(old) == len(new) and all(a.tag == b.tag for a, b in zip(old, new, strict=True)):
+        results: dict[str, Any] = {}
+        for before, after in zip(old, new, strict=True):
+            if after._auto_id and "id" in before.attributes:
+                after.attributes["id"] = before.attributes["id"]
+                object.__setattr__(after, "_id_owner", root)
+                if "result" in after.attributes and "result" in before.attributes:
+                    results[str(after.attributes["result"])] = before.attributes["result"]
+                    after.attributes["result"] = before.attributes["result"]
+        for node in new:
+            for key in FILTER_INPUTS:
+                if str(node.attributes.get(key)) in results:
+                    node.attributes[key] = results[str(node.attributes[key])]
+    keep = copy.attributes.get("id") if source._auto_id else source.attributes.get("id")
+    copy.attributes = fresh.attributes
+    if keep is not None:
+        copy.attributes["id"] = keep
+    for child in copy.children:
+        if isinstance(child, Element):
+            child.parent = None
+    copy.children = []
+    _localize(copy, root)
+    for child in fresh.children:
+        if isinstance(child, Element):
+            child.parent = None
+        copy.append(child)
+
+
+def _localize(element: Element, root: Element) -> None:
+    """Number *element*'s generated id within *root*'s document and collect what it references."""
+    if element._auto_id and element._id_owner is not root:
+        object.__setattr__(element, "_id_owner", root)
+        old = element.attributes.get("id")
+        element.attributes["id"] = root._auto_id_for(element.tag or "el", element)
+        _rename_result(element, old, element.attributes["id"])
+    for target in list(references_of(element)):
+        if target.parent is None and target is not root:
+            root.defs().append(target)  # type: ignore[attr-defined]
+        elif foreign_definition(target, root):
+            _point_at_copy(element, target, root)
+
+
+def document_of(element: Element) -> Element | None:
+    """The root ``<svg>`` of the document holding *element*, or None when it is in no document."""
+    from ...._internal._tree import cursor_of
+
+    root = element.root()
+    return root if root.tag == "svg" and cursor_of(root) is not None else None
+
+
+def check_same_document(element: Element, destination: Element) -> None:
+    """Raise when *element* lives in a document other than *destination*'s."""
+    home = document_of(element)
+    if home is None:
+        return
+    target = document_of(destination)
+    if target is not None and target is not home:
+        from ...._internal._errors import OtherDocumentError
+
+        raise OtherDocumentError(
+            f"<{element.tag}> is already in another document; add {element.tag}.clone() for a copy, "
+            "or remove it from the other document first")
 
 
 def _swap(value: Any, target: Element, copy: Element) -> Any:
@@ -80,8 +182,9 @@ class TreeEditing:
     def append(self, child: C) -> C:
         """Append a child element or text node and return it.
 
-        An element that already has a parent is moved. Elements referenced by
-        the child but not yet placed are collected into the root ``<defs>``.
+        An element that already has a parent is moved within its document. Elements
+        referenced by the child but not yet placed are collected into the root ``<defs>``;
+        definitions of another document are shared, written in both.
 
         Parameters
         ----------
@@ -97,6 +200,8 @@ class TreeEditing:
         ------
         TypeError
             If the content model forbids the child, or it is not an element or str.
+        OtherDocumentError
+            If the child is already in another document; add a ``clone()`` instead.
 
         See Also
         --------
@@ -118,6 +223,7 @@ class TreeEditing:
             if ContentModel.ELEMENTS not in self.content:
                 raise TypeError(f"<{self.tag}> cannot contain elements")
             if child.parent is not None:
+                check_same_document(child, self)  # type: ignore[arg-type]
                 child.parent.remove(child)
             child.parent = self
             from ...._internal._page import adopt_page_lengths, page_unit
@@ -136,16 +242,7 @@ class TreeEditing:
         if root.tag != "svg":
             return
         for element in subtree.iter():
-            if element._auto_id and element._id_owner is not root:
-                object.__setattr__(element, "_id_owner", root)
-                old = element.attributes.get("id")
-                element.attributes["id"] = root._auto_id_for(element.tag or "el", element)
-                _rename_result(element, old, element.attributes["id"])
-            for target in list(references_of(element)):
-                if target.parent is None and target is not root:
-                    root.defs().append(target)  # type: ignore[attr-defined]
-                elif _foreign_definition(target, root):
-                    _point_at_copy(element, target, root)
+            _localize(element, root)
 
     def extend(self, children: Iterable[Child]) -> None:
         """Append every child in *children*.

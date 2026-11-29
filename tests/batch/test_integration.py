@@ -51,9 +51,10 @@ def test_vector_exports_hold_every_item(format):
 
 def test_parsed_output_has_real_elements():
     batch = svg.batch.instances(svg.rect(0, 0, 2, 2), [10, 20, 30], 5, angle=[0, 10, 20])
-    parsed = svg.parse(page(batch).to_string())
+    text = page(batch).to_string()
+    parsed = svg.parse(text)
     assert [e.tag for e in parsed.iter() if e.tag == "use"] == ["use"] * 3
-    assert 'xmlns:xlink="http://www.w3.org/1999/xlink"' in page(batch).to_string()
+    assert 'xmlns:xlink="http://www.w3.org/1999/xlink"' in text
 
 
 def test_theme_roles_style_the_batch():

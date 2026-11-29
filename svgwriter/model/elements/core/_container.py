@@ -13,6 +13,7 @@ from ...._internal._tree import attach_cursor, cursor_of, element_list
 from ...._internal._typing import Self
 from ._element import Element
 from ._factory import ElementFactory
+from ._tree import foreign_definition, share_definition
 
 if TYPE_CHECKING:
     from ..structure import Defs
@@ -143,7 +144,10 @@ class GraphicsContainer(  # type: ignore[misc]
     def _define(self, element: E) -> E:
         element.ensure_id()
         defs = self.definitions()
-        if element.parent is not defs:
+        root = defs.root()
+        if root.tag == "svg" and foreign_definition(element, root):
+            share_definition(element, root)
+        elif element.parent is not defs:
             defs.append(element)
         attach_cursor(element, cursor_of(self))
         return element

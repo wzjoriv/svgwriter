@@ -249,6 +249,8 @@ class DrawingOrder:
         ------
         ValueError
             If either element has no parent, or one contains the other.
+        OtherDocumentError
+            If the two elements are in different documents.
 
         See Also
         --------
@@ -277,6 +279,11 @@ class DrawingOrder:
             raise ValueError("cannot swap an element with one it contains")
         mine, theirs = this.parent, other.parent
         assert mine is not None and theirs is not None
+        if mine is not theirs:
+            from ._tree import check_same_document
+
+            check_same_document(this, theirs)
+            check_same_document(other, mine)
         here, there = _position(mine.children, this), _position(theirs.children, other)
         if mine is theirs:
             mine.children[here], mine.children[there] = other, this
