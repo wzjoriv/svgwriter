@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
+  <style type="text/css">.s456235-filtered-1{filter:url(#s456235-filter1)}</style>
   <style id="s456235-svgwriter-theme" type="text/css">.s456235-role-shape { fill:#0f766e;stroke:none }</style>
   <defs>
     <pattern id="s456235-pattern1" width="12" height="6" patternUnits="userSpaceOnUse">
@@ -27,7 +28,7 @@
       </feMerge>
     </filter>
   </defs>
-  <circle cx="30" cy="30" r="25" style="fill:url(#s456235-linearGradient1);filter:url(#s456235-filter1)" class="s456235-role-shape">
+  <circle cx="30" cy="30" r="25" style="fill:url(#s456235-linearGradient1)" class="s456235-role-shape s456235-filtered-1" fill="url(#s456235-linearGradient1) #dc7b33" stroke="none">
     <animateTransform attributeName="transform" from="0 0" to="0 -2" additive="sum" begin="0s" dur="0.5s" fill="freeze" type="translate"/>
     <animateTransform attributeName="transform" from="0 0" to="0 2" additive="sum" begin="0.5s" dur="0.5s" fill="freeze" type="translate"/>
   </circle>

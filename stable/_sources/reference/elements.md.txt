@@ -67,7 +67,7 @@ Each class lists its own members and links to its bases: moving, rotating, align
 
 ## Animation presets
 
-`element.animate` returns a `Motion`; its methods add SMIL children and chain. `@svg.preset.animation`
+`element.animate` returns a `Motion`; its methods add SMIL children and chain. `@svg.registry.animation`
 adds presets of your own as more methods, and `Motion.apply` runs any animation function with typed
 options (see [Preset functions](paths.md#preset-functions)).
 

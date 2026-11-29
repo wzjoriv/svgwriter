@@ -45,7 +45,7 @@ my-poster/
 ├─ components/         reusable pieces: functions that return groups
 │  ├─ __init__.py
 │  └─ title_block.py
-├─ animations/         animation presets of this project (@svg.preset.animation)
+├─ animations/         animation presets of this project (@svg.registry.animation)
 │  ├─ __init__.py
 │  └─ bob.py
 ├─ assets/
@@ -174,7 +174,7 @@ PowerPoint slides read back as drawings.
 
 ## Animations and components of your own
 
-The `animations/` folder holds animation presets made with `@svg.preset.animation` (see
+The `animations/` folder holds animation presets made with `@svg.registry.animation` (see
 [the animation guide](animation.md#presets-of-your-own)); importing the package registers them, so
 `element.animate.bob()` works anywhere in the project, and `element.animate.apply(bob, height=8)` calls
 one with typed options. `components/` holds plain functions that return groups, styled by theme roles

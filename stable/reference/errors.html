@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Errors - svgwriter 2.15.0</title>
+        <title>Errors - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -333,7 +333,7 @@ keeps working.</p>
 <span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"drak"</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-<span class="go">svgwriter.errors unknown theme 'drak'; did you mean 'dark'?</span>
+<span class="go">svgwriter.errors unknown theme 'drak'; did you mean 'dark'? (svg.themes.register adds one)</span>
 </pre></div>
 </div>
 <dl class="py exception">
@@ -341,6 +341,33 @@ keeps working.</p>
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DiagramToolError</span></span><a class="headerlink" href="#svgwriter.errors.DiagramToolError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p>A diagram tool (Graphviz, Mermaid, PlantUML, D2, LaTeX) is missing or rejected the input.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.ExportLossWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportLossWarning</span></span><a class="headerlink" href="#svgwriter.errors.ExportLossWarning" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
+<p>What a format could not keep, said once per export: effects drawn as images, things dropped.</p>
+<p>One warning lists every loss of the export, grouped and counted, so a filter <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(</span>
+<span class="pre">&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences exactly these reports.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"b"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">category</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ExportLossWarning</span><span class="p">]</span>
+<span class="go">['pdf: 1 hover interaction dropped (resting state)']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
+  <style id="saf93c9-svgwriter-hover" type="text/css">#saf93c9-b:hover { fill:red !important }</style>
+  <rect id="saf93c9-b" x="0" y="0" width="10" height="10"/>
+</svg>
+</div></figure>
 </dd></dl>
 
 <dl class="py exception">
@@ -383,8 +410,8 @@ drawn element lives in one place.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-errors-1-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-errors-1-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-2-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-2-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -530,13 +557,14 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.UnknownNameError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownNameError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownNameError" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
-<p>A name that no registry entry has; the message suggests the closest names.</p>
-<p>It is both a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (a failed lookup) and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (a bad argument value), so either
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
+<p>A name that no registry entry has; the message suggests the closest names and what adds one.</p>
+<p>It is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (a failed lookup), a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (a bad argument value) and an
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> (<code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>), so whichever way the name was looked up, the natural
 <code class="docutils literal notranslate"><span class="pre">except</span></code> catches it.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">))</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -601,6 +629,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
             <ul>
 <li><a class="reference internal" href="#">Errors</a><ul>
 <li><a class="reference internal" href="#svgwriter.errors.DiagramToolError"><code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.OfficeExtraError"><code class="docutils literal notranslate"><span class="pre">OfficeExtraError</span></code></a></li>
@@ -624,7 +653,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

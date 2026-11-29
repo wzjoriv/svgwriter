@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.ops.interpolate - svgwriter 2.15.0</title>
+        <title>svgwriter.ops.interpolate - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -311,7 +311,7 @@
           <h1>Source code for svgwriter.ops.interpolate</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">Interpolation between numbers, colors, transforms, path data and whole elements (morphing), through the</span>
-<span class="sd">interpolator registry (``svg.preset.interpolator``).</span>
+<span class="sd">interpolator registry (``svg.registry.interpolator``).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -343,7 +343,7 @@
 <span class="sd">    Inside elements, attribute values that cannot be blended (keywords,</span>
 <span class="sd">    different strings, lists of different lengths) switch at ``t = 0.5``, as</span>
 <span class="sd">    SMIL's discrete mode does. Each kind of value blends with an</span>
-<span class="sd">    interpolator; add or replace them with ``@svg.preset.interpolator``.</span>
+<span class="sd">    interpolator; add or replace them with ``@svg.registry.interpolator``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -382,12 +382,12 @@
 <span class="sd">    &gt;&gt;&gt; svg.interpolate(1, "bold", 0.5)</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
-<span class="sd">    TypeError: cannot interpolate int and str; teach it with @svg.preset.interpolator</span>
+<span class="sd">    TypeError: cannot interpolate int and str; teach it with @svg.registry.interpolator</span>
 <span class="sd">    """</span>
     <span class="n">blend</span> <span class="o">=</span> <span class="n">INTERPOLATORS</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">blend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot interpolate </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">; "</span>
-                        <span class="s2">"teach it with @svg.preset.interpolator"</span><span class="p">)</span>
+                        <span class="s2">"teach it with @svg.registry.interpolator"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">blend</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span></div>
 
 </pre></div>
@@ -422,7 +422,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../../../_static/documentation_options.js?v=de14517b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

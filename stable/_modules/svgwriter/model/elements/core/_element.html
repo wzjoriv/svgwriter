@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.core._element - svgwriter 2.15.0</title>
+        <title>svgwriter.model.elements.core._element - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -409,6 +409,8 @@
     <span class="n">content</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">ContentModel</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContentModel</span><span class="o">.</span><span class="n">ELEMENTS</span>
     <span class="n">_registry</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Element</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">_forward_common</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">forward_common</span><span class="p">)</span>
+    <span class="n">z_attribute</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""True for the light sources whose ``z=`` is the SVG ``z`` attribute; elsewhere ``z=`` sets :attr:`z`."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
@@ -441,6 +443,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="nb">id</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">attrs</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"z"</span> <span class="ow">in</span> <span class="n">extra</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_attribute</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">extra</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"z"</span><span class="p">)</span>  <span class="c1"># type: ignore[assignment]</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">extra</span><span class="p">:</span>
             <span class="n">key</span> <span class="o">=</span> <span class="n">svg_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KNOWN_ATTRIBUTES</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">OPEN_PREFIXES</span><span class="p">):</span>
@@ -503,7 +507,7 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">interact</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interactions</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Interaction presets for this element: ``button.interact.button()`` or ``button.interact("button")``;</span>
-<span class="sd">        add your own with ``@svg.preset.interaction``.</span>
+<span class="sd">        add your own with ``@svg.registry.interaction``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -573,7 +577,7 @@
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
-<span class="sd">        svgwriter.library.preset.behavior : Write a behavior.</span>
+<span class="sd">        svgwriter.library.registry.behavior : Write a behavior.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -652,6 +656,15 @@
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
+<span class="sd">        A copy keeps its ids until it joins a document. When it joins the</span>
+<span class="sd">        document of the original (or any document where an id it carries is</span>
+<span class="sd">        taken), each taken id gets a fresh one (``"r1"`` becomes ``"r1-2"``),</span>
+<span class="sd">        and references inside the copy follow: ``url(#...)`` and ``#...``</span>
+<span class="sd">        links, ``begin="r1.click"`` timing, events from ``animate.on`` and</span>
+<span class="sd">        ``:hover`` rules from ``interact.hover``. Generated ids are numbered</span>
+<span class="sd">        afresh in every document. Definitions outside the copy (gradients,</span>
+<span class="sd">        filters, effects) stay shared; those inside it are copied with it.</span>
+
 <span class="sd">        A linked clone needs the original in the same document: placed</span>
 <span class="sd">        anywhere, or unplaced, in which case it moves into ``&lt;defs&gt;`` when</span>
 <span class="sd">        the ``&lt;use&gt;`` joins the document. ``copy.copy`` and ``copy.deepcopy``</span>
@@ -663,11 +676,28 @@
 <span class="sd">        &gt;&gt;&gt; star = svg.circle(0, 0, 5, id="dot")</span>
 <span class="sd">        &gt;&gt;&gt; star.clone().id, star.clone(linked=True).tag</span>
 <span class="sd">        ('dot', 'use')</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(20, 20)</span>
+<span class="sd">        &gt;&gt;&gt; doc.add(star).id, doc.add(star.clone()).id</span>
+<span class="sd">        ('dot', 'dot-2')</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">linked</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Use</span>
 
             <span class="k">return</span> <span class="n">Use</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">duplicate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
+        <span class="n">placed</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">old</span><span class="p">):</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">moved</span> <span class="o">=</span> <span class="n">_follow_copy</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">placed</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">moved</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span>
+                    <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">moved</span>
+            <span class="k">if</span> <span class="s2">"id"</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="p">:</span>
+                <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_copied_id"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">duplicate</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The deep copy behind :meth:`clone`, ids and references untouched."""</span>
         <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="s2">"__dict__"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">))</span>
         <span class="n">duplicate</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="p">{</span>
@@ -679,7 +709,7 @@
         <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">):</span>
-                <span class="n">copied</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+                <span class="n">copied</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
                 <span class="n">copied</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">duplicate</span>
                 <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copied</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
@@ -691,8 +721,7 @@
             <span class="n">placed</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">old</span><span class="p">):</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
             <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_foreign_definitions"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
                 <span class="n">key</span><span class="p">:</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">placed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">copy</span><span class="p">),</span> <span class="n">copy</span><span class="p">))</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">copy</span><span class="p">)</span> <span class="ow">in</span> <span class="n">shared</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-        <span class="k">return</span> <span class="n">duplicate</span></div>
-
+        <span class="k">return</span> <span class="n">duplicate</span>
 
     <span class="n">copy</span> <span class="o">=</span> <span class="n">clone</span>
 <span class="w">    </span><span class="sd">"""Same as :meth:`clone`."""</span>
@@ -703,6 +732,19 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">E</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">E</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_follow_copy</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">placed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*value* pointing at the copy of an element inside a cloned subtree, else *value* itself."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Element</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">placed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"element"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">):</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">id</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="ow">in</span> <span class="n">placed</span> <span class="ow">and</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">is_dataclass</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">placed</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">target</span><span class="p">)]})</span>  <span class="c1"># type: ignore[type-var]</span>
+    <span class="k">return</span> <span class="n">value</span>
 
 
 <span class="nd">@format_value</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Element</span><span class="p">)</span>
@@ -740,7 +782,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=de14517b"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.batch._batch - svgwriter 2.15.0</title>
+        <title>svgwriter.model.batch._batch - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -769,10 +769,8 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">item_markup_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[]</span>
 
-<div class="viewcode-block" id="Batch.clone">
-<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.clone">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
-<span class="w">        </span><span class="sd">"""A deep copy that shares the read-only columns; see :meth:`Element.clone &lt;svgwriter.model.elements.Element.clone&gt;`.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The deep copy behind :meth:`clone`, sharing the read-only columns.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -782,11 +780,10 @@
 <span class="sd">        &gt;&gt;&gt; dots.column("transform")[0, 4].item(), copy.column("transform")[0, 4].item()</span>
 <span class="sd">        (0.0, 5.0)</span>
 <span class="sd">        """</span>
-        <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">linked</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_columns"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_columns</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">duplicate</span></div>
-</div>
 
 </pre></div>
         </article>
@@ -820,7 +817,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../../../../_static/documentation_options.js?v=de14517b"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

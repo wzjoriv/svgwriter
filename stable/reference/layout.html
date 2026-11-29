@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Layout - svgwriter 2.15.0</title>
+        <title>Layout - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -521,39 +521,6 @@ units convert to that unit, so <code class="docutils literal notranslate"><span 
 </div>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.clone">
-<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">linked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="k"><span class="pre">False</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.layout.Frame" title="svgwriter.model.layout._frame.Frame"><span class="pre">Frame</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/layout/_frame.html#Frame.clone"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Frame.clone" title="Link to this definition">¶</a></dt>
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">linked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Use" title="svgwriter.model.elements.structure._link.Use"><span class="pre">Use</span></a></span></span></dt>
-<dd><p>A deep, detached copy that keeps the layout settings; see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.clone()</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>linked</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Return a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> of this frame instead. Defaults to False.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Element</em> – The copy, or a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code>.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span><span class="o">.</span><span class="n">background</span> <span class="ow">is</span> <span class="n">twin</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">twin</span><span class="o">.</span><span class="n">bbox</span> <span class="o">==</span> <span class="n">card</span><span class="o">.</span><span class="n">bbox</span>
-<span class="go">(True, True)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-9-0-0.svg" />
-</figure>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.copy">
-<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">linked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="headerlink" href="#svgwriter.model.layout.Frame.copy" title="Link to this definition">¶</a></dt>
-<dd><p>Same as <a class="reference internal" href="#svgwriter.model.layout.Frame.clone" title="svgwriter.model.layout.Frame.clone"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clone()</span></code></a>.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
@@ -590,7 +557,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-9-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Grid.columns">
@@ -605,7 +572,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-10-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -621,7 +588,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -638,7 +605,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-12-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -660,7 +627,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-13-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -676,7 +643,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -708,7 +675,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -727,7 +694,7 @@ at the cell’s start. Use <a class="reference internal" href="#svgwriter.model.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-16-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.HStack.axis">
@@ -759,7 +726,7 @@ distribute. In the output a spacer is an empty <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-17-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Spacer.grow">
@@ -804,7 +771,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-19-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Stack.axis">
@@ -825,7 +792,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-20-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -842,7 +809,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -864,7 +831,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -884,7 +851,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-23-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.VStack.axis">
@@ -916,7 +883,7 @@ children’s transforms (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -951,7 +918,7 @@ Joins an enclosing block.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1023,8 +990,6 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.arrange"><code class="docutils literal notranslate"><span class="pre">Frame.arrange()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_bbox"><code class="docutils literal notranslate"><span class="pre">Frame.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_outline"><code class="docutils literal notranslate"><span class="pre">Frame.local_outline()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.layout.Frame.clone"><code class="docutils literal notranslate"><span class="pre">Frame.clone()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.layout.Frame.copy"><code class="docutils literal notranslate"><span class="pre">Frame.copy()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Grid"><code class="docutils literal notranslate"><span class="pre">Grid</span></code></a><ul>
@@ -1068,7 +1033,7 @@ Joins an enclosing block.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

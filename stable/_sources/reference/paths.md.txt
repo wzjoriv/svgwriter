@@ -67,40 +67,40 @@ arcs drawn in Inkscape come back as parametric shapes (see [Inkscape files](../g
 
 ## Your own presets
 
-A shape preset is a function that returns an element. Decorating it with `@svg.preset.shape`
+A shape preset is a function that returns an element. Decorating it with `@svg.registry.shape`
 registers it under the function's name (or `name=`) beside the built-in shapes (the list behind `svgwriter shapes`), and checks at call time
 that it really returns an element. A taken name raises `ValueError` naming the function that owns it,
-built-in shapes included; `replace=True` replaces one on purpose. `svg.preset.shape(role="shape")`
+built-in shapes included; `replace=True` replaces one on purpose. `svg.registry.shape(role="shape")`
 gives the built elements a theme role; `role=None` leaves them unthemed.
 
 ```python
 import svgwriter as svg
 
 
-@svg.preset.shape
+@svg.registry.shape
 def badge(cx: float, cy: float, r: float, **kwargs: object) -> svg.Group:
     ring = svg.Circle(cx, cy, r, fill="none", stroke="black")
     dot = svg.Circle(cx, cy, r / 3, **kwargs)
     return svg.Group(ring, dot)
 
 
-print("badge" in svg.preset.shape.list(), badge(10, 10, 6, fill="gold").tag)
-make = svg.preset.shape.get("badge")
-svg.preset.shape.unregister("badge")
+print("badge" in svg.registry.shape.list(), badge(10, 10, 6, fill="gold").tag)
+make = svg.registry.shape.get("badge")
+svg.registry.shape.unregister("badge")
 ```
 
 Follow the conventions of the built-in presets so yours feel the same: position and size as
 positional arguments, options as keyword-only arguments, and style attributes passed through
-`**kwargs` to the element. A package can publish presets by defining them with `svg.preset.shape` in a
-module; importing that module registers them. `svg.preset.shape.get(name)` then looks a preset up by
-name, and `svg.preset.shape.list()` lists everything available. Animation presets work the same way
+`**kwargs` to the element. A package can publish presets by defining them with `svg.registry.shape` in a
+module; importing that module registers them. `svg.registry.shape.get(name)` then looks a preset up by
+name, and `svg.registry.shape.list()` lists everything available. Animation presets work the same way
 (see the [animation guide](../guides/animation.md)), and so do patterns, filters, gradients, markers and
 effects (see the [Presets guide](../guides/presets.md)).
 
 ## Preset functions
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.preset
+.. automodule:: svgwriter.library.registry
    :members:
 ```
 

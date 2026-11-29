@@ -57,6 +57,16 @@ Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and t
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
 says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
 
+Whatever a format cannot keep is reported once per export, as one `svg.errors.ExportLossWarning` that
+groups and counts it:
+
+```text
+pptx: 2 elements with filters or masks drawn as images (fallback='drop' keeps them as shapes); 1 text effect dropped (the text stays editable); 3 animations dropped (PowerPoint can't play them): animate d on <path>; 2 hover interactions dropped (resting state)
+```
+
+Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
+`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
+
 
 ## What each format keeps
 
@@ -161,9 +171,9 @@ slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's 
 slide.rect(80, 80, 1120, 160, fill="teal")
 typed = svg.Document(size=svg.size.letter.landscape)  # svg.size.<name> is a PageSize (width, height, units)
 typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.preset.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
-print(svg.preset.size.list()[:6], svg.size.poster_50x70.landscape)
-svg.preset.size.unregister("poster-50x70")
+svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
+print(svg.registry.size.list()[:6], svg.size.poster_50x70.landscape)
+svg.registry.size.unregister("poster-50x70")
 ```
 
 `svg.size.<name>` gives a `PageSize` for every registered size with the name turned into an identifier

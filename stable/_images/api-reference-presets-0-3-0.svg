@@ -2,7 +2,7 @@
   <style id="sbd6570-svgwriter-theme" type="text/css">.sbd6570-role-arrow-head { fill:#1f2933;stroke:none }</style>
   <defs>
     <marker id="sbd6570-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="0,0 10,5 0,10" fill="black" class="sbd6570-role-arrow-head"/>
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="sbd6570-role-arrow-head" stroke="none"/>
     </marker>
   </defs>
   <line x1="5" y1="10" x2="70" y2="10" marker-end="url(#sbd6570-marker1)" stroke="black" stroke-width="2"/>

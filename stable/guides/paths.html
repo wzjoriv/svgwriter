@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Paths, boolean operations and measurement - svgwriter 2.15.0</title>
+        <title>Paths, boolean operations and measurement - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -492,18 +492,18 @@ the same seed draws the same wobble.</p></li>
 <code class="docutils literal notranslate"><span class="pre">el.path_effect(&quot;taper&quot;,</span> <span class="pre">widths=(0,</span> <span class="pre">8,</span> <span class="pre">0))</span></code> the same by a name held in a variable; <code class="docutils literal notranslate"><span class="pre">taper(*widths)</span></code> draws a
 brush stroke whose width changes along the line (one width per point spread evenly, or <code class="docutils literal notranslate"><span class="pre">widths=</span></code> a function
 of the position 0..1), filled with the element’s stroke paint. Add
-your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.path_effect</span></code>: a function from path data to path data (<code class="docutils literal notranslate"><span class="pre">fills=True</span></code> when the
+your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.path_effect</span></code>: a function from path data to path data (<code class="docutils literal notranslate"><span class="pre">fills=True</span></code> when the
 result is an outline to fill). Plugins ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.path_effect</span></code> entry point.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brush</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M20 80 C80 10 140 110 200 40"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e3a8a"</span><span class="p">)</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="n">fills</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="n">fills</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">thicken</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">PathData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">PathData</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">stroked</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"d"</span><span class="p">)</span>
 
 
 <span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">)</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="s2">"thicken"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"thicken"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"thicken"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -639,7 +639,7 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

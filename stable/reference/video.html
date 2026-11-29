@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Animation export - svgwriter 2.15.0</title>
+        <title>Animation export - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -370,12 +370,16 @@ can hold several scenes; <code class="docutils literal notranslate"><span class=
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>document</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a><em>, </em><em>optional</em>) – A finished drawing to animate as it is, instead of calling
-<a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>. Defaults to None.</p></li>
+<a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>; only for scenes that do not define <a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>.
+Defaults to None.</p></li>
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The scene’s name, used for output files. Defaults to the class name.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Variables<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <em>document</em> is given to a scene class that defines <a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
 <li><p><strong>height</strong> (<a class="reference internal" href="#svgwriter.motion.video.Scene.width" title="svgwriter.motion.video.Scene.width"><em>width</em></a><em>,</em>) – Size of the document handed to <a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>. Default 640 by 360.</p></li>
 <li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference internal" href="document.html#svgwriter.PageSize" title="svgwriter.PageSize"><em>PageSize</em></a><em> or </em><em>None</em>) – A named size instead (<code class="docutils literal notranslate"><span class="pre">&quot;video-1080p&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.size.instagram_story</span></code>, … see
 <a class="reference internal" href="document.html#svgwriter.size" title="svgwriter.size"><code class="xref py py-data docutils literal notranslate"><span class="pre">size</span></code></a>); it sets <cite>width</cite> and <cite>height</cite>. Default None.</p></li>
@@ -1129,7 +1133,7 @@ import path.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">resolve_renderer</span><span class="p">(</span><span class="s2">"nope"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="c">...</span>
-<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown renderer 'nope'; registered: skia</span>
+<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown renderer 'nope' (svg.renderers.register adds one)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1359,7 +1363,7 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Extending svgwriter - svgwriter 2.15.0</title>
+        <title>Extending svgwriter - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -337,7 +337,7 @@
 <td><p>every name, built-in ones first</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registry.get(name)</span></code></p></td>
-<td><p>the entry; an unknown name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> suggesting the closest names</p></td>
+<td><p>the entry; an unknown name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> suggesting the closest names and what adds one</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">registry.unregister(name)</span></code></p></td>
 <td><p>removes an entry you added; a built-in you replaced comes back</p></td>
@@ -346,7 +346,10 @@
 </table>
 </div>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function or module that owns it, built-ins included;
-<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is both a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and an
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and every lookup raises it with one message, whether by call or attribute:
+<code class="docutils literal notranslate"><span class="pre">el.effect.neonn</span></code> and <code class="docutils literal notranslate"><span class="pre">el.effect(&quot;neonn&quot;)</span></code> both say
+<code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'neonn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'neon'?</span> <span class="pre">(svg.registry.effect</span> <span class="pre">adds</span> <span class="pre">one)</span></code>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -356,36 +359,36 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.animation</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(motion,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>, reached as <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.animation</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.behavior</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.behavior</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code>, run by a scene before every frame</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.behavior</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.shape</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape</span></code></p></td>
 <td><p>functions returning an element (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.shape</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
 <td><p>page sizes for <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.size</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code></p></td>
 <td><p>functions returning that definition, joining <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code> and the others</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.pattern</span></code>, …</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.effect</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element (<code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.effect</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.interpolator</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code>, used by <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, tweens and morphs</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.font</span></code></p></td>
-<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.preset.font(path,</span> <span class="pre">name=None)</span></code>), used by measuring, outlines and PNG, PDF and EPS text</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
+<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>), used by measuring, outlines and PNG, PDF and EPS text</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> (a path, paths, or a function returning them)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
@@ -411,39 +414,39 @@
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svg.preset.KINDS</span></code> maps each preset kind to its registry.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry.</p>
 <p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">animation</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bob</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">behavior</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">drift</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
     <span class="n">element</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">round_badge</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">,</span> <span class="s2">"50cm"</span><span class="p">,</span> <span class="s2">"70cm"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">,</span> <span class="s2">"50cm"</span><span class="p">,</span> <span class="s2">"70cm"</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">pattern</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bricks</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"firebrick"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">:</span>
     <span class="n">mortar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">(</span><span class="n">mortar</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pattern_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">ember</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#f97316"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="s2">"#7f1d1d"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=-</span><span class="mi">90</span><span class="p">)</span>
     <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
@@ -451,12 +454,12 @@
 
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"poster-50x70"</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>   <span class="c1"># the size preset, by name</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">()))</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">()))</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 <span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">bob</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">stepped_opacity</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
@@ -464,12 +467,12 @@
 <span class="n">faint</span><span class="p">,</span> <span class="n">solid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.1</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">faint</span><span class="p">,</span> <span class="n">solid</span><span class="p">,</span> <span class="mf">0.33</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span>   <span class="c1"># blended with stepped_opacity</span>
 
-<span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
+<span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>       <span class="c1"># measured, outlined and rendered with the file</span>
 
 <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"bob"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
                    <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"stepped_opacity"</span><span class="p">)]:</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>            <span class="c1"># tests and notebooks can clean up</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>            <span class="c1"># tests and notebooks can clean up</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -652,7 +655,7 @@ svgwriter keeps working.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+  <style type="text/css">.s573970-filtered-1{filter:url(#s573970-filter1)}.s573970-filtered-2{filter:url(#s573970-filter2)}.s573970-filtered-3{filter:url(#s573970-filter3)}</style>
   <defs>
     <filter id="s573970-filter1" x="0" y="0" width="1" height="1">
       <feImage xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none"/>
@@ -21,7 +22,7 @@
     </filter>
     <circle id="s573970-circle1" cx="200" cy="30" r="12" fill="white"/>
   </defs>
-  <rect x="10" y="10" width="60" height="40" fill="gold" filter="url(#s573970-filter1)"/>
-  <circle cx="120" cy="30" r="18" fill="gold" filter="url(#s573970-filter2)"/>
-  <rect x="170" y="10" width="60" height="40" fill="gold" filter="url(#s573970-filter3)"/>
+  <rect x="10" y="10" width="60" height="40" fill="gold" class="s573970-filtered-1"/>
+  <circle cx="120" cy="30" r="18" fill="gold" class="s573970-filtered-2"/>
+  <rect x="170" y="10" width="60" height="40" fill="gold" class="s573970-filtered-3"/>
 </svg>

@@ -2,13 +2,13 @@
   <style id="s35f94d-svgwriter-theme" type="text/css">.s35f94d-role-arrow-head { fill:#1f2933;stroke:none }</style>
   <defs>
     <marker id="s35f94d-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="0,0 10,5 0,10" fill="black" class="s35f94d-role-arrow-head"/>
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s35f94d-role-arrow-head" stroke="none"/>
     </marker>
     <marker id="s35f94d-marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="5,0 10,5 5,10 0,5" fill="black" class="s35f94d-role-arrow-head"/>
+      <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s35f94d-role-arrow-head" stroke="none"/>
     </marker>
     <marker id="s35f94d-marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <circle cx="5" cy="5" r="5" fill="black" class="s35f94d-role-arrow-head"/>
+      <circle cx="5" cy="5" r="5" fill="#1f2933" class="s35f94d-role-arrow-head" stroke="none"/>
     </marker>
   </defs>
   <path d="M10 70 L110 20 L210 70" marker-end="url(#s35f94d-marker1)" marker-mid="url(#s35f94d-marker2)" marker-start="url(#s35f94d-marker3)" fill="none" stroke="black" stroke-width="2"/>

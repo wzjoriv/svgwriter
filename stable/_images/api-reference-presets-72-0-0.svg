@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="85.2048" viewBox="-1.0036 6.6282 75.1644 32.0219" version="1.1">
+  <style type="text/css">.sdbc28b-filtered-1{filter:url(#sdbc28b-filter1)}</style>
+  <defs>
+    <filter id="sdbc28b-filter1" x="-23.035" y="-15.403" width="119.227" height="76.084" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood id="sdbc28b-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="sdbc28b-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sdbc28b-feGaussianBlur1" in="feComposite1-out" stdDeviation="7.641" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="sdbc28b-feGaussianBlur2" in="feComposite1-out" stdDeviation="2.547" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="sdbc28b-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feColorMatrix1-out"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" font-size="30" fill="#feefc8" stroke="#fbbf24" stroke-width="0.849" class="sdbc28b-filtered-1">Open<animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/></text>
+</svg>

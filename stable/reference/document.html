@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Document - svgwriter 2.15.0</title>
+        <title>Document - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -360,7 +360,7 @@ the theme sheet of an existing <cite>root</cite>, else takes <code class="xref p
 <dl class="simple">
 <dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.elements.Svg</span></code></dt><dd><p>The root element wrapped by a document.</p>
 </dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Add a named size.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Add a named size.</p>
 </dd>
 </dl>
 </div>
@@ -414,7 +414,7 @@ add a <code class="docutils literal notranslate"><span class="pre">clone()</span
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.from_string">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'svg'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Strictness</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.from_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.from_string" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'svg'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="io.html#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><span class="pre">Strictness</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.from_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.from_string" title="Link to this definition">¶</a></dt>
 <dd><p>Parse text in any registered format into a document: SVG by default, or Mermaid, DOT, TikZ, …</p>
 <p>Text formats that are usually files (<code class="docutils literal notranslate"><span class="pre">&quot;mermaid&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dot&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tikz&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;markdown&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;txt&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;eps&quot;</span></code>, …) are read from the string itself, with the same importer as
@@ -424,7 +424,7 @@ add a <code class="docutils literal notranslate"><span class="pre">clone()</span
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The source; <code class="docutils literal notranslate"><span class="pre">str</span></code> is encoded as UTF-8 for formats read as bytes.</p></li>
 <li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A format name or extension (see <code class="docutils literal notranslate"><span class="pre">svg.formats.readers()</span></code>). Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;svg&quot;</span></code>.</p></li>
-<li><p><strong>strictness</strong> (<em>Strictness</em><em>, </em><em>optional</em>) – How SVG treats unknown elements and unsupported attributes. Defaults to
+<li><p><strong>strictness</strong> (<a class="reference internal" href="io.html#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – How SVG treats unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>. SVG only.</p></li>
 <li><p><strong>**options</strong> (<em>Any</em>) – Options of the importer (for example <code class="docutils literal notranslate"><span class="pre">theme=</span></code> for Mermaid). SVG takes only <code class="docutils literal notranslate"><span class="pre">theme=</span></code>, the
 theme to restyle the document with (by default the one that wrote it is kept).</p></li>
@@ -1540,7 +1540,7 @@ screen sizes are pixels. Append <code class="docutils literal notranslate"><span
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>A canvas size: a width and a height counted in one unit.</p>
 <p>Look the built-in ones up as attributes of <a class="reference internal" href="#svgwriter.size" title="svgwriter.size"><code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.size</span></code></a> (<code class="docutils literal notranslate"><span class="pre">svg.size.a4</span></code>), add your own
-with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code>, and pass either to <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> or a
+with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code>, and pass either to <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> or a
 project’s <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1556,7 +1556,7 @@ project’s <code class="docutils literal notranslate"><span class="pre">size</s
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.size" title="svgwriter.size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.size</span></code></a></dt><dd><p>The built-in sizes by name.</p>
 </dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Register a size under a name.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Register a size under a name.</p>
 </dd>
 </dl>
 </div>
@@ -1649,7 +1649,7 @@ project’s <code class="docutils literal notranslate"><span class="pre">size</s
 <dd><p>The width and height of a size, turned for a <code class="docutils literal notranslate"><span class="pre">-landscape</span></code> or <code class="docutils literal notranslate"><span class="pre">-portrait</span></code> suffix.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><em>PageSize</em></a>) – A <a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageSize</span></code></a>, or a name from <code class="docutils literal notranslate"><span class="pre">svg.preset.size.list()</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;a4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>,
+<dd class="field-odd"><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><em>PageSize</em></a>) – A <a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageSize</span></code></a>, or a name from <code class="docutils literal notranslate"><span class="pre">svg.registry.size.list()</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;a4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;slide-16:9&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;instagram-story&quot;</span></code>, …), optionally followed by <code class="docutils literal notranslate"><span class="pre">-landscape</span></code> (long side
 across) or <code class="docutils literal notranslate"><span class="pre">-portrait</span></code> (long side down).</p>
 </dd>
@@ -1663,7 +1663,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Add a size.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Add a size.</p>
 </dd>
 </dl>
 </div>
@@ -1674,7 +1674,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">page_size</span><span class="p">(</span><span class="s2">"a44"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="c">...</span>
-<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown size 'a44'; did you mean 'a4'? (svg.preset.size.list() lists every size)</span>
+<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1806,7 +1806,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

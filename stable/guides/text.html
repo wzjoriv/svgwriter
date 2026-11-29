@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Text - svgwriter 2.15.0</title>
+        <title>Text - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -519,16 +519,16 @@ a list of font files relative to the file:</p>
 </section>
 <section id="registering-fonts-by-name">
 <h3>Registering fonts by name<a class="headerlink" href="#registering-fonts-by-name" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svg.preset.font</span></code> is the registry of font families every renderer and exporter consults: measuring,
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code> is the registry of font families every renderer and exporter consults: measuring,
 outlines, PNG and PDF text, and <code class="docutils literal notranslate"><span class="pre">embed_fonts</span></code>. Give it font files, folders of them, their contents,
 <code class="docutils literal notranslate"><span class="pre">{(weight,</span> <span class="pre">style):</span> <span class="pre">file}</span></code> mappings or typefaces; faces group by the family stored in each file unless
 <code class="docutils literal notranslate"><span class="pre">name=</span></code> is given, and the call returns the family names. A registered family wins over an installed one
 of the same name, and every <code class="docutils literal notranslate"><span class="pre">Typeface</span></code> made from files registers itself here.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>          <span class="c1"># any .ttf/.otf path, folder or bytes</span>
-<span class="p">[</span><span class="n">family</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
+<span class="p">[</span><span class="n">family</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
 <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -626,7 +626,7 @@ and writing such files. A <code class="docutils literal notranslate"><span class
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

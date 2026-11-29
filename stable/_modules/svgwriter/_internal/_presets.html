@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter._internal._presets - svgwriter 2.15.0</title>
+        <title>svgwriter._internal._presets - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -323,7 +323,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">INTERPOLATOR_LIBRARY</span><span class="p">,</span> <span class="n">MOTION_HELPERS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FILTER_LIBRARY</span><span class="p">,</span> <span class="n">INTERPOLATOR_LIBRARY</span><span class="p">,</span> <span class="n">MOTION_HELPERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">with_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
@@ -397,7 +397,7 @@
 
 
 <div class="viewcode-block" id="AnimationPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.AnimationPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.AnimationPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AnimationPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"Motion | None"</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Animation presets: a typed function becomes ``element.animate.&lt;name&gt;(...)``.</span>
 
@@ -412,7 +412,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.animation</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.animation</span>
 <span class="sd">    ... def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -&gt; svg.Motion:</span>
 <span class="sd">    ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)</span>
 <span class="sd">    &gt;&gt;&gt; dot = svg.circle(10, 10, 4)</span>
@@ -420,11 +420,11 @@
 <span class="sd">    &gt;&gt;&gt; _ = dot.animate.bob(begin=2)</span>
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in dot.children]</span>
 <span class="sd">    ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']</span>
-<span class="sd">    &gt;&gt;&gt; svg.preset.animation(bob)  # doctest: +ELLIPSIS</span>
+<span class="sd">    &gt;&gt;&gt; svg.registry.animation(bob)  # doctest: +ELLIPSIS</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
 <span class="sd">    ValueError: animation 'bob' is already registered by ...bob; pass replace=True to replace it</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.animation.unregister("bob")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.animation.unregister("bob")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>
@@ -434,7 +434,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="AnimationPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.AnimationPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.AnimationPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">F</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type,return-value]</span></div>
@@ -443,7 +443,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="AnimationPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.AnimationPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.AnimationPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Motion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Motion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
         <span class="n">_check_motion</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">BEHAVIORS</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
                       <span class="s2">"def </span><span class="si">{name}</span><span class="s2">(motion: svg.Motion, *, option: float = 1.0) -&gt; svg.Motion"</span><span class="p">)</span>
@@ -453,7 +453,7 @@
 
 
 <div class="viewcode-block" id="BehaviorPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.BehaviorPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.BehaviorPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BehaviorPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Behaviors: Python motion that a :class:`~svgwriter.Scene` runs before every frame.</span>
 
@@ -466,7 +466,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import math</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.behavior</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.behavior</span>
 <span class="sd">    ... def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -&gt; None:</span>
 <span class="sd">    ...     element.matrix = element.home.matrix</span>
 <span class="sd">    ...     element.rotate(angle * math.sin(2 * math.pi * seconds / period))</span>
@@ -476,7 +476,7 @@
 <span class="sd">    ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)</span>
 <span class="sd">    &gt;&gt;&gt; Flag().render(0.5)[:4]</span>
 <span class="sd">    b'\\x89PNG'</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.behavior.unregister("sway")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.behavior.unregister("sway")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>
@@ -486,7 +486,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="BehaviorPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.BehaviorPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.BehaviorPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">F</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type,return-value]</span></div>
@@ -495,7 +495,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="BehaviorPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.BehaviorPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.BehaviorPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
         <span class="n">_check_motion</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span>
                       <span class="s2">"def </span><span class="si">{name}</span><span class="s2">(element: svg.Element, seconds: float, *, option: float = 1.0) -&gt; None"</span><span class="p">)</span>
@@ -505,7 +505,7 @@
 
 
 <div class="viewcode-block" id="ShapePresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.ShapePresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ShapePresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ShapePresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"Element"</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Shape presets: a function returning an element, listed by ``svgwriter shapes``.</span>
 
@@ -517,16 +517,16 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.shape</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.shape</span>
 <span class="sd">    ... def disc(cx, cy, r, **kwargs):</span>
 <span class="sd">    ...     return svg.Circle(cx, cy, r, **kwargs)</span>
 <span class="sd">    &gt;&gt;&gt; str(disc(0, 0, 2, stroke="red"))</span>
 <span class="sd">    '&lt;circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/&gt;'</span>
-<span class="sd">    &gt;&gt;&gt; svg.preset.shape(name="star")(disc)  # doctest: +ELLIPSIS</span>
+<span class="sd">    &gt;&gt;&gt; svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
 <span class="sd">    ValueError: shape 'star' is already registered by svgwriter.library.paths._shapes.star (built in); pass replace=True ...</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.shape.unregister("disc")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.shape.unregister("disc")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>
@@ -538,7 +538,7 @@
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="ShapePresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.ShapePresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ShapePresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"shape"</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]:</span>
@@ -563,7 +563,7 @@
 
 
 <div class="viewcode-block" id="DefinitionPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.DefinitionPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.DefinitionPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DefinitionPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"Element"</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Pattern, filter, gradient or marker presets: functions building a reusable definition.</span>
 
@@ -576,18 +576,18 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.pattern</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.pattern</span>
 <span class="sd">    ... def bricks(size: float = 8, color: str = "firebrick") -&gt; svg.Pattern:</span>
 <span class="sd">    ...     return svg.Pattern(svg.rect(0, 0, size, size / 2, fill=color), width=size, height=size,</span>
 <span class="sd">    ...                        pattern_units="userSpaceOnUse")</span>
 <span class="sd">    &gt;&gt;&gt; svg.patterns.bricks(4).tag</span>
 <span class="sd">    'pattern'</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.filter(name="soften")</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.filter(name="soften")</span>
 <span class="sd">    ... def blur(amount: float = 1.5) -&gt; svg.Filter:</span>
 <span class="sd">    ...     return svg.Filter(svg.FeGaussianBlur(amount))</span>
 <span class="sd">    &gt;&gt;&gt; svg.filters.soften().children[0].tag</span>
 <span class="sd">    'feGaussianBlur'</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.pattern.unregister("bricks"), svg.preset.filter.unregister("soften")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.pattern.unregister("bricks"), svg.registry.filter.unregister("soften")</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">types</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">,</span> <span class="o">...</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -603,7 +603,7 @@
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="DefinitionPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.DefinitionPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.DefinitionPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">E</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></div>
@@ -612,7 +612,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="DefinitionPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.DefinitionPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.DefinitionPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
         <span class="n">kind</span><span class="p">,</span> <span class="n">types</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_types</span>
 
@@ -631,7 +631,7 @@
 
 
 <div class="viewcode-block" id="EffectPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.EffectPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.EffectPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EffectPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"Element"</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Effects: a function styling an element becomes an effect for any element and for ranges of a text.</span>
 
@@ -642,10 +642,14 @@
 <span class="sd">    ``element.effect(name)`` and ``text[a:b].effect(name)``. Use bare, or with ``name=`` and ``replace=``; an</span>
 <span class="sd">    effect that only suits some elements raises TypeError for the others.</span>
 
+<span class="sd">    Every filter preset (built in, from a plugin or registered later) is also an effect of the same name that</span>
+<span class="sd">    sets it as the element's filter: ``el.effect.glow(4)`` is ``el.filter = svg.filters.glow(4)``. Filters are</span>
+<span class="sd">    looked up when asked for, not copied, and an effect registered under a filter's name wins.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.effect</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.effect</span>
 <span class="sd">    ... def ink(element: svg.Element, *, color: str = "navy") -&gt; None:</span>
 <span class="sd">    ...     element.fill = color</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
@@ -656,8 +660,52 @@
 <span class="sd">    &gt;&gt;&gt; layer = ink(doc.text("Hello world", x=0, y=30)[6:11], color="red")</span>
 <span class="sd">    &gt;&gt;&gt; layer.get("fill"), layer.children[0].get("visibility")</span>
 <span class="sd">    ('red', 'hidden')</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.effect.unregister("ink")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.effect.unregister("ink")</span>
+<span class="sd">    &gt;&gt;&gt; svg.circle(5, 5, 4).effect.blur(2).get("filter").element.children[0].tag</span>
+<span class="sd">    'feGaussianBlur'</span>
 <span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filters</span><span class="p">:</span> <span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span> <span class="o">=</span> <span class="n">filters</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_from_filters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="EffectPresets.find">
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.EffectPresets.find">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">plugins</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The effect registered as *name*, else the filter preset *name* applied as an effect, or None."""</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">found</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">FILTER_LIBRARY</span><span class="p">)</span>
+        <span class="n">preset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">preset</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filter_effect</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">preset</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">plugins</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The effects' names, then the names of the filter presets that are not also effects."""</span>
+        <span class="n">own</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_names</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">FILTER_LIBRARY</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="o">*</span><span class="n">own</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span><span class="o">.</span><span class="n">_names</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">own</span><span class="p">)]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_filter_effect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">preset</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The effect setting the filter *preset* (cached until the filter is replaced)."""</span>
+        <span class="n">cached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_from_filters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cached</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">preset</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cached</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">styler</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">preset</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="n">functools</span><span class="o">.</span><span class="n">update_wrapper</span><span class="p">(</span><span class="n">styler</span><span class="p">,</span> <span class="n">preset</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">styler</span><span class="o">.</span><span class="n">__wrapped__</span>
+        <span class="n">signature</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">preset</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"element"</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="s2">"Element"</span><span class="p">)</span>
+        <span class="n">styler</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">signature</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>  <span class="c1"># type: ignore[attr-defined]</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="n">signature</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span> <span class="n">return_annotation</span><span class="o">=</span><span class="s2">"Element"</span><span class="p">)</span>
+        <span class="n">effect</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">styler</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_from_filters</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">preset</span><span class="p">,</span> <span class="n">effect</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">effect</span>
 
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Styler</span><span class="p">[</span><span class="n">P</span><span class="p">],</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Effect</span><span class="p">[</span><span class="n">P</span><span class="p">]:</span> <span class="o">...</span>
@@ -667,7 +715,7 @@
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Styler</span><span class="p">[</span><span class="n">P</span><span class="p">]],</span> <span class="n">Effect</span><span class="p">[</span><span class="n">P</span><span class="p">]]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="EffectPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.EffectPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.EffectPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Styler</span><span class="p">[</span><span class="n">P</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></div>
@@ -676,7 +724,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="EffectPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.EffectPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.EffectPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Target</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
@@ -700,11 +748,11 @@
 
 
 <div class="viewcode-block" id="SizePresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.SizePresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.SizePresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SizePresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="s2">"PageSize"</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Named canvas sizes for ``Document(size=name)``, ``Scene.size`` and project files.</span>
 
-<span class="sd">    Register with a call, ``svg.preset.size(name, width, height, replace=False)``. Sizes with a physical unit</span>
+<span class="sd">    Register with a call, ``svg.registry.size(name, width, height, replace=False)``. Sizes with a physical unit</span>
 <span class="sd">    (``"210mm"``, ``svg.inch(11)``) make documents whose ``viewBox`` counts in that unit; plain numbers are</span>
 <span class="sd">    pixels. Every name also works with ``-landscape`` and ``-portrait`` appended, and appears as an attribute</span>
 <span class="sd">    of :data:`svgwriter.size` with the name turned into an identifier.</span>
@@ -712,12 +760,12 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.size("poster-50x70", "50cm", "70cm")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.size("poster-50x70", "50cm", "70cm")</span>
 <span class="sd">    &gt;&gt;&gt; svg.size.poster_50x70.landscape.width</span>
 <span class="sd">    70.0</span>
 <span class="sd">    &gt;&gt;&gt; svg.Document(size="poster-50x70-landscape").root.get("viewBox").width</span>
 <span class="sd">    70.0</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.size.unregister("poster-50x70")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.size.unregister("poster-50x70")</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PageSize</span><span class="p">:</span>
@@ -727,9 +775,9 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">PageSize</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>
 
 <div class="viewcode-block" id="SizePresets.name_of">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.SizePresets.name_of">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.SizePresets.name_of">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">name_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"sizes register with a name: svg.preset.size(name, width, height)"</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"sizes register with a name: svg.registry.size(name, width, height)"</span><span class="p">)</span></div>
 </div>
 
 
@@ -752,8 +800,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">lookup</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span> <span class="k">else</span> <span class="n">registry</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">hint</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">unknown</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="n">module</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">hint</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="n">module</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">registry</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">found</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -763,7 +812,7 @@
 
 
 <div class="viewcode-block" id="InteractionPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InteractionPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InteractionPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InteractionPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Interactions: a function that makes an element respond to the pointer, reused as ``el.interact.&lt;name&gt;()``.</span>
 
@@ -773,14 +822,14 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.interaction</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.interaction</span>
 <span class="sd">    ... def glow(element: svg.Element, *, color: str = "gold") -&gt; None:</span>
 <span class="sd">    ...     element.interact.hover(stroke=color, stroke_width=3)</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=40, height=20)</span>
 <span class="sd">    &gt;&gt;&gt; button = doc.rect(5, 5, 30, 10, id="b").interact.glow(color="orange")</span>
 <span class="sd">    &gt;&gt;&gt; "#b:hover { stroke:orange !important;stroke-width:3 !important }" in doc.to_string()</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.interaction.unregister("glow")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.interaction.unregister("glow")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>
@@ -790,7 +839,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="InteractionPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InteractionPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InteractionPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">F</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type,return-value]</span></div>
@@ -799,7 +848,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="InteractionPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InteractionPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InteractionPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interaction </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be a function taking the element first"</span><span class="p">)</span>
@@ -809,7 +858,7 @@
 
 
 <div class="viewcode-block" id="PathEffectPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.PathEffectPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.PathEffectPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PathEffectPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="s2">"PathData"</span><span class="p">]]):</span>
 <span class="w">    </span><span class="sd">"""Path effects: a function turning path data into new path data, applied as ``el.path_effect(name, ...)``.</span>
 
@@ -820,12 +869,12 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.path_effect</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.path_effect</span>
 <span class="sd">    ... def shifted(data: svg.PathData, *, dx: float = 5) -&gt; svg.PathData:</span>
 <span class="sd">    ...     return data.transformed(svg.Matrix.translate(dx, 0))</span>
 <span class="sd">    &gt;&gt;&gt; svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bbox.x</span>
 <span class="sd">    3.0</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.path_effect.unregister("shifted")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.path_effect.unregister("shifted")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>
@@ -836,7 +885,7 @@
                  <span class="n">fills</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="PathEffectPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.PathEffectPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.PathEffectPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">fills</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -849,7 +898,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="PathEffectPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.PathEffectPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.PathEffectPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"path effect </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be a function taking path data first"</span><span class="p">)</span>
@@ -869,7 +918,7 @@
 
 
 <div class="viewcode-block" id="InterpolatorPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InterpolatorPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Interpolator</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Interpolators: how :func:`svgwriter.interpolate`, tweens, morphs and batch blends mix two values.</span>
 
@@ -882,12 +931,12 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.preset.interpolator(attribute="stroke-width")</span>
+<span class="sd">    &gt;&gt;&gt; @svg.registry.interpolator(attribute="stroke-width")</span>
 <span class="sd">    ... def stepped(a: float, b: float, t: float) -&gt; float:</span>
 <span class="sd">    ...     return round(a + (b - a) * t)</span>
 <span class="sd">    &gt;&gt;&gt; svg.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")</span>
 <span class="sd">    2</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.preset.interpolator.unregister("stepped")</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.interpolator.unregister("stepped")</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">builtins</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -896,7 +945,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_attributes</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">()</span>
 
 <div class="viewcode-block" id="InterpolatorPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">kind</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -917,7 +966,7 @@
     <span class="fm">__call__</span> <span class="o">=</span> <span class="n">register</span>
 
 <div class="viewcode-block" id="InterpolatorPresets.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.prepare">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.prepare">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Interpolator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interpolator</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interpolator </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be a function (a, b, t) -&gt; value"</span><span class="p">)</span>
@@ -925,35 +974,35 @@
 
 
 <div class="viewcode-block" id="InterpolatorPresets.add">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.add">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.add">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Interpolator</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interpolator</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="InterpolatorPresets.unregister">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.unregister">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.unregister">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interpolator</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="InterpolatorPresets.restore">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.restore">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.restore">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Interpolator</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="InterpolatorPresets.seal">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.seal">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.seal">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">seal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">seal</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="InterpolatorPresets.match">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.match">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.match">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interpolator</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The interpolator that blends *a* with *b* (values of *attribute*, when given), or None."""</span>
         <span class="k">for</span> <span class="n">matches</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">function</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_order</span><span class="p">():</span>
@@ -963,7 +1012,7 @@
 
 
 <div class="viewcode-block" id="InterpolatorPresets.attributes">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InterpolatorPresets.attributes">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.InterpolatorPresets.attributes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Every attribute name an interpolator is registered for."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -988,27 +1037,27 @@
 
 
 <div class="viewcode-block" id="FontPresets">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FontPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="s2">"Typeface"</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Font families by name, found by every text measurement, outline, render and export.</span>
 
-<span class="sd">    Register with a call, ``svg.preset.font(*sources, name=None, replace=False)``: font files (``.ttf``,</span>
+<span class="sd">    Register with a call, ``svg.registry.font(*sources, name=None, replace=False)``: font files (``.ttf``,</span>
 <span class="sd">    ``.otf``, ``.ttc``, ``.otc``), folders of them, their contents, mappings of ``(weight, style)`` to a</span>
 <span class="sd">    file, or :class:`~svgwriter.Typeface` instances. Faces group into families by the name stored in each</span>
 <span class="sd">    file unless *name* is given; the call returns the family names. A registered family wins over an</span>
 <span class="sd">    installed one of the same name, and text picks among its faces with CSS font matching. Packages add</span>
 <span class="sd">    fonts through the ``svgwriter.font`` entry-point group, whose object is a source, a list of sources or</span>
 <span class="sd">    a function returning them, registered under the entry point's name. Register all of a family's files in</span>
-<span class="sd">    one call, ``svg.preset.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family</span>
+<span class="sd">    one call, ``svg.registry.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family</span>
 <span class="sd">    already registered raises unless ``replace=True``. Every</span>
 <span class="sd">    :class:`~svgwriter.Typeface` made from files registers itself here.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; # families = svg.preset.font("assets/fonts")   # every family in the folder</span>
+<span class="sd">    &gt;&gt;&gt; # families = svg.registry.font("assets/fonts")   # every family in the folder</span>
 <span class="sd">    &gt;&gt;&gt; # svg.text("Hi", x=0, y=20, font_family=families[0])</span>
-<span class="sd">    &gt;&gt;&gt; "sans-serif" in svg.preset.font</span>
+<span class="sd">    &gt;&gt;&gt; "sans-serif" in svg.registry.font</span>
 <span class="sd">    False</span>
 <span class="sd">    """</span>
 
@@ -1050,28 +1099,28 @@
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                         <span class="sa">f</span><span class="s2">"font family </span><span class="si">{</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is already registered; register all of a family's files in "</span>
-                        <span class="sa">f</span><span class="s2">"one call, e.g. svg.preset.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True"</span><span class="p">)</span>
+                        <span class="sa">f</span><span class="s2">"one call, e.g. svg.registry.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">typeface</span> <span class="ow">in</span> <span class="n">families</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">typeface</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">typeface</span> <span class="ow">in</span> <span class="n">families</span><span class="p">]</span>
 
 <div class="viewcode-block" id="FontPresets.register">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"fonts register with a call: svg.preset.font(*sources, name=None)"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"fonts register with a call: svg.registry.font(*sources, name=None)"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">(</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"faces"</span><span class="p">)</span> <span class="k">else</span> <span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FontPresets.on_change">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.on_change">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.on_change">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">on_change</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clear</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Call *clear* whenever a family is registered or removed (cache invalidation)."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_listeners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">clear</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FontPresets.faces">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.faces">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.faces">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">faces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""The ``(skia typeface, CSS descriptors)`` of every face registered for *family*, any case."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1086,7 +1135,7 @@
 
 
 <div class="viewcode-block" id="FontPresets.add">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.add">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.add">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Typeface</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
         <span class="n">added</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_changed</span><span class="p">()</span>
@@ -1094,7 +1143,7 @@
 
 
 <div class="viewcode-block" id="FontPresets.unregister">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.unregister">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.unregister">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
         <span class="n">removed</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_changed</span><span class="p">()</span>
@@ -1102,7 +1151,7 @@
 
 
 <div class="viewcode-block" id="FontPresets.restore">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.FontPresets.restore">[docs]</a>
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.FontPresets.restore">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Typeface</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_changed</span><span class="p">()</span></div>
@@ -1123,7 +1172,7 @@
 <span class="n">FILTERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Filter"</span><span class="p">))</span>
 <span class="n">GRADIENTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"gradient"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"LinearGradient"</span><span class="p">,</span> <span class="s2">"RadialGradient"</span><span class="p">,</span> <span class="s2">"Pattern"</span><span class="p">))</span>
 <span class="n">MARKERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"marker"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Marker"</span><span class="p">))</span>
-<span class="n">EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EffectPresets</span><span class="p">(</span><span class="s2">"effect"</span><span class="p">)</span>
+<span class="n">EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EffectPresets</span><span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="n">FILTERS</span><span class="p">)</span>
 <span class="n">INTERACTIONS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">InteractionPresets</span><span class="p">(</span><span class="s2">"interaction"</span><span class="p">)</span>
 <span class="n">PATH_EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">PathEffectPresets</span><span class="p">(</span><span class="s2">"path_effect"</span><span class="p">)</span>
 <span class="n">INTERPOLATORS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">InterpolatorPresets</span><span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">INTERPOLATOR_LIBRARY</span><span class="p">))</span>
@@ -1165,7 +1214,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../../../_static/documentation_options.js?v=de14517b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

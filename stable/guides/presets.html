@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Presets - svgwriter 2.15.0</title>
+        <title>Presets - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -351,14 +351,14 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.effects</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">shape.effect(&quot;neon&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">text[4:9].effect(&quot;fire&quot;)</span></code></p></td>
-<td><p>paint, a filter and an animation on any element, text staying text</p></td>
+<td><p>looks combining paint, a filter and an animation on any element, text staying text; every filter works here too</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Every definition goes into the document’s <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when an element refers to it; you never add it there
 yourself. The singular names (<code class="docutils literal notranslate"><span class="pre">svg.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filter</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.marker</span></code>) stay the element classes; the
-plural catalogues hold the ready-made ones, and <code class="docutils literal notranslate"><span class="pre">svg.preset.&lt;kind&gt;</span></code> registers your own.</p>
+plural catalogues hold the ready-made ones, and <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code> registers your own.</p>
 <section id="patterns">
 <h2>Patterns<a class="headerlink" href="#patterns" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -417,8 +417,10 @@ defaults come from the current theme when the gradient is built (<code class="do
 <p><img alt="Every built-in filter" src="../_images/filter_catalogue.png" /></p>
 <p>Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
 Shadows and outlines take their <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> from the theme roles <code class="docutils literal notranslate"><span class="pre">filter.shadow</span></code> and <code class="docutils literal notranslate"><span class="pre">filter.ink</span></code> unless
-you pass a color, so they restyle with the document theme. <code class="docutils literal notranslate"><span class="pre">bevel</span></code> and <code class="docutils literal notranslate"><span class="pre">relief</span></code> are lighting presets;
-<code class="docutils literal notranslate"><span class="pre">duotone</span></code> maps brightness onto two colors; <code class="docutils literal notranslate"><span class="pre">grain</span></code> mixes seeded noise into the shape.</p>
+you pass a color, so they restyle with the document theme. <code class="docutils literal notranslate"><span class="pre">bevel</span></code>, <code class="docutils literal notranslate"><span class="pre">relief</span></code>, <code class="docutils literal notranslate"><span class="pre">point_light</span></code> and
+<code class="docutils literal notranslate"><span class="pre">spot_light</span></code> are lighting presets; <code class="docutils literal notranslate"><span class="pre">duotone</span></code> maps brightness onto two colors; <code class="docutils literal notranslate"><span class="pre">grain</span></code> and <code class="docutils literal notranslate"><span class="pre">noise</span></code> mix seeded
+noise into the shape. The CSS color functions (<code class="docutils literal notranslate"><span class="pre">grayscale</span></code>, <code class="docutils literal notranslate"><span class="pre">sepia</span></code>, <code class="docutils literal notranslate"><span class="pre">hue_rotate</span></code>, …), photo looks,
+distortions and the gallery of every filter on one sample are in the <a class="reference internal" href="filters.html#ready-made-filters"><span class="std std-ref">Filters guide</span></a>.</p>
 <p><img alt="Gooey blobs" src="../_images/goo.gif" /></p>
 </section>
 <section id="markers">
@@ -449,7 +451,7 @@ you pass a color, so they restyle with the document theme. <code class="docutils
 <img alt="What the code above draws" src="../_images/guides-presets-4-0.svg" />
 </figure>
 <p><img alt="Smoke, metal, wind, fire and snow on one sentence" src="../_images/effects1.gif" /></p>
-<p><code class="docutils literal notranslate"><span class="pre">fire</span></code>, <code class="docutils literal notranslate"><span class="pre">ice</span></code>, <code class="docutils literal notranslate"><span class="pre">smoke</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">wind</span></code>, <code class="docutils literal notranslate"><span class="pre">snow</span></code>, <code class="docutils literal notranslate"><span class="pre">neon</span></code> and <code class="docutils literal notranslate"><span class="pre">glitch</span></code> each set a gradient or color, a
+<p><code class="docutils literal notranslate"><span class="pre">fire</span></code>, <code class="docutils literal notranslate"><span class="pre">ice</span></code>, <code class="docutils literal notranslate"><span class="pre">smoke</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">wind</span></code>, <code class="docutils literal notranslate"><span class="pre">snow</span></code> and <code class="docutils literal notranslate"><span class="pre">neon</span></code> each set a gradient or color, a
 filter and a small SMIL animation (<code class="docutils literal notranslate"><span class="pre">animate=False</span></code> leaves it still), on any element: a shape, group, image
 or text (<code class="docutils literal notranslate"><span class="pre">svg.circle(0,</span> <span class="pre">0,</span> <span class="pre">20).effect.neon()</span></code>, or <code class="docutils literal notranslate"><span class="pre">.effect(&quot;neon&quot;)</span></code> when the name is data). The glyphs of a text are never turned into outlines: the
 text stays selectable and searchable, and keeps its font. Effects size themselves to the element (a text to
@@ -459,6 +461,52 @@ at any size.</p>
 placed just above it (<code class="docutils literal notranslate"><span class="pre">text[a:b].isolate()</span></code>): the copy hides every other character and the original
 hides the range, both with <code class="docutils literal notranslate"><span class="pre">visibility=&quot;hidden&quot;</span></code> so every character keeps its place. Filters then reach
 exactly the range. The text has to be in a document or group first, so the copy has somewhere to go.</p>
+<section id="filters-and-effects">
+<h3>Filters and effects<a class="headerlink" href="#filters-and-effects" title="Link to this heading">¶</a></h3>
+<p>Filters are building blocks; effects are looks that may combine several things. Any filter works as an
+effect of the same name that just sets it (<code class="docutils literal notranslate"><span class="pre">el.effect.glow(4)</span></code> is <code class="docutils literal notranslate"><span class="pre">el.filter</span> <span class="pre">=</span> <span class="pre">svg.filters.glow(4)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">el.effect.glitch()</span></code> is the animated <code class="docutils literal notranslate"><span class="pre">glitch</span></code> filter), including plugin filters and ones registered later.
+Where both exist (<code class="docutils literal notranslate"><span class="pre">neon</span></code>), the effect builds on the filter of that name, adds its paint and flicker, and wins.</p>
+<p><code class="docutils literal notranslate"><span class="pre">glass</span></code>, <code class="docutils literal notranslate"><span class="pre">embossed</span></code>, <code class="docutils literal notranslate"><span class="pre">sticker</span></code>, <code class="docutils literal notranslate"><span class="pre">retro_print</span></code> and <code class="docutils literal notranslate"><span class="pre">spotlight</span></code> show what combining buys: each sets paint, a
+stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
+theme roles (<code class="docutils literal notranslate"><span class="pre">tint=</span></code>, <code class="docutils literal notranslate"><span class="pre">base=</span></code>, <code class="docutils literal notranslate"><span class="pre">ink=</span></code>, <code class="docutils literal notranslate"><span class="pre">color=</span></code> override them).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">looks</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"#db2777"</span><span class="p">,</span> <span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"embossed"</span><span class="p">,</span> <span class="s2">"sticker"</span><span class="p">,</span> <span class="s2">"retro_print"</span><span class="p">,</span> <span class="s2">"spotlight"</span><span class="p">]):</span>
+    <span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span> <span class="o">+</span> <span class="n">column</span> <span class="o">*</span> <span class="mi">125</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">look</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-presets-5-0.svg" />
+</figure>
+<p><img alt="Glass, embossed metal, sticker, retro print and spotlight" src="../_images/effect_looks.gif" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Effect</p></th>
+<th class="head"><p>Combines</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">glass</span></code></p></td>
+<td><p>a translucent gradient of the surface color, a bright rim, a soft <code class="docutils literal notranslate"><span class="pre">drop_shadow</span></code> and a gliding sheen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">embossed</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">metallic</span></code> gradient, <code class="docutils literal notranslate"><span class="pre">bevel</span> <span class="pre">&gt;&gt;</span> <span class="pre">grain</span></code> and a swinging light</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sticker</span></code></p></td>
+<td><p>a thick border painted under the fill, a <code class="docutils literal notranslate"><span class="pre">drop_shadow</span></code> and a lift now and then</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">retro_print</span></code></p></td>
+<td><p>a halftone <code class="docutils literal notranslate"><span class="pre">dots</span></code> pattern on paper, <code class="docutils literal notranslate"><span class="pre">posterize</span> <span class="pre">&gt;&gt;</span> <span class="pre">grain</span></code> and flickering grain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spotlight</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">spot_light</span></code> over a dark stage, sweeping across and back</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 <section id="exporting">
 <h2>Exporting<a class="headerlink" href="#exporting" title="Link to this heading">¶</a></h2>
@@ -472,13 +520,13 @@ warning naming them.</p>
 <p>Each catalogue has a decorator. The function joins its catalogue under its name (or <code class="docutils literal notranslate"><span class="pre">name=</span></code>), a taken
 name raises an error naming its owner, and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose, a built-in included.
 The wrapper checks the return type, so a mistake fails where it is made.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">pattern</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bricks</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"firebrick"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">:</span>
     <span class="n">mortar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">(</span><span class="n">mortar</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pattern_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">ember</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#f97316"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="s2">"#7f1d1d"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=-</span><span class="mi">90</span><span class="p">)</span>
     <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
@@ -488,18 +536,18 @@ The wrapper checks the return type, so a mistake fails where it is made.</p>
 <span class="n">wall</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">())</span>
 <span class="n">title</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"still warm"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">44</span><span class="p">)</span>
 <span class="n">title</span><span class="p">[</span><span class="mi">6</span><span class="p">:]</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"bricks"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"bricks"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-6-0.svg" />
 </figure>
-<p>Interactions (<code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interaction</span></code>) are functions of an element too: they add hover styles and
+<p>Interactions (<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>) are functions of an element too: they add hover styles and
 event-started animations, and answer as <code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code> (see the animation guide). An effect
 receives the element (for a range, the copy holding the range’s characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
-elements raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for the others. <code class="docutils literal notranslate"><span class="pre">svg.preset.filter.list()</span></code> lists a catalogue and <code class="docutils literal notranslate"><span class="pre">svg.preset.marker.get(&quot;arrow&quot;)</span></code> looks one up
+elements raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for the others. <code class="docutils literal notranslate"><span class="pre">svg.registry.filter.list()</span></code> lists a catalogue and <code class="docutils literal notranslate"><span class="pre">svg.registry.marker.get(&quot;arrow&quot;)</span></code> looks one up
 by name. The functions are documented in the <a class="reference internal" href="../reference/presets.html"><span class="std std-doc">preset reference</span></a>; packages can ship presets
 through entry points (see <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
 </section>
@@ -565,7 +613,10 @@ through entry points (see <a class="reference internal" href="extending.html"><s
 <li><a class="reference internal" href="#gradients">Gradients</a></li>
 <li><a class="reference internal" href="#filters">Filters</a></li>
 <li><a class="reference internal" href="#markers">Markers</a></li>
-<li><a class="reference internal" href="#effects">Effects</a></li>
+<li><a class="reference internal" href="#effects">Effects</a><ul>
+<li><a class="reference internal" href="#filters-and-effects">Filters and effects</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#exporting">Exporting</a></li>
 <li><a class="reference internal" href="#presets-of-your-own">Presets of your own</a></li>
 </ul>
@@ -579,7 +630,7 @@ through entry points (see <a class="reference internal" href="extending.html"><s
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

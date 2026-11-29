@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Filters - svgwriter 2.15.0</title>
+        <title>Filters - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -492,8 +492,91 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 </figure>
 <p>Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: PNG/PDF export and Chromium draw it, Firefox does not.</p>
-<p>Ready-made filters live in <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> (<code class="docutils literal notranslate"><span class="pre">drop_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">glow</span></code>, <code class="docutils literal notranslate"><span class="pre">long_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code>, <code class="docutils literal notranslate"><span class="pre">goo</span></code>, …),
-with patterns, gradients, markers and effects beside them; see the <a class="reference internal" href="presets.html"><span class="std std-doc">Presets guide</span></a>.</p>
+</section>
+<section id="filters-and-effects">
+<h2>Filters and effects<a class="headerlink" href="#filters-and-effects" title="Link to this heading">¶</a></h2>
+<p>A filter is a building block: one <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code>, set as <code class="docutils literal notranslate"><span class="pre">el.filter</span></code>. An effect is a look that may combine
+several things at once, such as a gradient or pattern fill, a stroke, a filter built from filter presets and an
+animation, applied with <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>. Every filter also works as an effect of the same name that
+just sets it, so the two lines below make the same picture:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">building</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>              <span class="c1"># filter as an effect</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># the same filter, set directly</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">sticker</span><span class="p">()</span>            <span class="c1"># an effect: stroke + shadow + lift</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
+</figure>
+<p>This holds for plugin filters and ones you register later with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.filter</span></code>. Where an effect and a
+filter share a name, the effect builds on the filter and wins in <code class="docutils literal notranslate"><span class="pre">el.effect</span></code>: <code class="docutils literal notranslate"><span class="pre">el.effect.neon()</span></code> paints a
+tube, adds the <code class="docutils literal notranslate"><span class="pre">neon</span></code> filter sized to the element and flickers, while <code class="docutils literal notranslate"><span class="pre">svg.filters.neon()</span></code> is only the glow.
+The effects are in the <a class="reference internal" href="presets.html#effects"><span class="std std-ref">Presets guide</span></a>.</p>
+</section>
+<section id="ready-made-filters">
+<h2>Ready-made filters<a class="headerlink" href="#ready-made-filters" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> holds ready-made filters, each callable with no arguments and tuned by a leading amount and
+keyword options; patterns, gradients, markers and effects sit beside them in the <a class="reference internal" href="presets.html"><span class="std std-doc">Presets guide</span></a>.
+The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
+text on it (<a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/examples/24_presets/presets.py">24 Presets</a> builds it):</p>
+<p><img alt="Every filter on the same sample" src="../_images/filter_gallery.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>Filters</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Color, as in CSS <code class="docutils literal notranslate"><span class="pre">filter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grayscale</span></code>, <code class="docutils literal notranslate"><span class="pre">sepia</span></code>, <code class="docutils literal notranslate"><span class="pre">saturate</span></code>, <code class="docutils literal notranslate"><span class="pre">hue_rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness</span></code>, <code class="docutils literal notranslate"><span class="pre">contrast</span></code>, <code class="docutils literal notranslate"><span class="pre">invert</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Image looks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sharpen</span></code>, <code class="docutils literal notranslate"><span class="pre">posterize</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">solarize</span></code>, <code class="docutils literal notranslate"><span class="pre">mosaic</span></code>, <code class="docutils literal notranslate"><span class="pre">vignette</span></code>, <code class="docutils literal notranslate"><span class="pre">noise</span></code>, <code class="docutils literal notranslate"><span class="pre">grain</span></code>, <code class="docutils literal notranslate"><span class="pre">duotone</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Photo and art looks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">faded</span></code>, <code class="docutils literal notranslate"><span class="pre">warm</span></code>, <code class="docutils literal notranslate"><span class="pre">cool</span></code>, <code class="docutils literal notranslate"><span class="pre">noir</span></code>, <code class="docutils literal notranslate"><span class="pre">chromatic_aberration</span></code>, <code class="docutils literal notranslate"><span class="pre">sketch</span></code>, <code class="docutils literal notranslate"><span class="pre">frosted</span></code>, <code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">watercolor</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Distortions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wave</span></code>, <code class="docutils literal notranslate"><span class="pre">ripple</span></code>, <code class="docutils literal notranslate"><span class="pre">displace</span></code>, <code class="docutils literal notranslate"><span class="pre">dilate</span></code>, <code class="docutils literal notranslate"><span class="pre">erode</span></code>, <code class="docutils literal notranslate"><span class="pre">blur</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Light</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">point_light</span></code>, <code class="docutils literal notranslate"><span class="pre">spot_light</span></code>, <code class="docutils literal notranslate"><span class="pre">bevel</span></code>, <code class="docutils literal notranslate"><span class="pre">relief</span></code>, <code class="docutils literal notranslate"><span class="pre">emboss</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Shadows and edges</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drop_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">inner_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">long_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">glow</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code>, <code class="docutils literal notranslate"><span class="pre">goo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Motion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glitch</span></code> (animated, <code class="docutils literal notranslate"><span class="pre">animate=False</span></code> keeps it still)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
+values: <code class="docutils literal notranslate"><span class="pre">grayscale</span></code>, <code class="docutils literal notranslate"><span class="pre">sepia</span></code> and <code class="docutils literal notranslate"><span class="pre">invert</span></code> a fraction where 1 is the full effect, <code class="docutils literal notranslate"><span class="pre">saturate</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness</span></code>,
+<code class="docutils literal notranslate"><span class="pre">contrast</span></code> and <code class="docutils literal notranslate"><span class="pre">opacity</span></code> a factor where 1 changes nothing, <code class="docutils literal notranslate"><span class="pre">hue_rotate</span></code> an angle in degrees (or an
+<code class="docutils literal notranslate"><span class="pre">svg.Angle</span></code>, or text such as <code class="docutils literal notranslate"><span class="pre">&quot;0.5turn&quot;</span></code>). Where the CSS default would change nothing, the preset’s default
+is a visible amount instead (<code class="docutils literal notranslate"><span class="pre">saturate(2)</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness(1.5)</span></code>, <code class="docutils literal notranslate"><span class="pre">hue_rotate(90)</span></code>, …).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">photo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">sepia</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="s2">"0.25turn"</span><span class="p">),</span>
+                              <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vignette</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)]):</span>
+    <span class="n">photo</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">sunset</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="n">look</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-filters-9-0.svg" />
+</figure>
+<p>They combine with the operators above: <code class="docutils literal notranslate"><span class="pre">svg.filters.sepia()</span> <span class="pre">&gt;&gt;</span> <span class="pre">svg.filters.grain()</span></code> is an old print and
+<code class="docutils literal notranslate"><span class="pre">svg.filters.noir().strength(0.5)</span></code> keeps half the color. A few have limits worth knowing:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mosaic</span></code> samples one point per cell (SVG has no averaging primitive), so details between samples can
+drop out; cells start at the element’s top left corner.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">point_light</span></code>, <code class="docutils literal notranslate"><span class="pre">spot_light</span></code> and <code class="docutils literal notranslate"><span class="pre">vignette</span></code> place their light and shading in fractions of the element’s
+box, so they fit any element; the noise-based filters (<code class="docutils literal notranslate"><span class="pre">noise</span></code>, <code class="docutils literal notranslate"><span class="pre">grain</span></code>, <code class="docutils literal notranslate"><span class="pre">wave</span></code>, <code class="docutils literal notranslate"><span class="pre">ripple</span></code>, <code class="docutils literal notranslate"><span class="pre">displace</span></code>,
+<code class="docutils literal notranslate"><span class="pre">frosted</span></code>, <code class="docutils literal notranslate"><span class="pre">watercolor</span></code>) take a <code class="docutils literal notranslate"><span class="pre">seed=</span></code> for a different but repeatable pattern.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sharpen</span></code> and <code class="docutils literal notranslate"><span class="pre">sketch</span></code> use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
+little with zoom.</p></li>
+</ul>
 </section>
 </section>
 
@@ -555,6 +638,8 @@ with patterns, gradients, markers and effects beside them; see the <a class="ref
 <li><a class="reference internal" href="#">Filters</a><ul>
 <li><a class="reference internal" href="#combining-filters">Combining filters</a></li>
 <li><a class="reference internal" href="#images-as-sources">Images as sources</a></li>
+<li><a class="reference internal" href="#filters-and-effects">Filters and effects</a></li>
+<li><a class="reference internal" href="#ready-made-filters">Ready-made filters</a></li>
 </ul>
 </li>
 </ul>
@@ -566,7 +651,7 @@ with patterns, gradients, markers and effects beside them; see the <a class="ref
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

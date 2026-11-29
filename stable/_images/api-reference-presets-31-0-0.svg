@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="73.2975" viewBox="0.4609 7.3604 68.0312 24.9326" version="1.1">
+  <style type="text/css">.s0bcec8-filtered-1{filter:url(#s0bcec8-filter1)}</style>
+  <defs>
+    <filter id="s0bcec8-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feFlood id="s0bcec8-feFlood1" flood-color="#ff004d" result="feFlood1-out"/>
+      <feComposite id="s0bcec8-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feOffset id="s0bcec8-feOffset1" in="feComposite1-out" dx="2" dy="0" result="feOffset1-out">
+        <animate attributeName="dx" values="2;-3;4;0;-2;3;1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
+      </feOffset>
+      <feFlood id="s0bcec8-feFlood2" flood-color="#00e5ff" result="feFlood2-out"/>
+      <feComposite id="s0bcec8-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+      <feOffset id="s0bcec8-feOffset2" in="feComposite2-out" dx="-2" dy="0" result="feOffset2-out">
+        <animate attributeName="dx" values="-2;3;-4;0;2;-3;-1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
+      </feOffset>
+      <feMerge>
+        <feMergeNode in="feOffset1-out"/>
+        <feMergeNode in="feOffset2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" font-size="30" class="s0bcec8-filtered-1">Error</text>
+</svg>

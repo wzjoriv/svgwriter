@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+  <style type="text/css">.sad239a-filtered-1{filter:url(#sad239a-filter4)}.sad239a-filtered-2{filter:url(#sad239a-filter3)}.sad239a-filtered-3{filter:url(#sad239a-filter2)}.sad239a-filtered-4{filter:url(#sad239a-filter1)}</style>
+  <defs>
+    <filter id="sad239a-filter1" x="-8.595" y="9.085" width="28.752" height="30.822" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood id="sad239a-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="sad239a-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur1" in="feComposite1-out" stdDeviation="3.096" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur2" in="feComposite1-out" stdDeviation="1.032" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="sad239a-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feColorMatrix1-out"/>
+      </feMerge>
+    </filter>
+    <filter id="sad239a-filter2" x="34.369" y="13.939" width="26.833" height="23.669" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood id="sad239a-feFlood2" flood-color="#fbbf24" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="sad239a-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur3" in="feComposite2-out" stdDeviation="2.376" result="feGaussianBlur3-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur4" in="feComposite2-out" stdDeviation="0.792" result="feGaussianBlur4-out"/>
+      <feColorMatrix id="sad239a-feColorMatrix2" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix2-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur3-out"/>
+        <feMergeNode in="feGaussianBlur4-out"/>
+        <feMergeNode in="feGaussianBlur4-out"/>
+        <feMergeNode in="feColorMatrix2-out"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="sad239a-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.05" stop-color="#f7fbff"/>
+      <stop offset="0.1" stop-color="#edf7ff"/>
+      <stop offset="0.15" stop-color="#e2f4ff"/>
+      <stop offset="0.2" stop-color="#d6f2fd"/>
+      <stop offset="0.25" stop-color="#caf0f8"/>
+      <stop offset="0.3" stop-color="#bfedf6"/>
+      <stop offset="0.35" stop-color="#b4eaf5"/>
+      <stop offset="0.4" stop-color="#a8e6f3"/>
+      <stop offset="0.45" stop-color="#9ce3f1"/>
+      <stop offset="0.5" stop-color="#90e0ef"/>
+      <stop offset="0.55" stop-color="#79d2e6"/>
+      <stop offset="0.6" stop-color="#62c3de"/>
+      <stop offset="0.65" stop-color="#49b4d6"/>
+      <stop offset="0.7" stop-color="#2ea5cf"/>
+      <stop offset="0.75" stop-color="#0096c7"/>
+      <stop offset="0.8" stop-color="#0084bc"/>
+      <stop offset="0.85" stop-color="#0073b0"/>
+      <stop offset="0.9" stop-color="#0061a4"/>
+      <stop offset="0.95" stop-color="#005097"/>
+      <stop offset="1" stop-color="#023e8a"/>
+    </linearGradient>
+    <filter id="sad239a-filter3" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sad239a-feGaussianBlur5" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur5-out"/>
+      <feFlood id="sad239a-feFlood3" flood-color="#bde0fe" flood-opacity="1" result="feFlood3-out"/>
+      <feComposite id="sad239a-feComposite3" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite3-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur6" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur6-out"/>
+      <feSpecularLighting id="sad239a-feSpecularLighting1" in="feGaussianBlur6-out" surfaceScale="1.5" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
+        <feDistantLight azimuth="150" elevation="35"/>
+      </feSpecularLighting>
+      <feComposite id="sad239a-feComposite4" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite4-out"/>
+      <feComposite id="sad239a-feComposite5" in="SourceGraphic" in2="feComposite4-out" operator="arithmetic" k2="1" k3="1" result="feComposite5-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite3-out"/>
+        <feMergeNode in="feComposite5-out"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="sad239a-linearGradient2" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.05" stop-color="#f7fbff"/>
+      <stop offset="0.1" stop-color="#edf7ff"/>
+      <stop offset="0.15" stop-color="#e2f4ff"/>
+      <stop offset="0.2" stop-color="#d6f2fd"/>
+      <stop offset="0.25" stop-color="#caf0f8"/>
+      <stop offset="0.3" stop-color="#bfedf6"/>
+      <stop offset="0.35" stop-color="#b4eaf5"/>
+      <stop offset="0.4" stop-color="#a8e6f3"/>
+      <stop offset="0.45" stop-color="#9ce3f1"/>
+      <stop offset="0.5" stop-color="#90e0ef"/>
+      <stop offset="0.55" stop-color="#79d2e6"/>
+      <stop offset="0.6" stop-color="#62c3de"/>
+      <stop offset="0.65" stop-color="#49b4d6"/>
+      <stop offset="0.7" stop-color="#2ea5cf"/>
+      <stop offset="0.75" stop-color="#0096c7"/>
+      <stop offset="0.8" stop-color="#0084bc"/>
+      <stop offset="0.85" stop-color="#0073b0"/>
+      <stop offset="0.9" stop-color="#0061a4"/>
+      <stop offset="0.95" stop-color="#005097"/>
+      <stop offset="1" stop-color="#023e8a"/>
+    </linearGradient>
+    <filter id="sad239a-filter4" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sad239a-feGaussianBlur7" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur7-out"/>
+      <feFlood id="sad239a-feFlood4" flood-color="#bde0fe" flood-opacity="1" result="feFlood4-out"/>
+      <feComposite id="sad239a-feComposite6" in="feFlood4-out" in2="feGaussianBlur7-out" operator="in" result="feComposite6-out"/>
+      <feGaussianBlur id="sad239a-feGaussianBlur8" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur8-out"/>
+      <feSpecularLighting id="sad239a-feSpecularLighting2" in="feGaussianBlur8-out" surfaceScale="1.5" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting2-out">
+        <feDistantLight azimuth="150" elevation="35"/>
+      </feSpecularLighting>
+      <feComposite id="sad239a-feComposite7" in="feSpecularLighting2-out" in2="SourceAlpha" operator="in" result="feComposite7-out"/>
+      <feComposite id="sad239a-feComposite8" in="SourceGraphic" in2="feComposite7-out" operator="arithmetic" k2="1" k3="1" result="feComposite8-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite6-out"/>
+        <feMergeNode in="feComposite8-out"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30"><tspan visibility="hidden"><tspan visibility="hidden">H</tspan></tspan>ello <tspan visibility="hidden"><tspan visibility="hidden">w</tspan></tspan>orld</text>
+  <text x="0" y="30" fill="url(#sad239a-linearGradient2) #7ac1dd" class="sad239a-filtered-1"><tspan visibility="hidden"><tspan visibility="hidden"><tspan visibility="hidden">H</tspan></tspan></tspan><tspan visibility="hidden">ello </tspan><tspan visibility="hidden">w</tspan><tspan visibility="hidden">orld</tspan></text>
+  <text x="0" y="30" fill="url(#sad239a-linearGradient1) #7ac1dd" class="sad239a-filtered-2"><tspan visibility="hidden">H</tspan><tspan visibility="hidden">ello </tspan><tspan visibility="hidden"><tspan visibility="hidden">w</tspan></tspan><tspan visibility="hidden">orld</tspan></text>
+  <text x="0" y="30" fill="#feefc8" stroke="#fbbf24" stroke-width="0.264" class="sad239a-filtered-3"><tspan visibility="hidden"><tspan visibility="hidden">H</tspan></tspan><tspan visibility="hidden">ello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text x="0" y="30" fill="#feefc8" stroke="#fbbf24" stroke-width="0.344" class="sad239a-filtered-4">H<tspan visibility="hidden">ello world</tspan></text>
+</svg>

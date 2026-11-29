@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Elements - svgwriter 2.15.0</title>
+        <title>Elements - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -390,6 +390,12 @@ arguments use Python spelling (<code class="docutils literal notranslate"><span 
 <span class="sig-name descname"><span class="pre">content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ContentModel</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#svgwriter.model.elements.Element.content" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Element.z_attribute">
+<span class="sig-name descname"><span class="pre">z_attribute</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#svgwriter.model.elements.Element.z_attribute" title="Link to this definition">¶</a></dt>
+<dd><p>True for the light sources whose <code class="docutils literal notranslate"><span class="pre">z=</span></code> is the SVG <code class="docutils literal notranslate"><span class="pre">z</span></code> attribute; elsewhere <code class="docutils literal notranslate"><span class="pre">z=</span></code> sets <a class="reference internal" href="#svgwriter.model.elements.Element.z" title="svgwriter.model.elements.Element.z"><code class="xref py py-attr docutils literal notranslate"><span class="pre">z</span></code></a>.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Element.id">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Element.id" title="Link to this definition">¶</a></dt>
@@ -409,6 +415,27 @@ arguments use Python spelling (<code class="docutils literal notranslate"><span 
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-elements-1-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Element.z">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">z</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Element.z" title="Link to this definition">¶</a></dt>
+<dd><p>A depth for ordering, 0 unless set; <code class="docutils literal notranslate"><span class="pre">parent.sort(key=&quot;z&quot;)</span></code> draws higher values in front.</p>
+<p>It lives on the Python object only and is never written to the SVG output. Assigning
+None resets it to 0.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="s2">"z="</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
+<span class="go">(2, False)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-2-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -437,7 +464,7 @@ arguments use Python spelling (<code class="docutils literal notranslate"><span 
 <dt class="sig sig-object py" id="svgwriter.model.elements.Element.interact">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interact</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Interactions</span><span class="p"><span class="pre">[</span></span><span class="pre">Self</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Element.interact" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">button.interact.button()</span></code> or <code class="docutils literal notranslate"><span class="pre">button.interact(&quot;button&quot;)</span></code>;
-add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interaction</span></code>.</p>
+add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Interactions</em> – The presets; each call applies one and returns this element.</p>
@@ -510,7 +537,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.behavior</span></code></dt><dd><p>Write a behavior.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.behavior</span></code></dt><dd><p>Write a behavior.</p>
 </dd>
 </dl>
 </div>
@@ -560,7 +587,7 @@ or <em>default</em>.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-7-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -582,6 +609,14 @@ original show through every linked clone.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
+<p>A copy keeps its ids until it joins a document. When it joins the
+document of the original (or any document where an id it carries is
+taken), each taken id gets a fresh one (<code class="docutils literal notranslate"><span class="pre">&quot;r1&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&quot;r1-2&quot;</span></code>),
+and references inside the copy follow: <code class="docutils literal notranslate"><span class="pre">url(#...)</span></code> and <code class="docutils literal notranslate"><span class="pre">#...</span></code>
+links, <code class="docutils literal notranslate"><span class="pre">begin=&quot;r1.click&quot;</span></code> timing, events from <code class="docutils literal notranslate"><span class="pre">animate.on</span></code> and
+<code class="docutils literal notranslate"><span class="pre">:hover</span></code> rules from <code class="docutils literal notranslate"><span class="pre">interact.hover</span></code>. Generated ids are numbered
+afresh in every document. Definitions outside the copy (gradients,
+filters, effects) stay shared; those inside it are copied with it.</p>
 <p>A linked clone needs the original in the same document: placed
 anywhere, or unplaced, in which case it moves into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when
 the <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> joins the document. <code class="docutils literal notranslate"><span class="pre">copy.copy</span></code> and <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code>
@@ -591,10 +626,13 @@ both behave like <code class="docutils literal notranslate"><span class="pre">cl
 <span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"dot"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">star</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">star</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span>
 <span class="go">('dot', 'use')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">star</span><span class="p">)</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span><span class="o">.</span><span class="n">id</span>
+<span class="go">('dot', 'dot-2')</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-8-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -634,7 +672,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-8-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-9-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -670,7 +708,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-9-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-10-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -712,7 +750,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-12-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -751,7 +789,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -782,7 +820,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -806,7 +844,7 @@ definitions of another document are shared, written in both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -857,7 +895,7 @@ the attribute.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-18-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -881,7 +919,7 @@ the attribute.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-19-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -929,7 +967,7 @@ the attribute.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -978,7 +1016,7 @@ Defaults to infinity.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -998,7 +1036,7 @@ Assigning None removes it.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1092,7 +1130,7 @@ one color, a list of colors or an <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-28-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1114,7 +1152,7 @@ one color, a list of colors or an <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-29-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1177,7 +1215,7 @@ one color, a list of colors or an <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-31-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1227,8 +1265,8 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-31-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-31-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1272,10 +1310,10 @@ by <a class="reference internal" href="#svgwriter.model.elements.Element.z" titl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-32-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1319,9 +1357,9 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-33-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-34-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-34-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-34-0-2.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1344,7 +1382,7 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-34-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1377,7 +1415,7 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-36-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1415,7 +1453,7 @@ order of the children is also their layout order, so moving one moves it in the 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-36-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-37-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1474,7 +1512,7 @@ order of the children is also their layout order, so moving one moves it in the 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-38-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-39-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1497,27 +1535,6 @@ element itself does the same.</p>
 <span class="go">'url(#a)'</span>
 </pre></div>
 </div>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.model.elements.Element.z">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">z</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Element.z" title="Link to this definition">¶</a></dt>
-<dd><p>A depth for ordering, 0 unless set; <code class="docutils literal notranslate"><span class="pre">parent.sort(key=&quot;z&quot;)</span></code> draws higher values in front.</p>
-<p>It lives on the Python object only and is never written to the SVG output. Assigning
-None resets it to 0.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span>
-<span class="go">0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="s2">"z="</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
-<span class="go">(2, False)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-40-0-0.svg" />
-</figure>
 </dd></dl>
 
 </dd></dl>
@@ -2430,7 +2447,7 @@ uses the anchor.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – Angle (numbers are degrees); positive turns from +x towards +y.</p></li>
-<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot: a point name (see <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>), read on the element’s
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot (coordinates may be lengths, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.translate" title="svgwriter.model.elements.Transformable.translate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">translate()</span></code></a>): a point name (see <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>), read on the element’s
 own box, or a point in parent coordinates (local ones with
 <em>local</em>). Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
 <li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
@@ -2863,8 +2880,12 @@ order of the children is also their layout order, so moving one moves it in the 
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset in user units. <em>dy</em> defaults to 0.</p></li>
-<li><p><strong>dy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset in user units. <em>dy</em> defaults to 0.</p></li>
+<li><p><strong>dx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Length" title="svgwriter.model.units.Length"><em>Length</em></a>) – Offset in user units, or lengths such as <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>: on a page sized in
+physical units they count in that page’s unit (5 mm moves 5 mm), as everywhere
+else in Python. <em>dy</em> defaults to 0.</p></li>
+<li><p><strong>dy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Length" title="svgwriter.model.units.Length"><em>Length</em></a>) – Offset in user units, or lengths such as <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>: on a page sized in
+physical units they count in that page’s unit (5 mm moves 5 mm), as everywhere
+else in Python. <em>dy</em> defaults to 0.</p></li>
 <li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Measure along the element’s own (rotated, scaled) axes instead
 of the parent’s. Defaults to False.</p></li>
 </ul>
@@ -5018,8 +5039,10 @@ geometric operators of <a class="reference internal" href="#svgwriter.model.elem
 </div>
 <p class="rubric">Notes</p>
 <p><code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> (<code class="docutils literal notranslate"><span class="pre">C</span></code> is 1 for grayscale, else 3)
-and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when fully opaque, otherwise
-<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always broadcasts. Edit them in
+and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when fully opaque, else a float or a
+<code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels, kept in the shape
+given (a row, column or full grid), so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always
+broadcasts. Edit them in
 place or assign new arrays. Pixels are written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -5102,15 +5125,17 @@ place or assign new arrays. Pixels are written as a PNG <code class="docutils li
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.alpha">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">alpha</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Image.alpha" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>.</p>
-<p>Assign a scalar or an array broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> to replace it.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else a float or <code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels.</p>
+<p>Arrays are kept in the shape given (a row, column or full grid) with
+a trailing axis. Assign a scalar, an array broadcastable to
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> or a 3-D array broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> to replace it.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># horizontal fade</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(2, 2, 1)</span>
+<span class="go">(1, 4, 1)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -5226,14 +5251,16 @@ place or assign new arrays. Pixels are written as a PNG <code class="docutils li
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PixelCompositing</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>Image data: color channels plus a broadcastable alpha.</p>
 <p><code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> with <code class="docutils literal notranslate"><span class="pre">C</span></code> in {1, 3} and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> broadcasts
-to it. Both are <code class="docutils literal notranslate"><span class="pre">float32</span></code> in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>. A fully opaque image keeps
-<code class="docutils literal notranslate"><span class="pre">alpha</span></code> as the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
+to it. Both are in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>. A fully opaque image keeps <code class="docutils literal notranslate"><span class="pre">alpha</span></code> as the
+scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> and a uniform one as a float; otherwise alpha is a
+<code class="docutils literal notranslate"><span class="pre">float32</span></code> array kept in the shape given (a row, column or full grid),
+so it stays small. Written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>color</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1|3)</span></code> color channels; None when the pixels are
 still an undecoded <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p></li>
-<li><p><strong>alpha</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Opacity, <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or an array broadcastable to <code class="docutils literal notranslate"><span class="pre">color</span></code>. Defaults to 1.0.</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Opacity, a float or a 3-D array broadcastable to <code class="docutils literal notranslate"><span class="pre">color</span></code>. Defaults to 1.0.</p></li>
 <li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI to decode lazily when <cite>color</cite> is None. Defaults to None.</p></li>
 </ul>
 </dd>
@@ -5261,7 +5288,10 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>array</strong> (<em>array-like</em>) – <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> or <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1|2|3|4)</span></code> values, floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or
 <code class="docutils literal notranslate"><span class="pre">uint8</span></code>. Two and four channels carry alpha last.</p></li>
-<li><p><strong>alpha</strong> (<em>array-like</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>. Defaults to None.</p></li>
+<li><p><strong>alpha</strong> (<em>array-like</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha: a scalar, an array of up to two dimensions that
+broadcasts against <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> (a row <code class="docutils literal notranslate"><span class="pre">(W,)</span></code>, a column
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">1)</span></code> or the full grid), or a 3-D array that broadcasts
+against <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>. Kept in the shape given. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -5269,8 +5299,9 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the shape is unsupported, float values leave <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, or
-    alpha is given both in <cite>array</cite> and as <cite>alpha</cite>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the shape is unsupported, <cite>alpha</cite> does not broadcast against
+    the pixels, float values leave <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, or alpha is given both
+    in <cite>array</cite> and as <cite>alpha</cite>.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the array is not numeric.</p></li>
 </ul>
 </dd>
@@ -5278,9 +5309,11 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">px</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">px</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">px</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">px</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">((1, 2, 3), (1, 2, 1))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(1, 5, 1)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5336,14 +5369,18 @@ Defaults to perceptual.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Pixels.alpha">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">alpha</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Pixels.alpha" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else a float or <code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels.</p>
+<p>Arrays are kept in the shape given (a row, column or full grid) with
+a trailing axis, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> broadcasts.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">alpha</span>
 <span class="go">1.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(2, 3, 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">alpha</span>
+<span class="go">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]]))</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 1, 1)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -8425,6 +8462,12 @@ and other SVG attributes in Python spelling.</p></li>
 <span class="go">'&lt;fePointLight x="1" y="2" z="3"/&gt;'</span>
 </pre></div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.model.elements.filters.FePointLight.z_attribute">
+<span class="sig-name descname"><span class="pre">z_attribute</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#svgwriter.model.elements.filters.FePointLight.z_attribute" title="Link to this definition">¶</a></dt>
+<dd><p>True for the light sources whose <code class="docutils literal notranslate"><span class="pre">z=</span></code> is the SVG <code class="docutils literal notranslate"><span class="pre">z</span></code> attribute; elsewhere <code class="docutils literal notranslate"><span class="pre">z=</span></code> sets <a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight.z" title="svgwriter.model.elements.filters.FePointLight.z"><code class="xref py py-attr docutils literal notranslate"><span class="pre">z</span></code></a>.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.filters.FePointLight.z">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">z</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.filters.FePointLight.z" title="Link to this definition">¶</a></dt>
@@ -9681,7 +9724,7 @@ Defaults to False.</p></li>
 </section>
 <section id="animation-presets">
 <h2>Animation presets<a class="headerlink" href="#animation-presets" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">element.animate</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Motion</span></code>; its methods add SMIL children and chain. <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">element.animate</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Motion</span></code>; its methods add SMIL children and chain. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code>
 adds presets of your own as more methods, and <code class="docutils literal notranslate"><span class="pre">Motion.apply</span></code> runs any animation function with typed
 options (see <a class="reference internal" href="paths.html#preset-functions"><span class="std std-ref">Preset functions</span></a>).</p>
 <dl class="py class">
@@ -9697,8 +9740,8 @@ state; default True) and <code class="docutils literal notranslate"><span class=
 (a name such as <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, a bézier 4-tuple, <code class="docutils literal notranslate"><span class="pre">(&quot;steps&quot;,</span> <span class="pre">n)</span></code> or
 a function; see <code class="xref py py-class docutils literal notranslate"><span class="pre">Ease</span></code>). <code class="docutils literal notranslate"><span class="pre">show</span></code> and <code class="docutils literal notranslate"><span class="pre">hide</span></code> act at
 one instant, so they take only the moment. Presets added with
-<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code> are methods too, and so are behaviors
-(<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.behavior</span></code>), which attach to the scene owning the element.</p>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> are methods too, and so are behaviors
+(<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior</span></code>), which attach to the scene owning the element.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – What to animate.</p>
@@ -9770,7 +9813,7 @@ this element.</p></li>
 <span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">function:</span> <span class="pre">~collections.abc.Callable[[~typing.Concatenate[~svgwriter.model.elements._motion.Motion,</span> <span class="pre">~P]],</span> <span class="pre">~svgwriter.model.elements._motion.Motion</span> <span class="pre">|</span> <span class="pre">None],</span> <span class="pre">*args:</span> <span class="pre">~typing.~P,</span> <span class="pre">**kwargs:</span> <span class="pre">~typing.~P</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Motion" title="svgwriter.model.elements._motion.Motion"><span class="pre">Motion</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/_motion.html#Motion.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Motion.apply" title="Link to this definition">¶</a></dt>
 <dd><p>Run an animation function on this element: <code class="docutils literal notranslate"><span class="pre">function(self,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code>.</p>
 <p>Typed with the function’s own parameters, so editors complete and check its options. The
-function need not be registered; <code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code> also makes it
+function need not be registered; <code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> also makes it
 <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -10007,7 +10050,9 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.namespace"><code class="docutils literal notranslate"><span class="pre">Element.namespace</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.category"><code class="docutils literal notranslate"><span class="pre">Element.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.content"><code class="docutils literal notranslate"><span class="pre">Element.content</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Element.z_attribute"><code class="docutils literal notranslate"><span class="pre">Element.z_attribute</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.id"><code class="docutils literal notranslate"><span class="pre">Element.id</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Element.z"><code class="docutils literal notranslate"><span class="pre">Element.z</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.animate"><code class="docutils literal notranslate"><span class="pre">Element.animate</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.interact"><code class="docutils literal notranslate"><span class="pre">Element.interact</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.wireframe"><code class="docutils literal notranslate"><span class="pre">Element.wireframe()</span></code></a></li>
@@ -10047,7 +10092,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.to_string"><code class="docutils literal notranslate"><span class="pre">Element.to_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.update"><code class="docutils literal notranslate"><span class="pre">Element.update()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Element.url"><code class="docutils literal notranslate"><span class="pre">Element.url</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.Element.z"><code class="docutils literal notranslate"><span class="pre">Element.z</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable"><code class="docutils literal notranslate"><span class="pre">Transformable</span></code></a><ul>
@@ -10656,6 +10700,7 @@ rewritten to the matched start shape, which looks the same.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight"><code class="docutils literal notranslate"><span class="pre">FePointLight</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight.z_attribute"><code class="docutils literal notranslate"><span class="pre">FePointLight.z_attribute</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight.z"><code class="docutils literal notranslate"><span class="pre">FePointLight.z</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight.directional"><code class="docutils literal notranslate"><span class="pre">FePointLight.directional</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.filters.FePointLight.light_vector"><code class="docutils literal notranslate"><span class="pre">FePointLight.light_vector()</span></code></a></li>
@@ -10842,7 +10887,7 @@ rewritten to the matched start shape, which looks the same.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

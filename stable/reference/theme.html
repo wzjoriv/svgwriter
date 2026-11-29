@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Themes - svgwriter 2.15.0</title>
+        <title>Themes - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -547,7 +547,8 @@ Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If a role name is invalid or anything cannot be resolved.</p>
+<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If a role name is invalid, anything cannot be resolved, or a role value is unsafe CSS, an
+    invalid color, an unknown property or a non-CSS filter.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -713,8 +714,8 @@ theme extends and the file it was read from, so <code class="xref py py-meth doc
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The variant’s name. Defaults to None, which keeps this name.</p></li>
 <li><p><strong>palette</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Palette sources to replace or add; derived roles follow. Defaults to None.</p></li>
 <li><p><strong>fonts</strong> (<a class="reference internal" href="#svgwriter.model.theme.Fonts" title="svgwriter.model.theme.Fonts"><em>Fonts</em></a><em> or </em><em>mapping</em><em>, </em><em>optional</em>) – A whole <a class="reference internal" href="#svgwriter.model.theme.Fonts" title="svgwriter.model.theme.Fonts"><code class="xref py py-class docutils literal notranslate"><span class="pre">Fonts</span></code></a>, or keywords of <a class="reference internal" href="#svgwriter.model.theme.Fonts.replace" title="svgwriter.model.theme.Fonts.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Fonts.replace()</span></code></a>. Defaults to None.</p></li>
-<li><p><strong>roles</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Role sources; a mapping merges property by property into the existing role, a
-function replaces it. Defaults to None.</p></li>
+<li><p><strong>roles</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Role sources; a mapping merges property by property into the existing role (over what
+a function role returns), a function replaces it. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -862,6 +863,27 @@ with the sheet’s role styles, named <code class="docutils literal notranslate"
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.theme.sheet.themed_properties">
+<span class="sig-name descname"><span class="pre">themed_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.theme.Theme"><span class="pre">Theme</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#themed_properties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.themed_properties" title="Link to this definition">¶</a></dt>
+<dd><p>CSS <em>properties</em> with <code class="docutils literal notranslate"><span class="pre">{palette.name}</span></code> references and <code class="docutils literal notranslate"><span class="pre">=</span></code> expressions resolved against <em>theme</em>.</p>
+<p>Values are checked like a role’s; errors start with <em>where</em>. Properties without references come
+back unchanged.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">themed_properties</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">themed_properties</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">),</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.accent}</span><span class="s2">"</span><span class="p">})</span>
+<span class="go">{'fill': '#fbbf24'}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.theme.sheet.unknown_role_message">
+<span class="sig-name descname"><span class="pre">unknown_role_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#unknown_role_message"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.unknown_role_message" title="Link to this definition">¶</a></dt>
+<dd><p>Why <em>element</em>’s class <em>name</em> has no role in <em>theme</em>, naming the <code class="docutils literal notranslate"><span class="pre">as_role</span></code> call and close roles.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.theme.sheet.used_roles">
 <span class="sig-name descname"><span class="pre">used_roles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#used_roles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.used_roles" title="Link to this definition">¶</a></dt>
 <dd><p>The roles of <em>theme</em> that elements under <em>root</em> carry, in theme order.</p>
@@ -888,7 +910,7 @@ with the sheet’s role styles, named <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-theme-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-theme-20-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -983,6 +1005,8 @@ with the sheet’s role styles, named <code class="docutils literal notranslate"
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.applied"><code class="docutils literal notranslate"><span class="pre">applied()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.role_rules"><code class="docutils literal notranslate"><span class="pre">role_rules()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.sheet_theme"><code class="docutils literal notranslate"><span class="pre">sheet_theme()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.theme.sheet.themed_properties"><code class="docutils literal notranslate"><span class="pre">themed_properties()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.theme.sheet.unknown_role_message"><code class="docutils literal notranslate"><span class="pre">unknown_role_message()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.used_roles"><code class="docutils literal notranslate"><span class="pre">used_roles()</span></code></a></li>
 </ul>
 </li>
@@ -995,7 +1019,7 @@ with the sheet’s role styles, named <code class="docutils literal notranslate"
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

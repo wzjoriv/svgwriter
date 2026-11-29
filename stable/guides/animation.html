@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Animation - svgwriter 2.15.0</title>
+        <title>Animation - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -470,7 +470,7 @@ A shape without a stroke is drawn with its fill color, every contour of a shape 
     <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="sd0ef95-rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
   </rect>
   <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" from="0" to="1" begin="sd0ef95-rect1.mouseover" dur="0.4s" fill="freeze"/>
+    <animate attributeName="opacity" begin="sd0ef95-rect1.mouseover" dur="0.4s" fill="freeze" values="0;1"/>
   </circle>
 </svg>
 </div></figure>
@@ -496,15 +496,15 @@ properties; it is written as a CSS <code class="docutils literal notranslate"><s
 <p>Interactions bundle these under a name: <code class="docutils literal notranslate"><span class="pre">el.interact.button()</span></code> dims an element under the pointer and
 flashes it when pressed, and <code class="docutils literal notranslate"><span class="pre">el.interact.highlight(color=...)</span></code> outlines it on hover (<code class="docutils literal notranslate"><span class="pre">el.interact(&quot;button&quot;)</span></code>
 takes the name as data). Register your own
-with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interaction</span></code>; <code class="docutils literal notranslate"><span class="pre">on()</span></code> also accepts any SVG 1.1 event name (<code class="docutils literal notranslate"><span class="pre">&quot;mousemove&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;activate&quot;</span></code>, …):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interaction</span>
+with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>; <code class="docutils literal notranslate"><span class="pre">on()</span></code> also accepts any SVG 1.1 event name (<code class="docutils literal notranslate"><span class="pre">&quot;mousemove&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;activate&quot;</span></code>, …):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nudge</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
     <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">distance</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
 
 
 <span class="n">tile</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"slateblue"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">nudge</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"nudge"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"nudge"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -516,7 +516,7 @@ with <code class="docutils literal notranslate"><span class="pre">&#64;svg.prese
     <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="se77997-rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
   </rect>
   <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" from="0" to="1" begin="se77997-rect1.mouseover" dur="0.4s" fill="freeze"/>
+    <animate attributeName="opacity" begin="se77997-rect1.mouseover" dur="0.4s" fill="freeze" values="0;1"/>
   </circle>
   <rect id="se77997-rect2" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
     <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="se77997-rect2.click" dur="0.15s" fill="freeze" type="translate"/>
@@ -526,10 +526,10 @@ with <code class="docutils literal notranslate"><span class="pre">&#64;svg.prese
 </section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
-<p>A reusable animation is a typed function decorated with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code>. Its first positional
+<p>A reusable animation is a typed function decorated with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code>. Its first positional
 parameter is the element’s <code class="docutils literal notranslate"><span class="pre">Motion</span></code> (what <code class="docutils literal notranslate"><span class="pre">el.animate</span></code> returns), every option is keyword-only with a
 default, and it returns the motion so calls chain:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">animation</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bob</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">ease</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Rise by *height* and come back down."""</span>
@@ -546,8 +546,8 @@ default, and it returns the motion so calls chain:</p>
 <span class="n">row</span> <span class="o">+=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
 <span class="n">row</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">stagger</span><span class="p">(</span><span class="s2">"bob"</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">stage</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>       <span class="c1"># the dot at the top of its bob, the row part-way through its stagger</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"bob"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"bob"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -557,10 +557,10 @@ default, and it returns the motion so calls chain:</p>
 </figure>
 <p>The shape is checked when the function is decorated, so a mistake fails at once with a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>
 showing the expected signature. Returning None is accepted too; <code class="docutils literal notranslate"><span class="pre">apply</span></code> returns the motion either way.
-<code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.animation(name=&quot;hop&quot;)</span></code> registers under another name. A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation(name=&quot;hop&quot;)</span></code> registers under another name. A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming
 the function that owns it, built-in presets included; <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose (a
 replacement can still call the original as <code class="docutils literal notranslate"><span class="pre">svg.Motion.spin(motion,</span> <span class="pre">...)</span></code>), and unregistering the
-replacement brings the built-in back. <code class="docutils literal notranslate"><span class="pre">svg.preset.animation.list()</span></code> lists the built-in presets and
+replacement brings the built-in back. <code class="docutils literal notranslate"><span class="pre">svg.registry.animation.list()</span></code> lists the built-in presets and
 yours, and an unknown name in <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code> raises <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> suggesting the closest ones.
 <code class="docutils literal notranslate"><span class="pre">el.animate(&quot;spin&quot;,</span> <span class="pre">2)</span></code> runs a preset whose name is data; <code class="docutils literal notranslate"><span class="pre">el.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">el.path_effect</span></code> and <code class="docutils literal notranslate"><span class="pre">el.interact</span></code>
 answer both forms the same way.
@@ -683,7 +683,7 @@ started where the points have least distance to travel, so the in-between shapes
 <p>Attribute values inside elements that cannot blend (keywords such as <code class="docutils literal notranslate"><span class="pre">none</span></code>, font names, lists of different
 lengths) switch halfway, as SMIL does. Called directly on two values it cannot blend, <code class="docutils literal notranslate"><span class="pre">interpolate</span></code> raises
 <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
-<p>Each kind of value blends with an interpolator from <code class="docutils literal notranslate"><span class="pre">svg.preset.interpolator</span></code>, a registry like the other
+<p>Each kind of value blends with an interpolator from <code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code>, a registry like the other
 presets: <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">array</span></code>, <code class="docutils literal notranslate"><span class="pre">batch</span></code>, <code class="docutils literal notranslate"><span class="pre">element</span></code>, <code class="docutils literal notranslate"><span class="pre">sequence</span></code> and <code class="docutils literal notranslate"><span class="pre">color</span></code>, tried in that order.
 Register <code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a type or predicate (<code class="docutils literal notranslate"><span class="pre">kind=</span></code>), for an attribute (<code class="docutils literal notranslate"><span class="pre">attribute=</span></code>), or both;
 yours are tried first, and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> under a built-in’s name changes how that kind blends. Attribute
@@ -692,12 +692,12 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
     <span class="k">pass</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">Weight</span><span class="p">)</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">Weight</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">weight</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Weight</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Weight</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Weight</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">Weight</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">))</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"stroke_width"</span><span class="p">)</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"stroke_width"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">whole_widths</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
 
@@ -709,8 +709,8 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 <span class="n">steps</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>                            <span class="c1"># widths 1 to 12 in whole steps</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">):</span>
     <span class="n">steps</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">thin</span><span class="p">,</span> <span class="n">thick</span><span class="p">,</span> <span class="n">i</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"whole_widths"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"whole_widths"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -798,7 +798,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

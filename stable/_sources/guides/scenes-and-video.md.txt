@@ -107,14 +107,14 @@ plays its SMIL. See `examples/16_scenes/scenes.py`.
 ## Behaviours
 
 A behaviour is Python motion you can reuse: a function of the element and the time in seconds that a
-scene runs before every frame. Decorate it with `@svg.preset.behavior`; the element and the time come
+scene runs before every frame. Decorate it with `@svg.registry.behavior`; the element and the time come
 first, and every option is keyword-only with a default (checked when the function is decorated, as for
 animation presets):
 
 ```python
 import math
 
-@svg.preset.behavior
+@svg.registry.behavior
 def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     """Rock about the anchor by up to *angle* degrees."""
     element.matrix = element.home.matrix
@@ -133,8 +133,8 @@ class Garden(svg.Scene):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
-still = garden.render(0.5)
-svg.preset.behavior.unregister("sway")
+motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's colour
+svg.registry.behavior.unregister("sway")
 ```
 
 `self.attach(element, function, **options)` is typed with the function's own options, so editors
@@ -146,8 +146,8 @@ the order they were attached, all before `update(seconds)`, so `update` sees the
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
 built-in behaviours `wiggle`, `hover` and `breathe` (in `svg.video.behaviors`) work this way, about the
-element's anchor. `@svg.preset.behavior(name=..., replace=True)`, `svg.preset.behavior.list()`,
-`svg.preset.behavior.get` and `svg.preset.behavior.unregister` follow the same rules as animation presets, and behaviours
+element's anchor. `@svg.registry.behavior(name=..., replace=True)`, `svg.registry.behavior.list()`,
+`svg.registry.behavior.get` and `svg.registry.behavior.unregister` follow the same rules as animation presets, and behaviours
 and animation presets share one set of names, since both are reached through `element.animate`.
 
 ## Baking Python animation into SMIL

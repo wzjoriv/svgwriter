@@ -6,7 +6,7 @@
       <stop offset="1" stop-color="tomato"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="160" height="60" rx="12" fill="url(#s98e332-linearGradient1)"/>
+  <rect x="0" y="0" width="160" height="60" rx="12" fill="url(#s98e332-linearGradient1) #ff9d24"/>
   <text x="88" y="36" font-size="18" text-anchor="middle">svg<tspan fill="navy">writer</tspan></text>
-  <polygon points="0,-10 2.9389,-4.0451 9.5106,-3.0902 4.7553,1.5451 5.8779,8.0902 0,5 -5.8779,8.0902 -4.7553,1.5451 -9.5106,-3.0902 -2.9389,-4.0451" style="fill:navy" class="s98e332-role-shape" transform="translate(30 30.9549) rotate(15 0 -0.9549)"/>
+  <polygon points="0,-10 2.9389,-4.0451 9.5106,-3.0902 4.7553,1.5451 5.8779,8.0902 0,5 -5.8779,8.0902 -4.7553,1.5451 -9.5106,-3.0902 -2.9389,-4.0451" style="fill:navy" class="s98e332-role-shape" transform="translate(30 30.9549) rotate(15 0 -0.9549)" fill="navy" stroke="none"/>
 </svg>

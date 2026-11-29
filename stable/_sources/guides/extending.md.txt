@@ -6,29 +6,32 @@ Everything svgwriter finds by name lives in a registry, and every registry works
 | --- | --- |
 | `@registry.register`, `@registry.register(name=..., replace=True)`, `registry.register(item)` | adds an entry, under its own name unless `name=` is given |
 | `registry.list()` | every name, built-in ones first |
-| `registry.get(name)` | the entry; an unknown name raises `svg.errors.UnknownNameError` suggesting the closest names |
+| `registry.get(name)` | the entry; an unknown name raises `svg.errors.UnknownNameError` suggesting the closest names and what adds one |
 | `registry.unregister(name)` | removes an entry you added; a built-in you replaced comes back |
 
 A taken name raises `ValueError` naming the function or module that owns it, built-ins included;
-`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is both a `KeyError` and a `ValueError`.
+`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError`, a `ValueError` and an
+`AttributeError`, and every lookup raises it with one message, whether by call or attribute:
+`el.effect.neonn` and `el.effect("neonn")` both say
+`unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)`.
 
 | Registry | Entries | Entry-point group |
 | --- | --- | --- |
-| `svg.preset.animation` | `f(motion, *, option=default) -> Motion`, reached as `el.animate.<name>` | `svgwriter.animation` |
-| `svg.preset.behavior` | `f(element, seconds, *, option=default)`, run by a scene before every frame | `svgwriter.behavior` |
-| `svg.preset.shape` | functions returning an element (`svgwriter shapes`) | `svgwriter.shape` |
-| `svg.preset.size` | page sizes for `Document(size=...)` | `svgwriter.size` |
-| `svg.preset.pattern`, `filter`, `gradient`, `marker` | functions returning that definition, joining `svg.patterns` and the others | `svgwriter.pattern`, ... |
-| `svg.preset.effect` | `f(element, *, option=default)` styling any element (`el.effect.<name>()`, `el.effect(name)`) | `svgwriter.effect` |
-| `svg.preset.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
-| `svg.preset.font` | font families from files, folders or bytes (`svg.preset.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
+| `svg.registry.animation` | `f(motion, *, option=default) -> Motion`, reached as `el.animate.<name>` | `svgwriter.animation` |
+| `svg.registry.behavior` | `f(element, seconds, *, option=default)`, run by a scene before every frame | `svgwriter.behavior` |
+| `svg.registry.shape` | functions returning an element (`svgwriter shapes`) | `svgwriter.shape` |
+| `svg.registry.size` | page sizes for `Document(size=...)` | `svgwriter.size` |
+| `svg.registry.pattern`, `filter`, `gradient`, `marker` | functions returning that definition, joining `svg.patterns` and the others | `svgwriter.pattern`, ... |
+| `svg.registry.effect` | `f(element, *, option=default)` styling any element (`el.effect.<name>()`, `el.effect(name)`) | `svgwriter.effect` |
+| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
+| `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
 | `svg.themes` | `svg.Theme` instances | `svgwriter.theme` |
 | `svg.formats` | `svg.Format` subclasses (one instance each) | `svgwriter.format` |
 | `svg.renderers` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter.renderer` |
 | `svg.project.presets` | `svg.project.Preset` starter folders (`svgwriter new --preset`) | `svgwriter.project_preset` |
 | `svgwriter` command line | click commands | `svgwriter.command` |
 
-`svg.preset.KINDS` maps each preset kind to its registry.
+`svg.registry.KINDS` maps each preset kind to its registry.
 
 Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
 
@@ -38,32 +41,32 @@ Type your entries with `svg.types`, which names every input form the API accepts
 import svgwriter as svg
 
 
-@svg.preset.animation
+@svg.registry.animation
 def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1) -> svg.Motion:
     return motion.move_by(0, -height, dur / 2).move_by(0, height, dur / 2, begin=dur / 2)
 
 
-@svg.preset.behavior
+@svg.registry.behavior
 def drift(element: svg.Element, seconds: float, *, speed: float = 20) -> None:
     element.matrix = element.home.matrix
     element.translate(speed * seconds, 0)
 
 
-@svg.preset.shape(name="badge")
+@svg.registry.shape(name="badge")
 def round_badge(cx: float, cy: float, r: float, **kwargs) -> svg.Circle:
     return svg.Circle(cx, cy, r, **kwargs)
 
 
-svg.preset.size("poster-50x70", "50cm", "70cm")
+svg.registry.size("poster-50x70", "50cm", "70cm")
 
 
-@svg.preset.pattern
+@svg.registry.pattern
 def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
-@svg.preset.effect
+@svg.registry.effect
 def ember(element: svg.Element, *, color: str = "#f97316") -> None:
     element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
     element.filter = svg.filters.glow(3, color=color)
@@ -71,12 +74,12 @@ def ember(element: svg.Element, *, color: str = "#f97316") -> None:
 
 print(svg.Document(size="poster-50x70").root.get("width"))   # the size preset, by name
 doc = svg.Document(100, 60)
-doc.add(svg.preset.shape.get("badge")(30, 30, 25, fill=svg.patterns.bricks())).effect("ember")
+doc.add(svg.registry.shape.get("badge")(30, 30, 25, fill=svg.patterns.bricks())).effect("ember")
 doc[0].animate.bob(height=2)
-print(svg.preset.effect.list())
+print(svg.registry.effect.list())
 
 
-@svg.preset.interpolator(attribute="opacity")
+@svg.registry.interpolator(attribute="opacity")
 def stepped_opacity(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t, 1)
 
@@ -84,12 +87,12 @@ def stepped_opacity(a: float, b: float, t: float) -> float:
 faint, solid = svg.circle(10, 10, 5, opacity=0.1), svg.circle(10, 10, 5, opacity=0.9)
 print(svg.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepped_opacity
 
-[brand] = svg.preset.font(svg.Typeface("serif").faces[0].data, name="Brand Serif")
+[brand] = svg.registry.font(svg.Typeface("serif").faces[0].data, name="Brand Serif")
 doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
 
 for kind, name in [("font", "Brand Serif"), ("animation", "bob"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
                    ("pattern", "bricks"), ("effect", "ember"), ("interpolator", "stepped_opacity")]:
-    svg.preset.KINDS[kind].unregister(name)            # tests and notebooks can clean up
+    svg.registry.KINDS[kind].unregister(name)            # tests and notebooks can clean up
 ```
 
 ## Themes

@@ -4,5 +4,5 @@
       <rect x="0" y="0" width="1" height="5" fill="slategray"/>
     </pattern>
   </defs>
-  <rect x="0" y="0" width="60" height="40" fill="url(#s83b582-pattern1)"/>
+  <rect x="0" y="0" width="60" height="40" fill="url(#s83b582-pattern1) slategray"/>
 </svg>

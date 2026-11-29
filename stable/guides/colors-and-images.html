@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Colors and images - svgwriter 2.15.0</title>
+        <title>Colors and images - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -460,8 +460,9 @@ before <code class="docutils literal notranslate"><span class="pre">icc-color</s
 <section id="images-are-numpy-arrays">
 <h2>Images are numpy arrays<a class="headerlink" href="#images-are-numpy-arrays" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.Image(array)</span></code> embeds pixels. They are stored as <code class="docutils literal notranslate"><span class="pre">color</span></code>, a float32 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">3)</span></code> array (or
-<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> for grayscale) in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, which is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when the image is opaque or
-an <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> array, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always broadcasts.</p>
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> for grayscale) in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, which is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when the image is opaque,
+a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
+shape given (a row, column or full grid) with a trailing axis, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always broadcasts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">]</span> <span class="o">/</span> <span class="mi">63</span>
@@ -474,6 +475,23 @@ an <code class="docutils literal notranslate"><span class="pre">(H,</span> <span
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-colors-and-images-7-0.svg" />
+</figure>
+<p>Alpha is any shape that broadcasts against the pixel grid: a row <code class="docutils literal notranslate"><span class="pre">(W,)</span></code> fades left to right, a column
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">1)</span></code> fades top to bottom, and only that row or column is stored:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"behind"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">58</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">color</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.46</span><span class="p">,</span> <span class="mf">0.43</span><span class="p">)</span>
+<span class="n">across</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">80</span><span class="p">)))</span>      <span class="c1"># row (W,)</span>
+<span class="n">down</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]))</span>  <span class="c1"># column (H, 1)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">across</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">down</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1, 80, 1) (60, 1, 1)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-8-0.svg" />
 </figure>
 <p>uint8 arrays are divided by 255. <code class="docutils literal notranslate"><span class="pre">Image.open(&quot;photo.jpg&quot;)</span></code> decodes a file; <code class="docutils literal notranslate"><span class="pre">Image(&quot;photo.jpg&quot;,</span> <span class="pre">...)</span></code>
 links to it instead (linked local files are drawn when rendering). Images are written as PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URIs.</p>
@@ -494,9 +512,9 @@ element was.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-8-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-8-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-9-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-9-2.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">expand_pattern()</span></code> is for targets without pattern support (plotters, cutters, some editors);
@@ -522,7 +540,7 @@ keeps whatever is not shared. <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-10-0.svg" />
 </figure>
 <p>Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
 on the other side is first drawn onto the pixels’ own grid (one user unit per pixel, origin at the
@@ -611,7 +629,7 @@ composites onto a whole image.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Units and angles - svgwriter 2.15.0</title>
+        <title>Units and angles - svgwriter 2.16.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.15.0</span>
+  <span class="sidebar-versions-label">2.16.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -369,6 +369,24 @@ browsers scale the millimetres a second time). Lengths set on an element before 
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare
 by physical size, and a user-unit length equals the plain number: <code class="docutils literal notranslate"><span class="pre">svg.Length(5)</span> <span class="pre">==</span> <span class="pre">5</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svg.inch(1)</span> <span class="pre">==</span> <span class="pre">svg.mm(25.4)</span></code>.</p>
+<section id="units-in-transforms-and-motion">
+<h2>Units in transforms and motion<a class="headerlink" href="#units-in-transforms-and-motion" title="Link to this heading">¶</a></h2>
+<p>Moves follow the same rule. <code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">align</span></code> offsets, <code class="docutils literal notranslate"><span class="pre">position</span></code> and the edge setters
+(<code class="docutils literal notranslate"><span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">top</span></code>, …), <code class="docutils literal notranslate"><span class="pre">rotate</span></code>/<code class="docutils literal notranslate"><span class="pre">scale</span></code>/<code class="docutils literal notranslate"><span class="pre">skew</span></code> pivots given as points, and the motion presets
+(<code class="docutils literal notranslate"><span class="pre">move_by</span></code>, <code class="docutils literal notranslate"><span class="pre">move_to</span></code>, <code class="docutils literal notranslate"><span class="pre">slide_in</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">bounce</span></code> and pivots of <code class="docutils literal notranslate"><span class="pre">animate.rotate</span></code> or
+<code class="docutils literal notranslate"><span class="pre">animate.scale</span></code>) take lengths, which count in the page’s unit: on a millimetre page <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code> moves
+5 mm. A move made before the element joins the page is rescaled when it is added. A bare
+<code class="docutils literal notranslate"><span class="pre">svg.Matrix.translate(svg.mm(5))</span></code> knows no page and converts as in SVG (96 user units per inch).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># not on the page yet</span>
+<span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span>                                <span class="c1"># translate(5): five millimetres</span>
+<span class="n">page</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">slide_in</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-units-1-0.svg" />
+</figure>
 <p>The everyday units are on <code class="docutils literal notranslate"><span class="pre">svg</span></code> itself: <code class="docutils literal notranslate"><span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">inch</span></code>, <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">percent</span></code>, <code class="docutils literal notranslate"><span class="pre">deg</span></code>, <code class="docutils literal notranslate"><span class="pre">rad</span></code> and
 <code class="docutils literal notranslate"><span class="pre">turn</span></code>. Every unit, the rarer ones included, is in <code class="docutils literal notranslate"><span class="pre">svg.units</span></code>: <code class="docutils literal notranslate"><span class="pre">pc</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> (quarter millimetres, written <code class="docutils literal notranslate"><span class="pre">Q</span></code>),
 <code class="docutils literal notranslate"><span class="pre">ex</span></code>, <code class="docutils literal notranslate"><span class="pre">grad</span></code>, and units SVG has no suffix for, written in the nearest SVG unit: <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">km</span></code>, <code class="docutils literal notranslate"><span class="pre">um</span></code>
@@ -388,6 +406,7 @@ short suffix.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span></code> only combine with themselves, because converting them needs a font size or a
 reference length. <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> on raster exports sets pixels per inch (96 is <code class="docutils literal notranslate"><span class="pre">scale=1</span></code>).</p>
+</section>
 <section id="calculating-with-units">
 <h2>Calculating with units<a class="headerlink" href="#calculating-with-units" title="Link to this heading">¶</a></h2>
 <p>Multiplying and dividing lengths and angles works like a maths problem: the dimensions travel with the
@@ -408,7 +427,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-4-0.svg" />
 </figure>
 <p>Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;
 <code class="docutils literal notranslate"><span class="pre">ccw=True</span></code> asks for the counter-clockwise way round:</p>
@@ -478,6 +497,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Units and angles</a><ul>
+<li><a class="reference internal" href="#units-in-transforms-and-motion">Units in transforms and motion</a></li>
 <li><a class="reference internal" href="#calculating-with-units">Calculating with units</a></li>
 </ul>
 </li>
@@ -490,7 +510,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=734421b7"></script>
+</div><script src="../_static/documentation_options.js?v=de14517b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
