@@ -344,3 +344,27 @@ def test_effects_grow_frames_unless_measured_by_geometry():
     visual, geometry = key("visual"), key("geometry")
     assert visual.bbox.height > geometry.bbox.height
     assert geometry.visual_bbox == geometry.bbox
+
+
+@pytest.mark.parametrize(("size", "spacing"), [({}, 40), ({"background": "box"}, 22), ({"width": 20}, 22),
+                                               ({"width": 20, "height": 20}, 22)])
+def test_backgrounded_or_fixed_frames_keep_their_size_in_a_parent(size, spacing):
+    def cap():
+        face = svg.rect(0, 0, 20, 20)
+        face.filter = svg.filters.glow(radius=3)
+        return svg.VStack(face, measure="geometry", **size)
+
+    a, b = cap(), cap()
+    row = svg.HStack(a, b, gap=2)
+    assert b.bbox.x == pytest.approx(spacing)
+    assert a.visual_bbox.width == pytest.approx(32)  # the glow still paints, and is still reported
+    held_height = "background" in size or "height" in size
+    assert row.bbox.height == pytest.approx(20 if held_height else 32)
+
+
+def test_a_glowing_backgrounded_frame_still_fits_the_canvas():
+    doc = svg.Document()
+    face = svg.rect(0, 0, 20, 20)
+    face.filter = svg.filters.glow(radius=3)
+    doc.add(svg.VStack(face, measure="geometry", background="box"))
+    assert doc.content_bbox().width == pytest.approx(32)

@@ -247,11 +247,16 @@ tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometr
 
 ### Effects and layout size
 
-Because effects take room, an effect on a child grows the group around it. A glow on a key's legend
-makes the key taller and wider by the glow's reach, even though the glow is meant to spill over the
-keycap, and a grid of such keys grows with them. Set `measure="geometry"` on the group that should keep
-its size (here the key): it then lays out its children by their geometry, and the effect paints over the
-padding instead of pushing it out.
+Because effects take room, an effect on a child grows the group around it: a glow on a key's legend makes
+the key taller and wider by the glow's reach. Two rules keep sized things at their size:
+
+- A group with a `background`, or a fixed `width` or `height` (on that axis), counts as its own box in its
+  parent. Its children's glows and shadows paint outside it without moving its neighbours, so a row of
+  keycaps stays evenly spaced however much the legends glow.
+- Inside a group, `measure="geometry"` lays the children out by their geometry, so the effect paints over
+  the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.
+
+A content-sized group without a background still grows by its children's effects, as before.
 
 ```python
 import svgwriter as svg
@@ -263,6 +268,14 @@ def key(label, measure="visual"):
 
 print(round(key("A").bbox.height, 1))                       # 37.4: grown by the glow
 print(round(key("A", measure="geometry").bbox.height, 1))   # 25.4: the text and padding only
+
+def cap(**size):
+    face = svg.rect(0, 0, 20, 20, fill="white")
+    face.filter = svg.filters.glow(radius=3)
+    return svg.VStack(face, measure="geometry", **size)
+
+print(svg.HStack(cap(), cap(), gap=2).bbox.width)                   # 66: room for both glows
+print(svg.HStack(cap(width=20), cap(width=20), gap=2).bbox.width)   # 42: the glows paint over the gap
 ```
 
 ## Layout order and drawing order

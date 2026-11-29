@@ -805,10 +805,23 @@ class Frame(Group):
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """
         with self._held():
-            return self._painted_box()
+            return self._painted_box((False, False))
 
-    def _painted_box(self) -> BBox | None:
-        if not self._clip and not self._line_boxes and not any(
+    def _layout_box(self) -> BBox | None:
+        """The box a parent layout gives this frame: :attr:`visual_bbox`, held to the frame's own
+        box on the axes its background or fixed size bounds, so children's effects paint outside."""
+        with self._held():
+            return self._painted_box(self._held_axes())
+
+    def _held_axes(self) -> tuple[bool, bool]:
+        """Axes on which the frame's own box (with its background's painting) bounds it in a parent layout:
+        both with a background, else the fixed sides."""
+        if self.background is not None:
+            return True, True
+        return self._width is not None, self._height is not None
+
+    def _painted_box(self, held: tuple[bool, bool]) -> BBox | None:
+        if not any(held) and not self._clip and not self._line_boxes and not any(
                 isinstance(child, Element) and pin_point(child) is not None for child in self.children):
             return super().visual_bbox
         from ..._internal._visual import filter_box
@@ -823,6 +836,16 @@ class Frame(Group):
                 part = getattr(child, "visual_bbox", None)
                 if part is not None:
                     painted = painted.union(part)
+            if any(held):
+                own = geometry
+                background = self.background
+                drawn = getattr(background, "visual_bbox", None) if background is not None else None
+                if drawn is not None:
+                    own = own.union(drawn)    # the background's own stroke and effects still count
+                if held[0]:
+                    painted = BBox(own.x, painted.y, own.width, painted.height)
+                if held[1]:
+                    painted = BBox(painted.x, own.y, painted.width, own.height)
         box = filter_box(self, geometry, painted)
         if box is None:
             return None
