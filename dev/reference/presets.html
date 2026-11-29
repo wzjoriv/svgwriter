@@ -649,8 +649,8 @@ color); None draws them black.</p></li>
 <p id="module-svgwriter.library.gradients">Ready-made gradients, used as paints: <code class="docutils literal notranslate"><span class="pre">fill=svg.gradients.sunset()</span></code>.</p>
 <p>Blends between distant colors are sampled in OKLCH, so they stay vivid where a plain sRGB blend turns
 grey. Gradients are in bounding-box units, so one paint stretches to any shape; <code class="docutils literal notranslate"><span class="pre">mesh</span></code> is a pattern of
-layered radial blends. Colors left to the theme come from <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code>
-when the gradient is built. Gradients registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.gradient</span></code> answer here too.</p>
+layered radial blends. Colors left to the theme follow the theme of the document that writes the gradient.
+Gradients registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.gradient</span></code> answer here too.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
@@ -832,8 +832,9 @@ the current theme’s primary, secondary, accent and surface colors.</p></li>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>Stop colors are numbers, so theme defaults come from <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code>
-when the gradient is built: build it inside <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">svg.themes.get(&quot;dark&quot;):</span></code> for the dark palette.</p>
+<p>Colors left to the theme are taken from <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code> when the gradient
+is built, and rebuilt from the document’s theme when a document with another palette writes it, so the
+same gradient is dark in a dark document and follows <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> when it changes.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">paint</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">theme</span><span class="p">(</span><span class="s2">"navy"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
@@ -1133,8 +1134,8 @@ palette’s translucent shadow color).</p></li>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>The colors are numbers in a color matrix, so theme defaults come from
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code> when the filter is built.</p>
+<p>Colors left to the theme are taken from <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code> when the filter
+is built, and rebuilt from the document’s theme when a document with another palette writes it.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">duotone</span><span class="p">(</span><span class="s2">"black"</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"values"</span><span class="p">))</span>

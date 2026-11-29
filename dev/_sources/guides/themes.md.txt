@@ -116,6 +116,133 @@ Role names may have number segments (`heading.1`); the CSS class is `role-headin
 [Markdown and Word readers](export.md) mark headings, paragraphs, quotes, lists and links with these
 roles, so an imported document restyles with `doc.theme = ...`.
 
+## Role effects
+
+A role can name an `effect`: any registered [effect](presets.md#effects), and so any filter preset. Every element
+of the role gets it when the document is written, so switching `doc.theme` switches the effect too. Options follow
+the name, and may be references (`"{palette.primary}"`) that resolve against the theme:
+
+```python
+import svgwriter as svg
+
+soft = svg.themes.get("light").replace(roles={
+    "card": {"fill": "{palette.surface}", "stroke": "{palette.border}", "rx": "8",
+             "effect": {"name": "drop_shadow", "dx": 0, "dy": 3, "blur": 4}},
+})
+doc = svg.Document(260, 110, theme=soft)
+doc.rect(0, 0, 260, 110).as_role("background")
+for x in (20, 140):
+    doc.rect(x, 20, 100, 64).as_role("card")
+```
+
+A filter effect is built once per role and shared by its elements; its shadow colour comes from the
+`filter.shadow` role, so it follows the palette. Other effects (`neon`, `glass`, ...) style each element as
+`el.effect.<name>(...)` would, sized to it. An element's own `filter` wins over a role's filter effect. Like any
+filter, a role effect becomes a picture or is dropped in PowerPoint, Word and PDF (see
+[pictures where an effect has no shape](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)). `"effect": "none"` removes an effect in a variant; a role sets either `filter`
+or `effect`, not both.
+
+In a theme file, an effect is a name or an inline table:
+
+```toml
+[roles.card]
+fill = "{palette.surface}"
+effect = {name = "drop_shadow", dy = 3, blur = 4}
+
+[roles.badge]
+effect = "glow"
+```
+
+## Gradient and pattern roles
+
+A role's `fill` or `stroke` may be a gradient or pattern instead of a color: a preset named with its options
+(`{"gradient": "theme", "angle": 90}`, `{"pattern": "dots"}`) or, in Python, a paint element. The role's rule
+reads `fill:url(#role-card-fill)`, and the paint is built from the document's theme into `<defs>` each time the
+document is written:
+
+```python
+import svgwriter as svg
+
+banner = svg.themes.get("dark").replace(roles={
+    "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
+    "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
+})
+doc = svg.Document(260, 120, theme=banner)
+doc.rect(0, 0, 260, 120).as_role("background")
+doc.rect(16, 16, 110, 88).as_role("banner")
+doc.rect(140, 16, 104, 88).as_role("panel")
+```
+
+```toml
+[roles.banner]
+fill = {gradient = "theme", angle = 90}
+```
+
+Presets that leave colors to the theme work the same way outside roles: `svg.gradients.theme()`,
+`svg.gradients.blend()`, `svg.gradients.mesh()`, `svg.filters.duotone()` and effects such as `neon`, `glass` or
+`embossed` remember that they read the theme, and a document with another palette rebuilds them from its own
+when it is written. A gradient made outside any `with theme:` block is dark in a dark document:
+
+```python
+import svgwriter as svg
+
+paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
+doc = svg.Document(200, 80, theme="dark")
+doc.rect(0, 0, 200, 80).as_role("background")
+doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
+```
+
+## Role states
+
+A role named `<role>.hover`, `<role>.active` or `<role>.focus` styles the elements of `<role>` in that state, as a
+`.role-<role>:hover` rule (`:active`, `:focus`). Elements keep `as_role("button")`; the state rules come with it.
+Viewers that are not interactive (images, PDF, video, office formats) show the resting state.
+
+```python
+import svgwriter as svg
+
+ui = svg.themes.get("light").replace(roles={
+    "button": {"fill": "{palette.primary}", "rx": "6"},
+    "button.hover": {"fill": "=lighten({palette.primary}, 0.1)"},
+    "button.active": {"fill": "=darken({palette.primary}, 0.1)"},
+})
+doc = svg.Document(200, 70, theme=ui)
+doc.rect(20, 15, 160, 40).as_role("button")
+doc.text("Hover me", x=100, y=40, text_anchor="middle").as_role("label")
+```
+
+```toml
+[roles.button.hover]
+fill = "=lighten({palette.primary}, 0.1)"
+```
+
+A state needs its role in the theme and cannot add an effect. `el.interact.hover(fill="{palette.accent}")`
+also resolves references against the document theme.
+
+## Motion
+
+The `[motion]` table sets what `element.animate` presets use when the caller gives no `dur` or `ease`: `duration`
+(seconds, default 1), `easing` (`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `step-start`,
+`step-end`; default `linear`) and `stagger`, the step of `animate.stagger(...)` (seconds, default 0.2). The theme
+is the element's document theme, else a `with theme:` block's; values a preset is given win.
+
+```python
+import svgwriter as svg
+
+snappy = svg.themes.get("light").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.1})
+doc = svg.Document(200, 60, theme=snappy)
+row = doc.group(*(svg.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
+row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
+print(snappy.motion["duration"], row.children[1].children[0].get("begin"))
+```
+
+```toml
+[motion]
+duration = 0.4
+easing = "ease-out"
+stagger = 0.1
+```
+
 ## Built-in themes
 
 | Theme | Character |
@@ -286,8 +413,13 @@ Role values are checked once they resolve, so theme files are safe to take from 
   first. `fill = "#ff"` fails with the role and property: `roles.box.fill: '#ff' is not a color`.
 - Property names must be presentation properties (or `rx`, `ry`, `r`); a typo suggests the closest one,
   `roles.box.fil: unknown property 'fil'; did you mean 'fill' or 'filter'?`.
-- `filter` takes CSS filter functions (`blur(2px)`, `drop-shadow(...)`) or `url(#id)`; role effects and
-  motion (`transition`, `animation`) are coming as dedicated keys and are rejected for now.
+- `filter` takes CSS filter functions (`blur(2px)`, `drop-shadow(...)`) or `url(#id)`; filter presets go in
+  the [`effect`](#role-effects) key. CSS motion (`transition`, `animation`) is rejected: animate with
+  `element.animate` presets, whose defaults come from [`[motion]`](#motion), and style states with
+  [state roles](#role-states).
+- Effect, gradient and pattern names and their options are checked when the theme is made, with the closest
+  names suggested: `roles.card.effect: unknown effect 'drop_shadw'; did you mean 'drop_shadow'?`,
+  `effect 'drop_shadow' has no option 'blurr'; did you mean 'blur'?`.
 - Unknown names suggest close ones: `theme.style("boxx")`, `extends = "drak"` and `el.as_role("boxx")`.
   `as_role` checks as soon as the theme is known (the element's document, or a `with theme:` block), else
   when the document is written, where the error names the element.
@@ -337,6 +469,10 @@ fill = "{palette.primary}"
 [roles."arrow.head"]
 fill = "{palette.accent}"
 ```
+
+A file may also hold a [`[motion]`](#motion) table, and roles may give `effect`, `fill` and `stroke` as inline
+tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python element
+cannot be saved).
 
 Values are text (colors, CSS, references or `=` expressions), numbers, or color arrays: `[r, g, b]` or
 `[r, g, b, a]`, either all floats from 0 to 1 or all integers from 0 to 255 (a mix is an error). Font

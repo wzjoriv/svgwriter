@@ -638,11 +638,16 @@
 
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">item</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">remember_definition</span><span class="p">,</span> <span class="n">theme_probe</span>
+
+            <span class="k">with</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">item</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="n">expected</span> <span class="o">=</span> <span class="n">types</span><span class="p">()</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
                 <span class="n">names</span> <span class="o">=</span> <span class="s2">" or "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">expected</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> returned </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">themed</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">remember_definition</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">result</span>
 
         <span class="k">return</span> <span class="n">wrapper</span></div>
@@ -665,6 +670,10 @@
 <span class="sd">    Every filter preset (built in, from a plugin or registered later) is also an effect of the same name that</span>
 <span class="sd">    sets it as the element's filter: ``el.effect.glow(4)`` is ``el.filter = svg.filters.glow(4)``. Filters are</span>
 <span class="sd">    looked up when asked for, not copied, and an effect registered under a filter's name wins.</span>
+
+<span class="sd">    A preset that reads :meth:`Theme.current &lt;svgwriter.Theme.current&gt;` while it builds (a color left to the</span>
+<span class="sd">    theme) is rebuilt from the document's theme whenever a document with another palette writes it; values</span>
+<span class="sd">    changed on the element afterwards are kept.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -700,6 +709,16 @@
         <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">FILTER_LIBRARY</span><span class="p">)</span>
         <span class="n">preset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">preset</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filter_effect</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">preset</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EffectPresets.filter_of">
+<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.EffectPresets.filter_of">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The filter preset *name* when the effect of that name is the filter applied as an effect, else None."""</span>
+        <span class="k">if</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">FILTER_LIBRARY</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_filters</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">plugins</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -757,9 +776,18 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"effects apply to an element or a range of a text (text[a:b]), "</span>
                                 <span class="sa">f</span><span class="s2">"not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="n">item</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">classes</span><span class="p">:</span>
-                <span class="n">element</span><span class="o">.</span><span class="n">inline_style</span><span class="p">()</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">item</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">classes</span><span class="p">:</span>
+                    <span class="n">element</span><span class="o">.</span><span class="n">inline_style</span><span class="p">()</span>
+
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">remember_effect</span><span class="p">,</span> <span class="n">theme_probe</span>
+
+            <span class="n">before</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">:</span>
+                <span class="n">apply</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">themed</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">remember_effect</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">apply</span><span class="p">,</span> <span class="n">before</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">element</span>
 
         <span class="k">return</span> <span class="n">effect</span></div>

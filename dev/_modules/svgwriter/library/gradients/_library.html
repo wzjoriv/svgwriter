@@ -367,8 +367,9 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    Stop colors are numbers, so theme defaults come from :meth:`Theme.current &lt;svgwriter.Theme.current&gt;`</span>
-<span class="sd">    when the gradient is built: build it inside ``with svg.themes.get("dark"):`` for the dark palette.</span>
+<span class="sd">    Colors left to the theme are taken from :meth:`Theme.current &lt;svgwriter.Theme.current&gt;` when the gradient</span>
+<span class="sd">    is built, and rebuilt from the document's theme when a document with another palette writes it, so the</span>
+<span class="sd">    same gradient is dark in a dark document and follows ``doc.theme`` when it changes.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

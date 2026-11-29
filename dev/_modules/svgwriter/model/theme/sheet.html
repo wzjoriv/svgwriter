@@ -329,7 +329,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">themes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">role_state</span><span class="p">,</span> <span class="n">themes</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rule</span>
@@ -369,7 +369,7 @@
 <span class="sd">    &gt;&gt;&gt; used_roles(svg.themes.get("light"), g)</span>
 <span class="sd">    ['box', 'dot']</span>
 <span class="sd">    """</span>
-    <span class="n">by_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">role</span><span class="p">):</span> <span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span><span class="p">}</span>
+    <span class="n">by_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">role</span><span class="p">):</span> <span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span> <span class="k">if</span> <span class="n">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">}</span>
     <span class="n">found</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
@@ -378,7 +378,7 @@
             <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">by_class</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="n">unknown_role_message</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
             <span class="n">found</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">by_class</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span> <span class="k">if</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">found</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span> <span class="k">if</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">found</span> <span class="ow">or</span> <span class="p">(</span><span class="n">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">""</span><span class="p">,))[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">found</span><span class="p">]</span></div>
 
 
 
@@ -422,8 +422,10 @@
 <span class="w">    </span><span class="sd">"""Hold the theme sheet in *root* for the duration of the block.</span>
 
 <span class="sd">    The sheet is a ``&lt;style id="svgwriter-theme"&gt;`` with rules for the roles in use. An existing one</span>
-<span class="sd">    (from a parsed file) has its text replaced; otherwise one is inserted at the top. The tree is</span>
-<span class="sd">    restored on exit. Nothing is written when no role is used and no sheet exists.</span>
+<span class="sd">    (from a parsed file) has its text replaced; otherwise one is inserted at the top. Presets built from</span>
+<span class="sd">    another theme's colors are rebuilt with *theme*'s, role gradients and patterns join ``&lt;defs&gt;`` and</span>
+<span class="sd">    role effects style their elements. The tree is restored on exit. Nothing is written when no role is</span>
+<span class="sd">    used, no sheet exists and nothing follows the theme.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -447,20 +449,25 @@
 <span class="sd">    &gt;&gt;&gt; len(root)</span>
 <span class="sd">    1</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._output</span><span class="w"> </span><span class="kn">import</span> <span class="n">theme_output</span>
+
     <span class="n">roles</span> <span class="o">=</span> <span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
     <span class="n">existing</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">get_element_by_id</span><span class="p">(</span><span class="n">STYLE_ID</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">roles</span> <span class="ow">and</span> <span class="n">existing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">yield</span>
-        <span class="k">return</span>
-    <span class="k">with</span> <span class="n">_role_attributes</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">),</span> <span class="n">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">existing</span><span class="p">):</span>
-        <span class="k">yield</span></div>
+    <span class="k">with</span> <span class="n">theme_output</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span> <span class="k">as</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="n">roles</span> <span class="o">=</span> <span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>  <span class="c1"># effects and paints bring roles of their own (filter.shadow)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">roles</span> <span class="ow">and</span> <span class="n">existing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span>
+            <span class="k">return</span>
+        <span class="k">with</span> <span class="n">_role_attributes</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">),</span> <span class="n">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">existing</span><span class="p">):</span>
+            <span class="k">yield</span></div>
 
 
 
 <span class="nd">@contextmanager</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_role_attributes</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Set role geometry (``rx``, ``ry``, ``r``) on elements that carry the role and lack it, for the block."""</span>
-    <span class="n">by_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">role</span><span class="p">):</span> <span class="n">theme</span><span class="o">.</span><span class="n">attributes</span><span class="p">(</span><span class="n">role</span><span class="p">)</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">}</span>
+    <span class="n">by_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">role</span><span class="p">):</span> <span class="n">theme</span><span class="o">.</span><span class="n">attributes</span><span class="p">(</span><span class="n">role</span><span class="p">)</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span> <span class="k">if</span> <span class="n">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">}</span>
     <span class="n">by_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">values</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">by_class</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">values</span><span class="p">}</span>
     <span class="n">added</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="n">by_class</span><span class="p">:</span>
@@ -544,7 +551,8 @@
         <span class="k">if</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span> <span class="o">==</span> <span class="n">css</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">theme</span>
     <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">ROLE_CLASS_PREFIX</span>
-    <span class="n">roles</span> <span class="o">=</span> <span class="p">{</span><span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">):</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">rule</span><span class="o">.</span><span class="n">declarations</span><span class="p">}</span>
+    <span class="n">roles</span> <span class="o">=</span> <span class="p">{</span><span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">):</span>
+             <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">rule</span><span class="o">.</span><span class="n">declarations</span><span class="p">}</span>
              <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">parse_css</span><span class="p">(</span><span class="n">css</span><span class="p">)</span> <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">)}</span>
     <span class="k">return</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">SHEET_THEME_NAME</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="n">roles</span><span class="p">)</span></div>
 

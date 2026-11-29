@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80" version="1.1">
-  <style id="s3b9959-svgwriter-theme" type="text/css">.s3b9959-role-box { fill:#f8f8f8;stroke:#bbbbbb;stroke-width:1px }
-.s3b9959-role-caption { fill:#5f5f5f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:11px;font-weight:400 }</style>
-  <rect x="4" y="4" width="192" height="72" class="s3b9959-role-box" fill="#f8f8f8" stroke="#bbbbbb" stroke-width="1px"/>
-  <text x="16" y="50" class="s3b9959-role-caption" fill="#5f5f5f" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="11px" font-weight="400">Figure 1</text>
+  <style id="sbc2785-svgwriter-theme" type="text/css">.sbc2785-role-background { fill:#111827;stroke:none }</style>
+  <defs>
+    <linearGradient id="sbc2785-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#99f6e4"/>
+      <stop offset="0.2" stop-color="#93deac"/>
+      <stop offset="0.4" stop-color="#9fc271"/>
+      <stop offset="0.6" stop-color="#aea036"/>
+      <stop offset="0.8" stop-color="#b67a00"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="200" height="80" class="sbc2785-role-background" fill="#111827" stroke="none"/>
+  <rect x="20" y="16" width="160" height="48" rx="8" fill="url(#sbc2785-linearGradient1) #a6ac5c"/>
 </svg>

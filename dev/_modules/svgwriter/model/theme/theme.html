@@ -328,9 +328,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span><span class="p">,</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span><span class="p">,</span> <span class="n">StyleSheet</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_THEME</span><span class="p">,</span> <span class="n">DOCUMENT_THEME_KEY</span><span class="p">,</span> <span class="n">ROLE_ATTRIBUTES</span><span class="p">,</span> <span class="n">ROLE_CLASS_PREFIX</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_THEME</span><span class="p">,</span>
+    <span class="n">DOCUMENT_THEME_KEY</span><span class="p">,</span>
+    <span class="n">EFFECT_KEY</span><span class="p">,</span>
+    <span class="n">MOTION_DEFAULTS</span><span class="p">,</span>
+    <span class="n">ROLE_ATTRIBUTES</span><span class="p">,</span>
+    <span class="n">ROLE_CLASS_PREFIX</span><span class="p">,</span>
+    <span class="n">ROLE_STATES</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._files</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeFiles</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_role_name</span><span class="p">,</span> <span class="n">resolve_role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_motion</span><span class="p">,</span> <span class="n">motion_defaults</span><span class="p">,</span> <span class="n">motion_of</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">note_theme_read</span><span class="p">,</span> <span class="n">remember_definition</span><span class="p">,</span> <span class="n">remember_effect</span><span class="p">,</span> <span class="n">theme_probe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">PAINTS</span><span class="p">,</span> <span class="n">check_role_name</span><span class="p">,</span> <span class="n">resolve_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">DERIVED_PALETTE</span><span class="p">,</span> <span class="n">STANDARD_ROLES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fonts</span>
@@ -339,8 +349,10 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._specs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleEffect</span><span class="p">,</span> <span class="n">RolePaint</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"RoleSource"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"RoleSource"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
+           <span class="s2">"remember_effect"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"theme_probe"</span><span class="p">]</span>
 
 <span class="n">RoleSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"StyleLike | Callable[[Theme], StyleLike]"</span>
 
@@ -350,6 +362,24 @@
 <span class="sd">"""Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""</span>
 <span class="n">_ACTIVE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="n">_TOKENS</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Token</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme_tokens"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(parent, state)`` for a state role such as ``"button.hover"``, else None."""</span>
+    <span class="n">parent</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="n">role</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span> <span class="k">if</span> <span class="n">parent</span> <span class="ow">and</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">ROLE_STATES</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_state</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">specials</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">role_state</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">parent</span><span class="p">,</span> <span class="n">kind</span> <span class="o">=</span> <span class="n">state</span>
+    <span class="k">if</span> <span class="n">parent</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"roles.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> is a state of role </span><span class="si">{</span><span class="n">parent</span><span class="si">!r}</span><span class="s2">, which the theme lacks"</span>
+                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">suggest</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">r</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">roles</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">role_state</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">EFFECT_KEY</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"roles.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.effect: a </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> state cannot add an effect; set it on </span><span class="si">{</span><span class="n">parent</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_merged_role</span><span class="p">(</span><span class="n">base</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Theme</span><span class="p">],</span> <span class="n">StyleLike</span><span class="p">],</span> <span class="n">properties</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Theme</span><span class="p">],</span> <span class="n">Style</span><span class="p">]:</span>
@@ -380,8 +410,14 @@
 <span class="sd">        Extra or replaced role styles, merged over the standard roles. Each is a mapping of CSS</span>
 <span class="sd">        properties (values may be literals, ``"{palette.name}"``/``"{fonts.sizes.name}"``</span>
 <span class="sd">        references, expressions such as ``"={fonts.sizes.text} * 1.5"`` or functions of the theme) or a</span>
-<span class="sd">        function of the theme returning one.</span>
-<span class="sd">        Defaults to None.</span>
+<span class="sd">        function of the theme returning one. A role may also name an ``effect`` (``"drop_shadow"`` or</span>
+<span class="sd">        ``{"name": "drop_shadow", "blur": 4}``) applied to its elements when a document is written, and</span>
+<span class="sd">        paint ``fill`` or ``stroke`` with a gradient or pattern (``{"gradient": "theme", "angle": 90}`` or a</span>
+<span class="sd">        paint element). A role named ``&lt;role&gt;.hover``, ``.active`` or ``.focus`` styles ``&lt;role&gt;`` in that</span>
+<span class="sd">        state. Defaults to None.</span>
+<span class="sd">    motion : mapping, optional</span>
+<span class="sd">        Animation defaults: ``duration`` and ``stagger`` in seconds and an ``easing`` name, used by</span>
+<span class="sd">        ``element.animate`` presets when the caller gives none. Defaults to None (1 s, linear, 0.2 s).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -413,7 +449,8 @@
 <span class="sd">    'brand'</span>
 <span class="sd">    """</span>
 
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_class_rules"</span><span class="p">,</span> <span class="s2">"_document"</span><span class="p">,</span> <span class="s2">"_extends"</span><span class="p">,</span> <span class="s2">"_fonts"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_palette"</span><span class="p">,</span> <span class="s2">"_roles"</span><span class="p">,</span> <span class="s2">"_styles"</span><span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_class_rules"</span><span class="p">,</span> <span class="s2">"_document"</span><span class="p">,</span> <span class="s2">"_effects"</span><span class="p">,</span> <span class="s2">"_extends"</span><span class="p">,</span> <span class="s2">"_fonts"</span><span class="p">,</span> <span class="s2">"_motion"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_paints"</span><span class="p">,</span>
+                 <span class="s2">"_palette"</span><span class="p">,</span> <span class="s2">"_roles"</span><span class="p">,</span> <span class="s2">"_styles"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""</span>
@@ -422,14 +459,30 @@
         <span class="k">return</span> <span class="n">theme_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Palette</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PaletteSource</span><span class="p">],</span> <span class="n">fonts</span><span class="p">:</span> <span class="n">Fonts</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">motion</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">sources</span> <span class="o">=</span> <span class="n">palette</span><span class="o">.</span><span class="n">sources</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">Palette</span><span class="p">)</span> <span class="k">else</span> <span class="n">palette</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_palette"</span><span class="p">,</span> <span class="n">Palette</span><span class="p">({</span><span class="o">**</span><span class="n">DERIVED_PALETTE</span><span class="p">,</span> <span class="o">**</span><span class="n">sources</span><span class="p">}))</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_fonts"</span><span class="p">,</span> <span class="n">fonts</span> <span class="k">if</span> <span class="n">fonts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Fonts</span><span class="p">())</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_motion"</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">({</span><span class="o">**</span><span class="n">MOTION_DEFAULTS</span><span class="p">,</span> <span class="o">**</span><span class="n">check_motion</span><span class="p">(</span><span class="n">motion</span> <span class="ow">or</span> <span class="p">{})}))</span>
         <span class="n">merged</span> <span class="o">=</span> <span class="p">{</span><span class="n">check_role_name</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">{</span><span class="o">**</span><span class="n">STANDARD_ROLES</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">roles</span> <span class="ow">or</span> <span class="p">{})}</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_roles"</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">merged</span><span class="p">))</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_styles"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">resolve_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">merged</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+        <span class="n">styles</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Style</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">effects</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleEffect</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">paints</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RolePaint</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">merged</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">specials</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">styles</span><span class="p">[</span><span class="n">role</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolve_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">specials</span><span class="o">=</span><span class="n">specials</span><span class="p">)</span>
+            <span class="n">_check_state</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">merged</span><span class="p">,</span> <span class="n">specials</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">EFFECT_KEY</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="s2">"filter"</span> <span class="ow">in</span> <span class="n">styles</span><span class="p">[</span><span class="n">role</span><span class="p">]:</span>
+                    <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"roles.</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">: set either 'filter' or 'effect', not both"</span><span class="p">)</span>
+                <span class="n">effects</span><span class="p">[</span><span class="n">role</span><span class="p">]</span> <span class="o">=</span> <span class="n">specials</span><span class="p">[</span><span class="n">EFFECT_KEY</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">PAINTS</span> <span class="ow">in</span> <span class="n">specials</span><span class="p">:</span>
+                <span class="n">paints</span><span class="p">[</span><span class="n">role</span><span class="p">]</span> <span class="o">=</span> <span class="n">specials</span><span class="p">[</span><span class="n">PAINTS</span><span class="p">]</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_styles"</span><span class="p">,</span> <span class="n">styles</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_effects"</span><span class="p">,</span> <span class="n">effects</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_paints"</span><span class="p">,</span> <span class="n">paints</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_extends"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_document"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_class_rules"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -475,6 +528,58 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">roles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Every role's source, standard roles included, as given."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_roles</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">motion</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Animation defaults: ``duration`` and ``stagger`` (seconds) and ``easing`` (a name).</span>
+
+<span class="sd">        ``element.animate`` presets use them when the caller gives no ``dur`` or ``ease``, and</span>
+<span class="sd">        :meth:`Motion.stagger &lt;svgwriter.Motion.stagger&gt;` when it gives no step; the theme is the element's</span>
+<span class="sd">        document theme, else :meth:`current`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dict(svg.themes.get("light").motion)</span>
+<span class="sd">        {'duration': 1.0, 'easing': 'linear', 'stagger': 0.2}</span>
+<span class="sd">        &gt;&gt;&gt; calm = svg.themes.get("light").replace(motion={"duration": 0.4, "easing": "ease-out"})</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(10, 10, theme=calm)</span>
+<span class="sd">        &gt;&gt;&gt; doc.circle(5, 5, 2).animate.fade_in().element.children[0].get("dur")</span>
+<span class="sd">        '0.4s'</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_motion</span>
+
+<div class="viewcode-block" id="Theme.effect">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.effect">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The effect *role* applies to its elements when a document is written, or None.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        role : str</span>
+<span class="sd">            The role name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        mapping or None</span>
+<span class="sd">            ``name`` (a registered effect or filter) and its options.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ThemeError</span>
+<span class="sd">            If the theme has no such role.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; soft = svg.themes.get("light").replace(roles={"box": {"effect": {"name": "drop_shadow", "blur": 3}}})</span>
+<span class="sd">        &gt;&gt;&gt; dict(soft.effect("box")), soft.effect("line")</span>
+<span class="sd">        ({'name': 'drop_shadow', 'blur': 3}, None)</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">MappingProxyType</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">found</span><span class="o">.</span><span class="n">options</span><span class="p">})</span></div>
+
 
 <div class="viewcode-block" id="Theme.style">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.style">[docs]</a>
@@ -529,7 +634,39 @@
 <span class="sd">        &gt;&gt;&gt; svg.Theme.class_name("arrow.head")</span>
 <span class="sd">        'role-arrow-head'</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">ROLE_CLASS_PREFIX</span> <span class="o">+</span> <span class="n">check_role_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span></div>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">role_state</span><span class="p">(</span><span class="n">check_role_name</span><span class="p">(</span><span class="n">role</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2"> is the </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> state of role </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">: mark elements with "</span>
+                             <span class="sa">f</span><span class="s2">"as_role(</span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">) and the theme styles them in that state"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ROLE_CLASS_PREFIX</span> <span class="o">+</span> <span class="n">role</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Theme.selector">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.selector">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">selector</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The CSS selector of *role*'s rule: ``.role-box``, or ``.role-button:hover`` for a state role.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        role : str</span>
+<span class="sd">            The role name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The selector.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.Theme.selector("box"), svg.Theme.selector("button.hover")</span>
+<span class="sd">        ('.role-box', '.role-button:hover')</span>
+<span class="sd">        """</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">role_state</span><span class="p">(</span><span class="n">check_role_name</span><span class="p">(</span><span class="n">role</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 <div class="viewcode-block" id="Theme.css">
@@ -563,7 +700,7 @@
         <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
             <span class="n">hint</span> <span class="o">=</span> <span class="n">suggest</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"theme </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2"> has no role </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">missing</span><span class="p">))</span><span class="si">}{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">StyleSheet</span><span class="p">((</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">x</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ROLE_ATTRIBUTES</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">StyleSheet</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">x</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ROLE_ATTRIBUTES</span><span class="p">})</span>
                           <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">)</span></div>
 
 
@@ -599,7 +736,8 @@
 <div class="viewcode-block" id="Theme.replace">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.replace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PaletteSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="n">fonts</span><span class="p">:</span> <span class="n">Fonts</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+                <span class="n">fonts</span><span class="p">:</span> <span class="n">Fonts</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">motion</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A variant: palette entries, font values and role properties merge into this theme's.</span>
 
 <span class="sd">        A variant of a registered theme extends it; a variant of anything else keeps what that</span>
@@ -615,7 +753,10 @@
 <span class="sd">            A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.</span>
 <span class="sd">        roles : mapping, optional</span>
 <span class="sd">            Role sources; a mapping merges property by property into the existing role (over what</span>
-<span class="sd">            a function role returns), a function replaces it. Defaults to None.</span>
+<span class="sd">            a function role returns), a function replaces it. ``"effect": "none"`` drops an effect.</span>
+<span class="sd">            Defaults to None.</span>
+<span class="sd">        motion : mapping, optional</span>
+<span class="sd">            ``duration``, ``easing`` or ``stagger`` entries to replace. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -642,7 +783,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fonts</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
             <span class="n">fonts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fonts</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="o">**</span><span class="n">fonts</span><span class="p">)</span>
         <span class="n">variant</span> <span class="o">=</span> <span class="n">Theme</span><span class="p">(</span><span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="o">**</span><span class="p">(</span><span class="n">palette</span> <span class="ow">or</span> <span class="p">{})),</span>
-                        <span class="n">fonts</span> <span class="k">if</span> <span class="n">fonts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fonts</span><span class="p">,</span> <span class="n">merged</span><span class="p">)</span>
+                        <span class="n">fonts</span> <span class="k">if</span> <span class="n">fonts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fonts</span><span class="p">,</span> <span class="n">merged</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_motion</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">motion</span> <span class="ow">or</span> <span class="p">{})})</span>
         <span class="k">if</span> <span class="n">THEMES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">variant</span><span class="o">.</span><span class="n">_from_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">variant</span><span class="o">.</span><span class="n">_from_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_extends</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_document</span><span class="p">)</span></div>
@@ -668,6 +809,7 @@
 <span class="sd">        ...     svg.Theme.current().name</span>
 <span class="sd">        'dark'</span>
 <span class="sd">        """</span>
+        <span class="n">note_theme_read</span><span class="p">()</span>
         <span class="n">active</span> <span class="o">=</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">active</span> <span class="k">if</span> <span class="n">active</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DEFAULT_THEME</span><span class="p">)</span></div>
 
@@ -721,8 +863,10 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Theme</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
-        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fonts</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">())</span> <span class="o">==</span> <span class="p">(</span>
-            <span class="n">other</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">_palette</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">_fonts</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">other</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">())</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fonts</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">(),</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_motion</span><span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_effects</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_paints</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">_palette</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">_fonts</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+                                                 <span class="n">other</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">(),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_motion</span><span class="p">),</span> <span class="n">other</span><span class="o">.</span><span class="n">_effects</span><span class="p">,</span>
+                                                 <span class="n">other</span><span class="o">.</span><span class="n">_paints</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_style_texts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">role</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">style</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
