@@ -26,6 +26,46 @@ for element in doc.root.iter("circle"):     # the whole tree
     print(element.cx)
 ```
 
+## Drawing order
+
+SVG paints children in order, so a later sibling covers an earlier one. Every element can move among
+its siblings, in a document or in any group, and returns itself:
+
+- `el.to_front()` and `el.to_back()` move it to the top or the bottom.
+- `el.bring_forward(n=1)` and `el.send_backward(n=1)` step it over `n` siblings, stopping at the ends.
+- `a.swap(b)` trades places. Siblings swap positions. With different parents, each takes the other's
+  place in the other parent.
+- `group.sort(key=..., reverse=False)` (or `doc.sort(...)`) reorders every child, back to front. The key is a
+  function or an attribute name, and the sort is stable.
+
+Each element also has a `z`: a depth that stays on the Python object and is never written to the SVG.
+It is 0 unless set, so `group.sort(key="z")` brings the higher values to the front and leaves the rest in
+their order. A batch takes one depth per item as a vectorized column, `batch.item_z`. Sorting a compact
+batch with `sort(key="z")` reorders its columns without expanding it.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(220, 90)
+label = doc.text("Behind?", x=20, y=52, font_size=28, font_weight="bold")
+for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
+    doc.circle(x, 45, 30, fill=color)
+label.to_front()                        # the text was drawn first; now it is on top
+doc[0].z = 1                            # the gold circle: in front of the other circles
+doc.sort(key="z")                       # gold moves to the front; the rest keep their order
+label.to_front()
+```
+
+A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<style>`, `<title>`,
+`<desc>`, `<metadata>`), so `to_back()` never moves anything in front of the definitions. In a layout
+group (`HStack`, `VStack`, `Grid`, ...), the child order is the layout order too. Moving a child also
+moves it in the row or grid, while the frame's background stays behind everything. Moving an element
+that has no parent, or swapping an element with one it contains, raises `ValueError`.
+
+```{note}
+`z` only orders drawing for now. It is the hook a future 3D extension will build on.
+```
+
 ## Definitions
 
 Gradients, clip paths, patterns, markers and filters go into `<defs>` as soon as something that
