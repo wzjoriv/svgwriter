@@ -16,7 +16,7 @@ from ..units.lengths import Length, Unit
 if TYPE_CHECKING:
     from ...types import LayoutLength, PaddingLike
 
-__all__ = ["Edges", "edges", "pair", "resolve", "user_scale"]
+__all__ = ["Edges", "edges", "is_percent", "pair", "relative", "resolve", "user_scale"]
 
 
 def user_scale(element: Element) -> float:
@@ -48,15 +48,18 @@ def user_scale(element: Element) -> float:
     unit = page_unit(element)
     return 1.0 if unit is None else unit[1] / Length(1, unit[0]).to_user_units()
 
-def resolve(value: LayoutLength, scale: float = 1.0) -> float:
+def resolve(value: LayoutLength, scale: float = 1.0, reference: float | None = None) -> float:
     """*value* in user units: numbers as given, lengths with units through *scale*.
 
     Parameters
     ----------
     value : float, str or Length
-        A number of user units or a length such as ``"2mm"`` or ``svg.mm(2)``.
+        A number of user units, a length such as ``"2mm"`` or ``svg.mm(2)``, or a percentage
+        of *reference* (``"50%"``).
     scale : float, optional
         User units per CSS pixel (see :func:`user_scale`). Defaults to 1.0.
+    reference : float, optional
+        The length a percentage refers to. Defaults to None.
 
     Returns
     -------
@@ -66,20 +69,72 @@ def resolve(value: LayoutLength, scale: float = 1.0) -> float:
     Raises
     ------
     ValueError
-        For a percentage, which has nothing to refer to in a layout.
+        For a percentage without a *reference*.
 
     Examples
     --------
     >>> from svgwriter.model.layout._lengths import resolve
-    >>> resolve(4), resolve("1in")
-    (4.0, 96.0)
+    >>> resolve(4), resolve("1in"), resolve("25%", reference=80)
+    (4.0, 96.0, 20.0)
     """
     length = Length.parse(value)
     if length.unit is Unit.NONE:
         return length.value
     if length.unit is Unit.PERCENT:
-        raise ValueError(f"layout lengths cannot be percentages, got {length}")
+        if reference is None:
+            raise ValueError(f"a percentage needs a parent size to refer to, got {length}")
+        return length.value * reference / 100.0
     return round(length.to_user_units() * scale, PAGE_LENGTH_DIGITS)
+
+
+def is_percent(value: LayoutLength | None) -> bool:
+    """Whether *value* is a percentage such as ``"50%"``.
+
+    Parameters
+    ----------
+    value : float, str, Length or None
+        A layout length.
+
+    Returns
+    -------
+    bool
+        True for a percentage.
+
+    Examples
+    --------
+    >>> from svgwriter.model.layout._lengths import is_percent
+    >>> is_percent("50%"), is_percent(50), is_percent(None)
+    (True, False, False)
+    """
+    return value is not None and not isinstance(value, (int, float)) and Length.parse(value).unit is Unit.PERCENT
+
+
+def relative(value: LayoutLength | None, scale: float, reference: float | None) -> float | None:
+    """*value* in user units, or None when it is None or a percentage of an unknown *reference*.
+
+    Parameters
+    ----------
+    value : float, str, Length or None
+        A layout length.
+    scale : float
+        User units per CSS pixel.
+    reference : float or None
+        The parent length a percentage refers to; None when the parent sizes to its content.
+
+    Returns
+    -------
+    float or None
+        The length, or None.
+
+    Examples
+    --------
+    >>> from svgwriter.model.layout._lengths import relative
+    >>> relative("50%", 1.0, 40), relative("50%", 1.0, None), relative(None, 1.0, 40)
+    (20.0, None, None)
+    """
+    if value is None or (reference is None and is_percent(value)):
+        return None
+    return resolve(value, scale, reference)
 
 
 def pair(value: LayoutLength | Sequence[LayoutLength], scale: float = 1.0) -> tuple[float, float]:
