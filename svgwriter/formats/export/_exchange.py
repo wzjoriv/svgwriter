@@ -61,7 +61,7 @@ def export(document: Document | Sequence[Document], format: str, *, seconds: flo
     2
     """
     exporter = FORMATS.writer(format)
-    return exporter.write(_frames(exporter, document, seconds), **options)
+    return exporter.write(_frames(exporter, document, seconds), **{**exporter.options_for(format), **options})
 
 
 def _frames(exporter: Format, document: Document | Sequence[Document], seconds: float | None) -> Any:
@@ -122,7 +122,8 @@ def save(document: Document | Sequence[Document], path: str | os.PathLike[str], 
     True
     """
     exporter = FORMATS.writer(format or path)
-    data = exporter.write(_frames(exporter, document, seconds), **options)
+    implied = exporter.options_for(format or path)
+    data = exporter.write(_frames(exporter, document, seconds), **{**implied, **options})
     target = Path(path)
     if isinstance(data, bytes):
         target.write_bytes(data)

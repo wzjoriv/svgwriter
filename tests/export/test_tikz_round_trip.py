@@ -1,0 +1,234 @@
+"""TikZ written by svgwriter reads back with the same geometry, paint and text, and writes back the same text."""
+
+import warnings
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+from svgwriter._internal._flat._flatten import flatten, to_cubic
+
+SIZE = (120, 80)
+GEOMETRY = 2e-3
+STYLE = 1e-3
+
+
+def _doc() -> svg.Document:
+    return svg.Document(*SIZE)
+
+
+def _round_trip(doc: svg.Document) -> tuple[str, svg.Document]:
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", svg.errors.ExportLossWarning)
+        text = doc.export("tikz")
+    return text, svg.Document.from_string(text, "tikz")
+
+
+def _ops(item) -> list[tuple[str, tuple[float, ...]]]:
+    return [(op, tuple(args)) for op, args in to_cubic(item.data)]
+
+
+def _same_items(original: svg.Document, back: svg.Document) -> None:
+    before, after = flatten(original).items, flatten(back).items
+    assert len(before) == len(after)
+    for a, b in zip(before, after, strict=True):
+        ops_a, ops_b = _ops(a), _ops(b)
+        assert [op for op, _ in ops_a] == [op for op, _ in ops_b]
+        for (_, xs), (_, ys) in zip(ops_a, ops_b, strict=True):
+            assert np.allclose(xs, ys, atol=GEOMETRY)
+        assert (a.fill and a.fill.hex) == (b.fill and b.fill.hex)
+        assert (a.stroke and a.stroke.hex) == (b.stroke and b.stroke.hex)
+        assert a.evenodd == b.evenodd
+        assert a.fill_opacity == pytest.approx(b.fill_opacity, abs=STYLE)
+        if a.stroke is not None:
+            assert a.stroke_opacity == pytest.approx(b.stroke_opacity, abs=STYLE)
+            assert a.stroke_width == pytest.approx(b.stroke_width, abs=STYLE)
+            assert (a.linecap, a.linejoin) == (b.linecap, b.linejoin)
+            if a.linejoin == "miter":
+                assert a.miter_limit == pytest.approx(b.miter_limit, abs=STYLE)
+            dashes = a.dashes * (2 if len(a.dashes) % 2 else 1)  # an odd SVG pattern repeats to an even one
+            assert np.allclose(dashes, b.dashes, atol=STYLE)
+            assert a.dash_offset == pytest.approx(b.dash_offset, abs=STYLE)
+
+
+def _same_texts(original: svg.Document, back: svg.Document) -> None:
+    before, after = flatten(original, text=True).texts, flatten(back, text=True).texts
+    assert len(before) == len(after)
+    for a, b in zip(before, after, strict=True):
+        assert a.text == b.text
+        assert (a.matrix.e, a.matrix.f) == pytest.approx((b.matrix.e, b.matrix.f), abs=GEOMETRY)
+        assert np.allclose([a.matrix.a, a.matrix.b], [b.matrix.a, b.matrix.b], atol=STYLE)
+        assert a.size == pytest.approx(b.size, abs=1e-4)
+        assert (a.bold, a.italic) == (b.bold, b.italic)
+        assert (a.fill and a.fill.hex) == (b.fill and b.fill.hex)
+        assert a.opacity == pytest.approx(b.opacity, abs=STYLE)
+
+
+def _stable(text: str, back: svg.Document) -> None:
+    again = back.export("tikz")
+    assert svg.Document.from_string(again, "tikz").export("tikz") == again
+    assert again == text
+
+
+def _rect_rounded(doc):
+    doc.rect(5, 5, 40, 30, rx=6, fill="teal")
+
+
+def _circle(doc):
+    doc.circle(60, 40, 20, fill="none", stroke="crimson", stroke_width=3)
+
+
+def _ellipse(doc):
+    doc.ellipse(60, 40, 30, 15, fill="gold", stroke="black")
+
+
+def _line(doc):
+    doc.line(0, 0, 100, 70, stroke="blue", stroke_width=4, stroke_linecap="round")
+
+
+def _polyline(doc):
+    doc.polyline([(5, 5), (50, 60), (100, 10)], fill="none", stroke="black", stroke_linejoin="bevel")
+
+
+def _polygon(doc):
+    doc.polygon([(50, 5), (90, 70), (10, 70)], fill="rgb(10,200,30)", stroke="navy", stroke_linejoin="round")
+
+
+def _path(doc):
+    doc.path("M10 10 L40 10 C60 10 60 40 40 40 Q20 60 10 40 A20 15 30 0 1 30 70 Z M70 10 h30 v30 h-30 Z",
+             fill="orange", fill_rule="evenodd", stroke="black", stroke_width=1.5)
+
+
+def _transforms(doc):
+    outer = doc.group().translate(20, 10).rotate(20)
+    outer.rect(0, 0, 30, 20, fill="red")
+    inner = outer.group(transform="matrix(1 0.2 0.1 1 5 5)").scale(1.5, 0.8)
+    inner.circle(20, 20, 8, fill="blue")
+
+
+def _paints(doc):
+    doc.rect(5, 5, 30, 30, fill="rgba(255,0,0,0.3)", stroke="#123456", stroke_opacity=0.6, stroke_width=2)
+    doc.rect(45, 5, 30, 30, fill="cornflowerblue", opacity=0.5)
+    doc.rect(85, 5, 30, 30, fill="none", stroke="purple", stroke_width=3, stroke_miterlimit=2)
+
+
+def _dashes(doc):
+    doc.line(5, 10, 115, 10, stroke="black", stroke_width=2, stroke_dasharray="8 4")
+    doc.line(5, 30, 115, 30, stroke="black", stroke_width=2, stroke_dasharray="6 3 2", stroke_dashoffset=5)
+    doc.line(5, 50, 115, 50, stroke="green", stroke_width=6, stroke_linecap="square")
+
+
+def _marker(doc):
+    doc.line(10, 40, 100, 40, stroke="black", stroke_width=2, marker_end=svg.markers.arrow())
+
+
+def _clip(doc):
+    doc.rect(0, 0, 120, 80, fill="red", clip_path=svg.ClipPath(svg.circle(50, 40, 20)))
+
+
+def _ids(doc):
+    doc.group(id="layer").rect(10, 10, 30, 30, fill="black", id="box")
+
+
+SHAPES = [_rect_rounded, _circle, _ellipse, _line, _polyline, _polygon, _path, _transforms, _paints, _dashes,
+          _marker, _clip, _ids]
+
+
+@pytest.mark.parametrize("draw", SHAPES, ids=lambda f: f.__name__.strip("_"))
+def test_shapes_read_back_alike(draw):
+    doc = _doc()
+    draw(doc)
+    text, back = _round_trip(doc)
+    _same_items(doc, back)
+    _stable(text, back)
+
+
+def _texts(doc):
+    doc.text("Hi there", x=10, y=20, font_size=14, font_weight="bold", fill="purple")
+    doc.text("mid", x=60, y=40, font_size=12, text_anchor="middle", font_style="italic", font_family="serif")
+    doc.text("It & 50% $_#", x=10, y=60, font_size=10, opacity=0.5, font_family="monospace").rotate(30)
+    doc.text(svg.TSpan("line one", x=80, dy=0), svg.TSpan("line two", x=80, dy=12), x=80, y=60, font_size=9,
+             fill="rgb(0,100,200)")
+
+
+def test_text_reads_back_alike():
+    doc = _doc()
+    _texts(doc)
+    text, back = _round_trip(doc)
+    _same_texts(doc, back)
+    assert [t.text for t in flatten(back, text=True).texts][2] == "It & 50% $_#"
+    _stable(text, back)
+
+
+def test_gradients_read_back_as_shadings():
+    doc = _doc()
+    doc.rect(5, 5, 50, 50, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(0.5, "gold"), svg.Stop(1, "blue")))
+    doc.circle(85, 40, 25, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "navy")))
+    text, back = _round_trip(doc)
+    servers = [e.tag for e in back.root.iter() if e.tag.endswith("Gradient")]
+    assert servers == ["linearGradient", "radialGradient"]
+    _stable(text, back)
+
+
+def test_millimetre_documents_keep_their_physical_size():
+    doc = svg.Document("60mm", "40mm", view_box=(0, 0, 60, 40))
+    doc.rect(5, 5, 20, 10, fill="blue", stroke="black", stroke_width=0.5)
+    text, back = _round_trip(doc)
+    mm = 96 / 25.4
+    assert float(back.root.get("width")) == pytest.approx(60 * mm, abs=1e-2)
+    _same_items(doc, back)
+    _stable(text, back)
+
+
+def test_view_box_offset_is_kept():
+    doc = svg.Document(120, 80, view_box=(-20, -10, 60, 40))
+    doc.rect(-10, -5, 20, 10, fill="green")
+    text, back = _round_trip(doc)
+    assert flatten(back).items[0].data.bbox == flatten(doc).items[0].data.bbox
+    _stable(text, back)
+
+
+@pytest.mark.parametrize(("draw", "loss"), [
+    (lambda d: d.group(opacity=0.5).add_all([svg.rect(10, 10, 40, 40, fill="red"),
+                                             svg.rect(30, 30, 40, 40, fill="blue")]), "group opacity"),
+    (lambda d: d.text("t", x=10, y=40, fill="black", stroke="red"), "text stroke dropped"),
+    (lambda d: d.text("t", x=10, y=40, fill="none", stroke="red"), "outlined text"),
+    (lambda d: d.rect(0, 0, 50, 50, fill=svg.LinearGradient(*(svg.Stop(i / 3, c) for i, c in
+                                                             enumerate(["red", "gold", "green", "blue"])))),
+     "gradient reduced"),
+    (lambda d: d.rect(0, 0, 50, 50, fill="red", filter=svg.filters.drop_shadow()), "filter dropped"),
+], ids=["group-opacity", "text-stroke", "outlined-text", "gradient-stops", "filter"])
+def test_what_tikz_cannot_hold_is_reported(draw, loss):
+    doc = _doc()
+    draw(doc)
+    with pytest.warns(svg.errors.ExportLossWarning, match=loss):
+        doc.export("tikz")
+
+
+def test_tex_writes_a_standalone_document_and_tikz_a_snippet(tmp_path):
+    doc = _doc()
+    doc.rect(10, 10, 20, 20, fill="red")
+    doc.save(tmp_path / "a.tikz")
+    doc.save(tmp_path / "a.tex")
+    snippet, full = (tmp_path / "a.tikz").read_text(), (tmp_path / "a.tex").read_text()
+    assert snippet.startswith("\\definecolor") and "documentclass" not in snippet
+    assert full.startswith("\\documentclass") and "\\end{document}" in full
+    assert "documentclass" in doc.export("tex") and "documentclass" in doc.export("tikz", standalone=True)
+    assert "documentclass" not in doc.export("tex", standalone=False)
+    for name in ("a.tikz", "a.tex"):
+        _same_items(doc, svg.Document.open(tmp_path / name))
+
+
+def test_combined_drawing_renders_alike():
+    doc = _doc()
+    for draw in SHAPES:
+        draw(doc)
+    doc.rect(70, 50, 40, 25, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue")))
+    _texts(doc)
+    text, back = _round_trip(doc)
+    back.root.set("width", SIZE[0])
+    back.root.set("height", SIZE[1])
+    original = doc.rasterize(pixels=SIZE, background="white")[..., :3]
+    again = back.rasterize(pixels=SIZE, background="white")[..., :3]
+    assert np.abs(original - again).mean() < 0.01
+    _stable(text, back)

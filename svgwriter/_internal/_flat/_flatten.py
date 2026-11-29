@@ -50,6 +50,8 @@ class Item:
         ``stroke-miterlimit``.
     dashes : tuple of float
         Dash lengths in page units; empty for a solid stroke.
+    dash_offset : float
+        ``stroke-dashoffset`` in page units.
     shading : Shading or None
         The gradient behind the fill, for formats that can write gradients.
     link : str or None
@@ -84,6 +86,7 @@ class Item:
     linejoin: str
     miter_limit: float
     dashes: tuple[float, ...]
+    dash_offset: float = 0.0
     shading: Shading | None = None
     link: str | None = None
     source: Element | None = field(default=None, compare=False, repr=False)
@@ -369,6 +372,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             miter_limit=_number(leaf, "stroke-miterlimit", DEFAULT_MITER, rules),
             dashes=() if str(dashes) == NONE else tuple(
                 v * stretch for v in (float(p) for p in str(dashes).replace(",", " ").split())),
+            dash_offset=_number(leaf, "stroke-dashoffset", 0.0, rules) * stretch,
             shading=_shading(leaf, matrix @ leaf.matrix, rules),
             link=link,
             source=leaf,
