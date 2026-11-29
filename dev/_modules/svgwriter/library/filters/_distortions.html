@@ -314,36 +314,53 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.filters._distortions</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Distortions: wave, ripple and displace push pixels around with noise; dilate and erode thicken and thin.</span>
+<span class="sd">Distortions: wave, ripple and displace push pixels around with noise; dilate and erode thicken and thin;</span>
+<span class="sd">glitch splits the outline into jumping colored copies.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Animate</span><span class="p">,</span>
     <span class="n">Channel</span><span class="p">,</span>
+    <span class="n">CompositeOperator</span><span class="p">,</span>
+    <span class="n">FeComposite</span><span class="p">,</span>
     <span class="n">FeDisplacementMap</span><span class="p">,</span>
+    <span class="n">FeFlood</span><span class="p">,</span>
+    <span class="n">FeMerge</span><span class="p">,</span>
     <span class="n">FeMorphology</span><span class="p">,</span>
+    <span class="n">FeOffset</span><span class="p">,</span>
     <span class="n">FeTurbulence</span><span class="p">,</span>
     <span class="n">Filter</span><span class="p">,</span>
     <span class="n">MorphologyOperator</span><span class="p">,</span>
     <span class="n">StandardInput</span><span class="p">,</span>
     <span class="n">TurbulenceType</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..preset</span><span class="w"> </span><span class="kn">import</span> <span class="nb">filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DISPLACE_FREQUENCY</span><span class="p">,</span>
     <span class="n">DISPLACE_SCALE</span><span class="p">,</span>
+    <span class="n">GLITCH_COLORS</span><span class="p">,</span>
+    <span class="n">GLITCH_DURATION</span><span class="p">,</span>
+    <span class="n">GLITCH_SHIFT</span><span class="p">,</span>
+    <span class="n">GLITCH_STEPS</span><span class="p">,</span>
     <span class="n">MORPHOLOGY_RADIUS</span><span class="p">,</span>
     <span class="n">RIPPLE_AMPLITUDE</span><span class="p">,</span>
     <span class="n">RIPPLE_FREQUENCY</span><span class="p">,</span>
     <span class="n">WAVE_AMPLITUDE</span><span class="p">,</span>
     <span class="n">WAVE_LENGTH</span><span class="p">,</span>
+    <span class="n">WIDE_EXTENT</span><span class="p">,</span>
+    <span class="n">WIDE_MARGIN</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">region</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"dilate"</span><span class="p">,</span> <span class="s2">"displace"</span><span class="p">,</span> <span class="s2">"erode"</span><span class="p">,</span> <span class="s2">"ripple"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"dilate"</span><span class="p">,</span> <span class="s2">"displace"</span><span class="p">,</span> <span class="s2">"erode"</span><span class="p">,</span> <span class="s2">"glitch"</span><span class="p">,</span> <span class="s2">"ripple"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_displaced</span><span class="p">(</span><span class="n">noise</span><span class="p">:</span> <span class="n">FeTurbulence</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
@@ -518,6 +535,57 @@
 <span class="sd">    'erode'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">ERODE</span><span class="p">,</span> <span class="n">radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="glitch">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.glitch">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">glitch</span><span class="p">(</span><span class="n">shift</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">GLITCH_SHIFT</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">colors</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ColorLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">]</span> <span class="o">=</span> <span class="n">GLITCH_COLORS</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+           <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A digital glitch: two colored copies of the outline jump apart and back behind the element.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shift : float, optional</span>
+<span class="sd">        Largest sideways jump of a copy, in user units. Defaults to 3.</span>
+<span class="sd">    colors : tuple of two Color or str, optional</span>
+<span class="sd">        Colors of the copies, shifted right and left. Defaults to red and cyan.</span>
+<span class="sd">    animate : bool, optional</span>
+<span class="sd">        Jitter the copies (an SMIL loop inside the filter, so it plays in browsers, GIFs and videos). Defaults</span>
+<span class="sd">        to True.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The glitch filter.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; error = svg.text("Error", x=0, y=30, font_size=30, filter=svg.filters.glitch())</span>
+<span class="sd">    &gt;&gt;&gt; sum(child.tag == "feOffset" for child in error.get("filter").element)</span>
+<span class="sd">    2</span>
+<span class="sd">    &gt;&gt;&gt; svg.circle(10, 10, 8).effect.glitch(animate=False).get("filter").element.children[2].children</span>
+<span class="sd">    []</span>
+<span class="sd">    """</span>
+    <span class="n">primitives</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">copies</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="n">sign</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">fill</span> <span class="o">=</span> <span class="n">FeFlood</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+        <span class="n">copy</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">fill</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="n">FeOffset</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">shift</span> <span class="o">*</span> <span class="n">GLITCH_STEPS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">copy</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">animate</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">sign</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">GLITCH_STEPS</span><span class="p">)</span>
+            <span class="n">moved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"dx"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">GLITCH_DURATION</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
+                                 <span class="n">calc_mode</span><span class="o">=</span><span class="s2">"discrete"</span><span class="p">))</span>
+        <span class="n">primitives</span> <span class="o">+=</span> <span class="p">[</span><span class="n">fill</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">moved</span><span class="p">]</span>
+        <span class="n">copies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">moved</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"margin"</span><span class="p">,</span> <span class="n">WIDE_MARGIN</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"extent"</span><span class="p">,</span> <span class="n">WIDE_EXTENT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="o">*</span><span class="n">primitives</span><span class="p">,</span> <span class="n">FeMerge</span><span class="p">(</span><span class="o">*</span><span class="n">copies</span><span class="p">,</span> <span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 </pre></div>
         </article>

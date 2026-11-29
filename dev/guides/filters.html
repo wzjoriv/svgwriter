@@ -497,6 +497,26 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 <p>Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: PNG/PDF export and Chromium draw it, Firefox does not.</p>
 </section>
+<section id="filters-and-effects">
+<h2>Filters and effects<a class="headerlink" href="#filters-and-effects" title="Link to this heading">¶</a></h2>
+<p>A filter is a building block: one <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code>, set as <code class="docutils literal notranslate"><span class="pre">el.filter</span></code>. An effect is a look that may combine
+several things at once, such as a gradient or pattern fill, a stroke, a filter built from filter presets and an
+animation, applied with <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>. Every filter also works as an effect of the same name that
+just sets it, so the two lines below make the same picture:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">building</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>              <span class="c1"># filter as an effect</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># the same filter, set directly</span>
+<span class="n">building</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">sticker</span><span class="p">()</span>            <span class="c1"># an effect: stroke + shadow + lift</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
+</figure>
+<p>This holds for plugin filters and ones you register later with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.filter</span></code>. Where an effect and a
+filter share a name, the effect builds on the filter and wins in <code class="docutils literal notranslate"><span class="pre">el.effect</span></code>: <code class="docutils literal notranslate"><span class="pre">el.effect.neon()</span></code> paints a
+tube, adds the <code class="docutils literal notranslate"><span class="pre">neon</span></code> filter sized to the element and flickers, while <code class="docutils literal notranslate"><span class="pre">svg.filters.neon()</span></code> is only the glow.
+The effects are in the <a class="reference internal" href="presets.html#effects"><span class="std std-ref">Presets guide</span></a>.</p>
+</section>
 <section id="ready-made-filters">
 <h2>Ready-made filters<a class="headerlink" href="#ready-made-filters" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> holds ready-made filters, each callable with no arguments and tuned by a leading amount and
@@ -530,6 +550,9 @@ text on it (<a class="reference external" href="https://github.com/wzjoriv/svgwr
 <tr class="row-odd"><td><p>Shadows and edges</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">drop_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">inner_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">long_shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">glow</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code>, <code class="docutils literal notranslate"><span class="pre">goo</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p>Motion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glitch</span></code> (animated, <code class="docutils literal notranslate"><span class="pre">animate=False</span></code> keeps it still)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -545,7 +568,7 @@ is a visible amount instead (<code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-9-0.svg" />
 </figure>
 <p>They combine with the operators above: <code class="docutils literal notranslate"><span class="pre">svg.filters.sepia()</span> <span class="pre">&gt;&gt;</span> <span class="pre">svg.filters.grain()</span></code> is an old print and
 <code class="docutils literal notranslate"><span class="pre">svg.filters.noir().strength(0.5)</span></code> keeps half the color. A few have limits worth knowing:</p>
@@ -619,6 +642,7 @@ little with zoom.</p></li>
 <li><a class="reference internal" href="#">Filters</a><ul>
 <li><a class="reference internal" href="#combining-filters">Combining filters</a></li>
 <li><a class="reference internal" href="#images-as-sources">Images as sources</a></li>
+<li><a class="reference internal" href="#filters-and-effects">Filters and effects</a></li>
 <li><a class="reference internal" href="#ready-made-filters">Ready-made filters</a></li>
 </ul>
 </li>
