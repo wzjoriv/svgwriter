@@ -56,7 +56,7 @@ from . import errors, ops, types
 from ._document.sizes import PageSize, page_size, size
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._presets import Converter
-from ._internal._registry import Registry
+from ._internal._registry import Catalogue, Registry
 from .aliases import *  # noqa: E402, F403
 from .aliases import __all__ as _aliases_all  # noqa: E402
 from .aliases import filter as filter  # noqa: A004, E402
@@ -255,6 +255,7 @@ __all__ = [
     "px",
     "renderers",
     "Registry",
+    "Catalogue",
     "errors",
     "Converter",
     "Format",

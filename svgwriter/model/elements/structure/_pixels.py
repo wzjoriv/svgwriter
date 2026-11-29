@@ -16,7 +16,7 @@ from ._constants import CHANNEL_MAX, DATA_URI_PREFIX
 from ._pixel_compositing import PixelCompositing
 
 if TYPE_CHECKING:
-    pass
+    from ....types import AlphaLike, ArrayLike
 
 __all__ = ["Pixels"]
 
@@ -75,7 +75,7 @@ class Pixels(PixelCompositing, Drawable):
         self._source = source
 
     @classmethod
-    def from_array(cls, array: object, alpha: object = None) -> Pixels:
+    def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None) -> Pixels:
         """Create pixels from an array, splitting off any embedded alpha channel.
 
         Parameters

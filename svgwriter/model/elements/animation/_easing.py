@@ -144,6 +144,7 @@ class Ease(Drawable):
 
     def _named(self, name: str) -> None:
         self._label = repr(name)
+        name = name.replace("_", "-")
         if name in EASE_CURVES:
             self._spline = EASE_CURVES[name]
         elif name in ("step-start", "step-end"):

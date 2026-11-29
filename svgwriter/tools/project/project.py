@@ -46,7 +46,7 @@ class Project:
 
     See Also
     --------
-    svgwriter.tools.project.presets : Register a starter folder for :meth:`new`.
+    svgwriter.registry.project_preset : Register a starter folder for :meth:`new`.
 
     Notes
     -----

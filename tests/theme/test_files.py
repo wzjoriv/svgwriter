@@ -132,13 +132,13 @@ def test_references_kept_and_functions_resolved() -> None:
 
 
 def test_variant_of_registered_variant_extends_it() -> None:
-    svg.themes.register(svg.themes.get("light").replace(name="brand-test", palette={"primary": "navy"}))
+    svg.registry.theme.register(svg.themes.get("light").replace(name="brand-test", palette={"primary": "navy"}))
     try:
         variant = svg.themes.get("brand-test").replace(name="brand-2")
         assert svg.themes.get("brand-test").extends == "light" and variant.extends == "brand-test"
         assert variant.to_toml() == 'name = "brand-2"\nextends = "brand-test"\n'
     finally:
-        svg.themes.unregister("brand-test")
+        svg.registry.theme.unregister("brand-test")
 
 
 def test_unregistered_theme_written_in_full() -> None:
@@ -149,9 +149,9 @@ def test_unregistered_theme_written_in_full() -> None:
 
 
 def test_missing_base_and_file_errors(tmp_path: Path) -> None:
-    svg.themes.register(svg.themes.get("light").replace(name="gone-test"))
+    svg.registry.theme.register(svg.themes.get("light").replace(name="gone-test"))
     variant = svg.themes.get("gone-test").replace(name="child")
-    svg.themes.unregister("gone-test")
+    svg.registry.theme.unregister("gone-test")
     with pytest.raises(ThemeError, match="extends: unknown theme 'gone-test'"):
         variant.to_toml()
     path = tmp_path / "broken.toml"

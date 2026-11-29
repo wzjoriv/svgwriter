@@ -142,14 +142,14 @@ class TestPresets:
         folder.mkdir()
         (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                                '[outputs]\nformats = ["svg"]\n', encoding="utf-8")
-        svg.project.presets.register(svg.project.Preset("badge", "A square icon", folder, extends="blank"))
+        svg.registry.project_preset.register(svg.project.Preset("badge", "A square icon", folder, extends="blank"))
         try:
             assert "badge" in svg.project.presets.list()
             project = svg.Project.new(tmp_path / "logo", preset="badge")
             assert (project.root / "components" / "title_block.py").is_file()
             assert [path.name for path in project.build()] == ["logo.svg"]
         finally:
-            svg.project.presets.unregister("badge")
+            svg.registry.project_preset.unregister("badge")
 
 
 class TestConfig:

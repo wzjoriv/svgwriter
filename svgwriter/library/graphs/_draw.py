@@ -26,6 +26,7 @@ from ._constants import (
 
 if TYPE_CHECKING:
     from ...model.elements.structure import Group
+    from ...types import ColorLike
 
 __all__ = ["draw", "is_graph"]
 
@@ -86,8 +87,8 @@ def _attribute(data: Mapping[str, Any], key: str, default: Any) -> Any:
 
 
 def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, labels: bool = True,
-               edge_labels: bool = False, node_radius: float = NODE_RADIUS, node_fill: Any = NODE_FILL,
-               edge_stroke: Any = EDGE_STROKE, edge_width: float = EDGE_WIDTH, seed: int = 0) -> Group:
+               edge_labels: bool = False, node_radius: float = NODE_RADIUS, node_fill: ColorLike = NODE_FILL,
+               edge_stroke: ColorLike = EDGE_STROKE, edge_width: float = EDGE_WIDTH, seed: int = 0) -> Group:
     """Draw a networkx, igraph or rustworkx graph as SVG elements you can restyle afterwards.
 
     Nodes become ``<circle>`` elements (id ``node-<name>``), edges ``<line>``

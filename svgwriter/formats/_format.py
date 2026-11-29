@@ -95,7 +95,7 @@ class Format:
     ('1', 3)
     >>> svg.formats.writer("tally.count").description
     'The number of top-level elements.'
-    >>> _ = svg.formats.unregister("count")
+    >>> _ = svg.registry.format.unregister("count")
     """
 
     name: ClassVar[str] = ""
@@ -188,7 +188,7 @@ class Format:
         """
         raise NotImplementedError(f"the {self.name} format cannot be read")
 
-    def write(self, document: Any, **options: Any) -> bytes | str:
+    def write(self, document: Document | list[Document], **options: Any) -> bytes | str:
         """Serialize *document* (a list of documents for a multi-page format).
 
         Parameters
@@ -313,5 +313,5 @@ def _load_builtins() -> None:
     load_formats()
 
 
-FORMATS: Final = FormatRegistry("format", _load_builtins, adds="svg.formats.register")
-"""Every :class:`Format` by name; ``writer(path)`` and ``reader(path)`` pick one by name or extension."""
+FORMATS: Final = FormatRegistry("format", _load_builtins)
+"""Every :class:`Format` by name, ``svg.registry.format``; ``writer(path)`` and ``reader(path)`` pick one by name or extension."""

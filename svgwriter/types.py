@@ -19,14 +19,17 @@ Examples
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
 import numpy as np
 
+from ._internal._typing import BlendModeName as _BlendModeName
 from .model.attributes.style import Style
 from .model.attributes.viewbox import ViewBox
 from .model.color.color import Color
 from .model.elements.animation import Ease
+from .model.elements.core import Element
+from .model.elements.filters import Filter, FilterPrimitive
 from .model.pathdata.commands import PathCommand
 from .model.pathdata.data import PathData
 from .model.transform.matrix import Matrix, Point
@@ -35,12 +38,24 @@ from .model.transform.transform import Transform
 from .model.units.angles import Angle
 from .model.units.lengths import Length
 
+if TYPE_CHECKING:
+    import numpy.typing as npt
+
+    from ._internal._presets import Event
+
 __all__ = [
+    "AlphaLike",
     "AngleLike",
+    "ArrayLike",
+    "BlendModeName",
     "Clock",
     "ColorLike",
     "Coordinates",
     "EaseLike",
+    "EaseName",
+    "EventLike",
+    "EventName",
+    "FilterLike",
     "LayoutLength",
     "LayoutMeasure",
     "LengthLike",
@@ -51,6 +66,7 @@ __all__ = [
     "PointLike",
     "PointsLike",
     "RepeatCount",
+    "SortKey",
     "StopSpec",
     "StyleLike",
     "TrackLike",
@@ -90,14 +106,38 @@ StyleLike: TypeAlias = Style | Mapping[str, object] | str
 """A :class:`~svgwriter.Style`, a mapping of properties, or a CSS declaration string."""
 MarkerOrient: TypeAlias = float | Literal["auto"]
 """A marker orientation: degrees or ``"auto"``."""
+FilterLike: TypeAlias = Filter | FilterPrimitive
+"""A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.FeGaussianBlur(3)``)."""
+BlendModeName: TypeAlias = _BlendModeName
+"""A CSS blend mode name (``"multiply"``, ``"screen"``, ...), for ``mix_blend_mode=`` and filter blends."""
+
+# arrays and pixels
+ArrayLike: TypeAlias = "npt.ArrayLike"
+"""Anything numpy turns into an array: an array, nested sequences of numbers, or a scalar."""
+AlphaLike: TypeAlias = "float | npt.ArrayLike"
+"""Image alpha: one opacity, or an array broadcastable to the image's ``(H, W)``."""
+
+# structure
+SortKey: TypeAlias = Callable[[Element], Any] | str
+"""A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
 # animation
-EaseLike: TypeAlias = Ease | str | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
+"""A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
+EaseLike: TypeAlias = Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
 """Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
 Clock: TypeAlias = str | float
 """An animation time: seconds as a number or an SVG clock string."""
 RepeatCount: TypeAlias = float | Literal["indefinite"]
 """A number of repeats or ``"indefinite"``."""
+EventName: TypeAlias = Literal[
+    "click", "hover", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
+    "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",
+    "SVGLoad",
+]
+"""A built-in event name from ``svg.registry.event``."""
+EventLike: TypeAlias = "EventName | Event | str"
+"""What starts an animation (``el.animate.on(...)``): a built-in event name, a registered one, or an ``Event``."""
 
 # layout
 LayoutLength: TypeAlias = float | str | Length

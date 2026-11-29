@@ -27,7 +27,7 @@ from .model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness
-    from .model.units.lengths import Length
+    from .types import LengthLike
 
 __all__ = ["Document"]
 
@@ -100,7 +100,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     (Length(value=210.0, unit=<Unit.MM: 'mm'>), 210.0)
     """
 
-    def __init__(self, width: float | Length | None = None, height: float | Length | None = None, *,
+    def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  **kwargs: Any) -> None:
         if size is not None:

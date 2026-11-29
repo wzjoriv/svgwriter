@@ -152,7 +152,7 @@ def test_a_custom_format_reads_the_event_name(swipe):
         doc, _ = _keyed("swipe")
         assert doc.export("zz-events") == "swipe"
     finally:
-        svg.formats.unregister("zz-events")
+        svg.registry.format.unregister("zz-events")
 
 
 def test_plugins_load_from_entry_points(monkeypatch, tmp_path):

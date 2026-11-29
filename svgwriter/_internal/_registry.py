@@ -16,7 +16,7 @@ from ._drawable import Drawable
 from ._errors import UnknownNameError
 from ._typing import P
 
-__all__ = ["Registry", "chainable", "owner_of"]
+__all__ = ["Catalogue", "Registry", "chainable", "owner_of"]
 
 T = TypeVar("T")
 S = TypeVar("S")
@@ -49,13 +49,13 @@ class Registry(Generic[T], Drawable):
     group : str, optional
         The entry-point group plugins register into. Defaults to None, which is ``"svgwriter.<kind>"``.
     adds : str, optional
-        What adds an entry, for the unknown-name message (``"svg.themes.register"``). Defaults to None,
+        What adds an entry, for the unknown-name message (``"svg.registry.theme"``). Defaults to None,
         which is ``"svg.registry.<kind>"``.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> "dark" in svg.themes.list(), svg.themes.group
+    >>> "dark" in svg.registry.theme.list(), svg.registry.theme.group
     (True, 'svgwriter.theme')
     """
 
@@ -285,6 +285,69 @@ class Registry(Generic[T], Drawable):
 
     def __repr__(self) -> str:
         return f"<{self.kind} registry: {', '.join(self.list())}>"
+
+
+class Catalogue(Generic[T], Drawable):
+    """A read-only view of a registry: the entries by name, built-in and registered ones alike.
+
+    Catalogues (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
+    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.dark``).
+
+    Parameters
+    ----------
+    registry : Registry
+        The registry viewed.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.themes.get("dark") is svg.themes.dark is svg.registry.theme.get("dark")
+    True
+    >>> "dark" in svg.themes, hasattr(svg.themes, "register")
+    (True, False)
+    """
+
+    def __svgwriter__(self) -> Any:
+        """The catalogue sheet of the registry it views (``doc.add(svg.themes)``, notebook display)."""
+        return self._registry.__svgwriter__()
+
+    def __init__(self, registry: Registry[T]) -> None:
+        self._registry = registry
+
+    def get(self, name: str) -> T:
+        """The entry named *name*; an unknown name raises :class:`UnknownNameError` with the closest names."""
+        return self._registry.get(name)
+
+    def find(self, name: str) -> T | None:
+        """The entry named *name*, or None."""
+        return self._registry.find(name)
+
+    def list(self) -> builtins.list[str]:
+        """Every name, built-in and registered."""
+        return self._registry.list()
+
+    def __getattr__(self, name: str) -> T:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        found = self._registry.find(name)
+        if found is None:
+            raise self._registry.missing(name)
+        return found
+
+    def __dir__(self) -> builtins.list[str]:
+        return sorted({*object.__dir__(self), *(n for n in self._registry.list() if n.isidentifier())})
+
+    def __contains__(self, name: object) -> bool:
+        return name in self._registry
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._registry)
+
+    def __len__(self) -> int:
+        return len(self._registry)
+
+    def __repr__(self) -> str:
+        return f"<{self._registry.kind} catalogue: {', '.join(self.list())}>"
 
 
 def chainable(method: Callable[Concatenate[S, P], object]) -> Callable[Concatenate[S, P], S]:

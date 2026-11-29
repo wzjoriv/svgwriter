@@ -17,10 +17,102 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AngleLike", "Clock", "ColorLike", "Coordinates", "EaseLike", "LayoutLength", "LayoutMeasure", "LengthLike", "MarkerOrient",
-    "PaddingLike", "PathDataLike", "Pivot", "PointLike", "PointsLike", "RepeatCount", "StopSpec", "StyleLike",
-    "TrackLike", "TracksLike", "TransformLike", "ViewBoxLike",
+    "AlphaLike", "AngleLike", "ArrayLike", "BlendModeName", "Clock", "ColorLike", "Coordinates", "EaseLike",
+    "EaseName", "EventLike", "EventName", "FilterLike", "LayoutLength", "LayoutMeasure", "LengthLike", "MarkerOrient",
+    "PaddingLike", "PathDataLike", "Pivot", "PointLike", "PointsLike", "RepeatCount", "SortKey", "StopSpec",
+    "StyleLike", "TrackLike", "TracksLike", "TransformLike", "ViewBoxLike",
 }
+
+ANY_ALLOWED = {
+    # attribute values of any SVG attribute, from the generated element signatures
+    *(f"{tag}.__init__({name})" for tag in ("Animate", "AnimateColor", "AnimateMotion", "AnimateTransform")
+      for name in ("from_", "to", "by")),
+    "Set.__init__(to)",
+    # objects of other libraries, or of any kind, handed to converters and registries
+    "Converter.read(item)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
+    "Document.from_object(item)", "FontPresets.register(item)", "InterpolatorPresets.register(item)",
+    "PathEffectPresets.register(item)", "converter(item)", "interpolator(item)", "path_effect(item)",
+    "draw(graph)", "from_skia(path)", "Face.__init__(typeface)", "Face.of(typeface)",
+    "Motion.tween(start)", "Motion.tween(end)",
+    # widget values, whose type is the control's own
+    "control(spec)", "Recorder.set(raw)",
+}
+WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "Number", "RangeSlider", "Segmented", "Slider",
+           "Swatches", "Text", "Toggle")
+
+
+def _any_parameters() -> set[str]:
+    """``Qualname(param)`` for every public callable parameter annotated with a bare ``Any``."""
+    import inspect
+    import types as pytypes
+
+    seen: set[int] = set()
+    found: set[str] = set()
+
+    def walk(owner: object, depth: int) -> None:
+        if id(owner) in seen or depth > 4:
+            return
+        seen.add(id(owner))
+        if isinstance(owner, pytypes.ModuleType):
+            names = getattr(owner, "__all__", [n for n in dir(owner) if not n.startswith("_")])
+        else:
+            names = [n for n in vars(owner) if not n.startswith("_") or n == "__init__"]
+        for name in names:
+            try:
+                value = getattr(owner, name)
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(value, pytypes.ModuleType):
+                if value.__name__.startswith("svgwriter"):
+                    walk(value, depth + 1)
+                continue
+            if not str(getattr(value, "__module__", "") or "").startswith("svgwriter"):
+                continue
+            if inspect.isclass(value):
+                walk(value, depth + 1)
+                continue
+            if not callable(value):
+                continue
+            try:
+                parameters = inspect.signature(value).parameters.values()
+            except (TypeError, ValueError):
+                continue
+            for parameter in parameters:
+                if parameter.kind in (parameter.VAR_POSITIONAL, parameter.VAR_KEYWORD):
+                    continue
+                if parameter.annotation in ("Any", typing.Any):
+                    found.add(f"{getattr(value, '__qualname__', name)}({parameter.name})")
+
+    walk(svg, 0)
+    return found
+
+
+def test_public_parameters_name_their_types():
+    loose = {entry for entry in _any_parameters() - ANY_ALLOWED if entry.split(".")[0] not in WIDGETS}
+    assert not loose, f"type these with svg.types aliases or allow them: {sorted(loose)}"
+
+
+def test_new_aliases_cover_their_forms():
+    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.FilterPrimitive}
+    assert "multiply" in typing.get_args(svg.types.BlendModeName)
+    assert "ease-in-out" in typing.get_args(svg.types.EaseName)
+    from svgwriter._internal._constants import BUILTIN_EVENTS
+
+    assert set(typing.get_args(svg.types.EventName)) == set(BUILTIN_EVENTS)
+    assert str in typing.get_args(svg.types.SortKey)
+    import inspect
+
+    assert "LengthLike" in str(inspect.signature(svg.Document).parameters["width"].annotation)
+
+
+def test_named_eases_take_underscores():
+    assert svg.Ease("ease_in_out")(0.5) == svg.Ease("ease-in-out")(0.5)
+
+
+def test_animations_start_on_an_event_object():
+    rect = svg.rect(0, 0, 4, 4, id="r")
+    rect.animate.on(svg.registry.event.get("click")).pulse()
+    assert "r.click" in svg.to_string(rect)
 
 
 def test_types_exports_every_alias():
@@ -63,6 +155,12 @@ reveal_type(r.contains((1, 2)))
 reveal_type(r.contains(np.zeros((3, 2))))
 p: svg.types.PointLike = (1.0, 2.0)
 reveal_type(svg.Matrix.translate(1, 2) @ p)
+operand: svg.types.FilterLike = svg.FeGaussianBlur(std_deviation=2)
+reveal_type(operand)
+key: svg.types.SortKey = "y"
+reveal_type(key)
+ease: svg.types.EaseName = "ease-in"
+reveal_type(ease)
 """
 
 
@@ -85,8 +183,13 @@ def test_editors_see_each_form(tmp_path):
     )
     report = json.loads(result.stdout)
     revealed = [d["message"] for d in report["generalDiagnostics"] if "Type of" in d["message"]]
-    assert len(revealed) == 4, report["generalDiagnostics"]
+    assert len(revealed) == 7, report["generalDiagnostics"]
     assert '"bool"' in revealed[0]
     assert '"bool"' in revealed[1]
     assert "ndarray" in revealed[2]
     assert '"Point"' in revealed[3]
+    assert "FeGaussianBlur" in revealed[4]
+    assert '"str"' in revealed[5] or "Literal['y']" in revealed[5]
+    assert "ease-in" in revealed[6]
+    errors = [d["message"] for d in report["generalDiagnostics"] if d["severity"] == "error"]
+    assert not errors, errors

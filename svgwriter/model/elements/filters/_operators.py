@@ -18,7 +18,7 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    from ...._internal._typing import BlendModeName
+    from ....types import BlendModeName, FilterLike
     from ..core import Element
     from ._compositing import BlendMode
     from ._filter import Filter
@@ -202,7 +202,7 @@ def _build(primitives: list[Element], attributes: dict[str, Any]) -> Filter:
     return built
 
 
-def layer(*operands: Filter | FilterPrimitive) -> Filter:
+def layer(*operands: FilterLike) -> Filter:
     """One filter stacking the results of *operands*, each run on the element, later ones on top.
 
     Parameters
@@ -250,7 +250,7 @@ def layer(*operands: Filter | FilterPrimitive) -> Filter:
     return _build([*primitives, FeMerge(*stacked)], attributes)
 
 
-def blend(bottom: Filter | FilterPrimitive, top: Filter | FilterPrimitive,
+def blend(bottom: FilterLike, top: FilterLike,
           mode: BlendMode | BlendModeName | str = DEFAULT_BLEND_MODE) -> Filter:
     """One filter blending *top*'s result onto *bottom*'s with *mode*, both run on the element.
 
@@ -314,7 +314,7 @@ def _alpha_of(source: str, used: set[str]) -> FilterPrimitive:
     return FeColorMatrix(ColorMatrixType.MATRIX, ALPHA_ONLY, in_=source, result=_fresh(name, used) if name in used else name)
 
 
-def chain(first: Filter | FilterPrimitive, second: Filter | FilterPrimitive) -> Filter:
+def chain(first: FilterLike, second: FilterLike) -> Filter:
     """One filter applying *first*, then *second* to its result, with clashing names kept apart.
 
     Parameters
@@ -399,7 +399,7 @@ class FilterOperators:
     __slots__ = ()
     _groupable: ClassVar[bool] = False
 
-    def __add__(self, other: Filter | FilterPrimitive) -> Filter:
+    def __add__(self, other: FilterLike) -> Filter:
         """``f + g``: one filter stacking *g*'s result over *f*'s, both run on the element."""
         return layer(self, other)  # type: ignore[arg-type]
 
@@ -407,19 +407,19 @@ class FilterOperators:
         """``x + f`` for a non-filter *x*: raises TypeError naming the filter operators."""
         raise TypeError(f"unsupported operand for +: {type(other).__name__} and filter; {_hint(other)}")
 
-    def __iadd__(self, other: Filter | FilterPrimitive) -> Any:
+    def __iadd__(self, other: FilterLike) -> Any:
         """``f += g``: *f* becomes ``f + g`` in place (a primitive rebinds to the new filter)."""
         return self._replace(layer(self, other))  # type: ignore[arg-type]
 
-    def __or__(self, other: Filter | FilterPrimitive) -> Filter:
+    def __or__(self, other: FilterLike) -> Filter:
         """``f | g``: one filter blending *g*'s result onto *f*'s with ``screen``."""
         return blend(self, other)  # type: ignore[arg-type]
 
-    def __ior__(self, other: Filter | FilterPrimitive) -> Any:
+    def __ior__(self, other: FilterLike) -> Any:
         """``f |= g``: *f* becomes ``f | g`` in place (a primitive rebinds to the new filter)."""
         return self._replace(blend(self, other))  # type: ignore[arg-type]
 
-    def blend(self, other: Filter | FilterPrimitive, mode: BlendMode | BlendModeName | str = DEFAULT_BLEND_MODE,
+    def blend(self, other: FilterLike, mode: BlendMode | BlendModeName | str = DEFAULT_BLEND_MODE,
               ) -> Filter:
         """A new filter blending *other*'s result onto this one's with *mode*.
 

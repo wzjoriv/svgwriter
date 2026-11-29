@@ -103,13 +103,13 @@ class TestRenderers:
             video.resolve_renderer("tests.video.test_video:WIDTH")
 
     def test_register(self) -> None:
-        @svg.renderers.register(name="test-solid")
+        @svg.registry.renderer.register(name="test-solid")
         def render(document: svg.Document, seconds: float) -> bytes:
             return solid_png(document, seconds)
 
         assert video.resolve_renderer("test-solid") is render
         assert svg.renderers is video.renderers
-        assert svg.renderers.unregister("test-solid") is render
+        assert svg.registry.renderer.unregister("test-solid") is render
 
     def test_iter_frames_and_update(self) -> None:
         seen: list[float] = []

@@ -10,7 +10,7 @@ from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final, TypeAlias
 
 from ..._internal._drawable import Drawable
-from ..._internal._registry import Registry
+from ..._internal._registry import Catalogue, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import DEFAULT_THEME, DOCUMENT_THEME_KEY, ROLE_ATTRIBUTES, ROLE_CLASS_PREFIX
@@ -25,12 +25,14 @@ if TYPE_CHECKING:
     from ...types import StyleLike
     from ..elements.core import Element
 
-__all__ = ["themes", "RoleSource", "Theme", "check_roles", "set_document_theme"]
+__all__ = ["THEMES", "themes", "RoleSource", "Theme", "check_roles", "set_document_theme"]
 
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 
-themes: Final[Registry[Theme]] = Registry("theme", adds="svg.themes.register")
-"""Every theme by name: ``svg.themes.register(theme)`` adds one, ``list()``, ``get(name)`` and ``unregister(name)``."""
+THEMES: Final[Registry[Theme]] = Registry("theme")
+"""The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
+themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
+"""Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
 
@@ -310,7 +312,7 @@ class Theme(ThemeFiles, Drawable):
             fonts = self._fonts.replace(**fonts)
         variant = Theme(name if name is not None else self._name, self._palette.replace(**(palette or {})),
                         fonts if fonts is not None else self._fonts, merged)
-        if themes.find(self._name, plugins=False) is self:
+        if THEMES.find(self._name, plugins=False) is self:
             return variant._from_file(self._name, None)
         return variant._from_file(self._extends, self._document)
 

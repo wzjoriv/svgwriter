@@ -48,7 +48,7 @@ to a record with `available`, `version`, `path`, `purpose` and `hint`; it is che
 Each program can also be named by an environment variable, `SVGWRITER_<NAME>` (`SVGWRITER_FFMPEG`,
 `SVGWRITER_DOT`, `SVGWRITER_MMDC`, `SVGWRITER_LATEX`, `SVGWRITER_DVISVGM`, ...), which wins over `PATH`.
 
-Packages add commands through the `svgwriter.command` entry-point group, and `commands.register(command)`
+Packages add commands through the `svgwriter.command` entry-point group, and `svg.registry.command(command)`
 adds one at run time (see [Extending svgwriter](../guides/extending.md)).
 
 ```{eval-rst}
@@ -56,7 +56,4 @@ adds one at run time (see [Extending svgwriter](../guides/extending.md)).
    :no-value:
 .. autofunction:: svgwriter.tools.cli.main
 .. autofunction:: svgwriter.capabilities
-
-.. autodata:: svgwriter.tools.cli.commands
-   :no-value:
 ```

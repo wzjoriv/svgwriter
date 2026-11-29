@@ -4,7 +4,7 @@ The ``Batch`` group: many similar items held as numpy columns until they are nee
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
@@ -22,6 +22,7 @@ from ._measure import ItemMeasures
 from ._transforms import ItemTransforms
 
 if TYPE_CHECKING:
+    from ...types import SortKey
     from ._motion import BatchMotion
 
 __all__ = ["Batch"]
@@ -331,7 +332,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for item, depth in zip(self.items, depths.tolist(), strict=True):
             item.z = depth
 
-    def sort(self, key: Callable[[Element], Any] | str | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
         """Reorder the items by *key*, back to front, and return the batch.
 
         ``key="z"`` orders by :attr:`item_z` and keeps a compact batch compact, reordering its

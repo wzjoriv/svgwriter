@@ -9,7 +9,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, TypeAlias
 
-from ..._internal._registry import Registry
+from ..._internal._registry import Catalogue, Registry
 from ..._internal._typing import AnyPath
 from ._constants import FRAME_PATTERN, FRAME_SUFFIX, TIME_SCALE, TIMECOUNT_RE
 from ._ffmpeg import encode, find_ffmpeg
@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "DEFAULT_FPS",
+    "RENDERERS",
     "renderers",
     "Renderer",
     "Update",
@@ -37,19 +38,21 @@ Update: TypeAlias = "Callable[[Document, float], object]"
 
 DEFAULT_FPS: Final = 30.0
 
-renderers: Final[Registry[Callable[[Document, float], FrameData]]] = Registry("renderer", adds="svg.renderers.register")
-"""Renderers by name, chosen with ``renderer="name"``: ``@svg.renderers.register`` adds one.
+RENDERERS: Final[Registry[Callable[[Document, float], FrameData]]] = Registry("renderer")
+"""The renderer registry, ``svg.registry.renderer``: ``@svg.registry.renderer(name=)`` adds one.
 
 Examples
 --------
 >>> import svgwriter as svg
->>> @svg.renderers.register(name="myraster")
+>>> @svg.registry.renderer(name="myraster")
 ... def render(document, seconds):
 ...     return document.render_png()
 >>> svg.renderers.get("myraster") is render
 True
->>> _ = svg.renderers.unregister("myraster")
+>>> _ = svg.registry.renderer.unregister("myraster")
 """
+renderers: Final[Catalogue[Callable[[Document, float], FrameData]]] = Catalogue(RENDERERS)
+"""Renderers by name, chosen with ``renderer="name"``: ``list()``, ``get(name)``."""
 
 
 def _skia(document: Document, seconds: float) -> FrameData:
@@ -58,7 +61,7 @@ def _skia(document: Document, seconds: float) -> FrameData:
     return render_frame(document, seconds)
 
 
-renderers.add_builtin("skia", _skia)
+RENDERERS.add_builtin("skia", _skia)
 
 
 def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
@@ -86,7 +89,7 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
 
     See Also
     --------
-    renderers : Register a named renderer.
+    svgwriter.registry.renderer : Register a named renderer.
 
     Examples
     --------
@@ -96,7 +99,7 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     >>> resolve_renderer("nope")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown renderer 'nope' (svg.renderers.register adds one)
+    svgwriter.errors.UnknownNameError: unknown renderer 'nope' (svg.registry.renderer adds one)
     """
     if callable(renderer):
         return renderer
@@ -110,7 +113,7 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     if not sep:
         found = renderers.find(renderer)
         if found is None:
-            raise renderers.missing(renderer)
+            raise RENDERERS.missing(renderer)
         return found
     found = getattr(importlib.import_module(module_name), attribute)
     if not callable(found):

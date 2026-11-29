@@ -15,52 +15,50 @@ render              rasterize scenes or an SVG file to PNG (skia-python)
 outline             write text as glyph outlines (skia-python)
 doctor              what works here, what is missing and how to install it
 
-Packages add commands through the ``svgwriter.command`` entry-point group (see :data:`commands`).
-"""
-
-from __future__ import annotations
-
-from collections.abc import Sequence
-from typing import Final
-
-import click
-
-from ... import __version__
-from ..._internal._registry import Registry
-from ._basic import add_basic_commands
-from ._constants import EXIT_ERROR, EXIT_FAILURE
-from ._doctor import add_doctor_command
-from ._media import add_media_commands
-from ._project import add_project_commands
-
-__all__ = ["commands", "app", "main"]
-
-commands: Final[Registry[click.Command]] = Registry("command", adds="svg.tools.cli.commands.register")
-"""Commands beside the built-in ones: ``commands.register(command)``, or the ``svgwriter.command`` entry points.
+Packages add commands through the ``svgwriter.command`` entry-point group or
+``svg.registry.command``:
 
 Examples
 --------
 >>> import click
->>> from svgwriter.tools.cli import commands, main
->>> @commands.register
+>>> import svgwriter as svg
+>>> from svgwriter.tools.cli import main
+>>> @svg.registry.command
 ... @click.command(help="Say hello.")
 ... def hello() -> None:
 ...     click.echo("hello")
 >>> main(["hello"])
 hello
 0
->>> _ = commands.unregister("hello")
+>>> _ = svg.registry.command.unregister("hello")
 """
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+import click
+
+from ... import __version__
+from ..._internal._commands import COMMANDS as _COMMANDS
+from ._basic import add_basic_commands
+from ._constants import EXIT_ERROR, EXIT_FAILURE
+from ._doctor import add_doctor_command
+from ._media import add_media_commands
+from ._project import add_project_commands
+
+__all__ = ["app", "main"]
+
 
 
 class _Commands(click.Group):
     """The built-in commands, then the ones in :data:`commands`."""
 
     def list_commands(self, ctx: click.Context) -> list[str]:
-        return sorted({*super().list_commands(ctx), *commands.list()})
+        return sorted({*super().list_commands(ctx), *_COMMANDS.list()})
 
     def get_command(self, ctx: click.Context, cmd_name: str) -> click.Command | None:
-        return super().get_command(ctx, cmd_name) or commands.find(cmd_name)
+        return super().get_command(ctx, cmd_name) or _COMMANDS.find(cmd_name)
 
 
 @click.group(name="svgwriter", cls=_Commands, invoke_without_command=True,

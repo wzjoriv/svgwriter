@@ -14,6 +14,8 @@ import numpy as np
 from ._constants import CHANNEL_SCALE, SERIAL_LIMIT
 
 if TYPE_CHECKING:
+    import numpy.typing as npt
+
     from ..document import Document
 
 __all__ = ["rasterize_many"]
@@ -31,7 +33,7 @@ def _render(job: tuple[str, str | None, dict[str, Any], bool]) -> np.ndarray:
     return np.clip(np.rint(pixels * CHANNEL_SCALE), 0, CHANNEL_SCALE).astype(np.uint8) if small else pixels
 
 
-def rasterize_many(documents: Iterable[Document], *, processes: int | None = None, dtype: Any = np.float32,
+def rasterize_many(documents: Iterable[Document], *, processes: int | None = None, dtype: npt.DTypeLike = np.float32,
                    **options: Any) -> list[np.ndarray]:
     """Rasterize several documents in parallel worker processes.
 

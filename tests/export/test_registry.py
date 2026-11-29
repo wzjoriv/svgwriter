@@ -46,12 +46,12 @@ class TestRegistry:
             type("Again", (svg.Format,), {}, name="count-test")
         with pytest.raises(NotImplementedError, match="cannot be read"):
             svg.formats.get("count-test").read(b"")
-        svg.formats.unregister("count-test")
+        svg.registry.format.unregister("count-test")
         assert "count-test" not in svg.formats.list()
         with pytest.raises(KeyError, match="unknown format 'count-test'"):
-            svg.formats.unregister("count-test")
+            svg.registry.format.unregister("count-test")
         with pytest.raises(KeyError, match="built in"):
-            svg.formats.unregister("png")
+            svg.registry.format.unregister("png")
 
     def test_save_and_open_round_trip(self, tmp_path) -> None:
         doc = drawing()
