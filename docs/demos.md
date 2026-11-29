@@ -28,14 +28,14 @@ the same parameters written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook]
 UI from `VStack`, `HStack` and `Grid`, with controls for the shell style, key shape, keypad layout, display
 font, size and alignment, history line, key font and weight, spacing and palette. Outputs: SVG, PNG and PDF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/calculator-kit/calculator-kit.ipynb).
 
-## Effects
+## Game title screen
 
-![A retro game title screen with fire and metal title words and glowing menu buttons](_static/demos/effects.gif)
+![A retro game title screen with fire and metal title words and glowing menu buttons](_static/demos/game-title-screen.gif)
 
-[`demos/effects`](https://github.com/wzjoriv/svgwriter/tree/main/demos/effects): a retro game title screen
+[`demos/game-title-screen`](https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen): a retro game title screen
 whose two title words carry their own effects (still selectable text), a blinking "Press start" and menu
 buttons that glow and respond to hover and click, with controls for the title and each effect. Outputs: an
-animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/effects/effects.ipynb).
+animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb).
 
 ## Planets lesson
 
@@ -47,12 +47,12 @@ orbits to scale, the Sun beside Betelgeuse with 100 Suns counted up, and a quiz 
 question is clicked. Outputs: a video, an animated SVG per slide and one PowerPoint deck
 (`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/planets-explainer/planets-explainer.ipynb).
 
-## Blobs
+## Hero banner
 
-![A website hero banner with gooey blobs](_static/demos/blobs.gif)
+![A website hero banner with gooey blobs](_static/demos/hero-banner.gif)
 
-[`demos/blobs`](https://github.com/wzjoriv/svgwriter/tree/main/demos/blobs): a website hero banner: a headline
-and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/blobs/blobs.ipynb).
+[`demos/hero-banner`](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner): a website hero banner: a headline
+and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
 
 ## Poster
 

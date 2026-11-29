@@ -11,11 +11,11 @@ from .test_demos import NAMES, _quick_copy
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 CONTROLLED = {
-    "blobs": {"count", "melt", "speed"},
+    "hero-banner": {"count", "melt", "speed"},
     "calculator-kit": {"style", "shape", "layout", "accent"},
     "playing-card": {"rank", "suit", "hue", "iridescence"},
     "poster": {"theme", "hue", "title"},
-    "effects": {"title", "first", "second", "buttons"},
+    "game-title-screen": {"title", "first", "second", "buttons"},
 }
 
 
@@ -55,14 +55,14 @@ def test_poster_controls_restyle_it(tmp_path: Path) -> None:
 
 
 def test_effect_dropdowns_swap_the_effects(tmp_path: Path) -> None:
-    project = _quick_copy("effects", tmp_path)
+    project = _quick_copy("game-title-screen", tmp_path)
     plain = project.build(["svg"])[0].read_text(encoding="utf-8")
     swapped = project.build(["svg"], values={"first": "ice", "second": "neon", "title": "Neon Ruins"})[0].read_text(encoding="utf-8")
     assert swapped != plain and "Ruins" in swapped and "Ruins" not in plain
 
 
-def test_blobs_speed_shortens_the_loop(tmp_path: Path) -> None:
-    project = _quick_copy("blobs", tmp_path)
+def test_hero_banner_speed_shortens_the_loop(tmp_path: Path) -> None:
+    project = _quick_copy("hero-banner", tmp_path)
     slow, fast = (project.build(["svg"], values={"speed": speed})[0].read_text(encoding="utf-8") for speed in (1.0, 2.0))
     assert 'dur="4s"' in slow or 'dur="4"' in slow
     assert 'dur="2s"' in fast or 'dur="2"' in fast

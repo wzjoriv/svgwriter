@@ -5,7 +5,8 @@
 .role-title { fill:#ff5d8f;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
 .role-subtitle { fill:#b2b1bd;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
 .role-button { fill:#7c5cff;stroke:none }
-.role-button-label { fill:#ffffff }</style>
+.role-button-label { fill:#ffffff }
+.role-glint { fill:#ffffff;opacity:0.35 }</style>
   <defs>
     <linearGradient id="linearGradient1" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffb347"/>
@@ -37,14 +38,14 @@
       <animateTransform attributeName="transform" values="0 0;0.669235 -6.25168;3.084 -12.2626;7.21783 -17.7701;13.0254 -22.5334;20.4432 -26.3444;29.3898 -29.0365;39.7673 -30.4921;51.462 -30.6475;64.3457 -29.4959;78.2772 -27.0877;93.104 -23.5281;108.664 -18.9727;124.786 -13.6206;141.293 -7.70572;158.006 -1.48653;174.74 4.76515;191.312 10.7761;207.541 16.2836;223.25 21.0469;238.265 24.8579;252.423 27.55;265.567 29.0055;277.555 29.1609;288.255 28.0094;297.55 25.6012;305.338 22.0416;311.533 17.4862;316.067 12.1341;318.892 6.21919;319.975 0;319.306 -6.25168;316.891 -12.2626;312.758 -17.7701;306.95 -22.5334;299.532 -26.3444;290.586 -29.0365;280.208 -30.4921;268.513 -30.6475;255.63 -29.4959;241.698 -27.0877;226.871 -23.5281;211.312 -18.9727;195.19 -13.6206;178.682 -7.70572;161.97 -1.48653;145.236 4.76515;128.663 10.7761;112.434 16.2836;96.7257 21.0469;81.7105 24.8579;67.5529 27.55;54.4081 29.0055;42.42 29.1609;31.72 28.0094;22.4254 25.6012;14.6379 22.0416;8.44289 17.4862;3.90824 12.1341;1.08362 6.21919;0 5.68434e-14" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
     </circle>
   </g>
-  <g fill="#ffffff" opacity="0.35">
-    <circle cx="677.2" cy="182" r="8"/>
+  <circle cx="677.2" cy="182" r="8" class="role-glint"/>
+  <g>
+    <text x="64" y="150" style="font-size:44;font-weight:bold" class="role-title">Ideas that flow</text>
+    <text x="64" y="192" style="font-size:18" class="role-subtitle">Sketch, iterate and ship drawings from plain Python.</text>
   </g>
-  <text x="64" y="150" style="font-size:44;font-weight:bold" class="role-title">Ideas that flow</text>
-  <text x="64" y="192" style="font-size:18" class="role-subtitle">Sketch, iterate and ship drawings from plain Python.</text>
   <g id="g1">
     <rect x="64" y="228" width="168" height="52" rx="26" class="role-button"/>
-    <text x="148" y="261" style="font-size:18;font-weight:bold;text-anchor:middle" class="role-button-label">Get started</text>
+    <text x="148" y="260" style="font-size:18;font-weight:bold;text-anchor:middle" class="role-button-label">Get started</text>
     <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
   </g>
 </svg>

@@ -1,0 +1,29 @@
+# A night sky: a deep blue panel, pale ink, a book serif, a warm prompt and dark labels on lit buttons.
+name = "game-title-screen"
+extends = "dark"
+
+[palette]
+background = "#070b14"
+surface = "#0f172a"
+foreground = "#e2e8f0"
+muted = "#64748b"
+border = "#1e293b"
+star = "#ffffff"
+prompt = "#fde68a"     # the blinking "Press start"
+ink = "#0f172a"        # labels on the lit menu buttons
+
+[fonts]
+family = "Georgia, 'Times New Roman', serif"
+
+[fonts.sizes]
+text = 30
+caption = 13
+
+[roles.star]
+fill = "{palette.star}"
+
+[roles.prompt]
+fill = "{palette.prompt}"
+
+[roles.label]
+fill = "{palette.ink}"
