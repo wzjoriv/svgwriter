@@ -333,3 +333,14 @@ def test_unused_features_keep_output():
     doc += card
     text = doc.to_string()
     assert "clipPath" not in text and "tspan" not in text
+
+
+def test_effects_grow_frames_unless_measured_by_geometry():
+    def key(measure):
+        legend = svg.text("A", font_size=12)
+        legend.filter = svg.filters.glow(radius=3)
+        return svg.VStack(legend, padding=6, background="box", measure=measure)
+
+    visual, geometry = key("visual"), key("geometry")
+    assert visual.bbox.height > geometry.bbox.height
+    assert geometry.visual_bbox == geometry.bbox

@@ -231,6 +231,26 @@ print(row[1].bbox.x)                                     # 73: after the shadow,
 tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometry")
 ```
 
+### Effects and layout size
+
+Because effects take room, an effect on a child grows the group around it. A glow on a key's legend
+makes the key taller and wider by the glow's reach, even though the glow is meant to spill over the
+keycap, and a grid of such keys grows with them. Set `measure="geometry"` on the group that should keep
+its size (here the key): it then lays out its children by their geometry, and the effect paints over the
+padding instead of pushing it out.
+
+```python
+import svgwriter as svg
+
+def key(label, measure="visual"):
+    legend = svg.text(label, font_size=12)
+    legend.filter = svg.filters.glow(radius=3)
+    return svg.VStack(legend, padding=6, align="center", background="box", measure=measure)
+
+print(round(key("A").bbox.height, 1))                       # 37.4: grown by the glow
+print(round(key("A", measure="geometry").bbox.height, 1))   # 25.4: the text and padding only
+```
+
 ## Layout order and drawing order
 
 A frame keeps the layout order of its children (its `slots`) apart from their drawing order.

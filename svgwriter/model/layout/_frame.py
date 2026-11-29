@@ -410,6 +410,10 @@ class Frame(Group):
     def measure(self) -> LayoutMeasure:
         """The box children take up: ``"visual"`` (stroke and effects included) or ``"geometry"``.
 
+        With ``"visual"`` (the default) an effect on a child, such as a glow on a label, grows
+        this frame by the effect's reach; ``"geometry"`` keeps the frame at its children's
+        geometric size and lets the effect paint over the padding.
+
         Examples
         --------
         >>> import svgwriter as svg
