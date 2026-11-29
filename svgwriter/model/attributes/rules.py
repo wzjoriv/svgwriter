@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
+from ..._internal._generation import bump
 from ._constants import (
     AT_BLOCK_RE,
     CLASS_KEY,
@@ -328,3 +329,4 @@ def set_class_rules(root: Element, rules: dict[str, list[Rule]]) -> None:
     'red'
     """
     object.__setattr__(root, ROOT_RULES, rules)
+    bump()

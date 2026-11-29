@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._generation import Attributes, Children
 from ..transform.matrix import Matrix
 from ._kinds import INSTANCES, TEXTS
 
@@ -39,7 +40,7 @@ def item_markup_names(batch: Batch) -> list[str]:
 def _blank(cls: type[Element], attributes: dict[str, Any], children: list[Any], parent: Element) -> Element:
     """An element of *cls* holding *attributes*, built without running each constructor."""
     element = cls.__new__(cls)
-    element.__dict__.update(attributes=attributes, children=children, parent=parent)
+    element.__dict__.update(attributes=Attributes(attributes), children=Children(children), parent=parent)
     return element
 
 

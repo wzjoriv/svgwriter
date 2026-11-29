@@ -10,6 +10,7 @@ from itertools import accumulate
 from math import lcm
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, VISUAL
@@ -267,6 +268,7 @@ class Grid(Frame):
         object.__setattr__(child, SPAN, (_number(columns), _number(rows)))
         object.__setattr__(child, CELL, (None if column is None else _number(column),
                                          None if row is None else _number(row)))
+        bump()
         return child
 
     def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,

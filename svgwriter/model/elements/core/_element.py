@@ -9,6 +9,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, ISOLATED_LAYERS
+from ...._internal._generation import bump, tracked_attributes, tracked_children
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -156,11 +157,17 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     def __setattr__(self, name: str, value: AttrValue) -> None:
         if name in INSTANCE_FIELDS or name.startswith("_") and not name.endswith("_"):
+            if name == "attributes":
+                value = tracked_attributes(value)
+            elif name == "children":
+                value = tracked_children(value)
             object.__setattr__(self, name, value)
+            bump()
             return
         key = svg_name(name)
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
+            bump()
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             raise UnknownAttributeError(type(self).__name__, name)
@@ -169,6 +176,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     def __delattr__(self, name: str) -> None:
         if name in self.__dict__ or hasattr(type(self), name):
             object.__delattr__(self, name)
+            bump()
         else:
             self.attributes.pop(svg_name(name), None)
 

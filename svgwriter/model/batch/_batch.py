@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
 
+from ..._internal._generation import bump
 from ..._internal._typing import Self
 from ..attributes.cascade import INHERITED
 from ..attributes.names import svg_name
@@ -380,6 +381,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for name in ("_item_z", "_matrix", "_content"):
             if self.__dict__.get(name) is not None:
                 vars(self)[name] = frozen(self.__dict__[name][order])
+        bump()
         if self._points is not None and self._offsets is not None:
             bounds = self._offsets
             pieces = [self._points[bounds[index]:bounds[index + 1]] for index in order.tolist()]
