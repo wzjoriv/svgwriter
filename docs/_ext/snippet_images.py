@@ -38,10 +38,17 @@ def _render(app: Any) -> None:
     app.env.snippet_images = _tool().write_images(Path(app.srcdir) / FOLDER)
 
 
-def _figure(names: list[str]) -> Any:
+def _figure(app: Any, names: list[str]) -> Any:
+    """The pictures as ``<img>``; those that react to the pointer inline, as images do not get pointer events."""
+    tool = _tool()
     figure = nodes.figure(classes=["snippet-result"])
     for name in names:
-        figure += nodes.image(uri=f"/{FOLDER}/{name}", alt=ALT)
+        svg = (Path(app.srcdir) / FOLDER / name).read_text(encoding="utf-8")
+        if tool.is_interactive(svg):
+            html = f'<div class="snippet-inline">{tool.inline_markup(svg, ALT)}</div>'
+            figure += nodes.raw("", html, format="html")
+        else:
+            figure += nodes.image(uri=f"/{FOLDER}/{name}", alt=ALT)
     return figure
 
 
@@ -54,7 +61,7 @@ def _guide_blocks(app: Any, doctree: Any) -> None:
     blocks = [node for node in doctree.findall(nodes.literal_block) if node.get("language") == "python"]
     for index, block in enumerate(blocks):
         if found.get(index):
-            _after(block, _figure(found[index]))
+            _after(block, _figure(app, found[index]))
 
 
 def _docstring_examples(app: Any, doctree: Any) -> None:
@@ -75,7 +82,7 @@ def _docstring_examples(app: Any, doctree: Any) -> None:
                 name = f"api-{slug}-{number}-{index}-{count}.svg"
                 (out / name).write_text(picture, encoding="utf-8")
                 names.append(name)
-            _after(blocks[index], _figure(names))
+            _after(blocks[index], _figure(app, names))
 
 
 def _ancestors(node: Any) -> Any:
