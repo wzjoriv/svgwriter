@@ -9,7 +9,7 @@ from typing import Final
 __all__ = [
     "ANCHORS", "ARROW_LENGTH", "ARROW_SPREAD", "ASCENT", "EXPORT_FAMILIES", "EXPORT_TOLERANCE", "FONTS",
     "LINE_HEIGHT",
-    "OPACITY_SCALE", "ROUND_FRACTION", "ROUND_RADIUS", "SOURCE", "TRANSPARENT"
+    "OPACITY_SCALE", "PAGE_KEY", "ROUND_FRACTION", "ROUND_RADIUS", "SOURCE", "TRANSPARENT"
 ]
 
 TRANSPARENT: Final = "transparent"
@@ -27,4 +27,6 @@ ARROW_SPREAD: Final = 25.0
 OPACITY_SCALE: Final = 100.0
 EXPORT_TOLERANCE: Final = 0.1
 SOURCE: Final = "svgwriter"
+PAGE_KEY: Final = "page"
+"""The top-level scene entry where svgwriter records the page size, so a scene reads back on its page."""
 EXPORT_FAMILIES: Final = {"mono": 3, "consolas": 3, "courier": 3, "cursive": 1, "comic": 8}

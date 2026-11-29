@@ -76,3 +76,33 @@ def test_animation_from_an_unset_property_starts_at_its_default():
     doc = svg.Document.from_string(
         SMIL_HEAD + '<animate attributeName="fill" to="rgb(255,0,0)" dur="2s"/></rect></svg>')
     assert str(doc.at(1).get_element_by_id("r").get("fill")).replace(" ", "") in ("rgb(128,0,0)", "#800000")
+
+
+def _shared(definition, name):
+    """Use *definition* in a throwaway document first, so the tested one holds its own copy."""
+    other = svg.Document(10, 10)
+    other.rect(0, 0, 10, 10, **{name: definition})
+    other.to_string()
+
+
+def test_at_rasterize_animates_shared_gradient_and_light():
+    import numpy as np
+
+    gradient = svg.LinearGradient()
+    stop = gradient.append(svg.Stop(offset=0, stop_color="red"))
+    gradient.append(svg.Stop(offset=1, stop_color="green"))
+    stop.animate.tween("stop-color", "red", "blue", 2)
+    lit = svg.filters.point_light(0.1, 0.1)
+    lit.children[0].children[0].animate.tween("x", 0.1, 0.9, 2)
+    _shared(gradient, "fill")
+    _shared(lit, "filter")
+    doc = svg.Document(60, 60)
+    doc.rect(0, 0, 60, 30, fill=gradient)
+    doc.rect(0, 30, 60, 30, fill="gray", filter=lit)
+    frame = doc.at(2)
+    text = frame.to_string()
+    assert 'stop-color="blue"' in text and 'x="0.9"' in text and "<animate" not in text
+    pixels = frame.rasterize()
+    assert np.abs(pixels - svg.Document.from_string(text).rasterize()).max() < 1e-6
+    assert pixels[10, 2, 2] > 0.9
+    assert np.abs(pixels - doc.at(0).rasterize()).max() > 0.1

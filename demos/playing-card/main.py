@@ -7,7 +7,7 @@ An adjustable playing card. `@svg.widgets.controls` declares a control per param
 
 # %%
 from animations import deal
-from components import PIP_COLUMNS, corner_index, court, pips
+from components import MARGIN, PIP_COLUMNS, face
 
 import svgwriter as svg
 
@@ -15,9 +15,6 @@ RANKS = ["A", *PIP_COLUMNS, "J", "Q", "K"]
 SUITS = {"♠": "foreground", "♥": "error", "♦": "error", "♣": "foreground"}
 """Each suit's ink, as a palette colour of the theme."""
 ASPECT = 1.4      # poker cards are 63 x 88 mm
-MARGIN = 24       # felt around the card
-INSET = 0.2       # share of the card width kept free for the corner indices
-FRAME = 0.85      # the dashed frame, as a share of that inset
 
 # %% [markdown]
 # The card is a function of its controls. The corner indices, the pips and the court panel are layout
@@ -43,33 +40,9 @@ def card(doc: svg.Document, *, rank: str = "Q", suit: str = "♥", hue: float = 
     accent = svg.Color.from_hsl(hue, 0.65, 0.45)
     doc.rect(0, 0, width + 2 * MARGIN, height + 2 * MARGIN).as_role("felt")
 
-    with doc.group() as face:
-        stock = doc.rect(MARGIN, MARGIN, width, height, rx=radius, stroke=accent, stroke_width=2).as_role("surface")
-        if glow:
-            stock.filter = svg.filters.glow(8, color=accent)
-        if iridescence:
-            doc.rect(MARGIN, MARGIN, width, height, rx=radius, opacity=iridescence,
-                     fill=svg.gradients.iridescent(hue, sweep=240, angle=35))
-        inner = width * INSET
-        frame = inner * FRAME
-        doc.rect(MARGIN + frame, MARGIN + frame, width - 2 * frame, height - 2 * frame,
-                 rx=max(radius - frame, 0), fill="none", stroke=accent, stroke_width=1, stroke_dasharray="4 3")
-
-        middle_w, middle_h = width - 2 * inner, height - 2 * inner
-        if rank in ("J", "Q", "K"):
-            middle = court(rank, suit, ink, accent, width=middle_w, height=middle_h, radius=max(radius - inner, 2))
-        else:
-            middle = pips(rank, suit, ink, width=middle_w * 0.8, height=middle_h * 0.9, size=width * 0.15)
-        holder = svg.HStack(middle, width=middle_w, height=middle_h, align="center", justify="center")
-        holder.matrix = svg.Matrix.translate(MARGIN + inner, MARGIN + inner)
-        doc += holder
-
-        centre = (MARGIN + width / 2, MARGIN + height / 2)
-        for turn in (0, 180):
-            index = corner_index(rank, suit, ink)
-            index.matrix = svg.Matrix.rotate(turn, *centre) @ svg.Matrix.translate(MARGIN + inner * 0.12, MARGIN + inner * 0.15)
-            doc += index
-    face.animate.apply(deal)
+    group = face(doc, rank, suit, ink, accent, hue=hue, iridescence=iridescence, glow=glow, radius=radius,
+                 width=width, height=height)
+    group.animate.apply(deal)
     return doc.fit()
 
 

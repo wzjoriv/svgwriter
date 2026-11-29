@@ -6,12 +6,12 @@ to `build`, and writes every output listed there.
 
 # %%
 import svgwriter as svg
-from animations import bob
+from animations import rise
 from components import title_block
 
 # %% [markdown]
 # `build` draws into that document. Shapes take their colors from theme roles, the title comes from a
-# component, and the star moves with this project's own `bob` animation.
+# component, and the star moves with this project's own `rise` animation.
 
 # %%
 def build(doc: svg.Document) -> None:
@@ -21,7 +21,7 @@ def build(doc: svg.Document) -> None:
     doc += title_block("{{ project_name }}", "Edit main.py, then run svgwriter build", x=56, y=96)
     star = svg.paths.star(box.width / 2, box.height / 2 + 60, 110, 48)
     doc += star
-    star.animate.apply(bob, height=16)
+    star.animate.apply(rise, height=16)
 
 
 # %%

@@ -136,5 +136,8 @@ def test_hpgl_without_page_flips_about_drawing_top():
 
     doc = svg.Document(100, 50)
     doc.rect(10, 5, 20, 10, stroke="black", fill="none")
-    back = svg.formats.reader("hpgl").read(svg.export.export(doc, "hpgl").encode())
-    assert back[0].bbox.y == pytest.approx(0, abs=1e-3)
+    written = svg.export.export(doc, "hpgl")
+    back = svg.formats.reader("hpgl").read(written.encode())
+    assert back[0].bbox.y == pytest.approx(5, abs=0.1) and back.root.get("height") == pytest.approx(50, abs=0.1)
+    pageless = "".join(line for line in written.splitlines() if not line.startswith("IP"))
+    assert svg.formats.reader("hpgl").read(pageless.encode())[0].bbox.y == pytest.approx(0, abs=1e-3)

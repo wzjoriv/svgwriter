@@ -176,11 +176,11 @@ class Output:
         >>> doc.rasterize(pixels=(64, 64), padding=2).shape
         (64, 64, 4)
         """
-        from ..ops.render import rasterize
+        from ..ops.render import rasterize_prepared
 
         with self._prepared():
-            return rasterize(self, scale=scale, pixels=pixels, padding=padding, background=background,
-                             snapshot=snapshot)
+            return rasterize_prepared(self, scale=scale, pixels=pixels, padding=padding, background=background,
+                                      snapshot=snapshot)
 
     def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
         """Render to PNG bytes.

@@ -4,7 +4,8 @@ Several runs of a text's characters picked together: ``text[[0, 3, 5]]``, a mask
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
+import functools
+from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any
 
 from ._character import CharacterRange
@@ -12,10 +13,12 @@ from ._character import CharacterRange
 if TYPE_CHECKING:
     from ....types import LengthLike
     from ...color.paint import PaintValue
-    from .._accessors import SelectionEffects
+    from .._accessors import PathEffects, SelectionEffects, SelectionInteractions
+    from .._motion import Motion
+    from ..shapes import Path
     from ._text import Text
 
-__all__ = ["CharacterSelection", "runs_of"]
+__all__ = ["CharacterSelection", "SelectionMotion", "runs_of"]
 
 
 def runs_of(positions: Sequence[int]) -> list[tuple[int, int]]:
@@ -27,6 +30,61 @@ def runs_of(positions: Sequence[int]) -> list[tuple[int, int]]:
         else:
             runs.append((position, position + 1))
     return runs
+
+
+class SelectionMotion:
+    """``selection.animate``: each animation preset or behavior runs on the layer of every run of the selection.
+
+    Every :attr:`Element.animate <svgwriter.model.elements.Element.animate>` preset is here with its own
+    arguments; each call returns this object to chain.
+
+    Parameters
+    ----------
+    motions : sequence of Motion
+        The presets of each run's layer.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(200, 40)
+    >>> line = doc.text("Hello world", x=0, y=30)
+    >>> _ = line[[0, 6]].animate.fade_in(1).spin(2)
+    >>> [[child.tag for child in layer.children if not isinstance(child, str) and child.tag.startswith("anim")]
+    ...  for layer in (line[0:1].isolate(), line[6:7].isolate())]
+    [['animate', 'animateTransform'], ['animate', 'animateTransform']]
+    """
+
+    __slots__ = ("motions",)
+
+    def __init__(self, motions: Sequence[Motion]) -> None:
+        self.motions = tuple(motions)
+
+    def __call__(self, name: str, /, *args: Any, **options: Any) -> SelectionMotion:
+        """Run the animation preset or behavior registered as *name* on every run: ``sel.animate("fade_in", 1)``."""
+        for motion in self.motions:
+            motion(name, *args, **options)
+        return self
+
+    def __getattr__(self, name: str) -> Callable[..., SelectionMotion]:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        methods = [getattr(motion, name) for motion in self.motions]
+
+        @functools.wraps(methods[0] if methods else self.__call__)
+        def run(*args: Any, **options: Any) -> SelectionMotion:
+            for method in methods:
+                method(*args, **options)
+            return self
+
+        return run
+
+    def __dir__(self) -> list[str]:
+        from .._motion import Motion
+
+        return sorted(name for name in dir(Motion) if not name.startswith("_"))
+
+    def __repr__(self) -> str:
+        return f"SelectionMotion(runs={len(self.motions)})"
 
 
 class CharacterSelection:
@@ -110,6 +168,101 @@ class CharacterSelection:
         from .._accessors import SelectionEffects
 
         return SelectionEffects(self)
+
+    @property
+    def animate(self) -> SelectionMotion:
+        """Animation presets on every run: ``sel.animate.fade_in(1)``; each run moves onto a layer of its own.
+
+        Returns
+        -------
+        SelectionMotion
+            The presets, run on the layer of every run.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> _ = line[[0, 6]].animate.fade_in(1)
+        >>> [layer.children[-1].tag for layer in (line[0:1].isolate(), line[6:7].isolate())]
+        ['animate', 'animate']
+        """
+        return SelectionMotion([run.animate for run in self.ranges])
+
+    @property
+    def interact(self) -> SelectionInteractions:
+        """Interaction presets on every run: ``sel.interact.hover(fill="tomato")``; each returns the selection.
+
+        Returns
+        -------
+        SelectionInteractions
+            The presets, applied to the layer of every run.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> picked = line[[0, 6]]
+        >>> picked.interact.hover(fill="tomato") is picked
+        True
+        """
+        from .._accessors import SelectionInteractions
+
+        return SelectionInteractions(self)
+
+    @property
+    def path_effect(self) -> PathEffects:
+        """Path effects on the outline of every selected character (:meth:`to_path`); each returns a new path.
+
+        Returns
+        -------
+        PathEffects
+            The path effects, bound to the selection's outline.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> line = svg.text("Hello world", x=0, y=30, font_size=20)
+        >>> line[[0, 6]].path_effect.roughen(seed=1).tag
+        'path'
+        """
+        return self.to_path().path_effect
+
+    def to_path(self, **kwargs: Any) -> Path:
+        """The outlines of every selected character as one ``<path>``, styled like the first run.
+
+        Parameters
+        ----------
+        **kwargs
+            Attributes set on the path.
+
+        Returns
+        -------
+        Path
+            The outline path, with the text's transform baked in.
+
+        Raises
+        ------
+        ValueError
+            If the selection is empty.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.text("Hello", x=0, y=20, fill="red")[[0, 4]].to_path().get("fill")
+        'red'
+        """
+        from ...pathdata.data import PathData
+
+        if not self.ranges:
+            raise ValueError("the selection is empty, so it has no outline")
+        text = self.ranges[0].text
+        boxes = [box for run in self.ranges for box in run._boxes()]
+        data = sum((box.placed() for box in boxes), PathData()).transformed(text.matrix)
+        path = text._styled_path(data, boxes[0].source if boxes else None)
+        path.update(**kwargs)
+        return path
 
     def __repr__(self) -> str:
         return f"CharacterSelection({self.chars!r}, runs={len(self.ranges)})"

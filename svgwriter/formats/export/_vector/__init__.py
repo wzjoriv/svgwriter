@@ -325,7 +325,7 @@ def read_eps(data: bytes) -> Document:
     return read(data)
 
 
-class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True):
+class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True):
     write = staticmethod(pdf)
     read = staticmethod(read_pdf)
 

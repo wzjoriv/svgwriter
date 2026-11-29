@@ -31,7 +31,8 @@ def export(document: Document | Sequence[Document], format: str, *, seconds: flo
     seconds : float, optional
         Export the SMIL animation frame at this many seconds (see
         :meth:`Document.at`) instead of the document as written. Defaults to
-        None, which keeps animations (formats without animation show t = 0).
+        None, which keeps animations (formats without animation draw the
+        document as written and report the animations dropped).
     **options
         Passed to the exporter function (see each format in ``svg.formats``).
 

@@ -70,7 +70,7 @@ class TestPresets:
             pytest.importorskip("pptx")
         project = svg.Project.new(tmp_path / "demo", preset=preset)
         layout = {"svgwriter.toml", "main.py", "theme.toml", "README.md", ".gitignore", "components/__init__.py",
-                  "components/title_block.py", "animations/__init__.py", "animations/bob.py",
+                  "components/title_block.py", "animations/__init__.py", "animations/rise.py",
                   "assets/fonts/.gitkeep", "assets/images/.gitkeep", "assets/data/.gitkeep"}
         files = {path.relative_to(project.root).as_posix() for path in project.root.rglob("*") if path.is_file()}
         assert layout <= files and not any(name.endswith("-tpl") for name in files)
@@ -78,7 +78,7 @@ class TestPresets:
         assert [path.name for path in written] == names
         for path in written:
             check_output(path)
-        assert "bob" not in svg.registry.animation.list()
+        assert "rise" not in svg.registry.animation.list()
 
     def test_poster_is_a4_in_millimetres(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "sheet", preset="poster")
