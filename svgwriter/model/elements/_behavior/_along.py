@@ -12,8 +12,8 @@ from ...transform.matrix import Point
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ....ops import StampOrient
-    from ....ops.corners import Corner, CornerFilter, Fillet
+    from ....ops.corners import Corner
+    from ....types import CornerFilter, Fillet, StampOrient
     from ...units.lengths import Length
     from .._accessors import PathEffects
     from ..shapes import Path
@@ -196,7 +196,7 @@ class AlongPath:
 
         return corners(self)  # type: ignore[arg-type]
 
-    def round_corners(self, radius: Length | float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> Path:
+    def round_corners(self, radius: Length | float, *, where: CornerFilter = None, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with sharp corners replaced by fillets of *radius*.
 
         Parameters
@@ -228,7 +228,7 @@ class AlongPath:
         """
         from ....ops.corners import round_corners
 
-        return self._result(round_corners(self, to_page(radius, self), where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self._result(round_corners(self, to_page(radius, self), where=where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
 
     def roughen(self, segment: Length | float | None = None, deviation: Length | float | None = None, *,
                 seed: int = 0) -> Path:
@@ -430,4 +430,4 @@ class AlongPath:
         >>> str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corner(1, 2).d)
         'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
         """
-        return self.round_corners(radius, [index], fillet=fillet)
+        return self.round_corners(radius, where=[index], fillet=fillet)

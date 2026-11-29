@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
-from ..elements.core import Child, Element
+from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
 from ._constants import MEASURES, TOLERANCE, VISUAL
@@ -20,11 +20,11 @@ from ._lengths import Edges, edges, resolve, user_scale
 from ._measure import extent, measuring, move, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength, LayoutMeasure, PaddingLike
+    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike
 
 __all__ = ["Frame", "settle", "settled"]
 
-C = TypeVar("C", bound=Child)
+C = TypeVar("C", bound="Child")
 
 _DONE: ContextVar[set[int] | None] = ContextVar("svgwriter_layout_pass", default=None)
 
@@ -62,7 +62,7 @@ def settle(root: Element) -> None:
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
     >>> stack = svg.VStack(a, b, gap=5)
     >>> svg.layout.settle(stack)
-    >>> b.matrix.apply(0, 0)
+    >>> b.matrix.map(0, 0)
     Point(x=0.0, y=15.0)
     """
     if not Frame.made:
@@ -458,7 +458,7 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)
         >>> _ = svg.HStack(a, b, gap=2).arrange()
-        >>> b.matrix.apply(0, 0)
+        >>> b.matrix.map(0, 0)
         Point(x=12.0, y=0.0)
         """
         if self._arranging:

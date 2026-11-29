@@ -11,6 +11,7 @@ import pytest
 import svgwriter as svg
 from svgwriter import video
 from svgwriter.motion.video import _ffmpeg
+from svgwriter.motion.video.animation import _resolve_renderer
 from svgwriter.motion.video.frames import to_frame
 from svgwriter.tools.cli import main
 
@@ -92,42 +93,42 @@ class TestFrames:
 
 class TestRenderers:
     def test_resolve(self) -> None:
-        assert video.resolve_renderer(solid_png) is solid_png
-        assert callable(video.resolve_renderer("skia"))
-        assert video.resolve_renderer("tests.video.test_video:gray_array") is gray_array
+        assert _resolve_renderer(solid_png) is solid_png
+        assert callable(_resolve_renderer("skia"))
+        assert _resolve_renderer("tests.video.test_video:gray_array") is gray_array
         with pytest.raises(ValueError, match="no renderer given"):
-            video.resolve_renderer(None)
+            _resolve_renderer(None)
         with pytest.raises(ValueError, match="unknown renderer"):
-            video.resolve_renderer("nope")
+            _resolve_renderer("nope")
         with pytest.raises(TypeError, match="not callable"):
-            video.resolve_renderer("tests.video.test_video:WIDTH")
+            _resolve_renderer("tests.video.test_video:WIDTH")
 
     def test_register(self) -> None:
         @svg.registry.renderer.register(name="test-solid")
         def render(document: svg.Document, seconds: float) -> bytes:
             return solid_png(document, seconds)
 
-        assert video.resolve_renderer("test-solid") is render
+        assert _resolve_renderer("test-solid") is render
         assert svg.renderers is video.renderers
         assert svg.registry.renderer.unregister("test-solid") is render
 
     def test_iter_frames_and_update(self) -> None:
         seen: list[float] = []
-        frames = list(video.iter_frames(_doc(), 4, 1, solid_png, update=lambda doc, t: seen.append(t)))
+        frames = list(video.iter_frames(_doc(), fps=4, duration=1, renderer=solid_png, update=lambda doc, t: seen.append(t)))
         assert [f.seconds for f in frames] == seen == [0, 0.25, 0.5, 0.75]
 
     def test_duration_from_smil(self) -> None:
         doc = _doc()
         assert video.animation_duration(doc) is None
         with pytest.raises(ValueError, match="duration"):
-            list(video.iter_frames(doc, 4, None, solid_png))
+            list(video.iter_frames(doc, fps=4, renderer=solid_png))
         circle = doc.root.find(svg.Circle)
         assert circle is not None
         circle.append(svg.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
         circle.append(svg.Animate(attribute_name="cx", dur="500ms"))
         circle.append(svg.Animate(attribute_name="cy", dur="indefinite"))
         assert video.animation_duration(doc) == 2.0
-        assert len(list(video.iter_frames(doc, 2, None, solid_png))) == 4
+        assert len(list(video.iter_frames(doc, fps=2, renderer=solid_png))) == 4
 
 
 class TestFFmpegMissing:
@@ -140,7 +141,7 @@ class TestFFmpegMissing:
 
         target = tmp_path / "out.mp4"
         with pytest.raises(svg.errors.FFmpegNotFoundError, match="Nothing was rendered"):
-            _doc().render_animation(target, 10, 1, renderer, ffmpeg="definitely-not-ffmpeg-xyz")
+            _doc().render_animation(target, fps=10, duration=1, renderer=renderer, ffmpeg="definitely-not-ffmpeg-xyz")
         assert calls == [] and not target.exists()
 
     def test_output_arguments(self) -> None:
@@ -169,18 +170,18 @@ class TestEncoding:
         assert written == target and target.stat().st_size > 0
 
     def test_png_path_writes_numbered_frames(self, tmp_path: Path) -> None:
-        written = video.render_animation(_doc(), tmp_path / "intro.png", 4, 0.75, gray_array)
+        written = video.render_animation(_doc(), tmp_path / "intro.png", fps=4, duration=0.75, renderer=gray_array)
         assert written.name == "intro_%04d.png"
         assert sorted(p.name for p in tmp_path.glob("intro_*.png")) == ["intro_0000.png", "intro_0001.png", "intro_0002.png"]
 
     def test_rgba_frames_encode(self, tmp_path: Path) -> None:
         target = tmp_path / "gray.mp4"
-        video.render_animation(_doc(), target, 5, 1, gray_array)
+        video.render_animation(_doc(), target, fps=5, duration=1, renderer=gray_array)
         assert target.stat().st_size > 0
 
     def test_ffmpeg_failure_is_reported(self, tmp_path: Path) -> None:
         with pytest.raises(svg.errors.FFmpegError, match="ffmpeg exited"):
-            video.render_animation(_doc(), tmp_path / "missing-dir" / "x.mp4", 5, 0.4, solid_png)
+            video.render_animation(_doc(), tmp_path / "missing-dir" / "x.mp4", fps=5, duration=0.4, renderer=solid_png)
 
     def test_renderer_error_stops_ffmpeg(self, tmp_path: Path) -> None:
         def broken(document: svg.Document, seconds: float) -> bytes:
@@ -189,7 +190,7 @@ class TestEncoding:
             return solid_png(document, seconds)
 
         with pytest.raises(RuntimeError, match="boom"):
-            video.render_animation(_doc(), tmp_path / "x.mp4", 5, 1, broken)
+            video.render_animation(_doc(), tmp_path / "x.mp4", fps=5, duration=1, renderer=broken)
 
     def test_render_frame(self, tmp_path: Path) -> None:
         target = tmp_path / "skia.gif"
@@ -200,7 +201,7 @@ class TestEncoding:
         def grow(document: svg.Document, seconds: float) -> None:
             dot.r = 2 + 4 * seconds
 
-        doc.render_animation(target, 6, 0.5, "skia", update=grow)
+        doc.render_animation(target, fps=6, duration=0.5, renderer="skia", update=grow)
         probe = subprocess.run([FFMPEG or "ffmpeg", "-i", str(target)], capture_output=True, text=True)
         assert "gif" in probe.stderr
 

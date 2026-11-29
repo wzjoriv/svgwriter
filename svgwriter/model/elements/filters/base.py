@@ -4,7 +4,7 @@ Filter primitive bases and how primitives name their inputs.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, TypeAlias, Union, overload
+from typing import TYPE_CHECKING, Any, overload
 
 from ...._internal._enums import Keyword
 from .._behavior import (
@@ -12,14 +12,14 @@ from .._behavior import (
     Positioned,
     PresentationAttributes,
 )
-from ..core import Category, Child, Element
+from ..core import Category, Element
 from ._operators import FilterOperators
 
 if TYPE_CHECKING:
-    from ....types import FilterLike
+    from ....types import Child, FilterInput, FilterLike
     from ._filter import Filter
 
-__all__ = ["FilterInput", "FilterPrimitive", "SingleInput", "StandardInput", "TwoInputs", "remember_source", "resolve_input"]
+__all__ = ["FilterPrimitive", "SingleInput", "StandardInput", "TwoInputs", "remember_source"]
 
 
 class StandardInput(Keyword):
@@ -40,10 +40,7 @@ class StandardInput(Keyword):
     STROKE_PAINT = "StrokePaint"
 
 
-FilterInput: TypeAlias = Union[StandardInput, str, "FilterPrimitive"]
-
-
-def resolve_input(value: FilterInput | None) -> StandardInput | str | None:
+def _resolve_input(value: FilterInput | None) -> StandardInput | str | None:
     """Turn a primitive into the name of its result.
 
     Referring to a primitive by element lets its ``result`` name be generated
@@ -62,9 +59,10 @@ def resolve_input(value: FilterInput | None) -> StandardInput | str | None:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.resolve_input(svg.FeOffset(id="shift"))
+    >>> from svgwriter.model.elements.filters.base import _resolve_input
+    >>> _resolve_input(svg.FeOffset(id="shift"))
     'shift-out'
-    >>> svg.resolve_input("SourceAlpha")
+    >>> _resolve_input("SourceAlpha")
     'SourceAlpha'
     """
     if isinstance(value, FilterPrimitive):
@@ -119,7 +117,7 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
 
     def _input(self, name: str, value: FilterInput | None) -> None:
         remember_source(self, name, value)
-        self.update({name: resolve_input(value)})
+        self.update({name: _resolve_input(value)})
 
     def sources(self) -> list[FilterPrimitive]:
         """The primitives this one reads, directly or through merge nodes, nearest first.

@@ -45,7 +45,7 @@ class TransformMethods:
         """The pivot, and the CSS-pixel part of it still waiting for a page (see ``split_length``)."""
         if isinstance(about, str):
             point = self._local_point(about)
-            return (point, (0.0, 0.0)) if local else (self.matrix.apply(*point), self._page_shift())
+            return (point, (0.0, 0.0)) if local else (self.matrix.map(*point), self._page_shift())
         if about is not None:
             (x, late_x), (y, late_y) = split_length(about[0], self), split_length(about[1], self)
             return Point(x, y), (late_x, late_y)

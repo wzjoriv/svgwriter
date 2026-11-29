@@ -75,7 +75,7 @@ def _rgb(pixels: np.ndarray) -> np.ndarray:
 def _bbox(doc: svg.Document, name: str) -> object | None:
     label = doc.get_element_by_id(name)
     try:
-        return label.bbox_exact if label is not None else None
+        return label.bbox_exact() if label is not None else None
     except (TypeError, ValueError):
         return None
 

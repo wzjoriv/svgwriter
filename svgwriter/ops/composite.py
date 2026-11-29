@@ -8,16 +8,18 @@ Operators reuse the SVG names: :class:`CompositeOperator` from
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
 from ..model.elements.filters import BlendMode, CompositeOperator
 from ._constants import ARITHMETIC_TERMS
 
-__all__ = ["Operator", "composite_rgba", "resolve_operator"]
+if TYPE_CHECKING:
+    from ..types import Operator
 
-Operator = CompositeOperator | BlendMode | str
+__all__ = ["composite_rgba"]
+
 Planes = tuple[np.ndarray, np.ndarray]
 Rule = Callable[[np.ndarray, np.ndarray, np.ndarray, np.ndarray, Sequence[float]], Planes]
 
@@ -65,7 +67,7 @@ RULES: Final[dict[Operator, Rule]] = {
 }
 
 
-def resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
+def _resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
     """Look up a compositing operator by enum member or SVG name.
 
     Parameters
@@ -87,8 +89,8 @@ def resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
 
     Examples
     --------
-    >>> from svgwriter.ops import resolve_operator
-    >>> resolve_operator("multiply")
+    >>> from svgwriter.ops.composite import _resolve_operator
+    >>> _resolve_operator("multiply")
     <BlendMode.MULTIPLY: 'multiply'>
     """
     if isinstance(operator, (CompositeOperator, BlendMode)):
@@ -153,7 +155,7 @@ def composite_rgba(
     >>> composite_rgba(red, np.zeros((2, 2, 4)), "in").shape
     (2, 2, 4)
     """
-    rule = RULES[resolve_operator(operator)]
+    rule = RULES[_resolve_operator(operator)]
     a = np.asarray(source, dtype=np.float32)
     b = np.asarray(backdrop, dtype=np.float32)
     aa, ab = a[..., 3:], b[..., 3:]

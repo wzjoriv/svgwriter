@@ -22,6 +22,6 @@ def adopt(root: Element, scene: Any) -> None:
 
 def scene_of(element: Element) -> Any | None:
     """The scene whose document holds *element*, or None."""
-    root = element.root()
+    root = element.root
     scene = _OWNERS.get(id(root))
     return scene if scene is not None and scene.document.root is root else None

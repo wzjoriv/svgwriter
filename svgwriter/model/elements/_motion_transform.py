@@ -93,7 +93,7 @@ class TransformPresets:
         point, late = element._pivot_split(about, True)
         if about is not None and not isinstance(about, str) and not local:
             inverse = element.matrix.inverse()
-            point = inverse.apply(point.x, point.y)
+            point = inverse.map(point.x, point.y)
             shift = element._page_shift()
             lx, ly = late[0] - shift[0], late[1] - shift[1]
             late = (inverse.a * lx + inverse.c * ly, inverse.b * lx + inverse.d * ly)
@@ -105,7 +105,7 @@ class TransformPresets:
         if local or not hasattr(element, "matrix"):
             return dx, dy
         inverse = element.matrix.inverse()
-        origin, end = inverse.apply(0.0, 0.0), inverse.apply(dx, dy)
+        origin, end = inverse.map(0.0, 0.0), inverse.map(dx, dy)
         return end.x - origin.x, end.y - origin.y
 
     def _transform(self, kind: str, start: str, end: str, dur: float, begin: float, repeat: Any, freeze: bool,

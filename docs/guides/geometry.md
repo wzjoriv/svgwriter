@@ -101,8 +101,8 @@ doc = svg.Document(100, 100)
 box = doc.rect(30, 30, 40, 40, fill="lightsteelblue").rotate(45)
 print(box.local_bbox())     # before the transform
 print(box.bbox)             # after it, in parent coordinates
-print(box.bbox_exact)       # tight box of the transformed outline
-for found, color in ((box.local_bbox(), "tomato"), (box.bbox, "seagreen"), (box.bbox_exact, "purple")):
+print(box.bbox_exact())       # tight box of the transformed outline
+for found, color in ((box.local_bbox(), "tomato"), (box.bbox, "seagreen"), (box.bbox_exact(), "purple")):
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
 ```
 
@@ -175,5 +175,7 @@ import numpy as np
 m = svg.Matrix.rotate(90) @ svg.Matrix.scale(2)
 points = np.array([[1.0, 0.0], [0.0, 1.0]])
 print(m @ points)                    # maps (..., 2) arrays in one step
+print(m.map(1, 0), m.map(points))   # the same as a method: a point, a pair or an array
+print(svg.Matrix.rotate(90, about=(5, 5)).map(10, 5))  # rotate about a point, like el.rotate(about=)
 print(np.asarray(m).shape)           # (3, 3) homogeneous matrix
 ```

@@ -6,13 +6,17 @@ from __future__ import annotations
 
 import enum
 import warnings
+from typing import TYPE_CHECKING
 
 import skia
 
 from ..model.pathdata.commands import ClosePath
 from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
-from ._skia import Geometry, from_skia, geometry_data, to_skia
+from ._skia import from_skia, geometry_data, to_skia
+
+if TYPE_CHECKING:
+    from ..types import Geometry
 
 __all__ = ["BooleanOp", "combine", "difference", "intersection", "simplify", "union", "xor"]
 

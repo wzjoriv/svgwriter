@@ -195,7 +195,7 @@ def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
                                        skia.SamplingOptions(skia.FilterMode.kLinear))
     target = getattr(link, "element", None)
     if target is None and isinstance(link, str) and link.startswith("#"):
-        target = primitive.root().get_element_by_id(link[1:])
+        target = primitive.root.get_element_by_id(link[1:])
     if target is None:
         recorder = skia.PictureRecorder()
         recorder.beginRecording(area)

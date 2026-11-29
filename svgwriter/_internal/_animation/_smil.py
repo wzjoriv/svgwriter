@@ -137,7 +137,7 @@ def _transform_matrix(kind: str, numbers: list[float]) -> Matrix:
     if kind == "scale":
         return Matrix.scale(padded[0], padded[1] if len(numbers) > 1 else padded[0])
     if kind == "rotate":
-        return Matrix.rotate(padded[0], padded[1], padded[2])
+        return Matrix.rotate(padded[0], about=(padded[1], padded[2]))
     if kind == "skewX":
         return Matrix.skew_x(padded[0])
     if kind == "skewY":
@@ -205,7 +205,7 @@ def _motion_path(animation: Element) -> Any:
     for child in animation:
         if child.tag == "mpath":
             href = child.get("xlink:href") or child.get("{http://www.w3.org/1999/xlink}href")
-            referenced = animation.root().get_element_by_id(str(href).lstrip("#")) if href else None
+            referenced = animation.root.get_element_by_id(str(href).lstrip("#")) if href else None
             if referenced is not None and hasattr(referenced, "outline"):
                 return referenced.outline()
     if animation.get("path") is not None:

@@ -37,8 +37,8 @@ class TestColors:
         ("tint(#0f766e, 0.3)", svg.Color.parse("#0f766e").tint(0.3)),
         ("shade(#0f766e, 0.3)", svg.Color.parse("#0f766e").shade(0.3)),
         ("mix(red, blue)", svg.Color.parse("red").mix("blue")),
-        ("mix(red, blue, 0.25, 'oklch')", svg.Color.parse("red").mix("blue", 0.25, "oklch")),
-        ('mix(red, blue, 0.25, "oklab")', svg.Color.parse("red").mix("blue", 0.25, "oklab")),
+        ("mix(red, blue, 0.25, 'oklch')", svg.Color.parse("red").mix("blue", 0.25, space="oklch")),
+        ('mix(red, blue, 0.25, "oklab")', svg.Color.parse("red").mix("blue", 0.25, space="oklab")),
         ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", svg.Color.parse("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
         ("saturate(hsl(200, 40%, 50%), 0.3)", svg.Color.parse("hsl(200, 40%, 50%)").saturate(0.3)),
         ("desaturate(rgb(200 30 30 / 0.5), 0.3)", svg.Color.parse("rgb(200 30 30 / 0.5)").desaturate(0.3)),
@@ -58,7 +58,7 @@ class TestColors:
                            "edge": "= mix({palette.ink}, {palette.paper}, 0.6, 'oklab')"})
         assert palette.label.hex == "#ffffff"
         assert palette.replace(ink="#fde68a").label.hex == "#000000"
-        assert palette.edge == svg.Color.parse("#0f766e").mix("white", 0.6, "oklab")
+        assert palette.edge == svg.Color.parse("#0f766e").mix("white", 0.6, space="oklab")
 
     def test_builtin_derived_entries(self) -> None:
         sources = LIGHT.palette.sources

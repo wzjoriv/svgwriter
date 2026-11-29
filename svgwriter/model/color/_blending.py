@@ -110,7 +110,7 @@ class ColorBlending(ColorChannels):
         """
         return self.lighten(-amount)
 
-    def mix(self, other: ColorLike, weight: Opacity = 0.5, space: MixSpace = "srgb") -> Color:
+    def mix(self, other: ColorLike, weight: Opacity = 0.5, *, space: MixSpace = "srgb") -> Color:
         """Blend with another color in a chosen space.
 
         Parameters

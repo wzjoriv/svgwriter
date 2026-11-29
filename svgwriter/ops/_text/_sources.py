@@ -11,7 +11,7 @@ import urllib.parse
 import warnings
 from functools import cache
 from pathlib import Path
-from typing import Any, BinaryIO, TypeAlias
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -22,10 +22,10 @@ from ..._internal._typography._font_names import face_count, family_names
 from ..._internal._typography._sfnt import collection_member
 from ._faces import Face
 
-__all__ = ["FontSource", "family_of", "installed_faces", "load", "load_face"]
+if TYPE_CHECKING:
+    from ...types import FontSource
 
-FontSource: TypeAlias = str | os.PathLike[str] | bytes | BinaryIO
-"""A font file path, its contents (bytes or a binary stream) or a ``data:`` URI."""
+__all__ = ["family_of", "installed_faces", "load", "load_face"]
 
 
 def _read(source: FontSource) -> tuple[Path | None, bytes]:

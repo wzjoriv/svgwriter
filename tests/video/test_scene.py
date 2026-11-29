@@ -44,7 +44,7 @@ def test_frames_call_update_with_absolute_time() -> None:
 
 def test_render_moves_and_plays_smil() -> None:
     scene = Orbit()
-    assert scene.render(0.5).startswith(b"\x89PNG") and scene.dot.cx == 10
+    assert scene.render_png(0.5).startswith(b"\x89PNG") and scene.dot.cx == 10
     doc = svg.Document(10, 10)
     doc.circle(5, 5, 1).append(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
     smil = Scene(doc, name="pulse")
@@ -95,7 +95,7 @@ def test_render_settles_layout_like_rasterize():
     from svgwriter.model.elements.structure import Pixels
 
     scene = _Stacked()
-    png = np.rint(Pixels.decode(scene.render(0.5)).rgba() * 255)
+    png = np.rint(Pixels.decode(scene.render_png(0.5)).rgba() * 255)
     rows = np.where(png[..., 3].max(axis=1) > 0)[0]
     assert rows.min() >= 10 and rows.max() > 30
     expected = np.rint(scene.at(0.5).rasterize() * 255)

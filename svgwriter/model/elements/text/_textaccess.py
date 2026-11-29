@@ -172,7 +172,7 @@ class TextAccess:
         bounds = cluster_bounds(self.characters)
         return (Character(self, i, bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1))
 
-    def visible_bbox(self) -> BBox | None:
+    def local_visible_bbox(self) -> BBox | None:
         """Tight box, in local coordinates, of the characters not hidden with ``visibility="hidden"``.
 
         Returns
@@ -190,14 +190,14 @@ class TextAccess:
         >>> doc = svg.Document(200, 40)
         >>> line = doc.text("Hello world", x=0, y=30)
         >>> layer = line[6:11].isolate()
-        >>> layer.visible_bbox().x > line.local_bbox().x
+        >>> layer.local_visible_bbox().x > line.local_bbox().x
         True
         """
         from ._isolate import visible_bbox
 
         return visible_bbox(self)  # type: ignore[arg-type]
 
-    def run_style(self, source: Element) -> dict[str, object]:
+    def _run_style(self, source: Element) -> dict[str, object]:
         """Presentation attributes that apply to glyphs coming from *source*.
 
         The text's own presentation attributes come first, then those of each
@@ -218,7 +218,7 @@ class TextAccess:
         >>> from svgwriter.model.elements.text import Text
         >>> t = Text("a", fill="red")
         >>> s = t.span("b", fill="blue")
-        >>> t.run_style(t), t.run_style(s)
+        >>> t._run_style(t), t._run_style(s)
         ({'fill': 'red'}, {'fill': 'blue'})
         """
         chain = []
@@ -237,7 +237,7 @@ class TextAccess:
         from ..shapes import Path
 
         path = Path(data)
-        path.attributes.update(self.run_style(source if source is not None else self))
+        path.attributes.update(self._run_style(source if source is not None else self))
         return path
 
     def runs(self) -> list[Path]:

@@ -65,7 +65,7 @@ def test_matplotlib_figures_can_be_added() -> None:
     plt.close(fig)
     assert isinstance(group, svg.Group) and group.find(svg.Path) is not None
     assert doc.rasterize()[..., 3].max() == 1.0
-    box = doc.content_bounds()
+    box = doc.content_bbox()
     assert box is not None and math.isfinite(box.width) and box.x == 10
 
 
@@ -76,8 +76,8 @@ class TestImport:
         path = tmp_path / f"x{extension}"
         doc.save(path)
         back = svg.Document.open(path)
-        original = doc.content_bounds()
-        box = back.content_bounds()
+        original = doc.content_bbox()
+        box = back.content_bbox()
         assert len(back) == 2 and box is not None
         assert box.width == pytest.approx(original.width, abs=1.5) and box.height == pytest.approx(original.height, abs=1.5)
 
@@ -98,9 +98,9 @@ class TestImport:
         dxf.saveas(tmp_path / "e.dxf")
         back = svg.Document.open(tmp_path / "e.dxf", unit_mm=1.0)
         assert len(back) == 5
-        circle = back[0].bbox_exact
+        circle = back[0].bbox_exact()
         assert circle.width == pytest.approx(10, abs=0.05)
-        bulge = back[2].bbox_exact
+        bulge = back[2].bbox_exact()
         assert bulge.height == pytest.approx(5, abs=0.1)
 
     def test_gcode_arcs_inches_and_laser(self) -> None:
@@ -108,7 +108,7 @@ class TestImport:
 
         doc = read_gcode("G20\nM3\nG0 X0 Y0\nG1 X1 Y0\nG2 X1 Y-2 I0 J-1\nM5\nG0 X5 Y5\n", unit_mm=1.0)
         (path,) = list(doc)
-        box = path.bbox_exact
+        box = path.bbox_exact()
         assert box.width == pytest.approx(25.4 * 2, abs=0.5) and box.height == pytest.approx(50.8, abs=0.5)
 
     def test_hpgl_relative_and_pens(self) -> None:
@@ -116,7 +116,7 @@ class TestImport:
 
         doc = read_hpgl("IN;SP2;PU0,0;PD400,0;PR0,400;PU;SP5;PA0,0;PD0,800;", unit_mm=1.0)
         assert [str(p.get("stroke")) for p in doc] == ["red", "blue"]
-        assert doc[0].bbox_exact == pytest.approx((0, 10, 10, 10))
+        assert doc[0].bbox_exact() == pytest.approx((0, 10, 10, 10))
 
 
 @pytest.mark.parametrize("fmt", ["dxf", "gcode"])

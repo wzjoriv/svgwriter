@@ -23,11 +23,14 @@ from __future__ import annotations
 
 from ._exchange import export, load, save
 
-__all__ = ["export", "load", "load_formats", "save"]
+__all__ = ["export", "load", "save"]
 
 
 def load_formats() -> None:
     """Import the built-in formats, so they register; the format registry calls it before its first lookup.
+
+    Plumbing for the ``FORMATS`` registry, kept out of ``__all__``; it has no underscore only because
+    the registry calls it from outside this package.
 
     Examples
     --------

@@ -153,7 +153,7 @@ class PatternTiling:
 
         tile = self.tile(target)
         inverse = self.matrix.inverse()
-        corners = [inverse.apply(x, y) for x in (area.left, area.right) for y in (area.top, area.bottom)]
+        corners = [inverse.map(x, y) for x in (area.left, area.right) for y in (area.top, area.bottom)]
         box = BBox.from_points(corners)
         first_x, last_x = math.floor((box.left - tile.x) / tile.width), math.ceil((box.right - tile.x) / tile.width)
         first_y, last_y = math.floor((box.top - tile.y) / tile.height), math.ceil((box.bottom - tile.y) / tile.height)

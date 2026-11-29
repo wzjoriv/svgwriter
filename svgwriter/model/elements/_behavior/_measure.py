@@ -12,8 +12,7 @@ from ...transform.matrix import Point
 if TYPE_CHECKING:
     import numpy as np
 
-    from ....ops.measure import Cap, Join
-    from ....types import PointLike, PointsLike
+    from ....types import Cap, Join, PointLike, PointsLike
     from ..shapes import Path
 
 __all__ = ["Measurement"]
@@ -35,7 +34,7 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).simplify().bbox_exact.width
+        >>> svg.rect(0, 0, 4, 4).simplify().bbox_exact().width
         4.0
         """
         from ....ops.boolean import simplify
@@ -75,7 +74,7 @@ class Measurement:
         --------
         >>> import svgwriter as svg
         >>> outline = svg.line(0, 0, 10, 0, stroke="red").stroked(2)
-        >>> outline.bbox_exact.height, outline.get("fill")
+        >>> outline.bbox_exact().height, outline.get("fill")
         (2.0, 'red')
         """
         from ...._internal._constants import DEFAULT_MITER_LIMIT
@@ -96,7 +95,6 @@ class Measurement:
             path.discard(name)
         return path
 
-    @property
     def bbox_exact(self) -> BBox:
         """Tight bounding box of the transformed outline, computed from the curves (skia).
 
@@ -111,7 +109,7 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(5, 5, 5).bbox_exact
+        >>> svg.circle(5, 5, 5).bbox_exact()
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
         """
         from ....ops.measure import bbox_exact

@@ -109,7 +109,7 @@ class Outline:
 
     def move(self, matrix: Matrix, x: float, y: float) -> None:
         """Start a subpath at (*x*, *y*)."""
-        point = tuple(matrix.apply(x, y))
+        point = tuple(matrix.map(x, y))
         self.ops.append(("M", point))
         self.current = self.start = point
 
@@ -118,14 +118,14 @@ class Outline:
         if self.current is None:
             self.move(matrix, x, y)
             return
-        self.current = tuple(matrix.apply(x, y))
+        self.current = tuple(matrix.map(x, y))
         self.ops.append(("L", self.current))
 
     def curve(self, matrix: Matrix, *coords: float) -> None:
         """Cubic Bézier through the two control points of *coords* to its last point."""
         if self.current is None:
             self.move(matrix, coords[0], coords[1])
-        points = [matrix.apply(coords[i], coords[i + 1]) for i in range(0, 6, 2)]
+        points = [matrix.map(coords[i], coords[i + 1]) for i in range(0, 6, 2)]
         self.ops.append(("C", tuple(v for point in points for v in point)))
         self.current = tuple(points[-1])
 
@@ -161,7 +161,7 @@ class Outline:
         """The current point mapped back into the user space of *matrix*."""
         if self.current is None:
             return None
-        return tuple(matrix.inverse().apply(*self.current))
+        return tuple(matrix.inverse().map(*self.current))
 
     def copy(self) -> Outline:
         """An independent copy, for graphics states that save the current path."""

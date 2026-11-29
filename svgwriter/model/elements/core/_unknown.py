@@ -4,10 +4,13 @@ Elements without a dedicated class.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ._categories import ContentModel
-from ._element import Child, Element
+from ._element import Element
+
+if TYPE_CHECKING:
+    from ....types import Child
 
 __all__ = ["UnknownElement"]
 

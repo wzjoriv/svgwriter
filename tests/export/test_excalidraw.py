@@ -58,7 +58,7 @@ class TestExport:
         rect, circle = data["elements"]
         assert rect["backgroundColor"] == "#ff0000" and circle["strokeStyle"] == "dashed"
         back = svg.Document.open(tmp_path / "x.excalidraw")
-        assert back[0].bbox_exact == pytest.approx((10, 10, 30, 20), abs=0.01)
+        assert back[0].bbox_exact() == pytest.approx((10, 10, 30, 20), abs=0.01)
 
 
 def test_transparent_stroke_reads_as_none():

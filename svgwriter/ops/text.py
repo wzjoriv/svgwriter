@@ -5,7 +5,7 @@ Text outlines and measurement from installed fonts.
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
@@ -16,12 +16,12 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._skia import from_skia
 from ._text import GlyphBox, layout_glyphs
 
-__all__ = [
-    "Anchor", "FontWeight", "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
-]
+if TYPE_CHECKING:
+    from ..types import Anchor, FontWeight
 
-Anchor = Literal["start", "middle", "end"]
-FontWeight = int | Literal["normal", "bold"]
+__all__ = [
+    "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
+]
 
 
 @lru_cache(maxsize=GLYPH_CACHE)

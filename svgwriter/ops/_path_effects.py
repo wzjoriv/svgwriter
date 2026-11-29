@@ -10,7 +10,7 @@ the document holding the element; the defaults are CSS pixels, so they keep thei
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -25,15 +25,13 @@ from ._constants import (
     TAPER_SAMPLES,
     TAPER_WIDTHS,
 )
-from ._skia import Geometry, from_skia, geometry_data, to_skia
+from ._skia import from_skia, geometry_data, to_skia
 
 if TYPE_CHECKING:
     from ..model.units.lengths import Length
+    from ..types import Geometry, StampOrient
 
-__all__ = ["StampOrient", "dash", "roughen", "stamp", "taper"]
-
-StampOrient = Literal["rotate", "translate", "morph"]
-"""How a stamped shape follows the path: turned with it, kept upright, or bent along it."""
+__all__ = ["dash", "roughen", "stamp", "taper"]
 
 
 def _apply(item: Geometry, effect: Any) -> PathData:

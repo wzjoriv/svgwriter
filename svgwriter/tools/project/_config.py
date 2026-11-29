@@ -11,7 +11,7 @@ from typing import Any
 
 import tomlkit
 
-from ..._document.sizes import PageSize, page_size
+from ..._document.sizes import PageSize, resolve_size
 from ...errors import ProjectError
 from ...formats import writers as format_writers
 from ...model.color import parse_color
@@ -181,7 +181,7 @@ def check_size(source: Path, value: object) -> SizeSpec:
         return None
     try:
         if isinstance(value, (str, PageSize)):
-            page_size(value)
+            resolve_size(value)
             return value
         if isinstance(value, list) and len(value) == 2:
             width, height = (Length.parse(side) if isinstance(side, str) else Length(float(side)) for side in value)

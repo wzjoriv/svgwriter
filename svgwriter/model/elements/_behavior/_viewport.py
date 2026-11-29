@@ -10,10 +10,10 @@ from ...attributes.descriptors import LengthAttr
 from ...attributes.viewbox import PreserveAspectRatio, ViewBox
 from ...pathdata.data import BBox
 from ...units.lengths import Length
-from ..core import Child, Element
+from ..core import Element
 
 if TYPE_CHECKING:
-    from ....types import LengthLike, ViewBoxLike
+    from ....types import Child, LengthLike, ViewBoxLike
 
 __all__ = ["FitToViewBox", "Positioned", "positioned_bbox", "user_units"]
 

@@ -19,8 +19,7 @@ from ._constants import INLINE_STYLE
 if TYPE_CHECKING:
     from ..document import Document
     from ..model.attributes.protocols import TextSink
-    from ..motion.video.animation import Renderer, Update
-    from ..types import ColorLike
+    from ..types import ColorLike, Renderer, Update
 
 
 E = TypeVar("E", bound=Element)
@@ -494,10 +493,10 @@ class Output:
     def render_animation(
         self,
         path: AnyPath,
+        *,
         fps: float = DEFAULT_FPS,
         duration: float | None = None,
         renderer: Renderer | str | None = None,
-        *,
         update: Update | None = None,
         ffmpeg: str | None = None,
     ) -> FilePath:
@@ -547,4 +546,4 @@ class Output:
         """
         from ..motion.video.animation import render_animation
 
-        return render_animation(self, path, fps, duration, renderer, update=update, ffmpeg=ffmpeg)
+        return render_animation(self, path, fps=fps, duration=duration, renderer=renderer, update=update, ffmpeg=ffmpeg)

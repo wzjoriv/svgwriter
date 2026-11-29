@@ -304,7 +304,7 @@ class Convertible(Transformable):
             return box
         corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                    (box.x + box.width, box.y + box.height)]
-        return type(box).from_points(m.apply(*p) for p in corners)
+        return type(box).from_points(m.map(*p) for p in corners)
 
     def rasterize(
         self, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
@@ -420,7 +420,7 @@ def _to_image(element: Convertible, scale: float, padding: float, background: Co
 def _definitions(element: Element) -> list[Element]:
     """Elements *element* needs from outside its subtree: the root ``<defs>`` and unplaced references."""
     found: list[Element] = []
-    root = element.root()
+    root = element.root
     if root.tag == "svg" and root is not element:
         found.extend(child for child in root if child.tag == "defs")
     pending = [element]

@@ -13,7 +13,7 @@ from ._document.access import Access
 from ._document.building import Building
 from ._document.inkscape import InkscapeData
 from ._document.output import Output
-from ._document.sizes import PageSize, page_size
+from ._document.sizes import PageSize, resolve_size
 from ._document.sizing import Sizing
 from ._document.theming import Theming
 from ._document.typography import Typography
@@ -48,8 +48,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         Canvas size; a matching ``viewBox`` is added unless one is given.
         Defaults to None, which sizes the canvas from the content on output.
     size : str or PageSize, optional
-        A :class:`~svgwriter.PageSize` (``svg.size.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,
-        ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.size`), with
+        A :class:`~svgwriter.PageSize` (``svg.sizes.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,
+        ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.sizes`), with
         ``-landscape`` or ``-portrait`` appended to turn it. Paper sizes are in millimetres or
         inches, so the ``viewBox`` counts in those units. Defaults to None.
     root : Svg, optional
@@ -106,7 +106,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         if size is not None:
             if width is not None or height is not None:
                 raise TypeError("give either size= or width and height, not both")
-            width, height = page_size(size)
+            width, height = resolve_size(size).lengths
         if root is None:
             if width is not None and height is not None:
                 root = Svg.with_size(width, height, **kwargs)

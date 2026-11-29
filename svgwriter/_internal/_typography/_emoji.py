@@ -57,9 +57,9 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     """
     builder = skia.TextBlobBuilder()
     if place.b == 0 and place.c == 0 and place.a == place.d == 1:
-        builder.allocRunPos(font, list(glyphs), [skia.Point(*place.apply(dx, dy)) for dx, dy in offsets])
+        builder.allocRunPos(font, list(glyphs), [skia.Point(*place.map(dx, dy)) for dx, dy in offsets])
     else:
-        builder.allocRunRSXform(font, list(glyphs), [skia.RSXform(place.a, place.b, *place.apply(dx, dy))
+        builder.allocRunRSXform(font, list(glyphs), [skia.RSXform(place.a, place.b, *place.map(dx, dy))
                                                      for dx, dy in offsets])
     canvas.drawTextBlob(builder.make(), 0, 0, paint)
 
@@ -236,7 +236,7 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
                     end += 1
                 if key[3]:
                     corners = [(column, row), (end, row), (end, row + 1), (column, row + 1)]
-                    cells.setdefault(key, []).extend(tuple(matrix.apply(x, y)) for x, y in corners)
+                    cells.setdefault(key, []).extend(tuple(matrix.map(x, y)) for x, y in corners)
                 column = end
         for (red, green, blue, alpha), points in cells.items():
             builder = PathBuilder()

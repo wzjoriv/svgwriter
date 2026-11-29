@@ -10,7 +10,7 @@ def test_directed_graph_has_nodes_edges_arrows_and_labels():
     graph.nodes["a"]["fill"] = "gold"
     picture = svg.graphs.draw(graph)
     edges, nodes = picture
-    assert len([e for e in nodes if e.tag == "circle"]) == 3 and picture.root().get_element_by_id("node-a").get("fill") == "gold"
+    assert len([e for e in nodes if e.tag == "circle"]) == 3 and picture.root.get_element_by_id("node-a").get("fill") == "gold"
     assert len([e for e in edges if e.tag == "polygon"]) == 4 and len([e for e in edges if e.tag == "path"]) == 2
     assert [t.text_content for t in nodes if t.tag == "text"] == ["a", "b", "c"]
 

@@ -16,18 +16,18 @@ def bar(width=20, color="#0ea5e9", tall=False):
 
 class TestValues:
     def test_ranges_lists_and_fixed(self) -> None:
-        sweep = svg.sweep(bar, width=(10, 90), dur=2)
+        sweep = svg.sweep(bar, width=(10, 90), duration=2)
         assert sweep.values_at(0) == {"width": 10, "color": "#0ea5e9", "tall": False}
         assert sweep.values_at(1)["width"] == 50 and isinstance(sweep.values_at(1)["width"], int)
         assert sweep.values_at(5)["width"] == 90
-        stepped = svg.sweep(bar, color=["#000000", "#ffffff", "#ff0000"], dur=3)
+        stepped = svg.sweep(bar, color=["#000000", "#ffffff", "#ff0000"], duration=3)
         assert [stepped.values_at(t)["color"] for t in (0, 1.5, 3)] == ["#000000", "#ffffff", "#ff0000"]
 
     def test_controls_as_tracks(self) -> None:
         sweep = svg.sweep(bar, width=svg.widgets.Slider(0, 100), color=svg.widgets.Segmented(["#000000", "#ffffff"]),
-                          tall=svg.widgets.Toggle(), dur=1)
+                          tall=svg.widgets.Toggle(), duration=1)
         assert sweep.values_at(0.5) == {"width": 50.0, "color": "#ffffff", "tall": True}
-        fixed = svg.sweep(bar, width=svg.widgets.Number(33), color="#123456", dur=1)
+        fixed = svg.sweep(bar, width=svg.widgets.Number(33), color="#123456", duration=1)
         assert fixed.values_at(0.5) == {"width": 33, "color": "#123456", "tall": False}
         assert fixed.tracks == {}
 
@@ -35,9 +35,9 @@ class TestValues:
         def anything(doc, size=None, tone=None):
             doc.rect(0, 0, 1, 1)
 
-        lengths = svg.sweep(anything, size=(svg.mm(0), svg.mm(10)), tone=(svg.Color(0, 0, 0), "#ffffff"), dur=1)
+        lengths = svg.sweep(anything, size=(svg.mm(0), svg.mm(10)), tone=(svg.Color(0, 0, 0), "#ffffff"), duration=1)
         assert str(lengths.values_at(0.5)["size"]) == "5mm" and lengths.values_at(0.5)["tone"] == "#808080"
-        eased = svg.sweep(bar, width=(10, 90), ease="ease-in", dur=1)
+        eased = svg.sweep(bar, width=(10, 90), ease="ease-in", duration=1)
         assert eased.values_at(0.5)["width"] < 50
         with pytest.raises(TypeError, match="cannot sweep"):
             svg.sweep(anything, size=(1, "a"))
@@ -48,12 +48,12 @@ class TestValues:
         with pytest.raises(TypeError, match="no parameter"):
             svg.sweep(bar, height=(1, 2))
         with pytest.raises(ValueError, match="positive"):
-            svg.sweep(bar, dur=0)
+            svg.sweep(bar, duration=0)
 
 
 class TestScene:
     def test_frames_match_fresh_drawings(self) -> None:
-        sweep = svg.sweep(bar, width=(10, 90), color=("#000000", "#ff0000"), dur=1, fps=4)
+        sweep = svg.sweep(bar, width=(10, 90), color=("#000000", "#ff0000"), duration=1, fps=4)
         frames = list(sweep.frames())
         assert [frame.index for frame in frames] == [0, 1, 2, 3] and (frames[0].width, frames[0].height) == (100, 40)
         for frame, seconds in zip(frames, (0, 0.25, 0.5, 0.75), strict=True):
@@ -63,7 +63,7 @@ class TestScene:
             assert not frame.png and np.allclose(pixels, expected, atol=2 / 255)
 
     def test_elements_keep_identity_and_bake(self) -> None:
-        sweep = svg.sweep(bar, width=(10, 90), dur=1, fps=4)
+        sweep = svg.sweep(bar, width=(10, 90), duration=1, fps=4)
         rect = sweep.document.root[0]
         sweep.update(0.5)
         assert sweep.document.root[0] is rect and rect.get("width") == 50
@@ -80,7 +80,7 @@ class TestScene:
                 group.append(svg.circle(10 + 20 * index, 10, 5))
             return group
 
-        sweep = svg.sweep(dots, n=[1, 2, 3], dur=3, fps=2)
+        sweep = svg.sweep(dots, n=[1, 2, 3], duration=3, fps=2)
         box = sweep.document.root.get("viewBox")
         assert (box.min_x, box.width) == (5, 50) and (sweep.width, sweep.height) == (50, 10)
         sweep.update(2.9)
@@ -90,7 +90,7 @@ class TestScene:
         svg.parse(target.read_text(encoding="utf-8"))
 
     def test_saves(self, tmp_path) -> None:
-        sweep = svg.sweep(bar, width=(10, 90), dur=0.5, fps=4)
+        sweep = svg.sweep(bar, width=(10, 90), duration=0.5, fps=4)
         gif = sweep.save(tmp_path / "bar.gif")
         assert gif.read_bytes()[:6] == b"GIF89a"
         assert "<animate" in sweep.save(tmp_path / "bar.svg").read_text(encoding="utf-8")

@@ -86,7 +86,7 @@ class PathGeometry:
 
         See Also
         --------
-        normalized : The simplification step used first.
+        normalize : The simplification step used first.
 
         Examples
         --------
@@ -97,7 +97,7 @@ class PathGeometry:
         from .data import PathData
 
         matrix = transform if isinstance(transform, Matrix) else as_transform(transform).to_matrix()
-        return PathData(transform_commands(self.normalized(), matrix))
+        return PathData(transform_commands(self.normalize(), matrix))
 
     def subpaths(self) -> list[PathData]:
         """Split at each ``moveto``.
@@ -160,6 +160,7 @@ class PathGeometry:
             commands.append(command)
         return commands
 
+    @property
     def nodes(self) -> np.ndarray:
         """Every coordinate pair (end points and control points) as an ``(N, 2)`` array.
 
@@ -178,7 +179,7 @@ class PathGeometry:
         Examples
         --------
         >>> from svgwriter.model.pathdata import PathData
-        >>> PathData("M0 0 h10 Q15 5 10 10").nodes().tolist()
+        >>> PathData("M0 0 h10 Q15 5 10 10").nodes.tolist()
         [[0.0, 0.0], [10.0, 0.0], [15.0, 5.0], [10.0, 10.0]]
         """
         pairs = [
@@ -217,7 +218,7 @@ class PathGeometry:
         --------
         >>> from svgwriter.model.pathdata import PathData
         >>> d = PathData("M0 0 L10 0")
-        >>> str(d.with_nodes(d.nodes() + 1))
+        >>> str(d.with_nodes(d.nodes + 1))
         'M1 1 L11 1'
         """
         from .data import PathData
@@ -254,7 +255,7 @@ class PathGeometry:
 
         return PathData(command for _, command in self.walk())
 
-    def normalized(self) -> PathData:
+    def normalize(self) -> PathData:
         """Return absolute commands using only ``M``, ``L``, ``C``, ``Q``, ``A`` and ``Z``.
 
         ``H`` and ``V`` become ``L``, and smooth curves get their reflected
@@ -268,7 +269,7 @@ class PathGeometry:
         Examples
         --------
         >>> from svgwriter.model.pathdata import PathData
-        >>> str(PathData("M0 0 h10 v5").normalized())
+        >>> str(PathData("M0 0 h10 v5").normalize())
         'M0 0 L10 0 L10 5'
         """
         from .data import PathData
@@ -314,7 +315,7 @@ class PathGeometry:
         [(0.0, 0.0), (1.0, 1.0)]
         """
         current = start = ORIGIN
-        for command in self.normalized():
+        for command in self.normalize():
             if isinstance(command, ClosePath):
                 current = start
                 continue

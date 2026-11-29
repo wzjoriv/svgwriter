@@ -87,7 +87,7 @@ def _density(image: Element) -> float:
     """Pixels per user unit to rasterize a linked SVG at: its scale on the page, oversampled."""
     import math
 
-    scale = math.sqrt(abs(ancestry(image, image.root())[0].determinant))
+    scale = math.sqrt(abs(ancestry(image, image.root)[0].determinant))
     return max(1.0, scale) * LINKED_OVERSAMPLE
 
 
@@ -150,7 +150,7 @@ def resolve_links(root: Element) -> None:
         href = effect.attributes.get("xlink:href")
         if isinstance(href, str) and href.startswith(DATA_URI):
             effect.attributes["xlink:href"] = Pixels(None, source=href)
-    source = getattr(root.root(), "_source_path", None)
+    source = getattr(root.root, "_source_path", None)
     own = str(Path(source).resolve()) if source else None
     entered = own is not None and own not in _LOADING
     if entered:

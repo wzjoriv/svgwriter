@@ -244,6 +244,6 @@ def pixel_box(image: Image, matrix: Matrix) -> BBox:
     from ...model.pathdata.data import BBox
 
     rows, columns = image.shape
-    corners = [matrix.apply(x, y) for x in (0, columns) for y in (0, rows)]
+    corners = [matrix.map(x, y) for x in (0, columns) for y in (0, rows)]
     xs, ys = [c[0] for c in corners], [c[1] for c in corners]
     return BBox(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))

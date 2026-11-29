@@ -5,7 +5,7 @@ The ``Element`` base, its registry and machinery, typed containers and the fallb
 from __future__ import annotations
 
 from ._container import Container, GraphicsContainer
-from ._element import AttrValue, Category, Child, ContentModel, Element
+from ._element import AttrValue, Category, ContentModel, Element
 from ._factory import ElementFactory
 from ._tree import (
     define_references,
@@ -20,7 +20,6 @@ from ._unknown import UnknownElement
 __all__ = [
     "AttrValue",
     "Category",
-    "Child",
     "Container",
     "ContentModel",
     "Element",

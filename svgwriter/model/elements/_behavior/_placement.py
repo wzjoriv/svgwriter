@@ -120,7 +120,7 @@ class Placement:
         >>> r.position
         Point(x=20.0, y=20.0)
         """
-        return self.matrix.apply(*self.anchor)
+        return self.matrix.map(*self.anchor)
 
     @position.setter
     def position(self, value: PointLike) -> None:
@@ -304,4 +304,4 @@ class Placement:
         m = self.matrix
         corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                    (box.x + box.width, box.y + box.height)]
-        return BBox.from_points(m.apply(*p) for p in corners)
+        return BBox.from_points(m.map(*p) for p in corners)

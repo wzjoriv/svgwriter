@@ -39,7 +39,7 @@ def transform_arc(arc: ArcTo, matrix: Matrix) -> ArcTo:
     >>> str(transform_arc(ArcTo(5, 5, 0, False, True, 10, 0), Matrix.scale(2)))
     'A10 10 0 0 1 20 0'
     """
-    end = matrix.apply(arc.x, arc.y)
+    end = matrix.map(arc.x, arc.y)
     phi = math.radians(arc.rotation)
     cos_phi, sin_phi = math.cos(phi), math.sin(phi)
     n11 = (matrix.a * cos_phi + matrix.c * sin_phi) * arc.rx
@@ -62,7 +62,7 @@ def transform_commands(commands: Iterable[PathCommand], matrix: Matrix) -> Itera
     Parameters
     ----------
     commands : iterable of PathCommand
-        Absolute ``M``, ``L``, ``C``, ``Q``, ``A`` and ``Z`` commands, as from `PathData.normalized`.
+        Absolute ``M``, ``L``, ``C``, ``Q``, ``A`` and ``Z`` commands, as from `PathData.normalize`.
     matrix : Matrix
         The affine transform to apply.
 
@@ -86,15 +86,15 @@ def transform_commands(commands: Iterable[PathCommand], matrix: Matrix) -> Itera
     """
     for command in commands:
         if isinstance(command, (MoveTo, LineTo)):
-            yield type(command)(*matrix.apply(command.x, command.y))
+            yield type(command)(*matrix.map(command.x, command.y))
         elif isinstance(command, CurveTo):
             yield CurveTo(
-                *matrix.apply(command.x1, command.y1),
-                *matrix.apply(command.x2, command.y2),
-                *matrix.apply(command.x, command.y),
+                *matrix.map(command.x1, command.y1),
+                *matrix.map(command.x2, command.y2),
+                *matrix.map(command.x, command.y),
             )
         elif isinstance(command, QuadTo):
-            yield QuadTo(*matrix.apply(command.x1, command.y1), *matrix.apply(command.x, command.y))
+            yield QuadTo(*matrix.map(command.x1, command.y1), *matrix.map(command.x, command.y))
         elif isinstance(command, ArcTo):
             yield transform_arc(command, matrix)
         elif isinstance(command, ClosePath):

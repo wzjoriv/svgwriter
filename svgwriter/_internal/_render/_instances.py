@@ -149,8 +149,8 @@ def _replace(use: Element, target: Element, root: Element, serial: int) -> None:
             group.add(part)
     else:
         group.add(_instance(target))
-    source = target.root()
-    if source is not root.root():
+    source = target.root
+    if source is not root.root:
         resources = _imported([child for child in group if not isinstance(child, str)], source, serial)
         if resources is not None:
             group.insert(0, resources)

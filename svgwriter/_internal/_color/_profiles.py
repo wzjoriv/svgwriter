@@ -90,7 +90,7 @@ def profile_table(root: Element) -> dict[str, ProfileRef]:
     ['#p', 'print']
     """
     table: dict[str, ProfileRef] = {}
-    for element in root.root().iter(COLOR_PROFILE):
+    for element in root.root.iter(COLOR_PROFILE):
         href = element.get("xlink:href")
         data = href_bytes(element, str(href)) if href is not None else None
         intent = element.get("rendering-intent")

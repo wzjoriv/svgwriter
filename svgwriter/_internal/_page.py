@@ -51,7 +51,7 @@ def page_unit(element: Element) -> tuple[Unit, float] | None:
     """
     from ..model.units.lengths import Length, Unit
 
-    root = element.root()
+    root = element.root
     width, box = root.attributes.get("width"), root.attributes.get("viewBox")
     if root.tag != "svg" or width is None or box is None:
         return None

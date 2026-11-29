@@ -4,9 +4,14 @@ Chainable operations appended to a transform list.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from ..._internal._hybrid import hybridmethod
 from .matrix import Matrix
 from .ops import MatrixOp, Rotate, Scale, SkewX, SkewY, TransformOp, Translate
+
+if TYPE_CHECKING:
+    from ...types import PointLike
 
 __all__ = ["TransformBuilders"]
 
@@ -67,15 +72,15 @@ class TransformBuilders:
         self._ops.append(Scale(sx, sy))
 
     @hybridmethod
-    def rotate(self, angle: float, cx: float = 0.0, cy: float = 0.0) -> None:
+    def rotate(self, degrees: float, *, about: PointLike | None = None) -> None:
         """Append a rotation.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Angle in degrees; positive is clockwise.
-        cx, cy : float, optional
-            Centre of rotation. Default to the origin.
+        about : (float, float) or Point, optional
+            Centre of rotation. Defaults to the origin.
 
         Returns
         -------
@@ -85,10 +90,11 @@ class TransformBuilders:
         Examples
         --------
         >>> from svgwriter.model.transform import Transform
-        >>> str(Transform.rotate(45, 5, 5))
+        >>> str(Transform.rotate(45, about=(5, 5)))
         'rotate(45 5 5)'
         """
-        self._ops.append(Rotate(angle, cx, cy))
+        cx, cy = (0.0, 0.0) if about is None else (float(value) for value in about)  # type: ignore[union-attr]
+        self._ops.append(Rotate(degrees, cx, cy))
 
     @hybridmethod
     def skew_x(self, angle: float) -> None:

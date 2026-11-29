@@ -31,7 +31,7 @@ from ._sheet import cheatsheet, icon_css
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...ops import Typeface
+    from ...ops.typeface import Typeface
 
 __all__ = ["FontBuilder"]
 
@@ -301,7 +301,7 @@ class FontBuilder:
         >>> fb.typeface().name
         'Squares'
         """
-        from ...ops import Typeface
+        from ...ops.typeface import Typeface
 
         return Typeface.from_files(self.to_bytes(), name=self.info.family)
 

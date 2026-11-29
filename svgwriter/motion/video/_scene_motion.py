@@ -73,7 +73,7 @@ class SceneMotion:
         ...     def build(self, doc):
         ...         self.car = self.attach(doc.rect(0, 5, 10, 10), slide, speed=20)
         >>> scene = Train()
-        >>> scene.render(1.0)[:4]
+        >>> scene.render_png(1.0)[:4]
         b'\\x89PNG'
         >>> scene.car.matrix.e
         20.0

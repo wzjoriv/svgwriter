@@ -59,7 +59,7 @@ def run(count: int = 100_000, figures: int = 100) -> list[Timing]:
     record("write SVG", doc.to_string, count)
     record("parse SVG", lambda: svg.Document.from_string(text), count)
     record("bounds of every circle", lambda: [c.bbox for c in doc], count)
-    record("content bounds (auto-size)", doc.content_bounds, count)
+    record("content bbox (auto-size)", doc.content_bbox, count)
     record(f"rasterize {count} circles", doc.rasterize, count)
     record(f"batch: build {count} circles", lambda: _batched(count), count)
     batched = _batched(count)

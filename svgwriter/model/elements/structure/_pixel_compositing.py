@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from ....ops.composite import Operator
+    from ....types import Operator
     from ._pixels import Pixels
 
 __all__ = ["PixelCompositing"]

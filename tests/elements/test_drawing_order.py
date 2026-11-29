@@ -67,7 +67,7 @@ def test_drawing_order_keeps_layout_slots():
     row = svg.HStack(a, b, gap=2, background="panel")
     a.to_front()
     row.arrange()
-    assert a.matrix.apply(0, 0).x < b.matrix.apply(0, 0).x
+    assert a.matrix.map(0, 0).x < b.matrix.map(0, 0).x
     assert row.children[0] is row.background
     assert list(row)[1:] == [b, a]
 

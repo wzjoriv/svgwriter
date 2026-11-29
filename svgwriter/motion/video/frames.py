@@ -7,11 +7,14 @@ from __future__ import annotations
 import math
 import struct
 from dataclasses import dataclass
-from typing import Protocol, TypeAlias, runtime_checkable
+from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from ._constants import PNG_SIGNATURE, PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
-__all__ = ["Frame", "FrameData", "RGBAArray", "frame_times", "to_frame"]
+if TYPE_CHECKING:
+    from ...types import FrameData
+
+__all__ = ["Frame", "RGBAArray", "frame_times", "to_frame"]
 
 
 @runtime_checkable
@@ -36,10 +39,6 @@ class RGBAArray(Protocol):
     def shape(self) -> tuple[int, ...]: ...
 
     def tobytes(self) -> bytes: ...
-
-
-FrameData: TypeAlias = bytes | bytearray | memoryview | RGBAArray
-"""What a renderer returns for one frame."""
 
 
 @dataclass(frozen=True, slots=True)

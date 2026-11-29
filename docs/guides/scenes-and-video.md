@@ -78,7 +78,7 @@ class Pulse(svg.Scene):
         self.dot.r = 10 + 30 * seconds / self.duration
 
 pulse = Pulse()
-still = pulse.render(1.0)        # PNG bytes of the frame at 1 s
+still = pulse.render_png(1.0)        # PNG bytes of the frame at 1 s
 pulse.at(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames

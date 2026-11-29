@@ -5,9 +5,8 @@ Sharp corners of an outline, and replacing them with circular or quadratic fille
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Literal, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 import numpy as np
 
@@ -16,15 +15,12 @@ from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Point
 from ..model.units.angles import Angle
 from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON
-from ._skia import Geometry, from_skia, geometry_data, to_skia
+from ._skia import from_skia, geometry_data, to_skia
 
 if TYPE_CHECKING:
-    from ..types import AngleLike
+    from ..types import AngleLike, CornerFilter, Fillet, Geometry
 
-__all__ = ["Corner", "CornerFilter", "Fillet", "corners", "round_corners"]
-
-Fillet = Literal["arc", "quad"]
-"""How a rounded corner is drawn: a circular arc or a quadratic curve through the old vertex's pull."""
+__all__ = ["Corner", "corners", "round_corners"]
 
 
 class Corner(NamedTuple):
@@ -51,10 +47,6 @@ class Corner(NamedTuple):
     index: int
     point: Point
     angle: Angle
-
-
-CornerFilter = Callable[[Corner], bool] | Iterable[int] | None
-"""Which corners to round: all (None), those a predicate accepts, or the listed vertex numbers."""
 
 
 @dataclass
@@ -244,7 +236,7 @@ def _fillet(before: tuple[np.ndarray, np.ndarray], after: tuple[np.ndarray, np.n
     return CurveTo(*(float(v) for v in (*(start + incoming * handle), *(end - outgoing * handle), *end)))
 
 
-def round_corners(item: Geometry, radius: float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> PathData:
+def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, fillet: Fillet = "arc") -> PathData:
     """Replace sharp corners with fillets of *radius*.
 
     A fillet shrinks when its neighbours are too short for the radius (sharing

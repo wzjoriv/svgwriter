@@ -17,10 +17,12 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AlphaLike", "AngleLike", "ArrayLike", "BlendModeName", "Clock", "ColorLike", "Coordinates", "EaseLike",
-    "EaseName", "EventLike", "EventName", "FilterLike", "LayoutLength", "LayoutMeasure", "LengthLike", "MarkerOrient",
-    "PaddingLike", "PathDataLike", "Pivot", "PointLike", "PointsLike", "RepeatCount", "SortKey", "StopSpec",
-    "StyleLike", "TrackLike", "TracksLike", "TransformLike", "ViewBoxLike",
+    "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "BlendModeName", "Cap", "Child", "Clock", "ColorLike",
+    "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EventLike", "EventName", "Fillet", "FilterInput",
+    "FilterLike", "FontSource", "FontWeight", "FrameData", "Geometry", "Join", "LayoutLength", "LayoutMeasure",
+    "LengthLike", "MarkerOrient", "Operator", "PaddingLike", "PaletteSource", "PathDataLike", "Pivot", "PointLike",
+    "PointsLike", "Renderer", "RepeatCount", "RoleSource", "SortKey", "StampOrient", "StopSpec", "StyleLike",
+    "TrackLike", "TracksLike", "TransformLike", "Update", "ViewBoxLike",
 }
 
 ANY_ALLOWED = {
@@ -127,9 +129,13 @@ def test_aliases_live_only_in_types(name):
     import svgwriter.model.attributes
     import svgwriter.model.color
     import svgwriter.model.elements
+    import svgwriter.model.elements.filters
 
-    for module in (svg, svgwriter.model.attributes, svgwriter.model.color, svgwriter.model.elements):
+    modules = (svg, svgwriter.model.attributes, svgwriter.model.color, svgwriter.model.elements,
+               svgwriter.model.elements.filters, svg.ops, svg.video, svg.theme)
+    for module in modules:
         assert name not in getattr(module, "__all__", ())
+        assert not hasattr(module, name)
 
 
 def test_point_alias_covers_point():

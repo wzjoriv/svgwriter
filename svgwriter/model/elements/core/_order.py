@@ -295,7 +295,7 @@ class DrawingOrder:
         theirs.insert(there, this)
         return self
 
-    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, *, reverse: bool = False) -> Self:
         """Reorder the children by *key*, back to front, and return this element.
 
         The sort is stable: children with equal keys keep their order. Text nodes and

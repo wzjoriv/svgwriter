@@ -144,7 +144,7 @@ class GraphicsContainer(  # type: ignore[misc]
     def _define(self, element: E) -> E:
         element.ensure_id()
         defs = self.definitions()
-        root = defs.root()
+        root = defs.root
         if root.tag == "svg" and foreign_definition(element, root):
             share_definition(element, root)
         elif element.parent is not defs:
@@ -171,7 +171,7 @@ class GraphicsContainer(  # type: ignore[misc]
         """
         from ..structure import Defs, Svg
 
-        root = self.root()
+        root = self.root
         if isinstance(root, Svg):
             return root.defs()
         if isinstance(self, Defs):

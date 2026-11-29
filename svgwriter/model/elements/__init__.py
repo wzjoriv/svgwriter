@@ -51,7 +51,6 @@ from .animation import (
 from .core import (
     AttrValue,
     Category,
-    Child,
     Container,
     ContentModel,
     Element,
@@ -120,7 +119,6 @@ __all__ = [
     "CalcMode",
     "Ease",
     "Category",
-    "Child",
     "Circle",
     "ClipPath",
     "ColorProfile",

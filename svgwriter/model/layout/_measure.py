@@ -58,7 +58,7 @@ def _transformed(box: BBox, matrix: Matrix) -> BBox:
         return box
     corners = ((box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                (box.x + box.width, box.y + box.height))
-    return BBox.from_points(matrix.apply(*corner) for corner in corners)
+    return BBox.from_points(matrix.map(*corner) for corner in corners)
 
 
 def text_box(text: Element) -> BBox | None:

@@ -192,7 +192,7 @@ def specified(element: Element, name: str, rules: Iterable[Rule] | None = None) 
         if name in inline:
             return inline[name]
     if rules is None:
-        rules = rules_of(element.root())
+        rules = rules_of(element.root)
     sheet = _declarations(element, rule_set(rules))
     if name in sheet:
         return sheet[name]
@@ -237,7 +237,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     >>> computed(rect, "opacity", "1")
     '1'
     """
-    rules = rules_of(element.root()) if rules is None else rule_set(rules)
+    rules = rules_of(element.root) if rules is None else rule_set(rules)
     node: Element | None = element
     while node is not None:
         value = specified(node, name, rules)

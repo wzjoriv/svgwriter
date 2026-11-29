@@ -4,8 +4,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator, Mapping
-from typing import TYPE_CHECKING, Any, TypeAlias
+from collections.abc import Iterator, Mapping
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._drawable import Drawable
 from ...errors import ThemeError
@@ -14,12 +14,9 @@ from ._constants import MAX_REFERENCE_DEPTH, REFERENCE_RE
 from ._expression import evaluate, is_expression
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import PaletteSource
 
-__all__ = ["Palette", "PaletteSource"]
-
-
-PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
+__all__ = ["Palette"]
 
 
 class Palette(Mapping[str, Color], Drawable):

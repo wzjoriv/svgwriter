@@ -76,10 +76,10 @@ def test_to_absolute() -> None:
     assert str(d.to_absolute()) == "M10 10 H20 V20 L15 25 Z M15 15 C16 16 17 17 18 18"
 
 
-def test_normalized_reflects_smooth_controls() -> None:
-    d = PathData("M0 0 C0 10 10 10 10 0 S20 -10 20 0").normalized()
+def test_normalize_reflects_smooth_controls() -> None:
+    d = PathData("M0 0 C0 10 10 10 10 0 S20 -10 20 0").normalize()
     assert d[2] == CurveTo(10, -10, 20, -10, 20, 0)
-    q = PathData("M0 0 Q5 10 10 0 T20 0").normalized()
+    q = PathData("M0 0 Q5 10 10 0 T20 0").normalize()
     assert q[2] == QuadTo(15, -10, 20, 0)
 
 
@@ -160,11 +160,11 @@ class TestFluentPath:
 class TestNodes:
     def test_nodes_cover_controls_and_widen_h_v(self) -> None:
         d = PathData("M0 0 h10 v5 C1 2 3 4 5 6 S7 8 9 10 Q1 1 2 2 T3 3 A1 1 0 0 1 4 4 Z")
-        assert d.nodes().shape == (12, 2)
-        assert str(d.with_nodes(d.nodes())) == "M0 0 L10 0 L10 5 C1 2 3 4 5 6 S7 8 9 10 Q1 1 2 2 T3 3 A1 1 0 0 1 4 4 Z"
+        assert d.nodes.shape == (12, 2)
+        assert str(d.with_nodes(d.nodes)) == "M0 0 L10 0 L10 5 C1 2 3 4 5 6 S7 8 9 10 Q1 1 2 2 T3 3 A1 1 0 0 1 4 4 Z"
 
     def test_relative_input_becomes_absolute(self) -> None:
-        assert PathData("m1 1 l2 0").nodes().tolist() == [[1, 1], [3, 1]]
+        assert PathData("m1 1 l2 0").nodes.tolist() == [[1, 1], [3, 1]]
 
     def test_broadcast_edits(self) -> None:
         p = svg.Path("M0 0 L10 0 L10 10")

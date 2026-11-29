@@ -41,7 +41,7 @@ class TestT:
         r = svg.Rect(0, 0, 10, 10).translate(5).rotate(90).scale(2).translate(-5)
         assert str(r.matrix).count("(") <= 2 and r.matrix.isclose(
             Matrix.translate(-5) @ Matrix.translate(10, 5) @ Matrix.scale(2) @ Matrix.translate(-10, -5)
-            @ Matrix.rotate(90, 10, 5) @ Matrix.translate(5)
+            @ Matrix.rotate(90, about=(10, 5)) @ Matrix.translate(5)
         )
 
     def test_parsed_transform_is_kept_until_changed(self) -> None:
@@ -268,7 +268,7 @@ class TestArithmetic:
     def test_element_operands_keep_their_meaning(self) -> None:
         a, b = svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10)
         assert isinstance(a + b, svg.Group)
-        assert (a - b).bbox_exact == (0, 0, 5, 10)
+        assert (a - b).bbox_exact() == (0, 0, 5, 10)
 
     def test_path_in_place_offsets(self) -> None:
         p = svg.Path("M0 0 L10 0")
@@ -296,15 +296,15 @@ class TestFlip:
     def test_flip_about_anchor(self) -> None:
         tri = svg.Polygon([(0, 0), (10, 0), (0, 5)]).flip_x()
         assert tri.bbox == pytest.approx((0, 0, 10, 5)) and str(tri.matrix) == "matrix(-1 0 0 1 10 0)"
-        assert close(tri.matrix.apply(0, 0), (10, 0))
-        assert close(svg.Rect(0, 0, 4, 4).flip_y().matrix.apply(0, 0), (0, 4))
+        assert close(tri.matrix.map(0, 0), (10, 0))
+        assert close(svg.Rect(0, 0, 4, 4).flip_y().matrix.map(0, 0), (0, 4))
 
     def test_flip_twice_is_identity_and_about(self) -> None:
         assert svg.Rect(0, 0, 4, 4).flip_x().flip_x().matrix.is_identity
         assert close(svg.Circle(5, 0, 1).flip_x(about=(0, 0)).position, (-5, 0))
 
     def test_matrix_flips(self) -> None:
-        assert Matrix.flip_x(3).apply(1, 7) == (5, 7) and Matrix.flip_y(1).apply(4, 0) == (4, 2)
+        assert Matrix.flip_x(3).map(1, 7) == (5, 7) and Matrix.flip_y(1).map(4, 0) == (4, 2)
 
 
 def test_text_rotate_is_the_transform_and_rotate_underscore_is_per_glyph() -> None:
@@ -381,8 +381,8 @@ class TestNamedPoints:
 
     def test_bbox_exact_hugs_the_curves(self):
         ring = svg.circle(0, 0, 10).rotate(45, about=(0, 0))
-        assert ring.bbox_exact == pytest.approx((-10, -10, 20, 20), abs=0.01)
-        assert ring.bbox.width > ring.bbox_exact.width
+        assert ring.bbox_exact() == pytest.approx((-10, -10, 20, 20), abs=0.01)
+        assert ring.bbox.width > ring.bbox_exact().width
 
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)

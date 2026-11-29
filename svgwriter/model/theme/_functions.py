@@ -66,8 +66,12 @@ def _numbers(args: Sequence[Value]) -> list[float]:
 
 
 def _mix(args: Sequence[Value]) -> Color:
-    extras = [read(args, i) for i, read in ((2, _fraction), (3, _text)) if i < len(args)]
-    return _color(args, 0).mix(_color(args, 1), *extras)  # type: ignore[arg-type]
+    options: dict[str, object] = {}
+    if len(args) > 2:
+        options["weight"] = _fraction(args, 2)
+    if len(args) > 3:
+        options["space"] = _text(args, 3)
+    return _color(args, 0).mix(_color(args, 1), **options)  # type: ignore[arg-type]
 
 
 def _readable(args: Sequence[Value]) -> Color:

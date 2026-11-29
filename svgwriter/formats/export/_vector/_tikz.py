@@ -148,7 +148,7 @@ def _shading_options(shading: Shading, color: Callable[[Color], str]) -> list[st
     if shading.kind == "radial":
         return ["shading=radial", f"inner color={color(first)}", f"outer color={color(last)}"]
     x1, y1, x2, y2 = shading.coords
-    start, end = shading.matrix.apply(x1, y1), shading.matrix.apply(x2, y2)
+    start, end = shading.matrix.map(x1, y1), shading.matrix.map(x2, y2)
     dx, dy = end.x - start.x, -(end.y - start.y)
     angle = math.degrees(math.atan2(dx, -dy))
     keys = ["shading=axis", f"top color={color(first)}", f"bottom color={color(last)}"]

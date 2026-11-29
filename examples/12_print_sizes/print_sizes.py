@@ -12,7 +12,8 @@ import svgwriter as svg
 
 # %%
 card = svg.Document(size="a6-landscape")
-width, height = (side.value for side in svg.page_size("a6-landscape"))
+page = svg.sizes.get("a6-landscape")
+width, height = page.width, page.height
 card.rect(0, 0, width, height, fill="#fefce8")
 print("viewBox:", card.root.get("viewBox"), "| width:", card.root.get("width"))
 card
