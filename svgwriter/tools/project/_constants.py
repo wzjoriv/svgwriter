@@ -228,7 +228,7 @@ PAGE_STYLE: Final = (
     ".segmented{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--option,4ch)),1fr));"
     "gap:2px;padding:2px;border-radius:8px;background:var(--soft)}"
     ".segmented label{position:relative;text-align:center;padding:4px 8px;border-radius:6px;cursor:pointer;"
-    "color:var(--muted);white-space:nowrap}"
+    "color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     ".segmented label:hover{color:var(--ink)}"
     ".segmented input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}"
     ".segmented label:has(input:checked){background:var(--panel);color:var(--ink);"

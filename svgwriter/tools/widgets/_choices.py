@@ -102,7 +102,7 @@ class Dropdown(Control):
     Raises
     ------
     ValueError
-        If there are no options or `value` is not one of them.
+        If there are no options, an option is given twice or `value` is not one of them.
 
     See Also
     --------
@@ -123,6 +123,9 @@ class Dropdown(Control):
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "choices", _pairs(self.options))
+        for position, option in enumerate(self.values):
+            if self.index(option) != position:
+                raise ValueError(f"option {option!r} is given twice; each option must be different")
         if self.value is not None:
             self.check(self.value)
 
@@ -219,6 +222,11 @@ class Swatches(Dropdown):
     value : colour, optional
         The starting colour. Defaults to the first.
 
+    Raises
+    ------
+    ValueError
+        If an option is not a colour, or two options are the same colour in any spelling.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -228,8 +236,12 @@ class Swatches(Dropdown):
 
     def __post_init__(self) -> None:
         super().__post_init__()
+        seen: dict[str, Any] = {}
         for color in self.values:
-            hex_color(color)
+            chip = hex_color(color)
+            if chip in seen:
+                raise ValueError(f"{color!r} is the same colour as {seen[chip]!r}; each swatch must differ")
+            seen[chip] = color
 
     @property
     def chips(self) -> tuple[str, ...]:
