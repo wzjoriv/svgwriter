@@ -31,6 +31,7 @@ from ._behavior import (
     XmlSpace,
 )
 from ._motion import Motion
+from ._motion_events import EventStart
 from .animation import (
     Accumulate,
     Additive,
@@ -103,6 +104,7 @@ from .text import (
 __all__ = [
     "A",
     "Motion",
+    "EventStart",
     "Accumulate",
     "Additive",
     "AltGlyph",

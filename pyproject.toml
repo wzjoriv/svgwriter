@@ -17,7 +17,7 @@ dependencies = [
     "uharfbuzz>=0.40",
     "tomlkit>=0.12",
     "click>=8.1",
-    "python-lcms2>=0.4.1",
+    "python-lcms2>=0.4.5",
 ]
 keywords = [
     "svg",

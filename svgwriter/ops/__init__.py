@@ -37,7 +37,6 @@ from .measure import (
     tangent_at_length,
 )
 from .parallel import rasterize_many
-from .plot import to_matplotlib
 from .render import encode, rasterize, render_frame, render_png, render_svg
 from .text import Anchor, FontWeight, text_outline, text_width
 from .typeface import Face, FaceMetrics, FontSource, Typeface
@@ -90,7 +89,6 @@ __all__ = [
     "tangent_at_length",
     "text_outline",
     "text_width",
-    "to_matplotlib",
     "to_skia",
     "length",
     "union",

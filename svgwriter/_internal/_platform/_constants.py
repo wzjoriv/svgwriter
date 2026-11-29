@@ -137,6 +137,7 @@ PYTHON_CAPABILITIES: Final = {
                    "pip": "'pysvgwriter[widget]'"},
     "matplotlib": {"module": "matplotlib", "distribution": "matplotlib", "purpose": "plots and mathtext",
                    "pip": "'pysvgwriter[plot]'"},
+    "pillow": {"module": "PIL", "distribution": "pillow", "purpose": "PIL images (doc.to('pil'))", "pip": "pillow"},
     "ziamath": {"module": "ziamath", "distribution": "ziamath", "purpose": "svg.latex without TeX",
                 "pip": "'pysvgwriter[math]'"},
     "office": {"module": "pptx", "distribution": "python-pptx", "purpose": "PowerPoint, Word and Excel export",
