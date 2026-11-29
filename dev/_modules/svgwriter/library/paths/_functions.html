@@ -419,7 +419,7 @@
 <span class="sd">    """</span>
     <span class="n">line</span> <span class="o">=</span> <span class="n">with_role</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="s2">"line"</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="n">FALLBACK_INK</span><span class="p">})</span>
     <span class="k">if</span> <span class="s2">"stroke-dasharray"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">style</span><span class="p">:</span>
-        <span class="n">line</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke_dasharray</span><span class="o">=</span><span class="n">DASH_PATTERN</span><span class="p">)</span>
+        <span class="n">line</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"stroke-dasharray"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DASH_PATTERN</span>   <span class="c1"># a fallback the role may restyle</span>
     <span class="k">return</span> <span class="n">line</span></div>
 
 

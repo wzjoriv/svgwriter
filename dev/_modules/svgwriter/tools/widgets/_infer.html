@@ -498,21 +498,49 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.widgets.controls(radius=(0, 40), filled=False)</span>
+<span class="sd">    &gt;&gt;&gt; @svg.widgets.controls(radius=(0, 40), filled=svg.widgets.Toggle(label="fill the badge"))</span>
 <span class="sd">    ... def badge(doc, radius=12, filled=True):</span>
 <span class="sd">    ...     doc.circle(50, 50, radius, fill="tomato" if filled else "none", stroke="black")</span>
 <span class="sd">    &gt;&gt;&gt; {name: c.initial for name, c in svg.widgets.controls_of(badge).items()}</span>
-<span class="sd">    {'radius': 12, 'filled': False}</span>
+<span class="sd">    {'radius': 12, 'filled': True}</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The function's keyword defaults are the starting values: a control given without ``value`` starts at the</span>
+<span class="sd">    default of its parameter, so the value lives in one place. A control may still give ``value`` (needed</span>
+<span class="sd">    when the parameter has no default); if the parameter has a default as well, the two must agree, and a</span>
+<span class="sd">    mismatch raises ``ValueError`` naming both. Shorthands that are values themselves (``True``, ``"#ff0000"``,</span>
+<span class="sd">    ``"Title"``) count as a given ``value``.</span>
 <span class="sd">    """</span>
     <span class="n">built</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">control</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">specs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">attach</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
         <span class="n">accepts</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">built</span><span class="p">))</span>
+        <span class="n">_agree</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">built</span><span class="p">)</span>
         <span class="nb">setattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="nb">getattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span> <span class="p">{}),</span> <span class="o">**</span><span class="n">built</span><span class="p">})</span>
         <span class="k">return</span> <span class="n">function</span>
 
     <span class="k">return</span> <span class="n">attach</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_agree</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">built</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise ValueError when a control's own starting value differs from its parameter's default."""</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="n">_parameters</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">built</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">given</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">default</span> <span class="o">=</span> <span class="n">parameters</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">default</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters</span> <span class="k">else</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span>
+        <span class="k">if</span> <span class="n">given</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">())</span> <span class="ow">or</span> <span class="n">default</span> <span class="ow">in</span> <span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">agrees</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">default</span><span class="p">)</span> <span class="o">==</span> <span class="n">item</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">given</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span><span class="w"> </span><span class="s1">'__name__'</span><span class="p">,</span><span class="w"> </span><span class="n">function</span><span class="p">)</span><span class="si">}</span><span class="s2">: the default </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">default</span><span class="si">!r}</span><span class="s2"> does not fit "</span>
+                             <span class="sa">f</span><span class="s2">"its control: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">agrees</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span><span class="w"> </span><span class="s1">'__name__'</span><span class="p">,</span><span class="w"> </span><span class="n">function</span><span class="p">)</span><span class="si">}</span><span class="s2">: control </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> starts at </span><span class="si">{</span><span class="n">given</span><span class="si">!r}</span><span class="s2"> but the "</span>
+                             <span class="sa">f</span><span class="s2">"parameter defaults to </span><span class="si">{</span><span class="n">default</span><span class="si">!r}</span><span class="s2">; drop value= from the control, the default is "</span>
+                             <span class="s2">"the starting value"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="controls_of">

@@ -77,9 +77,27 @@ The presets follow a few habits worth keeping as a project grows:
 - **Data stays data.** Numbers and words sit in `assets/data/` and a small module reads them, so editing a
   CSV or TOML file redraws the preview without touching code.
 
-Builds run in the project folder, so relative paths such as `assets/data/values.csv` work, and modules the
-project imports (`components`, `scenes`, `animations`) are imported fresh on every build: the preview
-always shows the files as they are now.
+Builds run in the project folder with the project folder on `sys.path`, and modules the project imports
+(`components`, `scenes`, `animations`) are imported fresh on every build: the preview always shows the
+files as they are now.
+
+`svg.Project.current()` is the project being built or previewed; outside a build it is the project around
+the running script, else around the current folder. Its `asset(...)` gives the absolute path of a file in
+`assets/`, so a component reads its data the same way under `svgwriter build`, in a notebook and from
+`python my-poster/main.py` run anywhere:
+
+```python
+import csv
+
+import svgwriter as svg
+
+def read_rows():
+    with svg.Project.current().asset("data/values.csv").open(encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+```
+
+A missing asset raises a `ProjectError` listing what its folder holds. `with project:` makes a project
+current for a block, as a build does.
 
 ## svgwriter.toml
 
@@ -90,11 +108,16 @@ entry = "main:build"        # module:object; also "main.ipynb:build"
 size = "a4"                 # a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]
 theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "dark"
 fonts = "assets/fonts"      # folder whose .ttf/.otf/.ttc files are registered
+assets = "assets"           # folder that Project.asset() resolves against
+
+[themes]                    # named looks the project offers (see Theme variants)
+light = "theme.toml"
+dark = "theme-dark.toml"
 
 [outputs]
 formats = ["pdf", "svg", "png"]
 directory = "output"
-png = { dpi = 150 }         # options for one format, passed to its exporter
+png = { dpi = 150, expected_losses = ["hover", "links"] }   # exporter options, and losses not to warn about
 gif = { fps = 12, scale = 0.5 }
 pptx = { deck = true }      # every scene as one slide of a single deck
 ```
@@ -104,16 +127,64 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 | `project.name` | folder name | The project name; outputs are `output/<name>.<ext>` |
 | `project.entry` | `"main:build"` | What draws the project (see below) |
 | `project.size` | none (fits the content) | A [named size](export.md#page-sizes) or `[width, height]`; `ProjectConfig(size=svg.sizes.a4)` takes a `PageSize` |
-| `project.theme` | none | A theme file or a registered theme name |
+| `project.theme` | first of `[themes]`, else none | A theme file or a registered theme name |
 | `project.fonts` | `"assets/fonts"` | Font folder |
+| `project.assets` | `"assets"` | The folder `Project.asset()` resolves against |
+| `themes.<name>` | none | A theme file or registered theme name the project offers under *name* |
 | `outputs.formats` | `["svg", "png"]` | Any export format name, plus `gif`, `mp4`, `webm`, `mov` for animations |
 | `outputs.directory` | `"output"` | Where outputs go |
 | `outputs.<format>` | none | Exporter options for that format, such as `png = { scale = 2 }` |
 | `outputs.<format>.deck` | `false` | For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene |
 | `outputs.<format>.sizes` | none | For PNG, JPEG and WebP: one file per width, `<name>-<width>.png`, keeping the page's proportions (`png = { sizes = [16, 32, 180] }`) |
+| `outputs.<format>.expected_losses` | none | Losses that format is known to have, left out of its `ExportLossWarning` (see below) |
 | `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/docs/Web/Manifest) keys, over the defaults (see below) |
 
-A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview).
+A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview). A `[tool.<name>]`
+table holds settings of other tools and is ignored, as in `pyproject.toml`.
+
+### Theme variants
+
+`[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
+variant file can `extends = "theme.toml"` to hold only what differs (see
+[Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
+else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemeChoice()` offers them as a
+control, handing the page function the chosen `svg.Theme`:
+
+```python
+import svgwriter as svg
+
+kit = svg.Project.new("kit")    # writes theme.toml
+(kit.root / "theme-dark.toml").write_text('extends = "theme.toml"\n[palette]\nbackground = "#111827"\n',
+                                          encoding="utf-8")
+with open(kit.root / "svgwriter.toml", "a", encoding="utf-8") as manifest:
+    manifest.write('\n[themes]\nlight = "theme.toml"\ndark = "theme-dark.toml"\n')
+kit = svg.Project.load("kit")
+
+with kit:    # main.py needs no `with`: builds and the preview make their project current
+    @svg.widgets.controls(theme=svg.widgets.ThemeChoice())
+    def page(doc, *, theme=None):
+        if theme is not None:
+            doc.theme = theme
+        doc.rect(0, 0, 100, 60).as_role("background")
+
+print(list(kit.themes), kit.theme_name, kit.draw(page, theme="dark").theme.palette["background"].hex)
+```
+
+### Expected losses
+
+A still format cannot keep everything an SVG holds: a PNG has no hover states or links, a GIF no
+pointer. Each format reports what it dropped once per build as an `ExportLossWarning`. When a loss is by
+design, name it in that format's options and the warning leaves it out; anything else it lost is still
+reported:
+
+```toml
+[outputs]
+png = { dpi = 300, expected_losses = ["hover", "links"] }
+gif = { fps = 12, expected_losses = ["animations started by an event"] }
+```
+
+A name matches the start of a loss's description, by whole words: `"animations"` covers both "animations
+dropped" and "animations started by an event ...", `"hover"` the hover interactions, `"links"` the links.
 
 An unknown key or a bad value stops the build with the file and the key in the message. Teams that
 already keep a `pyproject.toml` can put the same tables under `[tool.svgwriter]` instead:
@@ -204,6 +275,18 @@ notebook needs the `notebook` extra: `pip install pysvgwriter[notebook]`.
 
 `project.preview()` works for any project: it builds the outputs and shows each one, with PDF pages and
 PowerPoint slides read back as drawings.
+
+Page functions can be tried without building: `project.draw(build, theme="dark")` draws one on a page
+of the project's size in its theme, taking control values as the live preview does (a theme name for a
+`ThemeChoice`, a colour for a `ColorPicker`), and returns the document, which shows itself in a
+notebook. `project.explore(build)` puts the same drawing beside a live panel of its controls.
+
+```python
+# project = svg.Project.load()
+# project.explore(build)                    # a panel of every control
+# project.draw(build, layout="60%")          # one still
+# project.theme, project.themes["dark"]      # the loaded themes
+```
 
 ## Animations and components of your own
 
