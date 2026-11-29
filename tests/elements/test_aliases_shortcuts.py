@@ -119,7 +119,7 @@ class TestDocumentShortcuts:
 
     def test_style_and_document_text_shortcuts(self) -> None:
         doc = svg.Document(10, 10)
-        doc.title("T")
+        doc.accessible_title("T")
         sheet = doc.style(svg.StyleSheet().rule("rect", fill="red"))
         assert doc.root.children[1] is sheet
         assert str(doc).startswith("<svg") and doc._repr_svg_() == str(doc)

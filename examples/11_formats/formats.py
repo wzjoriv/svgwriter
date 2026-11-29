@@ -17,7 +17,7 @@ import svgwriter as svg
 # %%
 WIDTH, HEIGHT = 320, 180
 doc = svg.Document(WIDTH, HEIGHT)
-doc.title("Formats")
+doc.accessible_title("Formats")
 doc.rect(0, 0, WIDTH, HEIGHT, rx=12, fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
 doc.circle(80, 95, 46, fill="#f59e0b", stroke="#92400e", stroke_width=3)
 doc.polygon([(150, 140), (210, 50), (270, 140)], fill="#10b981", stroke="#065f46", stroke_width=3)

@@ -11,19 +11,18 @@ from ...model.units.lengths import Unit
 
 __all__ = [
     "PHYSICAL_UNITS",
+    "QUOTE_RE",
     "BODY_SIZE",
-    "BOLD_RE",
     "BULLET",
     "BULLET_RE",
-    "CODE_FILL",
     "GZIP_MAGIC",
     "HEADING_RE",
     "HEADING_SIZES",
     "INDENT_PER_LEVEL",
+    "INLINE_SPAN_RE",
     "INLINE_RE",
     "LINE_HEIGHT",
     "MARGIN",
-    "MONOSPACE",
     "NUMBERED_RE",
     "PAGE",
     "SANS",
@@ -70,13 +69,13 @@ LINE_HEIGHT: Final = 1.4
 MARGIN: Final = 10.0
 HEADING_SIZES: Final = {1: 32.0, 2: 26.0, 3: 22.0, 4: 19.0, 5: 17.0, 6: 16.0}
 BULLET: Final = "• "
-MONOSPACE: Final = "monospace"
 SANS: Final = "sans-serif"
-CODE_FILL: Final = "#333333"
 HEADING_RE: Final = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 BULLET_RE: Final = re.compile(r"^(\s*)[-*+]\s+(.*)$")
 NUMBERED_RE: Final = re.compile(r"^(\s*)(\d+)[.)]\s+(.*)$")
-BOLD_RE: Final = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
+INLINE_SPAN_RE: Final = re.compile(r"\*\*(.+?)\*\*|__(.+?)__|(?<!!)\[([^\]]*)\]\([^)]*\)")
+"""Bold spans (groups 1, 2) and links (group 3: the label) of a Markdown line."""
+QUOTE_RE: Final = re.compile(r"^\s*>\s?(.*)$")
 INLINE_RE: Final = re.compile(r"`([^`]*)`|\*([^*]+)\*|_([^_]+)_|!?\[([^\]]*)\]\([^)]*\)")
 INDENT_PER_LEVEL: Final = 20.0
 SPACES_PER_LEVEL: Final = 2

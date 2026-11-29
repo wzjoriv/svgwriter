@@ -205,3 +205,55 @@ class TestRobustness:
     def test_exit_without_enter_raises(self) -> None:
         with pytest.raises(ThemeError, match="not active"):
             svg.themes.get("dark").__exit__(None, None, None)
+
+
+class TestTypeScale:
+    def test_headings_follow_the_scale(self) -> None:
+        theme = svg.themes.get("light")
+        sizes = [float(theme.style(f"heading.{level}")["font-size"].rstrip("px")) for level in range(1, 7)]
+        assert sizes == sorted(sizes, reverse=True)
+        assert sizes[4] == 14 and sizes[0] == pytest.approx(14 * 1.25 ** 4, abs=1e-3)
+        assert theme.style("body")["font-size"] == "14px" and theme.style("footnote")["font-size"] == "11.2px"
+
+    def test_text_roles(self) -> None:
+        theme = svg.themes.get("light")
+        assert theme.style("quote")["font-style"] == "italic" and theme.style("quote")["fill"] == theme.palette.muted
+        assert theme.style("link")["text-decoration"] == "underline"
+        assert theme.style("heading.3")["font-weight"] == 700 and theme.style("list")["fill"] == theme.palette.foreground
+
+    def test_replacing_the_scale_resizes_and_roles_override(self) -> None:
+        theme = svg.themes.get("light").replace(fonts={"scale": {"base": 10, "ratio": 2}},
+                                               roles={"heading.2": {"font-size": 99}})
+        assert theme.fonts.scale == {"base": 10, "ratio": 2}
+        assert theme.style("heading.1")["font-size"] == "160px" and theme.style("heading.2")["font-size"] == "99px"
+        assert theme.style("heading.6")["font-size"] == "5px"
+
+    @pytest.mark.parametrize("name", BUILTINS)
+    def test_every_builtin_has_the_text_roles(self, name: str) -> None:
+        theme = svg.themes.get(name)
+        for role in ("body", "quote", "list", "link", "footnote", *(f"heading.{n}" for n in range(1, 7))):
+            assert theme.style(role)["font-size"]
+
+    def test_builtins_tune_the_ratio(self) -> None:
+        assert svg.themes.get("print").fonts.scale["ratio"] == 1.2
+        assert svg.themes.get("brutalist").fonts.scale["ratio"] == 1.333
+
+    @pytest.mark.parametrize(("scale", "message"), [
+        ({"step": 2}, "unknown type scale keys"),
+        ({"ratio": 0}, "positive number"),
+        ({"base": "big"}, "positive number"),
+    ])
+    def test_scale_errors(self, scale: dict[str, object], message: str) -> None:
+        with pytest.raises(ThemeError, match=message):
+            Fonts(scale=scale)  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize("name", ["heading.1", "level.2.b", "a.1_x"])
+    def test_number_segments_in_role_names(self, name: str) -> None:
+        theme = svg.themes.get("light").replace(roles={name: {"fill": "red"}})
+        assert theme.style(name)["fill"] == "red"
+        assert svg.Theme.class_name(name) == "role-" + name.replace(".", "-")
+
+    @pytest.mark.parametrize("name", ["1heading", "heading..1", "heading.", "Heading.1"])
+    def test_role_names_still_start_with_a_letter(self, name: str) -> None:
+        with pytest.raises(ThemeError, match="invalid role name"):
+            svg.themes.get("light").replace(roles={name: {}})

@@ -1,5 +1,5 @@
 """
-Word documents in: paragraphs, headings and lists as styled text, pictures and shapes in flow or where anchored.
+Word documents in: paragraphs, headings, quotes, lists and links as themed text, pictures and shapes in flow or where anchored.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from ._constants import (
     MC_NS,
     NUMBERED_STYLE,
     OFF_VALUES,
+    QUOTE_STYLES,
     REL,
     TITLE_STYLE,
     TWIPS_PER_UNIT,
@@ -107,15 +108,15 @@ class _Reader:
         style = _value(properties, "pStyle") or ""
         level = _heading_level(style, properties)
         size = HEADING_SIZES[level] if level else BODY_SIZE
-        base: dict[str, object] = {"font_size": size, "font_weight": "bold"} if level else {}
         blocks: list[Line | Figure] = []
         marker = "" if level else self._marker(style, properties)
+        role = _role(style, level, bool(marker))
         runs: list[object] = [marker] if marker else []
         sizes: list[float] = []
         indent = _list_level(properties) * INDENT_PER_LEVEL if runs else 0.0
 
         def flush() -> None:
-            blocks.append(Line(tuple(runs), max(sizes, default=size), indent, base))
+            blocks.append(Line(tuple(runs), max(sizes, default=size), indent, role=role))
             runs.clear()
             sizes.clear()
 
@@ -159,13 +160,16 @@ class _Reader:
             elif child.tag in (f"{{{M_NS}}}oMath", f"{{{M_NS}}}oMathPara"):
                 text = "".join(t.text or "" for t in child.iter(f"{{{M_NS}}}t"))
                 pieces.append((text, None))
+            elif child.tag == _w("hyperlink"):
+                for run in child.iter(_w("r")):
+                    pieces.extend(self._run(run, link=True))
             elif child.tag != _w("pPr"):
                 for run in child.iter(_w("r")):
                     pieces.extend(self._run(run))
         return pieces
 
-    def _run(self, run: Any) -> list[tuple[Any, float | None]]:
-        """One ``<w:r>`` as styled text pieces, breaks and figures."""
+    def _run(self, run: Any, link: bool = False) -> list[tuple[Any, float | None]]:
+        """One ``<w:r>`` as styled text pieces (``link``-role runs inside a hyperlink), breaks and figures."""
         from ....model.elements.text import TSpan
 
         style, size = _run_style(run.find(_w("rPr")))
@@ -173,7 +177,8 @@ class _Reader:
         for child in run:
             text = {_w("t"): child.text or "", _w("tab"): " ", _w("noBreakHyphen"): "-"}.get(child.tag)
             if text is not None:
-                pieces.append((TSpan(text, **style) if style else text, size))
+                piece = TSpan(text, **style) if style or link else text
+                pieces.append((piece.as_role("link") if link else piece, size))
             elif child.tag in (_w("br"), _w("cr")):
                 pieces.append((None, None))
             elif child.tag in (_w("drawing"), f"{{{MC_NS}}}AlternateContent"):
@@ -205,6 +210,17 @@ def _group(elements: list[Element]) -> Element:
 def _value(properties: Any, tag: str) -> str | None:
     found = properties.find(_w(tag)) if properties is not None else None
     return found.get(_w("val")) if found is not None else None
+
+
+def _role(style: str, level: int, listed: bool) -> str:
+    """The theme role of a paragraph: ``title``, ``heading.<level>``, ``list``, ``quote`` or ``body``."""
+    if style == TITLE_STYLE:
+        return "title"
+    if level:
+        return f"heading.{level}"
+    if listed:
+        return "list"
+    return "quote" if style in QUOTE_STYLES else "body"
 
 
 def _heading_level(style: str, properties: Any) -> int:

@@ -40,8 +40,7 @@ def test_paragraphs_headings_and_styled_runs():
     run.font.size = docx.shared.Pt(15)
     texts = _texts(READ(_saved(word)))
     assert [t.text_content for t in texts] == ["Report", "Part", "plain bold red"]
-    assert (texts[0].get("font-size"), texts[1].get("font-size")) == (32, 26)
-    assert texts[0].get("font-weight") == "bold"
+    assert [t.classes for t in texts] == [["role-title"], ["role-heading-2"], ["role-body"]]
     bold, red = texts[2].children[1], texts[2].children[2]
     assert bold.get("font-weight") == "bold"
     assert red.get("font-style") == "italic" and red.get("text-decoration") == "underline"
@@ -58,6 +57,28 @@ def test_bullets_numbers_and_levels():
     word.add_paragraph("again", style="List Number")
     texts = [t.text_content for t in _texts(READ(_saved(word)))]
     assert texts == ["• dot", "1. first", "2. second", "break", "1. again"]
+
+
+def test_quotes_lists_and_links_take_text_roles():
+    from docx.opc.constants import RELATIONSHIP_TYPE
+    from docx.oxml.ns import qn
+    from docx.oxml.shared import OxmlElement
+
+    word = docx.Document()
+    word.add_paragraph("wise words", style="Quote")
+    word.add_paragraph("dot", style="List Bullet")
+    paragraph = word.add_paragraph("see ")
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), paragraph.part.relate_to("https://x.org", RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+    run = OxmlElement("w:r")
+    text = OxmlElement("w:t")
+    text.text = "here"
+    run.append(text)
+    link.append(run)
+    paragraph._p.append(link)
+    texts = _texts(READ(_saved(word)))
+    assert [t.classes for t in texts] == [["role-quote"], ["role-list"], ["role-body"]]
+    assert texts[2].text_content == "see here" and texts[2].children[1].classes == ["role-link"]
 
 
 def test_pictures_keep_their_place_in_the_flow():

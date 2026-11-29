@@ -84,7 +84,7 @@ class ThemeFiles:
         """Build a theme from TOML text.
 
         The file is a variant of ``extends`` (a registered name, default ``"light"``) with
-        ``name``, ``[palette]``, ``[fonts]`` (with ``[fonts.sizes]`` and ``[fonts.weights]``) and
+        ``name``, ``[palette]``, ``[fonts]`` (with ``[fonts.sizes]``, ``[fonts.weights]`` and the ``[fonts.scale]`` type scale) and
         ``[roles.<name>]`` tables. Values are text, numbers, color arrays (``[r, g, b]`` or
         ``[r, g, b, a]``: all floats from 0 to 1 or all integers from 0 to 255), ``{palette.name}``
         / ``{fonts.sizes.name}`` references and expressions marked with a leading ``=``; nothing in

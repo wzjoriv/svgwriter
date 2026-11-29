@@ -36,7 +36,7 @@ class TestDocument:
     def test_define_title_describe(self) -> None:
         doc = svg.Document(10, 10)
         grad = doc.define(svg.RadialGradient())
-        doc.title("T")
+        doc.accessible_title("T")
         doc.describe("D")
         assert grad.id and grad.parent is doc.defs
         assert doc.root[0].tag == "title"
@@ -60,3 +60,31 @@ class TestDocument:
     def test_size_without_view_box(self) -> None:
         doc = svg.Document(width=10)
         assert doc.root.get("width") == 10 and doc.root.view_box is None
+
+
+class TestTextHelpers:
+    def test_title_heading_body_take_roles(self) -> None:
+        doc = svg.Document(200, 100)
+        title = doc.title("Report", x=10, y=30, text_anchor="start")
+        heading = doc.heading("Part", level=3, x=10, y=60)
+        body = doc.body("Text", x=10, y=80, fill="red")
+        assert (title.tag, title.classes, title.get("x")) == ("text", ["role-title"], 10)
+        assert heading.classes == ["role-heading-3"] and body.classes == ["role-body"]
+        assert body.style["fill"] == "red"
+        out = doc.to_string()
+        assert ".role-heading-3" in out and "<title" not in out
+        assert list(doc) == [title, heading, body]
+
+    def test_heading_level_defaults_to_one(self) -> None:
+        assert svg.Document(10, 10).heading("H").classes == ["role-heading-1"]
+
+    @pytest.mark.parametrize("level", [0, 7, 1.5, True])
+    def test_heading_level_range(self, level: object) -> None:
+        with pytest.raises(ValueError, match="heading level must be 1 to 6"):
+            svg.Document(10, 10).heading("H", level=level)  # type: ignore[arg-type]
+
+    def test_accessible_title_is_the_title_element(self) -> None:
+        doc = svg.Document(10, 10)
+        doc.title("Visible")
+        doc.accessible_title("Name")
+        assert doc.root[0].tag == "title" and doc.root[0].children == ["Name"]
