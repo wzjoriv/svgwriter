@@ -12,8 +12,9 @@ from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, VISUAL
 from ._frame import Frame
+from ._items import clamp, constrain, limits, options, prepare
 from ._lengths import Edges, pair
-from ._measure import extent, move, release, resizable, resize
+from ._measure import extent, move, resizable, resize
 from ._stack import Spacer, check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks
 
@@ -220,10 +221,11 @@ class Grid(Frame):
         placed: list[tuple[Element, BBox | None, tuple[int, int]]] = []
         for child in items:
             if not isinstance(child, Spacer):
-                release(child)
+                prepare(child, (width, height))
                 box = extent(child, self.measure == VISUAL)
                 if box is None:
                     continue
+                box = constrain(child, box, (width, height), scale, self.measure == VISUAL)
             else:
                 box = None
             placed.append((child, box, child.__dict__.get(SPAN, (1, 1))))
@@ -251,12 +253,15 @@ class Grid(Frame):
             if box is None:
                 continue
             corner, extent_ = [], []
-            for axis, mode in enumerate((self._justify, self._align)):
+            own = options(child)
+            modes = (self._justify if own.justify is None else own.justify,
+                     self._align if own.align is None else check_choice(own.align, ALIGNMENTS, "align"))
+            for axis, mode in enumerate(modes):
                 first, count = cell[axis], span[axis]
                 room = sum(sizes[axis][first:first + count]) + gaps[axis] * (count - 1)
                 size = box.width if axis == 0 else box.height
                 if mode == STRETCH and resizable(child):
-                    size = room
+                    size = clamp(room, limits(child, axis, (width, height)[axis], scale))
                 extent_.append(size)
                 corner.append(starts[axis][first] + (room - size) * ALIGN_SHARE[mode])
             if (extent_[0], extent_[1]) != (box.width, box.height):

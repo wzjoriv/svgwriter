@@ -1,0 +1,291 @@
+"""
+``TextBlock``: text that wraps to the width a layout gives it, written as ``<text>`` with one ``<tspan>`` per line.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from ..._internal._constants import DEFAULT_FONT_SIZE
+from ..._internal._typography._fonts import font_size, font_weight, resolve_font
+from ..elements import Text, TSpan
+from ..elements.core import Element
+from ._constants import CENTER, ELLIPSIS, END, LINE_HEIGHT, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
+from ._frame import Frame
+from ._lengths import Edges, edges, user_scale
+from ._measure import _text_box
+from ._stack import check_choice
+
+if TYPE_CHECKING:
+    from ...types import Child
+
+__all__ = ["TextBlock"]
+
+STYLE = ("font-family", "font-size", "font-weight", "font-style", "letter-spacing", "word-spacing")
+ANCHORS = {TEXT_ALIGN: None, CENTER: "middle", END: "end"}
+SHARES = {TEXT_ALIGN: 0.0, CENTER: 0.5, END: 1.0}
+DIGITS = 6
+CACHE_LIMIT = 4096
+_WIDTHS: dict[tuple[tuple[object, ...], str], float] = {}
+
+
+def _width(style: tuple[object, ...], line: str) -> float:
+    """Advance width of *line* set in *style* (the computed values of :data:`STYLE`), laid out for real."""
+    key = (style, line)
+    known = _WIDTHS.get(key)
+    if known is None:
+        if len(_WIDTHS) > CACHE_LIMIT:
+            _WIDTHS.clear()
+        probe = Text(line)
+        for name, value in zip(STYLE, style, strict=True):
+            if value is not None:
+                probe.set(name, value)
+        box = _text_box(probe)
+        known = _WIDTHS[key] = 0.0 if box is None else box.width
+    return known
+
+
+class TextBlock(Frame):
+    """Text that breaks into lines to fit the width it is given, as real ``<text>`` with ``<tspan>`` lines.
+
+    Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
+    (a :class:`VStack` with a width, a growing or crowded :class:`HStack`); newlines always
+    break. Lines are measured with the font that renders them. Font settings (``font_size``,
+    ``font_family``, ``fill``, ...) go on the block and the text inherits them. See
+    :class:`Frame` for `padding`, the size options and `background`.
+
+    Parameters
+    ----------
+    text : str
+        The words; ``"\\n"`` starts a new line.
+    max_lines : int, optional
+        Most lines to show; the last one shown ends in `ellipsis` when words are left over.
+        Defaults to None (no limit).
+    ellipsis : str, optional
+        Mark ending text cut short by `max_lines`; ``""`` cuts without one. Defaults to ``"…"``.
+    line_height : float, optional
+        Distance between baselines as a multiple of the font size. Defaults to 1.2.
+    align : {"start", "center", "end"}, optional
+        Placement of each line across the block. Defaults to ``"start"``.
+    **kwargs
+        `padding`, `width`, `min_width`, `max_width`, `background`, ... and ``<g>`` attributes.
+
+    Notes
+    -----
+    A word longer than the width stays whole on its own line. In a crowded :class:`HStack` a
+    text block narrows down to its longest word before the row overflows.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> note = svg.TextBlock("one two three four five six", width=60, font_size=12)
+    >>> len(note.lines) > 1, note.bbox.width
+    (True, 60.0)
+    >>> column = svg.VStack(svg.TextBlock("a rather long caption under a picture", font_size=10),
+    ...                     width=80)
+    >>> column[0].bbox.width <= 80
+    True
+    """
+
+    wraps: ClassVar[bool] = True
+    """Layouts may narrow a text block to fit; it wraps its lines."""
+    _drawn: tuple[object, ...] | None = None
+    _line_boxes: ClassVar[bool] = True
+
+    def __init__(
+        self,
+        text: str,
+        *,
+        max_lines: int | None = None,
+        ellipsis: str = ELLIPSIS,
+        line_height: float = LINE_HEIGHT,
+        align: str = TEXT_ALIGN,
+        **kwargs: Any,
+    ) -> None:
+        self.text_content = text
+        self.max_lines = max_lines
+        self.ellipsis = ellipsis
+        self.line_height = line_height
+        self.text_align = align
+        children: tuple[Child, ...] = (Text(),)
+        super().__init__(*children, **kwargs)
+
+    @property
+    def text_content(self) -> str:
+        """The words, before wrapping.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> note = svg.TextBlock("hi")
+        >>> note.text_content = "hello there"
+        >>> note.lines
+        ['hello there']
+        """
+        return self._words
+
+    @text_content.setter
+    def text_content(self, value: str) -> None:
+        self._words = str(value)
+
+    @property
+    def max_lines(self) -> int | None:
+        """Most lines to show, or None for no limit.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> note = svg.TextBlock("a b c d e f g h", width=20, max_lines=2)
+        >>> len(note.lines)
+        2
+        """
+        return self._max_lines
+
+    @max_lines.setter
+    def max_lines(self, value: int | None) -> None:
+        if value is not None and value < 1:
+            raise ValueError(f"max_lines is at least 1, got {value}")
+        self._max_lines = None if value is None else int(value)
+
+    @property
+    def ellipsis(self) -> str:
+        """Mark ending text cut short by :attr:`max_lines`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.TextBlock("a b c d", width=10, max_lines=1, ellipsis="...").lines[0].endswith("...")
+        True
+        """
+        return self._ellipsis
+
+    @ellipsis.setter
+    def ellipsis(self, value: str) -> None:
+        self._ellipsis = str(value)
+
+    @property
+    def line_height(self) -> float:
+        """Distance between baselines as a multiple of the font size.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> note = svg.TextBlock("a\\nb", font_size=10, line_height=2)
+        >>> note.bbox.height
+        40.0
+        """
+        return self._line_height
+
+    @line_height.setter
+    def line_height(self, value: float) -> None:
+        if not value > 0:
+            raise ValueError(f"line_height must be positive, got {value}")
+        self._line_height = float(value)
+
+    @property
+    def text_align(self) -> str:
+        """Placement of each line across the block (the `align` argument): start, center or end.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> note = svg.TextBlock("centred", width=100, align="center")
+        >>> svg.layout.settle(note)
+        >>> note.text_align, note.slots[0].get("text-anchor")
+        ('center', 'middle')
+        """
+        return self._text_align
+
+    @text_align.setter
+    def text_align(self, value: str) -> None:
+        self._text_align = check_choice(value, TEXT_ALIGNS, "align")
+
+    @property
+    def lines(self) -> list[str]:
+        """The lines as laid out now (a new list).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.TextBlock("first\\nsecond").lines
+        ['first', 'second']
+        """
+        self.arrange()
+        text = self._text()
+        return [] if text is None else [child.text_content for child in text.children
+                                        if isinstance(child, TSpan)]
+
+    def _text(self) -> Text | None:
+        return next((child for child in self.slots if isinstance(child, Text)), None)
+
+    def _style(self, text: Element) -> tuple[object, ...]:
+        return tuple(text.computed(name) for name in STYLE)
+
+    def _narrowest(self, axis: int) -> float:
+        """The least outer size along *axis* the block can wrap to (its longest word across, its height down)."""
+        if axis == 1:
+            return self.local_bbox().height
+        text = self._text()
+        if text is None:
+            return 0.0
+        style = self._style(text)
+        longest = max((_width(style, word) for word in self._words.split()), default=0.0)
+        return longest + edges(self._padding, user_scale(self)).horizontal
+
+    def _wrap(self, width: float | None, style: tuple[object, ...]) -> list[str]:
+        lines: list[str] = []
+        for paragraph in self._words.split("\n"):
+            words = paragraph.split()
+            if width is None:
+                lines.append(" ".join(words))
+                continue
+            current = ""
+            for word in words:
+                candidate = f"{current} {word}" if current else word
+                if not current or _width(style, candidate) <= width + TOLERANCE:
+                    current = candidate
+                else:
+                    lines.append(current)
+                    current = word
+            lines.append(current)
+        if self._max_lines is not None and len(lines) > self._max_lines:
+            lines = lines[:self._max_lines]
+            last = lines[-1]
+            mark = self._ellipsis
+            if mark:
+                while last and width is not None and _width(style, last + mark) > width + TOLERANCE:
+                    last = last[:-1].rstrip()
+                lines[-1] = last + mark
+        return lines
+
+    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
+                        scale: float) -> tuple[float, float]:
+        text = self._text()
+        if text is None:
+            return 0.0, 0.0
+        style = self._style(text)
+        lines = self._wrap(width, style)
+        if lines == [""]:
+            lines = []
+        size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))
+        font = resolve_font(str(text.computed("font-family", "sans-serif")), size,
+                            font_weight(text.computed("font-weight", "normal")),
+                            str(text.computed("font-style", "")) in ("italic", "oblique"))
+        metrics = font.getMetrics()
+        ascent, descent = -metrics.fAscent, metrics.fDescent
+        step = self._line_height * size
+        across = width if width is not None else max((_width(style, line) for line in lines), default=0.0)
+        x = round(pad.left + across * SHARES[self._text_align], DIGITS)
+        first = pad.top + (step - (ascent + descent)) / 2 + ascent
+        drawn = (tuple(lines), x, round(first, DIGITS), round(step, DIGITS), self._text_align)
+        if drawn != self._drawn or len(text.children) != len(lines):
+            text.clear()
+            for index, line in enumerate(lines):
+                text.append(TSpan(line, x=x, y=round(first + index * step, DIGITS)))
+            anchor = ANCHORS[self._text_align]
+            if anchor is None:
+                text.attributes.pop("text-anchor", None)
+            else:
+                text.set("text-anchor", anchor)
+            self._drawn = drawn
+        return across, step * len(lines)

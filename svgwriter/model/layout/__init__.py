@@ -1,7 +1,7 @@
 """Layout groups: stacks and grids that place their children by size.
 
-:class:`VStack`, :class:`HStack` and :class:`Grid` are ``<g>`` elements that move their
-children (and stretch rects, images and nested layouts) from their measured boxes, with gaps,
+:class:`VStack`, :class:`HStack`, :class:`Grid`, :class:`Overlay` and :class:`TextBlock` are
+``<g>`` elements that move their children (and stretch rects, images and nested layouts) from their measured boxes, with gaps,
 padding, alignment and an optional background. Changing a child, the gap or the size re-lays
 the group out the next time it is measured or written. The output is plain groups with
 transforms, so every exporter keeps the layout.
@@ -23,9 +23,13 @@ from __future__ import annotations
 
 from ._frame import Frame, settle, settled
 from ._grid import Grid
+from ._items import item
+from ._overlay import Overlay
 from ._stack import HStack, Spacer, Stack, VStack
+from ._text import TextBlock
 
-__all__ = ["Frame", "Grid", "HStack", "Spacer", "Stack", "VStack", "settle", "settled"]
+__all__ = ["Frame", "Grid", "HStack", "Overlay", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",
+           "settled"]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

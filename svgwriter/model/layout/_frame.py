@@ -16,13 +16,20 @@ from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
 from ._constants import MEASURES, TOLERANCE, VISUAL
-from ._lengths import Edges, edges, resolve, user_scale
+from ._items import clamp, constrain, options, pin_point, prepare
+from ._lengths import Edges, edges, relative, resolve, user_scale
 from ._measure import extent, measuring, move, resizable, resize
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike
 
 __all__ = ["Frame", "settle", "settled"]
+
+
+def _limit(value: LayoutLength | None) -> LayoutLength | None:
+    if value is not None:
+        resolve(value, reference=0.0)
+    return value
 
 C = TypeVar("C", bound="Child")
 
@@ -124,7 +131,18 @@ class Frame(Group):
         Space inside the edges, like CSS: one length, ``(vertical, horizontal)`` or
         ``(top, right, bottom, left)``. Defaults to 0.
     width, height : length, optional
-        Fixed outer size; None sizes the frame to its content. Defaults to None.
+        Fixed outer size; None sizes the frame to its content. A percentage (``"50%"``) is a
+        share of the parent layout's inner box, and fits the content while the parent itself
+        sizes to its content. Defaults to None.
+    min_width, max_width, min_height, max_height : length, optional
+        Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+        by the parent; percentages as for `width`. Defaults to None.
+    aspect_ratio : float, optional
+        Width divided by height: a frame given one side takes the other from it, and a frame
+        fitting its content grows the short side to the ratio. Defaults to None.
+    clip : bool, optional
+        Clip the content to the frame's box, so nothing paints outside it and the parent
+        measures the frame by its box alone. Defaults to False.
     background : Element, str, Color or paint, optional
         A shape sized to the frame and drawn behind the children, or a plain rect filled with
         a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a
@@ -158,11 +176,20 @@ class Frame(Group):
     """
 
     arranges_children: ClassVar[bool] = True
+    _line_boxes: ClassVar[bool] = False
     made: ClassVar[bool] = False
     _size: tuple[float, float] = (0.0, 0.0)
     _arranging: bool = False
     _background_child: Element | None = None
     _stretched: tuple[float | None, float | None] = (None, None)
+    _referred: tuple[float | None, float | None] = (None, None)
+    _min_width: LayoutLength | None = None
+    _max_width: LayoutLength | None = None
+    _min_height: LayoutLength | None = None
+    _max_height: LayoutLength | None = None
+    _aspect_ratio: float | None = None
+    _clip: bool = False
+    _clip_box: Rect | None = None
 
     def __init__(
         self,
@@ -170,6 +197,12 @@ class Frame(Group):
         padding: PaddingLike = 0,
         width: LayoutLength | None = None,
         height: LayoutLength | None = None,
+        min_width: LayoutLength | None = None,
+        max_width: LayoutLength | None = None,
+        min_height: LayoutLength | None = None,
+        max_height: LayoutLength | None = None,
+        aspect_ratio: float | None = None,
+        clip: bool = False,
         background: Element | str | None = None,
         measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
@@ -181,6 +214,18 @@ class Frame(Group):
         self._padding = padding
         self._width = width
         self._height = height
+        if min_width is not None:
+            self.min_width = min_width
+        if max_width is not None:
+            self.max_width = max_width
+        if min_height is not None:
+            self.min_height = min_height
+        if max_height is not None:
+            self.max_height = max_height
+        if aspect_ratio is not None:
+            self.aspect_ratio = aspect_ratio
+        if clip:
+            self.clipped = True
         self.background = background
 
     @property
@@ -236,6 +281,130 @@ class Frame(Group):
     @height.setter
     def height(self, value: LayoutLength | None) -> None:
         self._height = value
+
+    @property
+    def min_width(self) -> LayoutLength | None:
+        """Smallest outer width, or None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> row = svg.HStack(svg.rect(0, 0, 10, 10), min_width=30)
+        >>> row.bbox.width
+        30.0
+        """
+        return self._min_width
+
+    @min_width.setter
+    def min_width(self, value: LayoutLength | None) -> None:
+        self._min_width = _limit(value)
+
+    @property
+    def max_width(self) -> LayoutLength | None:
+        """Largest outer width, or None; text blocks inside wrap to fit.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> row = svg.HStack(svg.rect(0, 0, 50, 10), max_width=30)
+        >>> row.bbox.width
+        30.0
+        """
+        return self._max_width
+
+    @max_width.setter
+    def max_width(self, value: LayoutLength | None) -> None:
+        self._max_width = _limit(value)
+
+    @property
+    def min_height(self) -> LayoutLength | None:
+        """Smallest outer height, or None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.VStack(svg.rect(0, 0, 10, 10), min_height=25).bbox.height
+        25.0
+        """
+        return self._min_height
+
+    @min_height.setter
+    def min_height(self, value: LayoutLength | None) -> None:
+        self._min_height = _limit(value)
+
+    @property
+    def max_height(self) -> LayoutLength | None:
+        """Largest outer height, or None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.VStack(svg.rect(0, 0, 10, 40), max_height=25).bbox.height
+        25.0
+        """
+        return self._max_height
+
+    @max_height.setter
+    def max_height(self, value: LayoutLength | None) -> None:
+        self._max_height = _limit(value)
+
+    @property
+    def aspect_ratio(self) -> float | None:
+        """Width divided by height, or None for no ratio.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> tile = svg.VStack(svg.rect(0, 0, 10, 10), width=40, aspect_ratio=2)
+        >>> tile.bbox.height
+        20.0
+        """
+        return self._aspect_ratio
+
+    @aspect_ratio.setter
+    def aspect_ratio(self, value: float | None) -> None:
+        if value is not None and not value > 0:
+            raise ValueError(f"an aspect ratio must be positive, got {value}")
+        self._aspect_ratio = None if value is None else float(value)
+
+    @property
+    def clipped(self) -> bool:
+        """Whether the content is clipped to the frame's box (the `clip` argument).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> window = svg.VStack(svg.rect(0, 0, 50, 50), width=20, height=20, clip=True)
+        >>> window.clipped, window.visual_bbox.width
+        (True, 20.0)
+        """
+        return self._clip
+
+    @clipped.setter
+    def clipped(self, value: bool) -> None:
+        self._clip = bool(value)
+        if not value and self._clip_box is not None:
+            region = self.clip_region
+            if region is not None and any(child is self._clip_box for child in region.children):
+                self.unclip()
+            self._clip_box = None
+
+    @property
+    def _limits(self) -> tuple[tuple[LayoutLength | None, LayoutLength | None],
+                               tuple[LayoutLength | None, LayoutLength | None]]:
+        return (self._min_width, self._max_width), (self._min_height, self._max_height)
+
+    @property
+    def _reference(self) -> tuple[float | None, float | None]:
+        return self._referred
+
+    @_reference.setter
+    def _reference(self, value: tuple[float | None, float | None]) -> None:
+        if value != self._referred:
+            self._referred = value
+            done = _DONE.get()
+            if done is not None:
+                done.pop(id(self), None)
 
     @property
     def measure(self) -> LayoutMeasure:
@@ -492,21 +661,151 @@ class Frame(Group):
     def _arrange_now(self) -> None:
         scale = user_scale(self)
         pad = edges(self._padding, scale)
+        reference = self._referred
         outer = [self._stretched[axis] if self._stretched[axis] is not None
-                 else None if fixed is None else resolve(fixed, scale)
+                 else relative(fixed, scale, reference[axis])
                  for axis, fixed in enumerate((self._width, self._height))]
-        inner = [None if side is None else max(side - extra, 0.0)
-                 for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
+        bounds = [self._bounds(axis, reference[axis], scale) for axis in (0, 1)]
+        constrained = bounds != [None, None] or self._aspect_ratio is not None
+        if constrained:
+            outer = self._constrain_outer(outer, bounds)
         background = self.background
         items = self.slots
-        content = self._position_items(items, inner[0], inner[1], pad, scale)
-        self._size = (outer[0] if outer[0] is not None else content[0] + pad.horizontal,
-                      outer[1] if outer[1] is not None else content[1] + pad.vertical)
+        flowing = [child for child in items if pin_point(child) is None]
+        content = self._lay_out(flowing, outer, pad, scale)
+        size = [outer[0] if outer[0] is not None else content[0] + pad.horizontal,
+                outer[1] if outer[1] is not None else content[1] + pad.vertical]
+        if constrained and None in outer:
+            fitted = self._constrain_fit(size, outer, bounds)
+            if any(abs(a - b) > TOLERANCE for a, b in zip(fitted, size, strict=True)):
+                self._lay_out(flowing, [fitted[0], fitted[1]], pad, scale)
+                size = fitted
+        self._size = (size[0], size[1])
         if background is not None:
             self._fit_background(background)
+        if len(flowing) != len(items):
+            self._place_pinned([child for child in items if pin_point(child) is not None], pad, scale)
+        if self._clip:
+            self._clip_to_box()
         for child in items:
             if isinstance(child, Frame):
                 child.arrange()
+
+    def _lay_out(self, items: list[Element], outer: list[float | None], pad: Edges,
+                 scale: float) -> tuple[float, float]:
+        inner = [None if side is None else max(side - extra, 0.0)
+                 for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
+        return self._position_items(items, inner[0], inner[1], pad, scale)
+
+    def _bounds(self, axis: int, reference: float | None, scale: float) -> tuple[float, float] | None:
+        low, high = self._limits[axis]
+        if low is None and high is None:
+            return None
+        lowest = relative(low, scale, reference) or 0.0
+        highest = relative(high, scale, reference)
+        return lowest, float("inf") if highest is None else max(highest, lowest)
+
+    def _constrain_outer(self, outer: list[float | None],
+                         bounds: list[tuple[float, float] | None]) -> list[float | None]:
+        sides: list[float | None] = []
+        for side, limit in zip(outer, bounds, strict=True):
+            sides.append(side if side is None or limit is None else clamp(side, limit))
+        ratio = self._aspect_ratio
+        if ratio is not None and (sides[0] is None) != (sides[1] is None):
+            if sides[0] is not None:
+                sides[1] = sides[0] / ratio
+            elif sides[1] is not None:
+                sides[0] = sides[1] * ratio
+        return sides
+
+    def _constrain_fit(self, size: list[float], outer: list[float | None],
+                       bounds: list[tuple[float, float] | None]) -> list[float]:
+        fitted = []
+        for side, given, limit in zip(size, outer, bounds, strict=True):
+            fitted.append(side if given is not None or limit is None else clamp(side, limit))
+        ratio = self._aspect_ratio
+        if ratio is not None and outer == [None, None]:
+            width = max(fitted[0], fitted[1] * ratio)
+            if bounds[0] is not None:
+                width = clamp(width, bounds[0])
+            fitted = [width, width / ratio]
+        return fitted
+
+    def _place_pinned(self, pinned: list[Element], pad: Edges, scale: float) -> None:
+        width, height = self._size
+        inner = (max(width - pad.horizontal, 0.0), max(height - pad.vertical, 0.0))
+        visual = self.measure == VISUAL
+        for child in pinned:
+            prepare(child, (inner[0], inner[1]))
+            box = extent(child, visual)
+            if box is None:
+                continue
+            box = constrain(child, box, (inner[0], inner[1]), scale, visual)
+            points = pin_point(child)
+            if points is None:
+                continue
+            (cx, cy), (px, py) = points
+            shift = options(child).offset
+            dx, dy = resolve(shift[0], scale, width), resolve(shift[1], scale, height)
+            move(child, box, px * width - cx * box.width + dx, py * height - cy * box.height + dy)
+
+    def _clip_to_box(self) -> None:
+        width, height = self._size
+        box = self._clip_box
+        region = self.clip_region
+        if box is None or region is None or not any(child is box for child in region.children):
+            box = Rect(0, 0, width, height)
+            self._clip_box = box
+            self.clip(box)
+            return
+        for name, value in (("width", width), ("height", height)):
+            if box.attributes.get(name) != value:
+                box.attributes[name] = value
+
+    @property
+    def visual_bbox(self) -> BBox | None:
+        """Bounding box of what is painted, in parent coordinates, leaving out pinned children.
+
+        A frame that is :attr:`clipped` paints only inside its box. Pinned children float over
+        the frame without changing its size, so its parent leaves no room for them.
+
+        Returns
+        -------
+        BBox or None
+            The box.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> badge = svg.layout.item(svg.circle(0, 0, 5), pin=("center", "top_right"))
+        >>> card = svg.VStack(svg.rect(0, 0, 40, 20), badge)
+        >>> card.visual_bbox
+        BBox(x=0.0, y=0.0, width=40.0, height=20.0)
+        """
+        if not self._clip and not self._line_boxes and not any(
+                isinstance(child, Element) and pin_point(child) is not None for child in self.children):
+            return super().visual_bbox
+        from ..._internal._visual import filter_box
+
+        geometry = self.local_bbox()
+        painted = geometry
+        if not self._clip:
+            for child in self.children:
+                if not isinstance(child, Element) or pin_point(child) is not None or (
+                        self._line_boxes and child.tag == "text"):
+                    continue
+                part = getattr(child, "visual_bbox", None)
+                if part is not None:
+                    painted = painted.union(part)
+        box = filter_box(self, geometry, painted)
+        if box is None:
+            return None
+        m = self.matrix
+        if m.is_identity:
+            return box
+        corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
+                   (box.x + box.width, box.y + box.height)]
+        return BBox.from_points(m.map(*p) for p in corners)
 
     def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
