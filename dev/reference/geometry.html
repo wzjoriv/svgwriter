@@ -1209,7 +1209,7 @@ Default to the identity (1, 0, 0, 1, 0, 0).</p></li>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_tuple</span><span class="p">()</span>
-<span class="go">(1.0, 0.0, 0.0, 1.0, 5, 6)</span>
+<span class="go">(1.0, 0.0, 0.0, 1.0, 5.0, 6.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1452,7 +1452,9 @@ which is what a person would write. Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>tx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset along x.</p></li>
+<li><p><strong>tx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset along x. A matrix knows no page, so a length such as <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>
+converts as in SVG (96 user units per inch); move elements with
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Transformable.translate()</span></code> for page units.</p></li>
 <li><p><strong>ty</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Offset along y. Defaults to 0.</p></li>
 </ul>
 </dd>

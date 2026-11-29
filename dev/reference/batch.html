@@ -650,25 +650,6 @@ None, which compares the items themselves.</p></li>
 </div>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.batch.Batch.clone">
-<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">linked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/batch/_batch.html#Batch.clone"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.batch.Batch.clone" title="Link to this definition">¶</a></dt>
-<dd><p>A deep copy that shares the read-only columns; see <a class="reference internal" href="elements.html#svgwriter.model.elements.Element.clone" title="svgwriter.model.elements.Element.clone"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.clone</span></code></a>.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">copy</span> <span class="o">=</span> <span class="n">dots</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dots</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"transform"</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">copy</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"transform"</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="go">(0.0, 5.0)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-14-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-batch-14-0-1.svg" />
-</figcaption>
-</figure>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
@@ -694,7 +675,7 @@ item (<code class="docutils literal notranslate"><span class="pre">begin</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-14-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.batch.BatchMotion.batch">
@@ -748,7 +729,7 @@ item (<code class="docutils literal notranslate"><span class="pre">begin</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -793,7 +774,7 @@ and largest of <em>values</em>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -846,8 +827,8 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-19-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-batch-19-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-18-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -882,7 +863,7 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-19-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -943,7 +924,7 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -980,7 +961,7 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1011,7 +992,7 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1086,7 +1067,6 @@ anchor (its centre unless set) at <code class="docutils literal notranslate"><sp
 <li><a class="reference internal" href="#svgwriter.model.batch.Batch.sort"><code class="docutils literal notranslate"><span class="pre">Batch.sort()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.batch.Batch.item_markup"><code class="docutils literal notranslate"><span class="pre">Batch.item_markup()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.batch.Batch.item_attributes"><code class="docutils literal notranslate"><span class="pre">Batch.item_attributes</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.batch.Batch.clone"><code class="docutils literal notranslate"><span class="pre">Batch.clone()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.batch.BatchMotion"><code class="docutils literal notranslate"><span class="pre">BatchMotion</span></code></a><ul>

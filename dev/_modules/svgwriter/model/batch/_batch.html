@@ -773,10 +773,8 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">item_markup_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[]</span>
 
-<div class="viewcode-block" id="Batch.clone">
-<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.clone">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">linked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
-<span class="w">        </span><span class="sd">"""A deep copy that shares the read-only columns; see :meth:`Element.clone &lt;svgwriter.model.elements.Element.clone&gt;`.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The deep copy behind :meth:`clone`, sharing the read-only columns.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -786,11 +784,10 @@
 <span class="sd">        &gt;&gt;&gt; dots.column("transform")[0, 4].item(), copy.column("transform")[0, 4].item()</span>
 <span class="sd">        (0.0, 5.0)</span>
 <span class="sd">        """</span>
-        <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">linked</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_columns"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_columns</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">duplicate</span></div>
-</div>
 
 </pre></div>
         </article>

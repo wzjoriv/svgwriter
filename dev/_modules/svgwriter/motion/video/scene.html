@@ -353,9 +353,15 @@
 <span class="sd">    ----------</span>
 <span class="sd">    document : Document, optional</span>
 <span class="sd">        A finished drawing to animate as it is, instead of calling</span>
-<span class="sd">        :meth:`build`. Defaults to None.</span>
+<span class="sd">        :meth:`build`; only for scenes that do not define :meth:`build`.</span>
+<span class="sd">        Defaults to None.</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        The scene's name, used for output files. Defaults to the class name.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If *document* is given to a scene class that defines :meth:`build`.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -427,6 +433,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_behaviors</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">built</span> <span class="o">=</span> <span class="n">document</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">built</span> <span class="ow">and</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">build</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Scene</span><span class="o">.</span><span class="n">build</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> defines build(), which draws into a new document of the class's size, so it "</span>
+                <span class="sa">f</span><span class="s2">"cannot also take a finished document: create it as </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">() and draw in build(), "</span>
+                <span class="s2">"or animate an existing document with svg.Scene(document) and attach behaviors"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">document</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">document</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">Document</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_document</span> <span class="o">=</span> <span class="n">document</span>
