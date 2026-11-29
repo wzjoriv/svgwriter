@@ -33,7 +33,8 @@ doc.heading("Outlook", level=3, x=16, y=126)
 doc.body("Steady.", x=16, y=144)
 ```
 
-The `<title>` element that screen readers announce is `doc.accessible_title("...")`.
+The `<title>` element that screen readers announce is `doc.accessible_title("...")`; a longer
+`<desc>` is `doc.accessible_description("...")`.
 
 ## Characters as handles
 
@@ -184,7 +185,7 @@ Measure with the face, then draw with the family: `measure` uses the same shapin
 An SVG file names its fonts; viewers without them substitute others. `doc.embed_fonts()` adds a
 `<style>` with an `@font-face` rule per face the text actually uses, the font file inside as a data URI,
 so browsers draw the file with its own fonts. `doc.used_faces()` lists those faces and
-`typeface.css()` gives the rules of a whole family; `typeface.css(embed=False)` refers to the fonts
+`typeface.to_css()` gives the rules of a whole family; `typeface.to_css(embed=False)` refers to the fonts
 instead (`local(...)` for installed faces, the file path for file faces), for SVG kept next to its fonts.
 
 ```python

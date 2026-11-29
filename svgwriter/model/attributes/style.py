@@ -160,7 +160,7 @@ class StyleSheet:
     --------
     >>> from svgwriter.model.attributes import StyleSheet
     >>> sheet = StyleSheet().rule(".accent", fill="tomato")
-    >>> sheet.css()
+    >>> sheet.to_css()
     '.accent { fill:tomato }'
     """
 
@@ -187,7 +187,7 @@ class StyleSheet:
         Examples
         --------
         >>> from svgwriter.model.attributes import StyleSheet
-        >>> StyleSheet().rule("rect", {"stroke": "blue"}).rule(".a", fill="red").css(" ")
+        >>> StyleSheet().rule("rect", {"stroke": "blue"}).rule(".a", fill="red").to_css(" ")
         'rect { stroke:blue } .a { fill:red }'
         """
         self._rules.append((selector, Style(declarations, **properties)))
@@ -199,7 +199,7 @@ class StyleSheet:
     def __len__(self) -> int:
         return len(self._rules)
 
-    def css(self, separator: str = "\n") -> str:
+    def to_css(self, separator: str = "\n") -> str:
         """Render the sheet as CSS text.
 
         Parameters
@@ -215,10 +215,10 @@ class StyleSheet:
         Examples
         --------
         >>> from svgwriter.model.attributes import StyleSheet
-        >>> StyleSheet().rule(".a", fill="red").css()
+        >>> StyleSheet().rule(".a", fill="red").to_css()
         '.a { fill:red }'
         """
         return separator.join(f"{selector} {{ {style} }}" for selector, style in self._rules)
 
     def __str__(self) -> str:
-        return self.css()
+        return self.to_css()

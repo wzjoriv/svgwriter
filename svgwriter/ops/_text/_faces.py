@@ -299,7 +299,7 @@ class Face(Drawable):
             else self.weight[0]
         return text_width(text, css_family(self.family), size, weight=round(weight), italic=self.style != "normal")
 
-    def css(self, *, embed: bool = True) -> str:
+    def to_css(self, *, embed: bool = True) -> str:
         """An ``@font-face`` rule for this face.
 
         Parameters
@@ -317,7 +317,7 @@ class Face(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Typeface("sans-serif").face().css(embed=False).count("local(")
+        >>> svg.Typeface("sans-serif").face().to_css(embed=False).count("local(")
         1
         """
         family = self.family.replace("\\", "\\\\").replace('"', '\\"')

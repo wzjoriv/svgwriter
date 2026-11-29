@@ -75,8 +75,14 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
     """
 
     @abstractmethod
-    def local_bbox(self) -> BBox:
+    def local_bbox(self) -> BBox | None:
         """Geometric bounding box in user units, ignoring stroke and transform.
+
+        Returns
+        -------
+        BBox or None
+            The box, or None when there is no geometry to measure (a path
+            with no segments, a polyline with no points).
 
         Examples
         --------

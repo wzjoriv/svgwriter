@@ -136,7 +136,7 @@ def test_font_presets_take_weight_and_style_descriptors():
 
 def test_css_embeds_the_file_with_its_descriptors(family):
     typeface = svg.Typeface.from_files(_font("SvgwCss", variable=True), *family[1:], name="SvgwCss")
-    rules = typeface.css().splitlines()
+    rules = typeface.to_css().splitlines()
     assert len(rules) == 3 and 'font-family: "SvgwCss"' in rules[0]
     assert "font-weight: 100 900" in rules[0] and "font-stretch: 75% 100%" in rules[0]
     assert "font-style: italic" in rules[2] and 'format("truetype")' in rules[1]
@@ -265,9 +265,9 @@ def test_sources_may_be_streams_and_data_uris():
 
 def test_css_can_reference_instead_of_embed(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwLinked")
-    assert f'url("{family[0].as_posix()}")' in typeface.css(embed=False) and "base64" not in typeface.css(embed=False)
+    assert f'url("{family[0].as_posix()}")' in typeface.to_css(embed=False) and "base64" not in typeface.to_css(embed=False)
     serif = svg.Typeface("serif")
-    assert f"local('{serif.name} {serif.face().subfamily}')" in serif.css([serif.face()], embed=False)
+    assert f"local('{serif.name} {serif.face().subfamily}')" in serif.to_css([serif.face()], embed=False)
 
 
 def test_unknown_installed_family_suggests_close_names(monkeypatch: pytest.MonkeyPatch):

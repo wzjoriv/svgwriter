@@ -327,7 +327,7 @@ class TestNumpy:
         assert p.points.tolist() == [[0, 0], [4, 0], [4, 3]] and p.area == 6
         with pytest.raises(ValueError, match=r"shape \(N, 2\)"):
             svg.Polygon([[1, 2, 3]])
-        assert svg.Polygon().points.shape == (0, 2) and svg.Polygon() .bbox == (0, 0, 0, 0)
+        assert svg.Polygon().points.shape == (0, 2) and svg.Polygon().bbox is None
 
     def test_parsed_points_become_arrays_and_compare(self) -> None:
         p = svg.parse('<polygon points="1,2 3,4"/>')
@@ -463,3 +463,40 @@ class TestPageLengths:
     def test_matrix_constructors_hold_floats(self) -> None:
         m = Matrix.translate(svg.inch(1), svg.px(96))
         assert (m.e, m.f) == (96.0, 96.0) and type(m.e) is float
+
+
+@pytest.mark.parametrize("empty", [
+    pytest.param(lambda: svg.Path(), id="path"),
+    pytest.param(lambda: svg.Polyline([]), id="polyline"),
+    pytest.param(lambda: svg.Polygon([]), id="polygon"),
+    pytest.param(lambda: svg.Group(), id="group"),
+    pytest.param(lambda: svg.Text(""), id="text"),
+    pytest.param(lambda: svg.A(href="#x"), id="link"),
+    pytest.param(lambda: svg.Switch(), id="switch"),
+])
+def test_nothing_to_measure_gives_no_box(empty) -> None:
+    element = empty().translate(5, 5)
+    assert element.local_bbox() is None
+    assert element.bbox is None
+    assert element.visual_bbox is None
+
+
+@pytest.mark.parametrize("shape", [
+    pytest.param(lambda: svg.Path("M0 0 L4 2"), id="path"),
+    pytest.param(lambda: svg.Polyline([(0, 0), (4, 2)]), id="polyline"),
+    pytest.param(lambda: svg.Group(svg.rect(0, 0, 4, 2)), id="group"),
+    pytest.param(lambda: svg.rect(0, 0, 4, 2), id="rect"),
+    pytest.param(lambda: svg.Line(0, 0, 4, 2), id="line"),
+])
+def test_measurable_elements_give_a_box(shape) -> None:
+    assert shape().local_bbox() == svg.BBox(0, 0, 4, 2)
+
+
+def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:
+    doc = svg.Document(20, 20)
+    doc.root.append(svg.Path())
+    doc.rect(0, 0, 4, 2)
+    doc.fit()
+    assert "<path" in str(doc.wireframe())
+    stack = svg.HStack(svg.Path(), svg.rect(0, 0, 4, 2), gap=1)
+    assert stack.bbox.width == 4  # nothing to measure takes no slot
