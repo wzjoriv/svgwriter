@@ -66,8 +66,7 @@ class Sizing:
         """
         box: BBox | None = None
         for element in self:
-            measure = getattr(element, "render_bounds", None)
-            part = measure() if measure is not None else None
+            part = getattr(element, "visual_bbox", None)
             if part is not None:
                 box = part if box is None else box.union(part)
         if box is None:

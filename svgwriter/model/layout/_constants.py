@@ -15,7 +15,9 @@ __all__ = [
     "END",
     "FR",
     "GRID_ALIGN",
+    "GEOMETRY",
     "IMPLICIT_TRACK",
+    "MEASURES",
     "RESIZABLE_TAGS",
     "SPACE_AROUND",
     "SPACE_BETWEEN",
@@ -25,7 +27,14 @@ __all__ = [
     "START",
     "STRETCH",
     "TOLERANCE",
+    "VISUAL",
 ]
+
+VISUAL: Final = "visual"
+"""Layouts measure children by their visual box unless told otherwise."""
+GEOMETRY: Final = "geometry"
+MEASURES: Final = (VISUAL, GEOMETRY)
+"""The boxes a layout can measure children by."""
 
 START: Final = "start"
 CENTER: Final = "center"

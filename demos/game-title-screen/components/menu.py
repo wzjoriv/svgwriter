@@ -18,4 +18,4 @@ def menu(labels: tuple[str, ...], *, effect: str) -> svg.VStack:
                     text_anchor="middle").as_role("label")
         button.interact.button()
         buttons.append(button)
-    return svg.VStack(*buttons, gap=GAP)
+    return svg.VStack(*buttons, gap=GAP, measure="geometry")   # the glows may bleed into the gaps

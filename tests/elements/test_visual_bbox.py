@@ -1,0 +1,105 @@
+"""``visual_bbox``: the geometric box grown by stroke, markers and filter effects."""
+
+import pytest
+
+import svgwriter as svg
+
+
+def square(**kwargs):
+    return svg.rect(0, 0, 10, 10, **kwargs)
+
+
+def test_plain_shape_matches_bbox():
+    shape = square().translate(5, 5)
+    assert shape.visual_bbox == shape.bbox
+
+
+def test_stroke_adds_half_its_width_in_local_units():
+    shape = square(stroke="black", stroke_width=4).scale(2, about="top_left")
+    assert shape.visual_bbox == svg.BBox(-4, -4, 28, 28)
+    assert shape.bbox == svg.BBox(0, 0, 20, 20)
+
+
+def test_inherited_stroke_counts():
+    group = svg.group(svg.circle(0, 0, 5), stroke="red", stroke_width=2)
+    assert group.visual_bbox == svg.BBox(-6, -6, 12, 12)
+
+
+def test_stroke_none_adds_nothing():
+    assert square(stroke="none", stroke_width=8).visual_bbox == svg.BBox(0, 0, 10, 10)
+
+
+def test_blur_grows_two_deviations():
+    shape = svg.rect(0, 0, 40, 40)
+    shape.filter = svg.filters.blur(1)
+    assert shape.visual_bbox == svg.BBox(-2, -2, 44, 44)
+
+
+def test_blur_is_clipped_to_the_filter_region():
+    shape = square()
+    shape.filter = svg.filters.blur(5)
+    assert shape.visual_bbox == svg.BBox(-2, -2, 14, 14)
+
+
+def test_default_region_is_minus_ten_percent():
+    shape = square()
+    shape.filter = svg.Filter(svg.FeGaussianBlur(std_deviation=10))
+    assert shape.visual_bbox == pytest.approx((-1, -1, 12, 12))
+
+
+def test_drop_shadow_extends_towards_its_offset():
+    shape = svg.rect(0, 0, 40, 20)
+    shape.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+    assert shape.visual_bbox == svg.BBox(0, 0, 45, 24)
+    assert shape.bbox == svg.BBox(0, 0, 40, 20)
+
+
+def test_dilate_grows_by_radius():
+    shape = square()
+    shape.filter = svg.filters.dilate(1)
+    assert shape.visual_bbox == svg.BBox(-1, -1, 12, 12)
+
+
+def test_flood_fills_the_region():
+    shape = square()
+    shape.filter = svg.Filter(svg.FeFlood(flood_color="red"), x="-50%", y="-50%", width="200%", height="200%")
+    assert shape.visual_bbox == svg.BBox(-5, -5, 20, 20)
+
+
+def test_colour_only_filter_keeps_the_box():
+    shape = square()
+    shape.filter = svg.filters.grayscale()
+    assert shape.visual_bbox == svg.BBox(0, 0, 10, 10)
+
+
+def test_group_unions_children_and_applies_its_filter():
+    group = svg.group(svg.rect(0, 0, 40, 40), svg.rect(0, 0, 40, 40).translate(60, 0))
+    group.filter = svg.filters.blur(1)
+    assert group.visual_bbox == svg.BBox(-2, -2, 104, 44)
+
+
+def test_transformed_filter_box():
+    shape = square().translate(100, 0)
+    shape.filter = svg.filters.blur(1)
+    assert shape.visual_bbox == svg.BBox(98, -2, 14, 14)
+
+
+def test_markers_count():
+    arrow = svg.Marker(svg.path("M0,0 L4,2 L0,4 z"), marker_width=4, marker_height=4, ref_x=0, ref_y=2,
+                       id="tip")
+    doc = svg.Document(100, 100)
+    doc.add(arrow)
+    line = doc.add(svg.line(10, 10, 50, 10, stroke="black", marker_end=arrow))
+    box = line.visual_bbox
+    assert box.x <= 10 - 4 and box.x + box.width >= 50 + 4
+
+
+def test_none_without_extent():
+    assert svg.group().visual_bbox is None
+
+
+def test_document_fit_includes_the_shadow():
+    doc = svg.Document()
+    card = doc.add(svg.rect(0, 0, 40, 20))
+    card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+    assert doc.content_bounds() == svg.BBox(0, 0, 45, 24)

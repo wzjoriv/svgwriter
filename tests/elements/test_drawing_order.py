@@ -62,13 +62,14 @@ def test_text_nodes_keep_their_places():
     assert text.text_content == "adcb"
 
 
-def test_layout_order_follows():
+def test_drawing_order_keeps_layout_slots():
     a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)
     row = svg.HStack(a, b, gap=2, background="panel")
     a.to_front()
     row.arrange()
-    assert a.matrix.apply(0, 0).x > b.matrix.apply(0, 0).x
+    assert a.matrix.apply(0, 0).x < b.matrix.apply(0, 0).x
     assert row.children[0] is row.background
+    assert list(row)[1:] == [b, a]
 
 
 def test_swap_siblings(trio):
