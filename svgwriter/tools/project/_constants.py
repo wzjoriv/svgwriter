@@ -51,9 +51,11 @@ __all__ = [
     "PREVIEW_CELLS",
     "PREVIEW_DEBOUNCE_MS",
     "PREVIEW_KEYS",
+    "PROJECT_FORMATS",
     "PROJECT_KEYS",
     "PYPROJECT",
     "PYPROJECT_TABLE",
+    "RASTER_SIZES_FORMATS",
     "TEMPLATES",
     "TEMPLATE_SUFFIX",
     "THEME_FILE",
@@ -61,6 +63,7 @@ __all__ = [
     "VERSION_POLL_MS",
     "VIDEO_FORMATS",
     "VIDEO_TYPES",
+    "WEB_MANIFEST",
     "WATCH_IGNORED",
 ]
 
@@ -101,6 +104,9 @@ ANIMATED_FORMATS: Final = frozenset({"gif"})
 BAKED_FORMATS: Final = KEEPS_ANIMATION - ANIMATED_FORMATS
 VIDEO_FORMATS: Final = frozenset({"mp4", "webm", "mov", "apng"})
 DEFAULT_GIF_FPS: Final = 15.0
+PROJECT_FORMATS: Final = frozenset({"webmanifest"})
+RASTER_SIZES_FORMATS: Final = frozenset({"png", "jpeg", "webp"})
+WEB_MANIFEST: Final = {"display": "standalone", "start_url": "/"}
 
 IMAGE_TYPES: Final = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
                       ".webp": "image/webp", ".bmp": "image/bmp", ".svg": "image/svg+xml"}
@@ -108,10 +114,16 @@ VIDEO_TYPES: Final = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video
 
 TEMPLATES: Final = Path(__file__).resolve().parent / "templates"
 BUILTIN_PRESETS: Final = {
-    "blank": ("A canvas with a title, a component and an animation; SVG and PNG", None),
-    "poster": ("An A4 page drawn in millimetres with a chart from a CSV file; PDF, SVG and PNG", "blank"),
-    "slides": ("A 16:9 deck with one function per slide and slide animations; PowerPoint and PDF", "blank"),
-    "animation": ("A Scene class with SMIL presets and per-frame updates; GIF and animated SVG", "blank"),
+    "blank": ("A canvas with a title component and a project animation; SVG and PNG", None),
+    "poster": ("An A4 page in millimetres with a bar chart from a CSV file; PDF, SVG and PNG", "blank"),
+    "slides": ("A 16:9 deck of scenes on a shared base slide, animations as effects; PowerPoint and PDF", "blank"),
+    "animation": ("A Scene with SMIL presets and per-frame updates; GIF and animated SVG", "blank"),
+    "social": ("Social media cards from one design: 1200x630 link preview and 1080x1080 square; PNG and SVG",
+               None),
+    "logo": ("A logo and its app files: SVG, PNG icon sizes, favicon ICO, macOS ICNS and web manifest", None),
+    "icons": ("An icon set on a 24x24 grid: one SVG per icon, a sprite and PNG previews", None),
+    "diagram": ("Boxes and arrows laid out on a grid from a TOML file; SVG, PNG and PDF", None),
+    "chart": ("A line chart drawn from a CSV file with svgwriter shapes; SVG, PNG and PDF", None),
 }
 PLACEHOLDERS: Final = {"project_name": "{{ project_name }}", "preset": "{{ preset }}"}
 TEMPLATE_SUFFIX: Final = "-tpl"

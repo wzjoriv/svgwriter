@@ -1,0 +1,39 @@
+# The chart's look: `grid` and `caption` come from the built-in theme as they are, `line` and `dot` are
+# restyled here, and `area`, `highlight` and `label.value` are this project's own roles.
+name = "{{ project_name }}"
+extends = "light"
+
+[palette]
+primary = "#2563eb"
+accent = "#db2777"
+on_primary = "=readable({palette.primary})"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.line]
+fill = "none"
+stroke = "{palette.primary}"
+stroke-width = 3
+stroke-linejoin = "round"
+
+[roles.dot]               # a point on the line: hollow
+fill = "{palette.background}"
+stroke = "{palette.primary}"
+stroke-width = 2
+
+[roles.area]              # the band under the line
+fill = "{palette.primary}"
+fill-opacity = 0.12
+stroke = "none"
+
+[roles.highlight]         # the latest point
+fill = "{palette.accent}"
+stroke = "{palette.background}"
+stroke-width = 3
+
+[roles."label.value"]     # the latest point's value
+fill = "{palette.accent}"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.text}"
+font-weight = "bold"

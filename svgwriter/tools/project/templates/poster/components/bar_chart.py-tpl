@@ -1,0 +1,26 @@
+"""A bar chart: one bar per row, scaled to the tallest value, a label under each bar."""
+
+from typing import NamedTuple
+
+import svgwriter as svg
+from data import Row
+
+
+class BarChart(NamedTuple):
+    """The chart and its bars, in row order, so a caller can animate or highlight one."""
+
+    group: svg.Group
+    bars: list[svg.Rect]
+
+
+def bar_chart(rows: list[Row], *, x: float, y: float, width: float, height: float, fill: float = 0.7) -> BarChart:
+    """Bars for *rows* in the box at (x, y); each bar takes *fill* of its slot's width."""
+    group, bars = svg.Group(), []
+    top = max(row.value for row in rows)
+    step = width / len(rows)
+    for index, row in enumerate(rows):
+        tall = height * row.value / top
+        left = x + index * step + step * (1 - fill) / 2
+        bars.append(group.rect(left, y + height - tall, step * fill, tall, rx=1.5).as_role("shape"))
+        group.text(row.label, x=left + step * fill / 2, y=y + height + 8, text_anchor="middle").as_role("caption")
+    return BarChart(group, bars)

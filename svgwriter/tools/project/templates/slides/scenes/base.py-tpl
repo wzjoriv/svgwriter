@@ -1,0 +1,30 @@
+"""`Slide`: what every slide shares, so each scene only draws its content."""
+
+from components import title_block
+
+import svgwriter as svg
+
+MARGIN = 80
+BAR = 16          # width of the accent bar down the left edge
+HEADING_Y = 140   # baseline of a slide's title
+
+
+class Slide(svg.Scene):
+    """A 16:9 slide on the theme's background, with an accent bar and, when `title` is set, a heading.
+
+    Subclasses set `title` and `subtitle` and draw their content in :meth:`draw`.
+    """
+
+    size = "slide-16:9"   # 1280 x 720, PowerPoint's default slide size
+    title = ""
+    subtitle = ""
+
+    def build(self, doc: svg.Document) -> None:
+        doc.rect(0, 0, self.width, self.height).as_role("background")
+        doc.rect(0, 0, BAR, self.height).as_role("shape")
+        if self.title:
+            doc += title_block(self.title, self.subtitle, x=MARGIN, y=HEADING_Y, gap=48).group
+        self.draw(doc)
+
+    def draw(self, doc: svg.Document) -> None:
+        """Draw the slide's content on *doc*, after the background and heading."""

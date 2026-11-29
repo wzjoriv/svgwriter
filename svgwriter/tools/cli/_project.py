@@ -36,21 +36,31 @@ def _choose_preset() -> str:
     return names[choice - 1]
 
 
-@click.command()
+class _NewCommand(click.Command):
+    """``new``, whose help ends with the presets and what each one starts."""
+
+    def format_epilog(self, ctx: click.Context, formatter: click.HelpFormatter) -> None:
+        with formatter.section("Presets"):
+            formatter.write_dl([(name, project.presets.get(name).description) for name in project.presets.list()])
+        super().format_epilog(ctx, formatter)
+
+
+@click.command(cls=_NewCommand)
 @click.argument("name", required=False)
-@click.option("--preset", help="starter project (`svgwriter presets`); without it, a prompt asks")
+@click.option("--preset", help="starter project (listed below); without it, a terminal asks")
 @click.option("--notebook/--script", default=None, help="write main.ipynb instead of main.py")
 @click.option("--theme", help="built-in theme that theme.toml extends (default: the preset's own)")
 @click.option("--size", help="size name or WIDTH,HEIGHT written to svgwriter.toml (default: the preset's own)")
 def new(name: str | None, preset: str | None, notebook: bool | None, theme: str | None, size: str | None) -> None:
     """Start a design project from a preset.
 
-    NAME is the folder to create and the project name. In a terminal, missing choices are asked with
-    arrow keys when questionary is installed (`pip install "pysvgwriter[cli]"`) and with a numbered menu
-    otherwise; elsewhere they take the preset's defaults.
+    NAME is the folder to create and the project name. Without --preset, a terminal asks for the preset,
+    then the drawing file, theme and size, with arrow keys when questionary is installed
+    (`pip install "pysvgwriter[cli]"`) and a numbered menu otherwise. With --preset, or outside a
+    terminal, nothing else is asked: every unset choice takes the preset's own.
     """
     asking = interactive()
-    fancy = asking and has_questionary()
+    fancy = asking and has_questionary() and preset is None
     if name is None:
         if not asking:
             raise click.UsageError("missing argument NAME")

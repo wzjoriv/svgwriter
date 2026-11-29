@@ -1,0 +1,22 @@
+"""The cards' words: ``assets/data/post.toml`` read into a `Post`."""
+
+from pathlib import Path
+from typing import NamedTuple
+
+import tomlkit   # installed with svgwriter; reads TOML on every Python svgwriter supports
+
+DATA = Path("assets/data/post.toml")   # builds run in the project folder, so this path is relative to it
+
+
+class Post(NamedTuple):
+    """What every card says."""
+
+    eyebrow: str
+    headline: str
+    tagline: str
+    handle: str
+
+
+def read_post(path: Path = DATA) -> Post:
+    """The post in *path*."""
+    return Post(**tomlkit.loads(path.read_text(encoding="utf-8")).unwrap())

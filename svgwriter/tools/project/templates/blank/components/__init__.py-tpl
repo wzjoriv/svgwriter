@@ -1,5 +1,5 @@
-"""Reusable pieces of the drawing: functions that return groups, styled by the theme's roles."""
+"""Reusable pieces of the drawing: functions that take options and return the elements they made."""
 
-from .title_block import title_block
+from .title_block import TitleBlock, title_block
 
-__all__ = ["title_block"]
+__all__ = ["TitleBlock", "title_block"]

@@ -1,0 +1,16 @@
+# The project: `svgwriter build` writes every output below into output/, `svgwriter preview` shows them live.
+[project]
+name = "{{ project_name }}"
+entry = "main:logo"       # module:function that draws the logo
+size = [512, 512]         # draw on a square; every output is scaled from it
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "png", "ico", "icns", "webmanifest"]
+png = { sizes = [16, 32, 180, 192, 512] }   # one file per width: favicons, apple-touch-icon, app icons
+ico = { sizes = [16, 32, 48] }              # the favicon: several sizes in one file
+icns = { sizes = [16, 32, 128, 256, 512] }  # the macOS app icon
+webmanifest = { short_name = "{{ project_name }}" }   # any manifest key: name, start_url, display, ...
+
+# `svgwriter preview` settings go in a [preview] table: see the projects guide,
+# https://wzjoriv.github.io/svgwriter/guides/projects.html

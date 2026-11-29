@@ -1,0 +1,12 @@
+# The project: `svgwriter build` writes every output below into output/, `svgwriter preview` shows them live.
+[project]
+name = "{{ project_name }}"
+entry = "main:cards"      # a dict of page functions: each card's files are named after its key
+size = "og-image"         # 1200 x 630, the link card; `svgwriter sizes` lists the others
+theme = "theme.toml"
+
+[outputs]
+formats = ["png", "svg"]
+
+# `svgwriter preview` settings go in a [preview] table: see the projects guide,
+# https://wzjoriv.github.io/svgwriter/guides/projects.html

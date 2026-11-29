@@ -1,12 +1,16 @@
 """
 Writing a project's outputs: pages through the formats, scenes as GIF frames or baked SMIL, video through ffmpeg.
 
-Still formats (PDF, PNG, ...) show a page once its animations have ended; ``seconds = 0`` in the format's
-options shows the start instead.
+Still formats (PDF, PNG, ...) show a page or scene once its animations (and a scene's clock) have ended;
+``seconds = 0`` in the format's options shows the start instead. ``sizes`` in the PNG, JPEG or WebP options
+writes one file per width (``<name>-<width>.png``), and the ``webmanifest`` output lists the build's PNG and
+SVG files as web app icons.
 """
 
 from __future__ import annotations
 
+import json
+import struct
 from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
@@ -22,8 +26,17 @@ from ...model.theme import Theme
 from ...motion.video import Scene, animation_duration, frame_times
 from ..widgets import controls_of
 from ._config import ProjectConfig
-from ._constants import ANIMATED_FORMATS, BAKED_FORMATS, DEFAULT_GIF_FPS, KEEPS_ANIMATION, VIDEO_FORMATS
-from ._entry import Item
+from ._constants import (
+    ANIMATED_FORMATS,
+    BAKED_FORMATS,
+    DEFAULT_GIF_FPS,
+    KEEPS_ANIMATION,
+    PROJECT_FORMATS,
+    RASTER_SIZES_FORMATS,
+    VIDEO_FORMATS,
+    WEB_MANIFEST,
+)
+from ._entry import Item, NamedPage
 
 __all__ = ["View", "control_arguments", "page_views", "scene_views", "write_outputs"]
 
@@ -55,7 +68,10 @@ def _page(config: ProjectConfig, function: Any, values: Mapping[str, Any]) -> Do
     else:
         doc = Document()
     result = function(doc, **control_arguments(function, values))
-    return result if isinstance(result, Document) else doc
+    page = result if isinstance(result, Document) else doc
+    if isinstance(function, NamedPage) and not page.root.get("id"):
+        page.root.set("id", function.page_name)   # names the page's symbol in a sprite
+    return page
 
 
 def _numbered(stem: str, count: int, extension: str) -> list[str]:
@@ -63,6 +79,52 @@ def _numbered(stem: str, count: int, extension: str) -> list[str]:
         return [f"{stem}{extension}"]
     width = len(str(count))
     return [f"{stem}-{index:0{width}d}{extension}" for index in range(1, count + 1)]
+
+
+def _page_names(stem: str, items: Sequence[Item], extension: str) -> list[str]:
+    """File names of the pages among *items*: ``<stem>-<name>`` for named pages, else numbered."""
+    pages = [item for item in items if not isinstance(item, (Scene, type))]
+    if pages and all(isinstance(page, NamedPage) for page in pages):
+        return [f"{stem}-{page.page_name}{extension}" for page in pages]   # type: ignore[union-attr]
+    return _numbered(stem, len(pages), extension)
+
+
+def _sized(page: Document, target: Path, format: str, options: Mapping[str, Any]) -> list[Path]:
+    """*page* once per width in ``options["sizes"]``, as ``<stem>-<width><suffix>``, keeping its aspect ratio."""
+    box = page.root.get("viewBox")
+    rest = {key: value for key, value in options.items() if key not in ("sizes", "scale", "dpi")}
+    written = []
+    for width in options["sizes"]:
+        height = max(1, round(int(width) * box.height / box.width)) if box is not None and box.width else int(width)
+        written.append(save(page, target.with_name(f"{target.stem}-{int(width)}{target.suffix}"), format,
+                            pixels=(int(width), height), **rest))
+    return written
+
+
+def _png_size(path: Path) -> tuple[int, int]:
+    """Width and height from a PNG file's header."""
+    with path.open("rb") as file:
+        header = file.read(24)
+    return struct.unpack(">II", header[16:24])
+
+
+def _write_manifest(config: ProjectConfig, theme: Theme | None, written: Sequence[Path]) -> Path:
+    """``<name>.webmanifest``: the project's name, its theme colours and the build's PNG and SVG files as icons."""
+    icons: list[dict[str, str]] = []
+    for path in written:
+        if path.suffix == ".png":
+            width, height = _png_size(path)
+            icons.append({"src": path.name, "sizes": f"{width}x{height}", "type": "image/png"})
+        elif path.suffix == ".svg" and not path.name.endswith(".sprite.svg"):
+            icons.append({"src": path.name, "sizes": "any", "type": "image/svg+xml"})
+    manifest: dict[str, Any] = {"name": config.name, "short_name": config.name, "icons": icons, **WEB_MANIFEST}
+    manifest.update(config.options.get("webmanifest", {}))
+    if theme is not None:
+        manifest.setdefault("theme_color", str(theme.palette["primary"]))
+        manifest.setdefault("background_color", str(theme.palette["background"]))
+    target = config.root / config.output / f"{config.name}.webmanifest"
+    target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return target
 
 
 def _gif(scene: Scene, options: Mapping[str, Any]) -> bytes | None:
@@ -99,8 +161,20 @@ def _write_scene(scene: Scene, target: Path, format: str, options: Mapping[str, 
     baked = _baked(scene, options) if format in BAKED_FORMATS else None
     if baked is not None:
         return save(baked, target, format, **{k: v for k, v in options.items() if k not in ("fps", "duration")})
+    if format not in KEEPS_ANIMATION:
+        return save(_still(scene, options), target, format, **options)
     scene._advance(scene.document, 0.0)
     return save(scene.document, target, format, **options)
+
+
+def _still(scene: Scene, options: Mapping[str, Any]) -> Document:
+    """*scene* for a still format: at ``seconds`` when the options give it, else once its clock and animations end."""
+    if "seconds" in options:
+        scene._advance(scene.document, float(options["seconds"]))
+        return scene.document
+    end = max(float(scene.duration or 0.0), animation_duration(scene.document) or 0.0)
+    scene._advance(scene.document, end)
+    return scene.document.at(end) if end else scene.document
 
 
 def _settled(page: Document) -> Document:
@@ -117,6 +191,9 @@ def _write_pages(pages: Sequence[Document], targets: list[Path], format: str, op
     exporter = find_format(format)
     if len(pages) > 1 and exporter is not None and exporter.multipage:
         return [save(list(pages), targets[0], format, **options)]
+    if format in RASTER_SIZES_FORMATS and options.get("sizes"):
+        return [path for page, target in zip(pages, targets, strict=True)
+                for path in _sized(page, target, format, options)]
     return [save(page, target, format, **options) for page, target in zip(pages, targets, strict=True)]
 
 
@@ -141,7 +218,7 @@ def page_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None
     """
     with theme if theme is not None else nullcontext():
         pages = _pages(config, items, values)
-        return [View(name, page.to_string()) for name, page in zip(_numbered(config.name, len(pages), ""), pages,
+        return [View(name, page.to_string()) for name, page in zip(_page_names(config.name, items, ""), pages,
                                                                      strict=True)]
 
 
@@ -175,6 +252,8 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
         pages = _pages(config, items, values or {})
     written: list[Path] = []
     for format in formats:
+        if format in PROJECT_FORMATS:
+            continue
         with theme if theme is not None else nullcontext():
             scenes = _scenes(items)
         options = config.options.get(format, {})
@@ -182,7 +261,7 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
         if pages:
             exporter = find_format(format)
             one_file = exporter is not None and exporter.multipage and format not in VIDEO_FORMATS
-            names = _numbered(config.name, 1 if one_file else len(pages), extension)
+            names = [f"{config.name}{extension}"] if one_file else _page_names(config.name, items, extension)
             written += _write_pages(pages, [folder / name for name in names], format, options)
         if scenes and options.get("deck") and _multipage(format):
             written.append(_write_deck(scenes, folder / f"{config.name}{extension}", format, options))
@@ -191,6 +270,8 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
         for scene in scenes:
             stem = _scene_stem(config, scene, len(scenes), len(pages))
             written.append(_write_scene(scene, folder / f"{stem}{extension}", format, options))
+    if "webmanifest" in formats:
+        written.append(_write_manifest(config, theme, written))
     return written
 
 
@@ -204,7 +285,9 @@ def _write_deck(scenes: Sequence[Scene], target: Path, format: str, options: Map
     pages = []
     for scene in scenes:
         baked = _baked(scene, options) if format in BAKED_FORMATS else None
-        if baked is None:
+        if baked is None and format not in KEEPS_ANIMATION:
+            baked = _still(scene, options)
+        elif baked is None:
             scene._advance(scene.document, 0.0)
             baked = scene.document
         pages.append(baked)

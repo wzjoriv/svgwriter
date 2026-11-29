@@ -1,0 +1,15 @@
+# The diagram's look: boxes use the `box` role, arrows `arrow.line` and `arrow.head`, labels `text`.
+name = "{{ project_name }}"
+extends = "light"
+
+[palette]
+primary = "#0f766e"
+surface = "#ecfdf5"
+border = "#0f766e"
+on_primary = "=readable({palette.primary})"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+
+[fonts.sizes]
+text = 18

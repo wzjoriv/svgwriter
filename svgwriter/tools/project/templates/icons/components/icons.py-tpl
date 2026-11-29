@@ -1,0 +1,28 @@
+"""The icon set. Each function draws one icon on the page's 24 x 24 grid, with 2-unit strokes and a 2-unit
+margin; the `icon` role (`theme.toml`) gives every stroke the same colour, width and round ends.
+"""
+
+import svgwriter as svg
+
+
+def home(doc: svg.Document) -> None:
+    """A house: roof and walls with a door."""
+    doc.path("M3 11 L12 3 L21 11 M5 9.5 V21 H19 V9.5 M10 21 V15 H14 V21").as_role("icon")
+
+
+def search(doc: svg.Document) -> None:
+    """A magnifying glass."""
+    doc.circle(10.5, 10.5, 6.5).as_role("icon")
+    doc.line(15.5, 15.5, 21, 21).as_role("icon")
+
+
+def heart(doc: svg.Document) -> None:
+    """A heart."""
+    doc.path("M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20 Z"
+             ).as_role("icon")
+
+
+def bell(doc: svg.Document) -> None:
+    """A bell with its clapper."""
+    doc.path("M6 17 V11 A6 6 0 0 1 18 11 V17 L20 19 H4 Z").as_role("icon")
+    doc.path("M10 21.5 H14").as_role("icon")

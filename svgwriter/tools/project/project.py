@@ -51,7 +51,8 @@ class Project:
     Notes
     -----
     The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.Scene` class, or a
-    list of either (one slide or page each), and may live in a notebook (``"main.ipynb:build"``). Modules the
+    list of either (one slide or page each), or a dict of them (each page's files named after its key), and may
+    live in a notebook (``"main.ipynb:build"``). Modules the
     project imports, and the animations and sizes they register, are forgotten after each build, so a build
     always runs the current files.
 

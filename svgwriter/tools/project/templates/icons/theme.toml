@@ -1,0 +1,13 @@
+# The icons' look: one role, `icon`, styles every stroke. It extends a built-in theme, so only changes go here.
+name = "{{ project_name }}"
+extends = "light"
+
+[palette]
+foreground = "#1f2937"
+
+[roles.icon]
+fill = "none"
+stroke = "{palette.foreground}"
+stroke-width = 2
+stroke-linecap = "round"
+stroke-linejoin = "round"

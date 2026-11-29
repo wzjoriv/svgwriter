@@ -1,0 +1,12 @@
+"""The last slide."""
+
+import svgwriter as svg
+
+from .base import Slide
+
+
+class Closing(Slide):
+    """A centred thank-you."""
+
+    def draw(self, doc: svg.Document) -> None:
+        doc.text("Thank you", x=self.width / 2, y=self.height / 2, text_anchor="middle").as_role("title")

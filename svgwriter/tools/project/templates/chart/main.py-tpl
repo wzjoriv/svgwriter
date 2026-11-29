@@ -1,0 +1,39 @@
+"""# {{ project_name }}
+
+A line chart drawn with svgwriter's own shapes from `assets/data/visits.csv`: grid, labels, area, line and
+points, every colour from `theme.toml`.
+"""
+
+# %%
+from components import line_chart
+from data import DATA, read_points
+
+import svgwriter as svg
+
+MARGIN = 64
+LEFT = 120         # room for the value labels
+TOP = 150          # the plot starts below the title
+
+# %% [markdown]
+# The page arranges the pieces: `data.py` reads the CSV, `components/line_chart.py` draws the chart and
+# returns its line and points, so the page can pick out the last point and label it.
+
+# %%
+def build(doc: svg.Document) -> None:
+    """Draw the title, the chart and its source."""
+    page = doc.root.get("viewBox")
+    points = read_points()
+    doc.rect(0, 0, page.width, page.height).as_role("background")
+    doc.text("{{ project_name }}", x=MARGIN, y=80).as_role("title")
+    doc.text("Monthly visits", x=MARGIN, y=118).as_role("subtitle")
+    chart = line_chart(points, x=LEFT, y=TOP, width=page.width - LEFT - MARGIN, height=page.height - TOP - 110)
+    doc += chart.group
+    last = chart.dots[-1].as_role("highlight")
+    last.r = 7
+    doc.text(f"{points[-1].value:,.0f}", x=last.cx, y=last.cy - 18, text_anchor="middle").as_role("label.value")
+    doc.text(f"Source: {DATA.as_posix()}", x=MARGIN, y=page.height - 24).as_role("caption")
+
+
+# %%
+if __name__ == "__main__":
+    print(*svg.Project.load().build(), sep="\n")

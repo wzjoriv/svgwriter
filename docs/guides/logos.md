@@ -28,3 +28,8 @@ logo("dark").save("logo-dark.svg")
 Variants are themes ([Themes](themes.md)): `logo("dark")`, `logo("mono")`, or any
 `svg.themes.get("light").replace(palette={...})`. `examples/20_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
 asset set.
+
+As a project, `svgwriter new brand --preset logo` starts the same idea: `logo(doc)` draws the mark once, and
+`svgwriter build` writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon `.ico`, the macOS
+`.icns` and a web app manifest coloured from `theme.toml` (see [Projects](projects.md#presets)).
+`svgwriter new set --preset icons` does the same for an icon set: one SVG per icon and a sprite.
