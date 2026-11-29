@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from ...._internal._drawable import notebook_svg
+from ...._internal._drawable import notebook_markup
 from ...attributes.protocols import TextSink
 from ...attributes.values import format_value
 from ._constants import INLINE_STYLE, PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVIEW_SCALE, REPR_WIDTH
@@ -104,15 +104,12 @@ class Displayable(_Host):
         return doc
 
     def _repr_svg_(self) -> str | None:
-        """Jupyter display: the element alone in a fitted ``<svg>``.
-
-        None when nothing is drawn (text repr), or when GitHub's preview would lose its filters or images (PNG).
-        """
+        """Jupyter display: the element alone in a fitted ``<svg>``; None (text repr) when nothing is drawn."""
         if self.tag == "svg":
-            return notebook_svg(self.to_string(xml_declaration=False))
+            return notebook_markup(self.to_string(xml_declaration=False))
         if not self._draws_something():
             return None  # type: ignore[return-value]
-        return notebook_svg(self._preview().to_string(xml_declaration=False))
+        return notebook_markup(self._preview().to_string(xml_declaration=False))
 
     def _repr_html_(self) -> str | None:
         """Jupyter display as inline SVG in the page, so text stays selectable and copyable."""

@@ -51,14 +51,11 @@ def _names(block: str) -> list[str]:
 def _picture(value: Any) -> str | None:
     """The SVG a notebook would show for *value*, or None when it draws nothing."""
     import svgwriter as svg
-    from svgwriter._internal._drawable import notebook_markup
 
     if not isinstance(value, (svg.Document, svg.Element)):
         return None
     try:
-        if isinstance(value, svg.Document):
-            return notebook_markup(value.to_string(xml_declaration=False))
-        return value._repr_svg_() or notebook_markup(value._preview().to_string(xml_declaration=False))
+        return value._repr_svg_()
     except Exception:  # noqa: BLE001 - a snippet object that cannot be drawn just gets no picture
         return None
 
@@ -69,7 +66,6 @@ def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
     Documents, and a single picture, keep their own frame.
     """
     import svgwriter as svg
-    from svgwriter._internal._drawable import notebook_markup
 
     if len(drawn) < 2 or not all(isinstance(value, svg.Element) and value.tag != "svg" for value, _ in drawn):
         return [picture for _, picture in drawn]
@@ -87,7 +83,7 @@ def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
     for value, _ in drawn:
         doc = svg.Document(width=width, height=height, view_box=(left - pad, top - pad, width, height))
         doc.add(value.clone())
-        pictures.append(notebook_markup(doc.to_string(xml_declaration=False)))
+        pictures.append(doc._repr_svg_())
     return pictures
 
 

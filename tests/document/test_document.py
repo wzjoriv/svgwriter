@@ -185,8 +185,7 @@ def test_value_objects_draw_themselves():
                svg.Matrix.rotate(30), Pixels.from_array(np.zeros((2, 3)))]
     doc = svg.Document(100, 100)
     for value in objects:
-        markup = value._repr_svg_()  # pixels embed a data: image, so they show as PNG
-        assert markup.startswith("<svg") if markup else value._repr_png_().startswith(b"\x89PNG")
+        assert value._repr_svg_().startswith("<svg")
         doc.add(value)
     assert len(doc) == len(objects)
 

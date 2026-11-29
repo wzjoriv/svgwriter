@@ -20,7 +20,7 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["Drawable", "notebook_markup", "notebook_svg", "shows_on_github"]
+__all__ = ["Drawable", "notebook_markup", "shows_on_github"]
 
 
 class Drawable:
@@ -101,7 +101,8 @@ def shows_on_github(markup: str) -> bool:
     """Whether GitHub's notebook preview draws *markup* as Jupyter does.
 
     Its sanitizer empties every ``<filter>`` (the element then shows unfiltered) and drops ``data:`` URIs
-    from ``<image href>`` (embedded pictures vanish). No attribute rewrite brings those back.
+    from ``<image href>`` (embedded pictures vanish). No attribute rewrite brings those back, so the repo's
+    notebook build stores the PNG rendering of such outputs instead (live Jupyter keeps the SVG).
 
     Examples
     --------
@@ -111,20 +112,6 @@ def shows_on_github(markup: str) -> bool:
     False
     """
     return GITHUB_UNSAFE_RE.search(markup) is None
-
-
-def notebook_svg(markup: str) -> str | None:
-    """The ``image/svg+xml`` notebook output for *markup*, or None when GitHub would lose part of it.
-
-    None makes Jupyter save the PNG rendering instead (``_repr_png_``), which every viewer shows: drawings
-    with filters or embedded raster images display through PNG, all others as SVG.
-
-    Examples
-    --------
-    >>> notebook_svg('<svg><filter id="f"/></svg>') is None
-    True
-    """
-    return notebook_markup(markup) if shows_on_github(markup) else None
 
 
 def notebook_markup(markup: str) -> str:

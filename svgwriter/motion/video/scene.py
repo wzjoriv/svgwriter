@@ -367,11 +367,11 @@ class Scene(SceneMotion):
         """What the notebook shows, for ``doc.add(scene)``: the baked animation, else the drawing (copied)."""
         return self._shown()
 
-    def _repr_svg_(self) -> str | None:
+    def _repr_svg_(self) -> str:
         return self._shown()._repr_svg_()
 
     def _repr_png_(self) -> bytes:
         return self._shown()._repr_png_()
 
-    def _repr_html_(self) -> str | None:
+    def _repr_html_(self) -> str:
         return self._shown()._repr_html_()

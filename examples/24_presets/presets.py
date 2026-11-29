@@ -82,6 +82,7 @@ def sample(doc: svg.Document, x: float, y: float) -> svg.Group:
 
 
 names = ["none", *svg.filters.__all__]
+options = {"long_shadow": {"length": 8}}  # a short sweep, so the shadow stays beside its tile
 columns = 10
 width = columns * (TILE + TILE_GAP) + TILE_GAP
 height = -(-len(names) // columns) * (TILE + TILE_GAP + LABEL) + TILE_GAP
@@ -92,7 +93,7 @@ for index, name in enumerate(names):
     y = TILE_GAP + index // columns * (TILE + TILE_GAP + LABEL)
     tile = sample(gallery, x, y)
     if name != "none":
-        tile.filter = getattr(svg.filters, name)()
+        tile.filter = getattr(svg.filters, name)(**options.get(name, {}))
     gallery.text(name, x=x + TILE / 2, y=y + TILE + LABEL - 2, font_size=12, text_anchor="middle", fill="#475569")
 gallery.save("24_filter_gallery.svg")
 gallery

@@ -5,10 +5,12 @@ Notebooks tool: build Jupyter notebooks (with outputs) from plain .py examples s
 from __future__ import annotations
 
 import ast
+import importlib
 import json
 import shutil
 import tempfile
 from pathlib import Path
+from collections.abc import Callable
 from typing import Annotated, Any
 
 import typer
@@ -16,7 +18,9 @@ import typer
 from .config import ConfigError, root_path, typed
 from .paths import shown
 
-__all__ = ["cells_of", "notebook_of", "register"]
+__all__ = ["cells_of", "notebook_of", "output_hook", "register"]
+
+OutputHook = Callable[[dict[str, Any]], dict[str, Any]]
 
 WHERE = "tool.devkit.notebooks"
 REQUIRES: tuple[str, ...] = ("nbformat", "nbclient", "ipykernel")
@@ -116,6 +120,22 @@ def _sources(notebook: dict[str, Any]) -> list[tuple[str, str]]:
     return out
 
 
+def output_hook(spec: str | None) -> OutputHook | None:
+    """The ``outputs`` hook named by *spec* (``"module:function"``, importable from scripts/), or None."""
+    if not spec:
+        return None
+    module_name, sep, attr = spec.partition(":")
+    if not sep or not module_name or not attr:
+        raise ConfigError(f"[{WHERE}] outputs: {spec!r} is not 'module:function'")
+    try:
+        hook = getattr(importlib.import_module(module_name), attr)
+    except (ImportError, AttributeError) as exc:
+        raise ConfigError(f"[{WHERE}] outputs: cannot load {spec!r}: {exc}") from exc
+    if not callable(hook):
+        raise ConfigError(f"[{WHERE}] outputs: {spec!r} is not a function")
+    return hook  # type: ignore[no-any-return]
+
+
 def _drop(outputs: list[dict[str, Any]], drop: list[str]) -> None:
     """Remove the *drop* mimetypes from rich outputs that would still show something else."""
     for output in outputs:
@@ -128,8 +148,11 @@ def _drop(outputs: list[dict[str, Any]], drop: list[str]) -> None:
 
 
 def _execute(notebook: dict[str, Any], workdir: Path, timeout: int, kernel: str,
-             drop: list[str]) -> dict[str, Any]:
-    """Run *notebook* in *workdir* and return it with outputs, stripped of run-specific metadata."""
+             drop: list[str], hook: OutputHook | None = None) -> dict[str, Any]:
+    """Run *notebook* in *workdir* and return it with outputs, stripped of run-specific metadata.
+
+    *hook*, when given, rewrites each rich output's mimetype bundle before *drop* applies.
+    """
     try:
         import nbformat
         from nbclient import NotebookClient
@@ -141,6 +164,10 @@ def _execute(notebook: dict[str, Any], workdir: Path, timeout: int, kernel: str,
     result = json.loads(nbformat.writes(node))
     for cell in result["cells"]:
         cell.get("metadata", {}).pop("execution", None)
+        if hook is not None:
+            for output in cell.get("outputs", []):
+                if output.get("data"):
+                    output["data"] = hook(output["data"])
         _drop(cell.get("outputs", []), drop)
     result["metadata"] = notebook["metadata"]
     return result
@@ -160,6 +187,7 @@ def register(app: typer.Typer, cfg: dict[str, Any]) -> None:
     kernel = typed(cfg, "kernel", str, DEFAULT_KERNEL, WHERE)
     execute = typed(cfg, "execute", bool, True, WHERE)
     drop = typed(cfg, "drop", list, [], WHERE)
+    hook_spec = typed(cfg, "outputs", str, "", WHERE)
     if not all(isinstance(name, str) for name in exclude):
         raise ConfigError(f"[{WHERE}] exclude must be a list of file names")
     if not all(isinstance(kind, str) for kind in drop):
@@ -196,7 +224,8 @@ def register(app: typer.Typer, cfg: dict[str, Any]) -> None:
             notebook = notebook_of(script.read_text(encoding="utf-8"), kernel)
             if execute and not no_run:
                 with tempfile.TemporaryDirectory(prefix="devkit-nb-") as work:
-                    notebook = _execute(notebook, workspace(script, Path(work)), timeout, kernel, drop)
+                    notebook = _execute(notebook, workspace(script, Path(work)), timeout, kernel, drop,
+                                        output_hook(hook_spec))
             written = target(script)
             written.write_text(_dump(notebook), encoding="utf-8", newline="\n")
             typer.echo(f"wrote {shown(written)}")

@@ -11,7 +11,6 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import Typeface
-from svgwriter._internal._drawable import notebook_markup
 from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo, PathBuilder
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
@@ -154,11 +153,8 @@ OBJECTS = _objects()
 
 
 @pytest.mark.parametrize("name", list(OBJECTS))
-def test_preview_is_svg_markup_or_png(name):
+def test_preview_is_svg_markup(name):
     markup = OBJECTS[name]._repr_svg_()
-    if markup is None:  # filters and embedded images show as PNG, which GitHub keeps
-        assert OBJECTS[name]._repr_png_().startswith(b"\x89PNG")
-        return
     assert markup.startswith("<svg")
     assert svg.parse(markup).tag == "svg"
 
@@ -197,13 +193,13 @@ def test_definitions_draw_a_sample_when_added_and_stay_undrawn_when_defined():
 
 
 def test_definition_preview_scopes_its_ids():
-    markup = notebook_markup(svg.Document.from_object(svg.filters.glow()).to_string(xml_declaration=False))
+    markup = svg.filters.glow()._repr_svg_()
     ids = re.findall(r'id="([^"]+)"', markup)
     assert ids and all(re.match(r"s[0-9a-f]{6}-", value) for value in ids)
 
 
 def test_registry_sheet_is_limited_and_names_the_rest():
-    markup = svg.Document.from_object(svg.registry.effect).to_string(xml_declaration=False)
+    markup = svg.registry.effect._repr_svg_()
     assert f"and {len(svg.registry.effect.list()) - 36} more" in markup
 
 

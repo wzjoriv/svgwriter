@@ -83,8 +83,7 @@ def _as_github_shows(markup: str) -> str:
 def test_filtered_elements_show_unfiltered_where_filters_are_emptied():
     doc = svg.Document(width=60, height=30)
     doc.text("Hi", x=5, y=20, fill="red", filter=svg.Filter(svg.FeGaussianBlur(std_deviation=2)))
-    assert doc._repr_svg_() is None  # shown as PNG; the markup still degrades well where it is used
-    markup = notebook_markup(doc.to_string(xml_declaration=False))
+    markup = doc._repr_svg_()
     assert not re.search(r'<text[^>]* filter=', markup)
     name = re.search(r'<text[^>]* class="([^"]+)"', markup)[1]
     assert re.search(rf"\.{name}\{{filter:url\(#s[0-9a-f]+-filter1\)\}}", markup)
