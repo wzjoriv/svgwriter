@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._constants import DEFAULT_MITER, DROPPED_EFFECTS, EFFECT_FREE, MAX_SEGMENTS, NONE
+from .._constants import DEFAULT_MITER, DROPPED_EFFECTS, EFFECT_FREE, LAYER_SEPARATOR, MAX_SEGMENTS, NONE
 from .._losses import lost
 from .._tree import ancestors
 from ._paints import _paint, _shading
@@ -23,9 +23,42 @@ if TYPE_CHECKING:
     from ...model.pathdata.data import PathData
     from ._paints import Shading
 
-__all__ = ["Item", "Point", "Scene", "flatten", "polylines", "to_cubic"]
+__all__ = ["Item", "LayerRef", "Point", "Scene", "flatten", "polylines", "to_cubic"]
 
 Point = tuple[float, float]
+
+
+@dataclass(frozen=True)
+class LayerRef:
+    """The :class:`~svgwriter.Layer` an item sits in, for formats with named layers.
+
+    Attributes
+    ----------
+    name : str
+        The layer's name; a layer inside layers joins the names outermost first with ``"/"``
+        (``"Outer/Inner"``). An unnamed layer is called by its ``id``, else ``"Layer N"``.
+    visible : bool
+        Whether the layer and every layer around it are visible.
+    locked : bool
+        Whether the layer or a layer around it is locked.
+
+    See Also
+    --------
+    Item : Carries the reference.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._flat._flatten import flatten
+    >>> doc = svg.Document(10, 10)
+    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), name="Cut", locked=True))
+    >>> flatten(doc).items[0].layer
+    LayerRef(name='Cut', visible=True, locked=True)
+    """
+
+    name: str
+    visible: bool = True
+    locked: bool = False
 
 
 @dataclass
@@ -59,6 +92,8 @@ class Item:
     source : Element or None
         The element painted, in the flattening's copy of the tree (its
         ancestors and attributes intact), for formats that keep animation.
+    layer : LayerRef or None
+        The innermost :class:`~svgwriter.Layer` around the element; None outside every layer.
 
     See Also
     --------
@@ -90,6 +125,7 @@ class Item:
     shading: Shading | None = None
     link: str | None = None
     source: Element | None = field(default=None, compare=False, repr=False)
+    layer: LayerRef | None = None
 
 
 @dataclass
@@ -109,6 +145,8 @@ class Scene:
     images : list of (int, Image, Matrix)
         With ``"image"`` in ``handled``: each embedded image, the number of items painted before it and
         the matrix from its pixel grid to the page, in paint order.
+    layers : list of LayerRef
+        Every :class:`~svgwriter.Layer` in the document, empty and hidden ones included, in document order.
 
     See Also
     --------
@@ -129,6 +167,7 @@ class Scene:
     skipped: list[str]
     texts: list[Any] = field(default_factory=list)
     images: list[tuple[int, Any, Any]] = field(default_factory=list)
+    layers: list[LayerRef] = field(default_factory=list)
 
     def painted(self) -> Iterator[Item | tuple[Any, Any]]:
         """Items and ``(image, matrix)`` pairs in paint order."""
@@ -202,15 +241,40 @@ def _number(element: Element, name: str, default: float, rules: list) -> float:
         return default
 
 
-def _hidden(leaf: Element, root: Element) -> bool:
+def _hidden(leaf: Element, root: Element, *, hidden_layers: bool = False) -> bool:
     from ...model.attributes.cascade import computed
+    from ...model.elements.structure import Layer
 
     node: Element | None = leaf
     while node is not None and node is not root:
-        if str(node.get("display", "")) == NONE:
+        if str(node.get("display", "")) == NONE and not (hidden_layers and isinstance(node, Layer)):
             return True
         node = node.parent
     return str(computed(leaf, "visibility", "visible")) in ("hidden", "collapse")
+
+
+def _layer_refs(root: Element) -> dict[int, LayerRef]:
+    """Each :class:`~svgwriter.Layer` under *root* (by ``id()``) with its full name and effective state."""
+    from ...model.elements.structure import Layer
+
+    refs: dict[int, LayerRef] = {}
+    count = 0
+    for element in root.iter():
+        if not isinstance(element, Layer):
+            continue
+        count += 1
+        own = element.name or str(element.get("id") or "") or f"Layer {count}"
+        outer = next((refs[id(node)] for node in ancestors(element) if id(node) in refs), None)
+        refs[id(element)] = LayerRef(
+            name=f"{outer.name}{LAYER_SEPARATOR}{own}" if outer else own,
+            visible=element.visible and (outer is None or outer.visible),
+            locked=element.locked or (outer is not None and outer.locked),
+        )
+    return refs
+
+
+def _layer_of(leaf: Element, refs: dict[int, LayerRef]) -> LayerRef | None:
+    return next((refs[id(node)] for node in ancestors(leaf) if id(node) in refs), None) if refs else None
 
 
 def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int]], str | None]:
@@ -258,7 +322,7 @@ def _effect_texts(root: Element) -> int:
 
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
-            color_glyphs: bool = True, effect_scale: float | None = None) -> Scene:
+            color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False) -> Scene:
     """Reduce *document* to :class:`Item` paths in its user space (``viewBox`` applied).
 
     Parameters
@@ -278,6 +342,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     effect_scale : float, optional
         Draw each element with a filter or mask as a picture of how it looks, at this many pixels per user unit,
         instead of dropping the effect (for callers that embed images). Defaults to None (effects dropped).
+    hidden_layers : bool, optional
+        Keep the content of hidden :class:`~svgwriter.Layer` elements (their :attr:`Item.layer` says
+        they are hidden), for formats that store hidden layers. Defaults to False (hidden layers left out).
 
     Returns
     -------
@@ -336,8 +403,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     skipped: list[str] = []
     effect_owners: dict[str, set[int]] = {}
     images: list[tuple[int, Any, Any]] = []
+    refs = _layer_refs(root)
     for leaf in drawable_order(root):
-        if _hidden(leaf, root):
+        if _hidden(leaf, root, hidden_layers=hidden_layers):
             continue
         if isinstance(leaf, Image) and "image" in handled:
             if leaf.pixels is not None:
@@ -376,6 +444,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             shading=_shading(leaf, matrix @ leaf.matrix, rules),
             link=link,
             source=leaf,
+            layer=_layer_of(leaf, refs),
         ))
     if color_glyphs and not text and _has_emoji(document):
         skipped.append("colour emoji")
@@ -386,7 +455,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
-    return Scene(width, height, items, skipped, texts, images)
+    return Scene(width, height, items, skipped, texts, images, list(refs.values()))
 
 
 def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:
