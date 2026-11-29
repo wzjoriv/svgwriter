@@ -7,8 +7,9 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Union
+from typing import TYPE_CHECKING, Any, Union
 
+from ..._internal._drawable import Drawable
 from ...errors import ThemeError
 from ._constants import FONT_FAMILY, FONT_SIZES, FONT_WEIGHTS, MONOSPACE_FAMILY
 
@@ -34,7 +35,7 @@ def family_data(value: Family) -> str | list[str]:
 
 
 @dataclass(frozen=True)
-class Fonts:
+class Fonts(Drawable):
     """Font families, named sizes (user units) and named weights.
 
     Parameters
@@ -69,6 +70,12 @@ class Fonts:
     monospace: Family = MONOSPACE_FAMILY
     sizes: Mapping[str, float] = field(default_factory=lambda: dict(FONT_SIZES))
     weights: Mapping[str, int] = field(default_factory=lambda: dict(FONT_WEIGHTS))
+
+    def __svgwriter__(self) -> Any:
+        """Each named size and weight set in the family (``doc.add(fonts)``, notebook display)."""
+        from ..._internal._previews import fonts_picture
+
+        return fonts_picture(self)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "sizes", MappingProxyType(dict(self.sizes)))

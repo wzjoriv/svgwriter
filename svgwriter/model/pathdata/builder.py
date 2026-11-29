@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._drawable import Drawable
 from ..._internal._registry import chainable
 from ..._internal._typing import Self
 from ..transform.matrix import Point
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
 __all__ = ["PathBuilder"]
 
 
-class PathBuilder(CurveCommands, ShapeCommands):
+class PathBuilder(CurveCommands, ShapeCommands, Drawable):
     """Accumulate path commands with chained method calls.
 
     Every drawing method returns the builder and accepts ``relative=True`` to
@@ -52,6 +53,12 @@ class PathBuilder(CurveCommands, ShapeCommands):
     """
 
     __slots__ = ("_commands", "_current", "_start")
+
+    def __svgwriter__(self) -> Any:
+        """The path built so far, outlined (``doc.add(builder)``, notebook display)."""
+        from ..._internal._previews import path_picture
+
+        return path_picture(self.build())
 
     def __init__(self, start: tuple[float, float] | None = None) -> None:
         self._commands: list[PathCommand] = []

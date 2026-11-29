@@ -45,8 +45,9 @@ class SupportsSVG(Protocol):
 def to_element(item: Any) -> Any:
     """Turn anything :meth:`Document.add` accepts into an element.
 
-    In order: elements pass through; ``__svgwriter__()`` (svgwriter's own protocol) is called and its result
-    ingested; documents become a copy of their ``<svg>`` in a ``<g>``; anything else goes to the first
+    In order: elements pass through, except definitions with a picture (filters, gradients, patterns,
+    markers: ``doc.add`` draws a sample using them, ``doc.define`` adds them undrawn); ``__svgwriter__()``
+    (svgwriter's own protocol) is called and its result ingested; documents become a copy of their ``<svg>`` in a ``<g>``; anything else goes to the first
     converter in ``svg.registry.converter`` that reads it (graphs, numpy arrays, matplotlib figures, PIL
     images, skia pictures and paths, ``_repr_svg_`` / ``_repr_png_`` objects, and yours), whose ``<svg>``
     results are nested in a ``<g>``.
@@ -54,7 +55,7 @@ def to_element(item: Any) -> Any:
     from .._internal._presets import CONVERTERS
     from ..document import Document
 
-    if isinstance(item, Element):
+    if isinstance(item, Element) and not hasattr(type(item), "__svgwriter__"):
         return item
     if hasattr(type(item), "__svgwriter__"):
         result = item.__svgwriter__()

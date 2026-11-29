@@ -5,9 +5,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ._constants import SEPARATORS
@@ -42,6 +43,15 @@ class ViewBox(NamedTuple):
     min_y: float
     width: float
     height: float
+
+    def __svgwriter__(self) -> Any:
+        """The box dashed, with its origin and numbers (``doc.add(view_box)``, notebook display)."""
+        from ..._internal._previews import viewbox_picture
+
+        return viewbox_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     @classmethod
     def parse(cls, text: str) -> ViewBox:

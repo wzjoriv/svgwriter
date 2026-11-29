@@ -9,9 +9,10 @@ import difflib
 import functools
 import warnings
 from collections.abc import Callable, Iterator
-from typing import Concatenate, Generic, TypeVar, overload
+from typing import Any, Concatenate, Generic, TypeVar, overload
 
 from ._constants import ENTRY_POINT_PREFIX, SUGGESTIONS
+from ._drawable import Drawable
 from ._errors import UnknownNameError
 from ._typing import P
 
@@ -29,7 +30,7 @@ def owner_of(item: object) -> str:
     return f"{getattr(item, '__module__', None) or '?'}.{qualname}"
 
 
-class Registry(Generic[T]):
+class Registry(Generic[T], Drawable):
     """Entries of one kind by name: built-in ones, and user ones that add to or replace them.
 
     Every registry works the same way: :meth:`register` as a decorator (bare or with ``name=`` and
@@ -57,6 +58,12 @@ class Registry(Generic[T]):
     >>> "dark" in svg.registry.theme.list(), svg.registry.theme.group
     (True, 'svgwriter.theme')
     """
+
+    def __svgwriter__(self) -> Any:
+        """A catalogue sheet: each entry's name under a sample of it (``doc.add(svg.registry.effect)``, notebook display)."""
+        from ._previews import registry_picture
+
+        return registry_picture(self)
 
     def __init__(self, kind: str, builtins: Callable[[], object] | None = None, *, group: str | None = None,
                  adds: str | None = None) -> None:
@@ -280,7 +287,7 @@ class Registry(Generic[T]):
         return f"<{self.kind} registry: {', '.join(self.list())}>"
 
 
-class Catalogue(Generic[T]):
+class Catalogue(Generic[T], Drawable):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogues (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
@@ -300,6 +307,10 @@ class Catalogue(Generic[T]):
     (True, False)
     """
 
+    def __svgwriter__(self) -> Any:
+        """The catalogue sheet of the registry it views (``doc.add(svg.themes)``, notebook display)."""
+        return self._registry.__svgwriter__()
+
     def __init__(self, registry: Registry[T]) -> None:
         self._registry = registry
 
@@ -316,7 +327,9 @@ class Catalogue(Generic[T]):
         return self._registry.list()
 
     def __getattr__(self, name: str) -> T:
-        found = None if name.startswith("_") else self._registry.find(name)
+        if name.startswith("_"):
+            raise AttributeError(name)
+        found = self._registry.find(name)
         if found is None:
             raise self._registry.missing(name)
         return found

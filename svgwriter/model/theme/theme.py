@@ -9,6 +9,7 @@ from contextvars import ContextVar, Token
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final, TypeAlias
 
+from ..._internal._drawable import Drawable
 from ..._internal._registry import Catalogue, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
@@ -46,7 +47,7 @@ def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, An
     return merged
 
 
-class Theme(ThemeFiles):
+class Theme(ThemeFiles, Drawable):
     """Colors, fonts and the styles of named roles, applied to documents as CSS classes.
 
     Parameters
@@ -96,6 +97,12 @@ class Theme(ThemeFiles):
     """
 
     __slots__ = ("_class_rules", "_document", "_extends", "_fonts", "_name", "_palette", "_roles", "_styles")
+
+    def __svgwriter__(self) -> Any:
+        """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
+        from ..._internal._previews import theme_picture
+
+        return theme_picture(self)
 
     def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource], fonts: Fonts | None = None,
                  roles: Mapping[str, RoleSource] | None = None) -> None:
