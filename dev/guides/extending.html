@@ -401,7 +401,7 @@ the same way:</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.event</span></code> (an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>) and in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>) and live targets drawn on (<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
@@ -632,6 +632,28 @@ yours are asked before the built-in ones:</p>
 <a class="reference internal image-reference" href="../_images/guides-extending-4-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<p>Override <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> with <code class="docutils literal notranslate"><span class="pre">draw_on</span></code> to add a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target,</span> <span class="pre">**options)</span></code>; the first converter
+whose <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> accepts the target draws on it, and its options are yours to choose:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Plotter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pages</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plotter"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draws_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Plotter</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pen</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">pages</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">document</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="n">pen</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">pages</span><span class="p">)</span>
+
+
+<span class="n">plotter</span> <span class="o">=</span> <span class="n">Plotter</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="n">pen</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"plotter"</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="events">
 <h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
@@ -643,7 +665,7 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-extending-5-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-5-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-extending-6-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>

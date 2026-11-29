@@ -319,17 +319,32 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._broadcast</span><span class="w"> </span><span class="kn">import</span> <span class="n">broadcast_shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">with_role</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">,</span> <span class="n">Rect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DASH_PATTERN</span><span class="p">,</span> <span class="n">DOT_RADIUS</span><span class="p">,</span> <span class="n">FALLBACK_INK</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"dashed_line"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"outline"</span><span class="p">]</span>
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rect</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">height</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="outline">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.outline">[docs]</a>
+<span class="nd">@broadcast_shape</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rect</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""An unfilled rectangle with the theme role ``"outline"``.</span>
 
@@ -347,6 +362,11 @@
 <span class="sd">    Rect</span>
 <span class="sd">        The rectangle; unfilled and black-stroked when written without a document theme.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.outline([0, 20], 0, 10, 10)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import outline</span>
@@ -357,8 +377,19 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dashed_line</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Line</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dashed_line</span><span class="p">(</span>
+    <span class="n">x1</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y1</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">x2</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y2</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="dashed_line">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.dashed_line">[docs]</a>
+<span class="nd">@broadcast_shape</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">dashed_line</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Line</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A dashed line with the theme role ``"line"``.</span>
 
@@ -374,6 +405,11 @@
 <span class="sd">    Line</span>
 <span class="sd">        The line, dashed ``4 2``; black when written without a document theme.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dashed_line(0, [0, 5, 10], 100, [0, 5, 10])``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import dashed_line</span>
@@ -388,8 +424,13 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="dot">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.dot">[docs]</a>
+<span class="nd">@broadcast_shape</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DOT_RADIUS</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A small filled circle with the theme role ``"dot"``.</span>
 
@@ -406,6 +447,11 @@
 <span class="sd">    -------</span>
 <span class="sd">    Circle</span>
 <span class="sd">        The circle.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dot([0, 10, 20], 0)``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

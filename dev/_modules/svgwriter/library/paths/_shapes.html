@@ -320,11 +320,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pathbuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Polygon</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ARROW_HEAD_ANGLE</span><span class="p">,</span>
@@ -339,6 +339,9 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parametric</span><span class="w"> </span><span class="kn">import</span> <span class="n">Star</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._rounded</span><span class="w"> </span><span class="kn">import</span> <span class="n">rounded_outline</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"arrow"</span><span class="p">,</span> <span class="s2">"gear"</span><span class="p">,</span> <span class="s2">"regular_polygon"</span><span class="p">,</span> <span class="s2">"star"</span><span class="p">]</span>
 
@@ -360,6 +363,30 @@
     <span class="k">return</span> <span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="n">flatsided</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">star</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">star</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">outer</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">inner</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="star">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.star">[docs]</a>
 <span class="nd">@shape</span>
@@ -411,6 +438,11 @@
 <span class="sd">    regular_polygon : A polygon without notches.</span>
 <span class="sd">    Star : Edit a parametric star.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.star([0, 30, 60], 0, 10)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import star</span>
@@ -431,6 +463,16 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">gear</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">teeth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">gear</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">teeth</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="gear">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.gear">[docs]</a>
 <span class="nd">@shape</span>
@@ -457,6 +499,11 @@
 <span class="sd">    --------</span>
 <span class="sd">    star : Another composite polygon.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.gear([0, 50], 0, 20)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import gear</span>
@@ -469,6 +516,17 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">arrow</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">head</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">arrow</span><span class="p">(</span>
+    <span class="n">x1</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y1</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">x2</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">y2</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">head</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="arrow">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.arrow">[docs]</a>
 <span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"arrow.line"</span><span class="p">)</span>
@@ -496,6 +554,11 @@
 <span class="sd">    --------</span>
 <span class="sd">    svgwriter.library.paths.arrow_marker : An arrowhead as a reusable marker.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.arrow(0, 0, [10, 20], 0)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import arrow</span>
@@ -513,6 +576,30 @@
 
 
 
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
+    <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">sides</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">rotation</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="regular_polygon">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.regular_polygon">[docs]</a>
 <span class="nd">@shape</span>
@@ -562,6 +649,11 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    star : A polygon with notches.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
+<span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.regular_polygon(0, 0, 10, [3, 4, 5])``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

@@ -927,14 +927,43 @@ everywhere. Themes without a pairing look the same either way.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.draw_on">
-<span class="sig-name descname"><span class="pre">draw_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.draw_on" title="Link to this definition">¶</a></dt>
-<dd><p>Draw onto an existing <code class="docutils literal notranslate"><span class="pre">skia.Canvas</span></code> (a raster surface, a PDF page, a picture recorder, …).</p>
-<p>The document is drawn at its size in user units from the canvas’s current origin, with the canvas’s
-current matrix and clip, so <code class="docutils literal notranslate"><span class="pre">canvas.translate</span></code> or <code class="docutils literal notranslate"><span class="pre">canvas.scale</span></code> beforehand places it. Images,
-text and filters draw as in <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a>.</p>
+<span class="sig-name descname"><span class="pre">draw_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#svgwriter.Document.draw_on" title="Link to this definition">¶</a></dt>
+<dd><p>Draw onto a live <em>target</em> you already have: a skia canvas, matplotlib axes or a figure, …</p>
+<p>The converter in <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code> that <code class="xref py py-meth docutils literal notranslate"><span class="pre">draws_on()</span></code> the target
+paints it (yours first, newest first, then the built-in ones), so a plugin adds a target by
+registering a converter. Built in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skia.Canvas</span></code> (a raster surface, a PDF page, a picture recorder, …): the document is drawn at
+its size in user units from the canvas’s current origin, with the canvas’s current matrix and
+clip, so <code class="docutils literal notranslate"><span class="pre">canvas.translate</span></code> or <code class="docutils literal notranslate"><span class="pre">canvas.scale</span></code> beforehand places it. Images, text and filters
+draw as in <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a>. No options; returns None.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code>: real matplotlib artists in data coordinates (<code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> for shapes,
+<code class="docutils literal notranslate"><span class="pre">Text</span></code> for text, images for pictures), so saved PDF and SVG figures stay vector.
+<code class="docutils literal notranslate"><span class="pre">extent=(left,</span> <span class="pre">right,</span> <span class="pre">bottom,</span> <span class="pre">top)</span></code> in data units places the page (top-left corner at
+<code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">top)</span></code>, as in <code class="docutils literal notranslate"><span class="pre">imshow</span></code>) and defaults to the axes’ current limits;
+<code class="docutils literal notranslate"><span class="pre">keep_aspect=True</span></code> keeps the page’s proportions on screen, centred in the extent;
+<code class="docutils literal notranslate"><span class="pre">zorder=3</span></code> stacks the drawing among the plot’s artists; <code class="docutils literal notranslate"><span class="pre">fallback=&quot;image&quot;</span></code> draws elements with
+filters or masks as a picture at <code class="docutils literal notranslate"><span class="pre">dpi=192</span></code> (pixels per inch as drawn), <code class="docutils literal notranslate"><span class="pre">&quot;drop&quot;</span></code> keeps them as
+shapes without the effect. Returns the artists in paint order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code> (or a subfigure): the same over the whole figure, on a new
+axes-free layer whose coordinates are figure fractions (<code class="docutils literal notranslate"><span class="pre">extent</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">1)</span></code>).</p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>canvas</strong> (<em>skia.Canvas</em>) – Where to draw.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – Where to draw.</p></li>
+<li><p><strong>**options</strong> – The converter’s options (see above).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>object</em> – What the converter returns: None for a skia canvas, the list of artists for matplotlib.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If no converter draws onto <em>target</em> (the message lists the converters that draw), or an
+    option is unknown.</p>
+</dd>
+<dt class="field-even">Warns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>svgwriter.errors.ExportLossWarning</strong> – When matplotlib cannot show something (see the Notes).</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -942,8 +971,17 @@ text and filters draw as in <a class="reference internal" href="#svgwriter.Docum
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.Document.to" title="svgwriter.Document.to"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code> records a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> instead.</p>
 </dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">Converter.draw_on</span></code></dt><dd><p>Add a target of your own.</p>
+</dd>
 </dl>
 </div>
+<p class="rubric">Notes</p>
+<p>matplotlib gets outlines with their curves, solid fill and stroke colors, opacity, stroke width,
+dashes, caps and joins, transforms flattened, <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> and markers expanded, patterns as their
+tiles and clip paths as artist clip paths. Gradient fills become a small image clipped to the
+shape; filters and masks become a picture of the element. Text keeps its font family, size, weight,
+style, color and anchor, but is drawn above the shapes and with matplotlib’s own fonts; colour
+emoji and gradient strokes (drawn in their average color) are approximations.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -961,6 +999,17 @@ text and filters draw as in <a class="reference internal" href="#svgwriter.Docum
 <a class="reference internal image-reference" href="../_images/api-reference-document-17-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" style="width: 24px;" />
 </a>
 </figure>
+<p>Onto matplotlib axes, filling the box from 0 to 4 across and 0 to 2 up:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">patch</span><span class="p">]</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">keep_aspect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">patch</span><span class="o">.</span><span class="n">get_path</span><span class="p">()</span><span class="o">.</span><span class="n">get_extents</span><span class="p">()</span><span class="o">.</span><span class="n">bounds</span><span class="p">]</span>
+<span class="go">[0.0, 0.0, 4.0, 2.0]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1680,9 +1729,8 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 <dd><p>Convert into a Python object with the converter <em>name</em> from <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code>.</p>
 <p>Built in: <code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code> (a float32 RGBA array; <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a> options), <code class="docutils literal notranslate"><span class="pre">&quot;pil&quot;</span></code> (a <code class="docutils literal notranslate"><span class="pre">PIL.Image</span></code>
 in RGBA; <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a> options; needs pillow), <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code> (a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the
-document’s size, to replay onto any skia canvas) and <code class="docutils literal notranslate"><span class="pre">&quot;matplotlib&quot;</span></code> (draws onto <code class="docutils literal notranslate"><span class="pre">ax=</span></code> as
-editable <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists and returns them; <code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis up).
-Files and bytes are formats instead: <a class="reference internal" href="#svgwriter.Document.export" title="svgwriter.Document.export"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export()</span></code></a> and <a class="reference internal" href="#svgwriter.Document.save" title="svgwriter.Document.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>.</p>
+document’s size, to replay onto any skia canvas). Live targets such as canvases and matplotlib
+axes are drawn on with <a class="reference internal" href="#svgwriter.Document.draw_on" title="svgwriter.Document.draw_on"><code class="xref py py-meth docutils literal notranslate"><span class="pre">draw_on()</span></code></a>. Files and bytes are formats instead: <a class="reference internal" href="#svgwriter.Document.export" title="svgwriter.Document.export"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export()</span></code></a> and <a class="reference internal" href="#svgwriter.Document.save" title="svgwriter.Document.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1697,14 +1745,14 @@ Files and bytes are formats instead: <a class="reference internal" href="#svgwri
 <dd class="field-odd"><ul class="simple">
 <li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no converter has that name; the message suggests the closest names.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the converter only reads objects, or an option is unknown.</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If the converter needs a library that is not installed (pillow, matplotlib).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If the converter needs a library that is not installed (pillow).</p></li>
 </ul>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Document.draw_on" title="svgwriter.Document.draw_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw_on</span></code></a></dt><dd><p>Draw onto an existing skia canvas.</p>
+<dt><a class="reference internal" href="#svgwriter.Document.draw_on" title="svgwriter.Document.draw_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw_on</span></code></a></dt><dd><p>Draw onto a canvas, axes or figure you already have.</p>
 </dd>
 <dt><a class="reference internal" href="#svgwriter.Document.from_object" title="svgwriter.Document.from_object"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_object</span></code></a></dt><dd><p>The other direction: a document from a Python object.</p>
 </dd>

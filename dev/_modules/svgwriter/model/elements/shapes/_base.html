@@ -320,10 +320,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace_in_parent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphicsElement</span><span class="p">,</span> <span class="n">PathOperand</span><span class="p">,</span> <span class="n">user_units</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._path</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Shape"</span><span class="p">,</span> <span class="s2">"parse_points"</span><span class="p">,</span> <span class="s2">"require_sizes"</span><span class="p">,</span> <span class="s2">"user_units"</span><span class="p">]</span>
 
@@ -374,6 +379,9 @@
 
 <span class="sd">    Every shape converts to a ``&lt;path&gt;`` (:meth:`to_path`) and supports the</span>
 <span class="sd">    geometric operators of :class:`~svgwriter.model.elements.PathOperand`.</span>
+<span class="sd">    ``shape + shape`` joins both outlines into one ``&lt;path&gt;`` (subpaths, not a</span>
+<span class="sd">    boolean union) that keeps the left operand's attributes; ``shape + (dx, dy)``</span>
+<span class="sd">    still moves, and ``shape + other_element`` still groups.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -389,7 +397,34 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.Rect(0, 0, 10, 5).to_path())</span>
 <span class="sd">    '&lt;path d="M0 0 H10 V5 H0 Z"/&gt;'</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2))</span>
+<span class="sd">    '&lt;path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/&gt;'</span>
 <span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_joinable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Shape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""*other*'s outline as drawn, in this shape's own coordinates, to append as subpaths."""</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">outline</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">data</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">is_identity</span> <span class="k">else</span> <span class="n">data</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">inverse</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_joined</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Shape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._path</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Path</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">d</span> <span class="o">+</span> <span class="n">result</span><span class="o">.</span><span class="n">_joinable</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``a + b`` for two shapes: one ``&lt;path&gt;`` with both outlines; otherwise moves or groups as for elements."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_joined</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Shape</span><span class="p">)</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__add__</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iadd__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``a += b`` for two shapes: the joined ``&lt;path&gt;`` takes *a*'s place in its parent."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Shape</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__iadd__</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">joined</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_joined</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">replace_in_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">joined</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">joined</span>
 
 <div class="viewcode-block" id="Shape.local_bbox">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Shape.local_bbox">[docs]</a>
