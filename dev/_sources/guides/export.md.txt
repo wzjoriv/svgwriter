@@ -41,6 +41,8 @@ print(svg.formats.writers(), svg.formats.readers())
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per colour |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance` |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
+| GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
+| WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
 | HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
 | PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations |
 | Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations |

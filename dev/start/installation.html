@@ -345,6 +345,12 @@ Nothing else is needed at runtime.</p>
 </div>
 <p>Without it, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks for the preset with a numbered menu.</p>
 </li>
+<li><p><strong>geo</strong> for <code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> through <a class="reference external" href="https://shapely.readthedocs.io/">shapely</a> (drawing geometries,
+GeoJSON and WKT need nothing extra):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
+</pre></div>
+</div>
+</li>
 <li><p><strong>office</strong> for PowerPoint, Word and Excel files (read and write) through python-pptx, python-docx and
 openpyxl:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>

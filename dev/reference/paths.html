@@ -624,7 +624,7 @@ the <code class="docutils literal notranslate"><span class="pre">svgwriter.conve
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
-<span class="go">['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'ipython']</span>
+<span class="go">['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"numpy"</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(2, 4, 4)</span>
 </pre></div>
@@ -2152,6 +2152,226 @@ on its own works too.</p>
 </dd></dl>
 
 </section>
+<section id="maps-and-geometry">
+<h2>Maps and geometry<a class="headerlink" href="#maps-and-geometry" title="Link to this heading">¶</a></h2>
+<p>GeoJSON and shapely geometries as shapes, and drawings as geometries; see
+<a class="reference internal" href="../guides/documents.html#maps-and-geometry"><span class="std std-ref">Maps and geometry</span></a>.</p>
+<p id="module-svgwriter.library.geo">Maps and geometry: GeoJSON and shapely geometries drawn as editable SVG, and drawings as geometries.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> draws anything with <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code> (shapely, geopandas) with the defaults;
+<code class="docutils literal notranslate"><span class="pre">draw</span></code> takes the options and GeoJSON mappings too. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> goes the other way without shapely;
+<code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> wraps it as a shapely geometry. The <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats read and
+write files.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"LineString"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">]]})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">geometry</span><span class="p">(</span><span class="n">doc</span><span class="p">)[</span><span class="s2">"type"</span><span class="p">]</span>
+<span class="go">'LineString'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-paths-0-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-0-2-1.svg" />
+</figcaption>
+</figure>
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_draw.html#draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.draw" title="Link to this definition">¶</a></dt>
+<dd><p>A geometry as SVG elements, its coordinates kept (times <em>scale</em>).</p>
+<p>Points become circles, line strings polylines, polygons one path per polygon (holes included, filled
+even-odd), the <code class="docutils literal notranslate"><span class="pre">Multi</span></code> types and collections groups. A GeoJSON Feature keeps its id as the element id
+and its properties as <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes (its <code class="docutils literal notranslate"><span class="pre">name</span></code> also as the label).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>geometry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – A shapely geometry, a geopandas object or anything with <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code>, or a GeoJSON mapping
+(a geometry, Feature or FeatureCollection).</p></li>
+<li><p><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Negate y, so north (up in map coordinates) is up in SVG, where y points down. Defaults to True;
+False keeps y as it is (image or screen coordinates).</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – User units per coordinate unit. Defaults to 1.</p></li>
+<li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Radius of a Point’s circle, in user units. Defaults to 3.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Element</em> – One element, a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> for the Multi types and collections.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <em>geometry</em> is no geometry.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If its <code class="docutils literal notranslate"><span class="pre">type</span></code> is not a GeoJSON type.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.geo.geometry" title="svgwriter.library.geo.geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometry</span></code></a></dt><dd><p>The other way, a document as one GeoJSON geometry.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(geom)</span></code> call this with the defaults for anything with
+<code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code>. Coordinates are kept, so a map in degrees is small: give <em>scale</em> to enlarge it.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">square</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">square</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"fill-rule"</span><span class="p">]</span>
+<span class="go">('path', 'evenodd')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]},</span> <span class="n">radius</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span>
+<span class="go">'circle'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-paths-36-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.features">
+<span class="sig-name descname"><span class="pre">features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_shapes.html#features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.features" title="Link to this definition">¶</a></dt>
+<dd><p>A GeoJSON FeatureCollection with one Feature per top-level element that has a shape.</p>
+<p>Each Feature takes the element’s id, its <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes as properties (JSON values parsed) and
+its label as the <code class="docutils literal notranslate"><span class="pre">name</span></code> property.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>document</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a>) – The drawing.</p></li>
+<li><p><strong>flip</strong> – As <a class="reference internal" href="#svgwriter.library.geo.geometry" title="svgwriter.library.geo.geometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometry()</span></code></a>.</p></li>
+<li><p><strong>scale</strong> – As <a class="reference internal" href="#svgwriter.library.geo.geometry" title="svgwriter.library.geo.geometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometry()</span></code></a>.</p></li>
+<li><p><strong>tolerance</strong> – As <a class="reference internal" href="#svgwriter.library.geo.geometry" title="svgwriter.library.geo.geometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometry()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em> – The FeatureCollection, ready for <code class="docutils literal notranslate"><span class="pre">json.dumps</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"field"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">features</span><span class="p">(</span><span class="n">doc</span><span class="p">)[</span><span class="s2">"features"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]</span>
+<span class="go">'field'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-paths-37-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.from_wkt">
+<span class="sig-name descname"><span class="pre">from_wkt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_wkt.html#from_wkt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.from_wkt" title="Link to this definition">¶</a></dt>
+<dd><p>The GeoJSON geometry <em>text</em> (WKT, optionally EWKT with <code class="docutils literal notranslate"><span class="pre">SRID=n;</span></code>) describes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – One WKT geometry.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em> – The GeoJSON geometry, for <a class="reference internal" href="#svgwriter.library.geo.draw" title="svgwriter.library.geo.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>text</em> is not WKT.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Z and M values are dropped and a LINEARRING reads as a LineString.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">from_wkt</span><span class="p">(</span><span class="s2">"POINT (1 2)"</span><span class="p">)</span>
+<span class="go">{'type': 'Point', 'coordinates': [1.0, 2.0]}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.geometry">
+<span class="sig-name descname"><span class="pre">geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_shapes.html#geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.geometry" title="Link to this definition">¶</a></dt>
+<dd><p>Every painted shape of <em>document</em> as one GeoJSON geometry, transforms applied.</p>
+<p>Filled shapes become polygons (subpaths nested even-odd into exteriors and holes), unfilled and open
+stroked subpaths line strings and circles drawn for Points points again; curves are flattened to within
+<em>tolerance</em>. One kind of part gives a <code class="docutils literal notranslate"><span class="pre">Multi</span></code> geometry, several a GeometryCollection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>document</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a>) – The drawing.</p></li>
+<li><p><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Negate y, so up in the drawing is north. Defaults to True (the inverse of <a class="reference internal" href="#svgwriter.library.geo.draw" title="svgwriter.library.geo.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a>’s default).</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – User units per coordinate unit; coordinates are divided by it. Defaults to 1.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Largest distance, in user units, a flattened curve strays from the curve. Defaults to 0.1.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em> – A GeoJSON geometry (<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;coordinates&quot;:</span> <span class="pre">...}</span></code>); exteriors run counter-clockwise and
+holes clockwise, as RFC 7946 asks.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.geo.draw" title="svgwriter.library.geo.draw"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw</span></code></a></dt><dd><p>The other way.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">shapely.geometry.shape</span></code> of this. Text is flattened to outlines; images are
+skipped.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">geometry</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">flip</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"type"</span><span class="p">]</span>
+<span class="go">'Polygon'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-paths-39-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.is_geometry">
+<span class="sig-name descname"><span class="pre">is_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_draw.html#is_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.is_geometry" title="Link to this definition">¶</a></dt>
+<dd><p>Whether <em>value</em> offers a GeoJSON <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code> (shapely and geopandas objects do).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – Anything.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em> – True for objects with <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code>; plain dictionaries are not geometries here.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">is_geometry</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]})</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.geo.to_wkt">
+<span class="sig-name descname"><span class="pre">to_wkt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/geo/_wkt.html#to_wkt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.geo.to_wkt" title="Link to this definition">¶</a></dt>
+<dd><p>WKT of a GeoJSON geometry (as <a class="reference internal" href="#svgwriter.library.geo.geometry" title="svgwriter.library.geo.geometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometry()</span></code></a> returns), without shapely.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<em>Mapping</em>) – A GeoJSON geometry.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – Its WKT, coordinates to 15 significant digits.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If its type is not a GeoJSON geometry type.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">to_wkt</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"LineString"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">]]})</span>
+<span class="go">'LINESTRING (0 0, 1 2.5)'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
 </section>
 
         </article>
@@ -2334,6 +2554,15 @@ on its own works too.</p>
 <li><a class="reference internal" href="#graphs">Graphs</a><ul>
 <li><a class="reference internal" href="#svgwriter.library.graphs.draw"><code class="docutils literal notranslate"><span class="pre">draw()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.graphs.is_graph"><code class="docutils literal notranslate"><span class="pre">is_graph()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#maps-and-geometry">Maps and geometry</a><ul>
+<li><a class="reference internal" href="#svgwriter.library.geo.draw"><code class="docutils literal notranslate"><span class="pre">draw()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.geo.features"><code class="docutils literal notranslate"><span class="pre">features()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.geo.from_wkt"><code class="docutils literal notranslate"><span class="pre">from_wkt()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.geo.geometry"><code class="docutils literal notranslate"><span class="pre">geometry()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.geo.is_geometry"><code class="docutils literal notranslate"><span class="pre">is_geometry()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.geo.to_wkt"><code class="docutils literal notranslate"><span class="pre">to_wkt()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -453,7 +453,8 @@ through converters, in both directions.</p>
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (diagrams, formulas) or a matplotlib-style <code class="docutils literal notranslate"><span class="pre">savefig</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="diagrams-and-office.html#graphs"><span class="std std-ref">Graphs</span></a>); PIL
 images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
-protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing.
+protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing; shapely
+and geopandas geometries are drawn as shapes (see <a class="reference internal" href="#maps-and-geometry">Maps and geometry</a>).
 <code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -489,6 +490,9 @@ protocol) become an <code class="docutils literal notranslate"><span class="pre"
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;,</span> <span class="pre">ax=ax)</span></code></p></td>
 <td><p>draws onto matplotlib axes as editable <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists and returns them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
+<td><p>one shapely geometry of every shape (needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[geo]</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -550,6 +554,32 @@ colors, opacity and stroke widths, so svgwriter shapes can annotate plots and st
 (<code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis pointing up). With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction, figures
 and drawings move both ways.</p>
 </section>
+<section id="maps-and-geometry">
+<h3>Maps and geometry<a class="headerlink" href="#maps-and-geometry" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> draws a shapely (or geopandas, or any <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code>) geometry with its coordinates
+kept: points become small circles, line strings polylines, a polygon one path with its holes (filled
+even-odd), and the <code class="docutils literal notranslate"><span class="pre">Multi</span></code> types and collections groups. Map y points up and SVG y points down, so y is
+negated and north stays up; <code class="docutils literal notranslate"><span class="pre">svg.geo.draw(geom,</span> <span class="pre">flip=False)</span></code> keeps y as it is, <code class="docutils literal notranslate"><span class="pre">scale=</span></code> enlarges a map in
+degrees and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
+element id and its properties as <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes (<code class="docutils literal notranslate"><span class="pre">name</span></code> also as the label).</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> goes back: filled shapes become polygons, unfilled strokes line strings, transforms
+applied and curves flattened to within <code class="docutils literal notranslate"><span class="pre">tolerance=</span></code> user units; it takes the same <code class="docutils literal notranslate"><span class="pre">flip=</span></code> and <code class="docutils literal notranslate"><span class="pre">scale=</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.geo.geometry(doc)</span></code> gives the same as a GeoJSON mapping without shapely.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
+
+<span class="n">field</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">)],</span> <span class="p">[[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)]])</span>
+<span class="n">road</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">)])</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">road</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"shapely"</span><span class="p">)</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>                <span class="c1"># GeometryCollection</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
+</pre></div>
+</div>
+<p>Files go through the <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats (<a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>), which need no shapely:
+<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;parks.geojson&quot;)</span></code> draws each Feature as one element, and <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;parks.geojson&quot;)</span></code>
+writes each top-level element as a Feature.</p>
+</section>
 </section>
 <section id="layers">
 <h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
@@ -571,7 +601,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
 </figure>
 <p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds three properties:
@@ -588,7 +618,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
 </figure>
 <p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
 plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.</p>
@@ -603,7 +633,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -624,7 +654,7 @@ make a file’s styling uniform before saving.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -639,8 +669,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-15-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-16-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -702,7 +732,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -711,7 +741,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -735,8 +765,8 @@ outline. The original is not changed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-18-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-19-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -809,6 +839,7 @@ outline. The original is not changed.</p>
 <li><a class="reference internal" href="#out-to-python-objects">Out to Python objects</a></li>
 <li><a class="reference internal" href="#your-own-classes">Your own classes</a></li>
 <li><a class="reference internal" href="#matplotlib-both-ways">matplotlib, both ways</a></li>
+<li><a class="reference internal" href="#maps-and-geometry">Maps and geometry</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#layers">Layers</a></li>

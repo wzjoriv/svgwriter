@@ -484,6 +484,18 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>)</p></td>
 </tr>
+<tr class="row-odd"><td><p>GeoJSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.geojson</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>each top-level element a Feature with its id and <code class="docutils literal notranslate"><span class="pre">data-*</span></code> properties; import draws geometries, Features and FeatureCollections (<code class="docutils literal notranslate"><span class="pre">flip</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>); no shapely needed</p></td>
+</tr>
+<tr class="row-even"><td><p>WKT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.wkt</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>well-known text of every shape as one geometry (<code class="docutils literal notranslate"><span class="pre">flip</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>); import reads WKT and EWKT, dropping Z and M</p></td>
+</tr>
 <tr class="row-odd"><td><p>HTML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> <code class="docutils literal notranslate"><span class="pre">.htm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
