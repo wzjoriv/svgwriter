@@ -8,6 +8,7 @@ from typing import Any
 
 from ...model.elements import Element, GraphicsContainer, PathOperand
 from ...model.pathdata import ClosePath, CurveTo, LineTo, MoveTo, PathData, QuadTo
+from ...model.units.lengths import Length
 from ...ops import from_skia, simplify, stroked, to_skia, union
 
 __all__ = ["draw_contours", "painted_outline"]
@@ -57,9 +58,11 @@ def _parts(element: Element) -> list[PathData]:
     if _painted(element, "fill", "black"):
         parts.append(outline)
     if _painted(element, "stroke", None):
-        width = float(element.computed("stroke-width") or 1)
-        parts.append(stroked(outline, width, cap=str(element.computed("stroke-linecap") or "butt"),
-                                    join=str(element.computed("stroke-linejoin") or "miter")))  # type: ignore[arg-type]
+        width = Length.parse(element.computed("stroke-width") or 1).to_user_units()
+        cap = str(element.computed("stroke-linecap") or "butt")
+        join = str(element.computed("stroke-linejoin") or "miter")
+        parts.append(stroked(outline, width, cap=cap if cap in ("butt", "round", "square") else "butt",
+                             join=join if join in ("miter", "round", "bevel") else "miter"))
     return parts
 
 

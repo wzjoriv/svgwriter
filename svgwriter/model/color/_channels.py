@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import colorsys
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ._constants import (
     CHANNEL_MAX,
@@ -21,8 +21,11 @@ from ._constants import (
 from ._spaces import Triple, color_space, convert
 
 if TYPE_CHECKING:
+    from dataclasses import Field
+
+    from typing_extensions import Self
+
     from ...types import ColorSpaceName
-    from .color import Color
 
 __all__ = ["ColorChannels", "Source"]
 
@@ -37,7 +40,11 @@ class ColorChannels:
     g: float
     b: float
     a: float
+    icc: str | None
+    name: str | None
     source: Source | None
+    if TYPE_CHECKING:
+        __dataclass_fields__: ClassVar[dict[str, Field[Any]]]
 
     @property
     def space(self) -> str:
@@ -165,7 +172,7 @@ class ColorChannels:
         return (h * DEGREES, s, light)
 
     @property
-    def opaque(self) -> Color:
+    def opaque(self) -> Self:
         """This color with alpha 1.
 
         Examples

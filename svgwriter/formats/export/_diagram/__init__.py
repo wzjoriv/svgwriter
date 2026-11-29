@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import DOT, MERMAID
 from ...._internal._platform import find_executable
@@ -168,7 +168,9 @@ def read_d2(data: bytes) -> Document:
 
 
 class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
-    read = staticmethod(read_dot)
+    def read(self, data: bytes, *, engine: str = DOT, **options: Any) -> Document:
+        """A Graphviz graph laid out and drawn by Graphviz, as a document."""
+        return read_dot(data, engine=engine, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``graph`` or ``digraph`` header opening a brace, after comments."""
@@ -180,7 +182,9 @@ class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORIT
 
 
 class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
-    read = staticmethod(read_mermaid)
+    def read(self, data: bytes, *, theme: str = "default", **options: Any) -> Document:
+        """A Mermaid diagram drawn by the Mermaid CLI, as a document."""
+        return read_mermaid(data, theme=theme, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A diagram keyword (``flowchart``, ``sequenceDiagram``, ...) as the first word, after front matter."""
@@ -197,7 +201,9 @@ class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), pri
 
 
 class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"), priority=PRIORITY_DIAGRAM):
-    read = staticmethod(read_plantuml)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A PlantUML diagram drawn by PlantUML (``plantuml -tsvg -pipe``), as a document."""
+        return read_plantuml(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """An ``@startuml`` (or other ``@start...``) first line."""
@@ -207,7 +213,9 @@ class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"),
 
 
 class D2Format(Format, name="d2", extensions=(".d2",), priority=PRIORITY_WEAK):
-    read = staticmethod(read_d2)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A D2 diagram drawn by D2, as a document."""
+        return read_d2(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """Only shape and connection lines (``a -> b: label``), with at least one connection; a weak heuristic."""

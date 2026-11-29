@@ -32,7 +32,7 @@ def _read(source: FontSource) -> tuple[Path | None, bytes]:
     """The path (None for contents) and bytes of a font source; ``data:`` URIs are decoded, never fetched."""
     if isinstance(source, bytes):
         return None, source
-    if hasattr(source, "read"):
+    if not isinstance(source, (str, os.PathLike)):
         return None, source.read()
     if isinstance(source, str) and source.startswith(DATA_URI):
         header, _, payload = source.partition(",")

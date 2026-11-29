@@ -5,7 +5,7 @@ Shared pieces of the SMIL animation elements: value helpers, private bases and s
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._typing import Self
 from ..core import Element
@@ -50,11 +50,11 @@ class _ValueAnimation(Element):
         from_: Any = None,
         to: Any = None,
         by: Any = None,
-        calc_mode: CalcMode | None = None,
+        calc_mode: CalcMode | Literal["discrete", "linear", "paced", "spline"] | None = None,
         key_times: Sequence[float] | str | None = None,
         key_splines: Sequence[tuple[float, float, float, float]] | str | None = None,
-        additive: Additive | None = None,
-        accumulate: Accumulate | None = None,
+        additive: Additive | Literal["replace", "sum"] | None = None,
+        accumulate: Accumulate | Literal["none", "sum"] | None = None,
         ease: EaseLike | None = None,
         **kwargs: Any,
     ) -> None:
@@ -80,6 +80,10 @@ class FadeShortcut:
     """The ``fade`` shortcut; mixed into :class:`~svgwriter.model.elements.Animate`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            """Declared for type checkers: the element class this mixes into takes the arguments."""
 
     @classmethod
     def fade(cls, start: float, stop: float, **kwargs: Any) -> Self:
@@ -112,6 +116,10 @@ class SpinShortcut:
     """The ``spin`` shortcut; mixed into :class:`~svgwriter.model.elements.AnimateTransform`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            """Declared for type checkers: the element class this mixes into takes the arguments."""
 
     @classmethod
     def spin(cls, cx: float = 0, cy: float = 0, **kwargs: Any) -> Self:

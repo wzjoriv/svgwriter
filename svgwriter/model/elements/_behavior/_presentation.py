@@ -9,8 +9,7 @@ from typing import TYPE_CHECKING, TypedDict
 if TYPE_CHECKING:
     from ...._internal._typing import FillRule, Opacity
     from ....ops.typeface import Typeface
-    from ....types import LengthLike
-    from ...color.color import Color
+    from ....types import ColorLike, LengthLike
     from ..core import Element
     from ..text import TextDecoration
 
@@ -47,7 +46,7 @@ class PresentationKeywords(TypedDict, total=False):
     direction: str | None
     dominant_baseline: str | None
     enable_background: str | None
-    flood_color: Color | str | None
+    flood_color: ColorLike | None
     flood_opacity: Opacity | None
     font: Typeface | str | None
     font_size_adjust: float | str | None
@@ -59,7 +58,7 @@ class PresentationKeywords(TypedDict, total=False):
     image_rendering: str | None
     kerning: LengthLike | str | None
     letter_spacing: LengthLike | str | None
-    lighting_color: Color | str | None
+    lighting_color: ColorLike | None
     marker: str | Element | None
     marker_end: str | Element | None
     marker_mid: str | Element | None
@@ -67,7 +66,7 @@ class PresentationKeywords(TypedDict, total=False):
     overflow: str | None
     pointer_events: str | None
     shape_rendering: str | None
-    stop_color: Color | str | None
+    stop_color: ColorLike | None
     stop_opacity: Opacity | None
     text_decoration: TextDecoration | str | None
     text_rendering: str | None

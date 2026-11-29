@@ -24,6 +24,7 @@ from ..theme.theme import motion_defaults
 from .animation import AnimateTransform
 
 if TYPE_CHECKING:
+    from ..._internal._typing import TransformKind
     from ...types import EaseLike, Pivot
     from ._motion import Motion
     from .core import Element
@@ -108,13 +109,13 @@ class TransformPresets:
         origin, end = inverse.map(0.0, 0.0), inverse.map(dx, dy)
         return end.x - origin.x, end.y - origin.y
 
-    def _transform(self, kind: str, start: str, end: str, dur: float, begin: float, repeat: Any, freeze: bool,
+    def _transform(self, kind: TransformKind, start: str, end: str, dur: float, begin: float, repeat: Any, freeze: bool,
                    ease: EaseLike | None, late: dict[str, list[list[Late]]] | None = None) -> Motion:
         animation = AnimateTransform(kind, attribute_name="transform", from_=start, to=end, additive="sum",
                                      **timing(dur, begin, repeat, freeze, ease))
         return self._add(_deferred(animation, late) if late else animation)
 
-    def _about(self, steps: list[tuple[str, str]],
+    def _about(self, steps: list[tuple[TransformKind, str]],
                pivot: tuple[tuple[float, float], tuple[float, float]], dur: float, begin: float,
                repeat: Any, freeze: bool, ease: EaseLike | None) -> Motion:
         """Translate to *pivot*, run each ``(kind, values)`` step, translate back (all additive).
@@ -271,7 +272,8 @@ class TransformPresets:
         ['translate', 'skewX', 'translate']
         """
         dur, ease = motion_defaults(self.element, dur, ease)
-        steps = [(kind, f"0;{angle:g}") for kind, angle in (("skewY", y), ("skewX", x)) if angle]
+        angles: tuple[tuple[TransformKind, float], ...] = (("skewY", y), ("skewX", x))
+        steps: list[tuple[TransformKind, str]] = [(kind, f"0;{angle:g}") for kind, angle in angles if angle]
         if not steps:
             raise ValueError("skew needs an angle: animate.skew(x=20) or animate.skew(y=-10)")
         return self._about(steps, self._pivot_split(about, local), dur, begin, repeat, freeze, ease)

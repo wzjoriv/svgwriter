@@ -210,8 +210,13 @@ def read_gcode(data: bytes, **options: Any) -> Document:
 
 
 class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP):
-    write = staticmethod(dxf)
-    read = staticmethod(read_dxf)
+    def write(self, document: Document, **options: Any) -> str:
+        """AutoCAD DXF R12 polylines in mm (``tolerance``, ``unit_mm``)."""
+        return dxf(document, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """DXF lines, polylines, circles, arcs and ellipses as stroked paths."""
+        return read_dxf(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """Group code ``0`` then ``SECTION``, after any ``999`` comments."""
@@ -225,8 +230,13 @@ class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority
 
 
 class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM):
-    write = staticmethod(hpgl)
-    read = staticmethod(read_hpgl)
+    def write(self, document: Document, **options: Any) -> str:
+        """HPGL for pen plotters and vinyl cutters, one pen per colour (``tolerance``, ``unit_mm``)."""
+        return hpgl(document, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """HPGL pen moves as stroked paths, coloured by pen."""
+        return read_hpgl(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """An ``IN;`` (or ``DF;``) start, or three two-letter commands in a row."""
@@ -236,8 +246,13 @@ class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False
 
 class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False,
                   priority=PRIORITY_DIAGRAM):
-    write = staticmethod(gcode)
-    read = staticmethod(read_gcode)
+    def write(self, document: Document, **options: Any) -> str:
+        """G-code toolpaths for CNC mills and lasers (``feed``, ``mode``, ``cut_z``, ``tolerance``, ...)."""
+        return gcode(document, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """G-code cutting moves as stroked paths."""
+        return read_gcode(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``G`` or ``M`` word (``G21``, ``N10 G0``) opening the first line that is not a comment."""

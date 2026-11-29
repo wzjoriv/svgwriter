@@ -37,9 +37,10 @@ def _number(value: Any, unit: str | None, integer: bool) -> float | int:
     if not math.isfinite(value):
         raise ValueError(f"expected a finite number, got {value}")
     if integer:
-        if value != int(value):
+        whole = math.trunc(value)
+        if value != whole:
             raise ValueError(f"expected a whole number, got {value}")
-        return int(value)
+        return int(whole)
     return float(value)
 
 

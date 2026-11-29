@@ -376,7 +376,13 @@ class BmpFormat(Format, name="bmp", extensions=(".bmp",)):
 
 
 class GifFormat(Format, name="gif", extensions=(".gif",), animated=True):
-    write = staticmethod(gif)
+    def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
+              padding: float = 0.0, background: ColorLike | None = None, animate: bool | None = None,
+              fps: float = DEFAULT_GIF_FPS, duration: float | None = None, loop: int = 0,
+              quality: int = DEFAULT_QUALITY, dpi: float | None = None, units_per_inch: float = PX_PER_INCH,
+              processes: int | None = 1, **options: Any) -> bytes:
+        """GIF: a still image, or an animated GIF of the document's SMIL animation."""
+        return gif(document, scale=scale, pixels=pixels, padding=padding, background=background, animate=animate, fps=fps, duration=duration, loop=loop, quality=quality, dpi=dpi, units_per_inch=units_per_inch, processes=processes, **options)
 
 
 class PpmFormat(Format, name="ppm", extensions=(".ppm", ".pgm", ".pnm")):
@@ -384,15 +390,21 @@ class PpmFormat(Format, name="ppm", extensions=(".ppm", ".pgm", ".pnm")):
 
 
 class IcoFormat(Format, name="ico", extensions=(".ico",)):
-    write = staticmethod(ico)
+    def write(self, document: Document, **options: Any) -> bytes:
+        """Windows icon: square PNGs at ``sizes`` (16..256, ``padding`` in drawing units)."""
+        return ico(document, **options)
 
 
 class IcnsFormat(Format, name="icns", extensions=(".icns",)):
-    write = staticmethod(icns)
+    def write(self, document: Document, **options: Any) -> bytes:
+        """macOS icon family: PNGs at ``sizes`` (16..1024) under standard and Retina types."""
+        return icns(document, **options)
 
 
 class IconFormat(Format, name="icon", extensions=(".ico", ".icns"), priority=PRIORITY_BINARY):
-    read = staticmethod(read_icon)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """The largest image in an ICO or ICNS file."""
+        return read_icon(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """The ICO header with at least one image, or the ICNS ``icns`` tag."""
@@ -403,7 +415,9 @@ class IconFormat(Format, name="icon", extensions=(".ico", ".icns"), priority=PRI
 
 class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"),
                   priority=PRIORITY_BINARY):
-    read = staticmethod(read_image)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A raster image as a document holding one embedded ``<image>`` at its pixel size."""
+        return read_image(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """The PNG, JPEG, GIF, WebP or BMP signature."""
@@ -416,7 +430,9 @@ class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".w
 
 
 class PnmFormat(Format, name="pnm", extensions=(".ppm", ".pgm", ".pbm", ".pnm"), priority=PRIORITY_BINARY):
-    read = staticmethod(read_pnm)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A PBM, PGM or PPM file as a document holding one embedded ``<image>`` at its pixel size."""
+        return read_pnm(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``P1`` to ``P6`` magic number followed by the width and height."""

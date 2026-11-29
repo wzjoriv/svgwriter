@@ -199,7 +199,7 @@ def _binary(function: Callable[[float, float], float]) -> Callable[[_Machine, in
     return operator
 
 
-OPERATORS: Final[dict[str, Callable[[_Machine, int], None]]] = {
+OPERATORS: Final[dict[str, Callable[[_Machine, int], object]]] = {
     "clip": _clip_to_path,
     "eoclip": _clip_to_path,
     "shfill": _shfill,

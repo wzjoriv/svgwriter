@@ -26,6 +26,7 @@ from ...model.elements import (
     TurbulenceType,
 )
 from ...model.elements.core import Element
+from ...model.elements.filters.base import FilterPrimitive
 from ..registry import filter
 from ._constants import (
     ABERRATION_SHIFT,
@@ -190,7 +191,7 @@ def chromatic_aberration(shift: float = ABERRATION_SHIFT, **kwargs: Any) -> Filt
     >>> str(svg.filters.chromatic_aberration().children[-1].get("mode"))
     'screen'
     """
-    def channel(index: int, dx: float) -> tuple[Element, ...]:
+    def channel(index: int, dx: float) -> tuple[FilterPrimitive, ...]:
         rows = [0.0] * 15 + list(ALPHA_ROW)
         rows[index * 6] = 1.0
         only = FeColorMatrix(ColorMatrixType.MATRIX, rows, in_=StandardInput.SOURCE_GRAPHIC)
