@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....types import Child
     from .._accessors import Interactions
+    from .._motion import Motion
     from ..structure import Use
 
 __all__ = [
@@ -173,7 +174,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             self.attributes.pop(svg_name(name), None)
 
     @property
-    def animate(self) -> Any:
+    def animate(self) -> Motion:
         """Animation presets for this element: ``el.animate.fade_in(1).spin(2, begin=1)`` or ``el.animate("fade_in", 1)``.
 
         Returns
