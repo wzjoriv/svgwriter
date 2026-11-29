@@ -122,7 +122,9 @@ def _links(canvas: skia.Canvas, page: Document) -> None:
         target = str(anchor.get("href") or anchor.get("xlink:href") or "")
         box, _ = page_box(page, anchor)
         if target and box is not None:
-            canvas.drawAnnotation(skia.Rect.MakeXYWH(*box), PDF_LINK_KEY, skia.Data(target.encode() + b"\0"))
+            # A copy: skia.Data(bytes) borrows the buffer, which is freed before the page is written.
+            canvas.drawAnnotation(skia.Rect.MakeXYWH(*box), PDF_LINK_KEY,
+                                  skia.Data.MakeWithCopy(target.encode() + b"\0"))
 
 
 def tikz(document: Document, *, standalone: bool = False, text: bool = True, units_per_inch: float = PX_PER_INCH) -> str:

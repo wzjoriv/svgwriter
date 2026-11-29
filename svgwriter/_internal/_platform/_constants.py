@@ -16,6 +16,7 @@ __all__ = [
     "EMOJI_SAMPLE",
     "ENV_PREFIX",
     "FONT_DIRS",
+    "INSTALL_DIRS",
     "GENERIC_CANDIDATES",
     "LINUX",
     "MAC_FALLBACK_FAMILIES",
@@ -186,3 +187,18 @@ FONT_DIRS: Final = {
     PYODIDE: (),
 }
 """Where each operating system keeps installed fonts (variables and ``~`` expanded on use)."""
+
+INSTALL_DIRS: Final = {
+    "inkscape": {
+        WINDOWS: ("${ProgramFiles}/Inkscape/bin/inkscape.exe", "${ProgramFiles(x86)}/Inkscape/bin/inkscape.exe",
+                  "${LOCALAPPDATA}/Programs/Inkscape/bin/inkscape.exe"),
+        MACOS: ("/Applications/Inkscape.app/Contents/MacOS/inkscape",
+                "~/Applications/Inkscape.app/Contents/MacOS/inkscape"),
+        LINUX: ("/var/lib/flatpak/exports/bin/org.inkscape.Inkscape",
+                "~/.local/share/flatpak/exports/bin/org.inkscape.Inkscape", "/snap/bin/inkscape"),
+    },
+    "dot": {
+        WINDOWS: ("${ProgramFiles}/Graphviz/bin/dot.exe", "${ProgramFiles(x86)}/Graphviz/bin/dot.exe"),
+    },
+}
+"""Standard install locations searched when a program is not on ``PATH`` (variables and ``~`` expanded on use)."""

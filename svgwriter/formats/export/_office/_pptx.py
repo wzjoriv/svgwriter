@@ -31,6 +31,7 @@ from ._constants import (
     SLIDE_MIN_EMU,
 )
 from ._drawingml import gradient_xml, line_style
+from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
@@ -113,8 +114,9 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     lost("animation dropped (PowerPoint can't play it)", "animations dropped (PowerPoint can't play them)",
          len(dropped), sorted(set(dropped)))
     buffer = io.BytesIO()
+    stamp_properties(deck.core_properties)
     deck.save(buffer)
-    return buffer.getvalue()
+    return stable_zip(buffer.getvalue())
 
 
 def _record_page_size(deck: Any, width: float, height: float, inset: tuple[float, float] = (0.0, 0.0)) -> None:

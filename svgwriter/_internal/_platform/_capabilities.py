@@ -12,10 +12,19 @@ import subprocess
 from collections.abc import Iterator, Mapping
 from dataclasses import asdict, dataclass
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
-from ._constants import ENV_PREFIX, PYTHON_CAPABILITIES, TOOL_CAPABILITIES, VERSION_END, VERSION_TIMEOUT
+from ._constants import (
+    ENV_PREFIX,
+    INSTALL_DIRS,
+    PYTHON_CAPABILITIES,
+    TOOL_CAPABILITIES,
+    VERSION_END,
+    VERSION_TIMEOUT,
+)
 from ._hints import install_hint
+from ._system import system
 
 __all__ = ["Capabilities", "Capability", "available", "capabilities", "capability_of", "find_executable", "missing"]
 
@@ -164,7 +173,10 @@ def capability_of(executable: str) -> str:
 
 
 def find_executable(executable: str) -> str | None:
-    """The path of a program, from ``SVGWRITER_<NAME>`` or ``PATH``; looked up afresh each call.
+    """The path of a program, from ``SVGWRITER_<NAME>``, ``PATH`` or a standard install folder; looked up afresh.
+
+    Programs whose installers skip ``PATH`` (Inkscape in Program Files, ``/Applications`` or flatpak,
+    Graphviz on Windows) are also looked for where those installers put them.
 
     Parameters
     ----------
@@ -183,7 +195,15 @@ def find_executable(executable: str) -> str | None:
     True
     """
     override = os.environ.get(f"{ENV_PREFIX}{executable.upper()}")
-    return override or shutil.which(executable)
+    return override or shutil.which(executable) or _installed(executable)
+
+
+def _installed(executable: str) -> str | None:
+    for entry in INSTALL_DIRS.get(executable, {}).get(system().os, ()):
+        candidate = Path(os.path.expanduser(os.path.expandvars(entry)))
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate)
+    return None
 
 
 def available(name: str) -> bool:
