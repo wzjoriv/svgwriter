@@ -150,16 +150,17 @@ def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
 
 
 @pytest.mark.slow
-def test_playing_card_has_controls_and_a_sweep(
+def test_animal_card_has_controls_and_a_sweep(
     built: Callable[[str], tuple[svg.Project, list[Path]]], tmp_path: Path,
 ) -> None:
-    _, written = built("playing-card")
+    _, written = built("animal-card")
     names = [path.name for path in _written(written, ".gif")]
-    project = _quick_copy("playing-card", tmp_path)
-    assert {"rank", "suit", "hue", "iridescence", "glow", "radius", "width"} <= set(project.controls())
-    assert names == ["playing-card.gif", "playing-card-sweep.gif"]
-    narrow, wide = (_png_size(project.build(["png"], values={"width": width})[0]) for width in (160, 320))
-    assert narrow[0] < wide[0]
+    assert names == ["animal-card.gif", "animal-card-sweep.gif"]
+    project = _quick_copy("animal-card", tmp_path)
+    assert {"animal", "accent", "radius"} <= set(project.controls())
+    fox, turtle = (project.build(["svg"], values={"animal": animal})[0].read_text(encoding="utf-8")
+                   for animal in ("Fox", "Turtle"))
+    assert "Forest" in fox and "Pond" in turtle
 
 
 def test_light_outputs_are_committed() -> None:
