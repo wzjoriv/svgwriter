@@ -135,7 +135,7 @@ def _apply_effects(theme: Theme, effects: dict[str, tuple[str, RoleEffect]], roo
                     shared[role] = effect.build_filter(theme, where)
                 hold(element, held)
                 element.attributes = dict(element.attributes)
-                element.filter = shared[role]  # type: ignore[attr-defined]
+                element.attributes["filter"] = shared[role].url  # type: ignore[attr-defined]  # an attribute, below the element's own values
             else:
                 hold(element, held)
                 element.attributes = dict(element.attributes)

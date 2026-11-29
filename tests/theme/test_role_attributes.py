@@ -31,3 +31,22 @@ def test_role_geometry_renders():
 
 def test_attributes_lists_only_geometry():
     assert _theme().attributes("card") == {"rx": "6", "ry": "4"}
+
+
+def test_element_values_beat_the_role_in_either_order():
+    before = svg.rect(0, 0, 4, 4, fill="red").as_role("box")
+    after = svg.rect(0, 0, 4, 4).as_role("box")
+    after.fill = "red"
+    updated = svg.rect(0, 0, 4, 4).as_role("box").update(stroke="blue")
+    assert before.style["fill"] == after.style["fill"] == "red" and not after.has("fill")
+    assert updated.style["stroke"] == "blue"
+    after.fill = None
+    assert "fill" not in after.style and not after.has("fill")
+    plain = svg.rect(0, 0, 4, 4)
+    plain.fill = "red"
+    assert plain.has("fill") and plain.get("style") is None      # no role: stays an attribute
+    fallback = svg.paths.outline(0, 0, 5, 5)
+    assert fallback.get("stroke") == "black"                      # a builder fallback the role restyles
+    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><rect class="role-box" fill="blue" '
+                                   'width="1" height="1"/></svg>')
+    assert 'fill="blue"' in doc.to_string()                        # read files keep their attributes

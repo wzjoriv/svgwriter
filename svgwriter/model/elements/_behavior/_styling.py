@@ -172,8 +172,10 @@ class StyleMethods(_Host):
     def as_role(self, *roles: str) -> Self:
         """Mark this element with theme roles; the document's theme styles it through CSS classes.
 
-        Presentation attributes already set move into the inline ``style`` so they keep priority over
-        the role, as CSS rules otherwise override attributes. Attributes set later are overridden.
+        An element's own presentation values always beat its role, whichever comes first: attributes
+        already set move into the inline ``style`` (CSS rules otherwise override attributes), and ones set
+        later with ``set``, ``update`` or assignment (``el.fill = ...``) go there too. Only fallbacks that
+        library builders write as plain attributes, for viewers without the theme sheet, give way to the role.
 
         Parameters
         ----------
@@ -197,6 +199,9 @@ class StyleMethods(_Host):
         >>> box = svg.rect(0, 0, 10, 10, stroke="red").as_role("box")
         >>> box.classes, box.style["stroke"]
         (['role-box'], 'red')
+        >>> box.fill = "gold"            # set after the role: still wins
+        >>> box.style["fill"]
+        'gold'
         >>> doc = svg.Document(10, 10, theme="dark")
         >>> doc += box
         >>> ".role-box" in doc.to_string()

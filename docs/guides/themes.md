@@ -31,15 +31,30 @@ Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style shee
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
 `theme.replace(roles={"card": {"fill": "{surface}", "rx": "6"}})` rounds every card.
 
-Role rules override plain attributes, as CSS rules do. `as_role` moves the presentation attributes already
-on an element into its inline `style`, so values given when the element is made still win:
+### Element values beat roles
+
+An element's own `fill=`, `stroke=` and other presentation values always win over its role, whichever came
+first. Role rules would override plain attributes, as CSS rules do, so svgwriter keeps the element's
+values in its inline `style`: `as_role` moves the ones already set there, and ones set afterwards with
+`el.fill = ...`, `set` or `update` go there too.
 
 ```python
 import svgwriter as svg
 
 warn = svg.rect(0, 0, 40, 20, stroke="red").as_role("box")   # fill from the theme, stroke red
-print(warn.style["stroke"], warn.classes)
+warn.fill = "gold"                                           # set after the role: still wins
+print(warn.style["stroke"], warn.style["fill"], warn.classes)
 ```
+
+| Where the value comes from | Wins over the role? |
+| --- | --- |
+| `fill=` when the element is made, then `.as_role(...)` | yes |
+| `.as_role(...)`, then `el.fill = ...`, `set` or `update` | yes |
+| `style=` on the element | yes |
+| a fallback a library builder writes for viewers without the sheet (`svg.paths.outline` writes `stroke="black"`) | no: the role restyles it |
+| a plain attribute in a file read with `Document.open` | no: the file is kept as written |
+
+To let the theme decide again, remove the value: `el.fill = None`.
 
 Builder presets work the same way: `svg.paths.star(..., fill="gold")` keeps its gold fill and takes the
 rest of the `shape` role.
