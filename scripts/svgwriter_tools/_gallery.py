@@ -82,7 +82,7 @@ DEMO_GALLERY = {
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
     "planets-explainer": DemoPicture("planets-explainer", "gif", "planets-explainer-Planets.gif",
                                      {"fps": 8, "scale": 0.375}),
-    "blobs": DemoPicture("blobs", "gif", "blobs.gif", {"fps": 12, "scale": 0.75}),
+    "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
     "poster": DemoPicture("poster", "png", "poster.png", {"dpi": 72}),
 }
 

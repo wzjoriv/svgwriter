@@ -1,0 +1,22 @@
+# Lava-lamp colours on a soft dark ground: white ink on a violet button, and a white glint.
+name = "hero-banner"
+extends = "dark"
+
+[palette]
+background = "#1a1033"
+primary = "#ff5d8f"
+secondary = "#ffb347"
+accent = "#7c5cff"
+glint = "#ffffff"      # the highlight on the large blob
+on_accent = "#ffffff"  # the button label; readable() picks black on this violet by a hair, white reads better
+
+[roles.button]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles."button.label"]
+fill = "{palette.on_accent}"
+
+[roles.glint]
+fill = "{palette.glint}"
+opacity = 0.35
