@@ -79,7 +79,7 @@ class DemoPicture(NamedTuple):
 DEMO_GALLERY = {
     "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}),
     "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}),
-    "effects": DemoPicture("effects", "gif", "effects.gif", {"fps": 8, "scale": 0.5}),
+    "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
     "planets-explainer": DemoPicture("planets-explainer", "gif", "planets-explainer-Planets.gif",
                                      {"fps": 8, "scale": 0.375}),
     "blobs": DemoPicture("blobs", "gif", "blobs.gif", {"fps": 12, "scale": 0.75}),
