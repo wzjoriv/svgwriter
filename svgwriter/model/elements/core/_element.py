@@ -8,7 +8,7 @@ import functools
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
-from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, ISOLATED_LAYERS
+from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -372,6 +372,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 moved = _follow_copy(value, placed)
                 if moved is not value:
                     node.attributes[key] = moved
+            hover = node.__dict__.get(HOVER_STYLE)
+            if hover:
+                node.__dict__[HOVER_STYLE] = {key: _follow_copy(value, placed) for key, value in hover.items()}
             if "id" in node.attributes:
                 node.__dict__["_copied_id"] = True
         return duplicate

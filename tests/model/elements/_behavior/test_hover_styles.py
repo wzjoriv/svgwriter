@@ -41,3 +41,18 @@ def test_hover_theme_references_follow_the_document_theme():
     doc.theme = "dark"
     text = doc.to_string()
     assert "{palette" not in text and "fill:#fbbf24" not in text
+
+
+def test_hover_filter_element_joins_defs_whether_placed_before_or_after():
+    doc = svg.Document(width=40, height=20)
+    doc.rect(0, 0, 10, 10, id="a").interact.hover(filter=svg.filters.glow())
+    early = svg.rect(0, 0, 5, 5, id="b")
+    early.interact.hover(filter=svg.filters.glow())
+    doc.add(early)
+    copy = early.clone()
+    doc.add(copy)
+    text = doc.to_string()
+    for element_id in ("a", "b", copy.id):
+        ref = text.split(f"#{element_id}:hover {{ filter:url(#")[1].split(")")[0]
+        assert doc.get_element_by_id(ref).tag == "filter"
+        assert doc.get_element_by_id(ref).parent.tag == "defs"
