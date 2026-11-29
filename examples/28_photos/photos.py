@@ -1,6 +1,6 @@
 """# Photos
 
-You will build: a word filled with a night city, a knockout poster of Mount Fuji, a photo in a soft heart,
+You will build: a word filled with a night city, a knockout poster of Mount Fuji,
 a duotone print and a halftone made of real circles.
 
 Run it from this folder with ``python photos.py``, or open ``photos.ipynb``. The two photos in this folder are
@@ -51,19 +51,6 @@ poster += svg.Image((sky - title) | city.pixels)
 svg.Image(poster.rasterize(scale=0.5))
 
 # %% [markdown]
-# ## A photo with a soft edge
-#
-# The shape that cuts the photo can carry a filter. A blurred heart has soft edges, and `&` turns that blur
-# into a gradual alpha, so the city fades out instead of stopping at a hard line.
-
-# %%
-heart = svg.paths.heart(COLUMNS / 2, ROWS / 2 + 10, 400, fill="black", filter=svg.filters.blur(12))
-framed = svg.Document(COLUMNS, ROWS)
-framed.rect(0, 0, COLUMNS, ROWS, fill="#f5efe6")
-framed += svg.Image(city.pixels & heart)
-svg.Image(framed.rasterize(scale=0.5))
-
-# %% [markdown]
 # ## Duotone
 #
 # Turn the mountain grey and stretch it to the full range, then `composite` it with two colours: `"multiply"`
@@ -107,6 +94,5 @@ svg.Image(halftone.rasterize(scale=0.5))
 # %%
 filled.save("28_filled.svg")
 poster.save("28_poster.svg")
-framed.save("28_heart.svg")
 print_.save("28_duotone.svg")
 halftone.save("28_halftone.svg")
