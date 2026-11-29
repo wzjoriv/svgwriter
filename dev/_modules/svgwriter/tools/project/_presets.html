@@ -329,7 +329,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">tomlkit</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENTRY_POINT_PREFIX</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span><span class="p">,</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._config</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -346,7 +346,7 @@
 
 <span class="n">SizeChoice</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"presets"</span><span class="p">,</span> <span class="s2">"Preset"</span><span class="p">,</span> <span class="s2">"ProjectPresets"</span><span class="p">,</span> <span class="s2">"create"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PROJECT_PRESETS"</span><span class="p">,</span> <span class="s2">"presets"</span><span class="p">,</span> <span class="s2">"Preset"</span><span class="p">,</span> <span class="s2">"ProjectPresets"</span><span class="p">,</span> <span class="s2">"create"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Preset">
@@ -397,9 +397,9 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
 <span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
-<span class="sd">    ...     preset = svg.project.presets.register(svg.project.Preset("badge", "A round badge", folder, "blank"))</span>
+<span class="sd">    ...     preset = svg.registry.project_preset.register(svg.project.Preset("badge", "A round badge", folder, "blank"))</span>
 <span class="sd">    ...     print("badge" in svg.project.presets.list())</span>
-<span class="sd">    ...     _ = svg.project.presets.unregister("badge")</span>
+<span class="sd">    ...     _ = svg.registry.project_preset.unregister("badge")</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -416,15 +416,18 @@
 
 
 
-<span class="n">presets</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">ProjectPresets</span><span class="p">(</span><span class="s2">"preset"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">ENTRY_POINT_PREFIX</span> <span class="o">+</span> <span class="s2">"project_preset"</span><span class="p">,</span> <span class="n">adds</span><span class="o">=</span><span class="s2">"svg.project.presets.register"</span><span class="p">)</span>
-<span class="sd">"""Every project preset by name; ``svgwriter presets`` lists them."""</span>
+<span class="n">PROJECT_PRESETS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">ProjectPresets</span><span class="p">(</span><span class="s2">"preset"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">ENTRY_POINT_PREFIX</span> <span class="o">+</span> <span class="s2">"project_preset"</span><span class="p">,</span>
+                                        <span class="n">adds</span><span class="o">=</span><span class="s2">"svg.registry.project_preset"</span><span class="p">)</span>
+<span class="sd">"""The project preset registry, ``svg.registry.project_preset``."""</span>
+<span class="n">presets</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Catalogue</span><span class="p">[</span><span class="n">Preset</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Catalogue</span><span class="p">(</span><span class="n">PROJECT_PRESETS</span><span class="p">)</span>
+<span class="sd">"""Every project preset by name, built-in and registered; ``svgwriter presets`` lists them."""</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_find</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Preset</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The preset registered as *name*; an unknown name raises :class:`ProjectError` listing the presets."""</span>
     <span class="n">found</span> <span class="o">=</span> <span class="n">presets</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ProjectError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">presets</span><span class="o">.</span><span class="n">unknown</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">; presets: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">presets</span><span class="o">.</span><span class="n">list</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ProjectError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PROJECT_PRESETS</span><span class="o">.</span><span class="n">unknown</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">; presets: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">presets</span><span class="o">.</span><span class="n">list</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">found</span>
 
 
@@ -505,7 +508,7 @@
 
 
 <span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="p">(</span><span class="n">_description</span><span class="p">,</span> <span class="n">_extends</span><span class="p">)</span> <span class="ow">in</span> <span class="n">BUILTIN_PRESETS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">presets</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">Preset</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">_description</span><span class="p">,</span> <span class="n">TEMPLATES</span> <span class="o">/</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_extends</span><span class="p">))</span>
+    <span class="n">PROJECT_PRESETS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">Preset</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">_description</span><span class="p">,</span> <span class="n">TEMPLATES</span> <span class="o">/</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_extends</span><span class="p">))</span>
 </pre></div>
         </article>
       </div>

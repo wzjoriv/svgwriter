@@ -326,7 +326,7 @@
           <section id="themes">
 <h1>Themes<a class="headerlink" href="#themes" title="Link to this heading">¶</a></h1>
 <p>Palettes, fonts and role styles; see the <a class="reference internal" href="../guides/themes.html"><span class="std std-doc">Themes guide</span></a>. <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> and
-<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code> are also available at the top level; every registry works like <code class="docutils literal notranslate"><span class="pre">svg.Registry</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code> are also available at the top level; <code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code> adds a theme.</p>
 <p id="module-svgwriter.model.theme">Themes: palettes, fonts and role styles that documents apply as CSS classes.</p>
 <p>A <a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><code class="xref py py-class docutils literal notranslate"><span class="pre">Theme</span></code></a> is immutable. Elements opt in with <code class="docutils literal notranslate"><span class="pre">element.as_role(&quot;box&quot;)</span></code>; a document writes one
 <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> rule per role it uses, so the SVG stays portable and can be restyled by swapping the sheet.

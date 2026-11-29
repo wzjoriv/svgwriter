@@ -331,7 +331,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_compositing</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelCompositing</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="k">pass</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">ArrayLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Pixels"</span><span class="p">]</span>
 
@@ -394,7 +394,7 @@
 <div class="viewcode-block" id="Pixels.from_array">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.from_array">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_array</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">array</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_array</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">array</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create pixels from an array, splitting off any embedded alpha channel.</span>
 
 <span class="sd">        Parameters</span>

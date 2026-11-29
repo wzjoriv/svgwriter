@@ -1,6 +1,7 @@
 # Extending svgwriter
 
-Everything svgwriter finds by name lives in a registry, and every registry works the same way:
+Everything you can add to svgwriter lives in one place, `svg.registry.<kind>`, and every registry works
+the same way:
 
 | Call | Does |
 | --- | --- |
@@ -29,13 +30,15 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.converter` | `svg.Converter` subclasses: Python objects out (`doc.to(name)`) and in (`doc.add(obj)`, `svg.Document.from_object(obj)`) | `svgwriter.converter` |
 | `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
 | `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
-| `svg.themes` | `svg.Theme` instances | `svgwriter.theme` |
-| `svg.formats` | `svg.Format` subclasses (one instance each) | `svgwriter.format` |
-| `svg.renderers` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter.renderer` |
-| `svg.project.presets` | `svg.project.Preset` starter folders (`svgwriter new --preset`) | `svgwriter.project_preset` |
-| `svgwriter` command line | click commands | `svgwriter.command` |
+| `svg.registry.theme` | `svg.Theme` instances, joining `svg.themes` | `svgwriter.theme` |
+| `svg.registry.format` | `svg.Format` subclasses (one instance each; the class line registers it), joining `svg.formats` | `svgwriter.format` |
+| `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array, joining `svg.renderers` | `svgwriter.renderer` |
+| `svg.registry.project_preset` | `svg.project.Preset` starter folders (`svgwriter new --preset`), joining `svg.project.presets` | `svgwriter.project_preset` |
+| `svg.registry.command` | click commands for the `svgwriter` command line | `svgwriter.command` |
 
-`svg.registry.KINDS` maps each preset kind to its registry.
+`svg.registry.KINDS` maps each preset kind to its registry. The catalogues (`svg.themes`, `svg.formats`,
+`svg.renderers`, `svg.project.presets`, `svg.patterns`, ...) look entries up, built-in and registered alike;
+adding one always goes through `svg.registry`.
 
 Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
 
@@ -83,6 +86,14 @@ doc[0].animate.rise(height=2)
 print(svg.registry.effect.list())
 
 
+@svg.registry.interaction
+def glow(element: svg.Element, *, color: str = "gold") -> None:
+    element.interact.hover(stroke=color, stroke_width=3)
+
+
+doc[0].interact.glow(color="orange")
+
+
 @svg.registry.interpolator(attribute="opacity")
 def stepped_opacity(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t, 1)
@@ -95,7 +106,8 @@ print(svg.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepp
 doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
 
 for kind, name in [("font", "Brand Serif"), ("animation", "rise"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
-                   ("pattern", "bricks"), ("effect", "ember"), ("interpolator", "stepped_opacity")]:
+                   ("pattern", "bricks"), ("effect", "ember"), ("interaction", "glow"),
+                   ("interpolator", "stepped_opacity")]:
     svg.registry.KINDS[kind].unregister(name)            # tests and notebooks can clean up
 ```
 
@@ -103,11 +115,11 @@ for kind, name in [("font", "Brand Serif"), ("animation", "rise"), ("behavior", 
 
 ```python
 brand = svg.themes.get("light").replace(name="brand", palette={"primary": "#ff6600"})
-svg.themes.register(brand)
+svg.registry.theme(brand)
 doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")          # the brand's primary colour, by role
 doc.text("Brand", x=60, y=36, text_anchor="middle", font_size=20).as_role("title")
-svg.themes.unregister("brand")
+svg.registry.theme.unregister("brand")
 ```
 
 ## Formats
@@ -121,7 +133,7 @@ class Count(svg.Format, name="count", extensions=(".count",), binary=False):
 
 
 doc.save("figure.count")
-svg.formats.unregister("count")
+svg.registry.format.unregister("count")
 ```
 
 See [Export and import](export.md#your-own-formats) for reading, multi-page formats and lookups.
@@ -154,19 +166,27 @@ doc.add(Swatch("gold"))
 svg.registry.converter.unregister("swatch")
 ```
 
-Custom events register by name with the SVG 1.1 event they start on, `svg.registry.event("longpress",
-svg="mousedown")`; see [Animation](animation.md#started-by-a-click-or-hover).
+## Events
+
+Custom events register by name with the SVG 1.1 event they start on; see
+[Animation](animation.md#started-by-a-click-or-hover).
+
+```python
+svg.registry.event("longpress", svg="mousedown")
+doc[0].animate.on("longpress").fade_out()
+svg.registry.event.unregister("longpress")
+```
 
 ## Renderers
 
 ```python
-@svg.renderers.register(name="flat")
+@svg.registry.renderer(name="flat")
 def flat(document: svg.Document, seconds: float) -> bytes:
     return document.at(seconds).export("png")
 
 
 # svgwriter animate scene.py --renderer flat
-svg.renderers.unregister("flat")
+svg.registry.renderer.unregister("flat")
 ```
 
 ## Project presets
@@ -177,8 +197,9 @@ from pathlib import Path
 folder = Path("badge-preset")
 folder.mkdir(exist_ok=True)
 (folder / "README.md").write_text("# {{ project_name }}\n", encoding="utf-8")
-svg.project.presets.register(svg.project.Preset("badge", "A round badge", folder, extends="blank"))
-svg.project.presets.unregister("badge")
+svg.registry.project_preset.register(svg.project.Preset("badge", "A round badge", folder, extends="blank"))
+print("badge" in svg.project.presets.list())
+svg.registry.project_preset.unregister("badge")
 ```
 
 ## Command-line commands
@@ -187,9 +208,14 @@ svg.project.presets.unregister("badge")
 import click
 
 
+@svg.registry.command
 @click.command(help="Say hello.")
 def hello() -> None:
     click.echo("hello from a plugin")
+
+
+# svgwriter hello
+svg.registry.command.unregister("hello")
 ```
 
 ## Shipping a plugin package

@@ -341,9 +341,38 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 </pre></div>
 </div>
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.AlphaLike">
+<span class="sig-name descname"><span class="pre">AlphaLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'float</span> <span class="pre">|</span> <span class="pre">npt.ArrayLike'</span></span><a class="headerlink" href="#svgwriter.types.AlphaLike" title="Link to this definition">¶</a></dt>
+<dd><p>one opacity, or an array broadcastable to the image’s <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Image alpha</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.AngleLike">
 <span class="sig-name descname"><span class="pre">AngleLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.units.angles.Angle</span> <span class="pre">|</span> <span class="pre">float</span></span><a class="headerlink" href="#svgwriter.types.AngleLike" title="Link to this definition">¶</a></dt>
 <dd><p>An <code class="xref py py-class docutils literal notranslate"><span class="pre">Angle</span></code> or a number of degrees.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.ArrayLike">
+<span class="sig-name descname"><span class="pre">ArrayLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'npt.ArrayLike'</span></span><a class="headerlink" href="#svgwriter.types.ArrayLike" title="Link to this definition">¶</a></dt>
+<dd><p>an array, nested sequences of numbers, or a scalar.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Anything numpy turns into an array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.BlendModeName">
+<span class="sig-name descname"><span class="pre">BlendModeName</span></span><a class="headerlink" href="#svgwriter.types.BlendModeName" title="Link to this definition">¶</a></dt>
+<dd><p>A CSS blend mode name (<code class="docutils literal notranslate"><span class="pre">&quot;multiply&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code>, …), for <code class="docutils literal notranslate"><span class="pre">mix_blend_mode=</span></code> and filter blends.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘multiply’, ‘screen’, ‘overlay’, ‘darken’, ‘lighten’, ‘color-dodge’, ‘color-burn’, ‘hard-light’, ‘soft-light’, ‘difference’, ‘exclusion’, ‘hue’, ‘saturation’, ‘color’, ‘luminosity’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -371,11 +400,53 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.EaseLike">
-<span class="sig-name descname"><span class="pre">EaseLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.elements.animation._easing.Ease</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">tuple[float,</span> <span class="pre">float,</span> <span class="pre">float,</span> <span class="pre">float]</span> <span class="pre">|</span> <span class="pre">tuple[typing.Any,</span> <span class="pre">...]</span> <span class="pre">|</span> <span class="pre">collections.abc.Callable[[float],</span> <span class="pre">float]</span></span><a class="headerlink" href="#svgwriter.types.EaseLike" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">EaseLike</span></span><a class="headerlink" href="#svgwriter.types.EaseLike" title="Link to this definition">¶</a></dt>
 <dd><p>an <code class="docutils literal notranslate"><span class="pre">Ease</span></code>, a curve name, a bézier 4-tuple, <code class="docutils literal notranslate"><span class="pre">(&quot;steps&quot;,</span> <span class="pre">n)</span></code> or a function.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Anything <code class="docutils literal notranslate"><span class="pre">ease=</span></code> takes</p>
+</dd>
+</dl>
+<p>alias of <a class="reference internal" href="elements.html#svgwriter.model.elements.animation.Ease" title="svgwriter.model.elements.animation._easing.Ease"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ease</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘linear’, ‘ease’, ‘ease-in’, ‘ease-out’, ‘ease-in-out’, ‘step-start’, ‘step-end’] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>], <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.EaseName">
+<span class="sig-name descname"><span class="pre">EaseName</span></span><a class="headerlink" href="#svgwriter.types.EaseName" title="Link to this definition">¶</a></dt>
+<dd><p>the CSS curves and the one-step jumps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A named ease (<code class="docutils literal notranslate"><span class="pre">-</span></code> or <code class="docutils literal notranslate"><span class="pre">_</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘linear’, ‘ease’, ‘ease-in’, ‘ease-out’, ‘ease-in-out’, ‘step-start’, ‘step-end’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.EventLike">
+<span class="sig-name descname"><span class="pre">EventLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventName</span> <span class="pre">|</span> <span class="pre">Event</span> <span class="pre">|</span> <span class="pre">str'</span></span><a class="headerlink" href="#svgwriter.types.EventLike" title="Link to this definition">¶</a></dt>
+<dd><p>a built-in event name, a registered one, or an <code class="docutils literal notranslate"><span class="pre">Event</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What starts an animation (<code class="docutils literal notranslate"><span class="pre">el.animate.on(...)</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.EventName">
+<span class="sig-name descname"><span class="pre">EventName</span></span><a class="headerlink" href="#svgwriter.types.EventName" title="Link to this definition">¶</a></dt>
+<dd><p>A built-in event name from <code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code>.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘click’, ‘hover’, ‘leave’, ‘press’, ‘release’, ‘focus’, ‘blur’, ‘mousedown’, ‘mouseup’, ‘mouseover’, ‘mousemove’, ‘mouseout’, ‘focusin’, ‘focusout’, ‘activate’, ‘DOMActivate’, ‘DOMFocusIn’, ‘DOMFocusOut’, ‘load’, ‘SVGLoad’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.FilterLike">
+<span class="sig-name descname"><span class="pre">FilterLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.elements.filters._filter.Filter</span> <span class="pre">|</span> <span class="pre">svgwriter.model.elements.filters.base.FilterPrimitive</span></span><a class="headerlink" href="#svgwriter.types.FilterLike" title="Link to this definition">¶</a></dt>
+<dd><p>a whole <code class="xref py py-class docutils literal notranslate"><span class="pre">Filter</span></code> or one primitive (<code class="docutils literal notranslate"><span class="pre">svg.FeGaussianBlur(3)</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A filter operand</p>
 </dd>
 </dl>
 </dd></dl>
@@ -456,6 +527,17 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <span class="sig-name descname"><span class="pre">RepeatCount</span></span><a class="headerlink" href="#svgwriter.types.RepeatCount" title="Link to this definition">¶</a></dt>
 <dd><p>A number of repeats or <code class="docutils literal notranslate"><span class="pre">&quot;indefinite&quot;</span></code>.</p>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘indefinite’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.SortKey">
+<span class="sig-name descname"><span class="pre">SortKey</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">collections.abc.Callable[[svgwriter.model.elements.core._element.Element],</span> <span class="pre">typing.Any]</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.SortKey" title="Link to this definition">¶</a></dt>
+<dd><p>a function of each element, or an attribute name (<code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;opacity&quot;</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A drawing-order key</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py data">
@@ -554,11 +636,18 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Types</a><ul>
+<li><a class="reference internal" href="#svgwriter.types.AlphaLike"><code class="docutils literal notranslate"><span class="pre">AlphaLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.AngleLike"><code class="docutils literal notranslate"><span class="pre">AngleLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ArrayLike"><code class="docutils literal notranslate"><span class="pre">ArrayLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.BlendModeName"><code class="docutils literal notranslate"><span class="pre">BlendModeName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Clock"><code class="docutils literal notranslate"><span class="pre">Clock</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorLike"><code class="docutils literal notranslate"><span class="pre">ColorLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Coordinates"><code class="docutils literal notranslate"><span class="pre">Coordinates</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EaseLike"><code class="docutils literal notranslate"><span class="pre">EaseLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.EaseName"><code class="docutils literal notranslate"><span class="pre">EaseName</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.EventLike"><code class="docutils literal notranslate"><span class="pre">EventLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.EventName"><code class="docutils literal notranslate"><span class="pre">EventName</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.FilterLike"><code class="docutils literal notranslate"><span class="pre">FilterLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LayoutLength"><code class="docutils literal notranslate"><span class="pre">LayoutLength</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LayoutMeasure"><code class="docutils literal notranslate"><span class="pre">LayoutMeasure</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthLike"><code class="docutils literal notranslate"><span class="pre">LengthLike</span></code></a></li>
@@ -569,6 +658,7 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <li><a class="reference internal" href="#svgwriter.types.PointLike"><code class="docutils literal notranslate"><span class="pre">PointLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PointsLike"><code class="docutils literal notranslate"><span class="pre">PointsLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.RepeatCount"><code class="docutils literal notranslate"><span class="pre">RepeatCount</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.SortKey"><code class="docutils literal notranslate"><span class="pre">SortKey</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.StopSpec"><code class="docutils literal notranslate"><span class="pre">StopSpec</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.StyleLike"><code class="docutils literal notranslate"><span class="pre">StyleLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TrackLike"><code class="docutils literal notranslate"><span class="pre">TrackLike</span></code></a></li>
