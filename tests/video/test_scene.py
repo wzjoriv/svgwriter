@@ -91,10 +91,11 @@ class _Stacked(svg.Scene):
 
 def test_render_settles_layout_like_rasterize():
     import numpy as np
-    import skia
+
+    from svgwriter.model.elements.structure import Pixels
 
     scene = _Stacked()
-    png = skia.Image.MakeFromEncoded(skia.Data(scene.render(0.5))).toarray()
+    png = np.rint(Pixels.decode(scene.render(0.5)).rgba() * 255)
     rows = np.where(png[..., 3].max(axis=1) > 0)[0]
     assert rows.min() >= 10 and rows.max() > 30
     expected = np.rint(scene.at(0.5).rasterize() * 255)
