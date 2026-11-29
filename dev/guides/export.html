@@ -421,8 +421,8 @@
 <tr class="row-even"><td><p>TIFF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tif</span></code> <code class="docutils literal notranslate"><span class="pre">.tiff</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
-<td class="text-center"><p>—</p></td>
-<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>ICO</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ico</span></code></p></td>
@@ -562,11 +562,17 @@ groups and counts it:</p>
 </pre></div>
 </div>
 <p>Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
+SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated GIF, APNG and WebP;
+links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw the document as written
+(<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped. A format class
+declares what it keeps with <code class="docutils literal notranslate"><span class="pre">interactive=</span></code>, <code class="docutils literal notranslate"><span class="pre">animated=</span></code> and <code class="docutils literal notranslate"><span class="pre">links=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone.</p>
 <section id="what-each-format-keeps">
 <h2>What each format keeps<a class="headerlink" href="#what-each-format-keeps" title="Link to this heading">¶</a></h2>
-<p>Checked by exporting a drawing with each feature to every format and reading it back. “shapes” means
-the effect is drawn into plain outlines, which look the same but are no longer the effect itself.</p>
+<p>Checked by exporting a small drawing for each feature to every format that also reads, reading it back
+and comparing (<code class="docutils literal notranslate"><span class="pre">tests/formats/test_roundtrips.py</span></code>). “shapes” means the effect is drawn into plain
+outlines, which look the same but are no longer the effect itself; “reported” means the export says so
+in its <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -605,7 +611,7 @@ the effect is drawn into plain outlines, which look the same but are no longer t
 <td><p>yes (radial approximate)</p></td>
 <td><p>yes (radial approximate)</p></td>
 <td><p>picture</p></td>
-<td><p>average colour</p></td>
+<td><p>average colour (reported)</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-even"><td><p>pattern</p></td>
@@ -660,7 +666,7 @@ the effect is drawn into plain outlines, which look the same but are no longer t
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
+<td><p>opaque (reported)</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
@@ -672,7 +678,7 @@ the effect is drawn into plain outlines, which look the same but are no longer t
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
+<td><p>opaque (reported)</p></td>
 <td><p>per shape</p></td>
 <td><p>per shape</p></td>
 <td><p>per shape</p></td>
@@ -738,7 +744,7 @@ the effect is drawn into plain outlines, which look the same but are no longer t
 <td><p>pictures</p></td>
 <td><p>picture</p></td>
 <td><p>yes</p></td>
-<td><p>skipped</p></td>
+<td><p>skipped (reported)</p></td>
 </tr>
 <tr class="row-odd"><td><p>transforms</p></td>
 <td><p>yes</p></td>
@@ -778,32 +784,51 @@ the effect is drawn into plain outlines, which look the same but are no longer t
 </tr>
 <tr class="row-even"><td><p>SMIL animation</p></td>
 <td><p>yes</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
+<td><p>as written (reported); animated GIF, APNG, WebP play it</p></td>
+<td><p>as written (reported)</p></td>
+<td><p>as written (reported)</p></td>
+<td><p>as written (reported)</p></td>
 <td><p>slide effects, both ways</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
-<td><p>one frame</p></td>
+<td><p>as written (reported)</p></td>
+<td><p>as written (reported)</p></td>
+<td><p>as written (reported)</p></td>
+<td><p>as written (reported)</p></td>
 </tr>
 <tr class="row-odd"><td><p>links</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
+<td><p>no (reported)</p></td>
+<td><p>yes, both ways</p></td>
+<td><p>no (reported)</p></td>
+<td><p>no (reported)</p></td>
+<td><p>on shapes, both ways</p></td>
+<td><p>no (reported)</p></td>
+<td><p>no (reported)</p></td>
+<td><p>yes, both ways</p></td>
+<td><p>no (reported)</p></td>
+</tr>
+<tr class="row-even"><td><p>page size</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
-<td><p>no</p></td>
-<td><p>on shapes</p></td>
-<td><p>no</p></td>
-<td><p>no</p></td>
+<td><p>in pixels</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>slide size</p></td>
+<td><p>height (width ends at the drawing)</p></td>
+<td><p>picture</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>“one frame” is the drawing at t = 0, or at <code class="docutils literal notranslate"><span class="pre">seconds=</span></code>; <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes animated GIF and video.</p>
+<p>“as written” is the drawing without its animation, as <code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws it; <code class="docutils literal notranslate"><span class="pre">seconds=</span></code> exports the frame at
+that time instead, and <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes animated GIF and video.</p>
+<p>Reading back gives each format’s own view of the drawing: SVG, SVGZ and HTML give the same elements;
+PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> outlines with their paints, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>,
+gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back
+96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
+record; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> (the first frame of an animation). Reading a file and writing it
+again in the same format gives the same drawing.</p>
 <p>PowerPoint keeps SMIL as slide effects; the table of what carries over is under
 <a class="reference internal" href="diagrams-and-office.html#slide-effects"><span class="std std-ref">Slide effects</span></a>.</p>
 <p>PowerPoint and Word place pictures by their bounding box, so a rotated or skewed image comes out upright, and
@@ -871,7 +896,7 @@ stroke width, dashes, caps, joins and opacity, in user units with y pointing dow
 <a class="reference internal" href="print-and-colour.html#physical-size"><span class="std std-ref">Physical size</span></a>). The PDF reader scans for objects (a
 broken xref table does not matter), inflates <code class="docutils literal notranslate"><span class="pre">/FlateDecode</span></code> streams, follows Form XObjects and <code class="docutils literal notranslate"><span class="pre">gs</span></code>
 alpha, and reads page 1 unless you pass <code class="docutils literal notranslate"><span class="pre">page=</span></code>. Images, clipping paths and text come in as
-<code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">clip-path</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>. Text is decoded through the font’s <code class="docutils literal notranslate"><span class="pre">/ToUnicode</span></code> map, which most
+<code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">clip-path</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, and link annotations as <code class="docutils literal notranslate"><span class="pre">&lt;a&gt;</span></code> around what they cover. Text is decoded through the font’s <code class="docutils literal notranslate"><span class="pre">/ToUnicode</span></code> map, which most
 PDF writers embed. Glyphs placed one at a time are joined back into words, and the font family
 comes from the font’s name. Axial and radial shadings become gradients and tiling patterns become
 <code class="docutils literal notranslate"><span class="pre">&lt;pattern&gt;</span></code>. The EPS reader is a small PostScript interpreter. It handles paths, <code class="docutils literal notranslate"><span class="pre">arc</span></code>, painting,

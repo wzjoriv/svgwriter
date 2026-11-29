@@ -485,9 +485,12 @@
 <span class="sd">        Pixels(2x2, channels=3, opaque=True)</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._pnm</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_pnm</span><span class="p">,</span> <span class="n">is_pnm</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._tiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_tiff</span><span class="p">,</span> <span class="n">is_tiff</span>
 
         <span class="k">if</span> <span class="n">is_pnm</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">decode_pnm</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">is_tiff</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">decode_tiff</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">_profiled_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">intent</span><span class="p">))</span></div>
 
 

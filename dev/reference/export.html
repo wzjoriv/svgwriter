@@ -359,7 +359,8 @@ in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclass
 <li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A registered format name or an extension such as <code class="docutils literal notranslate"><span class="pre">&quot;.pdf&quot;</span></code>.</p></li>
 <li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Export the SMIL animation frame at this many seconds (see
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.at()</span></code>) instead of the document as written. Defaults to
-None, which keeps animations (formats without animation show t = 0).</p></li>
+None, which keeps animations (formats without animation draw the
+document as written and report the animations dropped).</p></li>
 <li><p><strong>**options</strong> – Passed to the exporter function (see each format in <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>).</p></li>
 </ul>
 </dd>
