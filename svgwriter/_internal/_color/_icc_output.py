@@ -70,20 +70,22 @@ def output_profile(icc: str | bytes) -> OutputProfile:
     """
     from lcms2 import Profile
 
-    key = icc.strip().lower() if isinstance(icc, str) else None
-    if key is not None:
+    if isinstance(icc, str):
+        key = icc.strip().lower()
         if key not in OUTPUT_PROFILES:
             raise ValueError(f"unknown ICC profile {icc!r}; expected one of {sorted(OUTPUT_PROFILES)} or profile bytes")
         profile = Profile.srgb() if key == "srgb" else Profile.builtin(OUTPUT_PROFILES[key])
         data = profile.to_bytes()
     else:
+        key = None
         data = bytes(icc)
         try:
             profile = Profile.from_bytes(data)
         except Exception as error:
             raise ValueError(f"the icc bytes are not a readable ICC profile: {error}") from None
     space = str(getattr(profile.color_space, "value", profile.color_space)).upper()
-    return OutputProfile(profile, data, space, key == "srgb", str(profile.description or space))
+    description = profile.description  # type: ignore[attr-defined]
+    return OutputProfile(profile, data, space, key == "srgb", str(description or space))
 
 
 def to_profile(rgba: np.ndarray, target: OutputProfile) -> np.ndarray:

@@ -58,7 +58,8 @@ def _load(path: str, mtime: float, width: float, height: float, ratio: str, dens
 
         _LOADING.add(path)
         try:
-            return _rasterized(load(path), width, height, ratio, density)
+            document = load(path)
+            return _rasterized(document[0] if isinstance(document, list) else document, width, height, ratio, density)
         finally:
             _LOADING.discard(path)
     return Pixels.decode(Path(path).read_bytes())
@@ -152,9 +153,9 @@ def resolve_links(root: Element) -> None:
             effect.attributes["xlink:href"] = Pixels(None, source=href)
     source = getattr(root.root, "_source_path", None)
     own = str(Path(source).resolve()) if source else None
-    entered = own is not None and own not in _LOADING
-    if entered:
-        _LOADING.add(own)
+    entered = own if own is not None and own not in _LOADING else None
+    if entered is not None:
+        _LOADING.add(entered)
     try:
         for image in [e for e in root.iter() if isinstance(e, Image) and e.pixels is None] + effects:
             href = image.attributes.get("xlink:href")
@@ -173,8 +174,8 @@ def resolve_links(root: Element) -> None:
                 continue
             image.attributes["xlink:href"] = pixels
     finally:
-        if entered:
-            _LOADING.discard(own)
+        if entered is not None:
+            _LOADING.discard(entered)
 
 
 def _absolute_geometry(image: Element) -> None:

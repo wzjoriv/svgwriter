@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import skia
 
@@ -42,6 +42,17 @@ def axis_tag(tag: int | str) -> str | int:
     if isinstance(tag, str):
         return int.from_bytes(tag.encode("latin-1"), "big")
     return tag.to_bytes(TAG_BYTES, "big").decode("latin-1")
+
+
+class Rankable(Protocol):
+    """What font matching reads of a face: its weight and stretch ranges and the styles it draws."""
+
+    @property
+    def weight(self) -> Range: ...
+    @property
+    def stretch(self) -> Range: ...
+    @property
+    def styles(self) -> frozenset[str]: ...
 
 
 @dataclass(frozen=True)
@@ -91,9 +102,9 @@ def describe(typeface: Any, weight: float | Range | None = None, style: str | No
             for axis in variation_axes(typeface)}
     font_style = typeface.fontStyle()
     if weight is None:
-        weight = axes[AXIS_WEIGHT][0::2] if AXIS_WEIGHT in axes else font_style.weight()
+        weight = (axes[AXIS_WEIGHT][0], axes[AXIS_WEIGHT][2]) if AXIS_WEIGHT in axes else float(font_style.weight())
     if stretch is None:
-        stretch = axes[AXIS_WIDTH][0::2] if AXIS_WIDTH in axes else WIDTH_PERCENT.get(font_style.width(), NORMAL_STRETCH)
+        stretch = (axes[AXIS_WIDTH][0], axes[AXIS_WIDTH][2]) if AXIS_WIDTH in axes else WIDTH_PERCENT.get(font_style.width(), NORMAL_STRETCH)
     if style is None:
         style = style_of(font_style.slant())
         named = [word for word in SUBFAMILY_STYLES if word in subfamily.lower()]
@@ -132,7 +143,7 @@ def _stretch_rank(span: Range) -> tuple[int, float]:
     return (1, NORMAL_STRETCH - candidate) if candidate < NORMAL_STRETCH else (2, candidate - NORMAL_STRETCH)
 
 
-def match_rank(face: FaceStyle, weight: float, style: str) -> tuple[Any, ...]:
+def match_rank(face: Rankable, weight: float, style: str) -> tuple[Any, ...]:
     """Sort key of *face* for a request: stretch, then style, then weight, as CSS font matching orders them."""
     order = STYLE_ORDER[style]
     style_rank = min(order.index(own) for own in face.styles)

@@ -34,6 +34,8 @@ from ._spaces import Triple, color_space, convert
 from ._tones import ColorTones
 
 if TYPE_CHECKING:
+    from numpy.typing import DTypeLike
+
     from ...types import ColorLike, ColorSpaceName
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
@@ -193,7 +195,8 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
         >>> Color.from_uint8(255, 0, 0).hex
         '#ff0000'
         """
-        return cls(*(clamp(int(c), 0, CHANNEL_MAX) / CHANNEL_MAX for c in (r, g, b, a)))
+        red, green, blue, alpha = (clamp(int(c), 0, CHANNEL_MAX) / CHANNEL_MAX for c in (r, g, b, a))
+        return cls(red, green, blue, alpha)
 
     @classmethod
     def from_space(cls, space: ColorSpaceName, coords: Sequence[float], alpha: float = 1.0) -> Color:
@@ -270,7 +273,7 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
     def __iter__(self) -> Iterator[float]:
         return iter(self.rgba)
 
-    def __array__(self, dtype: object = None, copy: object = None) -> np.ndarray:
+    def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> np.ndarray:
         """Return ``[r, g, b, a]`` as floats in ``0..1`` for NumPy."""
         return np.array(self.rgba, dtype=dtype or np.float64)
 
@@ -321,7 +324,7 @@ def as_color(value: ColorLike) -> Color:
         raise TypeError(f"expected a color, got {type(value).__name__}") from None
     if len(channels) not in (3, 4):
         raise ValueError(f"a color needs 3 or 4 channels, got {len(channels)}")
-    return Color(*channels)
+    return Color(channels[0], channels[1], channels[2], channels[3] if len(channels) == 4 else 1.0)
 
 
 @lru_cache(maxsize=256)

@@ -4,6 +4,7 @@ Scenes: one animation per class, several per file.
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
@@ -232,7 +233,7 @@ class Scene(SceneMotion):
         [(8, 6), (8, 6)]
         """
         return iter_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
-                           renderer=renderer or self.renderer, update=self._advance)
+                           renderer=renderer or self._renderer(), update=self._advance)
 
     def at(self, seconds: float) -> Document:
         """The scene as it is at *seconds*: behaviors and :meth:`update` run, SMIL sampled.
@@ -350,7 +351,11 @@ class Scene(SceneMotion):
             self.bake(fps, duration=duration).save(target)
             return target
         return render_animation(self.document, target, fps=fps or self.fps, duration=duration or self.duration,
-                                renderer=renderer or self.renderer, update=self._advance, ffmpeg=ffmpeg)
+                                renderer=renderer or self._renderer(), update=self._advance, ffmpeg=ffmpeg)
+
+    def _renderer(self) -> Renderer | str:
+        """The ``renderer`` setting as given: a function stored on the class is not bound to the scene."""
+        return inspect.getattr_static(self, "renderer")
 
     def _shown(self) -> Document:
         """What a notebook displays: the baked document when Python moves the drawing, else the drawing."""

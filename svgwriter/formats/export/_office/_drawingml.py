@@ -11,6 +11,7 @@ from ._constants import A_NS, ALPHA_SCALE, ANGLE_UNIT, CAPS, JOINS, MITER_SCALE
 
 if TYPE_CHECKING:
     from ...._internal._flat._paints import Shading
+    from ....model.color.color import Color
     from ....model.elements.core import Element
     from ....model.pathdata.data import BBox
 
@@ -32,6 +33,12 @@ def _at(stops: list[tuple[float, Rgba]], t: float) -> Rgba:
             k = (t - o0) / (o1 - o0) if o1 > o0 else 1.0
             return tuple(a + (b - a) * k for a, b in zip(c0, c1, strict=True))  # type: ignore[return-value]
     return stops[-1][1]
+
+
+def _quantized(color: Color) -> Rgba:
+    """The color's channels rounded to 8 bits, as floats in ``0..1``."""
+    r, g, b, a = color.uint8
+    return (r / 255, g / 255, b / 255, a / 255)
 
 
 def _reposition(stops: list[tuple[float, Rgba]], low: float, high: float) -> list[tuple[float, Rgba]]:
@@ -70,7 +77,7 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
     >>> '<a:lin ang="0" scaled="0"/>' in gradient_xml(item.shading, item.data.bbox, 1.0)
     True
     """
-    stops = [(offset, tuple(c / 255 for c in color.uint8)) for offset, color in shading.stops]
+    stops = [(offset, _quantized(color)) for offset, color in shading.stops]
     matrix = shading.matrix
     corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                (box.x + box.width, box.y + box.height)]

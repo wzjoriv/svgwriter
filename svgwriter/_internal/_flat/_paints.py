@@ -25,7 +25,8 @@ def _paint(element: Element, name: str, default: str, rules: list) -> Color | No
     from ...model.color.color import Color, as_color
 
     value = computed(element, name, default, rules)
-    text = str(value.svg_value() if hasattr(value, "svg_value") else value).strip()
+    svg_value = getattr(value, "svg_value", None)
+    text = str(svg_value() if svg_value is not None else value).strip()
     if text == NONE:
         return None
     if text == "currentColor":

@@ -18,6 +18,8 @@ from ._constants import INLINE_STYLE
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
 
+    import skia
+
     from ..document import Document
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Svg
@@ -147,8 +149,14 @@ class Output:
     def _repr_png_(self) -> bytes:
         return self.render_png()
 
+    @overload
+    def rasterize(self, *, scale: float = ..., pixels: tuple[int, int] | int | None = ..., padding: float = ...,
+                  background: ColorLike | None = ..., snapshot: Literal[False] = ...) -> np.ndarray: ...
+    @overload
+    def rasterize(self, *, scale: float = ..., pixels: tuple[int, int] | int | None = ..., padding: float = ...,
+                  background: ColorLike | None = ..., snapshot: Literal[True]) -> skia.Image: ...
     def rasterize(self, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
-                  background: ColorLike | None = None, snapshot: bool = False) -> np.ndarray:
+                  background: ColorLike | None = None, snapshot: bool = False) -> np.ndarray | skia.Image:
         """Render into a float32 RGBA array (see :func:`svgwriter.ops.rasterize`).
 
         Parameters
@@ -163,12 +171,12 @@ class Output:
         background : str, optional
             Background color. Defaults to None (transparent).
         snapshot : bool, optional
-            Render a copy of the tree. Defaults to False.
+            Return the ``skia.Image`` instead of an array (encoders use it directly). Defaults to False.
 
         Returns
         -------
-        numpy.ndarray
-            Array of shape ``(height, width, 4)``.
+        numpy.ndarray or skia.Image
+            Array of shape ``(height, width, 4)``, or the image when `snapshot` is true.
 
         See Also
         --------

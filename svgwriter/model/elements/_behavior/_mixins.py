@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from itertools import repeat
 from operator import is_not
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._enums import Keyword
 from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
@@ -86,7 +86,7 @@ class CoreAttributes(Element):
         *args: Child,
         xml_base: str | None = None,
         xml_lang: str | None = None,
-        xml_space: XmlSpace | None = None,
+        xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)
