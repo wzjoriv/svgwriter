@@ -89,7 +89,7 @@ def glass(element: Element, *, tint: ColorLike | None = None, animate: bool = Tr
     sheet = blend(glass_tint.with_alpha(sheen), glass_tint.with_alpha(clear), glass_tint.with_alpha(sheen),
                   angle=-35)
     middle = sheet.children[len(sheet.children) // 2]
-    if animate:
+    if animate and isinstance(middle, Element):
         loop(middle, "offset", ["0.1", "0.9", "0.1"], GLASS_DURATION)
     element.fill = sheet
     opacity, width = GLASS_RIM

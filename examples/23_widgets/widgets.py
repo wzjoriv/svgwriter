@@ -78,3 +78,30 @@ sweep = svg.sweep(card, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration
 sweep.save("23_card_sweep.svg")
 sweep.save("23_card_sweep.gif")
 sweep
+
+# %% [markdown]
+# A sweep works on any function that has controls, so a wider picture is one more function: a fanned hand
+# of three cards that share the suit, the corner radius and the hue, each card a little further round the colour wheel.
+
+# %%
+OVERLAP = 120
+
+
+@svg.widgets.controls(
+    suit=svg.widgets.Segmented(list(SUITS)),
+    hue=svg.widgets.Slider(0, 360, step=1, format="{:.0f}°"),
+    radius=svg.widgets.Slider(0, 24, step=0.5, label="corner radius"),
+)
+def hand(suit: str = "♠", hue: float = 220, radius: float = 12) -> svg.Document:
+    """Three cards, a rank each, overlapping from left to right."""
+    doc = svg.Document(WIDTH + 2 * MARGIN + 2 * OVERLAP, HEIGHT + 2 * MARGIN)
+    for index, rank in enumerate("AKQ"):
+        face = card(rank=rank, suit=suit, hue=(hue + 40 * index) % 360, radius=radius).root
+        face.x = index * OVERLAP
+        doc += face
+    return doc
+
+
+svg.sweep(hand, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out").save(
+    "23_hand_sweep.gif")
+hand()

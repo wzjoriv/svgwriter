@@ -83,7 +83,9 @@ def linear_rgb_stops(root: Element) -> None:
         for (start, first, alpha), (end, last, omega) in zip(points, points[1:], strict=False):
             for step in range(LINEAR_STOP_STEPS):
                 share = step / LINEAR_STOP_STEPS
-                mixed = Color(*(_to_srgb(a + (b - a) * share) for a, b in zip(first, last, strict=True)))
+                red, green, blue = (_to_srgb(a + (b - a) * share) for a, b in zip(first, last, strict=True))
+                mixed = Color(red, green, blue)
                 gradient.add(Stop(start + (end - start) * share, mixed.hex, alpha + (omega - alpha) * share))
         end, last, omega = points[-1]
-        gradient.add(Stop(end, Color(*(_to_srgb(c) for c in last)).hex, omega))
+        red, green, blue = (_to_srgb(c) for c in last)
+        gradient.add(Stop(end, Color(red, green, blue).hex, omega))

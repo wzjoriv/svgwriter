@@ -43,7 +43,8 @@ def _mix(expression: str, colors: dict[str, RGB]) -> RGB:
     for i in range(1, len(parts), 2):
         share = float(parts[i]) / PERCENT
         other = _named(parts[i + 1], colors) if i + 1 < len(parts) else XCOLOR["white"]
-        color = tuple(share * a + (1 - share) * b for a, b in zip(color, other, strict=True))
+        r, g, b = (share * a + (1 - share) * b for a, b in zip(color, other, strict=True))
+        color = (r, g, b)
     return color
 
 
@@ -79,7 +80,7 @@ def _definitions(text: str) -> dict[str, RGB]:
         except (KeyError, IndexError, TypeError, ValueError):
             continue
         if len(color) == len(BLACK):
-            colors[name.strip()] = color
+            colors[name.strip()] = (color[0], color[1], color[2])
     for name, expression in COLORLET_RE.findall(text):
         try:
             colors[name.strip()] = _mix(expression, colors)

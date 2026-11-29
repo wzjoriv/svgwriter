@@ -77,9 +77,9 @@ def _read_node(tokens: list[tuple[str, str]], i: int, coordinate: bool) -> tuple
     return pairs, name, at, content, i
 
 
-def _font(keys: dict[str, str]) -> dict[str, Any]:
+def _font(keys: dict[str, str | None]) -> dict[str, Any]:
     r"""SVG font keywords for a node's ``font=`` (``\fontsize``, family, ``\bfseries``, ``\itshape``) and opacity."""
-    font = keys.get("font", "")
+    font = keys.get("font") or ""
     size = FONTSIZE_RE.search(font)
     attributes: dict[str, Any] = {"font_size": float(size.group(1)) * PX_PER_TEX_PT if size else NODE_FONT_SIZE}
     family = next((name for command, name in TEX_FAMILIES.items() if command in font), None)
@@ -89,8 +89,9 @@ def _font(keys: dict[str, str]) -> dict[str, Any]:
         attributes["font_weight"] = "bold"
     if "\\itshape" in font or "\\slshape" in font:
         attributes["font_style"] = "italic"
-    if keys.get("text opacity"):
-        attributes["fill_opacity"] = float(keys["text opacity"])
+    opacity = keys.get("text opacity")
+    if opacity:
+        attributes["fill_opacity"] = float(opacity)
     return attributes
 
 

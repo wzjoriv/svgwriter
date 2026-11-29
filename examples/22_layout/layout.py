@@ -50,6 +50,7 @@ card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
 doc = svg.Document(theme="dark")
 doc += card
 doc.save("22_calculator.svg")
+states = [doc.rasterize(scale=2)]
 doc
 
 # %% [markdown]
@@ -59,6 +60,7 @@ doc
 keypad.gap = 14
 card.padding = 24
 doc.save("22_calculator_roomy.svg")
+states.append(doc.rasterize(scale=2))
 doc
 
 # %% [markdown]
@@ -68,6 +70,23 @@ doc
 display[2].text_content = "3.14159265358979"
 doc.save("22_calculator.pdf")
 doc
+
+# %% [markdown]
+# Put the three states side by side: the same design, laid out three times.
+
+# %%
+states.append(doc.rasterize(scale=2))
+GAP, MARGIN = 24, 48
+height = max(state.shape[0] for state in states) / 2
+both = svg.Document(sum(state.shape[1] for state in states) / 2 + (len(states) + 1) * GAP, height + 2 * MARGIN)
+both.rect(0, 0, "100%", "100%", fill="#e2e8f0")
+x = GAP
+for state in states:
+    h, w = state.shape[0] / 2, state.shape[1] / 2
+    both += svg.Image(state, x, MARGIN + (height - h) / 2, w, h)
+    x += w + GAP
+both.save("22_layout.svg")
+both
 
 # %% [markdown]
 # Children can size themselves too. `svg.layout.item` pins a memory badge on the display's top-right

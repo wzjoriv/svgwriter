@@ -21,7 +21,7 @@ from .._constants import (
 )
 
 if TYPE_CHECKING:
-    from ...model.elements.core import Element
+    from ...model.elements.core import AttrValue, Element
 
 __all__ = ["background_layer", "standard_inputs"]
 
@@ -88,8 +88,9 @@ def _paint_rect(element: Element, region: skia.Rect, name: str) -> Element:
     from ...model.elements.shapes import Rect
 
     value = computed(element, name, "black" if name == "fill" else "none", [])
-    opacity = computed(element, f"{name}-opacity", 1.0, [])
-    paint = value.svg_value() if hasattr(value, "svg_value") else str(value)
+    opacity: AttrValue = computed(element, f"{name}-opacity", 1.0, [])
+    svg_value = getattr(value, "svg_value", None)
+    paint = svg_value() if svg_value is not None else str(value)
     return Rect(x=region.left(), y=region.top(), width=region.width(), height=region.height(), fill=paint,
                 fill_opacity=opacity, stroke="none")
 

@@ -177,7 +177,8 @@ class TextAccess(_Host):
     def __iter__(self) -> Iterator[Character]:  # type: ignore[override]
         """The characters (grapheme clusters) as :class:`Character` handles; ``children`` holds the runs and spans."""
         bounds = cluster_bounds(self.characters)
-        return (Character(self, i, bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1))
+        text = cast("Text", self)
+        return (Character(text, i, bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1))
 
     def local_visible_bbox(self) -> BBox | None:
         """Tight box, in local coordinates, of the characters not hidden with ``visibility="hidden"``.

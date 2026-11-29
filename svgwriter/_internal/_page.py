@@ -122,7 +122,7 @@ def to_page(value: Any, element: Element) -> float:
 
     length = Length.parse(value)
     resolved = page_length(length, page_unit(element))
-    return resolved if isinstance(resolved, float) else resolved.to_user_units()
+    return resolved.to_user_units() if isinstance(resolved, Length) else resolved
 
 
 def page_scale(unit: tuple[Unit, float]) -> float:

@@ -4,7 +4,7 @@ The shortest ``transform`` text for a matrix.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
@@ -65,7 +65,8 @@ class MatrixText:
         def zero(value: float) -> bool:
             return num(value) in ("0", "-0")
 
-        tx, ty, angle, skew, sx, sy = self.decompose()
+        matrix = cast("Matrix", self)
+        tx, ty, angle, skew, sx, sy = matrix.decompose()
         if zero(sx - 1) and zero(sy - 1) and zero(skew) and not zero(angle):
             rotation = Matrix.rotate(angle)
             denominator = (1 - rotation.a) ** 2 + rotation.b ** 2
@@ -73,7 +74,7 @@ class MatrixText:
             cy = (rotation.b * tx + (1 - rotation.a) * ty) / denominator
             if anchor is not None and box is not None and not _inside(box, cx, cy):
                 px, py = float(anchor[0]), float(anchor[1])
-                moved = self.map(px, py)
+                moved = matrix.map(px, py)
                 dx, dy = moved.x - px, moved.y - py
                 shift = "" if zero(dx) and zero(dy) else (
                     f"translate({num(dx)}) " if zero(dy) else f"translate({num(dx)} {num(dy)}) ")
@@ -90,5 +91,5 @@ class MatrixText:
         if not (zero(sx - 1) and zero(sy - 1)):
             parts.append(f"scale({num(sx)})" if zero(sx - sy) else f"scale({num(sx)} {num(sy)})")
         text = " ".join(parts)
-        full = "matrix({})".format(" ".join(num(v) for v in self.to_tuple()))
+        full = "matrix({})".format(" ".join(num(v) for v in matrix.to_tuple()))
         return text if len(text) <= len(full) else full

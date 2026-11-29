@@ -1,9 +1,11 @@
 """Every built-in preset: ``svgwriter new NAME --preset X`` with no other choice generates, builds and writes
-valid files; the build features the presets rely on (named pages, PNG sizes, the web manifest, sprites)."""
+valid files, also with a layout card, a typeface from assets/fonts and theme expressions added, and rebuilds
+after edits; the build features the presets rely on (named pages, PNG sizes, the web manifest, sprites)."""
 
 from __future__ import annotations
 
 import json
+import re
 import struct
 import warnings
 from pathlib import Path
@@ -13,8 +15,10 @@ import tomlkit
 
 import svgwriter as svg
 from svgwriter.tools.cli import main
+from svgwriter.tools.project import presets
 
 from ..conftest import wellformed
+from ..ops.test_typeface import _font
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 QUICK = {"gif": {"fps": 2, "scale": 0.25}}
@@ -33,6 +37,40 @@ OUTPUTS = {
     "chart": ["chart.svg", "chart.png", "chart.pdf"],
 }
 """What each preset writes, in build order."""
+LAYOUT = {"svgwriter.toml", "main.py", "theme.toml", "README.md", ".gitignore", "components/__init__.py",
+          "components/title_block.py", "animations/__init__.py", "animations/rise.py",
+          "assets/fonts/.gitkeep", "assets/images/.gitkeep", "assets/data/.gitkeep"}
+"""The project layout the general presets generate."""
+
+CARD = '''
+from pathlib import Path as _Path
+
+_FACE = svg.Typeface.from_files(*sorted(_Path("assets/fonts").glob("*.ttf")))
+
+
+def _card(doc: svg.Document, label: str = "Card") -> svg.VStack:
+    text = svg.text(label, font_family=_FACE, font_size=12).as_role("text")
+    card = svg.VStack(text, svg.rect(0, 0, 30, 6).as_role("edge"), gap=4, padding=6, background="surface")
+    doc += card
+    return card
+
+'''
+HOOKS = {
+    "blank": ("main.py", '    box = doc.root.get("viewBox")\n', '    box = doc.root.get("viewBox")\n    _card(doc)\n'),
+    "poster": ("main.py", '    box = doc.root.get("viewBox")\n', '    box = doc.root.get("viewBox")\n    _card(doc)\n'),
+    "slides": ("scenes/closing.py", '        doc.text("Thank you"', '        _card(doc)\n        doc.text("Thank you"'),
+    "animation": ("scenes/intro.py", "        self.bar =", "        _card(doc)\n        self.bar ="),
+    "social": ("main.py", "    doc += card(", "    _card(doc)\n    doc += card("),
+    "logo": ("main.py", "    doc += mark(", "    _card(doc)\n    doc += mark("),
+    "icons": ("components/icons.py", '    doc.path("M3 11', '    _card(doc)\n    doc.path("M3 11'),
+    "diagram": ("main.py", "    for drawn in boxes.values():", "    _card(doc)\n    for drawn in boxes.values():"),
+    "chart": ("main.py", "    doc += chart.group\n", "    doc += chart.group\n    _card(doc)\n"),
+}
+"""Per preset: the file to patch, a stable line in it, and that line with a call to the card added."""
+PALETTE = ('[palette]\nsurface = "=mix({palette.primary}, {palette.background}, 0.85)"\n'
+           'edge_color = "=darken({palette.accent}, 0.2)"\n')
+ROLES = '\n[roles.edge]\nfill = "{palette.edge_color}"\nstroke = "none"\n'
+MAIN_GUARD = "# %%\nif __name__"
 
 
 def _png_size(path: Path) -> tuple[int, int]:
@@ -51,9 +89,9 @@ def _check(path: Path) -> None:
     elif kind == ".png":
         assert min(_png_size(path)) > 0
     elif kind == ".pdf":
-        assert data.startswith(b"%PDF")
+        assert data.startswith(b"%PDF") and svg.Document.open_all(path)
     elif kind == ".gif":
-        assert data[:6] in (b"GIF87a", b"GIF89a")
+        assert data[:6] == b"GIF89a"
     elif kind == ".ico":
         assert data[:4] == bytes.fromhex("00000100")
     elif kind == ".icns":
@@ -62,6 +100,8 @@ def _check(path: Path) -> None:
         assert json.loads(data)["icons"]
     elif kind == ".pptx":
         assert data[:2] == b"PK"
+        pptx = pytest.importorskip("pptx")
+        assert len(pptx.Presentation(str(path)).slides) > 0
 
 
 def _quick(root: Path) -> svg.Project:
@@ -75,23 +115,71 @@ def _quick(root: Path) -> svg.Project:
     return svg.Project.load(root)
 
 
+def _customize(root: Path, preset: str) -> None:
+    """Add a typeface in assets/fonts, theme expressions and a call to the layout card to the project at *root*."""
+    fonts = root / "assets" / "fonts"
+    fonts.mkdir(parents=True, exist_ok=True)
+    (fonts / "Card.ttf").write_bytes(_font("SvgwProjectFace"))
+    theme = root / "theme.toml"
+    text = re.sub(r"(?m)^surface = .*\n", "", theme.read_text(encoding="utf-8"))   # the expression replaces it
+    text = text.replace("[palette]\n", PALETTE, 1) if "[palette]" in text else text + "\n" + PALETTE
+    theme.write_text(text + ROLES, encoding="utf-8")
+    name, old, new = HOOKS[preset]
+    hooked = root / name
+    source = hooked.read_text(encoding="utf-8")
+    assert old in source, f"{preset}: hook {old!r} not in {name}"
+    source = source.replace(old, new, 1)
+    source = source.replace(MAIN_GUARD, CARD + "\n" + MAIN_GUARD, 1) if MAIN_GUARD in source else source + "\n" + CARD
+    hooked.write_text(source, encoding="utf-8")
+
+
 def test_every_builtin_preset_is_covered() -> None:
     assert set(OUTPUTS) <= set(svg.project.presets.list())
+    assert set(HOOKS) == set(presets) == set(OUTPUTS)
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("preset", list(OUTPUTS))
 def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                        capsys: pytest.CaptureFixture[str]) -> None:
+    """Each preset generated, customized, built once with every format, then edited and rebuilt as SVG."""
     if preset == "slides":
         pytest.importorskip("pptx")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("svgwriter.tools.cli._project.interactive", lambda: True)   # a terminal still asks nothing
     assert main(["new", preset, "--preset", preset]) == 0
     assert "created" in capsys.readouterr().out
-    written = _quick(tmp_path / preset).build()
+    root = tmp_path / preset
+    files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
+    assert not any(name.endswith("-tpl") for name in files)
+    if preset in ("blank", "poster", "slides", "animation"):
+        assert LAYOUT <= files
+    _customize(root, preset)
+    project = _quick(root)
+    written = project.build()
     assert [path.name for path in written] == OUTPUTS[preset]
     for path in written:
         _check(path)
+    assert "rise" not in svg.registry.animation.list()
+    if preset == "poster":
+        page = svg.Document.open(root / "output" / "poster.svg").root
+        assert str(page.get("width")) == "210mm" and page.view_box.width == 210
+        assert _png_size(root / "output" / "poster.png") == (1241, 1755)
+    if preset == "slides":   # PowerPoint and PDF only
+        pptx = pytest.importorskip("pptx")
+        presentation = pptx.Presentation(str(written[0]))
+        assert len(presentation.slides) == 3 and presentation.slide_width == 12192000
+        assert len(svg.Document.open_all(written[1])) == 3
+        return
+    vector = [path for path in written if path.name.endswith(".svg") and not path.name.endswith(".sprite.svg")]
+    assert vector, f"{preset}: no SVG output to check"
+    text = vector[0].read_text(encoding="utf-8")
+    assert ".role-surface" in text and ".role-edge" in text and "SvgwProjectFace" in text
+    hooked = root / HOOKS[preset][0]
+    hooked.write_text(hooked.read_text(encoding="utf-8").replace('label: str = "Card"', 'label: str = "Edited"'),
+                      encoding="utf-8")
+    project.build(["svg"])
+    assert ">Edited<" in vector[0].read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("preset", list(OUTPUTS))

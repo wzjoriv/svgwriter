@@ -4,7 +4,7 @@ Stacks: ``VStack``, ``HStack`` and the ``Spacer`` that fills their free space.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 from ..elements import Group
 from ..elements.core import Element
@@ -36,9 +36,10 @@ if TYPE_CHECKING:
 __all__ = ["HStack", "Spacer", "Stack", "VStack", "check_choice"]
 
 SLOT_EXTRA = "_layout_slot_extra"
+C = TypeVar("C", bound=str)
 
 
-def check_choice(value: str, choices: tuple[str, ...], what: str) -> str:
+def check_choice(value: str, choices: tuple[C, ...], what: str) -> C:
     """*value* if it is one of *choices*, else a ValueError naming them.
 
     Parameters
@@ -71,7 +72,7 @@ def check_choice(value: str, choices: tuple[str, ...], what: str) -> str:
     spelled = value.replace("-", "_") if isinstance(value, str) else value
     if spelled not in choices:
         raise ValueError(f"unknown {what} {value!r}; choose one of {', '.join(choices)}")
-    return spelled
+    return choices[choices.index(spelled)]
 
 
 class Spacer(Group):
