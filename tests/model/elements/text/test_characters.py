@@ -331,3 +331,25 @@ class TestSelectionAccessors:
         assert line[[0, 4]].path_effect.roughen(seed=1).tag == "path"
         with pytest.raises(ValueError, match="empty"):
             line[[False] * 5].to_path()
+
+
+def _shown(text):
+    from svgwriter.model.elements.text._textlayout import collect
+
+    return "".join(c.char if not any(str(e.get("visibility", "")) == "hidden" for e in c.chain) else "_"
+                   for c in collect(text))
+
+
+@pytest.mark.parametrize("placed", [True, False])
+def test_overlapping_ranges_split_the_characters_later_wins(placed):
+    doc = svg.Document(200, 50)
+    line = svg.text("hello world", x=0, y=20)
+    if placed:
+        doc.add(line)
+    first = line[0:5].isolate()
+    second = line[3:8].isolate()
+    if not placed:
+        doc.add(line)
+    assert _shown(first) == "hel________"
+    assert _shown(second) == "___lo wo___"
+    assert _shown(line) == "________rld"
