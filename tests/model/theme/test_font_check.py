@@ -8,7 +8,7 @@ import svgwriter as svg
 from svgwriter._internal._presets import FONTS
 from svgwriter.model.theme import _font_check
 
-from ..ops.test_fonts import _box_font
+from tests.ops.test_fonts import _box_font
 
 
 @pytest.fixture(autouse=True)

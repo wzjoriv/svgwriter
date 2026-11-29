@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 PLUGIN = ROOT / "plugins" / "inkscape"
 DRAWING = Path(__file__).parent / "data" / "drawing.svg"
 SVG = "{http://www.w3.org/2000/svg}"

@@ -42,7 +42,7 @@ from svgwriter.model.elements.filters import (
     TurbulenceType,
 )
 
-from ..conftest import roundtrip, wellformed
+from tests.conftest import roundtrip, wellformed
 
 
 def test_primitive_inputs_chain_by_result() -> None:

@@ -3,7 +3,7 @@ import warnings
 import pytest
 
 import svgwriter as svg
-from tests.export.formats_drawing import formats_drawing, score
+from tests.formats.export.formats_drawing import formats_drawing, score
 
 ROUND_TRIP_LIMITS = {
     "svg": 0.1, "svgz": 0.1, "html": 0.1, "png": 0.1, "pdf": 0.5, "pptx": 0.5, "docx": 0.5, "eps": 2.0,

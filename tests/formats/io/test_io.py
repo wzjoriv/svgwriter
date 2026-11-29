@@ -19,7 +19,7 @@ from svgwriter.formats.io import (
 )
 from svgwriter.model.elements import UnknownElement
 
-from ..conftest import SVG_NS, wellformed
+from tests.conftest import SVG_NS, wellformed
 
 
 def sample() -> svg.Svg:

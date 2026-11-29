@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import svgwriter as svg
 
-from ..conftest import wellformed
+from tests.conftest import wellformed
 
 
 def _icon(name: str | None, role: str) -> svg.Document:

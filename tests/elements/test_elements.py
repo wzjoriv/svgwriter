@@ -10,7 +10,7 @@ from svgwriter.model.pathdata import BBox, PathData
 from svgwriter.model.transform import Transform
 from svgwriter.model.units import Length
 
-from ..conftest import SVG_NS, make, roundtrip, wellformed
+from tests.conftest import SVG_NS, make, roundtrip, wellformed
 
 
 def test_every_svg11_element_is_registered() -> None:

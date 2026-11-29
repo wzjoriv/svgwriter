@@ -12,7 +12,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._codecs._tiff import decode_tiff, encode_tiff
 from svgwriter._internal._constants import PX_PER_INCH
-from tests.export.formats_drawing import score
+from tests.formats.export.formats_drawing import score
 
 from . import _roundtrip as rt
 

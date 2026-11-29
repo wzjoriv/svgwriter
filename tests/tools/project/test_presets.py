@@ -17,8 +17,8 @@ import svgwriter as svg
 from svgwriter.tools.cli import main
 from svgwriter.tools.project import presets
 
-from ..conftest import wellformed
-from ..ops.test_typeface import _font
+from tests.conftest import wellformed
+from tests.ops.test_typeface import _font
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 QUICK = {"gif": {"fps": 2, "scale": 0.25}}
