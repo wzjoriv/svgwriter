@@ -165,15 +165,18 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
                   formats: Sequence[str], values: Mapping[str, Any] | None = None) -> list[Path]:
     """Draw every page and scene with the project's size and theme, then write each format; return the files.
 
+    Each format builds its scenes afresh, so what ``update`` adds while one format renders never reaches the next.
+
     Page functions with declared controls receive *values* for them, or their starting values.
     """
     folder = config.root / config.output
     folder.mkdir(parents=True, exist_ok=True)
     with theme if theme is not None else nullcontext():
-        scenes = _scenes(items)
         pages = _pages(config, items, values or {})
     written: list[Path] = []
     for format in formats:
+        with theme if theme is not None else nullcontext():
+            scenes = _scenes(items)
         options = config.options.get(format, {})
         extension = _extension(format)
         if pages:
