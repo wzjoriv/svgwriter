@@ -6,7 +6,7 @@ import svgwriter as svg
 
 
 def test_builtins_are_registered_and_listed():
-    assert {"button", "highlight"} <= set(svg.preset.interaction.list())
+    assert {"button", "highlight"} <= set(svg.registry.interaction.list())
     assert "button" in dir(svg.rect(0, 0, 1, 1).interact)
 
 
@@ -19,7 +19,7 @@ def test_button_adds_a_hover_style_and_a_press_flash():
 
 
 def test_user_interactions_register_and_chain():
-    @svg.preset.interaction
+    @svg.registry.interaction
     def wobble(element, *, angle: float = 5) -> None:
         element.animate.on("hover").rotate(angle, dur=0.2)
 
@@ -28,7 +28,7 @@ def test_user_interactions_register_and_chain():
         dot = doc.circle(20, 20, 10).interact.wobble(angle=8).interact.highlight()
         assert dot.tag == "circle" and f"{dot.id}.mouseover" in doc.to_string()
     finally:
-        svg.preset.interaction.unregister("wobble")
+        svg.registry.interaction.unregister("wobble")
 
 
 def test_unknown_interactions_suggest_a_name():

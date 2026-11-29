@@ -54,7 +54,7 @@ To reach the font by name everywhere, register the file (or its bytes) as a font
 ship it through the `svgwriter.font` entry-point group (see [Typography](text.md#registering-fonts-by-name)):
 
 ```python
-[family] = svg.preset.font(fb.to_bytes(".ttf"), name="My Hand", replace=True)
+[family] = svg.registry.font(fb.to_bytes(".ttf"), name="My Hand", replace=True)
 svg.text("lo", x=0, y=70, font_family=family, font_size=64).to_path()
 ```
 

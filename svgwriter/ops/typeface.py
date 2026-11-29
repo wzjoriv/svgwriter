@@ -75,7 +75,7 @@ class Typeface:
 
     See Also
     --------
-    svgwriter.preset.font : Register font files or folders by family name.
+    svgwriter.registry.font : Register font files or folders by family name.
 
     Examples
     --------
@@ -231,10 +231,10 @@ class Typeface:
         return self._installed
 
     def register(self) -> Typeface:
-        """Register the family in :data:`svgwriter.preset.font` under its name (done on construction).
+        """Register the family in :data:`svgwriter.registry.font` under its name (done on construction).
 
         A family registered earlier under the same name is replaced; to register a family from several
-        files without replacing, give them all to one :data:`svgwriter.preset.font` call. Installed
+        files without replacing, give them all to one :data:`svgwriter.registry.font` call. Installed
         families need no registering, so this does nothing for them.
 
         Returns

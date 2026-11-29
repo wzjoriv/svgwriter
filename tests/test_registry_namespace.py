@@ -1,0 +1,103 @@
+"""``svg.registry``: every kind reachable by name, with the same register, list, get and unregister."""
+
+from __future__ import annotations
+
+import sys
+import types
+from importlib import metadata
+from typing import Any
+
+import pytest
+
+import svgwriter as svg
+
+
+def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
+    return motion.move_by(0, -height)
+
+
+def _behavior(element: svg.Element, seconds: float) -> None:
+    element.set("data-t", seconds)
+
+
+def _element(**options: Any) -> svg.Element:
+    return svg.rect(0, 0, 4, 4, **options)
+
+
+def _definition(**options: Any) -> svg.Element:
+    return svg.LinearGradient(**options)
+
+
+def _effect(element: svg.Element) -> svg.Element:
+    return element
+
+
+def _interaction(element: svg.Element) -> None:
+    element.interact.hover(stroke="gold")
+
+
+def _path_effect(data: svg.PathData) -> svg.PathData:
+    return data
+
+
+ENTRIES: dict[str, Any] = {
+    "animation": _animation, "behavior": _behavior, "shape": _element, "pattern": _definition,
+    "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
+    "interaction": _interaction, "path_effect": _path_effect,
+}
+"""A sample entry per decorator kind (sizes, fonts and interpolators register differently)."""
+
+
+def test_every_kind_is_reachable_by_name() -> None:
+    assert set(svg.registry.KINDS) == {*ENTRIES, "size", "font", "interpolator"}
+    for kind, registry in svg.registry.KINDS.items():
+        assert getattr(svg.registry, kind) is registry and registry.kind == kind
+        assert registry.adds == f"svg.registry.{kind}" and registry.group == f"svgwriter.{kind}"
+    assert "registry" in svg.__all__ and "registry" in dir(svg)
+
+
+def test_the_old_name_is_gone() -> None:
+    with pytest.raises(AttributeError):
+        svg.preset  # noqa: B018
+    assert "preset" not in dir(svg)
+
+
+@pytest.mark.parametrize("kind", list(ENTRIES))
+def test_decorator_and_call_forms(kind: str) -> None:
+    registry = getattr(svg.registry, kind)
+    entry = ENTRIES[kind]
+    decorated = registry(name="zz_decorated")(entry)
+    called = registry.register(entry, name="zz_called")
+    try:
+        assert {"zz_decorated", "zz_called"} <= set(registry.list())
+        assert registry.get("zz_decorated") is not None and "zz_called" in registry
+        assert decorated is not None and called is not None
+    finally:
+        registry.unregister("zz_decorated")
+        registry.unregister("zz_called")
+    assert "zz_called" not in registry.list()
+    with pytest.raises(svg.errors.UnknownNameError, match=rf"\(svg\.registry\.{kind} adds one\)"):
+        registry.get("zz_called")
+
+
+def test_sizes_register_by_call() -> None:
+    svg.registry.size("zz-card", 30, 20)
+    try:
+        assert "zz-card" in svg.registry.size.list() and svg.registry.size.get("zz-card") is not None
+    finally:
+        svg.registry.size.unregister("zz-card")
+
+
+@pytest.mark.parametrize("kind", list(ENTRIES))
+def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    registry = getattr(svg.registry, kind)
+    module = types.ModuleType("svgwriter_zz_plugin")
+    module.entry = ENTRIES[kind]  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, module.__name__, module)
+    point = metadata.EntryPoint("zz_plugin", f"{module.__name__}:entry", registry.group)
+    monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == registry.group else [])
+    monkeypatch.setattr(registry, "_plugins_loaded", False)
+    try:
+        assert "zz_plugin" in registry.list() and registry.get("zz_plugin") is not None
+    finally:
+        registry.unregister("zz_plugin")

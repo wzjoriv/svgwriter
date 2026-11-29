@@ -239,9 +239,9 @@ class TestWave:
 
 class TestRegistration:
     def test_new_presets_are_registered(self) -> None:
-        names = set(svg.preset.shape.list())
+        names = set(svg.registry.shape.list())
         assert {"regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"} <= names
-        assert svg.preset.shape.get("heart") is builder.heart
+        assert svg.registry.shape.get("heart") is builder.heart
 
     def test_every_preset_is_exported(self) -> None:
         for name in ("regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"):

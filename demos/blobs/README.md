@@ -10,7 +10,7 @@ is for previews and social posts.
 What it shows:
 
 - `svg.filters.goo` on a group: it blurs the circles together and sharpens the edge again.
-- A project behaviour (`animations/drift.py`, `@svg.preset.behavior`) attached with `self.attach`, which
+- A project behaviour (`animations/drift.py`, `@svg.registry.behavior`) attached with `self.attach`, which
   checks its options; each loop is a whole number of turns, so the animation repeats without a seam.
 - A shared gradient in page units (`components/body.py`), so every blob keeps its colour as it moves.
 - Baking: the SVG output turns the Python motion into SMIL and plays in a browser like the GIF.

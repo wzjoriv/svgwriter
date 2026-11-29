@@ -11,7 +11,7 @@ from typing import Any
 
 from ...model.color.color import Color
 from ...model.elements import Pattern, Polygon, Rect
-from ..preset import pattern
+from ..registry import pattern
 from ._constants import (
     DEFAULT_GAP,
     LINE_WIDTH,

@@ -109,7 +109,7 @@ class RangeEffects:
         The characters move onto a layer of their own (see :meth:`isolate`) and the effect styles that
         layer, which each preset returns. The built-in effects are ``fire``, ``ice``, ``smoke``, ``metal``,
         ``wind``, ``snow``, ``neon``, ``glass``, ``embossed``, ``sticker``, ``retro_print`` and ``spotlight``;
-        every filter preset and the ones registered with :data:`svgwriter.preset.effect` appear too.
+        every filter preset and the ones registered with :data:`svgwriter.registry.effect` appear too.
 
         Returns
         -------

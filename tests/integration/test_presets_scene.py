@@ -11,24 +11,24 @@ SLIDE_PX = 40
 
 @pytest.fixture
 def presets():
-    @svg.preset.shape(role="accent")
+    @svg.registry.shape(role="accent")
     def integration_badge(cx: float, cy: float, r: float, **kwargs: object) -> svg.Circle:
         return svg.circle(cx, cy, r, **kwargs)
 
-    @svg.preset.animation
+    @svg.registry.animation
     def integration_pop(motion: svg.Motion, *, dur: float = 1.0) -> svg.Motion:
         return motion.fade_in(dur)
 
-    @svg.preset.behavior
+    @svg.registry.behavior
     def integration_slide(element: svg.Element, seconds: float, *, dx: float = SLIDE_PX) -> None:
         element.matrix = element.home.matrix
         element.translate(dx * seconds, 0)
 
-    svg.preset.size("integration-card", 320, 180)
+    svg.registry.size("integration-card", 320, 180)
     yield integration_badge
     for kind, name in (("shape", "integration_badge"), ("animation", "integration_pop"),
                        ("behavior", "integration_slide"), ("size", "integration-card")):
-        svg.preset.KINDS[kind].unregister(name)
+        svg.registry.KINDS[kind].unregister(name)
 
 
 def scene(badge):

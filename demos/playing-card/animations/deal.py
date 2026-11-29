@@ -3,7 +3,7 @@
 import svgwriter as svg
 
 
-@svg.preset.animation
+@svg.registry.animation
 def deal(motion: svg.Motion, *, drop: float = 40, dur: float = 0.8, begin: float = 0) -> svg.Motion:
     """Fall *drop* units into place over *dur* seconds while fading in, and stay there."""
     element = motion.element

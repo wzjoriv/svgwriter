@@ -15,9 +15,9 @@ def sway(element: svg.Element, seconds: float, *, angle: float = 10.0) -> None:
 
 @pytest.fixture
 def registered():
-    assert svg.preset.behavior(sway) is sway
+    assert svg.registry.behavior(sway) is sway
     yield "sway"
-    svg.preset.behavior.unregister("sway")
+    svg.registry.behavior.unregister("sway")
 
 
 class Stage(svg.Scene):
@@ -29,27 +29,27 @@ class Stage(svg.Scene):
 
 class TestRegistry:
     def test_builtins_are_listed(self) -> None:
-        assert {"wiggle", "hover", "breathe"} <= set(svg.preset.behavior.list())
-        assert svg.preset.behavior.get("wiggle") is wiggle
+        assert {"wiggle", "hover", "breathe"} <= set(svg.registry.behavior.list())
+        assert svg.registry.behavior.get("wiggle") is wiggle
 
     def test_named_and_replace(self) -> None:
-        @svg.preset.behavior(name="rock")
+        @svg.registry.behavior(name="rock")
         def rocking(element: svg.Element, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
         try:
             with pytest.raises(ValueError, match="already registered"):
-                svg.preset.behavior(name="rock")(rocking)
-            assert svg.preset.behavior(name="rock", replace=True)(sway) is sway
-            assert svg.preset.behavior.get("rock") is sway
+                svg.registry.behavior(name="rock")(rocking)
+            assert svg.registry.behavior(name="rock", replace=True)(sway) is sway
+            assert svg.registry.behavior.get("rock") is sway
         finally:
-            svg.preset.behavior.unregister("rock")
+            svg.registry.behavior.unregister("rock")
 
     def test_builtin_needs_replace(self) -> None:
         with pytest.raises(ValueError, match=r"built in"):
-            svg.preset.behavior(name="wiggle")(sway)
+            svg.registry.behavior(name="wiggle")(sway)
         with pytest.raises(KeyError, match="built in"):
-            svg.preset.behavior.unregister("wiggle")
+            svg.registry.behavior.unregister("wiggle")
 
     @pytest.mark.parametrize("function", [
         lambda element: None,
@@ -59,16 +59,16 @@ class TestRegistry:
     ])
     def test_signature_is_checked(self, function) -> None:
         with pytest.raises(TypeError, match="def bad"):
-            svg.preset.behavior(name="bad")(function)
-        assert "bad" not in svg.preset.behavior.list()
+            svg.registry.behavior(name="bad")(function)
+        assert "bad" not in svg.registry.behavior.list()
 
     def test_names_shared_with_animations(self) -> None:
         with pytest.raises(ValueError, match="animation preset"):
-            svg.preset.behavior(name="fade_in")(sway)
+            svg.registry.behavior(name="fade_in")(sway)
         with pytest.raises(ValueError, match="is a behavior"):
-            svg.preset.animation(name="wiggle")(lambda motion: motion)
+            svg.registry.animation(name="wiggle")(lambda motion: motion)
         with pytest.raises(ValueError, match="identifiers"):
-            svg.preset.behavior(name="_hidden")(sway)
+            svg.registry.behavior(name="_hidden")(sway)
 
 
 class TestAttach:

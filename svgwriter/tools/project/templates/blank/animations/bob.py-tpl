@@ -3,7 +3,7 @@
 import svgwriter as svg
 
 
-@svg.preset.animation
+@svg.registry.animation
 def bob(motion: svg.Motion, *, height: float = 8, dur: float = 2, begin: float = 0,
         ease: svg.types.EaseLike | None = "ease-in-out") -> svg.Motion:
     """Rise by *height* and settle back over *dur* seconds, forever."""

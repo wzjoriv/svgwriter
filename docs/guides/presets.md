@@ -14,7 +14,7 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 
 Every definition goes into the document's `<defs>` when an element refers to it; you never add it there
 yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
-plural catalogues hold the ready-made ones, and `svg.preset.<kind>` registers your own.
+plural catalogues hold the ready-made ones, and `svg.registry.<kind>` registers your own.
 
 ## Patterns
 
@@ -158,13 +158,13 @@ name raises an error naming its owner, and `replace=True` replaces one on purpos
 The wrapper checks the return type, so a mistake fails where it is made.
 
 ```python
-@svg.preset.pattern
+@svg.registry.pattern
 def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
-@svg.preset.effect
+@svg.registry.effect
 def ember(element: svg.Element, *, color: str = "#f97316") -> None:
     element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
     element.filter = svg.filters.glow(3, color=color)
@@ -174,14 +174,14 @@ sheet = svg.Document(240, 140)
 wall = sheet.rect(10, 10, 220, 70, fill=svg.patterns.bricks())
 title = sheet.text("still warm", x=10, y=120, font_size=44)
 title[6:].effect("ember")
-svg.preset.pattern.unregister("bricks")
-svg.preset.effect.unregister("ember")
+svg.registry.pattern.unregister("bricks")
+svg.registry.effect.unregister("ember")
 ```
 
-Interactions (`@svg.preset.interaction`) are functions of an element too: they add hover styles and
+Interactions (`@svg.registry.interaction`) are functions of an element too: they add hover styles and
 event-started animations, and answer as `el.interact.<name>()` (see the animation guide). An effect
 receives the element (for a range, the copy holding the range's characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
-elements raises `TypeError` for the others. `svg.preset.filter.list()` lists a catalogue and `svg.preset.marker.get("arrow")` looks one up
+elements raises `TypeError` for the others. `svg.registry.filter.list()` lists a catalogue and `svg.registry.marker.get("arrow")` looks one up
 by name. The functions are documented in the [preset reference](../reference/presets.md); packages can ship presets
 through entry points (see [Extending svgwriter](extending.md)).

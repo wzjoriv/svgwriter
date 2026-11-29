@@ -49,7 +49,7 @@ class Registry(Generic[T]):
         The entry-point group plugins register into. Defaults to None, which is ``"svgwriter.<kind>"``.
     adds : str, optional
         What adds an entry, for the unknown-name message (``"svg.themes.register"``). Defaults to None,
-        which is ``"svg.preset.<kind>"``.
+        which is ``"svg.registry.<kind>"``.
 
     Examples
     --------
@@ -62,7 +62,7 @@ class Registry(Generic[T]):
                  adds: str | None = None) -> None:
         self.kind = kind
         self.group = group or ENTRY_POINT_PREFIX + kind
-        self.adds = adds or f"svg.preset.{kind}"
+        self.adds = adds or f"svg.registry.{kind}"
         self.builtins: dict[str, T] = {}
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
@@ -222,8 +222,8 @@ class Registry(Generic[T]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.preset.effect.unknown("neonn")
-        "unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"
+        >>> svg.registry.effect.unknown("neonn")
+        "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
         close = difflib.get_close_matches(name, self.list(), n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""

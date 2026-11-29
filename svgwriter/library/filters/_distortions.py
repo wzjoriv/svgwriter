@@ -24,7 +24,7 @@ from ...model.elements import (
     TurbulenceType,
 )
 from ...model.elements.core import Element
-from ..preset import filter
+from ..registry import filter
 from ._constants import (
     DISPLACE_FREQUENCY,
     DISPLACE_SCALE,

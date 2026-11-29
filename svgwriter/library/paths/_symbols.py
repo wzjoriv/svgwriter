@@ -8,7 +8,7 @@ from typing import Any
 
 from ...model.elements.shapes import Path, Polygon
 from ...model.pathdata.builder import PathBuilder
-from ..preset import shape
+from ..registry import shape
 from ._constants import (
     CALLOUT_RADIUS,
     CALLOUT_TAIL_RATIO,

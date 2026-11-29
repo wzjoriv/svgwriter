@@ -1,5 +1,5 @@
 """
-Ready-made content: composite shapes, graph diagrams, paints, filters, markers, effects, interactions, presets and fonts.
+Ready-made content: composite shapes, graph diagrams, paints, filters, markers, effects, interactions, registries and fonts.
 
 Sub-packages
 ------------
@@ -13,8 +13,8 @@ interactions
     Ready-made hover and click responses (``el.interact.button()``).
 interpolators
     How two values blend when tweening and morphing (``svg.interpolate``).
-preset
-    Presets of your own by kind (animation, shape, pattern and more).
+registry
+    Registries of your own presets by kind (animation, shape, pattern and more).
 fonts
     Fonts from drawings: glyphs, icons and kerning written as OTF, TTF, WOFF and WOFF2.
 

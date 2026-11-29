@@ -23,7 +23,7 @@ from ...model.elements import (
     TransferType,
 )
 from ...model.units.angles import Angle
-from ..preset import filter
+from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
     BRIGHTNESS_AMOUNT,

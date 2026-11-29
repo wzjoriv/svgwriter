@@ -78,7 +78,7 @@ class TestPresets:
         assert [path.name for path in written] == names
         for path in written:
             check_output(path)
-        assert "bob" not in svg.preset.animation.list()
+        assert "bob" not in svg.registry.animation.list()
 
     def test_poster_is_a4_in_millimetres(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "sheet", preset="poster")
@@ -117,7 +117,7 @@ class TestPresets:
         project = svg.Project.new(tmp_path / "typed")
         (project.root / "assets" / "fonts" / "box.ttf").write_bytes(_box_font("ProjectBoxTest"))
         project.build(["svg"])
-        assert "ProjectBoxTest" in svg.preset.font
+        assert "ProjectBoxTest" in svg.registry.font
 
     def test_rebuild_sees_edits(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "edit")

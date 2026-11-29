@@ -19,7 +19,7 @@ from ...model.elements import (
     Filter,
     StandardInput,
 )
-from ..preset import filter
+from ..registry import filter
 from ._constants import LIGHT_AMBIENT, LIGHT_HEIGHT, SPOT_CONE, SPOT_FOCUS
 from ._parts import region
 

@@ -7,7 +7,7 @@ where an effect and a filter share a name (``neon``), the effect builds on the f
 anything else to the shorter side of its bounding box. Text stays text, selectable and searchable. On a range
 of a text, the characters move onto a copy of the text placed just above it (see
 :meth:`CharacterRange.isolate <svgwriter.CharacterRange.isolate>`), so filters reach exactly those characters;
-the text must already be in a document or group. Effects registered with :data:`svgwriter.preset.effect`
+the text must already be in a document or group. Effects registered with :data:`svgwriter.registry.effect`
 answer here too.
 
 Example

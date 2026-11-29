@@ -92,8 +92,8 @@ class Motion(TransformPresets):
     (a name such as ``"ease-in-out"``, a bézier 4-tuple, ``("steps", n)`` or
     a function; see :class:`~svgwriter.Ease`). ``show`` and ``hide`` act at
     one instant, so they take only the moment. Presets added with
-    :data:`@svg.preset.animation <svgwriter.library.preset.animation>` are methods too, and so are behaviors
-    (:data:`@svg.preset.behavior <svgwriter.library.preset.behavior>`), which attach to the scene owning the element.
+    :data:`@svg.registry.animation <svgwriter.library.registry.animation>` are methods too, and so are behaviors
+    (:data:`@svg.registry.behavior <svgwriter.library.registry.behavior>`), which attach to the scene owning the element.
 
     Parameters
     ----------
@@ -207,8 +207,8 @@ class Motion(TransformPresets):
             return self._attach(name)
         close = difflib.get_close_matches(name, [*ANIMATIONS.list(), *BEHAVIORS.list()], n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-        raise UnknownNameError(f"unknown animation or behavior {name!r}{hint} (svg.preset.animation or "
-                               "svg.preset.behavior adds one)")
+        raise UnknownNameError(f"unknown animation or behavior {name!r}{hint} (svg.registry.animation or "
+                               "svg.registry.behavior adds one)")
 
     def __dir__(self) -> list[str]:
         return sorted({*super().__dir__(), *ANIMATIONS, *BEHAVIORS})
@@ -233,7 +233,7 @@ class Motion(TransformPresets):
         """Run an animation function on this element: ``function(self, *args, **kwargs)``.
 
         Typed with the function's own parameters, so editors complete and check its options. The
-        function need not be registered; :data:`@svg.preset.animation <svgwriter.library.preset.animation>` also makes it
+        function need not be registered; :data:`@svg.registry.animation <svgwriter.library.registry.animation>` also makes it
         ``element.animate.<name>``.
 
         Parameters

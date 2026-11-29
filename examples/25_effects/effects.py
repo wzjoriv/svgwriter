@@ -88,12 +88,12 @@ strokes.save("25_strokes.svg")
 strokes
 
 # %% [markdown]
-# Make your own: `@svg.preset.effect` registers a function by name, and it works like the built-in ones.
-# (`@svg.preset.pattern`, `filter`, `gradient` and `marker` do the same.)
+# Make your own: `@svg.registry.effect` registers a function by name, and it works like the built-in ones.
+# (`@svg.registry.pattern`, `filter`, `gradient` and `marker` do the same.)
 
 # %%
 
-@svg.preset.effect
+@svg.registry.effect
 def ember(element: svg.Element, *, color: str = "#f97316") -> None:
     """Glowing coals: the fire gradient without the flames."""
     element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)

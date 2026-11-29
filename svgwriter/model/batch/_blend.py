@@ -108,7 +108,7 @@ def blend(a: Batch, b: Batch, t: float) -> Batch:
 
     Compact batches of the same kind and size blend every column at once; other pairs of the same
     size, and batches with a column whose attribute has an interpolator of its own
-    (``svg.preset.interpolator(attribute=...)``), blend item by item; batches of different sizes switch at ``t = 0.5``.
+    (``svg.registry.interpolator(attribute=...)``), blend item by item; batches of different sizes switch at ``t = 0.5``.
     """
     from ...ops.interpolate import interpolate
 

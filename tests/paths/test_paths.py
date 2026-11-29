@@ -32,70 +32,70 @@ class TestPresets:
 
 class TestRegistry:
     def test_builtin_shapes(self) -> None:
-        assert {"star", "polygon", "gear", "arrow"} <= set(svg.preset.shape.list())
-        star = svg.preset.shape.get("star")(50, 50, 40, fill="gold")
+        assert {"star", "polygon", "gear", "arrow"} <= set(svg.registry.shape.list())
+        star = svg.registry.shape.get("star")(50, 50, 40, fill="gold")
         assert len(star.points) == 10
         assert star.style["fill"] == "gold" and star.classes == ["role-shape"]
         assert builder.star.__name__ == "star"
         assert builder.star.__wrapped__ is not None  # type: ignore[attr-defined]
-        assert len(svg.preset.shape.get("polygon")(0, 0, 5, sides=5).points) == 5
+        assert len(svg.registry.shape.get("polygon")(0, 0, 5, sides=5).points) == 5
         assert len(svg.Polygon.regular(0, 0, 5).points) == 6
         assert len(builder.gear(0, 0, 10, teeth=8).points) == 32
         assert builder.arrow(0, 0, 10, 0).get("fill") == "none"
         assert builder.arrow(0, 0, 10, 0).classes == ["role-arrow-line"]
 
     def test_unthemed_plugin(self) -> None:
-        @svg.preset.shape(name="test-plain", role=None)
+        @svg.registry.shape(name="test-plain", role=None)
         def plain(**kwargs: object) -> svg.Rect:
             return svg.Rect(0, 0, 1, 1, **kwargs)
 
         try:
             assert plain(fill="red").get("fill") == "red" and plain().classes == []
         finally:
-            svg.preset.shape.unregister("test-plain")
+            svg.registry.shape.unregister("test-plain")
 
     def test_plugin_registration_and_validation(self) -> None:
-        @svg.preset.shape(name="test-bad")
+        @svg.registry.shape(name="test-bad")
         def bad() -> svg.Element:
             return "nope"  # type: ignore[return-value]
 
-        @svg.preset.shape(name="test-ok")
+        @svg.registry.shape(name="test-ok")
         def ok(size: float, **kwargs: object) -> svg.Rect:
             return svg.Rect.square(size, **kwargs)
 
         try:
-            assert "test-ok" in svg.preset.shape.list() and len(svg.preset.shape.list()) >= 6
+            assert "test-ok" in svg.registry.shape.list() and len(svg.registry.shape.list()) >= 6
             assert ok(3).get("width") == 3
             with pytest.raises(TypeError):
                 bad()
             with pytest.raises(ValueError, match="already registered by .*ok; pass replace=True"):
-                svg.preset.shape(name="test-ok")(ok)
+                svg.registry.shape(name="test-ok")(ok)
             with pytest.raises(KeyError, match="unknown shape 'nothing'"):
-                svg.preset.shape.get("nothing")
+                svg.registry.shape.get("nothing")
         finally:
-            svg.preset.shape.unregister("test-ok")
-            svg.preset.shape.unregister("test-bad")
+            svg.registry.shape.unregister("test-ok")
+            svg.registry.shape.unregister("test-bad")
 
     def test_replace_builtin_and_restore(self) -> None:
-        original = svg.preset.shape.get("star")
+        original = svg.registry.shape.get("star")
         with pytest.raises(ValueError, match=r"star \(built in\)"):
-            svg.preset.shape(name="star")(svg.Rect.square)
+            svg.registry.shape(name="star")(svg.Rect.square)
 
-        @svg.preset.shape(name="star", replace=True)
+        @svg.registry.shape(name="star", replace=True)
         def square_star(cx: float, cy: float, r: float, **kwargs: object) -> svg.Rect:
             return svg.Rect(cx - r, cy - r, 2 * r, 2 * r, **kwargs)
 
         try:
-            assert svg.preset.shape.get("star")(0, 0, 1).tag == "rect"
+            assert svg.registry.shape.get("star")(0, 0, 1).tag == "rect"
         finally:
-            svg.preset.shape.unregister("star")
-        assert svg.preset.shape.get("star") is original
+            svg.registry.shape.unregister("star")
+        assert svg.registry.shape.get("star") is original
         with pytest.raises(KeyError, match="built in"):
-            svg.preset.shape.unregister("star")
+            svg.registry.shape.unregister("star")
 
     def test_unknown_kind(self) -> None:
         with pytest.raises(AttributeError, match="nope"):
-            svg.preset.nope.list()
+            svg.registry.nope.list()
 
 
 class TestDrawing:

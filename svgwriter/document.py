@@ -71,7 +71,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     See Also
     --------
     svgwriter.model.elements.Svg : The root element wrapped by a document.
-    svgwriter.library.preset.size : Add a named size.
+    svgwriter.library.registry.size : Add a named size.
 
     Notes
     -----

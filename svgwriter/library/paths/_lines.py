@@ -9,7 +9,7 @@ from typing import Any
 
 from ...model.elements.shapes import Path
 from ...model.pathdata.builder import PathBuilder
-from ..preset import shape
+from ..registry import shape
 from ._constants import (
     FULL_TURN,
     ROUNDING_EPSILON,

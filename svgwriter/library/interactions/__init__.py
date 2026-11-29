@@ -1,6 +1,6 @@
 """
 Ready-made interactions: ``el.interact.button()``, ``el.interact.highlight()``; add your own with
-``@svg.preset.interaction``.
+``@svg.registry.interaction``.
 
 Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1; still images, PDF and video
 show the resting state.

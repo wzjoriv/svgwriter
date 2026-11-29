@@ -30,7 +30,7 @@ class PageSize:
     """A canvas size: a width and a height counted in one unit.
 
     Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own
-    with :data:`svgwriter.library.preset.size`, and pass either to ``Document(size=...)``, ``Scene.size`` or a
+    with :data:`svgwriter.library.registry.size`, and pass either to ``Document(size=...)``, ``Scene.size`` or a
     project's ``size``.
 
     Parameters
@@ -43,7 +43,7 @@ class PageSize:
     See Also
     --------
     svgwriter.size : The built-in sizes by name.
-    svgwriter.library.preset.size : Register a size under a name.
+    svgwriter.library.registry.size : Register a size under a name.
 
     Examples
     --------
@@ -142,7 +142,7 @@ class _Sizes:
         for registered in SIZES:
             if _identifier(registered) == name:
                 return SIZES.get(registered)
-        raise AttributeError(f"no size {name!r}; svg.preset.size.list() lists every size")
+        raise AttributeError(f"no size {name!r}; svg.registry.size.list() lists every size")
 
     def __dir__(self) -> list[str]:
         return [_identifier(registered) for registered in SIZES]
@@ -154,7 +154,7 @@ class _Sizes:
 size = _Sizes()
 """The registered sizes as attributes, names turned into identifiers (``"slide-16:9"`` is ``size.slide_16_9``).
 
-Every attribute is a :class:`PageSize`; sizes added with :data:`svgwriter.library.preset.size` appear here too.
+Every attribute is a :class:`PageSize`; sizes added with :data:`svgwriter.library.registry.size` appear here too.
 """
 
 
@@ -164,7 +164,7 @@ def page_size(size: str | PageSize) -> tuple[Length, Length]:
     Parameters
     ----------
     size : str or PageSize
-        A :class:`PageSize`, or a name from ``svg.preset.size.list()`` (``"a4"``, ``"letter"``,
+        A :class:`PageSize`, or a name from ``svg.registry.size.list()`` (``"a4"``, ``"letter"``,
         ``"slide-16:9"``, ``"instagram-story"``, ...), optionally followed by ``-landscape`` (long side
         across) or ``-portrait`` (long side down).
 
@@ -180,7 +180,7 @@ def page_size(size: str | PageSize) -> tuple[Length, Length]:
 
     See Also
     --------
-    svgwriter.library.preset.size : Add a size.
+    svgwriter.library.registry.size : Add a size.
 
     Examples
     --------
@@ -190,7 +190,7 @@ def page_size(size: str | PageSize) -> tuple[Length, Length]:
     >>> svg.page_size("a44")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.preset.size adds one)
+    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)
     """
     if isinstance(size, PageSize):
         return size.lengths

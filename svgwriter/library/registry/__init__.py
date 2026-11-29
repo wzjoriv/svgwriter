@@ -1,8 +1,8 @@
-"""Presets of your own, by kind, each found by name.
+"""Registries of presets, one per kind, each preset found by name.
 
 Every kind is a registry: animations, behaviors, shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects and interpolators register by decorator (bare, or with ``name=`` and ``replace=``), sizes by a call
-(``svg.preset.size(name, width, height)``) and fonts by a call with files or folders (``svg.preset.font(path)``); each has ``list()``, ``get(name)`` and ``unregister(name)``. A
+(``svg.registry.size(name, width, height)``) and fonts by a call with files or folders (``svg.registry.font(path)``); each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogues
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
@@ -12,13 +12,13 @@ built-in ones. Packages add presets through the ``svgwriter.<kind>`` entry-point
 Example
 -------
 >>> import svgwriter as svg
->>> @svg.preset.animation
+>>> @svg.registry.animation
 ... def lift(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
 ...     return motion.move_by(0, -height)
 >>> _ = svg.rect(0, 0, 4, 4).animate.lift(height=2)
->>> "lift" in svg.preset.animation.list()
+>>> "lift" in svg.registry.animation.list()
 True
->>> _ = svg.preset.animation.unregister("lift")
+>>> _ = svg.registry.animation.unregister("lift")
 """
 
 from __future__ import annotations
