@@ -23,17 +23,15 @@ for x, y in ((60, 60), (90, 45), (120, 70), (250, 190), (290, 175)):
 trail
 
 # %% [markdown]
-# `svg.PathBuilder` draws a path step by step: move to the start, then curve from point to point.
+# `trail.path()` draws a path step by step: move to the start, then curve from point to point.
 
 # %%
-route = (
-    svg.PathBuilder()
+path = (
+    trail.path(fill="none", stroke="#b45309", stroke_width=4, stroke_dasharray="10 6", stroke_linecap="round")
     .move_to(30, 200)
     .curve_to(90, 220, 110, 130, 170, 140)
     .smooth_curve_to(220, 70, 300, 130)
 )
-path = trail.path(route, fill="none", stroke="#b45309", stroke_width=4, stroke_dasharray="10 6",
-                  stroke_linecap="round")
 trail
 
 # %% [markdown]
@@ -67,9 +65,8 @@ pie = svg.Document(360, 240)
 pie.rect(0, 0, 360, 240, rx=16, fill="white")
 start = 0.0
 for share, color in SHARES.values():
-    slice_ = svg.PathBuilder().move_to(CX, CY).line_to(*rim(start))
-    slice_.arc_to(R, R, 0, share > 0.5, True, *rim(start + share)).close()
-    pie.path(slice_, fill=color, stroke="white", stroke_width=3)
+    slice_ = pie.path(fill=color, stroke="white", stroke_width=3).move_to(CX, CY).line_to(*rim(start))
+    slice_.arc_to(R, R, *rim(start + share), large=share > 0.5).close()
     start += share
 pie
 

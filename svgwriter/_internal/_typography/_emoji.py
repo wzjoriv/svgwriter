@@ -219,8 +219,8 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
     []
     """
     from ...model.color.color import Color
-    from ...model.pathdata import PathBuilder
     from .._flat._flatten import Item
+    from .._pathbuilder import PathBuilder
 
     items: list[Item] = []
     step = EMOJI_CELL_LEVELS - 1

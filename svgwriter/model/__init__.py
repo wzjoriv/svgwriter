@@ -13,7 +13,7 @@ color
 elements
     One class per SVG 1.1 element.
 pathdata
-    Path data: commands, parsing, serialization, arc math, ``PathBuilder``.
+    Path data: commands, parsing, serialization, arc math.
 transform
     Affine matrices and transform lists.
 layout

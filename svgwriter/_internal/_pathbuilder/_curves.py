@@ -6,19 +6,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._registry import chainable
-from ..._internal._typing import Self
-from .commands import ArcTo, CurveTo, QuadTo, SmoothCurveTo, SmoothQuadTo
+from .._registry import chainable
+from .._typing import Self
 
-if TYPE_CHECKING:
-    from .commands import PathCommand
+if TYPE_CHECKING:  # bound at first use by the package's ``_bind``
+    from ...model.pathdata.commands import ArcTo, CurveTo, PathCommand, QuadTo, SmoothCurveTo, SmoothQuadTo
 
 
 __all__ = ["CurveCommands"]
 
 
 class CurveCommands:
-    """Bezier and arc segments of :class:`~svgwriter.model.pathdata.PathBuilder`."""
+    """Bezier and arc segments of :class:`PathBuilder`."""
 
     __slots__ = ()
 
@@ -55,7 +54,7 @@ class CurveCommands:
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).curve_to(1, 1, 2, 1, 3, 0))
         'M0 0 C1 1 2 1 3 0'
         """
@@ -88,7 +87,7 @@ class CurveCommands:
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).curve_to(1, 1, 2, 1, 3, 0).smooth_curve_to(5, -1, 6, 0))
         'M0 0 C1 1 2 1 3 0 S5 -1 6 0'
         """
@@ -121,7 +120,7 @@ class CurveCommands:
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).quad_to(5, 5, 10, 0))
         'M0 0 Q5 5 10 0'
         """
@@ -152,7 +151,7 @@ class CurveCommands:
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).quad_to(5, 5, 10, 0).smooth_quad_to(20, 0))
         'M0 0 Q5 5 10 0 T20 0'
         """
@@ -202,7 +201,7 @@ class CurveCommands:
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).arc_to(5, 5, 0, False, True, 10, 0))
         'M0 0 A5 5 0 0 1 10 0'
         """

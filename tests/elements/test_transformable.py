@@ -267,7 +267,7 @@ class TestArithmetic:
 
     def test_element_operands_keep_their_meaning(self) -> None:
         a, b = svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10)
-        assert isinstance(a + b, svg.Group)
+        assert isinstance(a + b, svg.Path) and isinstance(a + svg.Text("t"), svg.Group)
         assert (a - b).bbox_exact() == (0, 0, 5, 10)
 
     def test_path_in_place_offsets(self) -> None:
@@ -275,8 +275,8 @@ class TestArithmetic:
         p -= (1, 1)
         p += (0, 3)
         assert str(p.d) == "M0 0 L10 0" and close(p.position, (4, 2))
-        p += svg.Path("M0 5 H1")
-        assert str(p.d) == "M0 0 L10 0 M0 5 H1"
+        p += svg.Path("M0 5 H1")  # joined as drawn, so mapped into p's own coordinates
+        assert str(p.d) == "M0 0 L10 0 M1 3 L2 3"
 
     def test_group_plus_equals(self) -> None:
         g = svg.Group()

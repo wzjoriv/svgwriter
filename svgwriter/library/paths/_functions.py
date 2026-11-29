@@ -4,15 +4,30 @@ Small conveniences: themed presets of the basic shapes.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._broadcast import broadcast_shape
 from ..._internal._roles import with_role
-from ...model.elements.shapes import Circle, Line, Rect
+from ...model.elements.shapes import Circle, Line, Path, Rect
 from ._constants import DASH_PATTERN, DOT_RADIUS, FALLBACK_INK
+
+if TYPE_CHECKING:
+    from ...types import NumbersLike
 
 __all__ = ["dashed_line", "dot", "outline"]
 
 
+@overload
+def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> Rect: ...
+@overload
+def outline(
+    x: NumbersLike,
+    y: NumbersLike,
+    width: NumbersLike,
+    height: NumbersLike,
+    **kwargs: Any,
+) -> Path: ...
+@broadcast_shape
 def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> Rect:
     """An unfilled rectangle with the theme role ``"outline"``.
 
@@ -30,6 +45,11 @@ def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> R
     Rect
         The rectangle; unfilled and black-stroked when written without a document theme.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.outline([0, 20], 0, 10, 10)``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import outline
@@ -39,6 +59,17 @@ def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> R
     return with_role(Rect(x, y, width, height, **kwargs), "outline", kwargs, {"fill": "none", "stroke": FALLBACK_INK})
 
 
+@overload
+def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Line: ...
+@overload
+def dashed_line(
+    x1: NumbersLike,
+    y1: NumbersLike,
+    x2: NumbersLike,
+    y2: NumbersLike,
+    **kwargs: Any,
+) -> Path: ...
+@broadcast_shape
 def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Line:
     """A dashed line with the theme role ``"line"``.
 
@@ -54,6 +85,11 @@ def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Li
     Line
         The line, dashed ``4 2``; black when written without a document theme.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dashed_line(0, [0, 5, 10], 100, [0, 5, 10])``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import dashed_line
@@ -67,6 +103,11 @@ def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Li
     return line
 
 
+@overload
+def dot(cx: float, cy: float, r: float = ..., **kwargs: Any) -> Circle: ...
+@overload
+def dot(cx: NumbersLike, cy: NumbersLike, r: NumbersLike = ..., **kwargs: Any) -> Path: ...
+@broadcast_shape
 def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     """A small filled circle with the theme role ``"dot"``.
 
@@ -83,6 +124,11 @@ def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     -------
     Circle
         The circle.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dot([0, 10, 20], 0)``.
 
     Examples
     --------
