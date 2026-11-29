@@ -432,7 +432,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.interpolators import matrix</span>
-<span class="sd">    &gt;&gt;&gt; abs(matrix(svg.Matrix.rotate(350), svg.Matrix.rotate(10), 0.5).decompose()[2]) &lt; 1e-9</span>
+<span class="sd">    &gt;&gt;&gt; abs(matrix(svg.Matrix.rotate(350), svg.Matrix.rotate(10), 0.5).decompose().angle) &lt; 1e-9</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ay</span><span class="p">,</span> <span class="n">ar</span><span class="p">,</span> <span class="n">ak</span><span class="p">,</span> <span class="n">asx</span><span class="p">,</span> <span class="n">asy</span><span class="p">),</span> <span class="p">(</span><span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">br</span><span class="p">,</span> <span class="n">bk</span><span class="p">,</span> <span class="n">bsx</span><span class="p">,</span> <span class="n">bsy</span><span class="p">)</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">decompose</span><span class="p">(),</span> <span class="n">b</span><span class="o">.</span><span class="n">decompose</span><span class="p">()</span>

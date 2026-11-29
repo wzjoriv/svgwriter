@@ -320,7 +320,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANCHOR_SHIFT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span>
@@ -331,12 +331,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">layout_glyphs</span>
 
-<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"Anchor"</span><span class="p">,</span> <span class="s2">"FontWeight"</span><span class="p">,</span> <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_to_path"</span><span class="p">,</span>
-    <span class="s2">"text_width"</span><span class="p">,</span>
+    <span class="s2">"Anchor"</span><span class="p">,</span> <span class="s2">"FontWeight"</span><span class="p">,</span> <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_width"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">Anchor</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
@@ -448,9 +444,9 @@
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.text_outline">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">text_outline</span><span class="p">(</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
     <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_FAMILY</span><span class="p">,</span>
     <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
     <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
     <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
     <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor</span> <span class="o">=</span> <span class="s2">"start"</span><span class="p">,</span>
@@ -486,13 +482,16 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    text_to_path : The same outline wrapped in a ``&lt;path&gt;`` element.</span>
+<span class="sd">    svgwriter.Text.to_path : A text element as a ``&lt;path&gt;``; ``svg.Path(text_outline(...))`` wraps this data.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.ops import text_outline</span>
 <span class="sd">    &gt;&gt;&gt; len(text_outline("Hi", size=24)) &gt; 0</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; svg.Path(text_outline("Hi", size=24), fill="navy").tag</span>
+<span class="sd">    'path'</span>
 <span class="sd">    """</span>
     <span class="n">boxes</span> <span class="o">=</span> <span class="n">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">boxes</span><span class="p">:</span>
@@ -501,64 +500,6 @@
     <span class="n">shift</span> <span class="o">=</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">ANCHOR_SHIFT</span><span class="p">[</span><span class="n">anchor</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">placed</span><span class="p">()</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">),</span> <span class="n">PathData</span><span class="p">())</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">shift</span><span class="p">)</span></div>
 
-
-
-<div class="viewcode-block" id="text_to_path">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.text_to_path">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">text_to_path</span><span class="p">(</span>
-    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_FAMILY</span><span class="p">,</span>
-    <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor</span> <span class="o">=</span> <span class="s2">"start"</span><span class="p">,</span>
-    <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">,</span>
-    <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A ``&lt;path&gt;`` tracing the glyphs of *text*.</span>
-
-<span class="sd">    Useful when the drawing must not depend on fonts being installed where it is viewed.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    text : str</span>
-<span class="sd">        The characters to outline.</span>
-<span class="sd">    font_family : str, optional</span>
-<span class="sd">        Family name or comma-separated fallback list. Defaults to "sans-serif".</span>
-<span class="sd">    size : float, optional</span>
-<span class="sd">        Font size in user units. Defaults to 16.0.</span>
-<span class="sd">    x, y : float, optional</span>
-<span class="sd">        Baseline position of the anchor point. Defaults to 0.0.</span>
-<span class="sd">    anchor : {"start", "middle", "end"}, optional</span>
-<span class="sd">        Horizontal alignment, as ``text-anchor``. Defaults to "start".</span>
-<span class="sd">    weight : int or {"normal", "bold"}, optional</span>
-<span class="sd">        Font weight. Defaults to "normal".</span>
-<span class="sd">    italic : bool, optional</span>
-<span class="sd">        Use the italic style. Defaults to False.</span>
-<span class="sd">    **kwargs</span>
-<span class="sd">        Attributes for the :class:`~svgwriter.Path`.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    Path</span>
-<span class="sd">        The ``&lt;path&gt;`` element.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    text_outline : The outline as bare path data.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import text_to_path</span>
-<span class="sd">    &gt;&gt;&gt; text_to_path("Hi", size=24, fill="navy").tag</span>
-<span class="sd">    'path'</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-    <span class="n">data</span> <span class="o">=</span> <span class="n">text_outline</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">anchor</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="o">=</span><span class="n">italic</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 </pre></div>
         </article>

@@ -319,7 +319,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">Keyword</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._behavior</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -329,6 +329,9 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">Child</span><span class="p">,</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">FilterOperators</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FilterInput"</span><span class="p">,</span> <span class="s2">"FilterPrimitive"</span><span class="p">,</span> <span class="s2">"SingleInput"</span><span class="p">,</span> <span class="s2">"StandardInput"</span><span class="p">,</span> <span class="s2">"TwoInputs"</span><span class="p">,</span> <span class="s2">"remember_source"</span><span class="p">,</span> <span class="s2">"resolve_input"</span><span class="p">]</span>
 
@@ -470,8 +473,21 @@
         <span class="k">return</span> <span class="n">found</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">FilterPrimitive</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilterPrimitive</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""``a &gt;&gt; b``: *b* reads *a* (its ``in``, or the next free merge layer) and is returned for chaining."""</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">FilterPrimitive</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilterPrimitive</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Filter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">FilterPrimitive</span> <span class="o">|</span> <span class="n">Filter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilterPrimitive</span> <span class="o">|</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``a &gt;&gt; b``: *b* reads *a* (its ``in``, or the next free merge layer) and is returned for chaining.</span>
+
+<span class="sd">        ``a &gt;&gt; f`` with a :class:`Filter` *f* is a new filter running *a*'s graph, then *f* on its result.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Filter</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span>
+
+            <span class="k">return</span> <span class="n">chain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">FilterPrimitive</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="n">other</span><span class="o">.</span><span class="n">_feed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>

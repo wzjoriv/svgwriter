@@ -498,7 +498,8 @@ properties; it is written as a CSS <code class="docutils literal notranslate"><s
 </svg>
 </div></figure>
 <p>Interactions bundle these under a name: <code class="docutils literal notranslate"><span class="pre">el.interact.button()</span></code> dims an element under the pointer and
-flashes it when pressed, and <code class="docutils literal notranslate"><span class="pre">el.interact.highlight(color=...)</span></code> outlines it on hover. Register your own
+flashes it when pressed, and <code class="docutils literal notranslate"><span class="pre">el.interact.highlight(color=...)</span></code> outlines it on hover (<code class="docutils literal notranslate"><span class="pre">el.interact(&quot;button&quot;)</span></code>
+takes the name as data). Register your own
 with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interaction</span></code>; <code class="docutils literal notranslate"><span class="pre">on()</span></code> also accepts any SVG 1.1 event name (<code class="docutils literal notranslate"><span class="pre">&quot;mousemove&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;activate&quot;</span></code>, …):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interaction</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nudge</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -565,6 +566,8 @@ the function that owns it, built-in presets included; <code class="docutils lite
 replacement can still call the original as <code class="docutils literal notranslate"><span class="pre">svg.Motion.spin(motion,</span> <span class="pre">...)</span></code>), and unregistering the
 replacement brings the built-in back. <code class="docutils literal notranslate"><span class="pre">svg.preset.animation.list()</span></code> lists the built-in presets and
 yours, and an unknown name in <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code> raises <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> suggesting the closest ones.
+<code class="docutils literal notranslate"><span class="pre">el.animate(&quot;spin&quot;,</span> <span class="pre">2)</span></code> runs a preset whose name is data; <code class="docutils literal notranslate"><span class="pre">el.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">el.path_effect</span></code> and <code class="docutils literal notranslate"><span class="pre">el.interact</span></code>
+answer both forms the same way.
 <code class="docutils literal notranslate"><span class="pre">Motion.apply</span></code> also runs functions that are not registered at all.</p>
 <p>In a <a class="reference internal" href="projects.html"><span class="std std-doc">project</span></a>, presets live in the <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder and are registered when it is
 imported.</p>

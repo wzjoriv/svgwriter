@@ -381,7 +381,7 @@
 <span class="sd">    ...         self.bell = doc.rect(10, 10, 20, 20).animate.wiggle(angle=10, period=1).element</span>
 <span class="sd">    &gt;&gt;&gt; scene = Bell()</span>
 <span class="sd">    &gt;&gt;&gt; wiggle(scene.bell, 0.25, angle=10, period=1)</span>
-<span class="sd">    &gt;&gt;&gt; round(scene.bell.matrix.decompose()[2], 6)</span>
+<span class="sd">    &gt;&gt;&gt; round(scene.bell.matrix.decompose().angle, 6)</span>
 <span class="sd">    10.0</span>
 <span class="sd">    """</span>
     <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>

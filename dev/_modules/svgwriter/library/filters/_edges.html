@@ -356,7 +356,7 @@
 <div class="viewcode-block" id="outline">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.outline">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">OUTLINE_WIDTH</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">OUTLINE_WIDTH</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
             <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">INK_ROLE</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A solid ring *width* units wide around the shape, grown from its alpha; text stays text.</span>
 
@@ -382,7 +382,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.outline(3, "white").children[0].get("operator")</span>
+<span class="sd">    &gt;&gt;&gt; svg.filters.outline(3, color="white").children[0].get("operator")</span>
 <span class="sd">    &lt;MorphologyOperator.DILATE: 'dilate'&gt;</span>
 <span class="sd">    """</span>
     <span class="n">grown</span> <span class="o">=</span> <span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">DILATE</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>

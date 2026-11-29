@@ -411,6 +411,8 @@
         <li><a href="reference/ops.html#svgwriter.ops.Corner.angle">angle (Corner attribute)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.angle">(Decomposition attribute)</a>
+</li>
           <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.Guide.angle">(Guide attribute)</a>
 </li>
           <li><a href="reference/units.html#svgwriter.model.units.Quantity.angle">(Quantity attribute)</a>, <a href="reference/units.html#svgwriter.model.units.quantities.Quantity.angle">[1]</a>
@@ -552,8 +554,6 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.as_transform">as_transform() (in module svgwriter.model.transform)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.as_tuple">as_tuple() (Matrix method)</a>
-</li>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.ascent">ascent (FaceMetrics attribute)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.ViewBox.aspect_ratio">aspect_ratio (ViewBox property)</a>
@@ -564,6 +564,8 @@
           <li><a href="reference/ops.html#svgwriter.ops.Face.at">(Face method)</a>
 </li>
           <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.at">(FaceMetrics method)</a>
+</li>
+          <li><a href="reference/ops.html#svgwriter.ops.at">(in module svgwriter.ops)</a>
 </li>
           <li><a href="reference/video.html#svgwriter.motion.video.Scene.at">(Scene method)</a>
 </li>
@@ -1254,6 +1256,8 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.decompose">decompose() (Matrix method)</a>
 </li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition">Decomposition (class in svgwriter.model.transform)</a>
+</li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Attr.default">default (Attr attribute)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.PreserveAspectRatio.defer">defer (PreserveAspectRatio attribute)</a>
@@ -1396,7 +1400,7 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.EdgeMode">EdgeMode (class in svgwriter.model.elements.filters)</a>
 </li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.effect">effect() (CharacterSelection method)</a>
+        <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.effect">effect (CharacterSelection property)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.preset.EffectPresets">EffectPresets (class in svgwriter.library.preset)</a>
 </li>
@@ -2611,10 +2615,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Restart.NEVER">NEVER (Restart attribute)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/project.html#svgwriter.Project.new">new() (Project class method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.new_layer">new_layer() (in module svgwriter.formats.inkscape)</a>
 </li>
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.newline">newline (SerializeOptions attribute)</a>
@@ -2640,6 +2644,10 @@
 </li>
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.NORMAL">NORMAL (BlendMode attribute)</a>
+</li>
+        <li><a href="reference/ops.html#svgwriter.ops.normal_at">normal_at() (in module svgwriter.ops)</a>
+</li>
+        <li><a href="reference/ops.html#svgwriter.ops.normal_at_length">normal_at_length() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.PathData.normalized">normalized() (PathData method)</a>
 </li>
@@ -3205,9 +3213,9 @@
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.CenterArc.rotation">(CenterArc attribute)</a>
 </li>
         </ul></li>
-        <li><a href="reference/paths.html#svgwriter.library.paths.Star.rounded">rounded (Star property)</a>
+        <li><a href="reference/ops.html#svgwriter.ops.round_corners">round_corners() (in module svgwriter.ops)</a>
 </li>
-        <li><a href="reference/ops.html#svgwriter.ops.rounded">rounded() (in module svgwriter.ops)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Star.rounded">rounded (Star property)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Grid.rows">rows (Grid property)</a>
 </li>
@@ -3393,14 +3401,14 @@
         </ul></li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Star.sides">sides (Star property)</a>
 </li>
-        <li><a href="reference/ops.html#svgwriter.ops.simplified">simplified() (in module svgwriter.ops)</a>
+        <li><a href="reference/ops.html#svgwriter.ops.simplify">simplify() (in module svgwriter.ops)</a>
 
         <ul>
-          <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.simplified">(Transform method)</a>
+          <li><a href="reference/units.html#svgwriter.model.units.Quantity.simplify">(Quantity method)</a>, <a href="reference/units.html#svgwriter.model.units.quantities.Quantity.simplify">[1]</a>
+</li>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.simplify">(Transform method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/units.html#svgwriter.model.units.Quantity.simplify">simplify() (Quantity method)</a>, <a href="reference/units.html#svgwriter.model.units.quantities.Quantity.simplify">[1]</a>
-</li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.sin">sin() (Angle method)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.sin">[1]</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.SingleInput">SingleInput (class in svgwriter.model.elements.filters)</a>
@@ -3422,6 +3430,8 @@
         <li><a href="reference/paths.html#svgwriter.library.paths.Star.skew">skew (Star property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.skew">skew() (Transformable method)</a>
+</li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.skew_x">skew_x (Decomposition attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.TransformType.SKEW_X">SKEW_X (TransformType attribute)</a>
 </li>
@@ -3547,10 +3557,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.stroke">stroke (CharacterSelection attribute)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.stroke_opacity">stroke_opacity (CharacterSelection attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.StandardInput.STROKE_PAINT">STROKE_PAINT (StandardInput attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.stroke_width">stroke_width (CharacterSelection attribute)</a>
@@ -3935,10 +3945,18 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.Switch">Switch (class in svgwriter.model.elements.structure)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Scale.sx">sx (Scale attribute)</a>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.sx">sx (Decomposition attribute)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Scale.sx">(Scale attribute)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Scale.sy">sy (Scale attribute)</a>
+        </ul></li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.sy">sy (Decomposition attribute)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Scale.sy">(Scale attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.Symbol">Symbol (class in svgwriter.model.elements.structure)</a>
 </li>
     </ul></td>
@@ -4113,6 +4131,8 @@
         </ul></li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.tan">tan() (Angle method)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.tan">[1]</a>
 </li>
+        <li><a href="reference/ops.html#svgwriter.ops.tangent_at">tangent_at() (in module svgwriter.ops)</a>
+</li>
         <li><a href="reference/ops.html#svgwriter.ops.tangent_at_length">tangent_at_length() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.target">target (IRI attribute)</a>
@@ -4158,8 +4178,6 @@
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.text_decoration">text_decoration (CharacterSelection attribute)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.text_outline">text_outline() (in module svgwriter.ops)</a>
-</li>
-        <li><a href="reference/ops.html#svgwriter.ops.text_to_path">text_to_path() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.text_width">text_width() (in module svgwriter.ops)</a>
 </li>
@@ -4269,6 +4287,8 @@
           <li><a href="reference/io.html#svgwriter.formats.io.Writer.to_string">(Writer method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.to_tuple">to_tuple() (Matrix method)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.Length.to_user_units">to_user_units() (Length method)</a>, <a href="reference/units.html#svgwriter.model.units.lengths.Length.to_user_units">[1]</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.RGBAArray.tobytes">tobytes() (RGBAArray method)</a>
@@ -4355,10 +4375,18 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.TwoInputs">TwoInputs (class in svgwriter.model.elements.filters)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.tx">tx (Translate attribute)</a>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.tx">tx (Decomposition attribute)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.tx">(Translate attribute)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.ty">ty (Translate attribute)</a>
+        </ul></li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition.ty">ty (Decomposition attribute)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.ty">(Translate attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.Typeface">Typeface (class in svgwriter.ops)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.Face.typeface">typeface (Face attribute)</a>

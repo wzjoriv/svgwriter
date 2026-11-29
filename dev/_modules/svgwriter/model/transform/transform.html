@@ -449,9 +449,9 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">()</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Transform.simplified">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.simplified">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">simplified</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
+<div class="viewcode-block" id="Transform.simplify">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.simplify">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simplify</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return an equivalent single ``matrix(...)`` transform.</span>
 
 <span class="sd">        Returns</span>
@@ -462,7 +462,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Transform</span>
-<span class="sd">        &gt;&gt;&gt; str(Transform().translate(10, 0).scale(2).simplified())</span>
+<span class="sd">        &gt;&gt;&gt; str(Transform().translate(10, 0).scale(2).simplify())</span>
 <span class="sd">        'matrix(2 0 0 2 10 0)'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Transform</span><span class="p">([</span><span class="n">MatrixOp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">())])</span></div>

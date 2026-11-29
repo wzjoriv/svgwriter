@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="60" viewBox="0 0 240 60" version="1.1">
   <defs>
-    <filter id="s55f06e-filter1" x="0" y="0" width="1" height="1">
+    <filter id="s573970-filter1" x="0" y="0" width="1" height="1">
       <feImage xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none"/>
     </filter>
-    <filter id="s55f06e-filter2" x="0%" y="0%" width="100%" height="100%">
-      <feImage id="s55f06e-feImage1" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="feImage1-out"/>
+    <filter id="s573970-filter2" x="0%" y="0%" width="100%" height="100%">
+      <feImage id="s573970-feImage1" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="feImage1-out"/>
       <feMerge>
         <feMergeNode in="feImage1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="s55f06e-filter3">
-      <feImage id="s55f06e-feImage2" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="feImage2-out"/>
-      <feImage id="s55f06e-feImage3" xlink:href="#s55f06e-circle1" result="feImage3-out"/>
-      <feMerge id="s55f06e-feMerge1" result="feMerge1-out">
+    <filter id="s573970-filter3" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feImage id="s573970-feImage2" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAACNJREFUOI1jZGD4/1+QgYGBXMzCwPCegRIwasCoAaMGDBYDAMhVETwmUywKAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="feImage2-out"/>
+      <feImage id="s573970-feImage3" xlink:href="#s573970-circle1" result="feImage3-out"/>
+      <feMerge id="s573970-feMerge1" result="feMerge1-out">
         <feMergeNode in="feImage2-out"/>
         <feMergeNode in="feImage3-out"/>
       </feMerge>
       <feGaussianBlur stdDeviation="1" in="feMerge1-out"/>
     </filter>
-    <circle id="s55f06e-circle1" cx="200" cy="30" r="12" fill="white"/>
+    <circle id="s573970-circle1" cx="200" cy="30" r="12" fill="white"/>
   </defs>
-  <rect x="10" y="10" width="60" height="40" fill="gold" filter="url(#s55f06e-filter1)"/>
-  <circle cx="120" cy="30" r="18" fill="gold" filter="url(#s55f06e-filter2)"/>
-  <rect x="170" y="10" width="60" height="40" fill="gold" filter="url(#s55f06e-filter3)"/>
+  <rect x="10" y="10" width="60" height="40" fill="gold" filter="url(#s573970-filter1)"/>
+  <circle cx="120" cy="30" r="18" fill="gold" filter="url(#s573970-filter2)"/>
+  <rect x="170" y="10" width="60" height="40" fill="gold" filter="url(#s573970-filter3)"/>
 </svg>

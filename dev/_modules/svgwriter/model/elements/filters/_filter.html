@@ -619,15 +619,18 @@
                    <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Filter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Filter</span> <span class="o">|</span> <span class="n">FilterPrimitive</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``f1 &gt;&gt; f2``: one filter applying *f1*, then *f2* to its result.</span>
 
 <span class="sd">        SVG 1.1 allows a single ``filter`` per element, so this is how effects</span>
 <span class="sd">        stack: copies of *f2*'s primitives read *f1*'s output wherever they</span>
-<span class="sd">        read ``SourceGraphic`` (explicitly or as the first primitive). Ids and</span>
-<span class="sd">        result names that clash (``f &gt;&gt; f``) are renamed in the copy of *f2*.</span>
+<span class="sd">        read ``SourceGraphic`` (explicitly or as the first primitive), and its</span>
+<span class="sd">        alpha wherever they read ``SourceAlpha``. Ids and result names that</span>
+<span class="sd">        clash (``f &gt;&gt; f``) are renamed in the copy of *f2*. The region covers</span>
+<span class="sd">        both filters' regions; other filter attributes come from *f1*, then</span>
+<span class="sd">        *f2*. *f2* may be a primitive, standing for the filter of its graph.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Filter</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="p">(</span><span class="n">Filter</span><span class="p">,</span> <span class="n">FilterPrimitive</span><span class="p">)):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="k">return</span> <span class="n">chain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
 
