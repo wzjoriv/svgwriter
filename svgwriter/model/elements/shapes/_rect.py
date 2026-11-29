@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ...._internal._pathbuilder import PathBuilder
 from ...attributes.descriptors import LengthAttr
-from ...pathdata.builder import PathBuilder
 from ...pathdata.data import BBox, PathData
 from ._base import Shape, require_sizes, user_units
 from ._rectbuild import RectConstructors

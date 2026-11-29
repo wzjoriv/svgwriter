@@ -62,10 +62,10 @@ class TestAliases:
         assert [c.tag for c in group] == ["circle", "rect", "linearGradient"]
         assert svg.path is svg.Path and svg.svg is svg.Svg and svg.a is svg.A
 
-    def test_subpackage_still_importable_under_alias_name(self) -> None:
-        from svgwriter.model.pathdata import PathBuilder
+    def test_path_builder_is_not_public(self) -> None:
+        import svgwriter.model.pathdata as pathdata
 
-        assert PathBuilder().move_to(0, 0).build()
+        assert not hasattr(svg, "PathBuilder") and "PathBuilder" not in pathdata.__all__
 
 
 class TestDocumentShortcuts:
