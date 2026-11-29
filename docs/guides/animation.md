@@ -277,9 +277,13 @@ def whole_widths(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t)
 
 
-print(svg.interpolate(Weight(400), Weight(700), 0.5))
-thin, thick = svg.line(0, 0, 50, 0, stroke_width=1), svg.line(0, 0, 50, 0, stroke_width=6)
-print(svg.interpolate(thin, thick, 0.3).get("stroke-width"))
+print(svg.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
+
+thin = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=1)
+thick = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=12)
+steps = svg.Document(260, 80)                            # widths 1 to 12 in whole steps
+for i in range(9):
+    steps.add(svg.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
 svg.preset.interpolator.unregister("weight")
 svg.preset.interpolator.unregister("whole_widths")
 ```

@@ -592,7 +592,9 @@ class FontPresets(Registry["Typeface"]):
     file unless *name* is given; the call returns the family names. A registered family wins over an
     installed one of the same name, and text picks among its faces with CSS font matching. Packages add
     fonts through the ``svgwriter.font`` entry-point group, whose object is a source, a list of sources or
-    a function returning them, registered under the entry point's name. Every
+    a function returning them, registered under the entry point's name. Register all of a family's files in
+    one call, ``svg.preset.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family
+    already registered raises unless ``replace=True``. Every
     :class:`~svgwriter.Typeface` made from files registers itself here.
 
     Examples
@@ -631,7 +633,8 @@ class FontPresets(Registry["Typeface"]):
         Raises
         ------
         ValueError
-            If a name is taken and *replace* is False, or a source is not a font.
+            If a family name is taken and *replace* is False (register a family's files together in one
+            call), or a source is not a font.
         """
         from ..ops.typeface import font_families
 
@@ -639,7 +642,9 @@ class FontPresets(Registry["Typeface"]):
         if not replace:
             for typeface in families:
                 if self.find(typeface.name, plugins=False) is not None:
-                    self.add(typeface.name, typeface)
+                    raise ValueError(
+                        f"font family {typeface.name!r} is already registered; register all of a family's files in "
+                        f"one call, e.g. svg.preset.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True")
         for typeface in families:
             self.add(typeface.name, typeface, replace=True)
         return [typeface.name for typeface in families]

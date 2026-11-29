@@ -76,7 +76,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     ``doc += element`` (or a list) adds at the insertion point. Elements
     used as references (``fill=gradient``, ``clip_path=clip``) go into
     ``<defs>`` automatically; ``doc.define(x)`` or ``doc.defs += x`` does it
-    explicitly.
+    explicitly. A definition used by several documents is shared: each writes
+    its current state under its own ids. A drawn element lives in one document;
+    add a ``clone()`` to another.
 
     Examples
     --------

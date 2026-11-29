@@ -9,6 +9,7 @@ from contextlib import contextmanager
 
 from .._internal._hover import hover_sheet
 from ..model.attributes.rules import set_class_rules
+from ..model.elements.core import refresh_shared
 from ..model.layout import settle
 from ..model.theme.sheet import applied, role_rules
 from ..model.theme.theme import Theme
@@ -40,6 +41,7 @@ class Theming:
 
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
+        refresh_shared(self.root)
         with applied(self._theme, self.root), hover_sheet(self.root):
             settle(self.root)
             with self._sized():

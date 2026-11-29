@@ -11,6 +11,7 @@ __all__ = [
     "FFmpegError",
     "FFmpegNotFoundError",
     "OfficeExtraError",
+    "OtherDocumentError",
     "PathSyntaxError",
     "ProjectError",
     "SVGParseError",
@@ -186,6 +187,27 @@ class ThemeError(ValueError):
     ... except svg.errors.ThemeError as error:
     ...     print(error)
     palette.a: unknown reference {palette.b}
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class OtherDocumentError(ValueError):
+    """An element added to one document while it already lives in another; add a clone instead.
+
+    Definitions (gradients, filters, markers, ...) are shared between documents by reference, but a
+    drawn element lives in one place.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> first, second = svg.Document(10, 10), svg.Document(10, 10)
+    >>> dot = first.circle(5, 5, 2)
+    >>> try:
+    ...     second.add(dot)
+    ... except svg.errors.OtherDocumentError as error:
+    ...     print(error)
+    <circle> is already in another document; add circle.clone() for a copy, or remove it from the other document first
     """
 
     __module__ = "svgwriter.errors"

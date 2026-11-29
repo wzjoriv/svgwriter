@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from .._internal._tree import attach_cursor
-from ..model.elements.core import Element
+from ..model.elements.core import Element, foreign_definition, share_definition
 from ..model.elements.structure import Desc, Title
 from .ingest import SupportsSVG, to_element
 
@@ -70,7 +70,9 @@ class Building:
 
     def _define(self, element: E) -> E:
         element.ensure_id()
-        if element.parent is not self.defs:
+        if foreign_definition(element, self.root):
+            share_definition(element, self.root)
+        elif element.parent is not self.defs:
             self.defs.append(element)
         attach_cursor(element, self._stack)
         return element

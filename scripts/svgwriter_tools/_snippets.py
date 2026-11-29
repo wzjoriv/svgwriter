@@ -27,6 +27,9 @@ CANVAS_PAD = 0.08
 """Margin around a shared frame, as a share of its larger side."""
 MAX_PICTURES = 4
 """Most pictures shown under one block (the last ones it draws)."""
+INTERACTIVE = re.compile(
+    r":hover|:active|:focus|<a[\s>]|begin=\"[^\"]*(?:click|dblclick|mouse\w+|focus\w*|activate)")
+"""What marks a picture as responding to the pointer: a pseudo-class rule, a link, or event-based timing."""
 SAMPLE = ROOT / "tests" / "export" / "data" / "sample.excalidraw"
 
 def pages() -> list[Path]:
@@ -172,6 +175,26 @@ def render_blocks(blocks: list[str], label: str) -> dict[int, list[str]]:
             if kept:
                 shown[index] = _on_one_canvas(kept[-MAX_PICTURES:])
     return shown
+
+
+def is_interactive(svg: str) -> bool:
+    """Whether *svg* reacts to the pointer (hover rules, click-started animation, links).
+
+    Browsers draw an ``<img>`` SVG as a still picture without pointer events, so these pictures have to be
+    embedded in the page instead; see ``inline_markup``.
+    """
+    return INTERACTIVE.search(svg) is not None
+
+
+def inline_markup(svg: str, label: str) -> str:
+    """*svg* ready to sit in an HTML page: a picture role and *label* for assistive tools.
+
+    Ids and theme role classes already carry a prefix unique to the drawing (the notebook output the
+    pictures come from sees to it), so several inline pictures on one page do not restyle each other.
+    """
+    from html import escape
+
+    return re.sub(r"<svg", f'<svg role="img" aria-label="{escape(label, quote=True)}"', svg, count=1)
 
 
 def image_name(page: Path, index: int, number: int = 0) -> str:

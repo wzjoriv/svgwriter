@@ -363,6 +363,13 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 duplicate.children.append(copied)
             else:
                 duplicate.children.append(child)
+        if self.tag == "svg":
+            duplicate.__dict__["_clone_source"] = self
+        shared = self.__dict__.get("_foreign_definitions")
+        if shared:
+            placed = {id(old): new for old, new in zip(self.iter(), duplicate.iter(), strict=True)}
+            duplicate.__dict__["_foreign_definitions"] = {
+                key: (source, placed.get(id(copy), copy)) for key, (source, copy) in shared.items()}
         return duplicate
 
     copy = clone
