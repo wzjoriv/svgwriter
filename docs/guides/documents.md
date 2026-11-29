@@ -104,6 +104,14 @@ print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.
 sketch.fit(padding=10)
 ```
 
+`content_bbox()` is the painted bounds: strokes, markers and effects included, as the canvas needs.
+`sketch.root.bbox` is the geometric box of the content, like a group's `bbox` (a nested `<svg>`'s `bbox` is
+its viewport, as its parent sees it). The canvas itself is `root.width`, `root.height` and `root.view_box`.
+
+```python
+print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke
+```
+
 ## Python objects
 
 Files and bytes are formats (`doc.save`, `doc.export`, `svg.Document.open`); live Python objects go
