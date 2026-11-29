@@ -11,6 +11,11 @@ import skia
 
 __all__ = [
     "TAPER_SAMPLES",
+    "TAPER_WIDTHS",
+    "DASH_INTERVALS",
+    "ROUGHEN_DEVIATION",
+    "ROUGHEN_SEGMENT",
+    "STAMP_SPACING",
     "STAMP_STYLES",
     "WIREFRAME_BOUNDS_DASH",
     "WIREFRAME_COLOR",
@@ -175,3 +180,13 @@ STAMP_STYLES: Final = {"rotate": "kRotate_Style", "translate": "kTranslate_Style
 """How a stamped shape follows its path, and the skia style for each."""
 TAPER_SAMPLES: Final = 64
 """Points a tapered stroke takes along each part of its line."""
+TAPER_WIDTHS: Final = (1.0, 6.0, 1.0)
+"""Default ``taper`` widths, in CSS pixels: thin at both ends, full in the middle."""
+DASH_INTERVALS: Final = (6.0, 4.0)
+"""Default ``dash`` pattern, in CSS pixels."""
+ROUGHEN_SEGMENT: Final = 4.0
+"""Default ``roughen`` piece length, in CSS pixels."""
+ROUGHEN_DEVIATION: Final = 1.5
+"""Default largest ``roughen`` wobble, in CSS pixels."""
+STAMP_SPACING: Final = 10.0
+"""Default distance between ``stamp`` copies, in CSS pixels."""

@@ -9,6 +9,9 @@ millimetres are 75.6 user units), so lengths given in Python become plain user u
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any
 
 from ._constants import PAGE_LENGTH_DIGITS
@@ -17,7 +20,10 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.units.lengths import Length, Unit
 
-__all__ = ["adopt_page_lengths", "page_length", "page_scale", "page_unit", "split_length", "to_page"]
+__all__ = ["adopt_page_lengths", "effect_length", "on_page", "page_length", "page_scale",
+           "page_unit", "split_length", "to_page"]
+
+_ON_PAGE: ContextVar[Element | None] = ContextVar("svgwriter_on_page", default=None)
 
 
 def page_unit(element: Element) -> tuple[Unit, float] | None:
@@ -185,6 +191,75 @@ def split_length(value: Any, element: Element) -> tuple[float, float]:
     return pixels, pixels if deferred else 0.0
 
 
+@contextmanager
+def on_page(element: Element) -> Iterator[None]:
+    """Resolve the lengths of path effects run inside the block against the document holding *element*.
+
+    Parameters
+    ----------
+    element : Element
+        The element whose outline the effect reshapes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._page import effect_length, on_page
+    >>> with on_page(svg.Document(size="a4").root):
+    ...     effect_length(svg.cm(1), None)
+    10.0
+    """
+    token = _ON_PAGE.set(element)
+    try:
+        yield
+    finally:
+        _ON_PAGE.reset(token)
+
+
+def effect_length(value: Any, item: Any, default: float = 0.0) -> float:
+    """A path-effect length in user units: plain numbers as they are, lengths against the page.
+
+    Parameters
+    ----------
+    value : float, str, Length or None
+        A number of user units, a length, or None for *default* CSS pixels.
+    item : Element or PathData
+        What the effect reshapes; for path data, the element set by :func:`on_page` gives the page.
+    default : float, optional
+        CSS pixels used when *value* is None. Defaults to 0.
+
+    Returns
+    -------
+    float
+        Page user units in a physically sized document, else SVG user units (96 per inch).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._page import effect_length
+    >>> doc = svg.Document(size="a4")
+    >>> effect_length(svg.mm(2), doc.root), effect_length(2, doc.root), effect_length(None, None, 4)
+    (2.0, 2.0, 4.0)
+    """
+    from ..model.elements.core import Element
+    from ..model.units.lengths import Length, Unit
+
+    if value is None:
+        value = Length(default, Unit.PX)
+    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    element = item if isinstance(item, Element) else _ON_PAGE.get()
+    if element is None:
+        return float(Length.parse(value).to_user_units())
+    return float(to_page(value, element))
+
+
+def _rescale_effect(element: Element) -> None:
+    """Redo a path effect applied before *element* joined a page, with its lengths in page units."""
+    function, data, args, options = element.__dict__.pop("_page_effect")
+    with on_page(element):
+        element.attributes["d"] = function(data, *args, **options)
+
+
 def _rescale_moves(element: Element, scale: float) -> None:
     """Rescale the CSS-pixel parts of moves made before *element* joined a page."""
     from ..model.transform.matrix import Matrix
@@ -221,7 +296,7 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
     Lengths held as `Length` objects (``svg.mm(20)``, ``"20mm"`` passed to an attribute) convert in
     attributes and inline styles; attribute text read from a file keeps its SVG meaning. Moves made
     with such lengths before the element had a page (``translate(svg.mm(5))``, ``animate.slide_in``)
-    were counted in CSS pixels and are rescaled here.
+    were counted in CSS pixels and are rescaled here, and path effects given such lengths are redone.
 
     Parameters
     ----------
@@ -243,6 +318,8 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
 
     scale = page_scale(unit)
     for element in subtree.iter():
+        if "_page_effect" in element.__dict__:
+            _rescale_effect(element)
         if "_page_late" in element.__dict__ or "_page_values" in element.__dict__:
             _rescale_moves(element, scale)
         for key, value in list(element.attributes.items()):

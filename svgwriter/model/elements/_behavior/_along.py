@@ -10,8 +10,10 @@ from ...._internal._page import to_page
 from ...transform.matrix import Point
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ....ops import StampOrient
     from ....ops.corners import Corner, CornerFilter, Fillet
-    from ....ops.path_effects import StampOrient
     from ...units.lengths import Length
     from .._accessors import PathEffects
     from ..shapes import Path
@@ -228,15 +230,16 @@ class AlongPath:
 
         return self._result(round_corners(self, to_page(radius, self), where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
 
-    def roughen(self, segment: Length | float = 4.0, deviation: Length | float = 1.5, *, seed: int = 0) -> Path:
+    def roughen(self, segment: Length | float | None = None, deviation: Length | float | None = None, *,
+                seed: int = 0) -> Path:
         """A hand-drawn version: the outline broken into short pieces whose ends wobble at random.
 
         Parameters
         ----------
         segment : float or Length, optional
-            Length of the pieces. Defaults to 4.
+            Length of the pieces. Defaults to None, 4 CSS pixels.
         deviation : float or Length, optional
-            Largest wobble. Defaults to 1.5.
+            Largest wobble. Defaults to None, 1.5 CSS pixels.
         seed : int, optional
             Random seed; the same seed draws the same wobble. Defaults to 0.
 
@@ -252,7 +255,7 @@ class AlongPath:
 
         See Also
         --------
-        svgwriter.ops.path_effects.roughen : The function behind it.
+        svgwriter.ops.roughen : The same effect on path data.
 
         Examples
         --------
@@ -260,9 +263,9 @@ class AlongPath:
         >>> svg.circle(20, 20, 15, fill="none", stroke="black").roughen(seed=1).tag
         'path'
         """
-        from ....ops.path_effects import roughen
+        from ....ops import roughen
 
-        return self._result(roughen(self, to_page(segment, self), to_page(deviation, self), seed))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self.path_effect.apply(roughen, segment, deviation, seed=seed)  # type: ignore[no-any-return]
 
     def dash(self, *intervals: Length | float, offset: Length | float = 0.0) -> Path:
         """The outline cut into dashes as real geometry, so formats without dash support draw them too.
@@ -270,7 +273,7 @@ class AlongPath:
         Parameters
         ----------
         *intervals : float or Length
-            Dash and gap lengths, alternating, as in ``stroke-dasharray``.
+            Dash and gap lengths, alternating, as in ``stroke-dasharray``. None given means 6 and 4 CSS pixels.
         offset : float or Length, optional
             Distance into the pattern where the outline starts. Defaults to 0.
 
@@ -284,18 +287,21 @@ class AlongPath:
         ValueError
             If no interval is positive.
 
+        See Also
+        --------
+        svgwriter.ops.dash : The same effect on path data.
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.line(0, 0, 50, 0, stroke="black").dash(8, 4).tag
         'path'
         """
-        from ....ops.path_effects import dash
+        from ....ops import dash
 
-        lengths = tuple(to_page(value, self) for value in intervals)
-        return self._result(dash(self, lengths, to_page(offset, self)))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self.path_effect.apply(dash, *intervals, offset=offset)  # type: ignore[no-any-return]
 
-    def stamp(self, shape: Any, spacing: Length | float, *, offset: Length | float = 0.0,
+    def stamp(self, shape: Any, spacing: Length | float | None = None, *, offset: Length | float = 0.0,
               orient: StampOrient = "rotate") -> Path:
         """Copies of *shape* repeated along this outline, as one ``<path>``: dots, arrows, ticks, chains.
 
@@ -303,8 +309,8 @@ class AlongPath:
         ----------
         shape : Element or PathData
             What to repeat, drawn around its own origin (the origin lands on the path).
-        spacing : float or Length
-            Distance between copies.
+        spacing : float or Length, optional
+            Distance between copies. Defaults to None, 10 CSS pixels.
         offset : float or Length, optional
             Distance along the outline of the first copy. Defaults to 0.
         orient : {"rotate", "translate", "morph"}, optional
@@ -313,12 +319,16 @@ class AlongPath:
         Returns
         -------
         Path
-            The copies, with this element's presentation attributes (fill them).
+            The copies, filled with this element's stroke paint when it has one, else its fill.
 
         Raises
         ------
         ValueError
             If *spacing* is not positive or *orient* is unknown.
+
+        See Also
+        --------
+        svgwriter.ops.stamp : The same effect on path data.
 
         Examples
         --------
@@ -327,9 +337,9 @@ class AlongPath:
         >>> svg.path("M0 40 C40 0 80 80 120 40", fill="black").stamp(arrow, 12).tag
         'path'
         """
-        from ....ops.path_effects import stamp
+        from ....ops import stamp
 
-        return self._result(stamp(self, shape, to_page(spacing, self), offset=to_page(offset, self), orient=orient))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self.path_effect.apply(stamp, shape, spacing, offset=offset, orient=orient)  # type: ignore[no-any-return]
 
     @property
     def path_effect(self) -> PathEffects:
@@ -354,21 +364,22 @@ class AlongPath:
         --------
         >>> import svgwriter as svg
         >>> ring = svg.circle(20, 20, 15, fill="none", stroke="black")
-        >>> ring.path_effect("roughen", seed=1).tag, ring.path_effect.dash(intervals=(4, 2)).tag
+        >>> ring.path_effect("roughen", seed=1).tag, ring.path_effect.dash(4, 2).tag
         ('path', 'path')
         """
         from .._accessors import PathEffects
 
         return PathEffects(self)
 
-    def taper(self, *widths: Length | float, samples: int = 64) -> Path:
+    def taper(self, *widths: Length | float | Callable[[float], float], samples: int = 64) -> Path:
         """A brush stroke along this line: its width changes from start to end, drawn as a filled outline.
 
         Parameters
         ----------
-        *widths : float or Length
+        *widths : float, Length or callable
             Widths spread evenly along the line: ``taper(0, 8, 0)`` swells in the middle, ``taper(6, 0)``
-            thins to a point. One width gives an even stroke.
+            thins to a point, one width gives an even stroke; or one function of the position ``0..1``. None
+            given means 1, 6 and 1 CSS pixels.
         samples : int, optional
             Points taken along each part of the line. Defaults to 64.
 
@@ -377,14 +388,19 @@ class AlongPath:
         Path
             The outline, filled with this element's stroke paint.
 
+        See Also
+        --------
+        svgwriter.ops.taper : The same effect on path data.
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> str(svg.path("M0 20 C40 0 80 40 120 20", stroke="navy").taper(0, 8, 0).get("fill"))
         'navy'
         """
-        lengths = tuple(to_page(width, self) for width in widths) or (1.0,)
-        return self.path_effect("taper", widths=lengths, samples=samples)
+        from ....ops import taper
+
+        return self.path_effect.apply(taper, *widths, samples=samples)  # type: ignore[no-any-return]
 
     def round_corner(self, index: int, radius: Length | float, *, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with the corner at vertex *index* rounded.
