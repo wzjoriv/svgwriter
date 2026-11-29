@@ -120,8 +120,7 @@ def test_matplotlib_explicit_extent_autoscales_to_include_it(plt):
 def test_matplotlib_figure_target_draws_in_figure_fractions(plt):
     fig = plt.figure(figsize=(4, 2))
     artists = _scene().draw_on(fig)
-    layer = artists[0].axes
-    assert layer in fig.axes and not layer.axison and layer.get_xlim() == (0, 1)
+    assert fig.axes == [] and all(artist in fig.artists for artist in artists)
     assert artists[0].get_path().get_extents().bounds == pytest.approx((0, 0, 1, 1))
 
 
@@ -177,3 +176,33 @@ def test_matplotlib_option_errors(plt):
         _scene().draw_on(ax, fallback="blur")
     with pytest.raises(TypeError, match="flip"):
         _scene().draw_on(ax, flip=True)
+
+
+def test_to_matplotlib_makes_a_figure_sized_to_the_document(plt):
+    from matplotlib.figure import Figure
+
+    figure = _scene().to("matplotlib")
+    assert isinstance(figure, Figure)
+    assert tuple(figure.get_size_inches()) == pytest.approx((2.0, 1.0))
+    assert figure.axes == []
+    kinds = {type(a).__name__ for a in figure.artists}
+    assert {"PathPatch", "Text"} <= kinds
+
+    physical = svg.Document(210 * svg.mm, 297 * svg.mm).to("matplotlib")
+    assert tuple(physical.get_size_inches()) == pytest.approx((210 / 25.4, 297 / 25.4))
+
+
+def test_to_matplotlib_saves_vector_pdf(plt):
+    buffer = io.BytesIO()
+    _scene().to("matplotlib").savefig(buffer, format="pdf")
+    assert buffer.getvalue().startswith(b"%PDF") and b"/Subtype /Image" not in buffer.getvalue()
+
+
+def test_to_matplotlib_options_pass_through(plt):
+    doc = _scene()
+    doc.rect(0, 0, 10, 10, filter="blur")
+    figure = doc.to("matplotlib", fallback="drop", zorder=7)
+    assert all(a.get_zorder() == 7 for a in [a for a in figure.artists if type(a).__name__ == "PathPatch"])
+    assert not figure.images and not any("Image" in type(a).__name__ for a in figure.artists)
+    with pytest.raises(TypeError):
+        doc.to("matplotlib", colour="red")
