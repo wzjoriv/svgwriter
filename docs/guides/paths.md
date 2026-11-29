@@ -47,11 +47,11 @@ either = a ^ b
 logo = svg.rect(0, 0, 120, 50) - svg.text("SVG", x=10, y=40, font_size=40)
 many = a.union(b, svg.circle(40, 0, 10))      # n-ary, one skia operation
 
-row = svg.Document(780, 110)                  # the results side by side, each in its own colour
+row = svg.Document(800, 110)                  # the results side by side, each in its own colour
 row += [a.update(fill="#ccc", opacity=0.7).translate(50, 45), b.update(fill="#999", opacity=0.7).translate(50, 45)]
 labels = [(union, "a | b", "steelblue"), (inter, "a & b", "tomato"), (cut, "a - b", "seagreen"),
           (either, "a ^ b", "gold"), (logo, "rect - text", "purple"), (many, "a.union(b, c)", "teal")]
-for x, (shape, label, color) in zip([150, 250, 350, 450, 580, 700], labels):
+for x, (shape, label, color) in zip([175, 275, 375, 475, 605, 725], labels):
     row.add(shape.update(fill=color).place(x, 45))
     row.text(label, x=x, y=104, font_size=11, text_anchor="middle")
 ```
