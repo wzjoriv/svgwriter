@@ -319,7 +319,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">clip_outline</span><span class="p">,</span> <span class="n">settle_parent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
@@ -334,9 +334,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Operand"</span><span class="p">,</span> <span class="s2">"PathOperand"</span><span class="p">]</span>
-
-<span class="n">Operand</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"PathOperand"</span><span class="p">,</span> <span class="n">PathData</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PathOperand"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="PathOperand">

@@ -324,14 +324,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Protocol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Protocol</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyPath</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEBOUNCE_SECONDS</span><span class="p">,</span> <span class="n">RENDER_CACHE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._control</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._draw</span><span class="w"> </span><span class="kn">import</span> <span class="n">arguments</span><span class="p">,</span> <span class="n">draw</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._infer</span><span class="w"> </span><span class="kn">import</span> <span class="n">controls_of</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Backend"</span><span class="p">,</span> <span class="s2">"Interactive"</span><span class="p">,</span> <span class="s2">"explore"</span><span class="p">]</span>
 
@@ -577,7 +579,7 @@
 
 <div class="viewcode-block" id="Interactive.save">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Interactive.save">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">AnyPath</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Save the drawing for the current values; the extension picks the format.</span>
 
 <span class="sd">        Parameters</span>

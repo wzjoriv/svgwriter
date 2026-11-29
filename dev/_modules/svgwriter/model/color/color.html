@@ -345,11 +345,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._difference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorDifference</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._named</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_function</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triple</span><span class="p">,</span> <span class="n">convert</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triple</span><span class="p">,</span> <span class="n">color_space</span><span class="p">,</span> <span class="n">convert</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tones</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorTones</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">ColorSpaceName</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Color"</span><span class="p">,</span> <span class="s2">"as_color"</span><span class="p">,</span> <span class="s2">"clamp"</span><span class="p">,</span> <span class="s2">"parse_color"</span><span class="p">]</span>
 
@@ -524,14 +524,15 @@
 <div class="viewcode-block" id="Color.from_space">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.Color.from_space">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_space</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">coords</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_space</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span><span class="p">,</span> <span class="n">coords</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build a color from channels in any colour space, keeping them exactly.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        space : str</span>
-<span class="sd">            ``"srgb"``, ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,</span>
-<span class="sd">            ``"xyz-d65"``, ``"xyz-d50"``, ``"lab"``, ``"lch"``, ``"oklab"`` or ``"oklch"``.</span>
+<span class="sd">            A CSS ``color-mix()`` space name (``-`` or ``_``): ``"srgb"``, ``"srgb-linear"``,</span>
+<span class="sd">            ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"`` (``"xyz-d65"``), ``"xyz-d50"``,</span>
+<span class="sd">            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"`` or ``"hwb"``.</span>
 <span class="sd">        coords : sequence of float</span>
 <span class="sd">            The three channels in `space`; any values, even outside the sRGB gamut.</span>
 <span class="sd">        alpha : float, optional</span>
@@ -561,10 +562,11 @@
 <span class="sd">        &gt;&gt;&gt; Color.from_space("oklch", (0.628, 0.2577, 29.23)).hex</span>
 <span class="sd">        '#ff0000'</span>
 <span class="sd">        """</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">color_space</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
         <span class="n">values</span><span class="p">:</span> <span class="n">Triple</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
-        <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">convert</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">))</span>
-        <span class="n">exact</span> <span class="o">=</span> <span class="n">space</span> <span class="o">==</span> <span class="s2">"srgb"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">values</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">exact</span> <span class="k">else</span> <span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">values</span><span class="p">))</span></div>
+        <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">convert</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">))</span>
+        <span class="n">exact</span> <span class="o">=</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"srgb"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">values</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">exact</span> <span class="k">else</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Color.from_hsl">
