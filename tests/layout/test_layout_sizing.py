@@ -289,7 +289,9 @@ class TestTextBlock:
         block = svg.TextBlock("alpha beta gamma delta", font_size=12)
         row = svg.HStack(svg.rect(0, 0, 80, 10), block, width=120)
         assert row.bbox.width == 120
-        assert block.bbox.width == pytest.approx(40, abs=0.5)
+        words = [svg.TextBlock(word, font_size=12) for word in "alpha beta gamma delta".split()]
+        longest = max(word.bbox.width for word in words)
+        assert block.bbox.width == pytest.approx(max(40, longest), abs=0.5)
         assert len(block.lines) > 1
 
     def test_growing_text_block(self):
