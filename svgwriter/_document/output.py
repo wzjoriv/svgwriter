@@ -376,7 +376,7 @@ class Output:
 
     @classmethod
     def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
-        """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by extension.
+        """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by content and extension.
 
         Parameters
         ----------
@@ -384,7 +384,8 @@ class Output:
             The file to read.
         format : str, optional
             Format name or extension. Defaults to None, which follows the
-            extension of `path`.
+            content and the extension of `path` (see
+            :func:`svgwriter.formats.export.load`).
         **options
             Loader options.
 
@@ -430,7 +431,7 @@ class Output:
             The file to read.
         format : str, optional
             Format name or extension. Defaults to None, which follows the
-            extension of `path`.
+            content and the extension of `path`.
         **options
             Loader options other than the page choice.
 
@@ -453,14 +454,16 @@ class Output:
         ...     [page.root.get("width") for page in svg.Document.open_all(path)]
         [10.0, 20.0]
         """
-        from ..formats import reader
-        from ..formats.export import load
+        from ..formats.export import read_file
 
-        page_option = reader(format or path).page_option
-        if page_option is not None:
-            options[page_option] = None
-        result = load(path, format, **options)
-        return result if isinstance(result, list) else [result]
+        importer, data = read_file(path, format)
+        if importer.page_option is not None:
+            options[importer.page_option] = None
+        result = importer.read(data, **options)
+        documents = result if isinstance(result, list) else [result]
+        for document in documents:
+            document.root._source_path = os.fspath(path)
+        return documents
 
     async def save_async(self, path: PathLike, **options: Any) -> None:
         """Write the SVG text to *path* in a worker thread.

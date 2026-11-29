@@ -14,6 +14,7 @@ from ..._internal._typing import AnyPath
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
+from ...model.elements.structure import Group, Layer
 from ._inkscape import read_transform_centers
 
 __all__ = ["Strictness", "parse", "parse_file"]
@@ -116,6 +117,8 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str])
         element = UnknownElement(local, namespace=None if namespace == SVG_NS else namespace)
         element.attributes.update(attributes)
     else:
+        if cls is Group and attributes.get("inkscape:groupmode") == "layer":
+            cls = Layer
         element = cls.from_attributes(attributes)
 
     _add_text(element, node.text)

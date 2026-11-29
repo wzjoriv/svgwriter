@@ -12,7 +12,21 @@ from typing import TYPE_CHECKING
 from ...._internal._constants import DOT, MERMAID
 from ...._internal._platform import find_executable
 from ...._internal._tools import find_tool, run_tool, svg_document
+from ..._constants import (
+    BLOCK_COMMENT_RE,
+    D2_LINE_RE,
+    D2_SNIFF_LINES,
+    DOT_RE,
+    FRONT_MATTER_RE,
+    MERMAID_DIRECTED,
+    MERMAID_DIRECTIONS,
+    MERMAID_KEYWORDS,
+    PLANTUML_RE,
+    PRIORITY_DIAGRAM,
+    PRIORITY_WEAK,
+)
 from ..._format import Format
+from ..._sniff import code_lines, text_head
 from ._constants import MERMAID_CONFIG
 
 if TYPE_CHECKING:
@@ -153,17 +167,56 @@ def read_d2(data: bytes) -> Document:
         return svg_document(target.read_bytes())
 
 
-class DotFormat(Format, name="dot", extensions=(".dot", ".gv")):
+class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
     read = staticmethod(read_dot)
 
+    def recognizes(self, data: bytes) -> bool:
+        """A ``graph`` or ``digraph`` header opening a brace, after comments."""
+        text = text_head(data)
+        if text is None:
+            return False
+        code = "\n".join(code_lines(BLOCK_COMMENT_RE.sub("", text), ("//", "#")))
+        return DOT_RE.match(code) is not None
 
-class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid")):
+
+class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
     read = staticmethod(read_mermaid)
 
+    def recognizes(self, data: bytes) -> bool:
+        """A diagram keyword (``flowchart``, ``sequenceDiagram``, ...) as the first word, after front matter."""
+        text = text_head(data)
+        if text is None:
+            return False
+        lines = code_lines(FRONT_MATTER_RE.sub("", text), ("%%",))
+        words = lines[0].split() if lines else []
+        if not words or words[0].lower().rstrip(":;") not in MERMAID_KEYWORDS:
+            return False
+        if words[0].lower() in MERMAID_DIRECTED:
+            return len(words) == 1 or words[1].rstrip(";").upper() in MERMAID_DIRECTIONS
+        return "{" not in lines[0]
 
-class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml")):
+
+class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"), priority=PRIORITY_DIAGRAM):
     read = staticmethod(read_plantuml)
 
+    def recognizes(self, data: bytes) -> bool:
+        """An ``@startuml`` (or other ``@start...``) first line."""
+        text = text_head(data)
+        lines = code_lines(text, ("'",)) if text is not None else []
+        return bool(lines) and PLANTUML_RE.match(lines[0]) is not None
 
-class D2Format(Format, name="d2", extensions=(".d2",)):
+
+class D2Format(Format, name="d2", extensions=(".d2",), priority=PRIORITY_WEAK):
     read = staticmethod(read_d2)
+
+    def recognizes(self, data: bytes) -> bool:
+        """Only shape and connection lines (``a -> b: label``), with at least one connection; a weak heuristic."""
+        text = text_head(data)
+        if text is None:
+            return False
+        lines = code_lines(text, ("#",))
+        if not lines or not any("->" in line or "<-" in line for line in lines):
+            return False
+        if lines[0].split()[0].lower() in MERMAID_KEYWORDS or any("-->" in line for line in lines):
+            return False
+        return all(D2_LINE_RE.match(line) for line in lines[:D2_SNIFF_LINES])

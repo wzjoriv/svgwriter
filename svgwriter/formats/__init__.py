@@ -16,7 +16,8 @@ inkscape
 The catalogue
 -------------
 The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
-``reader(path)``, ``writers()`` and ``readers()``. A :class:`~svgwriter.Format` subclass registers
+``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` and ``identify(data)`` find the
+reader from the content itself. A :class:`~svgwriter.Format` subclass registers
 itself in the registry, ``svg.registry.format``, which also takes ``register(instance)`` and
 ``unregister(name)``.
 
@@ -40,13 +41,15 @@ from __future__ import annotations
 from ._format import FORMATS as _FORMATS
 from ._format import Format, FormatRegistry
 
-__all__ = ["Format", "FormatRegistry", "find", "get", "list", "reader", "readers", "writer", "writers"]
+__all__ = ["Format", "FormatRegistry", "detect", "find", "get", "identify", "list", "reader", "readers", "writer", "writers"]
 
 list = _FORMATS.list  # noqa: A001
 get = _FORMATS.get
 find = _FORMATS.find
 writer = _FORMATS.writer
 reader = _FORMATS.reader
+detect = _FORMATS.detect
+identify = _FORMATS.identify
 writers = _FORMATS.writers
 readers = _FORMATS.readers
 

@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from ..text import TextDecoration
 # endregion
 
-__all__ = ["Defs", "Group"]
+__all__ = ["Defs", "Group", "Layer"]
 
 
 class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=Category.CONTAINER):
@@ -193,6 +193,112 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
         BBox(x=0.0, y=0.0, width=15.0, height=15.0)
         """
         return union_outline(self)
+
+
+class Layer(Group):
+    """An Inkscape layer: a :class:`Group` with a name, visibility and a lock.
+
+    Everything a group does works on a layer. Layers are normally top-level
+    (children of the root); Inkscape also accepts layers inside layers, and a
+    layer inside a plain group is allowed.
+
+    Parameters
+    ----------
+    *children : Element
+        Initial content.
+    name : str, optional
+        The name shown in Inkscape's Layers panel (``inkscape:label``). Defaults to None (unnamed).
+    visible : bool, optional
+        False hides the layer with ``style="display:none"``, as Inkscape does. Defaults to True.
+    locked : bool, optional
+        True marks the layer locked (``sodipodi:insensitive="true"``). Defaults to False.
+    **kwargs
+        Any attribute a :class:`Group` takes.
+
+    See Also
+    --------
+    Group : The plain container.
+    svgwriter.Document.layer : Find or add a layer of a document.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> layer = svg.Layer(svg.Rect(0, 0, 5, 5), name="Back", visible=False, locked=True)
+    >>> layer.name, layer.visible, layer.locked
+    ('Back', False, True)
+    """
+
+    def __init__(self, *children: Child, name: str | None = None, visible: bool = True, locked: bool = False,
+                 **kwargs: Any) -> None:
+        super().__init__(*children, **kwargs)
+        self.attributes["inkscape:groupmode"] = "layer"
+        if name is not None:
+            self.name = name
+        self.visible = visible
+        self.locked = locked
+
+    @property
+    def name(self) -> str | None:
+        """The layer's name (``inkscape:label``); None when unnamed.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> layer = svg.Layer(name="Sky")
+        >>> layer.name = "Clouds"
+        >>> layer.attributes["inkscape:label"]
+        'Clouds'
+        """
+        return self.label
+
+    @name.setter
+    def name(self, value: str | None) -> None:
+        self.label = value
+
+    @property
+    def visible(self) -> bool:
+        """Whether the layer is drawn; False writes ``display:none`` in its style.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> layer = svg.Layer(name="Guides", visible=False)
+        >>> layer.visible, layer.style["display"]
+        (False, 'none')
+        """
+        return self.style.get("display") != "none" and self.attributes.get("display") != "none"
+
+    @visible.setter
+    def visible(self, value: bool) -> None:
+        style = self.style
+        if value:
+            if style.get("display") == "none":
+                del style["display"]
+            if self.attributes.get("display") == "none":
+                del self.attributes["display"]
+        else:
+            style["display"] = "none"
+        self.style = style
+
+    @property
+    def locked(self) -> bool:
+        """Whether Inkscape refuses to select the layer's content (``sodipodi:insensitive``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> layer = svg.Layer(locked=True)
+        >>> layer.locked, layer.attributes["sodipodi:insensitive"]
+        (True, 'true')
+        """
+        return self.attributes.get("sodipodi:insensitive") == "true"
+
+    @locked.setter
+    def locked(self, value: bool) -> None:
+        if value:
+            self.attributes["sodipodi:insensitive"] = "true"
+        else:
+            self.attributes.pop("sodipodi:insensitive", None)
 
 
 class Defs(GraphicsElement, GraphicsContainer, tag="defs", category=Category.CONTAINER):
