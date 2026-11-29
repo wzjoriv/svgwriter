@@ -19,7 +19,7 @@ from ..formats.inkscape import (
 )
 
 if TYPE_CHECKING:
-    from ..model.elements.structure import Group
+    from ..model.elements.structure import Layer
 
 __all__ = ["InkscapeData"]
 
@@ -27,7 +27,7 @@ __all__ = ["InkscapeData"]
 class InkscapeData:
     """Layers, guides and export hints; mixed into :class:`~svgwriter.Document`."""
 
-    def layer(self, label: str, **kwargs: Any) -> Group:
+    def layer(self, label: str, **kwargs: Any) -> Layer:
         """The Inkscape layer called *label* at the insertion point, added if missing.
 
         Use it with ``with`` to draw into the layer; inside another layer it
@@ -42,7 +42,7 @@ class InkscapeData:
 
         Returns
         -------
-        Group
+        Layer
             The existing or new layer.
 
         See Also
@@ -64,7 +64,7 @@ class InkscapeData:
         return self._place(new_layer(label, **kwargs))  # type: ignore[attr-defined, no-any-return]
 
     @property
-    def layers(self) -> dict[str, Group]:
+    def layers(self) -> dict[str, Layer]:
         """Every layer and sublayer by label, in document order.
 
         Examples
