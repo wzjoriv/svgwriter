@@ -29,14 +29,20 @@ LAYOUTS = {
 }
 
 
-def keypad(layout: str, make_key: Callable[[str], svg.Element], *, gap: float, align: str) -> svg.Grid:
-    """A grid of ``make_key(label)`` for every label of *layout*; ``None`` widens the key before it."""
+def keypad(layout: str, make_key: Callable[[str], svg.Element], *, gap: float, align: str) -> tuple[svg.Grid, svg.Element]:
+    """A grid of ``make_key(label)`` for every label of *layout*, and its ``=`` key.
+
+    ``None`` widens the key before it.
+    """
     rows = LAYOUTS[layout]
     grid = svg.Grid(columns=len(rows[0]), gap=gap, align=align, justify=align)
+    equals = None
     for row in rows:
         for label in row:
             if label is None:
                 grid.span(grid.children[-1], columns=2)
             else:
-                grid.append(make_key(label))
-    return grid
+                cell = grid.append(make_key(label))
+                if label == "=":
+                    equals = cell
+    return grid, equals

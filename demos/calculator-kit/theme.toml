@@ -12,6 +12,9 @@ digit = "#ffffff"
 function = "#dedbd4"
 screen = "#1f2421"
 on_screen = "#e8f3e9"
+white = "#ffffff"          # the brutal shell, the glass shell and its rim
+black = "#000000"          # the brutal shell's outline and hard shadow
+shade = "#1e1b4b"          # the glass shell's shadow
 
 [fonts]
 family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"

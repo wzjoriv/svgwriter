@@ -33,7 +33,6 @@
           <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
         </rect>
         <text style="fill:#1c1c1e;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:500" class="role-text" transform="translate(23.916 35.2754)">C</text>
-        <animateTransform attributeName="transform" values="0 0;0 3;0 0" additive="sum" begin="1s" dur="0.25s" type="translate"/>
       </g>
       <g id="g2" transform="translate(72.5)">
         <rect x="0" y="0" width="62.5" height="56" rx="19.6" fill="#dedbd4">
@@ -142,6 +141,7 @@
           <animate attributeName="opacity" from="1" to="0.6" begin="g19.mousedown" dur="0.15s"/>
         </rect>
         <text style="fill:black;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:500" class="role-text" transform="translate(24.5752 35.2754)">=</text>
+        <animateTransform attributeName="transform" values="0 0;0 3;0 0" additive="sum" begin="1s" dur="0.25s" type="translate"/>
       </g>
     </g>
   </g>

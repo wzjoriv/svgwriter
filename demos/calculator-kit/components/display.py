@@ -2,11 +2,8 @@
 
 import svgwriter as svg
 
-FONTS = {
-    "serif": "Georgia, 'Times New Roman', serif",
-    "mono": "Consolas, 'DejaVu Sans Mono', Menlo, monospace",
-    "grotesk": "Inter, 'Segoe UI', Helvetica, Arial, sans-serif",
-}
+from .fonts import FONTS
+
 ALIGN = {"left": "start", "center": "center", "right": "end"}
 
 
