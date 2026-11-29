@@ -233,7 +233,7 @@ class Stack(Frame):
     def justify_content(self, value: str) -> None:
         self._justify = check_choice(value, DISTRIBUTIONS, "justify")
 
-    def _place(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
+    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         main, cross = self.axis, 1 - self.axis
         gap = resolve(self._gap, scale)

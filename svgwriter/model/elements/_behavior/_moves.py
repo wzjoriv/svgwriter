@@ -33,10 +33,27 @@ def _length_pair(value: object) -> bool:
             and all(isinstance(v, (Length, Real)) for v in value))
 
 
-class TransformMethods:
+if TYPE_CHECKING:
+    from ..core import Element as _Host
+else:
+    _Host = object
+
+
+class TransformMethods(_Host):
     """Translate, rotate, scale, skew and operators; mixed into :class:`~svgwriter.model.elements.Transformable`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        @property
+        def matrix(self) -> Matrix: ...
+        @matrix.setter
+        def matrix(self, value: TransformLike | None) -> None: ...
+        @property
+        def anchor(self) -> Point: ...
+        @property
+        def position(self) -> Point: ...
+        def _local_point(self, name: str) -> Point: ...
 
     def _pivot(self, about: Pivot | None, local: bool) -> Point:
         return self._pivot_split(about, local)[0]
@@ -144,9 +161,8 @@ class TransformMethods:
         >>> svg.rect(0, 0, 10, 10).rotate(90, about="top_left").bbox
         BBox(x=-10.0, y=0.0, width=10.0, height=10.0)
         """
-        if not isinstance(degrees, Real):
-            degrees = Angle.parse(degrees).degrees
-        return self._compose(Matrix.rotate(degrees), local, about)
+        angle = float(degrees) if isinstance(degrees, Real) else Angle.parse(degrees).degrees
+        return self._compose(Matrix.rotate(angle), local, about)
 
     def scale(
         self, sx: float, sy: float | None = None, *, about: Pivot | None = None, local: bool = False

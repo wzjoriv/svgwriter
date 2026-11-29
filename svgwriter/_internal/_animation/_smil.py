@@ -238,8 +238,8 @@ def snapshot(document: Document, time: float) -> Document:
     root = document.root.clone()
     # A moment is frozen: its copies of shared definitions keep their animated values instead of
     # being rewritten from the (unanimated) originals before output.
-    root.__dict__.pop("_foreign_definitions", None)
-    root.__dict__["_source_path"] = document.root.__dict__.get("_source_path")
+    vars(root).pop("_foreign_definitions", None)
+    vars(root)["_source_path"] = document.root.__dict__.get("_source_path")
     copy = Document(root=root, theme=document.theme)
     animations = list(root.find_all(AnimationElement))
     base_t: dict[int, Matrix] = {}

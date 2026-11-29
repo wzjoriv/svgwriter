@@ -244,11 +244,11 @@ def _on(properties: Any, tag: str) -> bool:
     return found is not None and found.get(_w("val"), "1") not in OFF_VALUES
 
 
-def _run_style(properties: Any) -> tuple[dict[str, object], float | None]:
+def _run_style(properties: Any) -> tuple[dict[str, Any], float | None]:
     """A run's bold, italic, underline, strike, size, colour and font as tspan attributes, plus its size."""
     if properties is None:
         return {}, None
-    style: dict[str, object] = {}
+    style: dict[str, Any] = {}
     if _on(properties, "b"):
         style["font_weight"] = "bold"
     if _on(properties, "i"):

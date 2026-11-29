@@ -5,7 +5,7 @@ Tree queries shared by every element: length, iteration, find, ids and the root.
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import TYPE_CHECKING, Any, TypeVar, overload
+from typing import TYPE_CHECKING, Any, TypeVar, cast, overload
 
 if TYPE_CHECKING:
     from ._element import Element
@@ -13,7 +13,13 @@ if TYPE_CHECKING:
 E = TypeVar("E", bound="Element")
 
 
-class Queryable:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class Queryable(_Host):
     """Read-only tree navigation; mixed into :class:`~svgwriter.model.elements.Element`."""
 
     __slots__ = ()
@@ -54,7 +60,7 @@ class Queryable:
         """
         from ._element import Element
 
-        stack: list[tuple[Element, int]] = [(self, 0)]
+        stack: list[tuple[Element, int]] = [(cast("Element", self), 0)]
         while stack:
             element, depth = stack.pop()
             if tag is None or element.tag == tag:
@@ -144,7 +150,7 @@ class Queryable:
         """
         index = self.__dict__.get("_id_index")
         found = index.get(element_id) if index is not None else None
-        if found is not None and found.get("id") == element_id and _within(found, self):
+        if found is not None and found.get("id") == element_id and _within(found, cast("Element", self)):
             return found
         index = {}
         for element in self.iter():
@@ -171,7 +177,7 @@ class Queryable:
         >>> c.root is g
         True
         """
-        node = self
+        node = cast("Element", self)
         while node.parent is not None:
             node = node.parent
         return node

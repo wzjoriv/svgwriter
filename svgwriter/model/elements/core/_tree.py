@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Iterable, Iterator, Mapping
 from copy import deepcopy
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS
 from ._categories import ContentModel
@@ -228,7 +228,13 @@ def _swap(value: Any, target: Element, copy: Element) -> Any:
     return value
 
 
-class TreeEditing:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class TreeEditing(_Host):
     """Adding, inserting and removing children; mixed into :class:`~svgwriter.model.elements.Element`."""
 
     __slots__ = ()
@@ -279,10 +285,10 @@ class TreeEditing:
             if child.parent is not None:
                 check_same_document(child, self)  # type: ignore[arg-type]
                 child.parent.remove(child)
-            child.parent = self
+            child.parent = cast("Element", self)
             from ...._internal._page import adopt_page_lengths, page_unit
 
-            adopt_page_lengths(child, page_unit(self))
+            adopt_page_lengths(child, page_unit(cast("Element", self)))
         else:
             raise TypeError(f"cannot append {type(child).__name__}")
         self.children.append(child)

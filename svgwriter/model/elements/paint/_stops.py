@@ -18,7 +18,15 @@ if TYPE_CHECKING:
 __all__ = ["GradientStops"]
 
 
-class GradientStops:
+if TYPE_CHECKING:
+    from ..core import Container
+
+    _Host = Container[Stop]
+else:
+    _Host = object
+
+
+class GradientStops(_Host):
     """Adding stops and building gradients from colors; mixed into :class:`~svgwriter.model.elements.Gradient`."""
 
     __slots__ = ()

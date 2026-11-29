@@ -15,6 +15,7 @@ from ._constants import BASELINE, ORIGIN
 if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....types import Pivot, PointLike
+    from ...transform.matrix import Matrix
     from ..core import Element
 
 __all__ = ["Placement"]
@@ -35,10 +36,21 @@ def _target_point(target: Any, name: str) -> Point:
         raise TypeError(f"align() takes an element, a BBox or an (x, y) point, not {type(target).__name__}") from None
 
 
-class Placement:
+if TYPE_CHECKING:
+    from ..core import Element as _Host
+else:
+    _Host = object
+
+
+class Placement(_Host):
     """Anchors, placing and aligning; mixed into :class:`~svgwriter.model.elements.Transformable`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        @property
+        def matrix(self) -> Matrix: ...
+        def local_bbox(self) -> BBox | None: ...
 
     @property
     def anchor(self) -> Point:

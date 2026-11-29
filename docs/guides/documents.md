@@ -115,7 +115,8 @@ through converters, in both directions.
 `_repr_svg_` (diagrams, formulas) or a matplotlib-style `savefig` becomes a `<g>` holding its `<svg>`, so
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](diagrams-and-office.md#graphs)); PIL
 images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
-protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing.
+protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing; shapely
+and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)).
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
 
 ```python
@@ -137,6 +138,7 @@ print(strip.root.width, strip.root.height)        # 40.0 20.0
 | `doc.to("pil")` | a `PIL.Image` in RGBA (needs pillow) |
 | `doc.to("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
 | `doc.to("matplotlib", ax=ax)` | draws onto matplotlib axes as editable `PathPatch` artists and returns them |
+| `doc.to("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
 
 `doc.draw_on(canvas)` draws straight onto a `skia.Canvas` you already have (a raster surface, a PDF page,
 a picture recorder), at the canvas's current matrix:
@@ -193,6 +195,35 @@ doc.add(Badge()).translate(150, 10).scale(0.5)
 colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
 (`flip=False` keeps matplotlib's y axis pointing up). With `doc.add(fig)` in the other direction, figures
 and drawings move both ways.
+
+### Maps and geometry
+
+`doc.add(geom)` draws a shapely (or geopandas, or any `__geo_interface__`) geometry with its coordinates
+kept: points become small circles, line strings polylines, a polygon one path with its holes (filled
+even-odd), and the `Multi` types and collections groups. Map y points up and SVG y points down, so y is
+negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `scale=` enlarges a map in
+degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
+element id and its properties as `data-*` attributes (`name` also as the label).
+
+`doc.to("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
+applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.
+`svg.geo.geometry(doc)` gives the same as a GeoJSON mapping without shapely.
+
+```python
+from shapely.geometry import LineString, Polygon
+
+field = Polygon([(0, 0), (60, 0), (60, 40), (0, 40)], [[(20, 10), (40, 10), (40, 30), (20, 30)]])
+road = LineString([(-10, 20), (70, 20)])
+doc = svg.Document.from_object(field)
+doc.add(road)
+doc.fit()
+print(doc.to("shapely").geom_type)                # GeometryCollection
+print(svg.geo.draw(field, scale=2).tag)           # path
+```
+
+Files go through the `geojson` and `wkt` formats ([Export](export.md)), which need no shapely:
+`svg.Document.open("parks.geojson")` draws each Feature as one element, and `doc.save("parks.geojson")`
+writes each top-level element as a Feature.
 
 ## Layers
 

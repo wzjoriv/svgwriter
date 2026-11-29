@@ -4,7 +4,7 @@ Exact measurement for path operands: simplification, stroking, exact boxes, hit 
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
@@ -13,15 +13,27 @@ if TYPE_CHECKING:
     import numpy as np
 
     from ....types import Cap, Join, PointLike, PointsLike
+    from ...pathdata.data import PathData
     from ..shapes import Path
+    from ._geometry import PathOperand
 
 __all__ = ["Measurement"]
 
 
-class Measurement:
+if TYPE_CHECKING:
+    from ..core import Element as _Host
+else:
+    _Host = object
+
+
+class Measurement(_Host):
     """Measuring an outline; mixed into :class:`~svgwriter.model.elements.PathOperand`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def outline(self) -> PathData: ...
+        def _result(self, data: PathData) -> Path: ...
 
     def simplify(self) -> Path:
         """Same area without overlaps or self-intersections (skia).
@@ -39,7 +51,7 @@ class Measurement:
         """
         from ....ops.boolean import simplify
 
-        return self._result(simplify(self))
+        return self._result(simplify(cast("PathOperand", self)))
 
     def stroked(
         self,
@@ -83,7 +95,7 @@ class Measurement:
 
         width = width if width is not None else Length.parse(self.get("stroke-width", 1)).to_user_units()
         data = stroked(
-            self,
+            cast("PathOperand", self),
             width,
             cap=cap or str(self.get("stroke-linecap", "butt")),  # type: ignore[arg-type]
             join=join or str(self.get("stroke-linejoin", "miter")),  # type: ignore[arg-type]
@@ -114,7 +126,7 @@ class Measurement:
         """
         from ....ops.measure import bbox_exact
 
-        return bbox_exact(self)
+        return bbox_exact(cast("PathOperand", self))
 
     @overload
     def contains(self, x: float, y: float) -> bool: ...
@@ -180,7 +192,7 @@ class Measurement:
         """
         from ....ops.measure import length
 
-        return length(self)
+        return length(cast("PathOperand", self))
 
     def at_length(self, distance: float) -> Point:
         """Point *distance* along the outline, like ``getPointAtLength()`` (skia).
@@ -203,7 +215,7 @@ class Measurement:
         """
         from ....ops.measure import at_length
 
-        return at_length(self, distance)
+        return at_length(cast("PathOperand", self), distance)
 
     def tangent_at_length(self, distance: float) -> Point:
         """The unit direction of travel *distance* along the outline (skia).
@@ -235,7 +247,7 @@ class Measurement:
         """
         from ....ops.measure import tangent_at_length
 
-        return tangent_at_length(self, distance)
+        return tangent_at_length(cast("PathOperand", self), distance)
 
     def normal_at_length(self, distance: float) -> Point:
         """The unit normal *distance* along the outline: the tangent turned 90 degrees counter-clockwise on screen.
@@ -270,4 +282,4 @@ class Measurement:
         """
         from ....ops.measure import normal_at_length
 
-        return normal_at_length(self, distance)
+        return normal_at_length(cast("PathOperand", self), distance)

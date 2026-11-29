@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path as FilePath
-from typing import TYPE_CHECKING, Any, Literal, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 import numpy as np
 
@@ -16,8 +16,11 @@ from ..motion.video.animation import DEFAULT_FPS
 from ._constants import INLINE_STYLE
 
 if TYPE_CHECKING:
+    from contextlib import AbstractContextManager
+
     from ..document import Document
     from ..model.attributes.protocols import TextSink
+    from ..model.elements.structure import Svg
     from ..types import ColorLike, PathLike, Renderer, Update
 
 
@@ -26,6 +29,11 @@ E = TypeVar("E", bound=Element)
 
 class Output:
     """Serialization, rendering, saving and loading; mixed into :class:`~svgwriter.Document`."""
+
+    root: Svg
+
+    if TYPE_CHECKING:
+        def _prepared(self) -> AbstractContextManager[None]: ...
 
     def to_string(self, **options: Any) -> str:
         """Serialize; see :class:`svgwriter.formats.io.SerializeOptions`. Auto-sized documents get their size here.
@@ -89,7 +97,7 @@ class Output:
         """
         from ..ops.wireframe import wireframe
 
-        return wireframe(self, stroke=stroke, stroke_width=stroke_width, bounds=bounds)
+        return wireframe(cast("Document", self), stroke=stroke, stroke_width=stroke_width, bounds=bounds)
 
     def _repr_svg_(self) -> str:
         return notebook_markup(self.to_string(xml_declaration=False))
@@ -134,7 +142,7 @@ class Output:
         """
         from .._internal._animation._smil import snapshot
 
-        return snapshot(self, seconds)
+        return snapshot(cast("Document", self), seconds)
 
     def _repr_png_(self) -> bytes:
         return self.render_png()
@@ -178,7 +186,7 @@ class Output:
         from ..ops.render import rasterize_prepared
 
         with self._prepared():
-            return rasterize_prepared(self, scale=scale, pixels=pixels, padding=padding, background=background,
+            return rasterize_prepared(cast("Document", self), scale=scale, pixels=pixels, padding=padding, background=background,
                                       snapshot=snapshot)
 
     def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
@@ -279,7 +287,7 @@ class Output:
         """
         from ..formats.export import export
 
-        return export(self, format, **options)
+        return export(cast("Document", self), format, **options)
 
     @overload
     def to(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
@@ -335,7 +343,7 @@ class Output:
         """
         from .._internal._presets import CONVERTERS
 
-        return CONVERTERS.get(name).to(self, **options)
+        return CONVERTERS.get(name).to(cast("Document", self), **options)
 
     def draw_on(self, canvas: Any) -> None:
         """Draw onto an existing ``skia.Canvas`` (a raster surface, a PDF page, a picture recorder, ...).
@@ -549,4 +557,4 @@ class Output:
         """
         from ..motion.video.animation import render_animation
 
-        return render_animation(self, path, fps=fps, duration=duration, renderer=renderer, update=update, ffmpeg=ffmpeg)
+        return render_animation(cast("Document", self), path, fps=fps, duration=duration, renderer=renderer, update=update, ffmpeg=ffmpeg)

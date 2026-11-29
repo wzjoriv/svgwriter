@@ -4,7 +4,7 @@ Serialization and display shared by every element: text, files, notebook output 
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._drawable import notebook_markup
 from ...attributes.protocols import TextSink
@@ -13,10 +13,17 @@ from ._constants import INLINE_STYLE, PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVI
 
 if TYPE_CHECKING:
     from ....types import PathLike
+    from ._element import Element
     pass
 
 
-class Displayable:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class Displayable(_Host):
     """Text and notebook output; mixed into :class:`~svgwriter.model.elements.Element`."""
 
     __slots__ = ()
@@ -47,8 +54,9 @@ class Displayable:
         from ....formats.io.writer import to_string
         from ...layout import settled
 
-        with settled(self):
-            return to_string(self, **options)
+        element = cast("Element", self)
+        with settled(element):
+            return to_string(element, **options)
 
     def save(self, target: PathLike | TextSink, **options: Any) -> None:
         """Write to a path or text stream.
@@ -76,15 +84,16 @@ class Displayable:
         from ....formats.io.writer import write
         from ...layout import settled
 
-        with settled(self):
-            write(self, target, **options)
+        element = cast("Element", self)
+        with settled(element):
+            write(element, target, **options)
 
     def _preview(self) -> Any:
         """A copy of this element alone in a fitted document, enlarged to at least 200 px on its longer side."""
         from ....document import Document
 
         doc = Document()
-        doc.add(self.clone())
+        doc.add(cast("Element", self).clone())
         doc.fit(padding=PREVIEW_PADDING)
         box = doc.root.view_box
         longest = max(box.width, box.height) if box is not None else 0.0

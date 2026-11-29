@@ -11,7 +11,7 @@ from ....model.transform.matrix import Matrix
 from ._constants import DEFAULT_FONT, DEFAULT_TEXT_SIZE, STYLE_RE
 from ._eps_syntax import _Font, _Underflow
 from ._pdf_content import _clip
-from ._reading import _hex
+from ._reading import _hex, _xy
 
 if TYPE_CHECKING:
     from ._eps_machine import _Machine
@@ -51,7 +51,7 @@ def _set_font(machine: _Machine, _: int) -> None:
 def _move_current(machine: _Machine, x: float, y: float) -> None:
     """Set the current point to user coordinates (*x*, *y*) without adding a path segment."""
     outline = machine.outline
-    point = tuple(machine.state.ctm.map(x, y))
+    point = _xy(machine.state.ctm.map(x, y))
     if outline.ops and outline.ops[-1][0] == "M":
         outline.ops[-1] = ("M", point)
         outline.start = point
@@ -82,12 +82,15 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
             _clip(run, machine.state.clip)
         machine.shapes.append(run)
     width = text_width(text, family, size, weight="bold" if bold else "normal", italic=italic)
-    return tuple(unit.map(width, 0.0))
+    return _xy(unit.map(width, 0.0))
 
 
 def _advance(machine: _Machine, dx: float, dy: float) -> None:
     """Move the current point by a user-space vector."""
-    x, y = machine.outline.user_current(machine.state.ctm)
+    current = machine.outline.user_current(machine.state.ctm)
+    if current is None:
+        raise _Underflow
+    x, y = current
     _move_current(machine, x + dx, y + dy)
 
 

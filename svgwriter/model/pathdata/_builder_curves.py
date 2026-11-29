@@ -4,9 +4,15 @@ Curve and arc commands of the path builder.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from ..._internal._registry import chainable
 from ..._internal._typing import Self
 from .commands import ArcTo, CurveTo, QuadTo, SmoothCurveTo, SmoothQuadTo
+
+if TYPE_CHECKING:
+    from .commands import PathCommand
+
 
 __all__ = ["CurveCommands"]
 
@@ -15,6 +21,9 @@ class CurveCommands:
     """Bezier and arc segments of :class:`~svgwriter.model.pathdata.PathBuilder`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def _push(self, command: PathCommand) -> None: ...
 
     @chainable
     def curve_to(

@@ -119,8 +119,10 @@ def duotone(dark: Color | str | None = None, light: Color | str | None = None, *
 def _lit(rim: FeGaussianBlur, light: FeDiffuseLighting | FeSpecularLighting, kwargs: dict[str, Any]) -> Filter:
     """*light* falling on the shape inside its outline: added to its colors (specular) or multiplying them."""
     inside = FeComposite(CompositeOperator.IN, in_=light, in2=StandardInput.SOURCE_ALPHA)
-    weights = {"k2": 1, "k3": 1} if isinstance(light, FeSpecularLighting) else {"k1": 1}
-    lit = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=inside, **weights)
+    if isinstance(light, FeSpecularLighting):
+        lit = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=inside, k2=1, k3=1)
+    else:
+        lit = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=inside, k1=1)
     return region(rim, light, inside, lit, **kwargs)
 
 

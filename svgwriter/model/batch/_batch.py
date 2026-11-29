@@ -81,7 +81,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                 offsets: np.ndarray | None = None, content: np.ndarray | None = None,
                 shape: Element | None = None) -> Batch:
         batch = cls()
-        batch.__dict__.update(_kind=kind, _count=columns.count, _columns=columns.items, _matrix=None,
+        vars(batch).update(_kind=kind, _count=columns.count, _columns=columns.items, _matrix=None,
                               _points=points, _offsets=offsets, _content=content)
         for name, value in columns.shared.items():
             batch.set(name, value)
@@ -169,7 +169,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                 for item, depth in zip(items, self._item_z.tolist(), strict=True):
                     item.__dict__["_z"] = depth
             self.children.extend(items)
-            self.__dict__.update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
+            vars(self).update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
                                  _item_z=None)
         return self
 
@@ -327,7 +327,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     def item_z(self, values: Any) -> None:
         depths = np.broadcast_to(np.asarray(values, dtype=float), (len(self),))
         if self._columns is not None:
-            self.__dict__["_item_z"] = frozen(depths.copy())
+            vars(self)["_item_z"] = frozen(depths.copy())
             return
         for item, depth in zip(self.items, depths.tolist(), strict=True):
             item.z = depth
@@ -379,13 +379,13 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         self._columns = {name: frozen(column[order]) for name, column in self._columns.items()}
         for name in ("_item_z", "_matrix", "_content"):
             if self.__dict__.get(name) is not None:
-                self.__dict__[name] = frozen(self.__dict__[name][order])
+                vars(self)[name] = frozen(self.__dict__[name][order])
         if self._points is not None and self._offsets is not None:
             bounds = self._offsets
             pieces = [self._points[bounds[index]:bounds[index + 1]] for index in order.tolist()]
             lengths = np.array([len(piece) for piece in pieces], dtype=bounds.dtype)
-            self.__dict__["_points"] = frozen(np.concatenate(pieces) if pieces else self._points)
-            self.__dict__["_offsets"] = frozen(np.concatenate(([0], np.cumsum(lengths))).astype(bounds.dtype))
+            vars(self)["_points"] = frozen(np.concatenate(pieces) if pieces else self._points)
+            vars(self)["_offsets"] = frozen(np.concatenate(([0], np.cumsum(lengths))).astype(bounds.dtype))
         return self
 
     def _set_items(self, removed: list[str], columns: Columns) -> None:

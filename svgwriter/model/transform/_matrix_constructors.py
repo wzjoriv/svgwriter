@@ -8,8 +8,8 @@ import math
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ..._internal._typing import Self
     from ...types import PointLike
-    from .matrix import Matrix
 
 __all__ = ["MatrixConstructors"]
 
@@ -19,8 +19,13 @@ class MatrixConstructors:
 
     __slots__ = ()
 
+    if TYPE_CHECKING:
+        def __init__(self, a: float = 1.0, b: float = 0.0, c: float = 0.0, d: float = 1.0, e: float = 0.0,
+                     f: float = 0.0) -> None: ...
+        def __matmul__(self, other: Self) -> Self: ...
+
     @classmethod
-    def translate(cls, tx: float, ty: float = 0.0) -> Matrix:
+    def translate(cls, tx: float, ty: float = 0.0) -> Self:
         """Return a translation.
 
         Parameters
@@ -46,7 +51,7 @@ class MatrixConstructors:
         return cls(1.0, 0.0, 0.0, 1.0, float(tx), float(ty))
 
     @classmethod
-    def scale(cls, sx: float, sy: float | None = None) -> Matrix:
+    def scale(cls, sx: float, sy: float | None = None) -> Self:
         """Return a scaling about the origin.
 
         Parameters
@@ -70,7 +75,7 @@ class MatrixConstructors:
         return cls(sx, 0.0, 0.0, sx if sy is None else sy, 0.0, 0.0)
 
     @classmethod
-    def rotate(cls, degrees: float, *, about: PointLike | None = None) -> Matrix:
+    def rotate(cls, degrees: float, *, about: PointLike | None = None) -> Self:
         """Return a rotation, optionally about a point.
 
         Parameters
@@ -102,7 +107,7 @@ class MatrixConstructors:
         return rotation
 
     @classmethod
-    def flip_x(cls, x: float = 0.0) -> Matrix:
+    def flip_x(cls, x: float = 0.0) -> Self:
         """Return a mirror across a vertical line.
 
         Parameters
@@ -128,7 +133,7 @@ class MatrixConstructors:
         return cls(-1.0, 0.0, 0.0, 1.0, 2.0 * x, 0.0)
 
     @classmethod
-    def flip_y(cls, y: float = 0.0) -> Matrix:
+    def flip_y(cls, y: float = 0.0) -> Self:
         """Return a mirror across a horizontal line.
 
         Parameters
@@ -154,7 +159,7 @@ class MatrixConstructors:
         return cls(1.0, 0.0, 0.0, -1.0, 0.0, 2.0 * y)
 
     @classmethod
-    def skew_x(cls, angle: float) -> Matrix:
+    def skew_x(cls, angle: float) -> Self:
         """Return a horizontal skew.
 
         Parameters
@@ -180,7 +185,7 @@ class MatrixConstructors:
         return cls(1.0, 0.0, math.tan(math.radians(angle)), 1.0, 0.0, 0.0)
 
     @classmethod
-    def skew_y(cls, angle: float) -> Matrix:
+    def skew_y(cls, angle: float) -> Self:
         """Return a vertical skew.
 
         Parameters

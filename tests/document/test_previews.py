@@ -217,3 +217,17 @@ def test_palette_mapping_access_still_works():
 
 def test_png_preview():
     assert svg.Ease("ease-out")._repr_png_().startswith(b"\x89PNG")
+
+
+def test_font_registry_sheet_samples_each_registered_family():
+    from svgwriter._internal._presets import FONTS
+
+    from ..ops.test_fonts import _box_font
+
+    state = FONTS.state()
+    try:
+        svg.registry.font(_box_font("SvgwPreviewBox"))
+        markup = svg.registry.font._repr_svg_()
+    finally:
+        FONTS.restore(state)
+    assert "SvgwPreviewBox" in markup and ">Aa<" in markup

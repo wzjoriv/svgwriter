@@ -63,6 +63,7 @@ GALLERY = {
     "filter_catalogue": Picture("24_presets", "24_filters.svg"),
     "filter_gallery": Picture("24_presets", "24_filter_gallery.svg"),
     "marker_catalogue": Picture("24_presets", "24_markers.svg", background="white"),
+    "photo_poster": Picture("28_photos", "28_poster.svg"),
 }
 
 
