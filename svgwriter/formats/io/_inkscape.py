@@ -16,7 +16,7 @@ __all__ = ["read_transform_centers", "transform_center"]
 
 
 def _placeable(element: Element) -> bool:
-    return hasattr(element, "anchor") and hasattr(element, "bounds")
+    return hasattr(element, "anchor") and hasattr(type(element), "bbox")
 
 
 def read_transform_centers(root: Element) -> None:
@@ -25,7 +25,7 @@ def read_transform_centers(root: Element) -> None:
         attributes = element.attributes
         if (CENTER_X not in attributes and CENTER_Y not in attributes) or not _placeable(element):
             continue
-        box: Any = element.bounds()  # type: ignore[attr-defined]
+        box: Any = element.bbox  # type: ignore[attr-defined]
         if box is None:
             continue
         try:
@@ -42,7 +42,7 @@ def transform_center(element: Element) -> dict[str, float]:
     """The ``inkscape:transform-center-x/y`` attributes for an element whose anchor was set, else nothing."""
     if getattr(element, "_anchor", None) is None or not _placeable(element):
         return {}
-    box: Any = element.bounds()  # type: ignore[attr-defined]
+    box: Any = element.bbox  # type: ignore[attr-defined]
     if box is None:
         return {}
     pivot = element.matrix.apply(*element.anchor)  # type: ignore[attr-defined]

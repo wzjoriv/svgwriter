@@ -29,10 +29,10 @@ class TestOpenPaths:
         with warnings.catch_warnings():
             warnings.simplefilter("error")
             assert len((a - a).d) == 0
-            assert (svg.polyline([(0, 0), (10, 0), (10, 10)]) | b).exact_bbox().width == 15
+            assert (svg.polyline([(0, 0), (10, 0), (10, 10)]) | b).bbox_exact.width == 15
         with pytest.warns(UserWarning, match="stroked"):
             svg.line(0, 0, 10, 0) | svg.line(0, 1, 10, 1)
-        assert (svg.line(0, 0, 10, 0, stroke_width=2).stroked() | b).exact_bbox().width == 15
+        assert (svg.line(0, 0, 10, 0, stroke_width=2).stroked() | b).bbox_exact.width == 15
 
 
 class TestJoinVersusUnion:
@@ -40,13 +40,13 @@ class TestJoinVersusUnion:
         a, b = squares
         joined = a + b
         assert str(joined.d) == "M0 0 H10 V10 H0 Z M5 0 H15 V10 H5 Z"
-        assert joined.contains_point(7, 5)
+        assert joined.contains(7, 5)
         joined.set("fill-rule", "evenodd")
-        assert not joined.contains_point(7, 5) and joined.contains_point(2, 5)
+        assert not joined.contains(7, 5) and joined.contains(2, 5)
 
     def test_or_is_the_true_union_under_both_rules(self, squares):
         a, b = squares
         for rule in ("nonzero", "evenodd"):
             merged = (a | b).update(fill_rule=rule)
             assert len(merged.d.subpaths()) == 1
-            assert merged.contains_point(7, 5) and merged.contains_point(2, 5) and merged.contains_point(13, 5)
+            assert merged.contains(7, 5) and merged.contains(2, 5) and merged.contains(13, 5)

@@ -96,6 +96,6 @@ class TestSharing:
     def test_text_measure_follows_edits(self) -> None:
         label = svg.text("8", font_size=10)
         stack = svg.VStack(label)
-        small = stack.bounds().height
+        small = stack.bbox.height
         label.set("font-size", 40)
-        assert stack.bounds().height > small
+        assert stack.bbox.height > small

@@ -140,7 +140,7 @@ def rects(x: ArrayLike, y: ArrayLike, width: ArrayLike, height: ArrayLike, *, rx
     >>> import svgwriter as svg
     >>> heights = np.array([3, 7, 5])
     >>> bars = svg.batch.rects(np.arange(3) * 6, 10 - heights, 5, heights, fill="slateblue")
-    >>> bars.bounds()
+    >>> bars.bbox
     BBox(x=0.0, y=3.0, width=17.0, height=7.0)
     """
     geometry = {"x": x, "y": y, "width": width, "height": height}

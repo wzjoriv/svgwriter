@@ -123,16 +123,16 @@ def test_vectorized_transforms_match_element_transforms(about):
         target.translate(np.arange(6), 1).rotate(np.arange(6) * 15, about=about).scale([1, 2, 1, 2, 1, 2], about=about)
     assert batch.compact
     np.testing.assert_allclose(batch.column("transform"), elements.column("transform"), atol=1e-9)
-    assert batch.bounds() == pytest.approx(elements.bounds())
+    assert batch.bbox == pytest.approx(elements.bbox)
 
 
 def test_text_and_instance_items_turn_about_their_anchor_in_both_states():
     labels = svg.batch.texts(["a", "b"], [0, 10], 5).rotate(90)
     np.testing.assert_allclose(labels.column("transform"), labels.clone().expand().column("transform"))
     copies = svg.batch.instances(svg.circle(0, 0, 1), [5, 9], 1).scale(2)
-    assert copies.bounds() == pytest.approx(svg.BBox(3, -1, 8, 4))
+    assert copies.bbox == pytest.approx(svg.BBox(3, -1, 8, 4))
     copies.expand().rotate(30)
-    assert copies.bounds().height > 4
+    assert copies.bbox.height > 4
 
 
 def test_clones_share_nothing_mutable():
@@ -146,5 +146,5 @@ def test_clones_share_nothing_mutable():
 
 def test_empty_batch():
     batch = svg.batch.circles([], [], 1)
-    assert len(batch) == 0 and batch.bounds() is None
+    assert len(batch) == 0 and batch.bbox is None
     assert batch.to_string(pretty=False, xml_declaration=False) == "<g/>"

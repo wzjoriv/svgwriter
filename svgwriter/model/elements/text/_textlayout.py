@@ -377,7 +377,7 @@ def _start_offset(holder: Element, length: float) -> float:
 
 def _along_paths(chars: list[Char], boxes: list[Any]) -> None:
     """Move the glyphs of each ``<textPath>`` onto its path: middles at their advance, turned with the tangent."""
-    from ....ops.measure import point_at_length, tangent_at_length, total_length
+    from ....ops.measure import at_length, length, tangent_at_length
     from ...pathdata.data import PathData
 
     runs: dict[int, tuple[Element, list[int]]] = {}
@@ -389,16 +389,16 @@ def _along_paths(chars: list[Char], boxes: list[Any]) -> None:
         guide = _guide(holder)
         if guide is None or not len(guide):
             continue
-        length = total_length(guide)
-        offset = _start_offset(holder, length)
+        total = length(guide)
+        offset = _start_offset(holder, total)
         origin, baseline = boxes[indices[0]].x, boxes[indices[0]].y
         for index in indices:
             box = boxes[index]
             middle = offset + box.x - origin + box.advance / 2
-            if not 0 <= middle <= length:
+            if not 0 <= middle <= total:
                 box.outline, box.color = PathData(), None
                 continue
-            point, tangent = point_at_length(guide, middle), tangent_at_length(guide, middle)
+            point, tangent = at_length(guide, middle), tangent_at_length(guide, middle)
             angle = math.atan2(tangent.y, tangent.x)
             cos, sin, rise = math.cos(angle), math.sin(angle), box.y - baseline
             box.x = point.x - cos * box.advance / 2 - sin * rise

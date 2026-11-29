@@ -101,9 +101,9 @@ class TransformMethods:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).rotate(90).bounds()
+        >>> svg.rect(0, 0, 10, 10).rotate(90).bbox
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
-        >>> svg.rect(0, 0, 10, 10).rotate(90, about="top_left").bounds()
+        >>> svg.rect(0, 0, 10, 10).rotate(90, about="top_left").bbox
         BBox(x=-10.0, y=0.0, width=10.0, height=10.0)
         """
         if not isinstance(degrees, Real):
@@ -132,7 +132,7 @@ class TransformMethods:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(50, 50, 10).scale(2).bounds()
+        >>> svg.circle(50, 50, 10).scale(2).bbox
         BBox(x=30.0, y=30.0, width=40.0, height=40.0)
         """
         return self._compose(Matrix.scale(sx, sy), local, about)
@@ -160,7 +160,7 @@ class TransformMethods:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).skew(45).bounds()
+        >>> svg.rect(0, 0, 10, 10).skew(45).bbox
         BBox(x=-5.0, y=0.0, width=20.0, height=10.0)
         """
         return self._compose(Matrix.skew_y(y_degrees) @ Matrix.skew_x(x_degrees), local, about)
@@ -187,7 +187,7 @@ class TransformMethods:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).flip_x(about=(0, 0)).bounds()
+        >>> svg.rect(0, 0, 10, 10).flip_x(about=(0, 0)).bbox
         BBox(x=-10.0, y=0.0, width=10.0, height=10.0)
         """
         return self.scale(-1, 1, about=about, local=local)
@@ -214,7 +214,7 @@ class TransformMethods:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).flip_y(about=(0, 0)).bounds()
+        >>> svg.rect(0, 0, 10, 10).flip_y(about=(0, 0)).bbox
         BBox(x=0.0, y=-10.0, width=10.0, height=10.0)
         """
         return self.scale(1, -1, about=about, local=local)

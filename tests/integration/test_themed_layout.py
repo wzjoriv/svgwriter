@@ -33,18 +33,18 @@ def test_stacked_text_is_measured_with_the_theme_role_size():
 def test_text_without_a_font_size_stacks_at_the_default_size():
     a, b = svg.text("one"), svg.text("two")
     svg.VStack(a, b, gap=2)
-    assert b.bounds().y > a.bounds().y + a.bounds().height
+    assert b.bbox.y > a.bbox.y + a.bbox.height
 
 
 @pytest.mark.parametrize("theme", ["dark", "print"])
 def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
     bar = stack[3]
-    before = bar.bounds()
+    before = bar.bbox
     doc.theme = theme
     text = doc.to_string()
     assert svg.themes.get(theme).palette.surface.hex in text
-    assert bar.bounds().x == before.x
+    assert bar.bbox.x == before.x
 
 
 @pytest.mark.parametrize("theme", ["dark", "print"])
@@ -57,7 +57,7 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
     expected = [20.0, 30.0, 80.0, 20.0, 25.0, 35.0, 40.0, 10.0, 75.0, 35.0, 20.0, 10.0]
 
     pdf = svg.Document.from_string(doc.export("pdf"), "pdf")
-    boxes = [path.bounds() for path in pdf.root.iter("path")]
+    boxes = [path.bbox for path in pdf.root.iter("path")]
     assert [v for b in boxes for v in (b.x, b.y, b.width, b.height)] == pytest.approx(expected)
 
     slide = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]
@@ -74,9 +74,9 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
 def test_bounds_before_output_agree_with_the_output():
     doc, stack = card()
     title = stack[1]
-    height = title.bounds().height
+    height = title.bbox.height
     doc.theme = doc.theme.replace(fonts={"sizes": {"title": 48}})
-    assert title.bounds().height > height
+    assert title.bbox.height > height
     written = svg.parse(doc.to_string()).find(svg.Rect)
-    box = stack.background.bounds()
+    box = stack.background.bbox
     assert (float(written.get("width")), float(written.get("height"))) == pytest.approx((box.width, box.height), abs=1e-3)

@@ -71,16 +71,16 @@ class TestIndexing:
 
     def test_outline_follows_glyph_edits(self) -> None:
         t = text()
-        box = t.exact_bbox()
+        box = t.bbox_exact
         t[0].translate(0, -20)
-        assert t.exact_bbox().y < box.y - 15
+        assert t.bbox_exact.y < box.y - 15
 
     def test_glyph_bounds_and_to_path(self) -> None:
         t = text(fill="navy").translate(100, 0)
-        b = t[0].bounds()
+        b = t[0].bbox
         assert b is not None and b.x > 100
         p = t[0].to_path()
-        assert p.get("fill") is not None and p.exact_bbox() == pytest.approx(tuple(b), abs=0.5)
+        assert p.get("fill") is not None and p.bbox_exact == pytest.approx(tuple(b), abs=0.5)
 
 
 class TestGlyphGroup:
@@ -93,7 +93,7 @@ class TestGlyphGroup:
     def test_glyphs_transform_freely(self) -> None:
         g = text().glyphs()
         g[3].scale(1.5)
-        assert g[3].bounds().width > text().glyphs()[3].bounds().width * 1.4
+        assert g[3].bbox.width > text().glyphs()[3].bbox.width * 1.4
 
     def test_rendered_text_follows_edits(self) -> None:
         doc = svg.Document(200, 60)
@@ -182,9 +182,9 @@ class TestRanges:
 
     def test_range_bounds_and_path(self) -> None:
         t = text("Hello world")
-        b = t[6:].bounds()
-        assert b is not None and b.x > t[0:5].bounds().x + 20
-        assert t[6:].to_path().exact_bbox() == pytest.approx(tuple(b), abs=0.5)
+        b = t[6:].bbox
+        assert b is not None and b.x > t[0:5].bbox.x + 20
+        assert t[6:].to_path().bbox_exact == pytest.approx(tuple(b), abs=0.5)
 
     def test_range_scale_hint(self) -> None:
         with pytest.raises(TypeError, match=r"glyphs\(\)\[1:3\]"):

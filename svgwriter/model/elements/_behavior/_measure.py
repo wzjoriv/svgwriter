@@ -1,5 +1,5 @@
 """
-Exact measurement for path operands: simplification, stroking, bounds, hit tests and arc length.
+Exact measurement for path operands: simplification, stroking, exact boxes, hit tests and arc length.
 """
 
 from __future__ import annotations
@@ -32,12 +32,12 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).simplified().exact_bbox().width
+        >>> svg.rect(0, 0, 4, 4).simplified().bbox_exact.width
         4.0
         """
-        from ....ops.boolean import simplify
+        from ....ops.boolean import simplified
 
-        return self._result(simplify(self))
+        return self._result(simplified(self))
 
     def stroked(
         self,
@@ -72,15 +72,15 @@ class Measurement:
         --------
         >>> import svgwriter as svg
         >>> outline = svg.line(0, 0, 10, 0, stroke="red").stroked(2)
-        >>> outline.exact_bbox().height, outline.get("fill")
+        >>> outline.bbox_exact.height, outline.get("fill")
         (2.0, 'red')
         """
         from ...._internal._constants import DEFAULT_MITER_LIMIT
-        from ....ops.measure import stroke_to_path
+        from ....ops.measure import stroked
         from ...units.lengths import Length
 
         width = width if width is not None else Length.parse(self.get("stroke-width", 1)).to_user_units()
-        data = stroke_to_path(
+        data = stroked(
             self,
             width,
             cap=cap or str(self.get("stroke-linecap", "butt")),  # type: ignore[arg-type]
@@ -93,8 +93,12 @@ class Measurement:
             path.discard(name)
         return path
 
-    def exact_bbox(self) -> BBox:
-        """Tight bounding box of the transformed outline (skia).
+    @property
+    def bbox_exact(self) -> BBox:
+        """Tight bounding box of the transformed outline, computed from the curves (skia).
+
+        :attr:`bbox` encloses the local box; this one hugs the curves, so it is
+        smaller for rotated or curved outlines.
 
         Returns
         -------
@@ -104,14 +108,14 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(5, 5, 5).exact_bbox()
+        >>> svg.circle(5, 5, 5).bbox_exact
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
         """
-        from ....ops.measure import bounds
+        from ....ops.measure import bbox_exact
 
-        return bounds(self)
+        return bbox_exact(self)
 
-    def contains_point(self, x: Any, y: float | None = None) -> Any:
+    def contains(self, x: Any, y: float | None = None) -> Any:
         """Whether points lie inside the filled outline (skia).
 
         Parameters
@@ -132,9 +136,9 @@ class Measurement:
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> r = svg.rect(0, 0, 10, 10)
-        >>> r.contains_point(5, 5), r.contains_point((20, 5))
+        >>> r.contains(5, 5), r.contains((20, 5))
         (True, False)
-        >>> r.contains_point(np.array([[1, 1], [11, 1], [9, 9]])).tolist()
+        >>> r.contains(np.array([[1, 1], [11, 1], [9, 9]])).tolist()
         [True, False, True]
         """
         import numpy as np
@@ -152,7 +156,8 @@ class Measurement:
         inside = np.fromiter((outline.contains(px, py) for px, py in points), dtype=bool, count=len(points))
         return bool(inside[0]) if single else inside
 
-    def total_length(self) -> float:
+    @property
+    def length(self) -> float:
         """Length of the outline, like ``getTotalLength()`` (skia).
 
         Returns
@@ -163,14 +168,14 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 5).total_length()
+        >>> svg.rect(0, 0, 10, 5).length
         30.0
         """
-        from ....ops.measure import total_length
+        from ....ops.measure import length
 
-        return total_length(self)
+        return length(self)
 
-    def point_at_length(self, distance: float) -> Point:
+    def at_length(self, distance: float) -> Point:
         """Point *distance* along the outline, like ``getPointAtLength()`` (skia).
 
         Parameters
@@ -186,9 +191,75 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.line(0, 0, 10, 0).point_at_length(4)
+        >>> svg.line(0, 0, 10, 0).at_length(4)
         Point(x=4.0, y=0.0)
         """
-        from ....ops.measure import point_at_length
+        from ....ops.measure import at_length
 
-        return point_at_length(self, distance)
+        return at_length(self, distance)
+
+    def tangent_at_length(self, distance: float) -> Point:
+        """The unit direction of travel *distance* along the outline (skia).
+
+        Parameters
+        ----------
+        distance : float
+            Distance from the start of the outline, in user units; clamped to ``0..length``.
+
+        Returns
+        -------
+        Point
+            A unit vector.
+
+        Raises
+        ------
+        ValueError
+            If the outline has zero length.
+
+        See Also
+        --------
+        tangent_at : The same at a fraction of the length.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.line(0, 0, 0, 10).tangent_at_length(4)
+        Point(x=0.0, y=1.0)
+        """
+        from ....ops.measure import tangent_at_length
+
+        return tangent_at_length(self, distance)
+
+    def normal_at_length(self, distance: float) -> Point:
+        """The unit normal *distance* along the outline: the tangent turned 90 degrees counter-clockwise on screen.
+
+        For outlines drawn clockwise on screen, as rectangles, circles and
+        ellipses are, it points outwards.
+
+        Parameters
+        ----------
+        distance : float
+            Distance from the start of the outline, in user units; clamped to ``0..length``.
+
+        Returns
+        -------
+        Point
+            A unit vector.
+
+        Raises
+        ------
+        ValueError
+            If the outline has zero length.
+
+        See Also
+        --------
+        normal_at : The same at a fraction of the length.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.rect(0, 0, 10, 10).normal_at_length(5)
+        Point(x=0.0, y=-1.0)
+        """
+        tangent = self.tangent_at_length(distance)
+        return Point(tangent.y, -tangent.x)

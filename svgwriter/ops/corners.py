@@ -18,7 +18,7 @@ from ..model.units.angles import Angle
 from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON
 from ._skia import Geometry, from_skia, geometry_data, to_skia
 
-__all__ = ["Corner", "CornerFilter", "Fillet", "corners", "round_corners"]
+__all__ = ["Corner", "CornerFilter", "Fillet", "corners", "rounded"]
 
 Fillet = Literal["arc", "quad"]
 """How a rounded corner is drawn: a circular arc or a quadratic curve through the old vertex's pull."""
@@ -162,7 +162,7 @@ def corners(item: Geometry, tolerance: Angle | float = CORNER_TOLERANCE) -> list
 
     See Also
     --------
-    round_corners : Replace corners with fillets.
+    rounded : Replace corners with fillets.
 
     Examples
     --------
@@ -241,7 +241,7 @@ def _fillet(before: tuple[np.ndarray, np.ndarray], after: tuple[np.ndarray, np.n
     return CurveTo(*(float(v) for v in (*(start + incoming * handle), *(end - outgoing * handle), *end)))
 
 
-def round_corners(item: Geometry, radius: float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> PathData:
+def rounded(item: Geometry, radius: float, where: CornerFilter = None, *, fillet: Fillet = "arc") -> PathData:
     """Replace sharp corners with fillets of *radius*.
 
     A fillet shrinks when its neighbours are too short for the radius (sharing
@@ -278,8 +278,8 @@ def round_corners(item: Geometry, radius: float, where: CornerFilter = None, *, 
 
     Examples
     --------
-    >>> from svgwriter.ops import round_corners
-    >>> str(round_corners("M0 0 H10 V10", 2))
+    >>> from svgwriter.ops import rounded
+    >>> str(rounded("M0 0 H10 V10", 2))
     'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
     """
     found = corners(item)
@@ -290,14 +290,14 @@ def round_corners(item: Geometry, radius: float, where: CornerFilter = None, *, 
     for piece, count in zip(pieces := _subpaths(item), _vertex_counts(pieces), strict=True):
         segments, size = piece.segments, len(piece.segments)
         lengths = [_length(segment) for segment in segments]
-        rounded = {joint: offset + joint in chosen for joint in range(count)}
+        chosen_joints = {joint: offset + joint in chosen for joint in range(count)}
         reach: dict[int, float] = {}
-        for joint, is_rounded in rounded.items():
+        for joint, is_rounded in chosen_joints.items():
             if not is_rounded:
                 continue
             before, after = (joint - 1) % size, joint % size
-            room_before = lengths[before] / (2 if rounded.get((joint - 1) % count, False) else 1)
-            room_after = lengths[after] / (2 if rounded.get((joint + 1) % count, False) else 1)
+            room_before = lengths[before] / (2 if chosen_joints.get((joint - 1) % count, False) else 1)
+            room_after = lengths[after] / (2 if chosen_joints.get((joint + 1) % count, False) else 1)
             reach[joint] = min(radius * math.tan(turn_at[offset + joint] / 2), room_before, room_after)
         trimmed = [_trimmed(segment, reach.get(index, 0.0), reach.get((index + 1) % count if piece.closed else index + 1, 0.0))
                    for index, segment in enumerate(segments)]

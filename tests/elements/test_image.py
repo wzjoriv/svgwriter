@@ -48,7 +48,7 @@ class TestConstruction:
 
     def test_explicit_size_is_kept(self) -> None:
         img = svg.Image(np.zeros((2, 2, 3)), 5, 6, 20, 10)
-        assert img.bounds() == (5, 6, 20, 10)
+        assert img.bbox == (5, 6, 20, 10)
 
 
 class TestEditing:
@@ -100,7 +100,7 @@ class TestToImage:
     def test_rasterized_and_placed(self) -> None:
         c = svg.Circle(10, 10, 5, fill="red")
         img = c.to_image(scale=2)
-        assert img.shape == (20, 20) and img.bounds() == (5, 5, 10, 10)
+        assert img.shape == (20, 20) and img.bbox == (5, 5, 10, 10)
         assert np.allclose(img.color[10, 10], (1, 0, 0)) and img.alpha[0, 0, 0] == 0
 
     def test_opaque_background_compacts_alpha(self) -> None:

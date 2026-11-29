@@ -12,7 +12,7 @@ def boxes(*sizes):
 
 
 def corner(element):
-    box = element.bounds()
+    box = element.bbox
     return (round(box.x, 6), round(box.y, 6))
 
 
@@ -34,17 +34,17 @@ def test_stretch_resizes_rects_and_skips_other_shapes():
     a, b = boxes((20, 4), (10, 4))
     dot = svg.circle(0, 0, 2)
     svg.VStack(a, b, dot, align="stretch")
-    assert b.bounds().width == 20 and dot.bounds().width == 4 and corner(dot) == (0, 8)
+    assert b.bbox.width == 20 and dot.bbox.width == 4 and corner(dot) == (0, 8)
 
 
 def test_stretch_restores_the_natural_size_when_the_stack_shrinks():
     wide, narrow = boxes((30, 4), (10, 4))
     stack = svg.VStack(wide, narrow, align="stretch")
-    assert narrow.bounds().width == 30
+    assert narrow.bbox.width == 30
     wide.width = 12
-    assert stack.bounds().width == 12 and narrow.bounds().width == 12
+    assert stack.bbox.width == 12 and narrow.bbox.width == 12
     stack.align_items = "start"
-    assert narrow.bounds().width == 10
+    assert narrow.bbox.width == 10
 
 
 @pytest.mark.parametrize(("justify", "xs"), [
@@ -72,7 +72,7 @@ def test_vstack_justifies_vertically_and_overflow_falls_back():
 def test_padding_forms(padding, expected):
     (a,) = boxes((10, 10))
     stack = svg.VStack(a, padding=padding)
-    box = stack.bounds()
+    box = stack.bbox
     assert (*corner(a), box.width, box.height) == expected
 
 
@@ -80,15 +80,15 @@ def test_gap_spacer_and_fixed_size():
     a, b, c = boxes((10, 10), (10, 10), (10, 10))
     row = svg.HStack(a, svg.Spacer(), b, svg.Spacer(2), c, width=100, gap=5)
     assert [corner(a)[0], corner(b)[0], corner(c)[0]] == pytest.approx([0, 20 + 50 / 3, 90])
-    assert row.bounds().width == 100
+    assert row.bbox.width == 100
 
 
 def test_background_role_shape_and_scaled_shape():
     (a,) = boxes((20, 10))
     card = svg.VStack(a, padding=5, background="surface")
-    assert card.background.classes == ["role-surface"] and card.background.bounds() == card.bounds()
+    assert card.background.classes == ["role-surface"] and card.background.bbox == card.bbox
     card.background = svg.ellipse(0, 0, 1, 1)
-    assert card.background.bounds() == svg.BBox(0, 0, 30, 20)
+    assert card.background.bbox == svg.BBox(0, 0, 30, 20)
     card.background = None
     assert len(card) == 1
 
@@ -98,8 +98,8 @@ def test_text_is_measured_by_its_line_box():
     row = svg.HStack(*labels, gap=4)
     first, second = (svg.layout._measure.text_box(t) for t in labels)
     assert first.height == second.height
-    assert row.bounds().height == pytest.approx(first.height)
-    assert labels[1].bounds().x > labels[0].bounds().x
+    assert row.bbox.height == pytest.approx(first.height)
+    assert labels[1].bbox.x > labels[0].bbox.x
 
 
 def test_tracks_parse_and_size():
@@ -116,14 +116,14 @@ def test_grid_fixed_auto_and_fr_tracks():
     a, b, c = boxes((5, 5), (12, 5), (5, 5))
     grid = svg.Grid(a, b, c, columns=[20, "auto", "1fr"], rows=["auto"], width=60, gap=(2, 0), justify="start")
     assert [corner(x)[0] for x in (a, b, c)] == [0, 22, 36]
-    assert grid.bounds().width == 60
+    assert grid.bbox.width == 60
 
 
 def test_grid_cells_align_and_span():
     keys = boxes(*[(10, 10)] * 5)
     grid = svg.Grid(*keys, columns=3, gap=2, align="center")
     grid.span(keys[3], columns=2)
-    assert keys[3].bounds() == svg.BBox(0, 12, 22, 10)
+    assert keys[3].bbox == svg.BBox(0, 12, 22, 10)
     grid.justify_items = "center"
     dot = grid.add(svg.circle(0, 0, 2))
     assert corner(dot) == (3, 27)
@@ -134,9 +134,9 @@ def test_grid_cells_align_and_span():
 def test_grid_rows_and_implicit_rows():
     items = boxes(*[(4, 4)] * 5)
     grid = svg.Grid(*items, columns=2, rows=[10])
-    assert grid.bounds().height == 18
+    assert grid.bbox.height == 18
     grid.columns = 5
-    assert grid.bounds().height == 10
+    assert grid.bbox.height == 10
 
 
 def test_nested_layouts_stretch_and_follow_changes():
@@ -145,12 +145,12 @@ def test_nested_layouts_stretch_and_follow_changes():
     other = svg.VStack(svg.text("Other key", font_size=12), padding=4, background=svg.rect(0, 0, 1, 1, rx=3))
     grid = svg.Grid(key, other, columns=2, gap=4)
     card = svg.VStack(svg.rect(0, 0, 200, 10), grid, gap=8, padding=10, align="stretch", background="surface")
-    assert key.bounds().width == other.bounds().width == pytest.approx(98)
+    assert key.bbox.width == other.bbox.width == pytest.approx(98)
     assert key.background.get("width") == pytest.approx(98)
     grid.gap = 20
-    assert key.bounds().width == pytest.approx(90)
+    assert key.bbox.width == pytest.approx(90)
     label.text_content = "A much longer label than before"
-    assert key.bounds().width > 90 and card.bounds().width > 220
+    assert key.bbox.width > 90 and card.bbox.width > 220
 
 
 def test_relayout_after_adding_a_child_and_reading_bounds():
@@ -166,10 +166,10 @@ def test_units_follow_the_document_scale():
     a, b = boxes((10, 10), (10, 10))
     stack = doc.add(svg.VStack(a, b, gap=svg.mm(2), padding="1cm"))
     assert corner(b) == pytest.approx((10, 22))
-    assert stack.bounds().height == pytest.approx(42)
-    assert svg.VStack(*boxes((1, 1), (1, 1)), gap="1in").bounds().height == pytest.approx(98)
+    assert stack.bbox.height == pytest.approx(42)
+    assert svg.VStack(*boxes((1, 1), (1, 1)), gap="1in").bbox.height == pytest.approx(98)
     with pytest.raises(ValueError):
-        svg.VStack(gap="10%").bounds()
+        svg.VStack(gap="10%").bbox  # noqa: B018
 
 
 def test_invalid_names_are_reported():
@@ -188,7 +188,7 @@ def test_output_is_plain_groups_and_clones_keep_layout():
     assert "translate(14)" in text and "foreignObject" not in text
     twin = card.clone()
     twin.gap = 10
-    assert twin[2].bounds().x == 20 and b.bounds().x == 14
+    assert twin[2].bbox.x == 20 and b.bbox.x == 14
     assert svg.parse(text).tag == "g"
 
 

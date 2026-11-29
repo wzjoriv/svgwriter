@@ -60,7 +60,7 @@ class TestScript:
         assert len(root.findall(f".//{SVG}circle")) == 4
 
     def test_missing_font_family_warns(self) -> None:
-        code = 'label = doc.text("Hi", x=0, y=10, font_family="Zz No Such Family")\\nassert label.bounds() is not None'
+        code = 'label = doc.text("Hi", x=0, y=10, font_family="Zz No Such Family")\\nassert label.bbox is not None'
         result = run("svgwriter_script.py", f"--code={code}")
         assert result.returncode == 0, result.stderr
         assert b"Zz No Such Family" in result.stdout

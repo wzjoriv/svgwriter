@@ -48,7 +48,7 @@ def test_behaviours_and_smil_play_together():
         frame = baked.at(0.5)
         box = frame.root.find(svg.Rect)
         assert float(box.get("opacity")) == pytest.approx(0.5)
-        assert box.bounds().x == pytest.approx(SPEED * 0.5)
+        assert box.bbox.x == pytest.approx(SPEED * 0.5)
         assert ".role-shape" in frame.to_string()
     finally:
         svg.preset.behavior.unregister("integration_drift")

@@ -96,7 +96,7 @@ def wireframe(target: Document | Element, *, color: str = WIREFRAME_COLOR, width
             element.style = style
             parent = element.parent
             if bounds and element.tag != "text" and parent is not None and parent.tag not in _DEFINITIONS:
-                found = element.bounds() if hasattr(element, "bounds") else None
+                found = getattr(element, "bbox", None)
                 if found is not None:
                     box = Rect(found.x, found.y, found.width, found.height, fill="none", stroke=color,
                                stroke_width=width / 2, stroke_dasharray=WIREFRAME_BOUNDS_DASH)

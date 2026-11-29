@@ -151,7 +151,7 @@ class ItemTransforms:
         --------
         >>> import svgwriter as svg
         >>> dots = svg.batch.circles([0, 10], 0, 1).scale([1, 3])
-        >>> dots.bounds().width
+        >>> dots.bbox.width
         14.0
         """
         x = self._per_item(sx)

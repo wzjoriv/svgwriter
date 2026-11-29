@@ -96,4 +96,4 @@ def test_interpolate_compact_batches_column_by_column():
 def test_layout_measures_compact_batches():
     stack = svg.HStack(scatter(5), svg.rect(0, 0, 10, 10), gap=5)
     page(stack).to_string()
-    assert stack.bounds().width > 10
+    assert stack.bbox.width > 10

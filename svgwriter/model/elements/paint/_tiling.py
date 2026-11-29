@@ -121,7 +121,7 @@ class PatternTiling:
         >>> svg.Pattern.from_image(tile).tile()
         BBox(x=0.0, y=0.0, width=4.0, height=4.0)
         """
-        box = image.bounds() or BBox(0.0, 0.0, 0.0, 0.0)
+        box = image.bbox or BBox(0.0, 0.0, 0.0, 0.0)
         copy = image.clone()
         copy.translate(-box.x, -box.y)
         kwargs.setdefault("pattern_units", "userSpaceOnUse")

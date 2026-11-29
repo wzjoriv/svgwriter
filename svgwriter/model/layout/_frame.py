@@ -94,7 +94,7 @@ def settled(root: Element) -> Generator[None, None, None]:
     >>> import svgwriter as svg
     >>> stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)
     >>> with svg.layout.settled(stack):
-    ...     stack.bounds().height
+    ...     stack.bbox.height
     25.0
     """
     with _layout_pass():
@@ -135,7 +135,7 @@ class Frame(Group):
     --------
     >>> import svgwriter as svg
     >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), background="surface")
-    >>> card.bounds()
+    >>> card.bbox
     BBox(x=0.0, y=0.0, width=56.0, height=18.0)
     """
 
@@ -172,7 +172,7 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> box = svg.VStack(svg.rect(0, 0, 10, 10))
         >>> box.padding = (2, 4)
-        >>> box.bounds().width
+        >>> box.bbox.width
         18.0
         """
         return self._padding
@@ -191,7 +191,7 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> row = svg.HStack(svg.rect(0, 0, 10, 10))
         >>> row.width = 50
-        >>> row.bounds().width
+        >>> row.bbox.width
         50.0
         """
         return self._width
@@ -208,7 +208,7 @@ class Frame(Group):
         --------
         >>> import svgwriter as svg
         >>> column = svg.VStack(svg.rect(0, 0, 10, 10), height=40)
-        >>> column.bounds().height
+        >>> column.bbox.height
         40.0
         """
         return self._height
@@ -228,7 +228,7 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5)
         >>> card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")
-        >>> card.background.bounds()
+        >>> card.background.bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """
         child = self._background_child
@@ -390,7 +390,7 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="surface")
         >>> twin = card.clone()
-        >>> twin.background is twin.children[0], twin.bounds() == card.bounds()
+        >>> twin.background is twin.children[0], twin.bbox == card.bbox
         (True, True)
         """
         duplicate = super().clone(linked)  # type: ignore[call-overload]

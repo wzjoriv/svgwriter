@@ -21,14 +21,14 @@ def a4_stack() -> tuple[svg.Document, list[svg.Rect]]:
 def test_layout_lengths_count_in_page_millimetres():
     doc, boxes = a4_stack()
     assert doc.root.get("viewBox").width == 210
-    assert [box.bounds().y for box in boxes] == pytest.approx([10, 35, 60])
+    assert [box.bbox.y for box in boxes] == pytest.approx([10, 35, 60])
 
 
 def test_attribute_lengths_count_in_page_millimetres():
     doc = svg.Document(size="a4")
     bar = doc.rect(svg.mm(5), 0, svg.cm(1), "1in", stroke_width=svg.pt(1))
     assert 'x="5" y="0" width="10" height="25.4"' in doc.to_string()
-    assert bar.bounds().width == 10 and bar.stroke_width == pytest.approx(25.4 / 72)
+    assert bar.bbox.width == 10 and bar.stroke_width == pytest.approx(25.4 / 72)
 
 
 def test_lengths_set_before_joining_the_page_convert_on_arrival():
@@ -47,8 +47,8 @@ def test_svg_text_keeps_svg_units():
 def test_path_tools_take_page_millimetres():
     doc = svg.Document(size="a4")
     square = doc.rect(0, 0, 40, 40)
-    assert square.round_corners(svg.mm(3)).bounds().width == pytest.approx(40)
-    assert square.between(0, svg.mm(10), by="length").total_length() == pytest.approx(10)
+    assert square.rounded(svg.mm(3)).bbox.width == pytest.approx(40)
+    assert square.between(0, svg.mm(10), by="length").length == pytest.approx(10)
 
 
 def test_a_20mm_rect_is_20mm_in_the_pdf_and_the_browser_render(tmp_path):
@@ -59,8 +59,8 @@ def test_a_20mm_rect_is_20mm_in_the_pdf_and_the_browser_render(tmp_path):
     back = svg.Document.open(pdf)
     millimetres_per_unit = 210 / float(back.root.get("width"))
     square = min((element for element in back.root.iter() if element.tag in {"rect", "path"}),
-                 key=lambda element: element.bounds().width)
-    assert square.bounds().width * millimetres_per_unit == pytest.approx(20, abs=0.05)
+                 key=lambda element: element.bbox.width)
+    assert square.bbox.width * millimetres_per_unit == pytest.approx(20, abs=0.05)
     doc.rect(0, 30, svg.mm(210), 1, fill="black")
     pixels = svg.ops.render_svg(doc.to_string(), 800, 1200)[..., 3] > 0.5
     square, page = pixels[:20].any(axis=0).sum(), pixels[100:].any(axis=0).sum()
@@ -93,7 +93,7 @@ def test_grid_tracks_take_page_units():
     doc = svg.Document(size=svg.size.a4)
     grid = svg.Grid(*[svg.rect(0, 0, 20, 20) for _ in range(4)], columns=2, gap=svg.mm(3), width=svg.mm(100))
     doc += grid
-    assert (grid.bounds().width, grid.bounds().height) == (100, 43)
+    assert (grid.bbox.width, grid.bbox.height) == (100, 43)
 
 
 def test_png_takes_units_per_inch_like_pdf():

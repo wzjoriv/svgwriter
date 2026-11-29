@@ -33,17 +33,17 @@ class TestBooleanOps:
         for result in (a | b, a & b, a - b, a ^ b):
             assert isinstance(result, svg.Path) and len(result.d) > 2
             assert result.get("fill") == "red" and result.id is None
-        assert (a | b).exact_bbox() == svg.BBox(10, 0, 100, 100)
-        assert (a & b).exact_bbox() == svg.BBox(50, 10, 40, 80)
-        assert (a - b).exact_bbox() == svg.BBox(10, 10, 40, 80)
+        assert (a | b).bbox_exact == svg.BBox(10, 0, 100, 100)
+        assert (a & b).bbox_exact == svg.BBox(50, 10, 40, 80)
+        assert (a - b).bbox_exact == svg.BBox(10, 10, 40, 80)
 
     def test_reflected_operators_with_path_data(self) -> None:
         square = PathData("M0 0 H10 V10 H0 Z")
         circle = svg.Circle(10, 10, 5, fill="blue")
         assert isinstance(square | circle, svg.Path)
         assert isinstance(square & circle, svg.Path)
-        assert (square - circle).contains_point(1, 1)
-        assert not (square - circle).contains_point(9, 9)
+        assert (square - circle).contains(1, 1)
+        assert not (square - circle).contains(9, 9)
         assert isinstance("M0 0 H10 V10 H0 Z" ^ circle, svg.Path)
 
     def test_in_place_operators_on_paths(self) -> None:
@@ -51,11 +51,11 @@ class TestBooleanOps:
         same = p
         p |= svg.Rect(10, 0, 10, 10)
         assert p is same and not p.has("transform")
-        assert p.exact_bbox() == svg.BBox(5, 0, 15, 10)
+        assert p.bbox_exact == svg.BBox(5, 0, 15, 10)
         p -= svg.Rect(5, 0, 5, 10)
         p &= svg.Rect(0, 0, 18, 10)
         p ^= svg.Rect(12, 0, 2, 10)
-        assert p.exact_bbox() == svg.BBox(10, 0, 8, 10)
+        assert p.bbox_exact == svg.BBox(10, 0, 8, 10)
 
     def test_union_of_many_and_methods(self) -> None:
         dots = [svg.Circle(x, 0, 1) for x in range(0, 10, 3)]
@@ -67,11 +67,11 @@ class TestBooleanOps:
 
     def test_transforms_and_fill_rule_are_honoured(self) -> None:
         moved = svg.Rect(0, 0, 10, 10, transform="translate(100)")
-        assert (moved | svg.Rect(100, 0, 1, 1)).exact_bbox().x == 100
+        assert (moved | svg.Rect(100, 0, 1, 1)).bbox_exact.x == 100
         donut = svg.Path("M0 0 H10 V10 H0 Z M2 2 H8 V8 H2 Z", fill_rule="evenodd")
-        assert not donut.contains_point(5, 5) and donut.contains_point(1, 1)
+        assert not donut.contains(5, 5) and donut.contains(1, 1)
         merged = donut | svg.Rect(20, 0, 1, 1)
-        assert not merged.has("fill-rule") and not merged.contains_point(5, 5)
+        assert not merged.has("fill-rule") and not merged.contains(5, 5)
 
     def test_text_outlines_take_part(self) -> None:
         with warnings.catch_warnings():
@@ -79,35 +79,35 @@ class TestBooleanOps:
             label = svg.Text("H", x=10, y=50, font_size=40, font_family=FONT)
             stencil = svg.Rect(0, 0, 60, 60, fill="black") - label
             assert isinstance(stencil, svg.Path)
-            assert stencil.exact_bbox() == svg.BBox(0, 0, 60, 60)
+            assert stencil.bbox_exact == svg.BBox(0, 0, 60, 60)
             assert len(stencil.d.subpaths()) >= 2
-            assert label.to_path().exact_bbox().width > 0
+            assert label.to_path().bbox_exact.width > 0
 
 
 class TestMeasurement:
     def test_length_and_points(self) -> None:
         circle = svg.Circle(0, 0, 10)
-        assert math.isclose(circle.total_length(), 2 * math.pi * 10, rel_tol=1e-3)
-        start = circle.point_at_length(0)
+        assert math.isclose(circle.length, 2 * math.pi * 10, rel_tol=1e-3)
+        start = circle.at_length(0)
         assert math.isclose(start.x, -10) and math.isclose(start.y, 0, abs_tol=1e-6)
         line = svg.Path("M0 0 H10 M0 5 H10")
-        assert line.total_length() == 20
-        assert line.point_at_length(15) == svg.Point(5, 5)
-        assert line.point_at_length(100) == svg.Point(10, 5)
+        assert line.length == 20
+        assert line.at_length(15) == svg.Point(5, 5)
+        assert line.at_length(100) == svg.Point(10, 5)
         assert ops.tangent_at_length(line, 2) == svg.Point(1, 0)
 
     def test_zero_length(self) -> None:
         with pytest.raises(ValueError, match="zero length"):
-            ops.point_at_length(PathData("M0 0"), 1)
+            ops.at_length(PathData("M0 0"), 1)
 
     def test_bounds_are_exact_for_curves(self) -> None:
         circle = svg.Circle(5, 5, 5)
-        assert circle.exact_bbox() == svg.BBox(0, 0, 10, 10)
-        assert ops.bounds("M0 0 C0 10 10 10 10 0").height == pytest.approx(7.5)
+        assert circle.bbox_exact == svg.BBox(0, 0, 10, 10)
+        assert ops.bbox_exact("M0 0 C0 10 10 10 10 0").height == pytest.approx(7.5)
 
     def test_contains(self) -> None:
-        assert svg.Rect(0, 0, 5, 5).contains_point(1, 1)
-        assert not svg.Rect(0, 0, 5, 5, transform="translate(10)").contains_point(1, 1)
+        assert svg.Rect(0, 0, 5, 5).contains(1, 1)
+        assert not svg.Rect(0, 0, 5, 5, transform="translate(10)").contains(1, 1)
 
     def test_simplify(self) -> None:
         bow = svg.Path("M0 0 L10 10 L10 0 L0 10 Z", fill="green")
@@ -118,9 +118,9 @@ class TestMeasurement:
         line = svg.Line(0, 0, 10, 0, stroke="red", stroke_width=4, stroke_linecap="round")
         outline = line.stroked()
         assert outline.get("fill") == "red" and not outline.has("stroke")
-        assert outline.exact_bbox() == svg.BBox(-2, -2, 14, 4)
-        assert ops.bounds(ops.stroke_to_path(line, 2, cap="butt")) == svg.BBox(0, -1, 10, 2)
-        assert line.stroked(2, cap="square", join="bevel", miter_limit=2).exact_bbox().width == 12
+        assert outline.bbox_exact == svg.BBox(-2, -2, 14, 4)
+        assert ops.bbox_exact(ops.stroked(line, 2, cap="butt")) == svg.BBox(0, -1, 10, 2)
+        assert line.stroked(2, cap="square", join="bevel", miter_limit=2).bbox_exact.width == 12
 
 
 class TestText:
@@ -129,15 +129,15 @@ class TestText:
             warnings.simplefilter("ignore")
             path = svg.text_to_path("Hello", FONT, 24, fill="navy", x=10, y=40)
         assert isinstance(path, svg.Path) and path.get("fill") == "navy"
-        box = path.exact_bbox()
+        box = path.bbox_exact
         assert 10 <= box.x < 14 and box.y < 40 and box.y + box.height <= 41
 
     def test_anchor_weight_italic(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            start = ops.bounds(ops.text_outline("Mid", FONT, 20, anchor="start"))
-            middle = ops.bounds(ops.text_outline("Mid", FONT, 20, anchor="middle"))
-            end = ops.bounds(ops.text_outline("Mid", FONT, 20, anchor="end"))
+            start = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="start"))
+            middle = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="middle"))
+            end = ops.bbox_exact(ops.text_outline("Mid", FONT, 20, anchor="end"))
             assert start.x > middle.x > end.x
             regular = ops.text_width("Wide", FONT, 20)
             bold = ops.text_width("Wide", FONT, 20, weight="bold")

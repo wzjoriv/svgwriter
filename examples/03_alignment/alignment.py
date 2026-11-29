@@ -8,14 +8,14 @@ Run it from this folder with ``python alignment.py``, or open ``alignment.ipynb`
 import svgwriter as svg
 
 # %% [markdown]
-# Draw the card. `bounds()` gives its box, with named points such as `center`, `top_left` and `bottom`.
+# Draw the card. `bbox` gives its box, with named points such as `center`, `top_left` and `bottom`.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
 doc = svg.Document(320, 180)
 doc.rect(0, 0, 320, 180, fill="#f1f5f9")
 card = doc.rect(50, 45, 220, 100, rx=12, fill="white", stroke="#0369a1", stroke_width=2)
-box = card.bounds()
+box = card.bbox
 print(box.center, box.top_left, box.bottom_right)
 doc
 

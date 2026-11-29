@@ -118,7 +118,7 @@ def extent(child: Element) -> BBox | None:
     """The box a layout gives *child*, in the group's coordinates.
 
     Text counts by its line box (:func:`text_box`), everything else by its
-    :meth:`~svgwriter.model.elements.Transformable.bounds`.
+    :attr:`~svgwriter.model.elements.Transformable.bbox`.
 
     Parameters
     ----------
@@ -142,7 +142,7 @@ def extent(child: Element) -> BBox | None:
     if child.tag == "text":
         box = text_box(child)
         return None if box is None else _transformed(box, child.matrix)
-    return child.bounds()
+    return child.bbox
 
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:
@@ -162,8 +162,8 @@ def move(child: Element, box: BBox, x: float, y: float) -> None:
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._measure import move
     >>> r = svg.rect(0, 0, 4, 2)
-    >>> move(r, r.bounds(), 5, 6)
-    >>> r.bounds()
+    >>> move(r, r.bbox, 5, 6)
+    >>> r.bbox
     BBox(x=5.0, y=6.0, width=4.0, height=2.0)
     """
     dx, dy = x - box.x, y - box.y
@@ -209,7 +209,7 @@ def release(child: Element) -> None:
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._measure import release, resize
     >>> r = svg.rect(0, 0, 4, 2)
-    >>> resize(r, r.bounds(), 10, None)
+    >>> resize(r, r.bbox, 10, None)
     >>> release(r)
     >>> r.get("width")
     4
@@ -240,8 +240,8 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._measure import resize
     >>> r = svg.rect(0, 0, 4, 2).scale(2, about="top_left")
-    >>> resize(r, r.bounds(), 20, None)
-    >>> r.get("width"), r.bounds().width
+    >>> resize(r, r.bbox, 20, None)
+    >>> r.get("width"), r.bbox.width
     (10.0, 20.0)
     """
     if hasattr(child, "_stretch"):

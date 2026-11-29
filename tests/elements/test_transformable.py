@@ -75,7 +75,7 @@ class TestAnchor:
     def test_scale_about_anchor_keeps_position(self) -> None:
         c = svg.Circle(50, 50, 10).scale(2)
         assert close(c.position, (50, 50))
-        assert close(c.bounds(), (30, 30, 40, 40))
+        assert close(c.bbox, (30, 30, 40, 40))
 
     def test_explicit_pivot(self) -> None:
         c = svg.Circle(10, 0, 1).rotate(90, about=(0, 0))
@@ -98,11 +98,11 @@ class TestFrames:
     def test_local_vs_parent_scale_differ_after_rotation(self) -> None:
         a = svg.Rect(0, 0, 2, 2).rotate(90).scale(3, 1)
         b = svg.Rect(0, 0, 2, 2).rotate(90).scale(3, 1, local=True)
-        assert close(a.bounds(), (-2, 0, 6, 2)) and close(b.bounds(), (0, -2, 2, 6))
+        assert close(a.bbox, (-2, 0, 6, 2)) and close(b.bbox, (0, -2, 2, 6))
 
     def test_skew(self) -> None:
         r = svg.Rect(0, 0, 2, 2).skew(45)
-        box = r.bounds()
+        box = r.bbox
         assert math.isclose(box.width, 4) and close(r.position, (1, 1))
 
     def test_apply(self) -> None:
@@ -120,14 +120,14 @@ class TestPosition:
         assert close(svg.Rect(0, 0, 4, 4).rotate(30).place(0, 0).position, (0, 0))
 
     def test_no_bbox_bounds_is_none(self) -> None:
-        assert svg.Image("a.png").bounds() is None and svg.Image("a.png").anchor == (0, 0)
+        assert svg.Image("a.png").bbox is None and svg.Image("a.png").anchor == (0, 0)
 
     def test_image_and_use_bboxes(self) -> None:
-        assert svg.Image("a.png", 1, 2, 3, 4).bounds() == (1, 2, 3, 4)
+        assert svg.Image("a.png", 1, 2, 3, 4).bbox == (1, 2, 3, 4)
         doc = svg.Document(10, 10)
         r = doc.define(svg.Rect(0, 0, 2, 2))
         u = doc.add(svg.Use(r, x=5))
-        assert u.bounds() == (5, 0, 2, 2)
+        assert u.bbox == (5, 0, 2, 2)
 
 
 class TestOperators:
@@ -144,8 +144,8 @@ class TestOperators:
 
     def test_times_number_scales_copy(self) -> None:
         c = svg.Circle(5, 5, 1)
-        assert close((c * 3).bounds(), (2, 2, 6, 6)) and close((2 * c).bounds(), (3, 3, 4, 4))
-        assert close((c * (2, 1)).bounds(), (3, 4, 4, 2))
+        assert close((c * 3).bbox, (2, 2, 6, 6)) and close((2 * c).bbox, (3, 3, 4, 4))
+        assert close((c * (2, 1)).bbox, (3, 4, 4, 2))
 
     def test_times_transform_points_to_at(self) -> None:
         with pytest.raises(TypeError, match="@"):
@@ -255,20 +255,20 @@ class TestArithmetic:
         c *= 2
         c /= 2
         c @= 90
-        assert c is same and close(c.position, (4, 0)) and c.bounds() == pytest.approx((3, -1, 2, 2))
+        assert c is same and close(c.position, (4, 0)) and c.bbox == pytest.approx((3, -1, 2, 2))
 
     def test_at_number_rotates_about_anchor(self) -> None:
         r = svg.Rect(0, 0, 4, 2) @ 90
-        assert str(r.matrix) == "rotate(90 2 1)" and r.bounds() == pytest.approx((1, -1, 2, 4))
+        assert str(r.matrix) == "rotate(90 2 1)" and r.bbox == pytest.approx((1, -1, 2, 4))
 
     def test_divide(self) -> None:
-        assert (svg.Circle(5, 5, 4) / 2).bounds() == pytest.approx((3, 3, 4, 4))
-        assert (svg.Circle(5, 5, 4) / (2, 1)).bounds() == pytest.approx((3, 1, 4, 8))
+        assert (svg.Circle(5, 5, 4) / 2).bbox == pytest.approx((3, 3, 4, 4))
+        assert (svg.Circle(5, 5, 4) / (2, 1)).bbox == pytest.approx((3, 1, 4, 8))
 
     def test_element_operands_keep_their_meaning(self) -> None:
         a, b = svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10)
         assert isinstance(a + b, svg.Group)
-        assert (a - b).exact_bbox() == (0, 0, 5, 10)
+        assert (a - b).bbox_exact == (0, 0, 5, 10)
 
     def test_path_in_place_offsets(self) -> None:
         p = svg.Path("M0 0 L10 0")
@@ -289,13 +289,13 @@ class TestArithmetic:
         c = svg.Circle(0, 0, 1) + np.array([2.0, 3.0])
         assert close(c.position, (2, 3))
         assert close((svg.Circle(0, 0, 1) + np.float32(1.5)).position, (1.5, 1.5))
-        assert (svg.Circle(0, 0, 1) * np.int64(2)).bounds() == pytest.approx((-2, -2, 4, 4))
+        assert (svg.Circle(0, 0, 1) * np.int64(2)).bbox == pytest.approx((-2, -2, 4, 4))
 
 
 class TestFlip:
     def test_flip_about_anchor(self) -> None:
         tri = svg.Polygon([(0, 0), (10, 0), (0, 5)]).flip_x()
-        assert tri.bounds() == pytest.approx((0, 0, 10, 5)) and str(tri.matrix) == "matrix(-1 0 0 1 10 0)"
+        assert tri.bbox == pytest.approx((0, 0, 10, 5)) and str(tri.matrix) == "matrix(-1 0 0 1 10 0)"
         assert close(tri.matrix.apply(0, 0), (10, 0))
         assert close(svg.Rect(0, 0, 4, 4).flip_y().matrix.apply(0, 0), (0, 4))
 
@@ -367,22 +367,39 @@ class TestNamedPoints:
         with pytest.raises(ValueError, match="top_left"):
             box.point("north")
 
+    def test_bbox_is_in_parent_coordinates_for_every_kind(self):
+        shapes = [svg.rect(0, 0, 4, 2), svg.circle(1, 1, 1), svg.line(0, 0, 4, 2), svg.path("M0 0 H4 V2")]
+        for shape in shapes:
+            x, y, width, height = shape.translate(10, 20).local_bbox()
+            assert shape.bbox == pytest.approx((x + 10, y + 20, width, height))
+        assert svg.group(svg.rect(0, 0, 2, 2)).translate(1, 1).bbox == (1, 1, 2, 2)
+        assert svg.Image(href="x.png", x=1, y=2, width=3, height=4).scale(2, about=(0, 0)).bbox == (2, 4, 6, 8)
+        assert svg.Use(svg.circle(0, 0, 2), x=10, y=20).bbox == (8, 18, 4, 4)
+        assert svg.HStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4), gap=2).bbox == (0, 0, 10, 4)
+        assert svg.text("Hi", x=0, y=20).bbox.width > 0 and svg.text("Hi", x=0, y=20)[0].bbox.width > 0
+        assert svg.Group().bbox is None
+
+    def test_bbox_exact_hugs_the_curves(self):
+        ring = svg.circle(0, 0, 10).rotate(45, about=(0, 0))
+        assert ring.bbox_exact == pytest.approx((-10, -10, 20, 20), abs=0.01)
+        assert ring.bbox.width > ring.bbox_exact.width
+
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
         r.place(0, 0, at="top_left")
-        assert r.bounds().top_left == pytest.approx((0, 0))
+        assert r.bbox.top_left == pytest.approx((0, 0))
 
     def test_align_edges_stack_and_offset(self):
         a = svg.rect(0, 0, 40, 10)
         b = svg.circle(0, 0, 5).align(a, "left")
-        assert b.bounds().left == pytest.approx(0) and b.bounds().center.y == pytest.approx(5)
+        assert b.bbox.left == pytest.approx(0) and b.bbox.center.y == pytest.approx(5)
         c = svg.rect(100, 100, 10, 4).align(a, "top", to="bottom", offset=(0, 2))
-        assert c.bounds() == pytest.approx((15, 12, 10, 4))
+        assert c.bbox == pytest.approx((15, 12, 10, 4))
 
     def test_align_to_point_and_groups(self):
         g = svg.group(svg.rect(0, 0, 2, 2), svg.rect(4, 4, 2, 2))
         g.align((10, 10), "center")
-        assert g.bounds().center == pytest.approx((10, 10))
+        assert g.bbox.center == pytest.approx((10, 10))
 
     def test_align_rejects_unknown_targets(self):
         with pytest.raises(TypeError, match="align"):

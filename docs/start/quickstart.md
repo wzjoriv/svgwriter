@@ -34,7 +34,7 @@ Geometry attributes (`cx`, `x`, `d`, ...) stay as written; placement goes throug
 
 ```python
 ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)    # boolean difference, a <path>
-print(ring.total_length(), ring.contains_point(30, 0))
+print(ring.length, ring.contains(30, 0))
 doc += ring.place(100, 60).update(fill="tomato", opacity=0.7)
 ```
 

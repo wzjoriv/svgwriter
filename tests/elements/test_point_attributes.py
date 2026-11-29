@@ -46,4 +46,4 @@ def test_rotated_elements_use_their_transformed_bounds(scene):
     bar = doc.rect(0, 0, 40, 10).rotate(90)
     bar.center = box.center
     assert bar.center == pytest.approx(box.center)
-    assert bar.bounds().width == pytest.approx(10)
+    assert bar.bbox.width == pytest.approx(10)

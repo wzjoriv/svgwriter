@@ -1,8 +1,8 @@
 """Geometry backed by skia: boolean operations, measurement, text outlines.
 
 The same features are reachable from elements: ``a | b``,
-``a & b``, ``a - b``, ``a ^ b``, ``shape.total_length()``,
-``shape.contains_point(x, y)`` and so on.
+``a & b``, ``a - b``, ``a ^ b``, ``shape.length``,
+``shape.contains(x, y)`` and so on.
 
 Example
 -------
@@ -17,20 +17,20 @@ from __future__ import annotations
 
 from ._skia import Geometry, from_skia, to_skia
 from .along import distribute, frames, sample
-from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
+from .boolean import BooleanOp, combine, difference, intersection, simplified, union, xor
 from .composite import Operator, composite_rgba, resolve_operator
-from .corners import Corner, CornerFilter, Fillet, corners, round_corners
+from .corners import Corner, CornerFilter, Fillet, corners, rounded
 from .interpolate import interpolate
 from .measure import (
     Cap,
     Join,
-    bounds,
+    at_length,
+    bbox_exact,
     contains,
-    point_at_length,
+    length,
     segment,
-    stroke_to_path,
+    stroked,
     tangent_at_length,
-    total_length,
 )
 from .parallel import rasterize_many
 from .plot import to_matplotlib
@@ -55,7 +55,7 @@ __all__ = [
     "Join",
     "Operator",
     "Typeface",
-    "bounds",
+    "bbox_exact",
     "combine",
     "composite_rgba",
     "contains",
@@ -66,26 +66,26 @@ __all__ = [
     "from_skia",
     "interpolate",
     "intersection",
-    "point_at_length",
+    "at_length",
     "encode",
     "rasterize",
     "rasterize_many",
     "render_png",
     "render_svg",
     "resolve_operator",
-    "round_corners",
+    "rounded",
     "sample",
     "segment",
-    "simplify",
+    "simplified",
     "render_frame",
-    "stroke_to_path",
+    "stroked",
     "tangent_at_length",
     "text_outline",
     "text_to_path",
     "text_width",
     "to_matplotlib",
     "to_skia",
-    "total_length",
+    "length",
     "union",
     "xor",
 ]

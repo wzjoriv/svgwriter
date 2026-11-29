@@ -65,7 +65,7 @@ def calculator(doc: svg.Document, *, style: str = "default", shape: str = "round
     blobs = doc.group() if style == "glass" else None
     doc += body
     body.matrix = svg.Matrix.translate(DESK, DESK)
-    box = body.bounds()
+    box = body.bbox
     desk.width, desk.height = box.width + 2 * DESK, box.height + 2 * DESK
     doc.fit()
     if blobs is not None:

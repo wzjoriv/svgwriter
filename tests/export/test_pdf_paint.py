@@ -42,6 +42,6 @@ def test_images_honour_clips_of_their_groups():
 
 def test_contains_point_accepts_points_and_arrays():
     ring = svg.circle(0, 0, 10) - svg.circle(0, 0, 5)
-    assert ring.contains_point(7, 0) and not ring.contains_point((0, 0))
-    assert ring.contains_point(svg.Point(0, 8))
-    assert ring.contains_point(np.array([[7, 0], [0, 0], [20, 0]])).tolist() == [True, False, False]
+    assert ring.contains(7, 0) and not ring.contains((0, 0))
+    assert ring.contains(svg.Point(0, 8))
+    assert ring.contains(np.array([[7, 0], [0, 0], [20, 0]])).tolist() == [True, False, False]

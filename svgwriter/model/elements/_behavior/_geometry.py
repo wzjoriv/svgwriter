@@ -27,7 +27,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
     """An element with an outline.
 
     Adds :meth:`to_path`, exact measurement, walking the outline (:meth:`at`,
-    :meth:`sample`, :meth:`between`, :meth:`round_corners`, ...) and boolean operators:
+    :meth:`sample`, :meth:`between`, :meth:`rounded`, ...) and boolean operators:
 
     - ``a | b``: union
     - ``a & b``: intersection
@@ -45,7 +45,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
     --------
     >>> import svgwriter as svg
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)
-    >>> (a | b).exact_bbox().width, (a & b).exact_bbox().width
+    >>> (a | b).bbox_exact.width, (a & b).bbox_exact.width
     (15.0, 5.0)
     """
 
@@ -139,7 +139,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         --------
         >>> import svgwriter as svg
         >>> art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))
-        >>> art.flatten_clip().exact_bbox().width
+        >>> art.flatten_clip().bbox_exact.width
         5.0
         """
         return self.to_path()

@@ -76,17 +76,13 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
     '<path d="M0 0 H10 V5 H0 Z"/>'
     """
 
-    @property
     @abstractmethod
-    def bbox(self) -> BBox:
+    def local_bbox(self) -> BBox:
         """Geometric bounding box in user units, ignoring stroke and transform.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Circle(5, 5, 3).bbox
+        >>> svg.Circle(5, 5, 3).local_bbox()
         BBox(x=2.0, y=2.0, width=6.0, height=6.0)
         """
-
-    def local_bbox(self) -> BBox:
-        return self.bbox

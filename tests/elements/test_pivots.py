@@ -58,7 +58,7 @@ class TestNamedAbout:
         assert a.matrix == b.matrix
 
     def test_flip_about_name(self) -> None:
-        assert svg.rect(0, 0, 10, 10).flip_x(about="left").bounds().x == -10
+        assert svg.rect(0, 0, 10, 10).flip_x(about="left").bbox.x == -10
 
     def test_animation_preset_uses_local_point(self) -> None:
         bar = svg.rect(0, 0, 40, 10).translate(100, 100)

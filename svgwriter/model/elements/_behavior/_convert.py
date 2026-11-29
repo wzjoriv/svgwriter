@@ -77,7 +77,7 @@ class Convertible(Transformable):
         """
         raise TypeError(
             f"<{self.tag}> has no vector outline and cannot become a path; "
-            "use rasterize() for pixels or bounds() for its box"
+            "use rasterize() for pixels or bbox for its box"
         )
 
     def to_group(self, **kwargs: Any) -> Group:
@@ -222,12 +222,12 @@ class Convertible(Transformable):
         return region if isinstance(region, ClipPath) else None
 
     def render_bounds(self) -> BBox | None:
-        """:meth:`bounds` grown by half the stroke width.
+        """:attr:`bbox` grown by half the stroke width.
 
         Returns
         -------
         BBox or None
-            The box including the stroke, or None when :meth:`bounds` is unknown.
+            The box including the stroke, or None when :attr:`bbox` is unknown.
 
         Examples
         --------
@@ -235,7 +235,7 @@ class Convertible(Transformable):
         >>> svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).render_bounds()
         BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)
         """
-        box = self.bounds()
+        box = self.bbox
         if box is None:
             return None
         stroke = self.get("stroke")
