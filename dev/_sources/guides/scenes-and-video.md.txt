@@ -133,7 +133,7 @@ class Garden(svg.Scene):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
-still = garden.render(0.5)
+motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's colour
 svg.preset.behavior.unregister("sway")
 ```
 

@@ -458,10 +458,13 @@ animation presets):</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">sun</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.84</span> <span class="o">-</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 <span class="n">garden</span> <span class="o">=</span> <span class="n">Garden</span><span class="p">()</span>
-<span class="n">still</span> <span class="o">=</span> <span class="n">garden</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">motion</span> <span class="o">=</span> <span class="n">garden</span><span class="o">.</span><span class="n">bake</span><span class="p">(</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># an SVG that plays the sway and the sun's colour</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">behavior</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-0.svg" />
+</figure>
 <p><code class="docutils literal notranslate"><span class="pre">self.attach(element,</span> <span class="pre">function,</span> <span class="pre">**options)</span></code> is typed with the function’s own options, so editors
 complete and check them, and it returns the element; <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code> does the same by
 name once the element is in a scene’s document (outside one it raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>). Behaviours run in
