@@ -16,8 +16,8 @@ from ._layers import concealed, draw_image, hidden, layers
 
 if TYPE_CHECKING:
     from ...model.attributes.viewbox import ViewBox
-    from ...model.color.color import ColorLike
     from ...model.elements.core import Element
+    from ...types import ColorLike
 
 __all__ = ["paint_tree", "render_tree"]
 

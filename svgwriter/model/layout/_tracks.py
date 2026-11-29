@@ -6,16 +6,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TypeAlias
+from typing import TYPE_CHECKING
 
-from ..units.lengths import Length
 from ._constants import AUTO, FR, IMPLICIT_TRACK
 from ._lengths import resolve
 
-__all__ = ["Track", "TrackLike", "TracksLike", "auto_place", "parse_tracks", "size_tracks"]
+if TYPE_CHECKING:
+    from ...types import TrackLike, TracksLike
 
-TrackLike: TypeAlias = float | str | Length
-TracksLike: TypeAlias = int | str | Sequence[TrackLike]
+__all__ = ["Track", "auto_place", "parse_tracks", "size_tracks"]
 
 
 @dataclass(frozen=True)

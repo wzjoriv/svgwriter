@@ -5,18 +5,16 @@ Shared ``<text>``/``<tspan>`` bases: per-character positioning and ``textLength`
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any, TypeAlias
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import LengthAdjust
-from ...units.lengths import LengthLike
 from ..core import Child, Element
 
 if TYPE_CHECKING:
+    from ....types import Coordinates, LengthLike
     from ._text import TextDecoration
 
-__all__ = ["Coordinates"]
-
-Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
+__all__: list[str] = []
 
 
 def _coords(value: Coordinates | None) -> Any:

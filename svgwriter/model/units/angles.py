@@ -21,6 +21,7 @@ from ._constants import (
 from .quantities import Quantity
 
 if TYPE_CHECKING:
+    from ...types import AngleLike
     from .lengths import Length
 
 __all__ = ["Angle"]
@@ -139,7 +140,7 @@ class Angle:
         """
         return self._degrees_as_self(self.degrees % FULL_TURN_DEGREES)
 
-    def diff(self, other: Angle | float, ccw: bool | None = None) -> Angle:
+    def diff(self, other: AngleLike, ccw: bool | None = None) -> Angle:
         """The turn from this angle to *other*, the short way round unless a direction is given.
 
         Parameters
@@ -169,7 +170,7 @@ class Angle:
             turn = turn - FULL_TURN_DEGREES if turn else 0.0
         return self._degrees_as_self(turn)
 
-    def lerp(self, other: Angle | float, t: float, ccw: bool | None = None) -> Angle:
+    def lerp(self, other: AngleLike, t: float, ccw: bool | None = None) -> Angle:
         """The angle a fraction *t* of the way to *other*, turning as `diff` does.
 
         Parameters
@@ -194,7 +195,7 @@ class Angle:
         """
         return self + self.diff(other, ccw) * t
 
-    def clamp(self, low: Angle | float, high: Angle | float, circular: bool = False) -> Angle:
+    def clamp(self, low: AngleLike, high: AngleLike, circular: bool = False) -> Angle:
         """This angle limited to the range from *low* to *high*.
 
         Parameters
@@ -268,12 +269,12 @@ class Angle:
             raise TypeError(f"cannot combine an angle and {type(other).__name__}")
         return Angle.parse(other).degrees / DEGREES_PER[self.unit]
 
-    def __add__(self, other: Angle | float) -> Angle:
+    def __add__(self, other: AngleLike) -> Angle:
         return Angle(self.value + self._value(other), self.unit)
 
     __radd__ = __add__
 
-    def __sub__(self, other: Angle | float) -> Angle:
+    def __sub__(self, other: AngleLike) -> Angle:
         return Angle(self.value - self._value(other), self.unit)
 
     def __rsub__(self, other: float) -> Angle:
@@ -319,16 +320,16 @@ class Angle:
     def __hash__(self) -> int:
         return hash(round(self.degrees, EQUAL_DIGITS))
 
-    def __lt__(self, other: Angle | float) -> bool:
+    def __lt__(self, other: AngleLike) -> bool:
         return self.value < self._value(other)
 
-    def __le__(self, other: Angle | float) -> bool:
+    def __le__(self, other: AngleLike) -> bool:
         return self.value <= self._value(other)
 
-    def __gt__(self, other: Angle | float) -> bool:
+    def __gt__(self, other: AngleLike) -> bool:
         return self.value > self._value(other)
 
-    def __ge__(self, other: Angle | float) -> bool:
+    def __ge__(self, other: AngleLike) -> bool:
         return self.value >= self._value(other)
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:

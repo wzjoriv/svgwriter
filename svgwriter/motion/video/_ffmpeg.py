@@ -19,8 +19,6 @@ from .frames import Frame
 __all__ = ["encode", "find_ffmpeg", "input_args", "output_args"]
 
 
-
-
 def find_ffmpeg(executable: str | None = None) -> str:
     """Full path of the ffmpeg executable.
 

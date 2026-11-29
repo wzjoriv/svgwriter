@@ -5,21 +5,22 @@
 from __future__ import annotations
 
 from numbers import Real
-from typing import Any, ClassVar, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 import numpy as np
 
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
-from ...transform.transform import TransformLike, as_transform
+from ...transform.transform import as_transform
 from ..core import Child, Element
 from ._moves import TransformMethods, _as_matrix
 from ._placement import Placement
 
-__all__ = ["Pivot", "PointLike", "Transformable", "children_bbox", "offset"]
+if TYPE_CHECKING:
+    from ....types import Pivot, TransformLike
 
-PointLike = tuple[float, float] | Point
-Pivot = PointLike | str
+__all__ = ["Transformable", "children_bbox", "offset"]
+
 E = TypeVar("E", bound="Transformable")
 
 

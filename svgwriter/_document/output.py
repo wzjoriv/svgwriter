@@ -19,8 +19,8 @@ from ._constants import INLINE_STYLE
 if TYPE_CHECKING:
     from ..document import Document
     from ..model.attributes.protocols import TextSink
-    from ..model.color.color import ColorLike
     from ..motion.video.animation import Renderer, Update
+    from ..types import ColorLike
 
 
 E = TypeVar("E", bound=Element)

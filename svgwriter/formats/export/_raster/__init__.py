@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
     from ...._internal._color._icc_output import IccLike
     from ....document import Document
-    from ....model.color.color import ColorLike
+    from ....types import ColorLike
 
 
 def _frames(document: Document, fps: float, duration: float | None, **options: Any) -> list[Any]:
@@ -111,8 +111,6 @@ def _raster(format: str) -> Callable[..., bytes]:
                         + ")" + ("; ``animate=True`` with ``fps``, ``duration``, ``loop`` writes the SMIL "
                                           "animation" if format in ("png", "webp") else "") + ".")
     return exporter
-
-
 
 
 def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,

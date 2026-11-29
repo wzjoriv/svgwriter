@@ -11,7 +11,8 @@ from ._constants import CONTRAST_OFFSET, DARK_LUMINANCE, DEGREES
 from ._spaces import oklab_to_srgb
 
 if TYPE_CHECKING:
-    from .color import Color, ColorLike
+    from ...types import ColorLike
+    from .color import Color
 
 __all__ = ["ColorAdjustments"]
 

@@ -13,7 +13,7 @@ from .._units import dpi_scale
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import IccLike
     from ....document import Document
-    from ....model.color.color import ColorLike
+    from ....types import ColorLike
 
 __all__ = ["tiff"]
 

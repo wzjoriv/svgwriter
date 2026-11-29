@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from ..transform.matrix import Matrix, Point
-from ..transform.transform import TransformLike, as_transform
+from ..transform.transform import as_transform
 from ._affine import transform_commands
 from ._constants import ARC_SAMPLES, CURVE_SAMPLES
 from .arc import endpoint_to_center
@@ -30,6 +30,7 @@ from .commands import (
 )
 
 if TYPE_CHECKING:
+    from ...types import TransformLike
     from .data import PathData
 
 __all__ = ["PathGeometry"]

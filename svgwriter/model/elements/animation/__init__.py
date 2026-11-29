@@ -6,7 +6,7 @@ SMIL animation elements (``animate``, ``set``, ``animateMotion``, ``mpath``, ``a
 from __future__ import annotations
 
 from ._color_transform import AnimateColor, AnimateTransform
-from ._easing import Ease, EaseLike
+from ._easing import Ease
 from ._elements import Animate, AnimationElement, Set
 from ._keywords import Accumulate, Additive, AnimationFill, CalcMode, Restart, TransformType
 from ._motion import AnimateMotion, MPath
@@ -22,7 +22,6 @@ __all__ = [
     "AnimationFill",
     "CalcMode",
     "Ease",
-    "EaseLike",
     "MPath",
     "Restart",
     "Set",

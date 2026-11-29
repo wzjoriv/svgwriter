@@ -20,17 +20,15 @@ from ..._internal._constants import (
     SIDES,
 )
 from ..._internal._numbers import format_number
-from .animation import AnimateTransform, EaseLike
+from .animation import AnimateTransform
 
 if TYPE_CHECKING:
+    from ...types import EaseLike, Pivot
     from ..transform.matrix import Point
     from ._motion import Motion
     from .core import Element
 
 __all__ = ["TransformPresets", "timing"]
-
-PointLike = tuple[float, float]
-Pivot = PointLike | str
 
 
 def _pair(x: float, y: float) -> str:

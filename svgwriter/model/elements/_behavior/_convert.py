@@ -15,7 +15,7 @@ from ._transformable import Transformable
 if TYPE_CHECKING:
     import numpy as np
 
-    from ...color.color import ColorLike
+    from ....types import ColorLike
     from ...pathdata.data import BBox
     from ..paint import ClipPath
     from ..shapes import Path

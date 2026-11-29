@@ -64,7 +64,6 @@ class Strictness(enum.IntEnum):
     STRICT = 2
 
 
-
 def _split(name: str) -> tuple[str | None, str]:
     if name.startswith("{"):
         namespace, _, local = name[1:].partition("}")

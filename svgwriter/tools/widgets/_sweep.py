@@ -7,14 +7,14 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from numbers import Real
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
 from ..._internal._typing import AnyPath
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
-from ...model.elements.animation import Ease, EaseLike
+from ...model.elements.animation import Ease
 from ...model.pathdata import BBox
 from ...model.units import Length
 from ...motion.video import DEFAULT_FPS, Renderer, Scene, frame_times
@@ -25,6 +25,9 @@ from ._control import Control
 from ._draw import draw, morph
 from ._infer import accepts, controls_of, is_color
 from ._numbers import IntSlider, Number, RangeSlider, Slider
+
+if TYPE_CHECKING:
+    from ...types import EaseLike
 
 __all__ = ["Sweep", "sweep"]
 

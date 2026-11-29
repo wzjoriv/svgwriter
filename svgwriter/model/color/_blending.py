@@ -15,7 +15,8 @@ from ._constants import DEGREES, MIX_SPACES, POLAR_SPACES
 from ._spaces import Triple, convert
 
 if TYPE_CHECKING:
-    from .color import Color, ColorLike
+    from ...types import ColorLike
+    from .color import Color
 
 __all__ = ["ColorBlending", "MixSpace"]
 

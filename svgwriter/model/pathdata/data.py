@@ -6,13 +6,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Sequence
 from functools import cached_property
-from typing import Any, NamedTuple, overload
+from typing import TYPE_CHECKING, Any, NamedTuple, overload
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._drawable import Drawable, box_picture, path_picture
 from ..._internal._numbers import format_number
 from ..transform.matrix import Matrix, Point
-from ..transform.transform import TransformLike
 from ._constants import BOX_POINTS, IMPLIED
 from ._geometry import PathGeometry
 from .commands import (
@@ -20,8 +19,10 @@ from .commands import (
 )
 from .parser import parse_path
 
-__all__ = ["BBox", "PathData", "PathDataLike"]
+if TYPE_CHECKING:
+    from ...types import TransformLike
 
+__all__ = ["BBox", "PathData"]
 
 
 def _short_number(text: str) -> str:
@@ -370,5 +371,3 @@ class PathData(PathGeometry, Drawable, Sequence[PathCommand]):
     def __str__(self) -> str:
         return self.svg_value()
 
-
-PathDataLike = PathData | str | Iterable[PathCommand]

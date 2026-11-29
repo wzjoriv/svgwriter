@@ -5,11 +5,15 @@ Named canvas sizes: paper, slides, video, social images and icons (``Document(si
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from .._internal._presets import SIZES
 from ..errors import UnknownNameError
-from ..model.units.lengths import Length, LengthLike, Unit
+from ..model.units.lengths import Length, Unit
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
+
+if TYPE_CHECKING:
+    from ..types import LengthLike
 
 __all__ = ["PageSize", "page_size", "size"]
 

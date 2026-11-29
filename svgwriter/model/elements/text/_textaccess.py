@@ -27,7 +27,6 @@ if TYPE_CHECKING:
 __all__ = ["TextAccess"]
 
 
-
 def _positions(index: Sequence[int] | Sequence[bool], count: int) -> list[int]:
     """Character positions from a list of indices (negatives count from the end) or a mask of *count* bools."""
     items = list(index)

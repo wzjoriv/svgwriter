@@ -43,7 +43,6 @@ _ABSENT: Any = object()
 Child: TypeAlias = Union["Element", str]
 
 
-
 @functools.cache
 def _shortcut(cls: type, name: str) -> bool:
     """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""

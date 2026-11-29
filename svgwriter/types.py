@@ -1,0 +1,109 @@
+"""
+Type aliases for every input form the API accepts, for annotating your own code.
+
+Each alias names the union a parameter takes, so a helper that forwards to svgwriter can be typed the same
+way: ``def badge(at: svg.types.PointLike, fill: svg.types.ColorLike) -> svg.Group``.
+
+Each alias is documented below with the forms it covers; ``svg.types`` is the one place they live.
+
+Examples
+--------
+>>> import svgwriter as svg
+>>> def dot(at: svg.types.PointLike, fill: svg.types.ColorLike = "black") -> svg.Circle:
+...     x, y = at
+...     return svg.Circle(x, y, 2, fill=fill)
+>>> dot((3, 4)).get("cx")
+3
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from typing import Any, Literal, TypeAlias
+
+import numpy as np
+
+from .model.attributes.style import Style
+from .model.attributes.viewbox import ViewBox
+from .model.color.color import Color
+from .model.elements.animation import Ease
+from .model.pathdata.commands import PathCommand
+from .model.pathdata.data import PathData
+from .model.transform.matrix import Matrix, Point
+from .model.transform.ops import TransformOp
+from .model.transform.transform import Transform
+from .model.units.angles import Angle
+from .model.units.lengths import Length
+
+__all__ = [
+    "AngleLike",
+    "Clock",
+    "ColorLike",
+    "Coordinates",
+    "EaseLike",
+    "LayoutLength",
+    "LengthLike",
+    "MarkerOrient",
+    "PaddingLike",
+    "PathDataLike",
+    "Pivot",
+    "PointLike",
+    "PointsLike",
+    "RepeatCount",
+    "StopSpec",
+    "StyleLike",
+    "TrackLike",
+    "TracksLike",
+    "TransformLike",
+    "ViewBoxLike",
+]
+
+# geometry
+PointLike: TypeAlias = tuple[float, float] | Point
+"""A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
+PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
+"""An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
+Pivot: TypeAlias = PointLike | str
+"""A point or an anchor name (``"center"``, ``"top-left"``)."""
+PathDataLike: TypeAlias = PathData | str | Iterable[PathCommand]
+"""A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""
+TransformLike: TypeAlias = Transform | TransformOp | Matrix | str
+"""A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
+ViewBoxLike: TypeAlias = ViewBox | tuple[float, float, float, float] | str
+"""A :class:`~svgwriter.ViewBox`, a ``(x, y, width, height)`` tuple, or a ``viewBox`` string."""
+
+# units
+LengthLike: TypeAlias = Length | float | int | str
+"""A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""
+AngleLike: TypeAlias = Angle | float
+"""An :class:`~svgwriter.Angle` or a number of degrees."""
+Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
+"""One length or a list of them (``x=``, ``dy=`` on text)."""
+
+# paint and style
+ColorLike: TypeAlias = Color | str | Sequence[float]
+"""A :class:`~svgwriter.Color`, a color string, or a 3/4-sequence of floats in ``0..1``."""
+StopSpec: TypeAlias = tuple[float, Color | str] | tuple[float, Color | str, float]
+"""A gradient stop: ``(offset, color)`` or ``(offset, color, opacity)``."""
+StyleLike: TypeAlias = Style | Mapping[str, object] | str
+"""A :class:`~svgwriter.Style`, a mapping of properties, or a CSS declaration string."""
+MarkerOrient: TypeAlias = float | Literal["auto"]
+"""A marker orientation: degrees or ``"auto"``."""
+
+# animation
+EaseLike: TypeAlias = Ease | str | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+"""Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
+Clock: TypeAlias = str | float
+"""An animation time: seconds as a number or an SVG clock string."""
+RepeatCount: TypeAlias = float | Literal["indefinite"]
+"""A number of repeats or ``"indefinite"``."""
+
+# layout
+LayoutLength: TypeAlias = float | str | Length
+"""A layout size: user units, a CSS length string, or a :class:`~svgwriter.Length`."""
+PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
+"""One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""
+TrackLike: TypeAlias = float | str | Length
+"""One grid track: a size, ``"auto"``, a fraction such as ``"1fr"``, or a :class:`~svgwriter.Length`."""
+TracksLike: TypeAlias = int | str | Sequence[TrackLike]
+"""A track count, a track string, or a sequence of :data:`TrackLike`."""

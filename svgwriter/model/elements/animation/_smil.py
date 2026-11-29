@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._typing import Self
 from ..core import Child, Element
-from ._easing import EaseLike, apply_ease
+from ._easing import apply_ease
 
 if TYPE_CHECKING:
-    from ._elements import Clock
+    from ....types import Clock, EaseLike
     from ._keywords import Accumulate, Additive, CalcMode
 
 __all__ = ["FadeShortcut", "SpinShortcut"]

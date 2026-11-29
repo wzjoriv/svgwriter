@@ -27,7 +27,6 @@ def default_namespaces() -> dict[str, str]:
     return {"xmlns": SVG_NS, "xmlns:xlink": XLINK_NS}
 
 
-
 def inline_content(element: Element) -> bool:
     """Whether *element*'s children are written on one line (text content or mixed text)."""
     return element.category is Category.TEXT_CONTENT or any(isinstance(c, str) for c in element.children)
@@ -50,7 +49,6 @@ def used_namespaces(element: Element) -> tuple[set[str], set[str], set[str]]:
                 if prefix != NAMESPACE_DECLARATION:
                     prefixes.add(prefix)
     return prefixes, attribute_uris, element_uris
-
 
 
 @contextmanager

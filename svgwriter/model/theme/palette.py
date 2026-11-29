@@ -5,12 +5,15 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
-from typing import TypeAlias
+from typing import TYPE_CHECKING, TypeAlias
 
 from ...errors import ThemeError
-from ..color.color import Color, ColorLike, as_color
+from ..color.color import Color, as_color
 from ._constants import MAX_REFERENCE_DEPTH, REFERENCE_RE
 from ._expression import evaluate, is_expression
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["Palette", "PaletteSource"]
 

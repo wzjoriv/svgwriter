@@ -24,7 +24,8 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    from .color import ColorLike
+    from ...types import ColorLike
+
 
 __all__ = ["ColorDifference", "ciede2000"]
 

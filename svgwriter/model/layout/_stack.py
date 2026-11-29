@@ -4,7 +4,7 @@ Stacks: ``VStack``, ``HStack`` and the ``Spacer`` that fills their free space.
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..elements import Group
 from ..elements.core import Child, Element
@@ -24,8 +24,11 @@ from ._constants import (
     STRETCH,
 )
 from ._frame import Frame
-from ._lengths import Edges, LayoutLength, resolve
+from ._lengths import Edges, resolve
 from ._measure import extent, move, release, resizable, resize
+
+if TYPE_CHECKING:
+    from ...types import LayoutLength
 
 __all__ = ["HStack", "Spacer", "Stack", "VStack", "check_choice"]
 

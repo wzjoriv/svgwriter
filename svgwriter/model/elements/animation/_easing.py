@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable, Sequence
-from typing import TYPE_CHECKING, Any, TypeAlias
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._animation._easing import spline_at, spline_param, spline_progress, split_spline
 from ...._internal._animation._smil import add_values, blend
@@ -20,9 +20,10 @@ from ...._internal._constants import (
 )
 
 if TYPE_CHECKING:
+    from ....types import EaseLike
     from ..core import Element
 
-__all__ = ["Ease", "EaseLike", "apply_ease"]
+__all__ = ["Ease", "apply_ease"]
 
 def _keys(count: int, key_times: Sequence[float] | None, discrete: bool) -> list[float]:
     if key_times is not None and len(key_times) == count:
@@ -265,10 +266,6 @@ class Ease:
         moments = [i / count for i in range(count + 1)]
         return {"calc_mode": "linear", "key_times": [_number(t) for t in moments],
                 "values": [_value_at(values, keys, self(t)) for t in moments]}
-
-
-EaseLike: TypeAlias = Ease | str | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
-"""Anything ``ease=`` takes: an :class:`Ease`, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
 
 
 def _split(value: Any) -> list[str] | None:

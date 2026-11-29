@@ -161,8 +161,6 @@ def read_text(data: bytes) -> Document:
     return _document(group)
 
 
-
-
 def _plain(text: str) -> str:
     """Markdown inline markup removed (code, emphasis, links keep their text)."""
     return INLINE_RE.sub(lambda m: next(g for g in m.groups() if g is not None), text)

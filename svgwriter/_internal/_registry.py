@@ -21,7 +21,6 @@ T = TypeVar("T")
 S = TypeVar("S")
 
 
-
 def owner_of(item: object) -> str:
     """Where *item* is defined, as ``module.qualname``, or what it is for an instance."""
     qualname = getattr(item, "__qualname__", None)
