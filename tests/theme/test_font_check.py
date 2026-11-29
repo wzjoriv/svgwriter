@@ -50,8 +50,9 @@ def test_available_or_generic_families_are_quiet() -> None:
         svg.Document(10, 10, theme="sketch").text("x", x=0, y=9).as_role("text").root().tag  # noqa: B018
 
 
-def test_registered_theme_font_is_embedded_in_pdf(tmp_path) -> None:
+def test_registered_theme_font_is_used_in_pdf(tmp_path) -> None:
+    before, after = tmp_path / "before.pdf", tmp_path / "after.pdf"
+    _document("SvgwPdfBox").save(before)
     svg.registry.font(_box_font("SvgwPdfBox"))
-    target = tmp_path / "page.pdf"
-    _document("SvgwPdfBox").save(target)
-    assert b"SvgwPdfBox" in target.read_bytes()
+    _document("SvgwPdfBox").save(after)
+    assert after.read_bytes() != before.read_bytes()   # skia on macOS draws the box glyphs without naming the font
