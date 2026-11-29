@@ -1,34 +1,39 @@
 """
-Fluent construction of path data.
+Fluent construction of path data: the private builder behind ``svg.path()`` and the path library.
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._drawable import Drawable
-from ..._internal._registry import chainable
-from ..._internal._typing import Self
-from ..transform.matrix import Point
-from ._builder_curves import CurveCommands
-from ._builder_shapes import ShapeCommands
-from .commands import (
-    ClosePath,
-    HLineTo,
-    LineTo,
-    MoveTo,
-    PathCommand,
-    VLineTo,
-)
-from .data import PathData
+from .._drawable import Drawable
+from .._registry import chainable
+from .._typing import Self
+from . import _curves
+from ._curves import CurveCommands
 
 if TYPE_CHECKING:
-    from ..elements.shapes import Path
+    from ...model.pathdata.commands import ClosePath, HLineTo, LineTo, MoveTo, PathCommand, VLineTo
+    from ...model.pathdata.data import PathData
+    from ...model.transform.matrix import Point
 
-__all__ = ["PathBuilder"]
+__all__ = ["PathBuilder", "path_data"]
 
 
-class PathBuilder(CurveCommands, ShapeCommands, Drawable):
+def _bind() -> None:
+    """Import the command classes on first use: ``_internal`` loads no public package at import time."""
+    from ...model.pathdata import commands
+    from ...model.pathdata.data import PathData
+    from ...model.transform.matrix import Point
+
+    names = {name: getattr(commands, name) for name in commands.__all__} | {"PathData": PathData, "Point": Point}
+    globals().update(names)
+    for name, value in names.items():
+        setattr(_curves, name, value)
+
+
+class PathBuilder(CurveCommands, Drawable):
     """Accumulate path commands with chained method calls.
 
     Every drawing method returns the builder and accepts ``relative=True`` to
@@ -46,7 +51,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
     Examples
     --------
-    >>> from svgwriter.model.pathdata import PathBuilder
+    >>> from svgwriter._internal._pathbuilder import PathBuilder
     >>> d = PathBuilder().move_to(0, 0).line_to(10, 0).arc_to(5, 5, 0, False, True, 10, 10).close()
     >>> str(d.build())
     'M0 0 L10 0 A5 5 0 0 1 10 10 Z'
@@ -56,11 +61,13 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
     def __svgwriter__(self) -> Any:
         """The path built so far, outlined (``doc.add(builder)``, notebook display)."""
-        from ..._internal._previews import path_picture
+        from .._previews import path_picture
 
         return path_picture(self.build())
 
     def __init__(self, start: tuple[float, float] | None = None) -> None:
+        if "Point" not in globals():
+            _bind()
         self._commands: list[PathCommand] = []
         self._current = Point(0.0, 0.0)
         self._start = self._current
@@ -73,7 +80,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> PathBuilder((1, 2)).line_to(5, 5, relative=True).current_point
         Point(x=6, y=7)
         """
@@ -109,7 +116,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(1, 2))
         'M1 2'
         """
@@ -141,7 +148,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).line_to(10, 5))
         'M0 0 L10 5'
         """
@@ -172,7 +179,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).horizontal_to(10))
         'M0 0 H10'
         """
@@ -203,7 +210,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).vertical_to(10, relative=True))
         'M0 0 v10'
         """
@@ -224,7 +231,7 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> str(PathBuilder().move_to(0, 0).line_to(5, 0).close())
         'M0 0 L5 0 Z'
         """
@@ -241,37 +248,31 @@ class PathBuilder(CurveCommands, ShapeCommands, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.pathdata import PathBuilder
+        >>> from svgwriter._internal._pathbuilder import PathBuilder
         >>> PathBuilder().move_to(0, 0).horizontal_to(5).build()
         PathData('M0 0 H5')
         """
         return PathData(self._commands)
 
-    def to_element(self, **kwargs: Any) -> Path:
-        """Wrap the data in a ``<path>`` element.
-
-        Parameters
-        ----------
-        **kwargs
-            Passed to `svgwriter.model.elements.shapes.Path` (attributes such as ``fill``).
-
-        Returns
-        -------
-        Path
-            A path element holding the built data.
-
-        Examples
-        --------
-        >>> from svgwriter.model.pathdata import PathBuilder
-        >>> str(PathBuilder().move_to(0, 0).to_element(fill="red"))
-        '<path d="M0 0" fill="red"/>'
-        """
-        from ..elements.shapes import Path
-
-        return Path(self.build(), **kwargs)
+    def __iter__(self) -> Iterator[PathCommand]:
+        return iter(self._commands)
 
     def __len__(self) -> int:
         return len(self._commands)
 
     def __str__(self) -> str:
         return str(self.build())
+
+
+def path_data(value: object) -> PathData:
+    """*value* as path data: a ``<path>`` gives its ``d``, text is parsed, commands (or a builder) are collected."""
+    if "PathData" not in globals():
+        _bind()
+    if isinstance(value, PathData):
+        return value
+    if isinstance(value, str):
+        return PathData(value)
+    d = getattr(value, "d", None)
+    if isinstance(d, PathData):
+        return d
+    return PathData(value)  # type: ignore[arg-type]

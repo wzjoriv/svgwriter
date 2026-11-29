@@ -158,7 +158,7 @@ def test_animation_elements() -> None:
     route = svg.Path("M0 0 L10 10", id="route")
     motion = svg.AnimateMotion(svg.MPath(route), rotate="auto", key_points=[0, 1], dur=5)
     assert '<mpath xlink:href="#route"/>' in str(motion)
-    motion2 = svg.AnimateMotion(path=svg.PathBuilder().move_to(0, 0).line_to(5, 5))
+    motion2 = svg.AnimateMotion(path=svg.path().move_to(0, 0).line_to(5, 5))
     assert 'path="M0 0 L5 5"' in str(motion2)
 
 

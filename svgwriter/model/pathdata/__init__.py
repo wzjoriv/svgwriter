@@ -1,9 +1,8 @@
-"""Path data: commands, parsing, serialization, arcs and a builder."""
+"""Path data: commands, parsing, serialization, and arcs."""
 
 from __future__ import annotations
 
 from .arc import CenterArc, endpoint_to_center
-from .builder import PathBuilder
 from .commands import (
     ArcTo,
     ClosePath,
@@ -29,7 +28,6 @@ __all__ = [
     "HLineTo",
     "LineTo",
     "MoveTo",
-    "PathBuilder",
     "PathCommand",
     "PathData",
     "QuadTo",

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 
-from ...model.pathdata.builder import PathBuilder
+from ..._internal._pathbuilder import PathBuilder
 from ._constants import ARC_MAX_SEGMENTS, ARC_MIN_RADIUS, ARC_TURN_PARTS, STAR_HANDLE_REACH
 
 __all__ = ["arc_outline", "star_outline"]

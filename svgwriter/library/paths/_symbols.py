@@ -4,10 +4,10 @@ Filled symbol presets: heart, callout and cross.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path, Polygon
-from ...model.pathdata.builder import PathBuilder
 from ..registry import shape
 from ._constants import (
     CALLOUT_RADIUS,
@@ -19,9 +19,16 @@ from ._constants import (
 )
 from ._rounded import rounded_outline
 
+if TYPE_CHECKING:
+    from ...types import NumbersLike
+
 __all__ = ["callout", "cross", "heart"]
 
 
+@overload
+def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path: ...
+@overload
+def heart(cx: NumbersLike, cy: NumbersLike, size: NumbersLike, **kwargs: Any) -> Path: ...
 @shape
 def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     """Build a heart made of cubic curves, point down.
@@ -43,6 +50,11 @@ def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     See Also
     --------
     star : A star polygon.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.heart([0, 40], 0, 30)``.
 
     Examples
     --------
@@ -66,6 +78,28 @@ def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     return Path(builder, **kwargs)
 
 
+@overload
+def callout(
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    *,
+    tail: tuple[float, float],
+    corner_radius: float = ...,
+    **kwargs: Any,
+) -> Path: ...
+@overload
+def callout(
+    x: NumbersLike,
+    y: NumbersLike,
+    width: NumbersLike,
+    height: NumbersLike,
+    *,
+    tail: tuple[float, float],
+    corner_radius: NumbersLike = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape(role="box")
 def callout(
     x: float,
@@ -101,6 +135,11 @@ def callout(
     --------
     svgwriter.Rect : A plain rectangle.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.callout([0, 120], 0, 100, 40, tail=(20, 70))``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import callout
@@ -132,6 +171,17 @@ def callout(
     return rounded_outline(points, radii, **kwargs)
 
 
+@overload
+def cross(cx: float, cy: float, size: float, *, thickness: float | None = ..., **kwargs: Any) -> Polygon: ...
+@overload
+def cross(
+    cx: NumbersLike,
+    cy: NumbersLike,
+    size: NumbersLike,
+    *,
+    thickness: NumbersLike | None = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape
 def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> Polygon:
     """Build a plus sign.
@@ -160,6 +210,11 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
     See Also
     --------
     star : Another symbol preset.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.cross([0, 20], 0, 10)``.
 
     Examples
     --------

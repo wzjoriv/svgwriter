@@ -87,7 +87,7 @@ class TestBasicShapes:
         assert str(p) == '<path d="M0 0 L10 10" pathLength="100"/>'
         closed = svg.Path.from_points([(0, 0), (1, 0), (1, 1)], closed=True)
         assert str(closed.d) == "M0 0 L1 0 L1 1 Z"
-        assert svg.Path.build(svg.PathBuilder().move_to(1, 1)).d == PathData("M1 1")
+        assert not hasattr(svg.Path, "build")
 
     def test_descriptor_reads_parsed_strings(self) -> None:
         rect = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect x="2mm" width="5" fill="url(#g) red"/></svg>').find(svg.Rect)
@@ -344,7 +344,7 @@ class TestFonts:
     def test_font_with_glyphs_and_kerning(self) -> None:
         font = svg.Font(svg.FontFace(font_family="Box", units_per_em=1000, ascent=800, descent=-200, panose_1="0 0 0 0 0 0 0 0 0 0"), horiz_adv_x=500, id="box")
         font.add(svg.MissingGlyph(d="M0 0 h500 v700 h-500 z"))
-        glyph = font.glyph("A", svg.PathBuilder().move_to(0, 0).line_to(250, 700).line_to(500, 0).close(), glyph_name="A")
+        glyph = font.glyph("A", svg.path().move_to(0, 0).line_to(250, 700).line_to(500, 0).close(), glyph_name="A")
         font.add(svg.HKern.pair("A", "V", 80))
         assert font.glyphs() == {"A": glyph}
         text = font.to_string(xml_declaration=False, pretty=False)
