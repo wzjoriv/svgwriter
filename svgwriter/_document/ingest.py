@@ -6,11 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Protocol, TypeVar
 
-import numpy as np
-
 from ..model.elements.core import Element
-from ..model.elements.structure import Group
-from ._constants import RASTER_REPRS
+from ..model.elements.structure import Group, Svg
 
 if TYPE_CHECKING:
     pass
@@ -48,13 +45,13 @@ class SupportsSVG(Protocol):
 def to_element(item: Any) -> Any:
     """Turn anything :meth:`Document.add` accepts into an element.
 
-    In order: elements pass through; ``__svgwriter__()`` (svgwriter's own
-    protocol) is called and its result ingested; documents become a copy of
-    their ``<svg>`` in a ``<g>``; numpy arrays become images; figures with
-    ``savefig`` and objects with ``_repr_svg_`` become their parsed ``<svg>``
-    in a ``<g>``; objects with only ``_repr_png_`` or ``_repr_jpeg_`` become an
-    ``<image>``.
+    In order: elements pass through; ``__svgwriter__()`` (svgwriter's own protocol) is called and its result
+    ingested; documents become a copy of their ``<svg>`` in a ``<g>``; anything else goes to the first
+    converter in ``svg.registry.converter`` that reads it (graphs, numpy arrays, matplotlib figures, PIL
+    images, skia pictures and paths, ``_repr_svg_`` / ``_repr_png_`` objects, and yours), whose ``<svg>``
+    results are nested in a ``<g>``.
     """
+    from .._internal._presets import CONVERTERS
     from ..document import Document
 
     if isinstance(item, Element):
@@ -68,44 +65,44 @@ def to_element(item: Any) -> Any:
         return _nested(item.root.clone())
     if isinstance(item, str):
         raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.parse('<rect .../>'))")
-    from ..library.graphs import draw, is_graph
-
-    if is_graph(item):
-        return draw(item)
-    if isinstance(item, np.ndarray):
-        from ..model.elements.structure import Image
-
-        return Image(item)
-    text = _svg_text(item)
-    if text is not None:
-        from ..formats.io.parser import parse
-
-        return _nested(parse(text))
-    for name in RASTER_REPRS:
-        data = getattr(item, name, lambda: None)() if hasattr(item, name) else None
-        if data:
-            from ..model.elements.structure import Image, Pixels
-
-            pixels = Pixels.decode(data if isinstance(data, bytes) else bytes(data))
-            return Image(pixels.rgba())
-    return item
+    converter = CONVERTERS.reader(item)
+    if converter is None:
+        return item
+    result = converter.read(item)
+    if isinstance(result, Document):
+        result = result.root
+    if isinstance(result, Svg):
+        return _nested(result)
+    if not isinstance(result, Element):
+        raise TypeError(f"the {converter.name!r} converter read {type(item).__name__} as "
+                        f"{type(result).__name__}, not an element or document")
+    return result
 
 
-def _svg_text(item: Any) -> str | None:
-    """SVG markup from ``savefig`` or ``_repr_svg_``, or None when the object offers neither."""
-    if hasattr(item, "savefig"):
-        import io
+def from_object(item: Any) -> Any:
+    """A new document holding *item* (see :meth:`Document.from_object`)."""
+    from .._internal._presets import CONVERTERS
+    from ..document import Document
 
-        buffer = io.BytesIO()
-        item.savefig(buffer, format="svg")
-        return buffer.getvalue().decode("utf-8")
-    if hasattr(item, "_repr_svg_"):
-        text = item._repr_svg_()
-        if text:
-            return str(text)
-        if not any(hasattr(item, name) for name in RASTER_REPRS):
-            raise TypeError(f"{type(item).__name__}._repr_svg_() returned no SVG")
-    return None
+    if isinstance(item, Document):
+        return Document(root=item.root.clone())
+    if isinstance(item, Element):
+        element = item.clone()
+    elif hasattr(type(item), "__svgwriter__") or isinstance(item, str):
+        element = to_element(item)
+    else:
+        converter = CONVERTERS.reader(item)
+        if converter is None:
+            raise TypeError(f"no converter reads {type(item).__name__}; svg.registry.converter adds one")
+        result = converter.read(item)
+        if isinstance(result, Document):
+            return result
+        if isinstance(result, Svg):
+            return Document(root=result)
+        element = result
+    document = Document()
+    document.add(element)
+    return document.fit()
 
 
 def _nested(root: Element) -> Element:

@@ -23,6 +23,10 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.size` | page sizes for `Document(size=...)` | `svgwriter.size` |
 | `svg.registry.pattern`, `filter`, `gradient`, `marker` | functions returning that definition, joining `svg.patterns` and the others | `svgwriter.pattern`, ... |
 | `svg.registry.effect` | `f(element, *, option=default)` styling any element (`el.effect.<name>()`, `el.effect(name)`) | `svgwriter.effect` |
+| `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer (`el.interact.<name>()`) | `svgwriter.interaction` |
+| `svg.registry.path_effect` | `f(data, *, option=default) -> PathData` (`el.path_effect(name)`); `fills=True` for outlines to fill | `svgwriter.path_effect` |
+| `svg.registry.event` | events starting animations (`el.animate.on(name)`): `svg.registry.event(name, svg="mousedown")` with the SVG 1.1 event it starts on | `svgwriter.event` (an `svg.registry.Event`) |
+| `svg.registry.converter` | `svg.Converter` subclasses: Python objects out (`doc.to(name)`) and in (`doc.add(obj)`, `svg.Document.from_object(obj)`) | `svgwriter.converter` |
 | `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
 | `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
 | `svg.themes` | `svg.Theme` instances | `svgwriter.theme` |
@@ -121,6 +125,37 @@ svg.formats.unregister("count")
 ```
 
 See [Export and import](export.md#your-own-formats) for reading, multi-page formats and lookups.
+
+## Converters
+
+Formats deal in files and bytes; converters deal in live Python objects. Override `to` to make an object
+(`doc.to(name)`), and `reads` with `read` to take one in (`doc.add(obj)`, `svg.Document.from_object(obj)`);
+yours are asked before the built-in ones:
+
+```python
+class Swatch:
+    def __init__(self, color):
+        self.color = color
+
+
+@svg.registry.converter(name="swatch")
+class SwatchConverter(svg.Converter):
+    def reads(self, item):
+        return isinstance(item, Swatch)
+
+    def read(self, item):
+        return svg.rect(0, 0, 20, 20, fill=item.color)
+
+    def to(self, document):
+        return Swatch(document.root.get("fill", "none"))
+
+
+doc.add(Swatch("gold"))
+svg.registry.converter.unregister("swatch")
+```
+
+Custom events register by name with the SVG 1.1 event they start on, `svg.registry.event("longpress",
+svg="mousedown")`; see [Animation](animation.md#started-by-a-click-or-hover).
 
 ## Renderers
 

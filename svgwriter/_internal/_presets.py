@@ -1,24 +1,33 @@
 """
 Preset registries, one per kind: animations and behaviors (``element.animate``), shapes, sizes, patterns,
-filters, gradients, markers,
-effects, interactions, path effects, interpolators and fonts.
+filters, gradients, markers, effects, interactions, path effects, interpolators, fonts, events
+(``element.animate.on``) and converters (Python objects in and out of documents).
 """
 
 from __future__ import annotations
 
+import builtins
 import functools
 import importlib
 import inspect
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Concatenate, Final, TypeAlias, TypeVar, overload
 
-from ._constants import FILTER_LIBRARY, INTERPOLATOR_LIBRARY, MOTION_HELPERS
+from ._constants import (
+    BUILTIN_EVENTS,
+    CONVERTER_LIBRARY,
+    FILTER_LIBRARY,
+    INTERPOLATOR_LIBRARY,
+    MOTION_HELPERS,
+)
 from ._registry import Registry
 from ._roles import with_role
 from ._typing import P
 
 if TYPE_CHECKING:
     from .._document.sizes import PageSize
+    from ..document import Document
     from ..model.elements import Motion
     from ..model.elements.core import Element
     from ..model.elements.text import Character, CharacterRange
@@ -29,6 +38,12 @@ if TYPE_CHECKING:
 __all__ = [
     "ANIMATIONS",
     "BEHAVIORS",
+    "CONVERTERS",
+    "EVENTS",
+    "Converter",
+    "ConverterPresets",
+    "Event",
+    "EventPresets",
     "EFFECTS",
     "FILTERS",
     "FONTS",
@@ -56,6 +71,7 @@ __all__ = [
 
 F = TypeVar("F", bound=Callable[..., Any])
 E = TypeVar("E", bound="Element")
+K = TypeVar("K", bound="type[Converter] | Converter")
 Target: TypeAlias = "Element | CharacterRange | Character"
 Styler: TypeAlias = Callable[Concatenate["Element", P], object]
 Effect: TypeAlias = Callable[Concatenate[Target, P], "Element"]
@@ -736,6 +752,234 @@ class FontPresets(Registry["Typeface"]):
             clear()
 
 
+@dataclass(frozen=True)
+class Event:
+    """An event that starts animations: ``el.animate.on(name)``, registered in ``svg.registry.event``.
+
+    Parameters
+    ----------
+    name : str
+        The name ``el.animate.on`` takes (``"click"``, ``"longpress"``).
+    svg : str, optional
+        The SVG 1.1 event it starts on in SVG and HTML, the token of a SMIL ``begin`` (``"mousedown"``).
+        Defaults to None: SVG can't express the event, so SVG and HTML keep the resting state and say so in
+        the export's loss warning, while a format of your own can still read the name from the model.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.event.get("hover")
+    Event(name='hover', svg='mouseover')
+    """
+
+    name: str
+    svg: str | None = None
+
+
+class EventPresets(Registry[Event]):
+    """Events that start animations, by name: ``el.animate.on(name)`` takes any registered one.
+
+    The built-in ones are ``click``, ``hover``, ``leave``, ``press``, ``release``, ``focus`` and ``blur``,
+    and the SVG 1.1 event names as written (``mousemove``, ``activate``, ``load``, ...). Register one with
+    a call, ``svg.registry.event(name, svg=None, replace=False)``, where *svg* is the SVG 1.1 event it
+    starts on in SVG and HTML (the SMIL ``begin`` token). Each format maps the events it supports: SVG and
+    HTML write the token, PowerPoint turns events starting on ``click``, ``mousedown`` or ``mouseup`` into
+    click triggers; an event a format can't express leaves the animation at rest and joins the export's
+    single loss warning. The animation's ``begin`` keeps the event name (``begin.event``), so a format of
+    your own can map it. Packages add events through the ``svgwriter.event`` entry-point group, whose object
+    is an :class:`~svgwriter.registry.Event`.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.event("longpress", svg="mousedown")
+    Event(name='longpress', svg='mousedown')
+    >>> key = svg.Document(20, 20).rect(0, 0, 20, 20, id="key")
+    >>> _ = key.animate.on("longpress").pulse(0.5)
+    >>> begin = key.children[-1].get("begin")
+    >>> str(begin), begin.event
+    ('key.mousedown', 'longpress')
+    >>> key.animate.on("longpres")  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+    ...
+    svgwriter.errors.UnknownNameError: unknown event 'longpres'; did you mean 'longpress' or 'press'? ...
+    >>> _ = svg.registry.event.unregister("longpress")
+    """
+
+    def __call__(self, name: str, *, svg: str | None = None, replace: bool = False) -> Event:  # type: ignore[override]
+        """Register the event *name*, started by the SVG 1.1 event *svg*, and return it.
+
+        Parameters
+        ----------
+        name : str
+            The name ``el.animate.on`` takes.
+        svg : str, optional
+            The SVG 1.1 event (SMIL ``begin`` token) it starts on in SVG and HTML. Defaults to None, for
+            events SVG can't express.
+        replace : bool, optional
+            Replace an event registered under the name, a built-in one included. Defaults to False.
+
+        Returns
+        -------
+        Event
+            The registered event.
+
+        Raises
+        ------
+        ValueError
+            If the name is taken and *replace* is False, or a name is not a single word.
+        """
+        return self.register(Event(name, svg), replace=replace)
+
+    def prepare(self, name: str, item: Event) -> Event:
+        if not isinstance(item, Event):
+            raise TypeError(f"event {name!r} must be an svg.registry.Event; register one with "
+                            f"svg.registry.event({name!r}, svg='mousedown')")
+        if not name or any(character.isspace() or character in ".+;" for character in name):
+            raise ValueError(f"event names are single words without '.', '+' or ';', not {name!r}")
+        if item.svg is not None and not item.svg.isidentifier():
+            raise ValueError(f"event {name!r}: svg= takes an SVG event name such as 'mousedown', not {item.svg!r}")
+        return item if item.name == name else Event(name, item.svg)
+
+
+class Converter:
+    """Python objects in and out of documents, registered in ``svg.registry.converter``.
+
+    Subclass it and override what the converter supports: :meth:`to` makes an object from a document
+    (``doc.to(name, **options)``); :meth:`reads` says whether :meth:`read` takes an object, which
+    ``doc.add(obj)``, ``group.add(obj)`` and ``svg.Document.from_object(obj)`` then turn into an element or
+    document. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in
+    live objects such as images, canvases and figures.
+
+    Attributes
+    ----------
+    name : str
+        The registered name (set by the registry; a class attribute gives the default).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> class Box:
+    ...     def __init__(self, width):
+    ...         self.width = width
+    >>> @svg.registry.converter(name="box")
+    ... class BoxConverter(svg.Converter):
+    ...     def reads(self, item):
+    ...         return isinstance(item, Box)
+    ...     def read(self, item):
+    ...         return svg.rect(0, 0, item.width, 10)
+    ...     def to(self, document):
+    ...         return Box(document.root.width)
+    >>> doc = svg.Document(40, 20)
+    >>> doc.add(Box(30)).tag, doc.to("box").width
+    ('rect', 40.0)
+    >>> _ = svg.registry.converter.unregister("box")
+    """
+
+    name: str = ""
+
+    def to(self, document: Document, **options: Any) -> Any:
+        """The object made from *document* (``doc.to(name, **options)``).
+
+        Raises
+        ------
+        TypeError
+            If the converter only reads objects.
+        """
+        raise TypeError(f"the {self.name!r} converter only reads objects; "
+                        f"converters that make objects: {', '.join(CONVERTERS.writers())}")
+
+    def reads(self, item: object) -> bool:
+        """Whether :meth:`read` takes *item*. Defaults to False (the converter only makes objects)."""
+        return False
+
+    def read(self, item: Any) -> Element | Document:
+        """*item* as an element (added as is) or a document (added as a ``<g>`` holding its ``<svg>``)."""
+        raise TypeError(f"the {self.name!r} converter does not read objects")
+
+    @property
+    def writable(self) -> bool:
+        """Whether the converter makes objects from documents (overrides :meth:`to`)."""
+        return type(self).to is not Converter.to
+
+    @property
+    def readable(self) -> bool:
+        """Whether the converter reads objects (overrides :meth:`read`)."""
+        return type(self).read is not Converter.read
+
+    def __repr__(self) -> str:
+        return f"<{self.name} converter>"
+
+
+class ConverterPresets(Registry[Converter]):
+    """Converters: Python objects in and out of documents, by name.
+
+    Decorate a :class:`~svgwriter.Converter` subclass (bare, or with ``name=`` and ``replace=``; the name
+    defaults to its ``name`` attribute, else the class name in lower case); the registry keeps one instance
+    and the decorator returns the class. ``doc.to(name, **options)`` calls its
+    :meth:`~svgwriter.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each
+    converter whether it :meth:`~svgwriter.Converter.reads` the object, yours first (newest first), then the
+    built-in ones in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA
+    array out, pixel arrays in), ``matplotlib`` (draws onto ``ax=``; figures in), ``pil`` (``PIL.Image``
+    out and in), ``skia`` (``skia.Picture`` out; ``skia.Picture`` and ``skia.Path`` in) and ``ipython``
+    (objects with ``_repr_svg_``, ``_repr_png_`` or ``_repr_jpeg_`` in). Packages add converters through
+    the ``svgwriter.converter`` entry-point group.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.converter.list()
+    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'ipython']
+    >>> svg.Document(4, 2).to("numpy").shape
+    (2, 4, 4)
+    """
+
+    @overload
+    def register(self, item: K, /, *, name: str | None = None, replace: bool = False) -> K: ...
+
+    @overload
+    def register(self, *, name: str | None = None, replace: bool = False) -> Callable[[K], K]: ...
+
+    def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False) -> Any:
+        def decorate(entry: Any) -> Any:
+            Registry.register(self, entry, name=name, replace=replace)
+            return entry
+
+        return decorate if item is None else decorate(item)
+
+    __call__ = register
+
+    def name_of(self, item: object) -> str:
+        label = getattr(item, "name", None)
+        if isinstance(label, str) and label:
+            return label
+        if isinstance(item, type):
+            return item.__name__.lower()
+        raise TypeError(f"converter {item!r} has no name; pass name=")
+
+    def prepare(self, name: str, item: Any) -> Converter:
+        converter = item() if isinstance(item, type) and issubclass(item, Converter) else item
+        if not isinstance(converter, Converter):
+            raise TypeError(f"converter {name!r} must be an svg.Converter subclass or instance")
+        converter.name = name
+        return converter
+
+    def writers(self) -> builtins.list[str]:
+        """The names of the converters that make objects (``doc.to(name)``)."""
+        return [name for name in self.list() if self.get(name).writable]
+
+    def reader(self, item: object) -> Converter | None:
+        """The first converter that reads *item*: yours newest first, then the built-in ones in order."""
+        names = self._names(plugins=True)
+        ordered = [*reversed([label for label in names if label not in self.builtins]),
+                   *(label for label in names if label in self.builtins)]
+        for label in ordered:
+            converter = self.user.get(label, self.builtins.get(label))
+            if converter is not None and converter.readable and converter.reads(item):
+                return converter
+        return None
+
+
 ANIMATIONS: Final = AnimationPresets("animation")
 BEHAVIORS: Final = BehaviorPresets("behavior")
 SHAPES: Final = ShapePresets("shape")
@@ -749,8 +993,11 @@ INTERACTIONS: Final = InteractionPresets("interaction")
 PATH_EFFECTS: Final = PathEffectPresets("path_effect")
 INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
 FONTS: Final = FontPresets("font")
+EVENTS: Final = EventPresets(
+    "event", lambda: [EVENTS.add(name, Event(name, token)) for name, token in BUILTIN_EVENTS.items()])
+CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "behavior": BEHAVIORS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
-    "font": FONTS}
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS}

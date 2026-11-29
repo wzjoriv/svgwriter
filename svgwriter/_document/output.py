@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path as FilePath
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Literal, TypeVar, overload
 
 import numpy as np
 
@@ -281,6 +281,99 @@ class Output:
         from ..formats.export import export
 
         return export(self, format, **options)
+
+    @overload
+    def to(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
+           padding: float = ..., background: ColorLike | None = ...) -> np.ndarray: ...
+    @overload
+    def to(self, name: Literal["matplotlib"], *, ax: Any, flip: bool = ...) -> list[Any]: ...
+    @overload
+    def to(self, name: str, **options: Any) -> Any: ...
+    def to(self, name: str, **options: Any) -> Any:
+        """Convert into a Python object with the converter *name* from ``svg.registry.converter``.
+
+        Built in: ``"numpy"`` (a float32 RGBA array; :meth:`rasterize` options), ``"pil"`` (a ``PIL.Image``
+        in RGBA; :meth:`rasterize` options; needs pillow), ``"skia"`` (a ``skia.Picture`` recorded at the
+        document's size, to replay onto any skia canvas) and ``"matplotlib"`` (draws onto ``ax=`` as
+        editable ``PathPatch`` artists and returns them; ``flip=False`` keeps matplotlib's y axis up).
+        Files and bytes are formats instead: :meth:`export` and :meth:`save`.
+
+        Parameters
+        ----------
+        name : str
+            A converter that makes objects (``svg.registry.converter.writers()``).
+        **options
+            The converter's options.
+
+        Returns
+        -------
+        object
+            What the converter makes.
+
+        Raises
+        ------
+        UnknownNameError
+            If no converter has that name; the message suggests the closest names.
+        TypeError
+            If the converter only reads objects, or an option is unknown.
+        ImportError
+            If the converter needs a library that is not installed (pillow, matplotlib).
+
+        See Also
+        --------
+        draw_on : Draw onto an existing skia canvas.
+        from_object : The other direction: a document from a Python object.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(4, 2)
+        >>> _ = doc.rect(0, 0, 4, 2, fill="red")
+        >>> doc.to("numpy")[0, 0].tolist()
+        [1.0, 0.0, 0.0, 1.0]
+        >>> doc.to("skia").cullRect()
+        Rect(0, 0, 4, 2)
+        """
+        from .._internal._presets import CONVERTERS
+
+        return CONVERTERS.get(name).to(self, **options)
+
+    def draw_on(self, canvas: Any) -> None:
+        """Draw onto an existing ``skia.Canvas`` (a raster surface, a PDF page, a picture recorder, ...).
+
+        The document is drawn at its size in user units from the canvas's current origin, with the canvas's
+        current matrix and clip, so ``canvas.translate`` or ``canvas.scale`` beforehand places it. Images,
+        text and filters draw as in :meth:`rasterize`.
+
+        Parameters
+        ----------
+        canvas : skia.Canvas
+            Where to draw.
+
+        See Also
+        --------
+        to : ``doc.to("skia")`` records a ``skia.Picture`` instead.
+
+        Examples
+        --------
+        >>> import skia
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(4, 2)
+        >>> _ = doc.rect(0, 0, 4, 2, fill="blue")
+        >>> surface = skia.Surface(8, 4)
+        >>> canvas = surface.getCanvas()
+        >>> canvas.scale(2, 2)
+        >>> doc.draw_on(canvas)
+        >>> surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[3, 7].tolist()
+        [0, 0, 255, 255]
+        """
+        from .._internal._render._rendering import view_matrix
+        from ..ops.render import document_size, paint_tree
+
+        with self._prepared():  # type: ignore[attr-defined]
+            width, height = document_size(self)  # type: ignore[arg-type]
+            paint_tree(canvas, self.root, lambda text: text, width, height,  # type: ignore[attr-defined]
+                       view=view_matrix(self, width, height), viewport=True)  # type: ignore[arg-type]
 
     @classmethod
     def open(cls, path: AnyPath, *, format: str | None = None, **options: Any) -> Document:

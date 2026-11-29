@@ -55,6 +55,7 @@ from typing import TYPE_CHECKING, Any
 from . import errors, ops, types
 from ._document.sizes import PageSize, page_size, size
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
+from ._internal._presets import Converter
 from ._internal._registry import Registry
 from .aliases import *  # noqa: E402, F403
 from .aliases import __all__ as _aliases_all  # noqa: E402
@@ -255,6 +256,7 @@ __all__ = [
     "renderers",
     "Registry",
     "errors",
+    "Converter",
     "Format",
     "size",
     "theme",

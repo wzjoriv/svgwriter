@@ -24,10 +24,8 @@ __all__ = [
     "CAPS",
     "CHANNEL_MAX",
     "CHANNEL_SCALE",
-    "CLOSEPOLY",
     "COMPOSITE",
     "CONIC_SUBDIVISION",
-    "CURVE4",
     "DEFAULT_FAMILY",
     "FAMILY_IDENTIFIER",
     "DEFAULT_FONT_SIZE",
@@ -39,18 +37,15 @@ __all__ = [
     "FORMATS",
     "GLYPH_CACHE",
     "JOINS",
-    "LINETO",
     "LUMA",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
     "MISSING_GLYPH",
-    "MOVETO",
     "CORNER_TOLERANCE",
     "LENGTH_SEARCH_STEPS",
     "OPEN_BOOLEAN_WARNING",
     "NO_DECORATION",
     "PIXEL_EPSILON",
-    "POINTS_PER_UNIT",
     "POSITION_TOLERANCE",
     "SEARCHABLE_ALPHA",
     "SERIAL_LIMIT",
@@ -153,12 +148,6 @@ JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel
 
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0
-
-MOVETO: Final = 1
-LINETO: Final = 2
-CURVE4: Final = 4
-CLOSEPOLY: Final = 79
-POINTS_PER_UNIT: Final = 0.75
 
 DEFAULT_QUALITY: Final = 90
 DISPLAY: Final = "display"
