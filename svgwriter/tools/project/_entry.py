@@ -4,10 +4,11 @@ Loading a project's code: imports scoped to its folder, the entry object, its th
 
 from __future__ import annotations
 
+import functools
 import importlib
 import os
 import sys
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -19,10 +20,26 @@ from ...motion.video import Scene
 from ._config import ProjectConfig
 from ._constants import DEFAULT_NOTEBOOK_OBJECT, FONT_SUFFIXES, NOTEBOOK_SUFFIX
 
-__all__ = ["Item", "entry_parts", "items_of", "load_object", "load_theme", "project_scope", "register_fonts",
-           "working_directory"]
+__all__ = ["Item", "NamedPage", "entry_parts", "items_of", "load_object", "load_theme", "project_scope",
+           "register_fonts", "working_directory"]
 
 Item = type[Scene] | Scene | Callable[..., Any]
+
+
+class NamedPage:
+    """A page function under a name of its own, from an entry given as a dict: its outputs are ``<project>-<name>``.
+
+    Calls, signature and declared controls are the function's.
+    """
+
+    def __init__(self, name: str, function: Callable[..., Any]) -> None:
+        self.page_name = name
+        self.function = function
+        functools.update_wrapper(self, function)
+
+    def __call__(self, *args: Any, **kwargs: Any) -> Any:
+        return self.function(*args, **kwargs)
+
 
 _FONTS: set[tuple[tuple[Path, float], ...]] = set()
 
@@ -102,13 +119,17 @@ def load_object(config: ProjectConfig) -> object:
 
 
 def items_of(config: ProjectConfig, value: object) -> list[Item]:
-    """The entry object as a list of page functions and scenes."""
-    items = list(value) if isinstance(value, (list, tuple)) else [value]
+    """The entry object as a list of page functions and scenes; a dict names each page (:class:`NamedPage`)."""
+    if isinstance(value, Mapping):
+        items: list[Any] = [NamedPage(str(name), item) if callable(item) and not isinstance(item, type) else item
+                            for name, item in value.items()]
+    else:
+        items = list(value) if isinstance(value, (list, tuple)) else [value]
     for item in items:
         scene = isinstance(item, Scene) or (isinstance(item, type) and issubclass(item, Scene))
         if not scene and not callable(item):
             raise ProjectError(f"{config.source}: project.entry {config.entry!r} gives {type(item).__name__}; "
-                               "expected a function taking a Document, a Scene class, or a list of them")
+                               "expected a function taking a Document, a Scene class, or a list or dict of them")
     return items
 
 

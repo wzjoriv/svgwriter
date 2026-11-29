@@ -1,0 +1,31 @@
+"""`Intro`: a title, rising dots and a progress bar."""
+
+from animations import rise  # noqa: F401  (registers element.animate.rise, used by name below)
+from components import title_block
+
+import svgwriter as svg
+
+MARGIN = 96
+DOTS = 5
+
+
+class Intro(svg.Scene):
+    """Title, rising dots and a progress bar that grows frame by frame."""
+
+    size = "video-720p"
+    fps = 24
+    duration = 3.0
+
+    def build(self, doc: svg.Document) -> None:
+        doc.rect(0, 0, self.width, self.height).as_role("background")
+        heading = title_block("{{ project_name }}", "An svgwriter animation", x=MARGIN, y=200, gap=60)
+        doc += heading.group
+        heading.group.animate.fade_in(0.8)
+        dots = doc.group()
+        for index in range(DOTS):
+            dots += svg.paths.dot(MARGIN + index * 60, 420, 16).as_role("accent")
+        dots.animate.stagger("rise", step=0.15, height=40, dur=1.2)
+        self.bar = doc.rect(MARGIN, 560, 0, 12, rx=6).as_role("shape")   # kept, so update can grow it
+
+    def update(self, seconds: float) -> None:
+        self.bar.width = (self.width - 2 * MARGIN) * seconds / self.duration

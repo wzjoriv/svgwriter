@@ -1,0 +1,5 @@
+"""The icons: one function each, drawing on a 24 x 24 grid in the theme's `icon` role."""
+
+from .icons import bell, heart, home, search
+
+__all__ = ["bell", "heart", "home", "search"]

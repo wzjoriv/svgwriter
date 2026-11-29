@@ -22,6 +22,7 @@ print(svg.formats.writers(), svg.formats.readers())
 |---|---|:---:|:---:|---|
 | SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths` |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
+| Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
 | JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`; import is an `<image>` |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |

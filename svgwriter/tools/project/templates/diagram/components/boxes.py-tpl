@@ -1,0 +1,39 @@
+"""Boxes with a centred label, and arrows that run between their edges."""
+
+from typing import NamedTuple
+
+import svgwriter as svg
+
+LABEL_DROP = 6    # from the box's centre down to the label's baseline
+
+
+class Box(NamedTuple):
+    """A drawn step: the group, its rectangle, and its centre and size for linking."""
+
+    group: svg.Group
+    rect: svg.Rect
+    cx: float
+    cy: float
+    width: float
+    height: float
+
+
+def box(label: str, *, cx: float, cy: float, width: float, height: float) -> Box:
+    """A rounded box centred on (cx, cy) with *label* in it."""
+    group = svg.Group()
+    rect = group.rect(cx - width / 2, cy - height / 2, width, height, rx=height / 4).as_role("box")
+    group.text(label, x=cx, y=cy + LABEL_DROP, text_anchor="middle").as_role("text")
+    return Box(group, rect, cx, cy, width, height)
+
+
+def _edge(start: Box, toward: Box) -> tuple[float, float]:
+    """Where the line from *start*'s centre toward *toward*'s centre leaves *start*."""
+    dx, dy = toward.cx - start.cx, toward.cy - start.cy
+    scale = min(start.width / 2 / abs(dx) if dx else float("inf"), start.height / 2 / abs(dy) if dy else float("inf"))
+    return start.cx + dx * scale, start.cy + dy * scale
+
+
+def link(start: Box, end: Box) -> svg.Line:
+    """An arrow from *start*'s edge to *end*'s edge, styled by the theme's arrow roles."""
+    (x1, y1), (x2, y2) = _edge(start, end), _edge(end, start)
+    return svg.line(x1, y1, x2, y2, marker_end=svg.markers.arrow()).as_role("arrow.line")

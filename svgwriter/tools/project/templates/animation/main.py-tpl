@@ -5,37 +5,17 @@ it on every frame from Python.
 """
 
 # %%
+from scenes import Intro
+
 import svgwriter as svg
-from animations import rise
-from components import title_block
 
 # %% [markdown]
-# The dots rise one after another through this project's `rise` preset, found by name in `stagger`; the bar
-# grows in `update`.
+# The scene lives in `scenes/intro.py`: its dots rise one after another through this project's `rise`
+# preset, found by name in `stagger`, and its bar grows in `update`. `scenes` is the entry: add a class in
+# `scenes/` and list it here to render it too (each scene then writes its own files).
 
 # %%
-class Intro(svg.Scene):
-    """Title, bobbing dots and a progress bar."""
-
-    size = "video-720p"
-    fps = 24
-    duration = 3.0
-
-    def build(self, doc: svg.Document) -> None:
-        doc.rect(0, 0, self.width, self.height).as_role("background")
-        title = title_block("{{ project_name }}", "An svgwriter animation", x=96, y=200, gap=60)
-        doc += title
-        title.animate.fade_in(0.8)
-        dots = svg.Group()
-        for index in range(5):
-            dots += svg.paths.dot(96 + index * 60, 420, 16)
-        doc += dots
-        dots.animate.stagger("rise", step=0.15, height=40, dur=1.2)
-        self.bar = doc.rect(96, 560, 0, 12, rx=6).as_role("shape")
-
-    def update(self, seconds: float) -> None:
-        self.bar.width = (self.width - 192) * seconds / self.duration
-
+scenes = [Intro]
 
 # %%
 if __name__ == "__main__":

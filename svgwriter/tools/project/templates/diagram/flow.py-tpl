@@ -1,0 +1,31 @@
+"""The diagram's content: ``assets/data/flow.toml`` read into steps and links."""
+
+from pathlib import Path
+from typing import NamedTuple
+
+import tomlkit   # installed with svgwriter; reads TOML on every Python svgwriter supports
+
+DATA = Path("assets/data/flow.toml")   # builds run in the project folder, so this path is relative to it
+
+
+class Step(NamedTuple):
+    """A box: its key, label and grid place (column, row)."""
+
+    key: str
+    label: str
+    column: int
+    row: int
+
+
+class Flow(NamedTuple):
+    """Every step by key, and the links as (from, to) key pairs."""
+
+    steps: dict[str, Step]
+    links: list[tuple[str, str]]
+
+
+def read_flow(path: Path = DATA) -> Flow:
+    """The flow in *path*."""
+    data = tomlkit.loads(path.read_text(encoding="utf-8")).unwrap()
+    steps = {key: Step(key, value["label"], *value["at"]) for key, value in data["steps"].items()}
+    return Flow(steps, [(link["from"], link["to"]) for link in data.get("links", [])])

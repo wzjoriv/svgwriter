@@ -1,0 +1,20 @@
+"""The chart's numbers: ``assets/data/visits.csv`` read into points."""
+
+import csv
+from pathlib import Path
+from typing import NamedTuple
+
+DATA = Path("assets/data/visits.csv")   # builds run in the project folder, so this path is relative to it
+
+
+class Point(NamedTuple):
+    """One point of the line: its label on the x axis and its value."""
+
+    label: str
+    value: float
+
+
+def read_points(path: Path = DATA) -> list[Point]:
+    """Every row of the table, in file order."""
+    with path.open(encoding="utf-8") as file:
+        return [Point(row["month"], float(row["visits"])) for row in csv.DictReader(file)]

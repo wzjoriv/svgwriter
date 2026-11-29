@@ -1,0 +1,5 @@
+"""The chart's pieces: functions that take options and return the elements they made."""
+
+from .line_chart import LineChart, line_chart, nice_ticks
+
+__all__ = ["LineChart", "line_chart", "nice_ticks"]

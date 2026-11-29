@@ -5,10 +5,11 @@ SVG and gzip-compressed SVGZ, out and in.
 from __future__ import annotations
 
 import gzip
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from .._format import Format
-from ._constants import GZIP_MAGIC
+from ._constants import GZIP_MAGIC, SPRITE_ID
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -70,6 +71,56 @@ def svgz(document: Document, **options: Any) -> bytes:
     return gzip.compress(document.to_string(**options).encode("utf-8"), mtime=0)
 
 
+def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
+    """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``.
+
+    Parameters
+    ----------
+    documents : Document or sequence of Document
+        The icons; each keeps its view box, and its root ``id`` names the symbol (``symbol-1``,
+        ``symbol-2``, ... for documents without one).
+    **options
+        Serialization options, as for the ``svg`` format.
+
+    Returns
+    -------
+    str
+        The sprite's SVG source, styled by the first document's theme (one sheet for every symbol).
+
+    See Also
+    --------
+    svg_text : One document as SVG.
+
+    Notes
+    -----
+    A project whose entry is a dict of page functions names each page, so ``formats = ["svg", "sprite"]``
+    writes every icon on its own and the sprite with one symbol per name.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> icon = svg.Document(24, 24)
+    >>> _ = icon.circle(12, 12, 8)
+    >>> _ = icon.root.set("id", "dot")
+    >>> '<symbol id="dot" viewBox="0 0 24 24">' in svg.export.export([icon], "sprite")
+    True
+    """
+    from ...document import Document
+    from ...model.elements.structure import Symbol
+    from ...model.theme.sheet import STYLE_ID
+
+    pages = [documents] if isinstance(documents, Document) else list(documents)
+    sheet = Document(theme=pages[0].theme if pages else None)
+    sheet.root.set("width", None)
+    sheet.root.set("height", None)
+    for index, page in enumerate(pages, 1):
+        copy = Document.from_string(page.to_string())
+        content = [child.clone() for child in copy.root.children if child.get("id") != STYLE_ID]
+        name = page.root.get("id") or SPRITE_ID.format(index)
+        sheet.add(Symbol(*content, id=name, view_box=copy.root.get("viewBox")))
+    return sheet.to_string(**options)
+
+
 def read_svg(data: bytes, **options: Any) -> Document:
     """SVG or gzip-compressed SVG.
 
@@ -107,6 +158,11 @@ class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svg
                 interactive=True, animated=True, links=True):
     write = staticmethod(svg_text)
     read = staticmethod(read_svg)
+
+
+class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,
+                   interactive=True, animated=True, links=True):
+    write = staticmethod(sprite)
 
 
 class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True, animated=True,

@@ -1,0 +1,20 @@
+# The logo's look: palette, fonts and role styles. The manifest takes its theme and background colours
+# from `primary` and `background`.
+name = "{{ project_name }}"
+extends = "light"
+
+[palette]
+primary = "#4338ca"
+accent = "#facc15"
+on_primary = "=readable({palette.primary})"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.tile]              # the rounded square behind the letter
+fill = "{palette.primary}"
+
+[roles.monogram]          # the letter on the tile
+fill = "{palette.on_primary}"
+font-family = "{fonts.family}"
+font-weight = "bold"

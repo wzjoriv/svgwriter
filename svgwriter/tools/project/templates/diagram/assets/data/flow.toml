@@ -1,0 +1,27 @@
+# The diagram: each step has a label and a place on the grid (column, row), and each link joins two steps.
+[steps]
+idea = { label = "Idea", at = [0, 1] }
+sketch = { label = "Sketch", at = [1, 0] }
+data = { label = "Gather data", at = [1, 2] }
+build = { label = "svgwriter build", at = [2, 1] }
+share = { label = "Share", at = [3, 1] }
+
+[[links]]
+from = "idea"
+to = "sketch"
+
+[[links]]
+from = "idea"
+to = "data"
+
+[[links]]
+from = "sketch"
+to = "build"
+
+[[links]]
+from = "data"
+to = "build"
+
+[[links]]
+from = "build"
+to = "share"

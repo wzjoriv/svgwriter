@@ -1,7 +1,7 @@
 # The project: `svgwriter build` writes every output below into output/, `svgwriter preview` shows them live.
 [project]
 name = "{{ project_name }}"
-entry = "main:Intro"      # a Scene class, or a list of them
+entry = "main:scenes"     # a list of Scene classes (scenes/), or one
 theme = "theme.toml"
 
 [outputs]

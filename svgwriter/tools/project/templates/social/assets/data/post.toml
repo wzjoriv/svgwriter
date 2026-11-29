@@ -1,0 +1,5 @@
+# The words on the cards: edit them here, no code needed.
+eyebrow = "New release"
+headline = "{{ project_name }}"
+tagline = "Made with svgwriter, sized for every feed"
+handle = "@your-handle"

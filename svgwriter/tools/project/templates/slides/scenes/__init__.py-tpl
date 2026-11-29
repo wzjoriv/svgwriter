@@ -1,0 +1,8 @@
+"""The deck's slides, one `Scene` each, on the shared `Slide` base."""
+
+from .agenda import Agenda
+from .base import Slide
+from .closing import Closing
+from .cover import Cover
+
+__all__ = ["Agenda", "Closing", "Cover", "Slide"]
