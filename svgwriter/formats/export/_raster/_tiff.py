@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ...._internal._constants import PX_PER_INCH
+from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
 from .._units import dpi_scale
 
@@ -107,6 +108,10 @@ def read_tiff(data: bytes) -> Document:
     return _image_document(Pixels.decode(data))
 
 
-class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff")):
+class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY):
     write = staticmethod(tiff)
     read = staticmethod(read_tiff)
+
+    def recognizes(self, data: bytes) -> bool:
+        """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""
+        return data[:4] in TIFF_MAGICS

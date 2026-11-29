@@ -9,7 +9,9 @@ import json
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
+from .._constants import HTML_RE, PRIORITY_MARKUP
 from .._format import Format
+from .._sniff import text_head
 from ._constants import PAGE, SCRIPT, SVG_RE
 
 if TYPE_CHECKING:
@@ -111,6 +113,11 @@ def read_html(data: bytes) -> Document:
 
 
 class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False, interactive=True,
-                 animated=True, links=True):
+                 animated=True, links=True, priority=PRIORITY_MARKUP):
     write = staticmethod(html_page)
     read = staticmethod(read_html)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ``<!doctype html>`` or ``<html>`` start."""
+        text = text_head(data)
+        return text is not None and HTML_RE.match(text) is not None

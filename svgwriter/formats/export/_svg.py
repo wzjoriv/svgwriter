@@ -8,7 +8,9 @@ import gzip
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
+from .._constants import PRIORITY_MARKUP, SVG_ROOT_RE
 from .._format import Format
+from .._sniff import gunzip_head, text_head
 from ._constants import GZIP_MAGIC, SPRITE_ID
 
 if TYPE_CHECKING:
@@ -155,9 +157,15 @@ def read_svg(data: bytes, **options: Any) -> Document:
 
 
 class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
-                interactive=True, animated=True, links=True):
+                interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP):
     write = staticmethod(svg_text)
     read = staticmethod(read_svg)
+
+    def recognizes(self, data: bytes) -> bool:
+        """An ``<svg>`` root after the XML prolog, plain or gzip-compressed (SVGZ)."""
+        head = gunzip_head(data)
+        text = text_head(data if head is None else head)
+        return text is not None and SVG_ROOT_RE.match(text) is not None
 
 
 class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,

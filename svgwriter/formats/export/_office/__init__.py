@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING, Any, Literal
 from ...._internal._constants import PX_PER_INCH
 from ...._internal._platform import missing
 from ....errors import OfficeExtraError
+from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY
 from ..._format import Format
+from ..._sniff import zip_names
 from ._constants import FALLBACK_DPI, PICTURE_SCALE
 
 if TYPE_CHECKING:
@@ -282,14 +284,22 @@ def read_docx(data: bytes) -> Document:
 
 
 class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
-                 animated=True, links=True):
+                 animated=True, links=True, priority=PRIORITY_BINARY):
     write = staticmethod(pptx)
     read = staticmethod(read_pptx)
 
+    def recognizes(self, data: bytes) -> bool:
+        """A ZIP archive holding ``ppt/presentation.xml``."""
+        return PPTX_PART in zip_names(data)
 
-class DocxFormat(Format, name="docx", extensions=(".docx",)):
+
+class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
     write = staticmethod(docx)
     read = staticmethod(read_docx)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ZIP archive holding ``word/document.xml``."""
+        return DOCX_PART in zip_names(data)
 
 
 class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):

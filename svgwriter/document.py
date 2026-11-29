@@ -17,7 +17,7 @@ from ._document.sizes import PageSize, resolve_size
 from ._document.sizing import Sizing
 from ._document.theming import Theming
 from ._document.typography import Typography
-from ._internal._constants import SUGGESTIONS
+from ._internal._constants import GZIP_MAGIC, SUGGESTIONS
 from ._internal._tree import attach_cursor
 from ._internal._typing import AnyPath, Stack
 from .model.elements.core import Element, ElementFactory
@@ -186,9 +186,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         return from_object(item)  # type: ignore[no-any-return]
 
     @classmethod
-    def from_string(cls, text: str | bytes, format: str = "svg", *, strictness: Strictness | None = None,
+    def from_string(cls, text: str | bytes, format: str | None = None, *, strictness: Strictness | None = None,
                     **options: Any) -> Document:
-        """Parse text in any registered format into a document: SVG by default, or Mermaid, DOT, TikZ, ...
+        """Parse text or bytes in any registered format into a document: SVG, Mermaid, DOT, TikZ, PNG, ...
 
         Text formats that are usually files (``"mermaid"``, ``"dot"``, ``"tikz"``, ``"markdown"``,
         ``"txt"``, ``"eps"``, ...) are read from the string itself, with the same importer as
@@ -199,7 +199,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         text : str or bytes
             The source; ``str`` is encoded as UTF-8 for formats read as bytes.
         format : str, optional
-            A format name or extension (see ``svg.formats.readers()``). Defaults to ``"svg"``.
+            A format name or extension (see ``svg.formats.readers()``). Defaults to None: the format
+            the content shows (``svg.formats.identify``), and SVG for markup no format recognizes.
         strictness : Strictness, optional
             How SVG treats unknown elements and unsupported attributes. Defaults to
             ``Strictness.LENIENT``. SVG only.
@@ -217,7 +218,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         SVGParseError
             If the text is malformed or, when strict, unsupported.
         ValueError
-            If the root element is not ``<svg>``, or *format* is not a registered importer.
+            If the root element is not ``<svg>``, *format* is not a registered importer, or no format
+            recognizes the content when *format* is omitted.
         TypeError
             If *strictness* is given for a format other than SVG, or SVG is given an option other
             than ``theme``.
@@ -231,19 +233,27 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         >>> doc = Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><rect width="4" height="4"/></svg>')
         >>> [element.tag for element in doc]
         ['rect']
-        >>> chart = Document.from_string("flowchart LR\\n  A --> B", "mermaid")
+        >>> chart = Document.from_string("flowchart LR\\n  A --> B")
         >>> len(chart.root.children) > 0
         True
         """
+        from .formats import detect, identify, reader
         from .formats.io.parser import Strictness, parse
 
+        data = text.encode("utf-8") if isinstance(text, str) else text
+        if format is None:
+            found = detect(data)
+            if found is None and not data.lstrip().startswith(b"<"):
+                found = identify(data)
+            format = "svg" if found is None else found.name
         if format.lower() != "svg":
-            from .formats import reader
-
             if strictness is not None:
                 raise TypeError("strictness= applies to SVG only")
-            data = text.encode("utf-8") if isinstance(text, str) else text
             return reader(format).read(data, **options)  # type: ignore[return-value]
+        if data[:2] == GZIP_MAGIC:
+            import gzip
+
+            text = gzip.decompress(data)
         theme = options.pop("theme", None)
         if options:
             raise TypeError(f"SVG takes no option {', '.join(map(repr, sorted(options)))}; only theme=")

@@ -5,10 +5,12 @@ Exporting, saving and loading documents through the registered formats.
 from __future__ import annotations
 
 import os
+import warnings
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ...errors import UnknownNameError
 from .._format import FORMATS, Format
 
 if TYPE_CHECKING:
@@ -134,14 +136,14 @@ def save(document: Document | Sequence[Document], path: str | os.PathLike[str], 
 
 
 def load(path: str | os.PathLike[str], format: str | None = None, **options: Any) -> Document | list[Document]:
-    """Read a document from *path* with the format chosen by *format* or the extension.
+    """Read a document from *path* in the format *format* names, else the one its content and extension show.
 
     Parameters
     ----------
     path : str or path-like
         The file to read.
     format : str, optional
-        Format name overriding the extension. Defaults to None.
+        Format name or extension, used as given. Defaults to None: see Notes.
     **options
         Passed to the format's ``read``.
 
@@ -158,10 +160,23 @@ def load(path: str | os.PathLike[str], format: str | None = None, **options: Any
     ValueError
         If no format reads it (an :class:`~svgwriter.UnknownNameError`).
 
+    Warns
+    -----
+    UserWarning
+        If the content belongs to another format than the extension says; the content wins.
+
     See Also
     --------
     save : Write a document.
     Document.open_all : Every page of a file as a list.
+    svgwriter.formats.detect : The format of some bytes.
+
+    Notes
+    -----
+    Without *format*, a file with no or an unknown extension is read in the format its content shows
+    (``svg.formats.identify``). A known extension selects its format, unless the content carries another
+    format's signature: then that format reads it, with a warning, since a renamed file is more likely
+    than content that lies.
 
     Examples
     --------
@@ -173,8 +188,65 @@ def load(path: str | os.PathLike[str], format: str | None = None, **options: Any
     ...     svg.export.load(target).root.tag
     'svg'
     """
-    importer = FORMATS.reader(format or path)
-    result = importer.read(Path(path).read_bytes(), **options)
+    importer, data = read_file(path, format)
+    return _sourced(importer.read(data, **options), path)
+
+
+def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[Format, bytes]:
+    """The contents of *path* and the format that reads them, as :func:`load` chooses it.
+
+    Plumbing for ``Document.open_all``, kept out of ``__all__`` like ``load_formats``.
+
+    Parameters
+    ----------
+    path : str or path-like
+        The file to read.
+    format : str, optional
+        Format name or extension, used as given. Defaults to None, which follows the content and
+        the extension.
+
+    Returns
+    -------
+    tuple of (Format, bytes)
+        The reader and the file contents.
+
+    Raises
+    ------
+    ValueError
+        If no format reads it (an :class:`~svgwriter.UnknownNameError`).
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> from pathlib import Path
+    >>> import svgwriter as svg
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = svg.export.save(svg.Document(4, 4), Path(folder) / "a.pdf")
+    ...     read_file(target.rename(target.with_suffix("")))[0].name
+    'pdf'
+    """
+    data = Path(path).read_bytes()
+    if format is not None:
+        return FORMATS.reader(format), data
+    suffix = Path(path).suffix
+    try:
+        named = FORMATS.reader(suffix) if suffix else None
+    except UnknownNameError:
+        named = None
+    if named is None:
+        return FORMATS.identify(data), data
+    if named.recognizes(data):
+        return named, data
+    found = FORMATS.detect(data)
+    if found is None:
+        return named, data
+    warnings.warn(f"{os.fspath(path)!r} has a {named.name} extension but holds {found.name} data; reading it as "
+                  f"{found.name} (pass format= to override)", UserWarning, stacklevel=3)
+    return found, data
+
+
+def _sourced(result: Document | list[Document], path: str | os.PathLike[str]) -> Document | list[Document]:
+    """*result* with relative image links resolving against *path*."""
     for document in result if isinstance(result, list) else [result]:
         document.root._source_path = os.fspath(path)
     return result

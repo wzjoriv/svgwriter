@@ -7,6 +7,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_INCH
+from ..._constants import (
+    BMP_HEADER_SIZES,
+    BMP_MAGIC,
+    BMP_SNIFF_SIZE,
+    GIF_MAGICS,
+    ICNS_MAGIC,
+    ICO_HEADER_SIZE,
+    ICO_MAGIC,
+    JPEG_MAGIC,
+    PNG_MAGIC,
+    PNM_RE,
+    PRIORITY_BINARY,
+    WEBP_MAGIC,
+)
 from ..._format import Format
 from .._units import dpi_scale
 from . import _tiff  # noqa: F401
@@ -377,13 +391,33 @@ class IcnsFormat(Format, name="icns", extensions=(".icns",)):
     write = staticmethod(icns)
 
 
-class IconFormat(Format, name="icon", extensions=(".ico", ".icns")):
+class IconFormat(Format, name="icon", extensions=(".ico", ".icns"), priority=PRIORITY_BINARY):
     read = staticmethod(read_icon)
 
+    def recognizes(self, data: bytes) -> bool:
+        """The ICO header with at least one image, or the ICNS ``icns`` tag."""
+        if data[:4] == ICNS_MAGIC:
+            return True
+        return data[:4] == ICO_MAGIC and len(data) > ICO_HEADER_SIZE and int.from_bytes(data[4:6], "little") > 0
 
-class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")):
+
+class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"),
+                  priority=PRIORITY_BINARY):
     read = staticmethod(read_image)
 
+    def recognizes(self, data: bytes) -> bool:
+        """The PNG, JPEG, GIF, WebP or BMP signature."""
+        if data.startswith((PNG_MAGIC, JPEG_MAGIC, *GIF_MAGICS)):
+            return True
+        if data[:4] == WEBP_MAGIC[0] and data[8:12] == WEBP_MAGIC[1]:
+            return True
+        return (data[:2] == BMP_MAGIC and len(data) >= BMP_SNIFF_SIZE
+                and int.from_bytes(data[14:18], "little") in BMP_HEADER_SIZES)
 
-class PnmFormat(Format, name="pnm", extensions=(".ppm", ".pgm", ".pbm", ".pnm")):
+
+class PnmFormat(Format, name="pnm", extensions=(".ppm", ".pgm", ".pbm", ".pnm"), priority=PRIORITY_BINARY):
     read = staticmethod(read_pnm)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ``P1`` to ``P6`` magic number followed by the width and height."""
+        return PNM_RE.match(data) is not None
