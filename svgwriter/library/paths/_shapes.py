@@ -5,11 +5,11 @@ Composite shapes registered by name for the CLI and plugins.
 from __future__ import annotations
 
 import math
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, overload
 
+from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path, Polygon
-from ...model.pathdata.builder import PathBuilder
 from ..registry import shape
 from ._constants import (
     ARROW_HEAD_ANGLE,
@@ -24,6 +24,9 @@ from ._constants import (
 )
 from ._parametric import Star
 from ._rounded import rounded_outline
+
+if TYPE_CHECKING:
+    from ...types import NumbersLike
 
 __all__ = ["arrow", "gear", "regular_polygon", "star"]
 
@@ -45,6 +48,30 @@ def _parametric_star(cx: float, cy: float, outer: float, inner: float, sides: in
     return Star.create(cx, cy, outer, inner, sides, angle=angle, flatsided=flatsided, **kwargs)
 
 
+@overload
+def star(
+    cx: float,
+    cy: float,
+    outer: float,
+    inner: float | None = ...,
+    points: int = ...,
+    *,
+    corner_radius: float = ...,
+    parametric: bool = ...,
+    **kwargs: Any,
+) -> Polygon | Path: ...
+@overload
+def star(
+    cx: NumbersLike,
+    cy: NumbersLike,
+    outer: NumbersLike,
+    inner: NumbersLike | None = ...,
+    points: NumbersLike = ...,
+    *,
+    corner_radius: NumbersLike = ...,
+    parametric: bool = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape
 def star(
     cx: float,
@@ -94,6 +121,11 @@ def star(
     regular_polygon : A polygon without notches.
     Star : Edit a parametric star.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.star([0, 30, 60], 0, 10)``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import star
@@ -113,6 +145,16 @@ def star(
     return Polygon(vertices, **kwargs)
 
 
+@overload
+def gear(cx: float, cy: float, radius: float, teeth: int = ..., **kwargs: Any) -> Polygon: ...
+@overload
+def gear(
+    cx: NumbersLike,
+    cy: NumbersLike,
+    radius: NumbersLike,
+    teeth: NumbersLike = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape
 def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> Polygon:
     """Build a gear outline with square-ish teeth.
@@ -137,6 +179,11 @@ def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwar
     --------
     star : Another composite polygon.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.gear([0, 50], 0, 20)``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import gear
@@ -148,6 +195,17 @@ def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwar
     return Polygon(_ring(cx, cy, radii, 0.0), **kwargs)
 
 
+@overload
+def arrow(x1: float, y1: float, x2: float, y2: float, head: float = ..., **kwargs: Any) -> Path: ...
+@overload
+def arrow(
+    x1: NumbersLike,
+    y1: NumbersLike,
+    x2: NumbersLike,
+    y2: NumbersLike,
+    head: NumbersLike = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape(role="arrow.line")
 def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE, **kwargs: Any) -> Path:
     """Build a line with an open arrowhead at ``(x2, y2)``.
@@ -173,6 +231,11 @@ def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD
     --------
     svgwriter.library.paths.arrow_marker : An arrowhead as a reusable marker.
 
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.arrow(0, 0, [10, 20], 0)``.
+
     Examples
     --------
     >>> from svgwriter.library.paths import arrow
@@ -189,6 +252,30 @@ def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD
     return Path(builder, **kwargs)
 
 
+@overload
+def regular_polygon(
+    cx: float,
+    cy: float,
+    r: float,
+    sides: int,
+    *,
+    rotation: float = ...,
+    corner_radius: float = ...,
+    parametric: bool = ...,
+    **kwargs: Any,
+) -> Polygon | Path: ...
+@overload
+def regular_polygon(
+    cx: NumbersLike,
+    cy: NumbersLike,
+    r: NumbersLike,
+    sides: NumbersLike,
+    *,
+    rotation: NumbersLike = ...,
+    corner_radius: NumbersLike = ...,
+    parametric: bool = ...,
+    **kwargs: Any,
+) -> Path: ...
 @shape
 def regular_polygon(
     cx: float,
@@ -236,6 +323,11 @@ def regular_polygon(
     See Also
     --------
     star : A polygon with notches.
+
+    Notes
+    -----
+    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
+    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.regular_polygon(0, 0, 10, [3, 4, 5])``.
 
     Examples
     --------

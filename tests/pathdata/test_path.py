@@ -5,6 +5,7 @@ import math
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._pathbuilder import PathBuilder
 from svgwriter.errors import PathSyntaxError
 from svgwriter.model.pathdata import (
     ArcTo,
@@ -14,7 +15,6 @@ from svgwriter.model.pathdata import (
     HLineTo,
     LineTo,
     MoveTo,
-    PathBuilder,
     PathData,
     QuadTo,
     SmoothCurveTo,
@@ -107,8 +107,8 @@ def test_arc_radius_scaling_and_degenerate() -> None:
     assert endpoint_to_center(Point(0, 0), Point(1, 0), 0, 1, 0, False, False) is None
 
 
-def test_circle_bbox_via_builder() -> None:
-    bbox = PathBuilder().circle(50, 50, 10).build().bbox
+def test_circle_bbox_via_path() -> None:
+    bbox = svg.path().circle(50, 50, 10).d.bbox
     assert bbox is not None
     assert (bbox.x, bbox.y, bbox.width, bbox.height) == pytest.approx((40, 40, 20, 20), abs=0.1)
 
@@ -121,18 +121,12 @@ def test_builder_chaining_and_relative() -> None:
     assert len(b) == 9
 
 
-def test_builder_regular_polygon() -> None:
-    d = PathBuilder().regular_polygon(0, 0, 10, 4).build()
+def test_path_regular_polygon() -> None:
+    d = svg.path().regular_polygon(0, 0, 10, 4).d
     assert len(d) == 5
     assert d[0].end_point(Point(0, 0), Point(0, 0)) == pytest.approx(Point(0, -10))
     with pytest.raises(ValueError):
-        PathBuilder().regular_polygon(0, 0, 1, 2)
-
-
-def test_builder_extend_and_to_element() -> None:
-    path = PathBuilder().extend("M0 0 L1 1").to_element(stroke="red")
-    assert path.tag == "path"
-    assert str(path) == '<path d="M0 0 L1 1" stroke="red"/>'
+        svg.path().regular_polygon(0, 0, 1, 2)
 
 
 def test_pathdata_sequence_protocol() -> None:
