@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 import numpy as np
 
-from .._internal._drawable import notebook_markup
+from .._internal._drawable import notebook_svg
 from ..model.elements.core import Element
 from ..motion.video.animation import DEFAULT_FPS
 from ._constants import INLINE_STYLE
@@ -101,12 +101,14 @@ class Output:
 
         return wireframe(cast("Document", self), stroke=stroke, stroke_width=stroke_width, bounds=bounds)
 
-    def _repr_svg_(self) -> str:
-        return notebook_markup(self.to_string(xml_declaration=False))
+    def _repr_svg_(self) -> str | None:
+        """Jupyter display as SVG; None (so PNG shows) when GitHub's preview would lose filters or images."""
+        return notebook_svg(self.to_string(xml_declaration=False))
 
-    def _repr_html_(self) -> str:
+    def _repr_html_(self) -> str | None:
         """Jupyter display as inline SVG, so text in the drawing stays selectable and copyable."""
-        return f'<div style="{INLINE_STYLE}">{self._repr_svg_()}</div>'
+        markup = self._repr_svg_()
+        return f'<div style="{INLINE_STYLE}">{markup}</div>' if markup else None
 
     def at(self, seconds: float) -> Document:
         """A static copy with every SMIL animation applied at *seconds* (and removed).

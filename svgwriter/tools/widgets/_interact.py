@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
+from ..._internal._drawable import notebook_markup
 from ...document import Document
 from ._constants import DEBOUNCE_SECONDS, RENDER_CACHE
 from ._control import Control
@@ -207,7 +208,7 @@ class Interactive:
             if entry is None:
                 try:
                     document = draw(self.function, arguments(self.controls, self._values))
-                    entry = (document, document._repr_svg_())
+                    entry = (document, notebook_markup(document.to_string(xml_declaration=False)))
                 except Exception:
                     self.error = traceback.format_exc()
                     self._backend.fail(self.error)
