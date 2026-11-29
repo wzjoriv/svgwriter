@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.attributes.cascade - svgwriter 2.23.0</title>
+        <title>svgwriter.model.attributes.cascade - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -327,7 +327,7 @@
     <span class="n">STYLE_MEMO</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._selectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_selector</span><span class="p">,</span> <span class="n">matches_selector</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRESENTATION_ATTRIBUTES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSS_PROPERTIES</span><span class="p">,</span> <span class="n">PRESENTATION_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rule</span><span class="p">,</span> <span class="n">RuleSet</span><span class="p">,</span> <span class="n">rule_set</span><span class="p">,</span> <span class="n">rules_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span>
 
@@ -340,13 +340,14 @@
 <span class="n">INHERITED</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
     <span class="s2">"clip-rule"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">,</span> <span class="s2">"color-interpolation"</span><span class="p">,</span> <span class="s2">"color-interpolation-filters"</span><span class="p">,</span> <span class="s2">"color-profile"</span><span class="p">,</span> <span class="s2">"color-rendering"</span><span class="p">,</span>
     <span class="s2">"cursor"</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"fill-opacity"</span><span class="p">,</span> <span class="s2">"fill-rule"</span><span class="p">,</span> <span class="s2">"font"</span><span class="p">,</span> <span class="s2">"font-family"</span><span class="p">,</span> <span class="s2">"font-size"</span><span class="p">,</span>
-    <span class="s2">"font-size-adjust"</span><span class="p">,</span> <span class="s2">"font-stretch"</span><span class="p">,</span> <span class="s2">"font-style"</span><span class="p">,</span> <span class="s2">"font-variant"</span><span class="p">,</span> <span class="s2">"font-weight"</span><span class="p">,</span> <span class="s2">"glyph-orientation-horizontal"</span><span class="p">,</span>
+    <span class="s2">"font-optical-sizing"</span><span class="p">,</span> <span class="s2">"font-size-adjust"</span><span class="p">,</span> <span class="s2">"font-stretch"</span><span class="p">,</span> <span class="s2">"font-style"</span><span class="p">,</span> <span class="s2">"font-variant"</span><span class="p">,</span> <span class="s2">"font-variation-settings"</span><span class="p">,</span>
+    <span class="s2">"font-weight"</span><span class="p">,</span> <span class="s2">"glyph-orientation-horizontal"</span><span class="p">,</span>
     <span class="s2">"glyph-orientation-vertical"</span><span class="p">,</span> <span class="s2">"image-rendering"</span><span class="p">,</span> <span class="s2">"kerning"</span><span class="p">,</span> <span class="s2">"letter-spacing"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">,</span> <span class="s2">"marker-end"</span><span class="p">,</span>
     <span class="s2">"marker-mid"</span><span class="p">,</span> <span class="s2">"marker-start"</span><span class="p">,</span> <span class="s2">"pointer-events"</span><span class="p">,</span> <span class="s2">"shape-rendering"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"stroke-dasharray"</span><span class="p">,</span>
     <span class="s2">"stroke-dashoffset"</span><span class="p">,</span> <span class="s2">"stroke-linecap"</span><span class="p">,</span> <span class="s2">"stroke-linejoin"</span><span class="p">,</span> <span class="s2">"stroke-miterlimit"</span><span class="p">,</span> <span class="s2">"stroke-opacity"</span><span class="p">,</span>
     <span class="s2">"stroke-width"</span><span class="p">,</span> <span class="s2">"text-anchor"</span><span class="p">,</span> <span class="s2">"text-rendering"</span><span class="p">,</span> <span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"word-spacing"</span><span class="p">,</span> <span class="s2">"writing-mode"</span><span class="p">,</span>
 <span class="p">})</span>
-<span class="sd">"""Properties that inherit by default (SVG 1.1, appendix N)."""</span>
+<span class="sd">"""Properties that inherit by default (SVG 1.1, appendix N, and CSS Fonts 4 for the variation properties)."""</span>
 
 
 <div class="viewcode-block" id="matches">
@@ -617,7 +618,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">keep_css</span><span class="p">:</span>
             <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"style"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PRESENTATION_ATTRIBUTES</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"transform"</span><span class="p">,):</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PRESENTATION_ATTRIBUTES</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">CSS_PROPERTIES</span> <span class="ow">or</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"transform"</span><span class="p">:</span>
                 <span class="n">dimension</span> <span class="o">=</span> <span class="n">CSS_DIMENSION_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
                 <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">dimension</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dimension</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="k">if</span> <span class="n">dimension</span> <span class="k">else</span> <span class="n">value</span>
     <span class="k">if</span> <span class="n">keep_css</span><span class="p">:</span>
@@ -660,7 +661,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../../../../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

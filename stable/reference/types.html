@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Types - svgwriter 2.23.0</title>
+        <title>Types - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -561,6 +561,17 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.FontVariations">
+<span class="sig-name descname"><span class="pre">FontVariations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">collections.abc.Mapping[str,</span> <span class="pre">float]</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.FontVariations" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">{&quot;wght&quot;:</span> <span class="pre">650,</span> <span class="pre">&quot;GRAD&quot;:</span> <span class="pre">50}</span></code> or the CSS text <code class="docutils literal notranslate"><span class="pre">'&quot;wght&quot;</span> <span class="pre">650,</span> <span class="pre">&quot;GRAD&quot;</span> <span class="pre">50'</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Variable font axis values</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.FontWeight">
 <span class="sig-name descname"><span class="pre">FontWeight</span></span><a class="headerlink" href="#svgwriter.types.FontWeight" title="Link to this definition">¶</a></dt>
 <dd><p>a number from 100 to 900, <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bold&quot;</span></code>.</p>
@@ -698,6 +709,18 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <dd class="field-odd"><p>A compositing operator</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.OpticalSizing">
+<span class="sig-name descname"><span class="pre">OpticalSizing</span></span><a class="headerlink" href="#svgwriter.types.OpticalSizing" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> sets a font’s <code class="docutils literal notranslate"><span class="pre">opsz</span></code> axis to the font size, <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> leaves it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">font-optical-sizing</span></code></p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘auto’, ‘none’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -976,6 +999,7 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <li><a class="reference internal" href="#svgwriter.types.FilterInput"><code class="docutils literal notranslate"><span class="pre">FilterInput</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FilterLike"><code class="docutils literal notranslate"><span class="pre">FilterLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontSource"><code class="docutils literal notranslate"><span class="pre">FontSource</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.FontVariations"><code class="docutils literal notranslate"><span class="pre">FontVariations</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontWeight"><code class="docutils literal notranslate"><span class="pre">FontWeight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FrameData"><code class="docutils literal notranslate"><span class="pre">FrameData</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a></li>
@@ -989,6 +1013,7 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <li><a class="reference internal" href="#svgwriter.types.MarkerOrient"><code class="docutils literal notranslate"><span class="pre">MarkerOrient</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.NumbersLike"><code class="docutils literal notranslate"><span class="pre">NumbersLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Operator"><code class="docutils literal notranslate"><span class="pre">Operator</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.OpticalSizing"><code class="docutils literal notranslate"><span class="pre">OpticalSizing</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaddingLike"><code class="docutils literal notranslate"><span class="pre">PaddingLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaintLike"><code class="docutils literal notranslate"><span class="pre">PaintLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaletteSource"><code class="docutils literal notranslate"><span class="pre">PaletteSource</span></code></a></li>
@@ -1023,7 +1048,7 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

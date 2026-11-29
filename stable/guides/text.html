@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Text - svgwriter 2.23.0</title>
+        <title>Text - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -583,6 +583,54 @@ upright), then the nearest weight, looking heavier for weights above 500, lighte
 </pre></div>
 </div>
 <p>Measure with the face, then draw with the family: <code class="docutils literal notranslate"><span class="pre">measure</span></code> uses the same shaping and fallback as layout.</p>
+<section id="variable-fonts">
+<h3>Variable fonts<a class="headerlink" href="#variable-fonts" title="Link to this heading">¶</a></h3>
+<p>A variable font has axes: weight (<code class="docutils literal notranslate"><span class="pre">wght</span></code>), width (<code class="docutils literal notranslate"><span class="pre">wdth</span></code>), slant (<code class="docutils literal notranslate"><span class="pre">slnt</span></code>), optical size (<code class="docutils literal notranslate"><span class="pre">opsz</span></code>) and
+any the designer added, such as grade (<code class="docutils literal notranslate"><span class="pre">GRAD</span></code>) or casual (<code class="docutils literal notranslate"><span class="pre">CASL</span></code>). <code class="docutils literal notranslate"><span class="pre">font_weight</span></code> and <code class="docutils literal notranslate"><span class="pre">font_style</span></code> already
+move the standard axes. <code class="docutils literal notranslate"><span class="pre">font_variation_settings</span></code> sets any axis directly, as the CSS property of that name
+does: give a mapping of tags to values, or the CSS text <code class="docutils literal notranslate"><span class="pre">'&quot;wght&quot;</span> <span class="pre">650,</span> <span class="pre">&quot;GRAD&quot;</span> <span class="pre">50'</span></code>. A setting wins over
+<code class="docutils literal notranslate"><span class="pre">font_weight</span></code> for the same axis. Axes a font does not have are ignored, and values are clamped to each
+axis’s range.</p>
+<p><code class="docutils literal notranslate"><span class="pre">font_optical_sizing</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> by default, as in browsers: the <code class="docutils literal notranslate"><span class="pre">opsz</span></code> axis follows the font size, so
+small text gets the sturdier shapes made for it. <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> keeps the font’s default optical size, and an
+<code class="docutils literal notranslate"><span class="pre">opsz</span></code> value in <code class="docutils literal notranslate"><span class="pre">font_variation_settings</span></code> wins over both.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">family</span> <span class="o">=</span> <span class="s2">"'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif"</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Regular"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Bold and narrow"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span>
+         <span class="n">font_variation_settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"wght"</span><span class="p">:</span> <span class="mi">700</span><span class="p">,</span> <span class="s2">"wdth"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"GRAD"</span><span class="p">:</span> <span class="mi">50</span><span class="p">})</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Caption at its own optical size"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">85</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Caption with the default optical size"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">170</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">85</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+         <span class="n">font_optical_sizing</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
+</figure>
+<p>Both properties inherit and cascade like the other font properties: set them on a group, a <code class="docutils literal notranslate"><span class="pre">tspan</span></code>
+(<code class="docutils literal notranslate"><span class="pre">text[0:4].wrap(font_variation_settings={&quot;wght&quot;:</span> <span class="pre">800})</span></code>), a theme role or a CSS rule. Layout,
+measurement, outlines and PNG and PDF output all draw the requested instance (PDF embeds a static copy
+of the font at that position). SVG output keeps them as CSS in the <code class="docutils literal notranslate"><span class="pre">style</span></code> attribute, where browsers
+read them. PowerPoint and Word name fonts but cannot set axes, so text there keeps its measured width
+and position but shows the font’s default instance.</p>
+<p>A face takes axis values too, for measuring before drawing. <code class="docutils literal notranslate"><span class="pre">face.axes</span></code> lists each axis as
+<code class="docutils literal notranslate"><span class="pre">(minimum,</span> <span class="pre">default,</span> <span class="pre">maximum)</span></code>; asking for an axis the face lacks raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sans</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span>
+<span class="n">face</span> <span class="o">=</span> <span class="n">sans</span><span class="o">.</span><span class="n">face</span><span class="p">()</span>
+<span class="n">narrow</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="p">{</span><span class="s2">"wdth"</span><span class="p">:</span> <span class="n">face</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="s2">"wdth"</span><span class="p">][</span><span class="mi">0</span><span class="p">]})</span> <span class="k">if</span> <span class="s2">"wdth"</span> <span class="ow">in</span> <span class="n">face</span><span class="o">.</span><span class="n">axes</span> <span class="k">else</span> <span class="n">face</span>
+<span class="n">narrow</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">face</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Typeface.face(weight,</span> <span class="pre">style,</span> <span class="pre">axes={...})</span></code> and <code class="docutils literal notranslate"><span class="pre">Typeface.measure(...,</span> <span class="pre">axes={...})</span></code> take the same mapping,
+and <code class="docutils literal notranslate"><span class="pre">face.variation</span></code> holds the values a face is set to.</p>
+<p>Making a static copy of a variable font for PDF takes a while for large fonts, so each copy is kept: in
+memory for the session and as a file in svgwriter’s user cache folder (<code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\svgwriter\Cache</span></code>
+on Windows, <code class="docutils literal notranslate"><span class="pre">~/Library/Caches/svgwriter</span></code> on macOS, <code class="docutils literal notranslate"><span class="pre">~/.cache/svgwriter</span></code> elsewhere), named after the font’s
+contents and the axis values. A changed font file gets new copies; delete the <code class="docutils literal notranslate"><span class="pre">font-instances</span></code> folder to
+clear the cache.</p>
+</section>
 <section id="embedding-fonts">
 <h3>Embedding fonts<a class="headerlink" href="#embedding-fonts" title="Link to this heading">¶</a></h3>
 <p>An SVG file names its fonts; viewers without them substitute others. <code class="docutils literal notranslate"><span class="pre">doc.embed_fonts()</span></code> adds a
@@ -593,9 +641,6 @@ instead (<code class="docutils literal notranslate"><span class="pre">local(...)
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">(</span><span class="n">sans</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
-</figure>
 <p>Embed only fonts whose licence allows it. For output that needs no fonts at all, convert text to
 outlines with <code class="docutils literal notranslate"><span class="pre">text.to_path()</span></code>.</p>
 </section>
@@ -624,7 +669,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-13-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first
@@ -703,6 +748,7 @@ and writing such files. A <code class="docutils literal notranslate"><span class
 <li><a class="reference internal" href="#fonts-and-scripts">Fonts and scripts</a></li>
 <li><a class="reference internal" href="#emoji">Emoji</a></li>
 <li><a class="reference internal" href="#typography">Typography</a><ul>
+<li><a class="reference internal" href="#variable-fonts">Variable fonts</a></li>
 <li><a class="reference internal" href="#embedding-fonts">Embedding fonts</a></li>
 <li><a class="reference internal" href="#themes-and-projects">Themes and projects</a></li>
 <li><a class="reference internal" href="#registering-fonts-by-name">Registering fonts by name</a></li>
@@ -719,7 +765,7 @@ and writing such files. A <code class="docutils literal notranslate"><span class
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Documents - svgwriter 2.23.0</title>
+        <title>Documents - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -441,6 +441,12 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit()</s
 <a class="reference internal image-reference" href="../_images/guides-documents-5-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">content_bbox()</span></code> is the painted bounds: strokes, markers and effects included, as the canvas needs.
+<code class="docutils literal notranslate"><span class="pre">sketch.root.bbox</span></code> is the geometric box of the content, like a group’s <code class="docutils literal notranslate"><span class="pre">bbox</span></code> (a nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>’s <code class="docutils literal notranslate"><span class="pre">bbox</span></code> is
+its viewport, as its parent sees it). The canvas itself is <code class="docutils literal notranslate"><span class="pre">root.width</span></code>, <code class="docutils literal notranslate"><span class="pre">root.height</span></code> and <code class="docutils literal notranslate"><span class="pre">root.view_box</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>            <span class="c1"># BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke</span>
+</pre></div>
+</div>
 </section>
 <section id="python-objects">
 <h2>Python objects<a class="headerlink" href="#python-objects" title="Link to this heading">¶</a></h2>
@@ -464,7 +470,7 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-6-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-7-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -482,13 +488,16 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;numpy&quot;,</span> <span class="pre">scale=2)</span></code></p></td>
 <td><p>a float32 RGBA array (the options of <code class="docutils literal notranslate"><span class="pre">doc.rasterize</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;pil&quot;)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code></p></td>
+<td><p>a new <code class="docutils literal notranslate"><span class="pre">Figure</span></code> sized to the document, the drawing on it as vector artists (needs matplotlib)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;pil&quot;)</span></code></p></td>
 <td><p>a <code class="docutils literal notranslate"><span class="pre">PIL.Image</span></code> in RGBA (needs pillow)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code></p></td>
 <td><p>a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the document’s size, to replay onto any skia canvas</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
 <td><p>one shapely geometry of every shape (needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[geo]</span></code>)</p></td>
 </tr>
 </tbody>
@@ -546,9 +555,16 @@ proportions on screen and centres it in the extent; <code class="docutils litera
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-8-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-9-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code> makes the figure for you: it is as large as the document (a physical size such as
+<code class="docutils literal notranslate"><span class="pre">210</span> <span class="pre">*</span> <span class="pre">svg.mm</span></code> stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
+in figure fractions, with no axes (<code class="docutils literal notranslate"><span class="pre">fig.axes</span></code> is empty). It takes <code class="docutils literal notranslate"><span class="pre">keep_aspect=</span></code>, <code class="docutils literal notranslate"><span class="pre">zorder=</span></code>, <code class="docutils literal notranslate"><span class="pre">fallback=</span></code> and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> like <code class="docutils literal notranslate"><span class="pre">draw_on</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"badge.pdf"</span><span class="p">)</span>                          <span class="c1"># vector</span>
+</pre></div>
+</div>
 <p>Gradient fills become a small image clipped to their shape, and elements with filters or masks become a
 picture of how they look (<code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> keeps them as plain shapes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the picture’s
 resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything matplotlib cannot show is
@@ -579,7 +595,7 @@ can describe its own picture this way:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
 </figure>
 <p>The IPython display protocol works the same way for a class that already has <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Badge</span><span class="p">:</span>
@@ -590,13 +606,13 @@ can describe its own picture this way:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
 </figure>
 </section>
 <section id="matplotlib-both-ways">
 <h3>matplotlib, both ways<a class="headerlink" href="#matplotlib-both-ways" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto matplotlib axes as artists (see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>),
-so svgwriter shapes can annotate plots and stay editable there. With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction,
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code> makes a figure of a drawing, and <code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto axes you already have
+(see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so svgwriter shapes can annotate plots and stay editable there. With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction,
 figures and drawings move both ways.</p>
 </section>
 <section id="maps-and-geometry">
@@ -622,7 +638,7 @@ applied and curves flattened to within <code class="docutils literal notranslate
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-11-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-13-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Files go through the <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats (<a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>), which need no shapely:
@@ -650,7 +666,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
 </figure>
 <p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds three properties:
@@ -667,7 +683,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-13-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-15-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
@@ -683,7 +699,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -704,7 +720,7 @@ make a file’s styling uniform before saving.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-16-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-18-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -720,9 +736,9 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-17-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" style="width: 144px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-19-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" style="width: 144px;" />
 </a>
-<img alt="What the code above draws" src="../_images/guides-documents-17-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-19-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -784,7 +800,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -793,7 +809,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-21-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -817,8 +833,8 @@ outline. The original is not changed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-20-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-22-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -913,7 +929,7 @@ outline. The original is not changed.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

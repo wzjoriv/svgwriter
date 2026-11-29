@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.tools.widgets._choices - svgwriter 2.23.0</title>
+        <title>svgwriter.tools.widgets._choices - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -317,14 +317,18 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">parse_color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_COLOR</span><span class="p">,</span> <span class="n">SEGMENTED_WRAP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._control</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Checkbox"</span><span class="p">,</span> <span class="s2">"ColorPicker"</span><span class="p">,</span> <span class="s2">"Dropdown"</span><span class="p">,</span> <span class="s2">"MultiSelect"</span><span class="p">,</span> <span class="s2">"Segmented"</span><span class="p">,</span> <span class="s2">"Swatches"</span><span class="p">,</span> <span class="s2">"Text"</span><span class="p">,</span> <span class="s2">"Toggle"</span><span class="p">,</span>
-           <span class="s2">"hex_color"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Checkbox"</span><span class="p">,</span> <span class="s2">"ColorPicker"</span><span class="p">,</span> <span class="s2">"Dropdown"</span><span class="p">,</span> <span class="s2">"MultiSelect"</span><span class="p">,</span> <span class="s2">"Segmented"</span><span class="p">,</span> <span class="s2">"Swatches"</span><span class="p">,</span> <span class="s2">"Text"</span><span class="p">,</span> <span class="s2">"ThemeChoice"</span><span class="p">,</span>
+           <span class="s2">"Toggle"</span><span class="p">,</span> <span class="s2">"hex_color"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">hex_color</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -346,7 +350,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : bool, optional</span>
-<span class="sd">        The starting state. Defaults to False.</span>
+<span class="sd">        The starting state. Defaults to None: the function's default for the parameter, else False.</span>
 <span class="sd">    label : str, optional</span>
 <span class="sd">        Shown on the button.</span>
 
@@ -361,7 +365,7 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
-    <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Toggle.check">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Toggle.check">[docs]</a>
@@ -372,7 +376,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">return</span> <span class="kc">False</span>
 
 <div class="viewcode-block" id="Toggle.text">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Toggle.text">[docs]</a>
@@ -391,7 +395,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : bool, optional</span>
-<span class="sd">        The starting state. Defaults to False.</span>
+<span class="sd">        The starting state. Defaults to None: the function's default for the parameter, else False.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -413,14 +417,17 @@
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Dropdown">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dropdown</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""One of several options, from a menu.</span>
+<span class="w">    </span><span class="sd">"""One of several options, from a menu that shows only the chosen label until opened.</span>
+
+<span class="sd">    Suits long lists (layouts, fonts, data sets) where a row of buttons would wrap. The function receives</span>
+<span class="sd">    the option's value; a ``{label: value}`` mapping shows the labels and passes the values.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    options : sequence or mapping</span>
 <span class="sd">        The choices, or ``{label: value}``.</span>
 <span class="sd">    value : object, optional</span>
-<span class="sd">        The starting choice. Defaults to the first.</span>
+<span class="sd">        The starting choice. Defaults to None: the function's default for the parameter, else the first option.</span>
 <span class="sd">    label : str, optional</span>
 <span class="sd">        Shown beside the menu.</span>
 
@@ -431,7 +438,8 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    Segmented : The same as a row of buttons.</span>
+<span class="sd">    Segmented : The same as a row of buttons, every option visible at once.</span>
+<span class="sd">    Swatches : The same for colours, as colour chips.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -525,14 +533,21 @@
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Segmented">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Segmented</span><span class="p">(</span><span class="n">Dropdown</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""One of a few options, as a row of buttons.</span>
+<span class="w">    </span><span class="sd">"""One of a few options, as a row of buttons showing every label at once.</span>
+
+<span class="sd">    Suits two to six short labels (``light / dark``, ``S M L``) where seeing every choice matters; past six</span>
+<span class="sd">    the backends fall back to a menu (see :attr:`compact`). The function receives the option's value.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    options : sequence or mapping</span>
 <span class="sd">        The choices, or ``{label: value}``.</span>
 <span class="sd">    value : object, optional</span>
-<span class="sd">        The starting choice. Defaults to the first.</span>
+<span class="sd">        The starting choice. Defaults to None: the function's default for the parameter, else the first option.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    Dropdown : The same as a menu, for long lists.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -556,14 +571,19 @@
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Swatches">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Swatches</span><span class="p">(</span><span class="n">Dropdown</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""One of several colours, as a row of colour chips.</span>
+<span class="w">    </span><span class="sd">"""One of several colours, as a row of colour chips: the colours themselves, no text.</span>
+
+<span class="sd">    Suits a fixed palette (brand accents). The function receives the option exactly as given (a ``"#rrggbb"``</span>
+<span class="sd">    string stays a string, a :class:`~svgwriter.Color` stays a ``Color``); a ``{label: colour}`` mapping names</span>
+<span class="sd">    each chip in its tooltip. Values match swatches by colour, so ``"#f00"`` picks a ``"red"`` swatch. For any</span>
+<span class="sd">    colour at all use :class:`ColorPicker`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    options : sequence of colour</span>
-<span class="sd">        The colours, as given to the drawing function.</span>
+<span class="sd">    options : sequence or mapping of colour</span>
+<span class="sd">        The colours, or ``{label: colour}``, as given to the drawing function.</span>
 <span class="sd">    value : colour, optional</span>
-<span class="sd">        The starting colour. Defaults to the first.</span>
+<span class="sd">        The starting colour. Defaults to None: the function's default for the parameter, else the first.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -578,18 +598,50 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
         <span class="n">seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">):</span>
             <span class="n">chip</span> <span class="o">=</span> <span class="n">hex_color</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">chip</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">color</span><span class="si">!r}</span><span class="s2"> is the same colour as </span><span class="si">{</span><span class="n">seen</span><span class="p">[</span><span class="n">chip</span><span class="p">]</span><span class="si">!r}</span><span class="s2">; each swatch must differ"</span><span class="p">)</span>
             <span class="n">seen</span><span class="p">[</span><span class="n">chip</span><span class="p">]</span> <span class="o">=</span> <span class="n">color</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">chips</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The colours as ``#rrggbb``, for drawing the chips."""</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">hex_color</span><span class="p">(</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">hex_color</span><span class="p">(</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Swatches.index">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Swatches.index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The position of the swatch of colour *value*, in any spelling (``"red"``, ``"#f00"``, a ``Color``).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        value : str or Color</span>
+<span class="sd">            A colour.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Its index.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If no swatch has that colour.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.widgets.Swatches({"red": "#ff0000", "blue": "#0000ff"}).index("blue")</span>
+<span class="sd">        1</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">chips</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">hex_color</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> is not one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chips</span><span class="p">)</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span></div>
+</div>
 
 
 
@@ -648,24 +700,30 @@
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ColorPicker">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ColorPicker</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Any colour; the drawing function receives it as ``#rrggbb`` (``#rrggbbaa`` when translucent).</span>
+<span class="w">    </span><span class="sd">"""Any colour, from a colour picker; the drawing function receives a :class:`~svgwriter.Color`.</span>
+
+<span class="sd">    Values in forms, readouts and :meth:`Interactive.code &lt;svgwriter.tools.widgets.Interactive.code&gt;` are</span>
+<span class="sd">    ``#rrggbb`` text (``#rrggbbaa`` when translucent); only the argument is a ``Color``, so methods such as</span>
+<span class="sd">    ``shade`` and ``readable`` work on it directly.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : str or Color, optional</span>
-<span class="sd">        The starting colour. Defaults to black.</span>
+<span class="sd">        The starting colour. Defaults to None: the function's default for the parameter, else black.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.ColorPicker("tomato").initial</span>
-<span class="sd">    '#ff6347'</span>
+<span class="sd">    &gt;&gt;&gt; glow = svg.widgets.ColorPicker("tomato")</span>
+<span class="sd">    &gt;&gt;&gt; glow.initial, glow.argument(glow.initial).hex</span>
+<span class="sd">    ('#ff6347', '#ff6347')</span>
 <span class="sd">    """</span>
 
-    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">DEFAULT_COLOR</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">hex_color</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">hex_color</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
 
 <div class="viewcode-block" id="ColorPicker.check">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ColorPicker.check">[docs]</a>
@@ -673,8 +731,14 @@
         <span class="k">return</span> <span class="n">hex_color</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="ColorPicker.argument">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ColorPicker.argument">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">argument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">hex_color</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span></div>
+        <span class="k">return</span> <span class="n">DEFAULT_COLOR</span></div>
 
 
 
@@ -687,7 +751,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : str, optional</span>
-<span class="sd">        The starting text. Defaults to ``""``.</span>
+<span class="sd">        The starting text. Defaults to None: the function's default for the parameter, else ``""``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -696,7 +760,7 @@
 <span class="sd">    'Hello'</span>
 <span class="sd">    """</span>
 
-    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Text.check">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Text.check">[docs]</a>
@@ -707,7 +771,82 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span></div>
+        <span class="k">return</span> <span class="s2">""</span></div>
+
+
+
+<div class="viewcode-block" id="ThemeChoice">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemeChoice">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ThemeChoice</span><span class="p">(</span><span class="n">Segmented</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One of the project's themes (its manifest's ``[themes]`` table), as a row of buttons.</span>
+
+<span class="sd">    The drawing function receives the chosen :class:`~svgwriter.Theme`, loaded by</span>
+<span class="sd">    :attr:`Project.themes &lt;svgwriter.Project.themes&gt;`, so it only has to set ``doc.theme = theme``. Forms and</span>
+<span class="sd">    readouts show the theme names.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    options : sequence of str, optional</span>
+<span class="sd">        The names to offer, in order. Defaults to every name in ``[themes]``.</span>
+<span class="sd">    value : str, optional</span>
+<span class="sd">        The starting name. Defaults to None: the project theme's name (``project.theme``) when offered, else the</span>
+<span class="sd">        first option.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ProjectError</span>
+<span class="sd">        If no project is active or found (see :meth:`Project.current &lt;svgwriter.Project.current&gt;`), or a name</span>
+<span class="sd">        is not in ``[themes]``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg, tempfile, pathlib</span>
+<span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">    ...     project = svg.Project.new(f"{folder}/card")</span>
+<span class="sd">    ...     _ = (project.root / "svgwriter.toml").write_text(</span>
+<span class="sd">    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\ndark = "dark"\\n')</span>
+<span class="sd">    ...     _ = (project.root / "theme.toml").write_text('extends = "light"\\n')</span>
+<span class="sd">    ...     with svg.Project.load(project.root):</span>
+<span class="sd">    ...         choice = svg.widgets.ThemeChoice()</span>
+<span class="sd">    ...         print(choice.labels, choice.initial, choice.argument("dark").name)</span>
+<span class="sd">    ('light', 'dark') light dark</span>
+<span class="sd">    """</span>
+
+    <span class="n">options</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>   <span class="c1"># a copy (``titled``): already resolved against the project</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_project"</span><span class="p">,</span> <span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">())</span>
+            <span class="k">except</span> <span class="n">ProjectError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">return</span>
+        <span class="n">project</span> <span class="o">=</span> <span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_project"</span><span class="p">,</span> <span class="n">project</span><span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"project"</span><span class="p">,)</span>
+        <span class="n">chosen</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span> <span class="ow">or</span> <span class="n">names</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ProjectError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">project</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">: no theme </span><span class="si">{</span><span class="n">unknown</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> in [themes]; "</span>
+                               <span class="sa">f</span><span class="s2">"expected one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">,</span> <span class="n">chosen</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">theme_name</span> <span class="k">if</span> <span class="n">project</span><span class="o">.</span><span class="n">theme_name</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">else</span> <span class="n">chosen</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
+
+<div class="viewcode-block" id="ThemeChoice.argument">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemeChoice.argument">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">argument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+
+        <span class="n">project</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_project"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>   <span class="c1"># the project this control was made in</span>
+        <span class="k">return</span> <span class="n">project</span><span class="o">.</span><span class="n">themes</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span></div>
+</div>
 
 </pre></div>
         </article>
@@ -741,7 +880,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../../../../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

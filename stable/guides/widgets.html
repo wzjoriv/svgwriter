@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Widgets - svgwriter 2.23.0</title>
+        <title>Widgets - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -374,27 +374,35 @@ directly still works; the controls only describe its parameters.</p>
 <td><p>a typed-in number</p></td>
 <td><p>a number field</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Toggle(value=False)</span></code>, <code class="docutils literal notranslate"><span class="pre">Checkbox</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Toggle(value=None)</span></code>, <code class="docutils literal notranslate"><span class="pre">Checkbox</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p>a switch, a box</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Dropdown(options)</span></code>, <code class="docutils literal notranslate"><span class="pre">Segmented(options)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Segmented(options)</span></code></p></td>
 <td><p>one option</p></td>
-<td><p>a menu, a row of buttons</p></td>
+<td><p>a row of buttons, every label visible (a menu past six)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Dropdown(options)</span></code></p></td>
+<td><p>one option</p></td>
+<td><p>a menu showing only the chosen label</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Swatches(colors)</span></code></p></td>
+<td><p>one of the colours, as given</p></td>
+<td><p>colour chips, no text (labels as tooltips)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MultiSelect(options)</span></code></p></td>
 <td><p>a tuple of options</p></td>
 <td><p>a list to pick from</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ColorPicker(value)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;#rrggbb&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;#rrggbbaa&quot;</span></code> when translucent)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ColorPicker(value=None)</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code></p></td>
 <td><p>a colour picker</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Swatches(colors)</span></code></p></td>
-<td><p>one of the colours</p></td>
-<td><p>colour chips</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ThemeChoice()</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> from the project’s <code class="docutils literal notranslate"><span class="pre">[themes]</span></code></p></td>
+<td><p>a row of buttons with the theme names</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Text(value)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Text(value=None)</span></code></p></td>
 <td><p>a string</p></td>
 <td><p>a text field</p></td>
 </tr>
@@ -404,8 +412,29 @@ directly still works; the controls only describe its parameters.</p>
 <p>Options are a list, or a <code class="docutils literal notranslate"><span class="pre">{label:</span> <span class="pre">value}</span></code> mapping when the shown label differs from the value. Every
 control takes <code class="docutils literal notranslate"><span class="pre">label=</span></code>; numeric ones also take <code class="docutils literal notranslate"><span class="pre">units=</span></code> and <code class="docutils literal notranslate"><span class="pre">format=</span></code> for the readout. A length unit
 (<code class="docutils literal notranslate"><span class="pre">units=&quot;mm&quot;</span></code>) makes the function receive a <code class="docutils literal notranslate"><span class="pre">svg.Length</span></code> in that unit. A control without a starting
-<code class="docutils literal notranslate"><span class="pre">value</span></code> starts at the function’s default for that parameter, else at the middle of a slider or the first
-option.</p>
+<code class="docutils literal notranslate"><span class="pre">value</span></code> starts at the function’s default for that parameter, else at the middle of a slider, the first
+option, off, black or empty text.</p>
+<p><strong>Which picker for one choice:</strong> <code class="docutils literal notranslate"><span class="pre">Segmented</span></code> for two to six short labels you want seen at once (<code class="docutils literal notranslate"><span class="pre">light</span> <span class="pre">/</span> <span class="pre">dark</span></code>, <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">M</span> <span class="pre">L</span></code>); <code class="docutils literal notranslate"><span class="pre">Dropdown</span></code> for long lists (layouts, fonts, data sets) where buttons would wrap; <code class="docutils literal notranslate"><span class="pre">Swatches</span></code>
+for a fixed palette, where the colour itself is the label; <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code> for any colour at all.</p>
+<section id="defaults-live-in-the-function">
+<h3>Defaults live in the function<a class="headerlink" href="#defaults-live-in-the-function" title="Link to this heading">¶</a></h3>
+<p>The function’s keyword defaults are the starting values, so a control only says how to edit the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">glow</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Toggle</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"outer glow"</span><span class="p">),</span>
+                      <span class="n">ink</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ColorPicker</span><span class="p">())</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ring</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">glow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ink</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>       <span class="c1"># ink arrives as a svg.Color</span>
+
+<span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">initial</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls_of</span><span class="p">(</span><span class="n">ring</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+</pre></div>
+</div>
+<p>A control may still give <code class="docutils literal notranslate"><span class="pre">value=</span></code> (a parameter without a default needs one). If the parameter has a
+default as well, the two must agree; a mismatch raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming both when the function is
+decorated. Shorthands that are values themselves (<code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;#ff0000&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Title&quot;</span></code>) count as a given value.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code> hands the function a <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>, so <code class="docutils literal notranslate"><span class="pre">ink.shade(0.2)</span></code> or <code class="docutils literal notranslate"><span class="pre">ink.readable()</span></code> work at once; the
+form, the readout and <code class="docutils literal notranslate"><span class="pre">.code()</span></code> show <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. <code class="docutils literal notranslate"><span class="pre">Swatches</span></code> passes its options exactly as given (give it
+<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> values to receive colours), and matches values by colour, so <code class="docutils literal notranslate"><span class="pre">&quot;#f00&quot;</span></code> selects a <code class="docutils literal notranslate"><span class="pre">&quot;red&quot;</span></code> swatch.</p>
 <p>Shorthands stand in for controls, as in the table below; <code class="docutils literal notranslate"><span class="pre">svg.widgets.control(spec)</span></code> shows what one
 becomes.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -452,6 +481,7 @@ becomes.</p>
 </div>
 <p>Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the problem.</p>
+</section>
 </section>
 <section id="notebook-panels">
 <h2>Notebook panels<a class="headerlink" href="#notebook-panels" title="Link to this heading">¶</a></h2>
@@ -506,7 +536,7 @@ outputs in place. <code class="docutils literal notranslate"><span class="pre">s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-widgets-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-widgets-5-0.svg" />
 </figure>
 <p>The form is plain HTML inputs and the server only the standard library. Editing <code class="docutils literal notranslate"><span class="pre">main.py</span></code> keeps the
 values that still fit the edited controls. See <a class="reference internal" href="projects.html"><span class="doc">Projects</span></a>.</p>
@@ -528,7 +558,7 @@ and a control runs through its range or options; anything else is passed unchang
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-widgets-5-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-5-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-widgets-6-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Each frame redraws the function and carries the result over onto the scene’s drawing: elements that
@@ -594,7 +624,10 @@ fitted to the content of the whole sweep.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Widgets</a><ul>
-<li><a class="reference internal" href="#controls">Controls</a></li>
+<li><a class="reference internal" href="#controls">Controls</a><ul>
+<li><a class="reference internal" href="#defaults-live-in-the-function">Defaults live in the function</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#notebook-panels">Notebook panels</a></li>
 <li><a class="reference internal" href="#controls-in-the-live-preview">Controls in the live preview</a></li>
 <li><a class="reference internal" href="#sweeps">Sweeps</a></li>
@@ -609,7 +642,7 @@ fitted to the content of the whole sweep.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

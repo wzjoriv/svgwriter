@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Layout - svgwriter 2.23.0</title>
+        <title>Layout - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -428,6 +428,24 @@ makes a keypad’s keys equal.</p>
 vertically (CSS <code class="docutils literal notranslate"><span class="pre">justify-items</span></code> and <code class="docutils literal notranslate"><span class="pre">align-items</span></code>); both default to <code class="docutils literal notranslate"><span class="pre">&quot;stretch&quot;</span></code>, which sizes resizable
 children to the cell. <code class="docutils literal notranslate"><span class="pre">grid.span(child,</span> <span class="pre">columns=,</span> <span class="pre">rows=)</span></code> lets a child cover several cells; children fill
 the grid row by row, skipping cells already taken.</p>
+<p><code class="docutils literal notranslate"><span class="pre">span</span></code> also fixes a child’s cell with <code class="docutils literal notranslate"><span class="pre">column=</span></code> and <code class="docutils literal notranslate"><span class="pre">row=</span></code> (counted from 0). Fixed children are placed
+first and the rest fill the cells left free, so a short row needs no <code class="docutils literal notranslate"><span class="pre">Spacer</span></code> padding. Spans and positions
+may be fractions of a cell, for layouts in key units: a <code class="docutils literal notranslate"><span class="pre">columns=2.25</span></code> key is as wide as 2.25 cells plus
+1.25 gaps, so it lines up with the 1u keys around it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">key</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">label</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">tab</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">caps</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">enter</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Tab"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"W"</span><span class="p">,</span> <span class="s2">"Caps"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"Enter"</span><span class="p">))</span>
+<span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">caps</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">enter</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="mi">24</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">board</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">board</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">caps</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mf">1.75</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">board</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">enter</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mf">1.25</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="mf">2.75</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">enter</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># 39.0 and 71.5: on the key-unit lattice</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-3-0.svg" />
+</figure>
 </section>
 <section id="sizing-children">
 <h2>Sizing children<a class="headerlink" href="#sizing-children" title="Link to this heading">¶</a></h2>
@@ -470,7 +488,7 @@ joins a layout; each call replaces the earlier options.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
 </figure>
 <p>Growing stretches rects, images, text blocks and nested layouts; a shape that cannot stretch keeps its size
 and the space goes to its slot. A growing child capped by its <code class="docutils literal notranslate"><span class="pre">max_width</span></code> hands the rest to the other
@@ -490,7 +508,7 @@ padding. While the parent fits its content there is nothing to refer to, and the
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
 </figure>
 </section>
 <section id="wrapped-text">
@@ -508,7 +526,7 @@ the text inherits them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -559,7 +577,7 @@ the child’s point and the parent’s point, so <code class="docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-7-0.svg" />
 </figure>
 </section>
 <section id="changes-re-lay-the-group-out">
@@ -578,10 +596,25 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
+<p>Since nothing is remembered between reads, each read lays the tree out again. Reading many children in a
+loop (<code class="docutils literal notranslate"><span class="pre">[key.bbox</span> <span class="pre">for</span> <span class="pre">key</span> <span class="pre">in</span> <span class="pre">keys]</span></code>) therefore costs one layout per child; wrap the loop in
+<code class="docutils literal notranslate"><span class="pre">svg.layout.settled(...)</span></code> to lay out once and reuse it while you read (don’t change the tree inside it).
+A group’s own <code class="docutils literal notranslate"><span class="pre">bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">visual_bbox</span></code> and outline already do this for their children.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">)),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">settled</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
+    <span class="n">corners</span> <span class="o">=</span> <span class="p">[(</span><span class="n">key</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">key</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">21</span><span class="p">])</span>                             <span class="c1"># (12.0, 12.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-9-0.svg" />
+</figure>
 </section>
 <section id="shadows-glows-and-strokes-take-room">
 <h2>Shadows, glows and strokes take room<a class="headerlink" href="#shadows-glows-and-strokes-take-room" title="Link to this heading">¶</a></h2>
@@ -600,12 +633,44 @@ by the bare geometry instead, letting effects overlap neighbours.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-8-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-10-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-8-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-8-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-10-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-10-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
+<section id="effects-and-layout-size">
+<h3>Effects and layout size<a class="headerlink" href="#effects-and-layout-size" title="Link to this heading">¶</a></h3>
+<p>Because effects take room, an effect on a child grows the group around it: a glow on a key’s legend makes
+the key taller and wider by the glow’s reach. Two rules keep sized things at their size:</p>
+<ul class="simple">
+<li><p>A group with a <code class="docutils literal notranslate"><span class="pre">background</span></code>, or a fixed <code class="docutils literal notranslate"><span class="pre">width</span></code> or <code class="docutils literal notranslate"><span class="pre">height</span></code> (on that axis), counts as its own box in its
+parent. Its children’s glows and shadows paint outside it without moving its neighbours, so a row of
+keycaps stays evenly spaced however much the legends glow.</p></li>
+<li><p>Inside a group, <code class="docutils literal notranslate"><span class="pre">measure=&quot;geometry&quot;</span></code> lays the children out by their geometry, so the effect paints over
+the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.</p></li>
+</ul>
+<p>A content-sized group without a background still grows by its children’s effects, as before.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">key</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"visual"</span><span class="p">):</span>
+    <span class="n">legend</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">legend</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"box"</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="n">measure</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>                       <span class="c1"># 37.4: grown by the glow</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># 25.4: the text and padding only</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cap</span><span class="p">(</span><span class="o">**</span><span class="n">size</span><span class="p">):</span>
+    <span class="n">face</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">face</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">,</span> <span class="o">**</span><span class="n">size</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">cap</span><span class="p">(),</span> <span class="n">cap</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>                   <span class="c1"># 66: room for both glows</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">cap</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">),</span> <span class="n">cap</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>   <span class="c1"># 42: the glows paint over the gap</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="layout-order-and-drawing-order">
 <h2>Layout order and drawing order<a class="headerlink" href="#layout-order-and-drawing-order" title="Link to this heading">¶</a></h2>
@@ -623,9 +688,9 @@ the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-9-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-12-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-9-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-9-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-12-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-12-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -650,7 +715,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -725,7 +790,10 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
 <li><a class="reference internal" href="#wrapped-text">Wrapped text</a></li>
 <li><a class="reference internal" href="#overlays-and-pins">Overlays and pins</a></li>
 <li><a class="reference internal" href="#changes-re-lay-the-group-out">Changes re-lay the group out</a></li>
-<li><a class="reference internal" href="#shadows-glows-and-strokes-take-room">Shadows, glows and strokes take room</a></li>
+<li><a class="reference internal" href="#shadows-glows-and-strokes-take-room">Shadows, glows and strokes take room</a><ul>
+<li><a class="reference internal" href="#effects-and-layout-size">Effects and layout size</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#layout-order-and-drawing-order">Layout order and drawing order</a></li>
 <li><a class="reference internal" href="#text-sizes">Text sizes</a></li>
 <li><a class="reference internal" href="#units">Units</a></li>
@@ -741,7 +809,7 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

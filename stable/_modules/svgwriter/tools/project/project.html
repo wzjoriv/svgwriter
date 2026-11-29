@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.tools.project.project - svgwriter 2.23.0</title>
+        <title>svgwriter.tools.project.project - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -315,23 +315,32 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">nullcontext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">Scene</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span><span class="p">,</span> <span class="n">controls_of</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._build</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_outputs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..widgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span><span class="p">,</span> <span class="n">Interactive</span><span class="p">,</span> <span class="n">controls_of</span><span class="p">,</span> <span class="n">explore</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._build</span><span class="w"> </span><span class="kn">import</span> <span class="n">control_arguments</span><span class="p">,</span> <span class="n">draw_page</span><span class="p">,</span> <span class="n">write_outputs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectConfig</span><span class="p">,</span> <span class="n">check_formats</span><span class="p">,</span> <span class="n">read_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">NOTEBOOK_SUFFIX</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._entry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">activated</span><span class="p">,</span>
+    <span class="n">active_config</span><span class="p">,</span>
     <span class="n">entry_parts</span><span class="p">,</span>
     <span class="n">items_of</span><span class="p">,</span>
     <span class="n">load_object</span><span class="p">,</span>
     <span class="n">load_theme</span><span class="p">,</span>
     <span class="n">project_scope</span><span class="p">,</span>
     <span class="n">register_fonts</span><span class="p">,</span>
+    <span class="n">resolve_theme</span><span class="p">,</span>
     <span class="n">working_directory</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._gallery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Preview</span>
@@ -342,6 +351,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Project"</span><span class="p">]</span>
+
+<span class="n">_ACTIVE_PROJECTS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Project</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
 
 <div class="viewcode-block" id="Project">
@@ -382,6 +393,199 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ProjectConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
+
+<div class="viewcode-block" id="Project.current">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.current">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">current</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Project</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The project being built or previewed; outside a build, the one around the running script or the current folder.</span>
+
+<span class="sd">        Code in a project's modules can call it at import time, so ``components/`` reads its data files the</span>
+<span class="sd">        same way under ``svgwriter build``, ``svgwriter preview``, a notebook in the project folder and</span>
+<span class="sd">        ``python path/to/project/main.py`` run from anywhere.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Project</span>
+<span class="sd">            The active project: the one :meth:`build`, :meth:`controls`, :meth:`preview` or ``svgwriter preview``</span>
+<span class="sd">            is running, else the nearest manifest above the ``__main__`` script, else above the current folder.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ProjectError</span>
+<span class="sd">            If no project is active and no manifest is found.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile, os</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     project = svg.Project.new(f"{folder}/card")</span>
+<span class="sd">        ...     before = os.getcwd()</span>
+<span class="sd">        ...     os.chdir(project.root)</span>
+<span class="sd">        ...     try:</span>
+<span class="sd">        ...         print(svg.Project.current().name)</span>
+<span class="sd">        ...     finally:</span>
+<span class="sd">        ...         os.chdir(before)</span>
+<span class="sd">        card</span>
+<span class="sd">        """</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">active_config</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cached</span> <span class="o">=</span> <span class="n">_ACTIVE_PROJECTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cached</span><span class="o">.</span><span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">config</span><span class="p">:</span>
+                <span class="n">_ACTIVE_PROJECTS</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+                <span class="n">cached</span> <span class="o">=</span> <span class="n">_ACTIVE_PROJECTS</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">config</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">cached</span>
+        <span class="n">script</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__main__"</span><span class="p">),</span> <span class="s2">"__file__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">script</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">script</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">ProjectError</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">load</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Project.asset">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.asset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The path of a file in the project's assets folder (``assets/`` unless ``project.assets`` says otherwise).</span>
+
+<span class="sd">        The path is absolute, so it works whatever the current folder is.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *parts : str</span>
+<span class="sd">            The file's path inside the assets folder, whole (``"data/60.csv"``) or in parts (``"data", "60.csv"``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pathlib.Path</span>
+<span class="sd">            The absolute path.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ProjectError</span>
+<span class="sd">            If there is no such file or folder (the message lists what its folder holds).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     project = svg.Project.new(f"{folder}/card")</span>
+<span class="sd">        ...     (project.root / "assets" / "data").mkdir(parents=True, exist_ok=True)</span>
+<span class="sd">        ...     _ = (project.root / "assets" / "data" / "rows.csv").write_text("a,b")</span>
+<span class="sd">        ...     print(project.asset("data/rows.csv").relative_to(project.root.resolve()).as_posix())</span>
+<span class="sd">        assets/data/rows.csv</span>
+<span class="sd">        """</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">assets</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">folder</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">parts</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">parent</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">parent</span>
+            <span class="n">held</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parent</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())</span> <span class="k">if</span> <span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+            <span class="n">listing</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; it holds </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">held</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">held</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">raise</span> <span class="n">ProjectError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: no asset </span><span class="si">{</span><span class="s1">'/'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">parent</span><span class="si">}{</span><span class="n">listing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+<div class="viewcode-block" id="Project.themes">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.themes">[docs]</a>
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">themes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Theme</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The themes of the manifest's ``[themes]`` table, loaded, by name.</span>
+
+<span class="sd">        ``[themes]`` with ``light = "theme.toml"`` and ``dark = "theme-dark.toml"`` names a light and a dark</span>
+<span class="sd">        look; :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control. Without a ``[themes]``</span>
+<span class="sd">        table it holds the project theme alone, under ``"project"``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict of str to Theme</span>
+<span class="sd">            Name to theme, in manifest order.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ProjectError</span>
+<span class="sd">            If a theme file is missing or invalid, or a name is not a registered theme.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     project = svg.Project.new(f"{folder}/card")</span>
+<span class="sd">        ...     print(list(project.themes))</span>
+<span class="sd">        ['project']</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"project"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">theme</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">resolve_theme</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"themes.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+<div class="viewcode-block" id="Project.theme">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.theme">[docs]</a>
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">theme</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The project theme (``project.theme`` in the manifest), loaded from the project folder and cached.</span>
+
+<span class="sd">        With a ``[themes]`` table it is the entry named by :attr:`theme_name` (the default variant);</span>
+<span class="sd">        ``project.themes["dark"]`` gives the others. Without any theme it is the theme active when first read.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Theme</span>
+<span class="sd">            The theme the build applies to every page and scene.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ProjectError</span>
+<span class="sd">            If the theme file is missing or invalid, or the name is not a registered theme.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     print(svg.Project.new(f"{folder}/talk", preset="slides").theme.name)</span>
+<span class="sd">        talk</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">theme</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">themes</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">theme_name</span><span class="p">]</span>
+        <span class="n">theme</span> <span class="o">=</span> <span class="n">load_theme</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">theme</span> <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">theme_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The name in :attr:`themes` of the project theme (``project.theme``), else the first name.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     print(svg.Project.new(f"{folder}/card").theme_name)</span>
+<span class="sd">        project</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">theme</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">name</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">themes</span><span class="p">),</span> <span class="s2">"project"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Project</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Make this the project :meth:`current` returns inside a ``with`` block, as a build does.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     with svg.Project.new(f"{folder}/card") as project:</span>
+<span class="sd">        ...         print(svg.Project.current() is project)</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="n">scope</span> <span class="o">=</span> <span class="n">activated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
+        <span class="n">scope</span><span class="o">.</span><span class="fm">__enter__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scopes</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_scopes"</span><span class="p">,</span> <span class="p">[]),</span> <span class="n">scope</span><span class="p">]</span>
+        <span class="n">_ACTIVE_PROJECTS</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">details</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_scopes</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span><span class="o">.</span><span class="fm">__exit__</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;Project </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="si">}</span><span class="s2">&gt;"</span>
@@ -529,9 +733,9 @@
             <span class="n">value</span> <span class="o">=</span> <span class="n">kernel_object</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">run_notebook</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="n">target</span><span class="p">,</span> <span class="n">chosen</span><span class="p">)</span>
-            <span class="k">with</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">activated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">),</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
                 <span class="k">return</span> <span class="n">write_outputs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">items_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">value</span><span class="p">),</span> <span class="n">theme</span><span class="p">,</span> <span class="n">chosen</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
-        <span class="k">with</span> <span class="n">project_scope</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">),</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">activated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">),</span> <span class="n">project_scope</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">),</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
             <span class="k">with</span> <span class="n">theme</span> <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nullcontext</span><span class="p">():</span>
                 <span class="n">entry</span> <span class="o">=</span> <span class="n">load_object</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">write_outputs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">items_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">entry</span><span class="p">),</span> <span class="n">theme</span><span class="p">,</span> <span class="n">chosen</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span></div>
@@ -565,11 +769,101 @@
         <span class="k">if</span> <span class="n">entry_parts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">NOTEBOOK_SUFFIX</span><span class="p">):</span>
             <span class="k">return</span> <span class="p">{}</span>
         <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">with</span> <span class="n">project_scope</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">),</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">activated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">),</span> <span class="n">project_scope</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">),</span> <span class="n">working_directory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">load_object</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)):</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="p">(</span><span class="n">Scene</span><span class="p">,</span> <span class="nb">type</span><span class="p">)):</span>
                     <span class="n">found</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">controls_of</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">infer</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">found</span></div>
+
+
+<div class="viewcode-block" id="Project.draw">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.draw">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Draw page *function* as a build would: on a page of the project's size, in its theme, at *values*.</span>
+
+<span class="sd">        Values go through the function's controls as they do in ``svgwriter preview``: a</span>
+<span class="sd">        :class:`~svgwriter.tools.widgets.ThemeChoice` takes a theme name, and controls left out start where</span>
+<span class="sd">        they would in a build. In a notebook the returned document shows itself.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        function : callable</span>
+<span class="sd">            A page function taking a document, usually the project's entry or one of its pages.</span>
+<span class="sd">        **values : object</span>
+<span class="sd">            Values for the function's controls, by parameter name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Document</span>
+<span class="sd">            The drawn page.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a value does not fit its control (not an option, out of range).</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        explore : The same drawing beside a live panel of its controls.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; @svg.widgets.controls(radius=(1, 20))</span>
+<span class="sd">        ... def dot(doc, radius=5):</span>
+<span class="sd">        ...     doc.circle(10, 10, radius).as_role("shape")</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     page = svg.Project.new(f"{folder}/card").draw(dot, radius=8)</span>
+<span class="sd">        &gt;&gt;&gt; page.root.find("circle").r</span>
+<span class="sd">        8.0</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">theme</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">draw_page</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">control_arguments</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">values</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Project.explore">
+<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.Project.explore">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">explore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">controls</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interactive</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Show page *function* beside a panel of its controls (:func:`~svgwriter.explore`), drawn as :meth:`draw` does.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        function : callable</span>
+<span class="sd">            A page function taking a document.</span>
+<span class="sd">        **controls : object</span>
+<span class="sd">            Further controls or shorthands, as :func:`~svgwriter.explore` takes them; ``backend=`` and</span>
+<span class="sd">            ``delay=`` pass through too.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Interactive</span>
+<span class="sd">            The live view: ``.values``, ``.document``, ``.save(path)`` and ``.code()``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ImportError</span>
+<span class="sd">            Without a backend when ipywidgets is not installed (``pip install pysvgwriter[widget]``).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; @svg.widgets.controls(radius=(1, 20))</span>
+<span class="sd">        ... def dot(doc, radius=5):</span>
+<span class="sd">        ...     doc.circle(10, 10, radius)</span>
+<span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">        ...     view = svg.Project.new(f"{folder}/card").explore(dot, backend=svg.widgets.Recorder())</span>
+<span class="sd">        ...     print(view.update(radius=12).document.root.find("circle").r)</span>
+<span class="sd">        12.0</span>
+<span class="sd">        """</span>
+
+        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">arguments</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">theme</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">draw_page</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">arguments</span><span class="p">)</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="p">:</span>   <span class="c1"># controls such as ThemeChoice resolve against this project</span>
+            <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">controls_of</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">infer</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="o">**</span><span class="n">controls</span><span class="p">}</span>
+            <span class="k">return</span> <span class="n">explore</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="o">**</span><span class="n">declared</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Project.preview">
@@ -669,7 +963,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../../../../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

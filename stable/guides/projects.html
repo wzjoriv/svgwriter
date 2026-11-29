@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Projects - svgwriter 2.23.0</title>
+        <title>Projects - svgwriter 2.24.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.23.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.23.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.23.0</span>
+  <span class="sidebar-versions-label">2.24.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -390,9 +390,24 @@ what every scene shares (background, heading, frame) and each scene only draws i
 <li><p><strong>Data stays data.</strong> Numbers and words sit in <code class="docutils literal notranslate"><span class="pre">assets/data/</span></code> and a small module reads them, so editing a
 CSV or TOML file redraws the preview without touching code.</p></li>
 </ul>
-<p>Builds run in the project folder, so relative paths such as <code class="docutils literal notranslate"><span class="pre">assets/data/values.csv</span></code> work, and modules the
-project imports (<code class="docutils literal notranslate"><span class="pre">components</span></code>, <code class="docutils literal notranslate"><span class="pre">scenes</span></code>, <code class="docutils literal notranslate"><span class="pre">animations</span></code>) are imported fresh on every build: the preview
-always shows the files as they are now.</p>
+<p>Builds run in the project folder with the project folder on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, and modules the project imports
+(<code class="docutils literal notranslate"><span class="pre">components</span></code>, <code class="docutils literal notranslate"><span class="pre">scenes</span></code>, <code class="docutils literal notranslate"><span class="pre">animations</span></code>) are imported fresh on every build: the preview always shows the
+files as they are now.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Project.current()</span></code> is the project being built or previewed; outside a build it is the project around
+the running script, else around the current folder. Its <code class="docutils literal notranslate"><span class="pre">asset(...)</span></code> gives the absolute path of a file in
+<code class="docutils literal notranslate"><span class="pre">assets/</span></code>, so a component reads its data the same way under <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code>, in a notebook and from
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">my-poster/main.py</span></code> run anywhere:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_rows</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">asset</span><span class="p">(</span><span class="s2">"data/values.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>A missing asset raises a <code class="docutils literal notranslate"><span class="pre">ProjectError</span></code> listing what its folder holds. <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">project:</span></code> makes a project
+current for a block, as a build does.</p>
 </section>
 <section id="svgwriter-toml">
 <span id="svgwritertoml"></span><h2>svgwriter.toml<a class="headerlink" href="#svgwriter-toml" title="Link to this heading">¶</a></h2>
@@ -402,11 +417,16 @@ always shows the files as they are now.</p>
 <span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a4"</span><span class="w">                 </span><span class="c1"># a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]</span>
 <span class="n">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme.toml"</span><span class="w">        </span><span class="c1"># a theme file in the project, or a built-in theme name such as "dark"</span>
 <span class="n">fonts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assets/fonts"</span><span class="w">      </span><span class="c1"># folder whose .ttf/.otf/.ttc files are registered</span>
+<span class="n">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assets"</span><span class="w">           </span><span class="c1"># folder that Project.asset() resolves against</span>
+
+<span class="k">[themes]</span><span class="w">                    </span><span class="c1"># named looks the project offers (see Theme variants)</span>
+<span class="n">light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme.toml"</span>
+<span class="n">dark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme-dark.toml"</span>
 
 <span class="k">[outputs]</span>
 <span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pdf"</span><span class="p">,</span><span class="w"> </span><span class="s2">"svg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"png"</span><span class="p">]</span>
 <span class="n">directory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"output"</span>
-<span class="n">png</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dpi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">150</span><span class="w"> </span><span class="p">}</span><span class="w">         </span><span class="c1"># options for one format, passed to its exporter</span>
+<span class="n">png</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dpi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="n">expected_losses</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"hover"</span><span class="p">,</span><span class="w"> </span><span class="s2">"links"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1"># exporter options, and losses not to warn about</span>
 <span class="n">gif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fps</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="p">}</span>
 <span class="n">pptx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">deck</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w">      </span><span class="c1"># every scene as one slide of a single deck</span>
 </pre></div>
@@ -433,12 +453,20 @@ always shows the files as they are now.</p>
 <td><p>A <a class="reference internal" href="export.html#page-sizes"><span class="std std-ref">named size</span></a> or <code class="docutils literal notranslate"><span class="pre">[width,</span> <span class="pre">height]</span></code>; <code class="docutils literal notranslate"><span class="pre">ProjectConfig(size=svg.sizes.a4)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project.theme</span></code></p></td>
-<td><p>none</p></td>
+<td><p>first of <code class="docutils literal notranslate"><span class="pre">[themes]</span></code>, else none</p></td>
 <td><p>A theme file or a registered theme name</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">project.fonts</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;assets/fonts&quot;</span></code></p></td>
 <td><p>Font folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project.assets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;assets&quot;</span></code></p></td>
+<td><p>The folder <code class="docutils literal notranslate"><span class="pre">Project.asset()</span></code> resolves against</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">themes.&lt;name&gt;</span></code></p></td>
+<td><p>none</p></td>
+<td><p>A theme file or registered theme name the project offers under <em>name</em></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.formats</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[&quot;svg&quot;,</span> <span class="pre">&quot;png&quot;]</span></code></p></td>
@@ -460,14 +488,59 @@ always shows the files as they are now.</p>
 <td><p>none</p></td>
 <td><p>For PNG, JPEG and WebP: one file per width, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;width&gt;.png</span></code>, keeping the page’s proportions (<code class="docutils literal notranslate"><span class="pre">png</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">sizes</span> <span class="pre">=</span> <span class="pre">[16,</span> <span class="pre">32,</span> <span class="pre">180]</span> <span class="pre">}</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.webmanifest</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.&lt;format&gt;.expected_losses</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Losses that format is known to have, left out of its <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> (see below)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.webmanifest</span></code></p></td>
 <td><p>none</p></td>
 <td><p>Any <a class="reference external" href="https://developer.mozilla.org/docs/Web/Manifest">web app manifest</a> keys, over the defaults (see below)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">[preview]</span></code> table configures <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code>; see <a class="reference internal" href="#live-preview">Live preview</a>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">[preview]</span></code> table configures <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code>; see <a class="reference internal" href="#live-preview">Live preview</a>. A <code class="docutils literal notranslate"><span class="pre">[tool.&lt;name&gt;]</span></code>
+table holds settings of other tools and is ignored, as in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
+<section id="theme-variants">
+<h3>Theme variants<a class="headerlink" href="#theme-variants" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">[themes]</span></code> names the looks a project offers. Each value is a theme file or a registered theme name, and a
+variant file can <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;theme.toml&quot;</span></code> to hold only what differs (see
+<a class="reference internal" href="themes.html#theme-files"><span class="std std-ref">Theme files</span></a>). <code class="docutils literal notranslate"><span class="pre">project.theme</span></code> is the default look (the manifest’s <code class="docutils literal notranslate"><span class="pre">project.theme</span></code>,
+else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemeChoice()</span></code> offers them as a
+control, handing the page function the chosen <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>    <span class="c1"># writes theme.toml</span>
+<span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"theme-dark.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'extends = "theme.toml"</span><span class="se">\n</span><span class="s1">[palette]</span><span class="se">\n</span><span class="s1">background = "#111827"</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span>
+                                          <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"svgwriter.toml"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">manifest</span><span class="p">:</span>
+    <span class="n">manifest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">[themes]</span><span class="se">\n</span><span class="s1">light = "theme.toml"</span><span class="se">\n</span><span class="s1">dark = "theme-dark.toml"</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">kit</span><span class="p">:</span>    <span class="c1"># main.py needs no `with`: builds and the preview make their project current</span>
+    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemeChoice</span><span class="p">())</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">themes</span><span class="p">),</span> <span class="n">kit</span><span class="o">.</span><span class="n">theme_name</span><span class="p">,</span> <span class="n">kit</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">palette</span><span class="p">[</span><span class="s2">"background"</span><span class="p">]</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="expected-losses">
+<h3>Expected losses<a class="headerlink" href="#expected-losses" title="Link to this heading">¶</a></h3>
+<p>A still format cannot keep everything an SVG holds: a PNG has no hover states or links, a GIF no
+pointer. Each format reports what it dropped once per build as an <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>. When a loss is by
+design, name it in that format’s options and the warning leaves it out; anything else it lost is still
+reported:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[outputs]</span>
+<span class="n">png</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dpi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="n">expected_losses</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"hover"</span><span class="p">,</span><span class="w"> </span><span class="s2">"links"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">gif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fps</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">expected_losses</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"animations started by an event"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>A name matches the start of a loss’s description, by whole words: <code class="docutils literal notranslate"><span class="pre">&quot;animations&quot;</span></code> covers both “animations
+dropped” and “animations started by an event …”, <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code> the hover interactions, <code class="docutils literal notranslate"><span class="pre">&quot;links&quot;</span></code> the links.</p>
 <p>An unknown key or a bad value stops the build with the file and the key in the message. Teams that
 already keep a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> can put the same tables under <code class="docutils literal notranslate"><span class="pre">[tool.svgwriter]</span></code> instead:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.svgwriter.project]</span>
@@ -482,6 +555,7 @@ already keep a <code class="docutils literal notranslate"><span class="pre">pypr
 the folder or above it. svgwriter never reads either file by itself: importing the library or creating a
 document stays free of hidden configuration, and only <code class="docutils literal notranslate"><span class="pre">Project.load()</span></code> and the <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> commands look for them.</p>
+</section>
 </section>
 <section id="entries-and-outputs">
 <h2>Entries and outputs<a class="headerlink" href="#entries-and-outputs" title="Link to this heading">¶</a></h2>
@@ -599,6 +673,16 @@ a fresh kernel and build there, so the command line and the notebook write the s
 notebook needs the <code class="docutils literal notranslate"><span class="pre">notebook</span></code> extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysvgwriter[notebook]</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">project.preview()</span></code> works for any project: it builds the outputs and shows each one, with PDF pages and
 PowerPoint slides read back as drawings.</p>
+<p>Page functions can be tried without building: <code class="docutils literal notranslate"><span class="pre">project.draw(build,</span> <span class="pre">theme=&quot;dark&quot;)</span></code> draws one on a page
+of the project’s size in its theme, taking control values as the live preview does (a theme name for a
+<code class="docutils literal notranslate"><span class="pre">ThemeChoice</span></code>, a colour for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
+notebook. <code class="docutils literal notranslate"><span class="pre">project.explore(build)</span></code> puts the same drawing beside a live panel of its controls.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = svg.Project.load()</span>
+<span class="c1"># project.explore(build)                    # a panel of every control</span>
+<span class="c1"># project.draw(build, layout="60%")          # one still</span>
+<span class="c1"># project.theme, project.themes["dark"]      # the loaded themes</span>
+</pre></div>
+</div>
 </section>
 <section id="animations-and-components-of-your-own">
 <h2>Animations and components of your own<a class="headerlink" href="#animations-and-components-of-your-own" title="Link to this heading">¶</a></h2>
@@ -748,7 +832,11 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
             <ul>
 <li><a class="reference internal" href="#">Projects</a><ul>
 <li><a class="reference internal" href="#layout">Layout</a></li>
-<li><a class="reference internal" href="#svgwriter-toml">svgwriter.toml</a></li>
+<li><a class="reference internal" href="#svgwriter-toml">svgwriter.toml</a><ul>
+<li><a class="reference internal" href="#theme-variants">Theme variants</a></li>
+<li><a class="reference internal" href="#expected-losses">Expected losses</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#entries-and-outputs">Entries and outputs</a></li>
 <li><a class="reference internal" href="#presets">Presets</a></li>
 <li><a class="reference internal" href="#notebook-projects">Notebook projects</a></li>
@@ -765,7 +853,7 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=60ea1885"></script>
+</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
