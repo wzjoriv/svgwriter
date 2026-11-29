@@ -23,6 +23,7 @@ from ._constants import (
     FONT_TABLES,
     MAX_MAGNITUDE,
 )
+from ._validate import suggest
 
 if TYPE_CHECKING:
     from .theme import Theme
@@ -143,7 +144,7 @@ def theme_from_toml(text: str, folder: Path | None = None) -> Theme:
     try:
         base = themes.get(base_name)
     except KeyError:
-        raise ThemeError(f"extends: unknown theme {base_name!r}") from None
+        raise ThemeError(f"extends: unknown theme {base_name!r}{suggest(base_name, themes.list())}") from None
     palette = {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()}
     theme = base.replace(name=_text("name", data.get("name", base.name)), palette=palette,
                          fonts=_fonts(_table("fonts", data.get("fonts", {})), folder),

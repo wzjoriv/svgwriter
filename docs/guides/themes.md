@@ -222,6 +222,26 @@ and exponents (`9e999`). Limits keep evaluation small:
 Every error is a `ThemeError` that names the key, and the file when one was loaded, with a short reason:
 `night.toml: palette.accent: lighten(): argument 2 must be between 0 and 1, got 5`.
 
+## Errors and safety
+
+Role values are checked once they resolve, so theme files are safe to take from untrusted sources:
+
+- A value that could leave its CSS declaration (braces, `;`, `<`, `>`, `@`, `\`, comments or unbalanced
+  quotes) is an error rather than text written into the `<style>` sheet.
+- Paints (`fill`, `stroke`, `stop-color`, `flood-color`, `lighting-color`, `color`) must parse as colors:
+  names, hex, color functions, `none`, `currentColor` or `url(#id)`. References and expressions resolve
+  first. `fill = "#ff"` fails with the role and property: `roles.box.fill: '#ff' is not a color`.
+- Property names must be presentation properties (or `rx`, `ry`, `r`); a typo suggests the closest one,
+  `roles.box.fil: unknown property 'fil'; did you mean 'fill' or 'filter'?`.
+- `filter` takes CSS filter functions (`blur(2px)`, `drop-shadow(...)`) or `url(#id)`; role effects and
+  motion (`transition`, `animation`) are coming as dedicated keys and are rejected for now.
+- Unknown names suggest close ones: `theme.style("boxx")`, `extends = "drak"` and `el.as_role("boxx")`.
+  `as_role` checks as soon as the theme is known (the element's document, or a `with theme:` block), else
+  when the document is written, where the error names the element.
+- `with` blocks must close innermost first; leaving an outer theme early is an error.
+- Hover styles (`el.interact.hover(fill="{palette.accent}")`) resolve references against the document
+  theme each time it is written.
+
 ## Using a theme
 
 - `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it.

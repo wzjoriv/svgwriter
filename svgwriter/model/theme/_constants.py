@@ -16,9 +16,12 @@ __all__ = [
     "BUILTIN_THEMES",
     "COLOR_FUNCTION_RE",
     "COMPARISONS",
+    "CSS_FILTER_FUNCTIONS",
     "CONDITIONAL",
     "DEFAULT_THEME",
+    "DOCUMENT_THEME_KEY",
     "EXPONENT_RE",
+    "EXTRA_ROLE_PROPERTIES",
     "EXPRESSION_MARK",
     "EXPRESSION_CACHE_SIZE",
     "FILE_FONT_KEYS",
@@ -40,12 +43,14 @@ __all__ = [
     "MAX_MAGNITUDE",
     "MAX_REFERENCE_DEPTH",
     "MAX_ROUND_DIGITS",
+    "MOTION_PROPERTIES",
     "MONOSPACE_FAMILY",
     "MUTED_MIX",
     "NAME_RE",
     "NUMBER_RE",
     "OPACITY_PROPERTIES",
     "OPERATORS",
+    "PAINT_PROPERTIES",
     "PUNCTUATION",
     "QUOTES",
     "REFERENCE_RE",
@@ -57,6 +62,7 @@ __all__ = [
     "SHEET_THEME_NAME",
     "STYLE_ID",
     "THIN_LINE_WIDTH",
+    "UNSAFE_VALUE_RE",
 ]
 
 DEFAULT_THEME: Final = "light"
@@ -64,6 +70,7 @@ ROLE_ATTRIBUTES: Final = frozenset({"rx", "ry", "r"})
 """Role properties written as attributes, not CSS: geometry SVG 1.1 does not style (corner radii, radius)."""
 ROLE_CLASS_PREFIX: Final = "role-"
 STYLE_ID: Final = "svgwriter-theme"
+DOCUMENT_THEME_KEY: Final = "_document_theme"
 SHEET_THEME_NAME: Final = "document"
 """Name of the theme rebuilt from a parsed theme sheet that no registered theme writes."""
 ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
@@ -108,6 +115,17 @@ FONT_WEIGHTS: Final = {"regular": 400, "bold": 700}
 LENGTH_PROPERTIES: Final = frozenset({"font-size", "stroke-width", "stroke-dashoffset"})
 OPACITY_PROPERTIES: Final = {"fill": "fill-opacity", "stroke": "stroke-opacity", "stop-color": "stop-opacity",
                               "flood-color": "flood-opacity"}
+PAINT_PROPERTIES: Final = frozenset({"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"})
+EXTRA_ROLE_PROPERTIES: Final = frozenset({"paint-order", "vector-effect", "mix-blend-mode", "isolation",
+                                          "white-space", "font-kerning", "font-variant-ligatures",
+                                          "font-variant-numeric", "font-feature-settings", "text-transform",
+                                          "cursor"})
+MOTION_PROPERTIES: Final = frozenset({"transition", "animation"}) | {
+    f"{base}-{part}" for base in ("transition", "animation")
+    for part in ("property", "duration", "delay", "timing-function", "name", "iteration-count", "direction")}
+CSS_FILTER_FUNCTIONS: Final = frozenset({"blur", "brightness", "contrast", "drop-shadow", "grayscale", "hue-rotate",
+                                         "invert", "opacity", "saturate", "sepia"})
+UNSAFE_VALUE_RE: Final = re.compile(r"[{};<>@\x5c]|/\*|\*/|[\x00-\x1f]")
 LINE_WIDTH: Final = 2.0
 THIN_LINE_WIDTH: Final = 1.0
 BORDER_MIX: Final = 0.7

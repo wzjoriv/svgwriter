@@ -176,7 +176,9 @@ class StyleMethods:
         Raises
         ------
         ThemeError
-            If a role name is malformed.
+            If a role name is malformed, or the theme already known (a theme chosen for the
+            element's document, else an active ``with theme:`` block) has no such role. Otherwise an
+            unknown role is reported when the document is written.
 
         See Also
         --------
@@ -193,9 +195,10 @@ class StyleMethods:
         >>> ".role-box" in doc.to_string()
         True
         """
-        from ...theme.theme import Theme
+        from ...theme.theme import Theme, check_roles
 
         names = [Theme.class_name(role) for role in roles]
+        check_roles(self, roles)
         if isinstance(self, PresentationMethods):
             self.inline_style()
         self.add_class(*names)

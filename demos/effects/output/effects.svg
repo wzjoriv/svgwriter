@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="540" viewBox="0 0 960 540" version="1.1">
   <style id="svgwriter-hover" type="text/css">#g1:hover { opacity:0.85 !important } #g2:hover { opacity:0.85 !important } #g3:hover { opacity:0.85 !important }</style>
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#070b14;stroke:none }
 .role-box { fill:#0f172a;stroke:#1e293b;stroke-width:1px }
@@ -58,42 +58,25 @@
         </feDistantLight>
       </feSpecularLighting>
       <feComposite id="feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feComposite id="feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
+      <feComposite id="feComposite4" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite4-out"/>
       <feOffset id="feOffset1" in="feGaussianBlur2-out" dx="2.307" dy="2.307" result="feOffset1-out"/>
       <feFlood id="feFlood2" flood-color="black" flood-opacity="0.4" result="feFlood2-out"/>
-      <feComposite id="feComposite4" in="feFlood2-out" in2="feOffset1-out" operator="in" result="feComposite4-out"/>
+      <feComposite id="feComposite5" in="feFlood2-out" in2="feOffset1-out" operator="in" result="feComposite5-out"/>
       <feMerge>
+        <feMergeNode in="feComposite5-out"/>
         <feMergeNode in="feComposite4-out"/>
-        <feMergeNode in="feComposite3-out"/>
       </feMerge>
     </filter>
     <filter id="filter3" x="337.6" y="347.6" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
       <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="13.5" result="feGaussianBlur3-out"/>
       <feFlood id="feFlood3" flood-color="#b45309" flood-opacity="1" result="feFlood3-out"/>
-      <feComposite id="feComposite5" in="feFlood3-out" in2="feGaussianBlur3-out" operator="in" result="feComposite5-out"/>
+      <feComposite id="feComposite8" in="feFlood3-out" in2="feGaussianBlur3-out" operator="in" result="feComposite8-out"/>
       <feGaussianBlur id="feGaussianBlur4" in="SourceAlpha" stdDeviation="6.75" result="feGaussianBlur4-out"/>
       <feFlood id="feFlood4" flood-color="#b45309" flood-opacity="1" result="feFlood4-out"/>
-      <feComposite id="feComposite6" in="feFlood4-out" in2="feGaussianBlur4-out" operator="in" result="feComposite6-out"/>
+      <feComposite id="feComposite9" in="feFlood4-out" in2="feGaussianBlur4-out" operator="in" result="feComposite9-out"/>
       <feGaussianBlur id="feGaussianBlur5" in="SourceAlpha" stdDeviation="2.25" result="feGaussianBlur5-out"/>
       <feFlood id="feFlood5" flood-color="#b45309" flood-opacity="1" result="feFlood5-out"/>
-      <feComposite id="feComposite7" in="feFlood5-out" in2="feGaussianBlur5-out" operator="in" result="feComposite7-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite5-out"/>
-        <feMergeNode in="feComposite6-out"/>
-        <feMergeNode in="feComposite7-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="filter4" x="337.6" y="395.6" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="feGaussianBlur6" in="SourceAlpha" stdDeviation="13.5" result="feGaussianBlur6-out"/>
-      <feFlood id="feFlood6" flood-color="#b45309" flood-opacity="1" result="feFlood6-out"/>
-      <feComposite id="feComposite8" in="feFlood6-out" in2="feGaussianBlur6-out" operator="in" result="feComposite8-out"/>
-      <feGaussianBlur id="feGaussianBlur7" in="SourceAlpha" stdDeviation="6.75" result="feGaussianBlur7-out"/>
-      <feFlood id="feFlood7" flood-color="#b45309" flood-opacity="1" result="feFlood7-out"/>
-      <feComposite id="feComposite9" in="feFlood7-out" in2="feGaussianBlur7-out" operator="in" result="feComposite9-out"/>
-      <feGaussianBlur id="feGaussianBlur8" in="SourceAlpha" stdDeviation="2.25" result="feGaussianBlur8-out"/>
-      <feFlood id="feFlood8" flood-color="#b45309" flood-opacity="1" result="feFlood8-out"/>
-      <feComposite id="feComposite10" in="feFlood8-out" in2="feGaussianBlur8-out" operator="in" result="feComposite10-out"/>
+      <feComposite id="feComposite10" in="feFlood5-out" in2="feGaussianBlur5-out" operator="in" result="feComposite10-out"/>
       <feMerge>
         <feMergeNode in="feComposite8-out"/>
         <feMergeNode in="feComposite9-out"/>
@@ -101,20 +84,37 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="filter5" x="337.6" y="443.6" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="feGaussianBlur9" in="SourceAlpha" stdDeviation="13.5" result="feGaussianBlur9-out"/>
-      <feFlood id="feFlood9" flood-color="#b45309" flood-opacity="1" result="feFlood9-out"/>
-      <feComposite id="feComposite11" in="feFlood9-out" in2="feGaussianBlur9-out" operator="in" result="feComposite11-out"/>
-      <feGaussianBlur id="feGaussianBlur10" in="SourceAlpha" stdDeviation="6.75" result="feGaussianBlur10-out"/>
-      <feFlood id="feFlood10" flood-color="#b45309" flood-opacity="1" result="feFlood10-out"/>
-      <feComposite id="feComposite12" in="feFlood10-out" in2="feGaussianBlur10-out" operator="in" result="feComposite12-out"/>
-      <feGaussianBlur id="feGaussianBlur11" in="SourceAlpha" stdDeviation="2.25" result="feGaussianBlur11-out"/>
-      <feFlood id="feFlood11" flood-color="#b45309" flood-opacity="1" result="feFlood11-out"/>
-      <feComposite id="feComposite13" in="feFlood11-out" in2="feGaussianBlur11-out" operator="in" result="feComposite13-out"/>
+    <filter id="filter4" x="337.6" y="395.6" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="feGaussianBlur6" in="SourceAlpha" stdDeviation="13.5" result="feGaussianBlur6-out"/>
+      <feFlood id="feFlood6" flood-color="#b45309" flood-opacity="1" result="feFlood6-out"/>
+      <feComposite id="feComposite11" in="feFlood6-out" in2="feGaussianBlur6-out" operator="in" result="feComposite11-out"/>
+      <feGaussianBlur id="feGaussianBlur7" in="SourceAlpha" stdDeviation="6.75" result="feGaussianBlur7-out"/>
+      <feFlood id="feFlood7" flood-color="#b45309" flood-opacity="1" result="feFlood7-out"/>
+      <feComposite id="feComposite12" in="feFlood7-out" in2="feGaussianBlur7-out" operator="in" result="feComposite12-out"/>
+      <feGaussianBlur id="feGaussianBlur8" in="SourceAlpha" stdDeviation="2.25" result="feGaussianBlur8-out"/>
+      <feFlood id="feFlood8" flood-color="#b45309" flood-opacity="1" result="feFlood8-out"/>
+      <feComposite id="feComposite13" in="feFlood8-out" in2="feGaussianBlur8-out" operator="in" result="feComposite13-out"/>
       <feMerge>
         <feMergeNode in="feComposite11-out"/>
         <feMergeNode in="feComposite12-out"/>
         <feMergeNode in="feComposite13-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter5" x="337.6" y="443.6" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="feGaussianBlur9" in="SourceAlpha" stdDeviation="13.5" result="feGaussianBlur9-out"/>
+      <feFlood id="feFlood9" flood-color="#b45309" flood-opacity="1" result="feFlood9-out"/>
+      <feComposite id="feComposite14" in="feFlood9-out" in2="feGaussianBlur9-out" operator="in" result="feComposite14-out"/>
+      <feGaussianBlur id="feGaussianBlur10" in="SourceAlpha" stdDeviation="6.75" result="feGaussianBlur10-out"/>
+      <feFlood id="feFlood10" flood-color="#b45309" flood-opacity="1" result="feFlood10-out"/>
+      <feComposite id="feComposite15" in="feFlood10-out" in2="feGaussianBlur10-out" operator="in" result="feComposite15-out"/>
+      <feGaussianBlur id="feGaussianBlur11" in="SourceAlpha" stdDeviation="2.25" result="feGaussianBlur11-out"/>
+      <feFlood id="feFlood11" flood-color="#b45309" flood-opacity="1" result="feFlood11-out"/>
+      <feComposite id="feComposite16" in="feFlood11-out" in2="feGaussianBlur11-out" operator="in" result="feComposite16-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite14-out"/>
+        <feMergeNode in="feComposite15-out"/>
+        <feMergeNode in="feComposite16-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
@@ -165,7 +165,9 @@
       <circle cx="520.064" cy="29.7376" r="0.8753" opacity="0.4925"/>
       <animate attributeName="opacity" values="1;0.3;1" begin="0s" dur="2.5s" repeatCount="indefinite"/>
     </g>
-    <text x="924" y="508" style="text-anchor:end" class="role-caption">svg.effects</text>
+    <a xlink:href="https://wzjoriv.github.io/svgwriter">
+      <text x="924" y="508" style="text-anchor:end" class="role-caption">made with svgwriter</text>
+    </a>
   </g>
   <text x="480" y="210" style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle" class="role-text"><tspan visibility="hidden">Star</tspan> <tspan visibility="hidden">Drift</tspan></text>
   <text x="480" y="210" style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle;fill:url(#linearGradient2);stroke:#2f3338;stroke-width:1.384;filter:url(#filter2)" class="role-text"><tspan visibility="hidden"><tspan visibility="hidden">Star</tspan></tspan><tspan visibility="hidden"> </tspan>Drift</text>

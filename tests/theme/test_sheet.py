@@ -51,7 +51,7 @@ class TestSheet:
     def test_unknown_role_class(self) -> None:
         doc = svg.Document(10, 10)
         doc.circle(5, 5, 2, class_="role-nope")
-        with pytest.raises(ThemeError, match="no such role"):
+        with pytest.raises(ThemeError, match="has no role 'nope'"):
             doc.to_string()
 
     def test_explicit_attributes_win(self) -> None:
@@ -88,3 +88,31 @@ class TestRenderers:
         shapes = Presentation(io.BytesIO(data)).slides[0].shapes  # type: ignore[arg-type]
         fills = {str(s.fill.fore_color.rgb) for s in shapes if s.fill.type is not None}
         assert {"111827", "1F2937", "B45309"} <= fills
+
+
+class TestUnknownRoles:
+    def test_output_names_the_element_and_suggests(self) -> None:
+        doc = svg.Document(10, 10)
+        doc += svg.rect(0, 0, 1, 1, id="r").as_role("boxx")
+        with pytest.raises(ThemeError, match=r"<rect id='r'>\.as_role\('boxx'\).*did you mean 'box'"):
+            doc.to_string()
+
+    def test_as_role_fails_early_in_a_document(self) -> None:
+        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'dark' has no role 'boxx'; did you mean"):
+            svg.Document(10, 10, theme="dark").rect(0, 0, 1, 1).as_role("boxx")
+
+    def test_as_role_fails_early_under_an_active_theme(self) -> None:
+        with svg.themes.get("mono"), pytest.raises(ThemeError, match="did you mean 'box'"):
+            svg.rect(0, 0, 1, 1).as_role("boxx")
+
+    def test_a_default_theme_waits_for_output(self) -> None:
+        doc = svg.Document(10, 10)
+        doc.rect(0, 0, 1, 1).as_role("badge")
+        doc.theme = svg.themes.get("light").replace(roles={"badge": {"fill": "red"}})
+        assert ".role-badge { fill:red }" in doc.to_string()
+
+    def test_custom_roles_of_the_document_theme_pass(self) -> None:
+        theme = svg.themes.get("light").replace(roles={"badge": {"fill": "red"}})
+        doc = svg.Document(10, 10, theme=theme)
+        doc.rect(0, 0, 1, 1).as_role("badge")
+        assert ".role-badge { fill:red }" in doc.to_string()

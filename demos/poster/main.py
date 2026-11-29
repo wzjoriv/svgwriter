@@ -13,6 +13,7 @@ import svgwriter as svg
 DISPLAY = svg.Typeface("serif")       # the title face; drop an OFL font into assets/fonts to change it
 TEXT = svg.Typeface("sans-serif")     # captions and labels
 MARGIN = 16
+PROJECT_URL = "https://wzjoriv.github.io/svgwriter"   # the credit links back to the docs
 SIGNUP_URL = "https://oceanconservancy.org/work/plastics/cleanups-icc/"   # International Coastal Cleanup: find one near you
 HORIZON = 96                          # where the sky meets the sea
 SHORE = 166                           # where the sea meets the details
@@ -95,7 +96,9 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
     signup = doc.add(svg.A(href=SIGNUP_URL))   # clickable in the SVG and the PDF
     signup.text("Organised by Coastwatch Volunteers  ·  find a clean-up near you at oceanconservancy.org", x=MARGIN,
                 y=height - 13, font_family=TEXT).as_role("caption")
-    doc.text("svgwriter", x=width - MARGIN, y=height - 13, text_anchor="end", font_family=TEXT).as_role("caption")
+    credit = doc.add(svg.A(href=PROJECT_URL))
+    credit.text("made with svgwriter", x=width - MARGIN, y=height - 13, text_anchor="end",
+                font_family=TEXT).as_role("caption")
     return doc
 
 

@@ -173,3 +173,35 @@ class TestContext:
             worker.start()
             worker.join()
         assert seen == ["light"]
+
+
+class TestRobustness:
+    def test_mapping_merges_over_a_function_role(self) -> None:
+        theme = svg.themes.get("light").replace(roles={"box": lambda th: {"fill": th.palette.accent}})
+        merged = theme.replace(roles={"box": {"stroke": "blue"}})
+        assert str(merged.style("box")) == "fill:#fbbf24;stroke:blue"
+        assert callable(merged.roles["box"])
+        assert merged.replace(palette={"accent": "red"}).style("box")["fill"].hex == "#ff0000"
+
+    def test_unknown_role_suggests_close_names(self) -> None:
+        with pytest.raises(ThemeError, match="no role 'boxx'; did you mean 'box'"):
+            svg.themes.get("light").style("boxx")
+        with pytest.raises(ThemeError, match="did you mean 'box'"):
+            svg.themes.get("light").css(["boxx"])
+
+    def test_out_of_order_exit_raises_and_keeps_the_stack(self) -> None:
+        outer, inner = svg.themes.get("dark"), svg.themes.get("mono")
+        outer.__enter__()
+        inner.__enter__()
+        try:
+            with pytest.raises(ThemeError, match="out of order.*'mono'"):
+                outer.__exit__(None, None, None)
+            assert svg.Theme.current() is inner
+        finally:
+            inner.__exit__(None, None, None)
+            outer.__exit__(None, None, None)
+        assert svg.Theme.current().name == "light"
+
+    def test_exit_without_enter_raises(self) -> None:
+        with pytest.raises(ThemeError, match="not active"):
+            svg.themes.get("dark").__exit__(None, None, None)

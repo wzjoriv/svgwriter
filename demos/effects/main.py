@@ -13,6 +13,7 @@ from components import card
 import svgwriter as svg
 
 EFFECT_NAMES = list(svg.effects.__all__)
+PROJECT_URL = "https://wzjoriv.github.io/svgwriter"   # the caption links back to the docs
 INSET = 16              # card edge to page edge
 TITLE = (480, 210)      # centre and baseline of the title
 SUBTITLE_Y = 262        # baseline of the tagline
@@ -50,7 +51,7 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
                  buttons: str = "neon") -> svg.Document:
     """Draw the starry card, the title with an effect on each word, the blinking prompt and the menu."""
     box = doc.root.get("viewBox")
-    sky = card(box.width, box.height, inset=INSET, caption="svg.effects")
+    sky = card(box.width, box.height, inset=INSET, caption="made with svgwriter", link=PROJECT_URL)
     doc += sky
     sky.children[2].animate.apply(twinkle)
     words = title.split(" ", 1)
