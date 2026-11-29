@@ -95,7 +95,7 @@ test = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.5.1",
+    "stubpy>=1.5.2",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
