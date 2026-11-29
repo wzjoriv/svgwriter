@@ -27,6 +27,7 @@ from ._constants import (
 )
 from ._drawingml import gradient_xml, line_style
 from ._pptx import _geometry_xml, _office_family, text_box
+from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
@@ -76,8 +77,9 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
         for run in runs:
             paragraph.append(parse_xml(run))
     buffer = io.BytesIO()
+    stamp_properties(out.core_properties)
     out.save(buffer)
-    return buffer.getvalue()
+    return stable_zip(buffer.getvalue())
 
 
 def _anchor(number: int, name: str, x: float, y: float, width: float, height: float, angle: float, shape: str) -> str:

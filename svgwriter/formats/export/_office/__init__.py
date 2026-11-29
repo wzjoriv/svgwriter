@@ -233,8 +233,11 @@ def xlsx(document: Document) -> bytes:
     picture.width, picture.height = picture.width / PICTURE_SCALE, picture.height / PICTURE_SCALE
     book.active.add_image(picture, "A1")
     buffer = io.BytesIO()
+    from ._stable import stable_zip, stamp_properties
+
+    stamp_properties(book.properties)
     book.save(buffer)
-    return buffer.getvalue()
+    return stable_zip(buffer.getvalue())
 
 
 def read_docx(data: bytes) -> Document:
