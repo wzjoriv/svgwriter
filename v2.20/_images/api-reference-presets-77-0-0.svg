@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="83.3564" viewBox="-2.7631 4.1364 80.78 33.6676" version="1.1">
+  <style type="text/css">.s574cb2-filtered-1{filter:url(#s574cb2-filter1)}</style>
+  <style id="s574cb2-svgwriter-theme" type="text/css">.s574cb2-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="s574cb2-filter1" x="-16.115" y="-9.215" width="104.903" height="57.791" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s574cb2-feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
+      <feOffset id="s574cb2-feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
+      <feFlood id="s574cb2-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s574cb2-role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s574cb2-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="s574cb2-filtered-1">NEW</text>
+</svg>

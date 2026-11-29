@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="132.2957" viewBox="-6 -2.5 128.5 85" version="1.1">
+  <g>
+    <pattern id="s4aa7b7-pattern1" x="0" y="0" width="8" height="8" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="8" fill="teal"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s4aa7b7-pattern1) teal" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

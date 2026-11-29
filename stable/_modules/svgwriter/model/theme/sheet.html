@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.theme.sheet - svgwriter 2.19.0</title>
+        <title>svgwriter.model.theme.sheet - svgwriter 2.20.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.19.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.19.0</span>
+  <span class="sidebar-versions-label">2.20.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -315,13 +315,24 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_CLASS_PREFIX</span><span class="p">,</span> <span class="n">SHEET_THEME_NAME</span><span class="p">,</span> <span class="n">STYLE_ID</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DARK_HOSTS</span><span class="p">,</span>
+    <span class="n">DARK_MEDIA</span><span class="p">,</span>
+    <span class="n">LIGHT_HOSTS</span><span class="p">,</span>
+    <span class="n">PAGE_UNIT_RE</span><span class="p">,</span>
+    <span class="n">ROLE_ATTRIBUTES</span><span class="p">,</span>
+    <span class="n">ROLE_CLASS_PREFIX</span><span class="p">,</span>
+    <span class="n">SHEET_THEME_NAME</span><span class="p">,</span>
+    <span class="n">STYLE_ID</span><span class="p">,</span>
+    <span class="n">UNIT_DIGITS</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
@@ -331,8 +342,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rule</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"STYLE_ID"</span><span class="p">,</span> <span class="s2">"applied"</span><span class="p">,</span> <span class="s2">"role_rules"</span><span class="p">,</span> <span class="s2">"sheet_theme"</span><span class="p">,</span> <span class="s2">"themed_properties"</span><span class="p">,</span> <span class="s2">"unknown_role_message"</span><span class="p">,</span>
-           <span class="s2">"used_roles"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"STYLE_ID"</span><span class="p">,</span> <span class="s2">"applied"</span><span class="p">,</span> <span class="s2">"check_color_scheme"</span><span class="p">,</span> <span class="s2">"page_lengths"</span><span class="p">,</span> <span class="s2">"role_rules"</span><span class="p">,</span> <span class="s2">"sheet_css"</span><span class="p">,</span> <span class="s2">"sheet_theme"</span><span class="p">,</span> <span class="s2">"themed_properties"</span><span class="p">,</span>
+           <span class="s2">"unknown_role_message"</span><span class="p">,</span> <span class="s2">"used_roles"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="used_roles">
@@ -411,10 +422,106 @@
 
 
 
+<div class="viewcode-block" id="check_color_scheme">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.sheet.check_color_scheme">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_color_scheme</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *value* if it is a ``Document.color_scheme`` choice, else raise ValueError suggesting one."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLOR_SCHEMES</span>
+
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">COLOR_SCHEMES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"color_scheme must be one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">COLOR_SCHEMES</span><span class="p">))</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span>
+                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">suggest</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">),</span><span class="w"> </span><span class="n">COLOR_SCHEMES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+<div class="viewcode-block" id="sheet_css">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.sheet.sheet_css">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme sheet text for *roles*: their rules, and for a paired theme the dark side's rules.</span>
+
+<span class="sd">    The dark rules come three ways: under ``@media (prefers-color-scheme: dark)``, for the viewer's</span>
+<span class="sd">    setting; behind the classes notebook pages carry in a dark theme (VS Code's ``body.vscode-dark``,</span>
+<span class="sd">    JupyterLab's ``data-jp-theme-light="false"``), which win whatever the system setting; and the light</span>
+<span class="sd">    rules again behind the light-theme classes inside the media block, so a light notebook stays light.</span>
+<span class="sd">    Only roles whose style differs between the two sides are repeated, with the properties that differ.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.sheet import sheet_css</span>
+<span class="sd">    &gt;&gt;&gt; css = sheet_css(svg.themes.get("mono").replace(dark="dark"), ["dot"])</span>
+<span class="sd">    &gt;&gt;&gt; css.splitlines()[:3]</span>
+<span class="sd">    ['.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }', '@media (prefers-color-scheme: dark) {', '.role-dot { fill:#b45309;stroke:#99f6e4 }']</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleSheet</span>
+
+    <span class="n">css</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+    <span class="n">dark</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span>
+    <span class="k">if</span> <span class="n">dark</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">css</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="p">[</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span> <span class="k">if</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">dark</span><span class="o">.</span><span class="n">_styles</span>
+               <span class="ow">and</span> <span class="n">dark</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()[</span><span class="n">role</span><span class="p">]</span> <span class="o">!=</span> <span class="n">theme</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()[</span><span class="n">role</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">css</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">declarations</span><span class="p">(</span><span class="n">side</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+        <span class="n">mine</span><span class="p">,</span> <span class="n">theirs</span> <span class="o">=</span> <span class="n">side</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()[</span><span class="n">role</span><span class="p">],</span> <span class="n">other</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()[</span><span class="n">role</span><span class="p">]</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">mine</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">!=</span> <span class="n">theirs</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>  <span class="c1"># a property only one side sets cannot be undone: repeat them all</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">side</span><span class="o">.</span><span class="n">_styles</span><span class="p">[</span><span class="n">role</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ROLE_ATTRIBUTES</span> <span class="ow">and</span> <span class="p">(</span><span class="n">keep</span> <span class="ow">or</span> <span class="n">mine</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">!=</span> <span class="n">theirs</span><span class="p">[</span><span class="n">name</span><span class="p">])}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rules</span><span class="p">(</span><span class="n">side</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">hosts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">StyleSheet</span><span class="p">(</span>
+            <span class="p">(</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">role</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">hosts</span><span class="p">)</span> <span class="k">if</span> <span class="n">hosts</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">role</span><span class="p">),</span>
+             <span class="n">declarations</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">role</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">css</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DARK_MEDIA</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2">"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">dark</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="p">()),</span> <span class="s2">"}"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">dark</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="n">DARK_HOSTS</span><span class="p">),</span>
+                      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DARK_MEDIA</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2">"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">dark</span><span class="p">,</span> <span class="n">LIGHT_HOSTS</span><span class="p">),</span> <span class="s2">"}"</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="page_lengths">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.sheet.page_lengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">page_lengths</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Role CSS *text* with lengths in absolute units (``1mm``, ``2pt``) as user units of the document *root*.</span>
+
+<span class="sd">    A physically sized document counts user units in its page unit, so ``1mm`` on an A4 page is ``1px``</span>
+<span class="sd">    there (one millimetre); elsewhere a length converts at 96 user units per inch. Quoted text, ``px`` and</span>
+<span class="sd">    relative units (``em``, ``%``) stay as written.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.sheet import page_lengths</span>
+<span class="sd">    &gt;&gt;&gt; page_lengths("stroke-width:0.5mm", svg.Document(size="a4").root)</span>
+<span class="sd">    'stroke-width:0.5px'</span>
+<span class="sd">    &gt;&gt;&gt; page_lengths("stroke-width:1in;font-family:'2mm Sans'", svg.Document(100, 100).root)</span>
+<span class="sd">    "stroke-width:96px;font-family:'2mm Sans'"</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">unit</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pt"</span><span class="p">,</span> <span class="s2">"pc"</span><span class="p">,</span> <span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"cm"</span><span class="p">,</span> <span class="s2">"in"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">text</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._page</span><span class="w"> </span><span class="kn">import</span> <span class="n">page_length</span><span class="p">,</span> <span class="n">page_unit</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
+
+    <span class="n">unit</span> <span class="o">=</span> <span class="n">page_unit</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="n">match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="n">Length</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">page_length</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span> <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">length</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span><span class="w"> </span><span class="n">UNIT_DIGITS</span><span class="p">)</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">px"</span>  <span class="c1"># type: ignore[arg-type]</span>
+
+    <span class="k">return</span> <span class="n">PAGE_UNIT_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">convert</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="applied">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.sheet.applied">[docs]</a>
 <span class="nd">@contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">applied</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">applied</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Hold the theme sheet in *root* for the duration of the block.</span>
 
 <span class="sd">    The sheet is a ``&lt;style id="svgwriter-theme"&gt;`` with rules for the roles in use. An existing one</span>
@@ -429,6 +536,9 @@
 <span class="sd">        The theme to apply.</span>
 <span class="sd">    root : Element</span>
 <span class="sd">        The root ``&lt;svg&gt;``.</span>
+<span class="sd">    color_scheme : {"auto", "light", "dark"}, optional</span>
+<span class="sd">        For a paired theme: ``"auto"`` writes both sides (see :func:`sheet_css`), ``"light"`` and ``"dark"``</span>
+<span class="sd">        one. Defaults to ``"auto"``.</span>
 
 <span class="sd">    Yields</span>
 <span class="sd">    ------</span>
@@ -445,8 +555,12 @@
 <span class="sd">    &gt;&gt;&gt; len(root)</span>
 <span class="sd">    1</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._font_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_families</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._output</span><span class="w"> </span><span class="kn">import</span> <span class="n">theme_output</span>
 
+    <span class="n">paired</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">color_scheme</span> <span class="o">==</span> <span class="s2">"auto"</span>
+    <span class="k">if</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">color_scheme</span> <span class="o">==</span> <span class="s2">"dark"</span><span class="p">:</span>
+        <span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span>
     <span class="n">roles</span> <span class="o">=</span> <span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
     <span class="n">existing</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">get_element_by_id</span><span class="p">(</span><span class="n">STYLE_ID</span><span class="p">)</span>
     <span class="k">with</span> <span class="n">theme_output</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span> <span class="k">as</span> <span class="n">changed</span><span class="p">:</span>
@@ -455,7 +569,10 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">roles</span> <span class="ow">and</span> <span class="n">existing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">yield</span>
             <span class="k">return</span>
-        <span class="k">with</span> <span class="n">_role_attributes</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">),</span> <span class="n">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">existing</span><span class="p">):</span>
+        <span class="n">check_families</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">paired</span><span class="p">:</span>
+            <span class="n">check_families</span><span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">dark</span><span class="p">,</span> <span class="p">[</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span> <span class="k">if</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span><span class="o">.</span><span class="n">_styles</span><span class="p">])</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="k">with</span> <span class="n">_role_attributes</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">),</span> <span class="n">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">existing</span><span class="p">,</span> <span class="n">paired</span><span class="p">):</span>
             <span class="k">yield</span></div>
 
 
@@ -471,7 +588,8 @@
             <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
                 <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">by_class</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                     <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">:</span>
-                        <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+                        <span class="n">converted</span> <span class="o">=</span> <span class="n">page_lengths</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">root</span><span class="p">)</span>
+                        <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">converted</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">"px"</span><span class="p">)</span> <span class="k">if</span> <span class="n">converted</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
                         <span class="n">added</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">yield</span>
@@ -481,11 +599,12 @@
 
 
 <span class="nd">@contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">existing</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Hold the role style sheet in *root* for the block."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_sheet</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">existing</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+           <span class="n">paired</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleElement</span><span class="p">,</span> <span class="n">Title</span>
 
-    <span class="n">css</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+    <span class="n">css</span> <span class="o">=</span> <span class="n">page_lengths</span><span class="p">(</span><span class="n">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)</span> <span class="k">if</span> <span class="n">paired</span> <span class="k">else</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">(),</span> <span class="n">root</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">StyleElement</span><span class="p">):</span>
         <span class="n">saved</span> <span class="o">=</span> <span class="n">existing</span><span class="o">.</span><span class="n">css</span>
         <span class="n">existing</span><span class="o">.</span><span class="n">css</span> <span class="o">=</span> <span class="n">css</span>
@@ -544,7 +663,7 @@
             <span class="n">roles</span> <span class="o">=</span> <span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
         <span class="k">except</span> <span class="n">ThemeError</span><span class="p">:</span>
             <span class="k">continue</span>
-        <span class="k">if</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span> <span class="o">==</span> <span class="n">css</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)</span> <span class="o">==</span> <span class="n">css</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">theme</span>
     <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">ROLE_CLASS_PREFIX</span>
     <span class="n">roles</span> <span class="o">=</span> <span class="p">{</span><span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">):</span>
@@ -622,7 +741,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=ab96e844"></script>
+</div><script src="../../../../_static/documentation_options.js?v=cdba6849"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
