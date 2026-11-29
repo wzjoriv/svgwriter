@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "MULTI_ROWS",
     "FOLLOWERS",
     "ISOLATED_LAYERS",
     "ROLE_CLASS_RE",
@@ -479,3 +480,6 @@ BUILTIN_EVENTS: Final = {
 """The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 """A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
+
+MULTI_ROWS: Final = 8
+"""The most rows a several-option list shows before it scrolls, in the notebook panel and the preview form."""
