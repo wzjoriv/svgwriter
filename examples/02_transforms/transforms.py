@@ -1,6 +1,6 @@
 """# Transforms
 
-You will build: a flower badge made from one petal turned, mirrored and moved into place.
+You will build: a wide flower badge made from one petal turned, mirrored and moved into place.
 
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 """
@@ -11,19 +11,19 @@ import svgwriter as svg
 # Start with a dark rounded tile.
 
 # %%
-SIZE = 300
-CENTER = (SIZE / 2, SIZE / 2)
+WIDTH, HEIGHT = 480, 300
+CENTER = (WIDTH / 2, HEIGHT / 2)
 PETALS = 12
 
-doc = svg.Document(SIZE, SIZE)
-doc.rect(0, 0, SIZE, SIZE, rx=24, fill="#0f172a")
+doc = svg.Document(WIDTH, HEIGHT)
+doc.rect(0, 0, WIDTH, HEIGHT, rx=24, fill="#0f172a")
 doc
 
 # %% [markdown]
 # Draw one petal above the centre.
 
 # %%
-petal = svg.ellipse(SIZE / 2, SIZE / 2 - 70, 18, 60, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
+petal = svg.ellipse(CENTER[0], CENTER[1] - 70, 18, 60, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc.add(petal.clone())
 doc
 
@@ -54,8 +54,8 @@ doc
 
 # %%
 tag = svg.rect.from_center((0, 0), (110, 28), rx=14, fill="#f8fafc")
-doc += tag.place(SIZE / 2, SIZE - 30)
-doc.text("bloom", x=SIZE / 2, y=SIZE - 25, font_size=15, text_anchor="middle", fill="#0f172a",
+doc += tag.place(WIDTH / 2, HEIGHT - 30)
+doc.text("bloom", x=WIDTH / 2, y=HEIGHT - 25, font_size=15, text_anchor="middle", fill="#0f172a",
          font_family="Arial, Helvetica, sans-serif")
 doc
 

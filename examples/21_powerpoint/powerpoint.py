@@ -63,14 +63,17 @@ DECK = [cover, flow, math]
 GAP, SCALE = 16, 2
 
 
-def side_by_side(left: svg.Document, right: svg.Document) -> svg.Document:
-    """Two slides next to each other, each rendered as pixels with a caption under it."""
-    doc = svg.Document(2 * WIDTH + GAP, HEIGHT + 3 * GAP)
+def compare(slides: list[svg.Document], read_back: list[svg.Document]) -> svg.Document:
+    """One row per slide: the SVG slide, and the same slide read back from PowerPoint, each as pixels."""
+    row = HEIGHT + 2 * GAP
+    doc = svg.Document(2 * WIDTH + GAP, len(slides) * row)
     doc.rect(0, 0, doc.root.get("width"), doc.root.get("height"), fill="white")
-    for index, (page, caption) in enumerate(((left, "SVG"), (right, "PowerPoint, read back"))):
-        x = index * (WIDTH + GAP)
-        doc += svg.Image(page.rasterize(scale=SCALE), x, 0, WIDTH, HEIGHT)
-        doc.text(caption, x=x + WIDTH / 2, y=HEIGHT + 2 * GAP, text_anchor="middle", font_size=14, fill="#475569")
+    for line, pair in enumerate(zip(slides, read_back, strict=True)):
+        for index, (page, caption) in enumerate(zip(pair, ("SVG", "PowerPoint, read back"), strict=True)):
+            x, y = index * (WIDTH + GAP), line * row
+            doc += svg.Image(page.rasterize(scale=SCALE), x, y, WIDTH, HEIGHT)
+            doc.text(caption, x=x + WIDTH / 2, y=y + HEIGHT + GAP + 4, text_anchor="middle", font_size=14,
+                     fill="#475569")
     return doc
 
 
@@ -90,4 +93,4 @@ if __name__ == "__main__":
     svg.export.save(DECK, "21_powerpoint.pptx")
     slides = svg.Document.open_all("21_powerpoint.pptx")
     print(len(slides), "slides read back")
-    side_by_side(math, slides[1]).save("21_powerpoint.svg")
+    compare(DECK[1:], slides[1:]).save("21_powerpoint.svg")
