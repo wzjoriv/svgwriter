@@ -26,7 +26,7 @@ model
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
-    Ready-made content: ``paths``, ``graphs``, ``patterns``, ``gradients``, ``filters``,
+    Ready-made content: ``paths``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
     ``markers``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.FontBuilder``).
 formats
@@ -76,6 +76,7 @@ from .library import (
     patterns,
     registry,
 )
+from .library import geo as geo
 from .library import graphs as graphs
 from .library import paths as paths
 from .library.fonts import FontBuilder
@@ -237,6 +238,7 @@ __all__ = [
     "filters",
     "fonts",
     "gradients",
+    "geo",
     "graphs",
     "inkscape",
     "layout",

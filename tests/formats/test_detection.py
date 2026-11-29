@@ -14,7 +14,7 @@ from svgwriter.errors import UnknownNameError
 READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "image", "jpeg": "image",
              "webp": "image", "bmp": "image", "gif": "image", "ppm": "pnm", "ico": "icon", "icns": "icon",
-             "excalidraw": "excalidraw", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
+             "excalidraw": "excalidraw", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
 # Hand-written samples of the read-only formats.
 SOURCES = {
     "dot": b"/* graph */\n// note\ndigraph G {\n  a -> b;\n}\n",
@@ -77,7 +77,7 @@ def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, 
     (b"---\ntitle: x\n---\nflowchart TD\nA-->B", "mermaid"),
     (b"%%{init: {}}%%\ngraph LR\nA-->B", "mermaid"),
     (b"\xef\xbb\xbf<?xml version='1.0'?>\n<!-- c -->\n<!DOCTYPE svg PUBLIC 'x' 'y'>\n<svg/>", "svg"),
-    (gzip.compress(b"<svg xmlns='http://www.w3.org/2000/svg'/>"), "svg"),
+    (gzip.compress(b"<svg xmlns='http://www.w3.org/2000/svg'/>", mtime=0), "svg"),
     (b"<!DOCTYPE html><body><svg></svg></body>", "html"),
     (b"\\documentclass{standalone}\n\\usepackage{tikz}\n\\begin{document}\\end{document}", "tikz"),
     (b"%!PS-Adobe-3.0\n", "eps"),

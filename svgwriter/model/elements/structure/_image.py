@@ -41,9 +41,10 @@ class Image(
 
     Parameters
     ----------
-    source : array, str or None, optional
-        A pixel array (``(H, W)``, ``(H, W, 3)`` or ``(H, W, 4)``; floats in
-        ``0..1`` or ``uint8``) to embed, or a URL/path to link. Defaults to None.
+    source : array, Pixels, str or None, optional
+        Pixels (such as ``photo.pixels & shape``) or a pixel array
+        (``(H, W)``, ``(H, W, 3)`` or ``(H, W, 4)``; floats in ``0..1`` or
+        ``uint8``) to embed, or a URL/path to link. Defaults to None.
     x, y : length, optional
         Top-left corner. Defaults to None.
     width, height : length, optional

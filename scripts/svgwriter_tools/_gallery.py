@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
-__all__ = ["DEMO_DIR", "DEMO_GALLERY", "GALLERY", "GALLERY_DIR", "DemoPicture", "Picture", "build_demos",
+__all__ = ["DEMO_DIR", "DEMO_GALLERY", "GALLERY", "GALLERY_DIR", "DemoPicture", "DemoVariant", "Picture", "build_demos",
            "build_gallery"]
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,13 +42,15 @@ class Picture(NamedTuple):
 GALLERY = {
     "basic_shapes": Picture("01_first_drawing", "01_first_drawing.svg"),
     "transforms": Picture("02_transforms", "02_transforms.svg"),
+    "alignment": Picture("03_alignment", "03_alignment.svg"),
     "boolean_ops": Picture("05_booleans", "05_booleans.svg"),
     "typography": Picture("07_typography", "07_typography.svg"),
-    "filter_effects": Picture("09_filters", "09_filters.svg"),
+    "fonts": Picture("26_fonts", "26_fonts.svg"),
+    "layout": Picture("22_layout", "22_layout.svg"),
+    "widgets": Picture("23_widgets", "23_hand_sweep.gif"),
     "paths_and_markers": Picture("04_paths", "04_trail.svg"),
     "animation": Picture("15_animation", "15_animation.gif"),
     "math": Picture("13_math_and_diagrams", "13_math.svg"),
-    "flowchart": Picture("13_math_and_diagrams", "13_flowchart.svg", background="white", padding=12),
     "paint": Picture("08_paint", "08_paint.svg"),
     "scenes": Picture("16_scenes", scenes=("Title", "Bars")),
     "themes": Picture("18_themes", "18_themes.svg"),
@@ -61,29 +63,46 @@ GALLERY = {
     "filter_catalogue": Picture("24_presets", "24_filters.svg"),
     "filter_gallery": Picture("24_presets", "24_filter_gallery.svg"),
     "marker_catalogue": Picture("24_presets", "24_markers.svg", background="white"),
+    "photo_poster": Picture("28_photos", "28_poster.svg"),
 }
+
+
+class DemoVariant(NamedTuple):
+    """One panel of a composed demo tile: control values, an optional theme file of the demo and a size factor."""
+
+    values: dict[str, object] = {}
+    theme: str | None = None
+    scale: float = 1.0
 
 
 class DemoPicture(NamedTuple):
     """One demo tile: the demo folder, the output format and file that make it, and that format's options.
 
-    The options replace the demo's own for the tile, so animations come out small enough for the README.
+    The options replace the demo's own for the tile, so animations come out small enough for the README. A PNG
+    tile with ``variants`` is several builds of the demo (other control values or theme) side by side on one
+    wide picture, so the row of tiles keeps one landscape shape.
     """
 
     demo: str
     format: str
     file: str
     options: dict[str, float]
+    variants: tuple[DemoVariant, ...] = ()
 
 
 DEMO_GALLERY = {
-    "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}),
-    "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}),
+    "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}, (
+        DemoVariant({"rank": "K", "suit": "♠", "hue": 210}, scale=0.8), DemoVariant(),
+        DemoVariant({"rank": "A", "suit": "♦", "hue": 40}, scale=0.8))),
+    "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}, (
+        DemoVariant({"style": "flat"}, "theme-dark.toml", 0.8), DemoVariant(),
+        DemoVariant({"accent": "#0d9488", "shape": "circle"}, "theme-dark.toml", 0.8))),
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
                                        {"fps": 8, "scale": 0.375}),
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
-    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}),
+    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}, (
+        DemoVariant({"theme": "night"}, scale=0.8), DemoVariant(), DemoVariant({"theme": "mint"}, scale=0.8))),
 }
 
 
@@ -100,26 +119,57 @@ def build_demos(out: Path = DEMO_DIR) -> list[Path]:
     list of Path
         The files written, one per entry of :data:`DEMO_GALLERY`.
     """
-    import tomlkit
-
-    import svgwriter as svg
-
     out.mkdir(parents=True, exist_ok=True)
     written = []
     with tempfile.TemporaryDirectory(prefix="svgwriter-demos-") as work:
         for name, picture in DEMO_GALLERY.items():
-            root = Path(work) / picture.demo
-            if not root.exists():
-                shutil.copytree(DEMOS / picture.demo, root, ignore=shutil.ignore_patterns("output", "__pycache__"))
-            manifest = root / "svgwriter.toml"
-            document = tomlkit.parse(manifest.read_text(encoding="utf-8"))
-            document["outputs"][picture.format] = picture.options
-            manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
-            built = {path.name: path for path in svg.Project.load(root).build([picture.format])}
             target = out / f"{name}{Path(picture.file).suffix}"
-            shutil.copyfile(built[picture.file], target)
+            if picture.variants:
+                panels = [_build_demo(work, picture, variant) for variant in picture.variants]
+                _compose(panels, [variant.scale for variant in picture.variants], target)
+            else:
+                shutil.copyfile(_build_demo(work, picture), target)
             written.append(target)
     return written
+
+
+def _build_demo(work: str, picture: DemoPicture, variant: DemoVariant | None = None) -> Path:
+    """Build *picture*'s file in a fresh temporary copy of its demo, with *variant*'s values and theme."""
+    import tomlkit
+
+    import svgwriter as svg
+
+    variant = variant or DemoVariant()
+    root = Path(tempfile.mkdtemp(dir=work, prefix=f"{picture.demo}-"))
+    shutil.copytree(DEMOS / picture.demo, root, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("output", "__pycache__"))
+    manifest = root / "svgwriter.toml"
+    document = tomlkit.parse(manifest.read_text(encoding="utf-8"))
+    document["outputs"][picture.format] = picture.options
+    if variant.theme:
+        document["project"]["theme"] = variant.theme
+    manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
+    built = {path.name: path for path in svg.Project.load(root).build([picture.format], values=variant.values)}
+    return built[picture.file]
+
+
+def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 20) -> None:
+    """Place the PNG *panels* side by side, each resized by its scale and centred vertically, on a transparent sheet."""
+    from PIL import Image
+
+    images = []
+    for path, scale in zip(panels, scales, strict=True):
+        image = Image.open(path).convert("RGBA")
+        if scale != 1:
+            image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
+        images.append(image)
+    height = max(image.height for image in images)
+    sheet = Image.new("RGBA", (sum(image.width for image in images) + gap * (len(images) + 1), height + 2 * gap))
+    x = gap
+    for image in images:
+        sheet.paste(image, (x, gap + (height - image.height) // 2))
+        x += image.width + gap
+    sheet.save(target)
 
 
 def example_script(name: str) -> Path:
@@ -128,7 +178,7 @@ def example_script(name: str) -> Path:
 
 
 def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
-    """Run each gallery example into a temporary folder and write its picture to *out*.
+    """Run each gallery example in a temporary copy of its folder and write its picture to *out*.
 
     Parameters
     ----------
@@ -153,11 +203,13 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
             if picture.scenes:
                 written.append(_scenes_gif(picture, out / f"{name}.gif"))
                 continue
+            folder = Path(work) / picture.example
             if picture.example not in ran:
                 script = example_script(picture.example)
-                subprocess.run([sys.executable, str(script)], cwd=work, env=env, check=True, capture_output=True)
+                shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
+                subprocess.run([sys.executable, script.name], cwd=folder, env=env, check=True, capture_output=True)
                 ran.add(picture.example)
-            source = Path(work) / picture.file
+            source = folder / picture.file
             if source.suffix == ".gif":
                 target = out / f"{name}.gif"
                 shutil.copyfile(source, target)

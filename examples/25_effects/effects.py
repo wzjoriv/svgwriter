@@ -45,13 +45,17 @@ shapes
 # Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
 
 # %%
-LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")
-looks = svg.Document(760, 150)
-looks.rect(0, 0, 760, 150, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
-for column, look in enumerate(LOOKS):
-    x = 20 + column * 148
-    looks.rect(x, 20, 128, 84, rx=14, fill="#0ea5e9").effect(look)
-    looks.text(look.replace("_", " "), x=x + 64, y=134, font_size=17, font_weight="bold", fill="white",
+LOOKS = (None, "glass", "embossed", "sticker", "retro_print", "spotlight")
+COLUMNS, CELL_W, CELL_H = 3, 200, 160
+looks = svg.Document(20 + COLUMNS * CELL_W, 20 + 2 * CELL_H)
+looks.rect(0, 0, "100%", "100%", fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
+for index, look in enumerate(LOOKS):
+    x, y = 20 + index % COLUMNS * CELL_W, 20 + index // COLUMNS * CELL_H
+    card = looks.rect(x, y, 180, 100, rx=14, fill="#0ea5e9")
+    if look:
+        card.effect(look)
+    name = look.replace("_", " ") if look else "plain"
+    looks.text(name, x=x + 90, y=y + 128, font_size=18, font_weight="bold", fill="white",
                text_anchor="middle").effect.drop_shadow(1, 1, blur=1)
 looks.save("25_looks.svg")
 looks.save("25_looks.gif")

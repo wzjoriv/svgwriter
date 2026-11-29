@@ -110,17 +110,23 @@ class TestCli:
         assert svg.__version__ in result.stdout
 
 
-def test_examples_run(tmp_path: Path) -> None:
-    examples = sorted((ROOT / "examples").glob("*/*.py"))
-    assert len(examples) >= 3
+EXAMPLES = sorted((ROOT / "examples").glob("*/*.py"))
+
+
+def test_examples_exist() -> None:
+    assert len(EXAMPLES) >= 3
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: script.parent.name)
+def test_example_runs(script: Path, tmp_path: Path) -> None:
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
-    for script in examples:
-        work = tmp_path / script.parent.name
-        shutil.copytree(script.parent, work, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-        result = subprocess.run([sys.executable, script.name], cwd=work, env=env, capture_output=True, text=True)
-        assert result.returncode == 0, f"{script}: {result.stderr}"
-    outputs = sorted(tmp_path.glob("*/*.svg"))
-    assert len(outputs) >= len(examples)
+    work = tmp_path / script.parent.name
+    shutil.copytree(script.parent, work, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
+    result = subprocess.run([sys.executable, script.name], cwd=work, env=env, capture_output=True, text=True)
+    assert result.returncode == 0, f"{script}: {result.stderr}"
+    outputs = sorted(work.glob("*.svg"))
+    assert outputs, f"{script}: wrote no SVG"
     for output in outputs:
         wellformed(output.read_text(encoding="utf-8"))
 

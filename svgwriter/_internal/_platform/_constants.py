@@ -137,6 +137,8 @@ PYTHON_CAPABILITIES: Final = {
                    "pip": "'pysvgwriter[widget]'"},
     "matplotlib": {"module": "matplotlib", "distribution": "matplotlib", "purpose": "plots and mathtext",
                    "pip": "'pysvgwriter[plot]'"},
+    "shapely": {"module": "shapely", "distribution": "shapely", "purpose": "shapely geometries (doc.to('shapely'))",
+                "pip": "'pysvgwriter[geo]'"},
     "pillow": {"module": "PIL", "distribution": "pillow", "purpose": "PIL images (doc.to('pil'))", "pip": "pillow"},
     "ziamath": {"module": "ziamath", "distribution": "ziamath", "purpose": "svg.latex without TeX",
                 "pip": "'pysvgwriter[math]'"},

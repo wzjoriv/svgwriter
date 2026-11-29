@@ -80,9 +80,10 @@ class Pixels(PixelCompositing, Drawable):
 
         Parameters
         ----------
-        array : array-like
+        array : array-like or Pixels
             ``(H, W)`` or ``(H, W, 1|2|3|4)`` values, floats in ``0..1`` or
-            ``uint8``. Two and four channels carry alpha last.
+            ``uint8``. Two and four channels carry alpha last. Pixels are
+            copied, keeping their alpha unless `alpha` replaces it.
         alpha : array-like or float, optional
             Separate alpha: a scalar, an array of up to two dimensions that
             broadcasts against ``(H, W)`` (a row ``(W,)``, a column
@@ -113,6 +114,8 @@ class Pixels(PixelCompositing, Drawable):
         >>> Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
         (1, 5, 1)
         """
+        if isinstance(array, Pixels):
+            return array.clone() if alpha is None else cls.from_array(array.color, alpha)
         data = _normalize(np.asarray(array))
         if data.ndim == 2:
             data = data[..., None]

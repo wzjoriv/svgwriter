@@ -1,0 +1,35 @@
+# The kit's dark look: the same roles with graphite greys; `svgwriter build` uses theme.toml, the README
+# tile builds the calculator with this one too.
+name = "calculator-kit-dark"
+extends = "dark"
+
+[palette]
+background = "#17181c"     # the desk behind the calculator
+surface = "#26272d"        # the shell
+foreground = "#f2f2f4"
+muted = "#9a9aa3"
+border = "#3b3c44"
+digit = "#35363e"
+function = "#4a4b55"
+screen = "#0c0d10"
+on_screen = "#c8f7d0"
+white = "#ffffff"
+black = "#000000"
+shade = "#000000"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+monospace = "Consolas, 'DejaVu Sans Mono', Menlo, monospace"
+
+[fonts.sizes]
+text = 20
+caption = 13
+
+[roles.desk]
+fill = "{palette.background}"
+
+[roles.screen]
+fill = "{palette.screen}"
+
+[roles.readout]
+fill = "{palette.on_screen}"

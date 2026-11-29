@@ -80,9 +80,18 @@ row.save("26_icons.svg")
 row
 
 # %% [markdown]
-# The cheatsheet lists every icon with its name. Next: [27 Batches](../27_batches/batches.py).
+# The cheatsheet lists every icon with its name. A picture of the handwriting above it makes one wide sheet
+# of both fonts. Next: [27 Batches](../27_batches/batches.py).
 
 # %%
 sheet = icons.cheatsheet(columns=4)
 sheet.save("26_cheatsheet.svg")
 sheet
+
+# %%
+SHEET_WIDTH, SHEET_HEIGHT, HAND_HEIGHT = 540, 174, 114
+both = svg.Document(SHEET_WIDTH, HAND_HEIGHT + SHEET_HEIGHT)
+both += svg.Image(written.rasterize(scale=2), 0, 0, SHEET_WIDTH, HAND_HEIGHT)
+both += svg.Image(sheet.rasterize(scale=2), 0, HAND_HEIGHT, SHEET_WIDTH, SHEET_HEIGHT)
+both.save("26_fonts.svg")
+both
