@@ -1,0 +1,9 @@
+# A website hero banner with goo blobs: a looping scene, written as a GIF and as an animated SVG (the motion baked into SMIL).
+[project]
+name = "hero-banner"
+entry = "main:hero_banner"
+theme = "theme.toml"
+
+[outputs]
+formats = ["gif", "svg"]
+gif = { fps = 15 }

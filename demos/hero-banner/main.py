@@ -1,4 +1,4 @@
-"""# Blobs
+"""# Hero banner
 
 A website hero banner: a headline, a line of text and a "Get started" button beside gooey metaballs. The
 circles drift on closed loops inside one group under `svg.filters.goo`, which blurs the group and sharpens
@@ -8,7 +8,7 @@ looping animated SVG (for the page) and a GIF (for previews and social posts).
 
 # %%
 from animations import drift
-from components import body
+from components import cta_button, glint, goo, headline_block
 
 import svgwriter as svg
 
@@ -36,7 +36,7 @@ BLOBS = (           # radius, loop width, loop height, turns, phase; the first i
 # `speed` shortens the period, so the loop stays seamless at any speed.
 
 # %%
-class Blobs(svg.Scene):
+class HeroBanner(svg.Scene):
     """A hero banner: blobs merging and splitting around a large one, beside a headline and a button."""
 
     width, height = 960, 400
@@ -56,23 +56,13 @@ class Blobs(svg.Scene):
         cx, cy = self.width * 0.72, self.height / 2
         blobs = BLOBS[:self.count]
         circles = [svg.circle(cx, cy, radius) for radius, *_ in blobs]
-        doc += body(circles, top=palette["secondary"], bottom=palette["primary"], height=self.height, melt=self.melt)
+        doc += goo(circles, top=palette["secondary"], bottom=palette["primary"], height=self.height, melt=self.melt)
         for circle, (_, rx, ry, turns, phase) in zip(circles, blobs, strict=True):
             if rx or ry:
                 self.attach(circle, drift, rx=rx, ry=ry, turns=turns, phase=phase, period=self.duration)
-        glints = doc.group(fill="#ffffff", opacity=0.35)
-        glints += svg.circle(cx - 14, cy - 18, 8)
-        self.copy(doc)
-
-    def copy(self, doc: svg.Document) -> None:
-        """The words on the left: headline, a line of text and the call-to-action button."""
-        doc.text(self.headline, x=PAD, y=150, font_size=44, font_weight="bold").as_role("title")
-        doc.text(TAGLINE, x=PAD, y=192, font_size=18).as_role("subtitle")
-        button = doc.group()
-        button.rect(PAD, 228, 168, 52, rx=26).as_role("button")
-        button.text(self.action, x=PAD + 84, y=261, font_size=18, font_weight="bold",
-                    text_anchor="middle").as_role("button.label")
-        button.interact.button()
+        doc += glint(cx - 14, cy - 18)
+        doc += headline_block(self.headline, TAGLINE, x=PAD, y=150)
+        doc += cta_button(self.action, x=PAD, y=228)
 
 
 # %% [markdown]
@@ -89,10 +79,10 @@ class Blobs(svg.Scene):
     headline=svg.widgets.Text(HEADLINE),
     action=svg.widgets.Text(ACTION, label="button"),
 )
-def blobs(doc: svg.Document, *, count: int = 5, melt: float = MELT, speed: float = 1.0, headline: str = HEADLINE,
-          action: str = ACTION) -> svg.Document:
+def hero_banner(doc: svg.Document, *, count: int = 5, melt: float = MELT, speed: float = 1.0,
+                headline: str = HEADLINE, action: str = ACTION) -> svg.Document:
     """The hero banner for these controls, baked into an animated document."""
-    return Blobs(count, melt, speed, headline, action).bake()
+    return HeroBanner(count, melt, speed, headline, action).bake()
 
 
 # %%
