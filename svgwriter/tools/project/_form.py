@@ -8,6 +8,7 @@ import html
 from collections.abc import Mapping
 from typing import Any
 
+from ..._internal._constants import MULTI_ROWS
 from ..widgets import (
     Checkbox,
     ColorPicker,
@@ -22,7 +23,6 @@ from ..widgets import (
     Text,
     Toggle,
 )
-from ..widgets._constants import MULTI_ROWS
 from ._constants import OPTION_CHARACTER, OPTION_PADDING
 
 __all__ = ["controls_form", "readouts"]

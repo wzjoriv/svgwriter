@@ -8,6 +8,7 @@ import html
 from collections.abc import Callable, Mapping
 from typing import Any
 
+from ..._internal._constants import MULTI_ROWS
 from ..._internal._platform import missing
 from ...model.color import parse_color
 from ._choices import ColorPicker, Dropdown, MultiSelect, Segmented, Swatches, Text, Toggle
@@ -19,7 +20,6 @@ from ._constants import (
     IMAGE_RULE,
     IMAGE_STYLE,
     LABEL_WIDTH,
-    MULTI_ROWS,
     PANEL_SUMMARY,
     READOUT_WIDTH,
     SWATCH_BLANK,
