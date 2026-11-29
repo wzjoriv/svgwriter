@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="73.2975" viewBox="0.4609 7.3604 68.0312 24.9326" version="1.1">
+  <style type="text/css">.s6328df-filtered-1{filter:url(#s6328df-filter1)}</style>
   <defs>
     <filter id="s6328df-filter1" x="-16.378" y="-9.479" width="101.71" height="58.611" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
       <feFlood id="s6328df-feFlood1" flood-color="#ff004d" flood-opacity="1" result="feFlood1-out"/>
@@ -18,5 +19,5 @@
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" filter="url(#s6328df-filter1)">Error</text>
+  <text x="0" y="30" font-size="30" class="s6328df-filtered-1">Error</text>
 </svg>

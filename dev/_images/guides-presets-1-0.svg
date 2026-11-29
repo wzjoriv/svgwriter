@@ -45,7 +45,7 @@
       <stop offset="1" stop-color="gold"/>
     </linearGradient>
   </defs>
-  <rect x="10" y="10" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient1)"/>
-  <rect x="10" y="36" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient2)"/>
-  <rect x="10" y="62" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient3)"/>
+  <rect x="10" y="10" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient1) #d97871"/>
+  <rect x="10" y="36" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient2) #79a350"/>
+  <rect x="10" y="62" width="160" height="22" rx="4" fill="url(#s9c88e8-linearGradient3) #b83f43"/>
 </svg>

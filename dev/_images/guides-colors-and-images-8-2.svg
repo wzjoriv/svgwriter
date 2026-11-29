@@ -4,5 +4,5 @@
       <circle cx="5" cy="5" r="3" fill="crimson"/>
     </pattern>
   </defs>
-  <circle cx="30" cy="30" r="25" fill="url(#s7e1d84-pattern1)" stroke="black"/>
+  <circle cx="30" cy="30" r="25" fill="url(#s7e1d84-pattern1) crimson" stroke="black"/>
 </svg>

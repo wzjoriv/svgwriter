@@ -10,5 +10,5 @@
   <circle cx="140" cy="45" r="30" fill="teal"/>
   <circle cx="40" cy="45" r="30" fill="gold"/>
   <text x="20" y="52" font-size="28" font-weight="bold">Behind?</text>
-  <rect x="0" y="0" width="200" height="100" fill="url(#s5356a4-linearGradient1)"/>
+  <rect x="0" y="0" width="200" height="100" fill="url(#s5356a4-linearGradient1) #808080"/>
 </svg>

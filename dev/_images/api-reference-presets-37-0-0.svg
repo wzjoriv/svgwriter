@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="92.1843" viewBox="-0.7256 6.2617 56.4766 26.0312" version="1.1">
+  <style type="text/css">.se7a44f-filtered-1{filter:url(#se7a44f-filter1)}</style>
   <defs>
     <linearGradient id="se7a44f-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
@@ -39,5 +40,5 @@
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="url(#se7a44f-linearGradient1)" filter="url(#se7a44f-filter1)">cold</text>
+  <text x="0" y="30" font-size="30" fill="url(#se7a44f-linearGradient1) #7ac1dd" class="se7a44f-filtered-1">cold</text>
 </svg>
