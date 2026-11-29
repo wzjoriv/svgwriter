@@ -14,7 +14,7 @@ from ._lengths import resolve
 if TYPE_CHECKING:
     from ...types import TrackLike, TracksLike
 
-__all__ = ["Track", "auto_place", "parse_tracks", "size_tracks"]
+__all__ = ["Track", "auto_place", "parse_tracks", "size_tracks", "subdivide"]
 
 
 @dataclass(frozen=True)
@@ -94,8 +94,12 @@ def parse_tracks(spec: TracksLike | None, scale: float = 1.0) -> list[Track]:
     return [_track(part, scale) for part in parts]
 
 
-def auto_place(spans: Sequence[tuple[int, int]], columns: int) -> list[tuple[int, int]]:
-    """Cells for items in order, row by row, each taking ``(column span, row span)`` free cells.
+def auto_place(spans: Sequence[tuple[int, int]], columns: int,
+               positions: Sequence[tuple[int | None, int | None]] | None = None) -> list[tuple[int, int]]:
+    """Cells for items, row by row, each taking ``(column span, row span)`` free cells.
+
+    Items with a fixed ``(column, row)`` go first, then items fixed to a row (the first free
+    columns in it), then the rest in order, filling the cells left free, like CSS grid.
 
     Parameters
     ----------
@@ -103,35 +107,113 @@ def auto_place(spans: Sequence[tuple[int, int]], columns: int) -> list[tuple[int
         Each item's column and row span; column spans are capped at `columns`.
     columns : int
         Number of columns.
+    positions : sequence of (int or None, int or None), optional
+        Each item's fixed first column and row, None where it is placed automatically.
+        Defaults to None (all automatic).
 
     Returns
     -------
     list of (int, int)
         Each item's first ``(column, row)``.
 
+    Raises
+    ------
+    ValueError
+        If a fixed column leaves no room for the item's span.
+
     Examples
     --------
     >>> from svgwriter.model.layout._tracks import auto_place
     >>> auto_place([(1, 1), (2, 1), (1, 2), (1, 1)], 3)
     [(0, 0), (1, 0), (0, 1), (1, 1)]
+    >>> auto_place([(1, 1), (1, 1), (1, 1)], 2, [(None, None), (0, 0), (None, None)])
+    [(1, 0), (0, 0), (0, 1)]
     """
+    fixed = list(positions) if positions is not None else [(None, None)] * len(spans)
+    wides = [min(wide, columns) for wide, _ in spans]
+    for (column, _), wide in zip(fixed, wides, strict=True):
+        if column is not None and column + wide > columns:
+            raise ValueError(f"a child at column {column} spanning {wide} does not fit in {columns} columns")
     taken: set[tuple[int, int]] = set()
-    cells: list[tuple[int, int]] = []
+    cells: list[tuple[int, int] | None] = [None] * len(spans)
+
+    def cover(column: int, row: int, index: int) -> set[tuple[int, int]]:
+        return {(c, r) for c in range(column, column + wides[index]) for r in range(row, row + spans[index][1])}
+
+    def take(column: int, row: int, index: int) -> None:
+        taken.update(cover(column, row, index))
+        cells[index] = (column, row)
+
+    for index, (column, row) in enumerate(fixed):
+        if column is not None and row is not None:
+            take(column, row, index)
+    cursors: dict[int, int] = {}
+    for index, (column, row) in enumerate(fixed):
+        if column is None and row is not None:
+            column = cursors.get(row, 0)
+            while column + wides[index] > columns or cover(column, row, index) & taken:
+                if column + wides[index] > columns:
+                    raise ValueError(f"row {row} has no free cells for a child spanning {wides[index]}")
+                column += 1
+            take(column, row, index)
+            cursors[row] = column + wides[index]
     column = row = 0
-    for wide, tall in spans:
-        wide = min(wide, columns)
-        while True:
-            if column + wide > columns:
-                column, row = 0, row + 1
-                continue
-            cover = {(c, r) for c in range(column, column + wide) for r in range(row, row + tall)}
-            if not cover & taken:
-                break
-            column += 1
-        taken |= cover
-        cells.append((column, row))
+    for index, (fixed_column, fixed_row) in enumerate(fixed):
+        if fixed_row is not None:
+            continue
+        wide = wides[index]
+        if fixed_column is not None:
+            if fixed_column < column:
+                row += 1
+            column = fixed_column
+            while cover(column, row, index) & taken:
+                row += 1
+        else:
+            while True:
+                if column + wide > columns:
+                    column, row = 0, row + 1
+                    continue
+                if not cover(column, row, index) & taken:
+                    break
+                column += 1
+        take(column, row, index)
         column += wide
-    return cells
+    return [cell if cell is not None else (0, 0) for cell in cells]
+
+
+def subdivide(tracks: Sequence[Track], parts: int, gap: float) -> list[Track]:
+    """Each track cut into *parts* equal tracks, *gap* apart, filling the same size as the whole.
+
+    Parameters
+    ----------
+    tracks : sequence of Track
+        The tracks.
+    parts : int
+        Tracks per original track.
+    gap : float
+        Space between tracks.
+
+    Returns
+    -------
+    list of Track
+        ``parts`` tracks per original: shares split evenly, fixed sizes less the inner gaps.
+
+    Examples
+    --------
+    >>> from svgwriter.model.layout._tracks import parse_tracks, subdivide
+    >>> subdivide(parse_tracks("2fr 30"), 2, 4)
+    [Track(fixed=None, flex=1.0), Track(fixed=None, flex=1.0), Track(fixed=13.0, flex=0.0), Track(fixed=13.0, flex=0.0)]
+    """
+    if parts == 1:
+        return list(tracks)
+    pieces: list[Track] = []
+    for track in tracks:
+        if track.fixed is not None:
+            piece = Track(max(track.fixed - gap * (parts - 1), 0.0) / parts)
+        else:
+            piece = Track(None, track.flex / parts)
+        pieces.extend([piece] * parts)
+    return pieces
 
 
 def size_tracks(tracks: Sequence[Track], contents: Sequence[float], spanning: Sequence[tuple[int, int, float]],

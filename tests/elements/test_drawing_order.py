@@ -69,7 +69,7 @@ def test_drawing_order_keeps_layout_slots():
     row.arrange()
     assert a.matrix.map(0, 0).x < b.matrix.map(0, 0).x
     assert row.children[0] is row.background
-    assert list(row)[1:] == [b, a]
+    assert list(row) == [b, a] and row[0] is b
 
 
 def test_swap_siblings(trio):

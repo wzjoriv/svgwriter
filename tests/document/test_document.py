@@ -219,3 +219,15 @@ def test_attribute_typos_suggest() -> None:
         doc._private_missing  # noqa: B018
     assert "did you mean" not in str(raised.value)
     assert getattr(doc, "nope", None) is None
+
+
+def test_root_svg_bbox_is_content_and_nested_svg_is_viewport():
+    doc = svg.Document(200, 200)
+    assert doc.root.bbox is None
+    doc.rect(10, 20, 30, 40, stroke="black", stroke_width=4)
+    assert doc.root.bbox == svg.BBox(10, 20, 30, 40)
+    assert doc.content_bbox() == svg.BBox(8, 18, 34, 44)
+    inner = doc.add(svg.Svg(x=50, y=60, width=10, height=10))
+    inner.rect(0, 0, 500, 500)
+    assert inner.bbox == svg.BBox(50, 60, 10, 10)
+    assert doc.root.bbox == svg.BBox(10, 20, 50, 50)

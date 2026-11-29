@@ -403,7 +403,7 @@ class VStack(Stack):
     >>> import svgwriter as svg
     >>> card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),
     ...                   gap=6, padding=10, align="stretch", background="surface")
-    >>> card.bbox.width, card[2].bbox.width
+    >>> card.bbox.width, card[1].bbox.width
     (100.0, 80.0)
     """
 

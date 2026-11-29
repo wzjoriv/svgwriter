@@ -52,7 +52,7 @@ def test_presets_meet_in_one_scene(presets):
     card = scene(presets)
     doc = card.document
     assert (float(doc.root.get("width")), doc.theme.name) == (320, "dark")
-    assert card.card[1].classes == ["role-accent"]
+    assert card.card[0].classes == ["role-accent"]
     assert card.render_png(0.5)[:4] == b"\x89PNG"
 
 

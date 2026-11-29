@@ -138,7 +138,7 @@ def leaf_visibility(root: Element) -> None:
         if element.tag not in CONTAINERS or VISIBILITY not in element.attributes:
             continue
         value = element.attributes.pop(VISIBILITY)
-        for child in element:
+        for child in element.children if element.arranges_children else element:  # a layout group's own iteration skips its background
             if not isinstance(child, str):
                 child.attributes.setdefault(VISIBILITY, value)
 

@@ -21,7 +21,7 @@ def test_surface_background_and_child_roles_are_written():
 
 def test_stacked_text_is_measured_with_the_theme_role_size():
     doc, stack = card()
-    title = stack[1]
+    title = stack[0]
     themed = doc.theme.replace(fonts={"sizes": {"title": 48}})
     small = svg.parse(doc.to_string()).find(svg.Rect)
     doc.theme = themed
@@ -39,7 +39,7 @@ def test_text_without_a_font_size_stacks_at_the_default_size():
 @pytest.mark.parametrize("theme", ["dark", "print"])
 def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
-    bar = stack[3]
+    bar = stack[2]
     before = bar.bbox
     doc.theme = theme
     text = doc.to_string()
@@ -73,7 +73,7 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
 
 def test_bounds_before_output_agree_with_the_output():
     doc, stack = card()
-    title = stack[1]
+    title = stack[0]
     height = title.bbox.height
     doc.theme = doc.theme.replace(fonts={"sizes": {"title": 48}})
     assert title.bbox.height > height

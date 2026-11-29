@@ -123,7 +123,9 @@ def extent(child: Element, visual: bool = True) -> BBox | None:
     Text counts by its line box (:func:`text_box`), everything else by its
     :attr:`~svgwriter.model.elements.Transformable.bbox`. With *visual* the box also takes in
     what paints outside the geometry (stroke, markers, filter effects such as shadows and glows),
-    like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`.
+    like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`. A layout group with a background
+    or a fixed width or height counts by its own box on those axes, so its children's effects paint
+    outside it without taking room.
 
     Parameters
     ----------
@@ -154,7 +156,10 @@ def extent(child: Element, visual: bool = True) -> BBox | None:
         if box is not None and visual:
             box = filter_box(child, box, painted_box(child, box))
         return None if box is None else _transformed(box, child.matrix)
-    return child.visual_bbox if visual else child.bbox  # type: ignore[attr-defined]
+    if not visual:
+        return child.bbox  # type: ignore[attr-defined]
+    held = getattr(child, "_layout_box", None)
+    return held() if held is not None else child.visual_bbox  # type: ignore[attr-defined]
 
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:
