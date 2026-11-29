@@ -12,12 +12,16 @@ __all__ = [
     "AUTO",
     "CENTER",
     "DISTRIBUTIONS",
+    "ELLIPSIS",
     "END",
     "FR",
     "GRID_ALIGN",
     "GEOMETRY",
     "IMPLICIT_TRACK",
+    "LINE_HEIGHT",
     "MEASURES",
+    "OVERLAY_ALIGN",
+    "POINTS",
     "RESIZABLE_TAGS",
     "SPACE_AROUND",
     "SPACE_BETWEEN",
@@ -26,6 +30,8 @@ __all__ = [
     "STACK_ALIGN",
     "START",
     "STRETCH",
+    "TEXT_ALIGN",
+    "TEXT_ALIGNS",
     "TOLERANCE",
     "VISUAL",
 ]
@@ -72,3 +78,21 @@ RESIZABLE_TAGS: Final = frozenset({"rect", "image"})
 
 TOLERANCE: Final = 1e-9
 """Moves and resizes smaller than this are skipped, so laying out twice changes nothing."""
+
+POINTS: Final[dict[str, tuple[float, float]]] = {
+    "center": (0.5, 0.5),
+    "top_left": (0.0, 0.0), "top": (0.5, 0.0), "top_right": (1.0, 0.0),
+    "left": (0.0, 0.5), "right": (1.0, 0.5),
+    "bottom_left": (0.0, 1.0), "bottom": (0.5, 1.0), "bottom_right": (1.0, 1.0),
+}
+"""Points of a box as fractions of its width and height: where an overlay aligns or pins a child."""
+OVERLAY_ALIGN: Final = "center"
+"""Default alignment of the children of an overlay."""
+
+LINE_HEIGHT: Final = 1.2
+"""Default distance between the baselines of wrapped lines, as a multiple of the font size."""
+ELLIPSIS: Final = "…"
+"""Default mark ending text cut short by ``max_lines``."""
+TEXT_ALIGN: Final = START
+TEXT_ALIGNS: Final = (START, CENTER, END)
+"""Horizontal placement of wrapped lines."""

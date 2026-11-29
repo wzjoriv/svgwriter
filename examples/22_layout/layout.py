@@ -63,9 +63,24 @@ doc
 
 # %% [markdown]
 # Changing content works the same way: a longer number widens the display and the card follows.
-# Next: [23 Widgets](../23_widgets/widgets.py).
 
 # %%
 display[2].text_content = "3.14159265358979"
 doc.save("22_calculator.pdf")
+doc
+
+# %% [markdown]
+# Children can size themselves too. `svg.layout.item` pins a memory badge on the display's top-right
+# corner without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
+# at most two lines. Next: [23 Widgets](../23_widgets/widgets.py).
+
+# %%
+badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
+                    background=svg.rect(0, 0, 1, 1, rx=8).as_role("accent"))
+display.append(svg.layout.item(badge, pin=("center", "top_right"), offset=(-8, 0)))
+note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
+                     "both the display and the memory. Long-press any key to see what it does, and swipe the display "
+                     "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
+card.append(note)
+doc.save("22_calculator_note.svg")
 doc
