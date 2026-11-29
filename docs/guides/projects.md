@@ -142,7 +142,7 @@ Every preset builds out of the box. Presets are a registry, so a team can ship i
 import pathlib
 
 folder = pathlib.Path("badge-preset")
-folder.mkdir()
+folder.mkdir(exist_ok=True)
 (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                        '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
 svg.registry.project_preset.register(svg.project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
