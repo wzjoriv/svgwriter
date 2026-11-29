@@ -124,9 +124,11 @@ class Frame(Group):
         ``(top, right, bottom, left)``. Defaults to 0.
     width, height : length, optional
         Fixed outer size; None sizes the frame to its content. Defaults to None.
-    background : Element or str, optional
-        A shape sized to the frame and drawn behind the children, or a theme role name for a
-        plain rect in that role. Defaults to None.
+    background : Element, str, Color or paint, optional
+        A shape sized to the frame and drawn behind the children, or a plain rect filled with
+        a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a
+        :class:`~svgwriter.Color`) or a gradient or pattern. A string that parses as a colour
+        is a colour; any other string is a role name. Defaults to None.
     measure : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
@@ -407,9 +409,11 @@ class Frame(Group):
 
     @property
     def background(self) -> Element | None:
-        """The shape behind the children, sized to the frame; assign a shape, a role name or None.
+        """The shape behind the children, sized to the frame; assign a shape, a paint or None.
 
-        A rect or image takes the frame's size; any other shape is scaled to fill it.
+        A rect or image takes the frame's size; any other shape is scaled to fill it. A role
+        name, colour, gradient or pattern becomes a plain rect in that role or fill; a string
+        that parses as a colour (``"#eef"``, ``"tomato"``) is a colour, any other a role name.
 
         Examples
         --------
@@ -418,17 +422,19 @@ class Frame(Group):
         >>> card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")
         >>> card.background.bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
+        >>> card.background = "#eef"
+        >>> str(card.background.fill)
+        '#eeeeff'
         """
         child = self._background_child
         return child if child is not None and child.parent is self else None
 
     @background.setter
-    def background(self, value: Element | str | None) -> None:
+    def background(self, value: Element | str | Any | None) -> None:
         old = self.background
         if old is not None:
             self.remove(old)
-        if isinstance(value, str):
-            value = Rect(0, 0, 1, 1).as_role(value)
+        value = _background_shape(value)
         self._background_child = value
         if value is not None:
             self.insert(0, value)
@@ -576,3 +582,18 @@ class Frame(Group):
                                          for child in self.slots]
         return duplicate
     """Same as :meth:`clone`."""
+
+
+def _background_shape(value: object) -> Element | None:
+    """The background child for *value*: a shape as is, a role name or paint as a filled rect."""
+    from ..color.color import parse_color
+    from ..elements import Gradient, Pattern
+
+    if value is None or (isinstance(value, Element) and not isinstance(value, (Gradient, Pattern))):
+        return value  # type: ignore[return-value]
+    if isinstance(value, str):
+        try:
+            parse_color(value)
+        except ValueError:
+            return Rect(0, 0, 1, 1).as_role(value)
+    return Rect(0, 0, 1, 1, fill=value)  # type: ignore[arg-type]
