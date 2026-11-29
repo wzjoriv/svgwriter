@@ -8,7 +8,7 @@ import pytest
 
 import svgwriter as svg
 
-SAMPLE = Path(__file__).parent / "data" / "sample.excalidraw"
+SAMPLE = Path(__file__).parent.parent / "data" / "sample.excalidraw"
 
 
 def scene() -> svg.Document:
