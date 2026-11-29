@@ -342,7 +342,7 @@ or pixels; impossible conversions raise a <code class="docutils literal notransl
 text, CSS and linked files around it on the same canvas, and uses the same painter for PDF.</p>
 <p><strong>Registries over branches.</strong> Exporters and importers, renderers for animation and composite shapes are
 registered by name, so third-party code plugs in the same way the built-ins do. Themes are registered
-the same way.</p>
+the same way, and the catalogues (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, …) are where you browse them.</p>
 <p><strong>Themes name roles, CSS applies them.</strong> Elements say what they are (<code class="docutils literal notranslate"><span class="pre">as_role(&quot;box&quot;)</span></code>), a <code class="docutils literal notranslate"><span class="pre">Theme</span></code> says
 how each role looks, and the document writes one CSS rule per role in use. The output is ordinary SVG
 that any viewer or editor can restyle by changing the sheet, and every svgwriter renderer and exporter

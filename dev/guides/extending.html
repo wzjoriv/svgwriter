@@ -435,9 +435,9 @@ the same way:</p>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry. The catalogues (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>,
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry. The catalogues (what you browse: <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>,
 <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, …) look entries up, built-in and registered alike;
-adding one always goes through <code class="docutils literal notranslate"><span class="pre">svg.registry</span></code>.</p>
+adding one always goes through its registry, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>.</p>
 <p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>

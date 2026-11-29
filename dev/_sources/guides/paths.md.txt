@@ -18,6 +18,30 @@ Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to
 `quad_to`, `smooth_quad_to`, `arc_to(rx, ry, x, y, rotation=0, large=False, clockwise=True)`, `close`.
 Each takes `relative=True` for the lowercase command. Path data text works too: `svg.path("M0 0 H10")`.
 
+## Ready-made shapes
+
+`svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
+`star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
+(sine, triangle, square), `callout` (a speech bubble), `arrow`, `cross`, `grid` (graph paper), plus the
+themed `dot`, `dashed_line` and `outline`. With `parametric=True`, `star` and `regular_polygon` stay
+editable: `svg.paths.parametric(el)` returns the `Star` behind one (`sides`, `outer`, `inner`, `rounded`, `angle`;
+assign, then `redraw()`), and `Arc` does the same for ellipses, arcs and pie slices. Add shapes of your
+own with `@svg.registry.shape`.
+
+```python
+row = svg.Document()
+row += svg.paths.star(30, 30, 24, points=5, fill="gold")
+row += svg.paths.regular_polygon(90, 30, 24, 6, fill="teal")
+row += svg.paths.gear(150, 30, 24, teeth=10, fill="slategray")
+row += svg.paths.heart(210, 30, 40, fill="crimson")
+row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="none", stroke="navy")
+row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
+row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
+row.fit(padding=6)
+star = svg.paths.star(0, 0, 10, parametric=True)
+print(svg.paths.parametric(star).sides)   # the editable parameters behind the path
+```
+
 ## Nodes as arrays
 
 `path.nodes` is every end point and control point as an `(N, 2)` array. Assigning it rewrites `d`, so

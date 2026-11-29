@@ -36,9 +36,9 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.project_preset` | `svg.project.Preset` starter folders (`svgwriter new --preset`), joining `svg.project.presets` | `svgwriter.project_preset` |
 | `svg.registry.command` | click commands for the `svgwriter` command line | `svgwriter.command` |
 
-`svg.registry.KINDS` maps each preset kind to its registry. The catalogues (`svg.themes`, `svg.formats`,
+`svg.registry.KINDS` maps each preset kind to its registry. The catalogues (what you browse: `svg.themes`, `svg.formats`,
 `svg.renderers`, `svg.project.presets`, `svg.patterns`, ...) look entries up, built-in and registered alike;
-adding one always goes through `svg.registry`.
+adding one always goes through its registry, `svg.registry.<kind>`.
 
 Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
 
