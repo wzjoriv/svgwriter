@@ -14,8 +14,7 @@ import pytest
 import tomlkit
 
 import svgwriter as svg
-
-from ..conftest import wellformed
+from tests.conftest import wellformed
 
 DEMOS = Path(__file__).resolve().parents[2] / "demos"
 NAMES = sorted(path.name for path in DEMOS.iterdir() if (path / "svgwriter.toml").is_file())

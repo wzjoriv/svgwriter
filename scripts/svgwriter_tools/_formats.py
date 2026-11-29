@@ -56,13 +56,13 @@ def _flatten(pixels: np.ndarray, size: tuple[int, int]) -> Image.Image:
 def _fixtures() -> ModuleType:
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from tests.export import formats_drawing
+    from tests.formats.export import formats_drawing
 
     return formats_drawing
 
 
 def score(reference: np.ndarray, candidate: np.ndarray) -> float:
-    """The difference score of ``tests/export/formats_drawing.py``, 0 for identical renderings."""
+    """The difference score of ``tests/formats/export/formats_drawing.py``, 0 for identical renderings."""
     return _fixtures().score(reference, candidate)
 
 
@@ -269,5 +269,5 @@ def write_report(reference: np.ndarray, results: list[Result], out: Path = FORMA
 
 
 def feature_drawing() -> Document:
-    """The audit's feature drawing, from ``tests/export/formats_drawing.py``."""
+    """The audit's feature drawing, from ``tests/formats/export/formats_drawing.py``."""
     return _fixtures().formats_drawing()

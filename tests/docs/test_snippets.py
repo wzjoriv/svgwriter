@@ -20,7 +20,7 @@ PAGES = sorted(
 def test_python_blocks_run(page: Path, tmp_path, monkeypatch) -> None:
     blocks = BLOCK.findall(page.read_text(encoding="utf-8"))
     monkeypatch.chdir(tmp_path)
-    sample = ROOT / "tests" / "export" / "data" / "sample.excalidraw"
+    sample = ROOT / "tests" / "formats" / "export" / "data" / "sample.excalidraw"
     (tmp_path / "sketch.excalidraw").write_bytes(sample.read_bytes())
     namespace: dict[str, object] = {"__name__": "__docs__"}
     with warnings.catch_warnings():
