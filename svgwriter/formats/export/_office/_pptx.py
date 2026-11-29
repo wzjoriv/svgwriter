@@ -55,6 +55,13 @@ def _emu_scale(width: float, height: float) -> float:
     return scale
 
 
+def _slide_size(width: float, height: float, scale: float) -> tuple[int, int]:
+    """Slide size in EMU: the page at *scale*, letterboxed up to PowerPoint's minimum and capped at its maximum."""
+    def side(extent: float) -> int:
+        return min(max(round(extent * scale), SLIDE_MIN_EMU), SLIDE_MAX_EMU)
+    return side(width), side(height)
+
+
 @dataclass(frozen=True)
 class _Place:
     """Maps page user units onto a slide: EMU per unit and the offset that centres the page."""
@@ -83,12 +90,13 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     width, height = max(scene.width for scene in scenes), max(scene.height for scene in scenes)
     scale = _emu_scale(width, height)
     deck = presentation_module.Presentation()
-    deck.slide_width, deck.slide_height = round(width * scale), round(height * scale)
-    _record_page_size(deck, width, height)
+    deck.slide_width, deck.slide_height = _slide_size(width, height, scale)
+    pad_x, pad_y = (deck.slide_width / scale - width) / 2, (deck.slide_height / scale - height) / 2
+    _record_page_size(deck, width, height, (pad_x * scale / EMU_PER_UNIT, pad_y * scale / EMU_PER_UNIT))
     dropped: list[str] = []
     for scene, (_, equations), animated in zip(scenes, parts, animations, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
-        place = _Place(scale, (width - scene.width) / 2, (height - scene.height) / 2)
+        place = _Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
         for item in scene.painted():
             if isinstance(item, tuple):
                 image, matrix = item
@@ -109,8 +117,8 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     return buffer.getvalue()
 
 
-def _record_page_size(deck: Any, width: float, height: float) -> None:
-    """Note the page size in an extension so reading back undoes any fit to PowerPoint's slide limits."""
+def _record_page_size(deck: Any, width: float, height: float, inset: tuple[float, float] = (0.0, 0.0)) -> None:
+    """Note the page size, and the letterbox inset in slide units, so reading back undoes any fit to PowerPoint's slide limits."""
     from pptx.oxml import parse_xml
 
     root = deck.part._element
@@ -119,7 +127,7 @@ def _record_page_size(deck: Any, width: float, height: float) -> None:
         extensions = parse_xml(f'<p:extLst xmlns:p="{P_NS}"/>')
         root.append(extensions)
     extensions.append(parse_xml(f'<p:ext xmlns:p="{P_NS}" uri="{PAGE_SIZE_URI}"><s:page xmlns:s="{PAGE_SIZE_NS}" '
-                                f'width="{width!r}" height="{height!r}"/></p:ext>'))
+                                f'width="{width!r}" height="{height!r}" inset-x="{inset[0]!r}" inset-y="{inset[1]!r}"/></p:ext>'))
 
 
 def _textbox(slide: Any, run: Any, place: _Place) -> Any:
