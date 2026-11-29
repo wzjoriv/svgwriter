@@ -82,6 +82,9 @@ def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm:
 def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm: float = MM_PER_USER_UNIT) -> str:
     """HPGL for pen plotters and cutters: one pen per distinct colour (40 units/mm, y up).
 
+    The page is recorded as the scaling points ``IP0,0,width,height``, which change nothing without an
+    ``SC`` command, so the file reads back on its page.
+
     Parameters
     ----------
     document : Document
@@ -106,13 +109,13 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
     >>> from svgwriter.formats.export._plotter._cnc import to_hpgl
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> to_hpgl(doc).splitlines()[:2]
-    ['IN;', 'SP1;PU0,106;']
+    >>> to_hpgl(doc).splitlines()[:3]
+    ['IN;', 'IP0,0,106,106;', 'SP1;PU0,106;']
     """
     scene = flatten(document)
     pens: dict[str, int] = {}
     scale = unit_mm * HPGL_UNITS_PER_MM
-    commands = ["IN;"]
+    commands = ["IN;", f"IP0,0,{round(scene.width * scale)},{round(scene.height * scale)};"]
     for color, points, _ in _paths(scene, tolerance / unit_mm):
         key = color.hex if color is not None else "#000000"
         pens.setdefault(key, len(pens) + 1)

@@ -20,6 +20,7 @@ from ._constants import (
     FONTS,
     LINE_HEIGHT,
     OPACITY_SCALE,
+    PAGE_KEY,
     ROUND_FRACTION,
     ROUND_RADIUS,
     SOURCE,
@@ -129,7 +130,8 @@ def read_excalidraw(text: str) -> Document:
 
     Elements become native SVG: rectangles, ellipses, diamonds (polygons),
     lines and arrows (paths with arrowheads), freedraw, text (one ``<text>``
-    per line) and embedded images; ``groupIds`` become nested ``<g>``.
+    per line) and embedded images; ``groupIds`` become nested ``<g>``. A scene svgwriter wrote keeps
+    its page (the top-level ``"page"`` entry); any other scene is fitted to its drawing.
 
     Parameters
     ----------
@@ -166,7 +168,10 @@ def read_excalidraw(text: str) -> Document:
     if scene.get("type") != "excalidraw":
         raise ValueError("not an Excalidraw scene (missing type: excalidraw)")
     files = scene.get("files", {})
-    doc = Document()
+    page = scene.get(PAGE_KEY)
+    sized = isinstance(page, dict) and all(isinstance(page.get(k), (int, float)) and page[k] > 0
+                                           for k in ("width", "height"))
+    doc = Document(page["width"], page["height"]) if sized else Document()
     groups: dict[str, Group] = {}
     for item in scene.get("elements", []):
         if item.get("isDeleted"):
@@ -180,7 +185,7 @@ def read_excalidraw(text: str) -> Document:
                 groups[group_id] = parent.add(Group(id=f"group-{group_id}"))
             parent = groups[group_id]
         parent.add(A(element, href=item["link"]) if item.get("link") else element)
-    return doc.fit(padding=10)
+    return doc if sized else doc.fit(padding=10)
 
 
 def _common(rng: random.Random, number: int, link: str | None) -> dict[str, Any]:
@@ -252,15 +257,18 @@ def to_excalidraw(document: Document, *, seed: int = 0) -> str:
     True
     """
     from ...._internal._flat._flatten import flatten, polylines
+    from ...._internal._losses import lost
 
     rng = random.Random(seed)
     files: dict[str, Any] = {}
     elements: list[dict[str, Any]] = []
     scene = flatten(document, handled=frozenset({"image"}), text=True)
+    shaded = 0
     for item in scene.painted():
         if isinstance(item, tuple):
             elements.append(_image(*item, rng, len(elements), files))
             continue
+        shaded += item.shading is not None
         stroke = item.stroke.hex if item.stroke is not None else TRANSPARENT
         fill = item.fill.hex if item.fill is not None else TRANSPARENT
         opacity = round(OPACITY_SCALE * (item.fill_opacity if item.fill is not None else item.stroke_opacity))
@@ -276,6 +284,8 @@ def to_excalidraw(document: Document, *, seed: int = 0) -> str:
                 "points": [[px - x0, py - y0] for px, py in points],
                 "lastCommittedPoint": None, "startArrowhead": None, "endArrowhead": None,
             })
+    lost("gradient drawn as its average colour", "gradients drawn as their average colours", shaded)
     elements += [_text(run, rng, len(elements) + index) for index, run in enumerate(scene.texts)]
     return json.dumps({"type": "excalidraw", "version": 2, "source": SOURCE, "elements": elements,
-                       "appState": {"viewBackgroundColor": "#ffffff"}, "files": files}, indent=1)
+                       "appState": {"viewBackgroundColor": "#ffffff"}, "files": files,
+                       PAGE_KEY: {"width": scene.width, "height": scene.height}}, indent=1)

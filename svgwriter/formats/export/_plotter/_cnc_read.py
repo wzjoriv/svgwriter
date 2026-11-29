@@ -215,6 +215,9 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
 def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read HPGL ``PU``/``PD``/``PA``/``PR``/``SP`` pen moves; pens use the standard colour palette.
 
+    Scaling points ``IP0,0,width,height`` (as svgwriter writes them) give the page; without them the
+    document fits the drawing.
+
     Parameters
     ----------
     text : str
@@ -238,6 +241,7 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     1
     """
     strokes: list[Stroke] = []
+    page: tuple[float, float] | None = None
     pen, down, relative = 1, False, False
     x = y = 0.0
     current: list[Point] = []
@@ -276,8 +280,10 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
         elif command == "IN":
             flush()
             x = y = 0.0
+        elif command == "IP" and len(numbers) == 4 and numbers[:2] == [0.0, 0.0] and min(numbers[2:]) > 0:
+            page = (numbers[2] / HPGL_UNITS_PER_MM, numbers[3] / HPGL_UNITS_PER_MM)
     flush()
-    return _document(strokes, unit_mm)
+    return _document(strokes, unit_mm, page)
 
 
 def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:

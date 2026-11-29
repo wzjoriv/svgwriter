@@ -52,6 +52,12 @@ class Format:
     interactive : bool, optional
         Whether written files keep hover interactions (SVG, HTML). Defaults to False: an export of a
         document with hover styles reports them dropped.
+    animated : bool, optional
+        Whether written files keep SMIL animation (SVG, HTML, PowerPoint, GIF). Defaults to False: an
+        export of an animated document reports its animations dropped.
+    links : bool, optional
+        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:
+        an export of a document with links reports them dropped.
     replace : bool, optional
         Replace a format already registered under the name, a built-in one included. Defaults to False.
 
@@ -96,18 +102,23 @@ class Format:
     multipage: ClassVar[bool] = False
     page_option: ClassVar[str | None] = None
     interactive: ClassVar[bool] = False
+    animated: ClassVar[bool] = False
+    links: ClassVar[bool] = False
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
-                          page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, replace: bool = False,
-                          **kwargs: Any) -> None:
+                          page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False,
+                          links: bool = False, replace: bool = False, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
         cls.name = name.lower()
         cls.interactive = interactive
+        cls.animated = animated
+        cls.links = links
         if "write" in cls.__dict__:
-            cls.write = reported(cls.__dict__["write"], cls.name, interactive)  # type: ignore[method-assign]
+            cls.write = reported(cls.__dict__["write"], cls.name, interactive, animated,  # type: ignore[method-assign]
+                                 links)
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary

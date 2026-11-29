@@ -72,7 +72,8 @@ def read_excalidraw(data: bytes) -> Document:
 
 
 class ExcalidrawFormat(
-    Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False
+    Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
+    links=True,
 ):
     write = staticmethod(excalidraw)
     read = staticmethod(read_excalidraw)

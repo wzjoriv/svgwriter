@@ -1,5 +1,5 @@
 """
-A pure-numpy baseline TIFF encoder: RGB, RGBA or CMYK, deflate-compressed, with an optional ICC profile.
+A pure-numpy baseline TIFF encoder and decoder: RGB, RGBA or CMYK, deflate-compressed, with an optional ICC profile.
 """
 
 from __future__ import annotations
@@ -24,9 +24,13 @@ from ._codec_constants import (
     TIFF_UNIT_INCH,
 )
 
-__all__ = ["encode_tiff"]
+__all__ = ["decode_tiff", "encode_tiff", "is_tiff"]
 
 BITS_PER_SAMPLE = 8
+_BYTE_ORDERS = {b"II*\x00": "<", b"MM\x00*": ">"}
+_FIELD_FORMATS = {1: "B", 3: "H", 4: "I", 5: "II", 7: "B"}
+_COMPRESSION_NONE, _COMPRESSION_PACKBITS, _COMPRESSION_OLD_DEFLATE = 1, 32773, 32946
+_PHOTOMETRIC_GRAY = (0, 1)
 
 
 def _value(kind: str, values: list[int] | bytes) -> bytes:
@@ -106,3 +110,99 @@ def encode_tiff(pixels: np.ndarray, space: str = "RGB", *, dpi: float, profile: 
     header = TIFF_HEADER + struct.pack("<I", first_ifd)
     ifd = struct.pack("<H", len(entries)) + b"".join(entries) + struct.pack("<I", 0)
     return header + ifd + extra + strip
+
+
+def is_tiff(data: bytes) -> bool:
+    """Whether *data* starts like a TIFF file (either byte order)."""
+    return bytes(data[:4]) in _BYTE_ORDERS
+
+
+def _fields(data: bytes, order: str) -> dict[int, tuple[int, ...]]:
+    """The entries of the first IFD by tag, each as its tuple of values."""
+    (offset,) = struct.unpack_from(order + "I", data, 4)
+    (count,) = struct.unpack_from(order + "H", data, offset)
+    fields = {}
+    for index in range(count):
+        tag, kind, number, value = struct.unpack_from(order + "HHI4s", data, offset + 2 + TIFF_ENTRY * index)
+        code = _FIELD_FORMATS.get(kind)
+        if code is None:
+            continue
+        size = struct.calcsize(order + code) * number
+        raw = value if size <= TIFF_INLINE else data[struct.unpack(order + "I", value)[0]:][:size]
+        fields[tag] = struct.unpack(order + code * number, raw[:size])
+    return fields
+
+
+def _unpack_bits(strip: bytes) -> bytes:
+    """A PackBits run-length strip expanded."""
+    out, index = bytearray(), 0
+    while index < len(strip):
+        head = strip[index] - 256 if strip[index] > 127 else strip[index]
+        index += 1
+        if head >= 0:
+            out += strip[index:index + head + 1]
+            index += head + 1
+        elif head != -128:
+            out += strip[index:index + 1] * (1 - head)
+            index += 1
+    return bytes(out)
+
+
+def decode_tiff(data: bytes) -> np.ndarray:
+    """Decode the first image of a baseline 8-bit TIFF to ``uint8`` RGB or RGBA pixels.
+
+    Parameters
+    ----------
+    data : bytes
+        A TIFF file: grey, RGB, RGBA or CMYK, chunky, 8 bits a sample, uncompressed, PackBits or deflate.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(H, W, 3)`` or, with an alpha channel, ``(H, W, 4)`` pixels; CMYK ink is converted naively.
+
+    Raises
+    ------
+    ValueError
+        If the file is not a TIFF or uses a layout or compression this decoder does not read.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter._internal._codecs._tiff import decode_tiff, encode_tiff
+    >>> pixels = np.arange(24, dtype=np.uint8).reshape(2, 3, 4)
+    >>> bool((decode_tiff(encode_tiff(pixels, dpi=96)) == pixels).all())
+    True
+    """
+    order = _BYTE_ORDERS.get(bytes(data[:4]))
+    if order is None:
+        raise ValueError("not a TIFF file")
+    fields = _fields(data, order)
+    tags = TIFF_TAGS
+    columns, rows = fields[tags["width"]][0], fields[tags["height"]][0]
+    samples = fields.get(tags["samples"], (1,))[0]
+    compression = fields.get(tags["compression"], (_COMPRESSION_NONE,))[0]
+    photometric = fields.get(tags["photometric"], (TIFF_PHOTOMETRIC["RGB"],))[0]
+    bits = set(fields.get(tags["bits"], (BITS_PER_SAMPLE,)))
+    if bits != {BITS_PER_SAMPLE} or fields.get(tags["planar"], (TIFF_PLANAR_CHUNKY,))[0] != TIFF_PLANAR_CHUNKY:
+        raise ValueError("only chunky 8-bit TIFF images can be read")
+    strips = []
+    for offset, size in zip(fields[tags["strip_offsets"]], fields[tags["strip_bytes"]], strict=True):
+        strip = bytes(data[offset:offset + size])
+        if compression in (TIFF_COMPRESSION_DEFLATE, _COMPRESSION_OLD_DEFLATE):
+            strip = zlib.decompress(strip)
+        elif compression == _COMPRESSION_PACKBITS:
+            strip = _unpack_bits(strip)
+        elif compression != _COMPRESSION_NONE:
+            raise ValueError(f"TIFF compression {compression} cannot be read")
+        strips.append(strip)
+    pixels = np.frombuffer(b"".join(strips), np.uint8)[:rows * columns * samples].reshape(rows, columns, samples)
+    if photometric == TIFF_PHOTOMETRIC["CMYK"]:
+        ink = pixels[..., :4].astype(np.float32) / 255
+        rgb = (1 - ink[..., :3]) * (1 - ink[..., 3:4])
+        return np.round(rgb * 255).astype(np.uint8)
+    if photometric in _PHOTOMETRIC_GRAY:
+        grey = pixels[..., :1] if photometric else 255 - pixels[..., :1]
+        rest = pixels[..., 1:2]
+        return np.concatenate([np.repeat(grey, 3, axis=2), rest], axis=2)
+    return np.ascontiguousarray(pixels[..., :4])
