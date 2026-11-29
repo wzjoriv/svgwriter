@@ -44,7 +44,7 @@ def test_registered_font_wins_over_installed_and_generic_names(clean_fonts):
 
 def test_taken_names_raise_unless_replaced(clean_fonts):
     svg.preset.font(_box_font("SvgwTaken"))
-    with pytest.raises(ValueError, match="already registered"):
+    with pytest.raises(ValueError, match=r"already registered; register all of a family's files in one call.*replace=True"):
         svg.preset.font(_box_font("SvgwTaken"))
     assert svg.preset.font(_box_font("SvgwTaken"), replace=True) == ["SvgwTaken"]
     with pytest.raises(TypeError, match="call"):

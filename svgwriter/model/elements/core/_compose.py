@@ -38,7 +38,7 @@ class Composable:
             items = element_list(other)
         except TypeError:
             return NotImplemented
-        if any(isinstance(item, str) for item in items):
+        if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
         return Group(*(_free(item) for item in (self, *items)))
 
@@ -51,7 +51,7 @@ class Composable:
             items = element_list(other)
         except TypeError:
             return NotImplemented
-        if any(isinstance(item, str) for item in items):
+        if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
         group = Group()
         replace_in_parent(self, group)
@@ -67,7 +67,7 @@ class Composable:
             items = element_list(other)
         except TypeError:
             return NotImplemented
-        if any(isinstance(item, str) for item in items):
+        if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
         return Group(*(_free(item) for item in (*items, self)))
 

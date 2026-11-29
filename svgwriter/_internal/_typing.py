@@ -41,6 +41,7 @@ Matrix6: TypeAlias = tuple[float, float, float, float, float, float]
 __all__ = [
     "Align",
     "AnyPath",
+    "BlendModeName",
     "ElementId",
     "FillRule",
     "LengthAdjust",
@@ -88,6 +89,10 @@ LineJoin = Literal["miter", "round", "bevel", "inherit"]
 FillRule = Literal["nonzero", "evenodd", "inherit"]
 Units = Literal["userSpaceOnUse", "objectBoundingBox"]
 SpreadMethod = Literal["pad", "reflect", "repeat"]
+BlendModeName = Literal[
+    "normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light",
+    "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity",
+]
 LengthAdjust = Literal["spacing", "spacingAndGlyphs"]
 Align = Literal[
     "none",

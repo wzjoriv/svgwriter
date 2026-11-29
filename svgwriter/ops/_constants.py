@@ -57,6 +57,7 @@ __all__ = [
     "SOURCE_ALPHA",
     "FILTER_REGION_DEFAULT",
     "ENGINE_PRIMITIVES",
+    "NATIVE_BLEND_MODES",
     "CHANNELS",
     "LINEAR_RGB",
     "COLOR_MIXING",
@@ -97,13 +98,19 @@ COVERAGE_WHITE: Final = [0.0, 0.0, 0.0, 0.0, 1.0] * 3 + [0.0, 0.0, 0.0, 1.0, 0.0
 LUMA: Final = (0.2125, 0.7154, 0.0721)
 BLEND: Final = {"normal": skia.BlendMode.kSrcOver, "multiply": skia.BlendMode.kMultiply,
                 "screen": skia.BlendMode.kScreen, "darken": skia.BlendMode.kDarken,
-                "lighten": skia.BlendMode.kLighten}
+                "lighten": skia.BlendMode.kLighten, "overlay": skia.BlendMode.kOverlay,
+                "color-dodge": skia.BlendMode.kColorDodge, "color-burn": skia.BlendMode.kColorBurn,
+                "hard-light": skia.BlendMode.kHardLight, "soft-light": skia.BlendMode.kSoftLight,
+                "difference": skia.BlendMode.kDifference, "exclusion": skia.BlendMode.kExclusion,
+                "hue": skia.BlendMode.kHue, "saturation": skia.BlendMode.kSaturation, "color": skia.BlendMode.kColor,
+                "luminosity": skia.BlendMode.kLuminosity}
 COMPOSITE: Final = {"over": skia.BlendMode.kSrcOver, "in": skia.BlendMode.kSrcIn, "out": skia.BlendMode.kSrcOut,
                     "atop": skia.BlendMode.kSrcATop, "xor": skia.BlendMode.kXor}
 MASK_CANVAS: Final = 1e6
 PICTURE_BOUNDS: Final = 1e6
 FILTER_REGION_DEFAULT: Final = (-0.1, 1.2)
 ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "feDiffuseLighting", "feSpecularLighting"})
+NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": skia.ColorChannel.kR, "G": skia.ColorChannel.kG, "B": skia.ColorChannel.kB,
                    "A": skia.ColorChannel.kA}
 LINEAR_RGB: Final = "linearRGB"
