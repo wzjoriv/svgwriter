@@ -123,7 +123,8 @@ def tikz(document: Document, *, standalone: bool = False, text: bool = True, uni
     document : Document
         The document to convert.
     standalone : bool, optional
-        Wrap the picture in a compilable ``standalone`` LaTeX document. Defaults to False.
+        Wrap the picture in a compilable ``standalone`` LaTeX document. Defaults to False, which writes
+        a ``tikzpicture`` to ``\\input`` into a paper; saving as ``.tex`` (or exporting ``"tex"``) turns it on.
     text : bool, optional
         Write text as ``\\node`` commands typeset by LaTeX; False draws the exact glyph outlines.
         Defaults to True.
@@ -329,7 +330,8 @@ class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True):
     read = staticmethod(read_pdf)
 
 
-class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False):
+class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False,
+                 extension_options={".tex": {"standalone": True}}):
     write = staticmethod(tikz)
     read = staticmethod(read_tikz)
 
