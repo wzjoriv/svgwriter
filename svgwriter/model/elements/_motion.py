@@ -15,7 +15,6 @@ from ..._internal._constants import (
     BLINK_VALUES,
     CONTAINERS,
     CREATE_DRAW_SHARE,
-    DEFAULT_DURATION,
     FOREVER,
     MOTION_HELPERS,
     SUGGESTIONS,
@@ -24,6 +23,7 @@ from ..._internal._constants import (
 from ..._internal._errors import UnknownNameError
 from ..._internal._presets import ANIMATIONS, BEHAVIORS
 from ..._internal._typing import P
+from ..theme.theme import motion_defaults
 from ._motion_events import Triggered
 from ._motion_transform import TransformPresets, timing
 from .animation import Animate, AnimateMotion, Ease, Set
@@ -285,9 +285,10 @@ class Motion(TransformPresets):
         function(self, *args, **kwargs)
         return self
 
-    def tween(self, attribute: str, start: Any, end: Any, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def tween(self, attribute: str, start: Any, end: Any, dur: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Change any attribute from *start* to *end* (numbers, lengths, colors, lists)."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         return self._add(Animate(attribute_name=attribute, from_=start, to=end,
                                  **timing(dur, begin, repeat, freeze, ease)))
 
@@ -300,23 +301,26 @@ class Motion(TransformPresets):
         """Shown until *at* seconds, then hidden at once."""
         return self._add(Set(attribute_name="visibility", to="hidden", begin=at, fill="freeze"))
 
-    def fade_in(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
+    def fade_in(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                 freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Opacity from 0 to 1."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         if begin > 0:
             self.element.set("opacity", 0)
         return self.tween("opacity", 0, 1, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
-    def fade_out(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
+    def fade_out(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                  freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Opacity from 1 to 0."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         return self.tween("opacity", 1, 0, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
-    def draw(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
+    def draw(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
              freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Draw the stroke on from its start, as if by a pen (dash offset from full length to 0)."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         from ...ops.measure import length
 
         total = length(self.element.local_outline())  # type: ignore[attr-defined]
@@ -324,7 +328,7 @@ class Motion(TransformPresets):
         return self.tween("stroke-dashoffset", f"{total:.4g}", 0, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
-    def create(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, freeze: bool = True,
+    def create(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Draw the outline on, then fade the fill in; a group creates every child at once.
 
@@ -332,23 +336,26 @@ class Motion(TransformPresets):
         starts drawing together, at the same pen speed. *ease* shapes the
         drawing and the fade each.
         """
+        dur, ease = motion_defaults(self.element, dur, ease)
         for part in _parts(self.element):
             _create(part, _longest_contour(part), _ink(part), dur, begin, freeze, ease=ease)
         return self
 
-    def uncreate(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, freeze: bool = True,
+    def uncreate(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """The reverse of :meth:`create`: fade the fill out, then draw the outline off."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         for part in _parts(self.element):
             _create(part, _longest_contour(part), _ink(part), dur, begin, freeze, reverse=True, ease=ease)
         return self
 
-    def write(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, freeze: bool = True,
+    def write(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
               ease: EaseLike | None = None) -> Motion:
         """Create a ``<text>`` character by character (a group child by child), each starting before the last ends.
 
         *ease* spaces the starts along the curve and shapes each character's drawing.
         """
+        dur, ease = motion_defaults(self.element, dur, ease)
         from .text import TSpan
 
         element = self.element
@@ -372,9 +379,10 @@ class Motion(TransformPresets):
             _create(piece, length, paint, run, start, freeze, ease=ease)
         return self
 
-    def wipe(self, side: str = "left", dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def wipe(self, side: str = "left", dur: float | None = None, *, begin: float = 0.0,
              repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Reveal the element from one side (``left``, ``right``, ``top``, ``bottom``) with a growing clip."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         from .shapes import Rect
 
         box = self.element.local_bbox()  # type: ignore[attr-defined]
@@ -393,9 +401,10 @@ class Motion(TransformPresets):
         self.element.clip(window)  # type: ignore[attr-defined]
         return self
 
-    def typewriter(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def typewriter(self, dur: float | None = None, *, begin: float = 0.0,
                    ease: EaseLike | None = None) -> Motion:
         """Show a ``<text>`` one character at a time over *dur* seconds (*ease* spaces the characters)."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         from .text import TSpan
 
         text = self.element.text_content
@@ -410,31 +419,34 @@ class Motion(TransformPresets):
             self.element.append(span)
         return self
 
-    def follow(self, path: Element | PathData | str, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def follow(self, path: Element | PathData | str, dur: float | None = None, *, begin: float = 0.0,
                repeat: float | str | None = None, rotate: bool = True, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Travel along *path* (an element or path data), turning with it when *rotate*."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         data = path.outline() if hasattr(path, "outline") else path
         return self._add(AnimateMotion(path=str(data), rotate="auto" if rotate else None,
                                        **timing(dur, begin, repeat, freeze, ease)))
 
-    def blink(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def blink(self, dur: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = FOREVER, ease: EaseLike | None = None) -> Motion:
         """Switch fully off and on again, by default forever."""
+        dur = motion_defaults(self.element, dur, None)[0]
         return self._add(Animate(attribute_name="opacity", values=BLINK_VALUES, calc_mode="discrete",
                                  **timing(dur, begin, repeat, False, ease)))
 
-    def color_cycle(self, colors: list[Any], dur: float = DEFAULT_DURATION, *, attribute: str = "fill",
+    def color_cycle(self, colors: list[Any], dur: float | None = None, *, attribute: str = "fill",
                     begin: float = 0.0, repeat: float | str | None = FOREVER,
                     ease: EaseLike | None = None) -> Motion:
         """Blend through *colors* (and back to the first), by default forever."""
+        dur, ease = motion_defaults(self.element, dur, ease)
         from ..color.color import as_color
 
         values = ";".join(as_color(c).hex for c in [*colors, colors[0]])
         return self._add(Animate(attribute_name=attribute, values=values,
                                  **timing(dur, begin, repeat, False, ease)))
 
-    def morph(self, target: Element, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def morph(self, target: Element, dur: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Turn this ``<path>``'s outline into *target*'s, matching their segments first.
 
@@ -447,7 +459,7 @@ class Motion(TransformPresets):
         target : Element
             Any shape with an outline (``<rect>``, ``<circle>``, ``<path>``...).
         dur : float, optional
-            Seconds the morph takes. Defaults to 1.0.
+            Seconds the morph takes. Defaults to None, the theme's motion duration (1 s unless set).
         begin : float, optional
             Seconds before it starts. Defaults to 0.0.
         repeat : float or str, optional
@@ -455,7 +467,7 @@ class Motion(TransformPresets):
         freeze : bool, optional
             Keep the target shape after the end. Defaults to True.
         ease : str or callable, optional
-            Easing name or curve. Defaults to None (linear).
+            Easing name or curve. Defaults to None, the theme's motion easing (linear unless set).
 
         Returns
         -------
@@ -484,6 +496,7 @@ class Motion(TransformPresets):
         ...
         TypeError: morph animates a <path>'s d; convert first with element.to_path()
         """
+        dur, ease = motion_defaults(self.element, dur, ease)
         from ...ops.interpolate import interpolate
 
         if self.element.tag != "path":
@@ -494,8 +507,15 @@ class Motion(TransformPresets):
         return self._add(Animate(attribute_name="d", from_=str(start), to=str(end),
                                  **timing(dur, begin, repeat, freeze, ease)))
 
-    def stagger(self, preset: str, step: float = 0.2, **options: Any) -> Motion:
-        """Apply *preset* (a method name) to each child element, each starting *step* seconds after the last."""
+    def stagger(self, preset: str, step: float | None = None, **options: Any) -> Motion:
+        """Apply *preset* (a method name) to each child element, each starting *step* seconds after the last.
+
+        *step* defaults to the theme's motion ``stagger`` (0.2 s unless set).
+        """
+        if step is None:
+            from ..theme.theme import motion_of
+
+            step = motion_of(self.element)["stagger"]
         begin = float(options.pop("begin", 0.0))
         for index, child in enumerate(list(self.element)):
             getattr(Motion(child), preset)(begin=begin + index * step, **options)

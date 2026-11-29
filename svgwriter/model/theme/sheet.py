@@ -14,7 +14,7 @@ from ._constants import ROLE_CLASS_PREFIX, SHEET_THEME_NAME, STYLE_ID
 from ._expression import is_expression
 from ._resolve import resolve_role
 from ._validate import suggest
-from .theme import Theme, themes
+from .theme import Theme, role_state, themes
 
 if TYPE_CHECKING:
     from ..attributes.rules import Rule
@@ -52,7 +52,7 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
     >>> used_roles(svg.themes.get("light"), g)
     ['box', 'dot']
     """
-    by_class = {Theme.class_name(role): role for role in theme.roles}
+    by_class = {Theme.class_name(role): role for role in theme.roles if role_state(role) is None}
     found: set[str] = set()
     for element in root.iter():
         for name in str(element.attributes.get("class", "")).split():
@@ -61,7 +61,7 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
             if name not in by_class:
                 raise ThemeError(unknown_role_message(theme, element, name))
             found.add(by_class[name])
-    return [role for role in theme.roles if role in found]
+    return [role for role in theme.roles if role in found or (role_state(role) or ("",))[0] in found]
 
 
 def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> dict[str, str]:
@@ -96,8 +96,10 @@ def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
     """Hold the theme sheet in *root* for the duration of the block.
 
     The sheet is a ``<style id="svgwriter-theme">`` with rules for the roles in use. An existing one
-    (from a parsed file) has its text replaced; otherwise one is inserted at the top. The tree is
-    restored on exit. Nothing is written when no role is used and no sheet exists.
+    (from a parsed file) has its text replaced; otherwise one is inserted at the top. Presets built from
+    another theme's colors are rebuilt with *theme*'s, role gradients and patterns join ``<defs>`` and
+    role effects style their elements. The tree is restored on exit. Nothing is written when no role is
+    used, no sheet exists and nothing follows the theme.
 
     Parameters
     ----------
@@ -121,19 +123,24 @@ def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
     >>> len(root)
     1
     """
+    from ._output import theme_output
+
     roles = used_roles(theme, root)
     existing = root.get_element_by_id(STYLE_ID)
-    if not roles and existing is None:
-        yield
-        return
-    with _role_attributes(theme, roles, root), _sheet(theme, roles, root, existing):
-        yield
+    with theme_output(theme, roles, root) as changed:
+        if changed:
+            roles = used_roles(theme, root)  # effects and paints bring roles of their own (filter.shadow)
+        if not roles and existing is None:
+            yield
+            return
+        with _role_attributes(theme, roles, root), _sheet(theme, roles, root, existing):
+            yield
 
 
 @contextmanager
 def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator[None, None, None]:
     """Set role geometry (``rx``, ``ry``, ``r``) on elements that carry the role and lack it, for the block."""
-    by_class = {Theme.class_name(role): theme.attributes(role) for role in roles}
+    by_class = {Theme.class_name(role): theme.attributes(role) for role in roles if role_state(role) is None}
     by_class = {name: values for name, values in by_class.items() if values}
     added: list[tuple[Element, str]] = []
     if by_class:
@@ -215,7 +222,8 @@ def sheet_theme(root: Element) -> Theme | None:
         if theme.css(roles).css() == css:
             return theme
     prefix = "." + ROLE_CLASS_PREFIX
-    roles = {rule.selector.removeprefix(prefix).replace("-", "."): {key: value for key, value, _ in rule.declarations}
+    roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):
+             {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
     return Theme.current().replace(name=SHEET_THEME_NAME, roles=roles)
 

@@ -18,17 +18,19 @@ from ._constants import (
     ARRAY_CHANNELS,
     ARRAY_INTEGER_MAX,
     DEFAULT_THEME,
+    EFFECT_KEY,
     FILE_FONT_KEYS,
     FILE_KEYS,
     FONT_TABLES,
     MAX_MAGNITUDE,
+    PAINT_SPEC_PROPERTIES,
 )
 from ._validate import suggest
 
 if TYPE_CHECKING:
     from .theme import Theme
 
-__all__ = ["parse_document", "read_roles", "read_value", "theme_from_toml"]
+__all__ = ["parse_document", "read_property", "read_roles", "read_value", "theme_from_toml"]
 
 
 def parse_document(text: str) -> tomlkit.TOMLDocument:
@@ -72,6 +74,18 @@ def read_value(where: str, value: object) -> str | float | Color:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return _number(where, value)
     raise ThemeError(f"{where}: unsupported value {value!r}; use text, a number or a color array")
+
+
+def _option(where: str, value: object) -> object:
+    """One option of an effect or paint table: like a value, or true/false."""
+    return value if isinstance(value, bool) else read_value(where, value)
+
+
+def read_property(where: str, key: str, value: object) -> object:
+    """One role property from a file: a value, or for ``effect``, ``fill`` and ``stroke`` an inline table."""
+    if isinstance(value, Mapping) and (key == EFFECT_KEY or key in PAINT_SPEC_PROPERTIES):
+        return {name: _option(f"{where}.{name}", item) for name, item in value.items()}
+    return read_value(where, value)
 
 
 def _text(where: str, value: object) -> str:
@@ -121,10 +135,10 @@ def read_roles(table: Mapping[str, Any], prefix: str = "") -> dict[str, dict[str
     roles: dict[str, dict[str, object]] = {}
     properties: dict[str, object] = {}
     for key, value in table.items():
-        if isinstance(value, Mapping):
+        if isinstance(value, Mapping) and key != EFFECT_KEY and key not in PAINT_SPEC_PROPERTIES:
             roles.update(read_roles(value, f"{prefix}{key}."))
         else:
-            properties[key] = read_value(f"roles.{prefix}{key}", value)
+            properties[key] = read_property(f"roles.{prefix}{key}", key, value)
     if properties:
         if not prefix:
             raise ThemeError(f"roles: properties {sorted(properties)} need a role table such as [roles.box]")
@@ -146,7 +160,8 @@ def theme_from_toml(text: str, folder: Path | None = None) -> Theme:
     except KeyError:
         raise ThemeError(f"extends: unknown theme {base_name!r}{suggest(base_name, themes.list())}") from None
     palette = {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()}
+    motion = {k: _option(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()}
     theme = base.replace(name=_text("name", data.get("name", base.name)), palette=palette,
                          fonts=_fonts(_table("fonts", data.get("fonts", {})), folder),
-                         roles=read_roles(_table("roles", data.get("roles", {}))))
+                         roles=read_roles(_table("roles", data.get("roles", {}))), motion=motion)
     return theme._from_file(base_name, text)

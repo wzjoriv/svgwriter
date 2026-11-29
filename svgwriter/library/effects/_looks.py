@@ -2,7 +2,7 @@
 Looks that combine several things at once: glass, embossed, sticker, retro_print and spotlight.
 
 Each sets the element's paint (a gradient or a pattern) and stroke, a filter built from the filter presets,
-and a small SMIL loop, sized to the element; colors default to the current theme's roles.
+and a small SMIL loop, sized to the element; colors default to the theme's roles, those of the document that writes the element.
 """
 
 from __future__ import annotations
