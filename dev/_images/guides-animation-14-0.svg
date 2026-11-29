@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style id="se77997-svgwriter-hover" type="text/css">#se77997-rect1:hover { fill:darkcyan !important;stroke:white !important;stroke-width:2 !important } #se77997-rect2:hover { opacity:0.9 !important }</style>
-  <rect id="se77997-rect1" x="10" y="10" width="40" height="40" rx="6" fill="teal">
-    <animateTransform attributeName="transform" values="30 30;30 30" additive="sum" begin="se77997-rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
-    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="se77997-rect1.click" dur="0.3s" repeatCount="1" type="scale"/>
-    <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="se77997-rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
-  </rect>
-  <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" from="0" to="1" begin="se77997-rect1.mouseover" dur="0.4s" fill="freeze"/>
-  </circle>
-  <rect id="se77997-rect2" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
-    <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="se77997-rect2.click" dur="0.15s" fill="freeze" type="translate"/>
-  </rect>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="80" viewBox="0 0 260 80" version="1.1">
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="1" transform="translate(20 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="2" transform="translate(48 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="4" transform="translate(76 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="5" transform="translate(104 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="6" transform="translate(132 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="8" transform="translate(160 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="9" transform="translate(188 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="11" transform="translate(216 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="12" transform="translate(244 10)"/>
 </svg>

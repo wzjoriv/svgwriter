@@ -417,6 +417,50 @@ add a <code class="docutils literal notranslate"><span class="pre">clone()</span
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.from_object">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.document.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.from_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.from_object" title="Link to this definition">¶</a></dt>
+<dd><p>A new document holding a Python object, read by the first converter in <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code> that takes it.</p>
+<p>Built in: matplotlib figures, networkx, igraph and rustworkx graphs, objects with <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>
+(or only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> / <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code>), PIL images, numpy pixel arrays, <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> and
+<code class="docutils literal notranslate"><span class="pre">skia.Path</span></code>; elements, documents (copied) and objects with <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> work too. Objects
+that bring their own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> (figures, <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>, pictures) keep its size; the others are
+fitted to their content. <a class="reference internal" href="#svgwriter.Document.add" title="svgwriter.Document.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add()</span></code></a> takes the same objects into an existing document.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – What to read.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Document</em> – A new document.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If no converter reads <em>item</em>.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.to" title="svgwriter.Document.to"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code></a></dt><dd><p>The other direction: a Python object from a document.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Document.from_string" title="svgwriter.Document.from_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_string</span></code></a></dt><dd><p>Parse text in a file format.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span>
+<span class="go">(3.0, 2.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span>
+<span class="go">ViewBox(min_x=0.0, min_y=0.0, width=10.0, height=10.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-2-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.from_string">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'svg'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="io.html#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><span class="pre">Strictness</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.from_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.from_string" title="Link to this definition">¶</a></dt>
 <dd><p>Parse text in any registered format into a document: SVG by default, or Mermaid, DOT, TikZ, …</p>
@@ -530,7 +574,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-4-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-5-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -553,14 +597,16 @@ Objects panel) matches is returned.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.add">
-<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsSVG</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="headerlink" href="#svgwriter.Document.add" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="headerlink" href="#svgwriter.Document.add" title="Link to this definition">¶</a></dt>
 <dd><p>Add <em>element</em> at the insertion point and return it.</p>
-<p>Objects from other libraries that implement <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (plots,
-diagrams, formulas) are parsed and added as a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding their
-<code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so they can be moved and scaled like any group.</p>
+<p>Python objects go through <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code>: matplotlib figures and objects with
+<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (plots, diagrams, formulas) are parsed and added as a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding their
+<code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so they can be moved and scaled like any group; graphs are drawn; PIL images, numpy
+arrays and <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> objects become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing. A converter of your own adds more.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="attributes.html#svgwriter.model.attributes.SupportsSVG" title="svgwriter.model.attributes.SupportsSVG"><em>SupportsSVG</em></a>) – The element, or an object providing <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>.</p>
+<dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – The element, or an object a converter reads.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Element</em> – The added element; a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> when a foreign object was converted.</p>
@@ -585,7 +631,7 @@ diagrams, formulas) are parsed and added as a <code class="docutils literal notr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-5-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -624,7 +670,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -670,7 +716,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -689,7 +735,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -726,7 +772,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -743,7 +789,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -774,7 +820,44 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.draw_on">
+<span class="sig-name descname"><span class="pre">draw_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.draw_on" title="Link to this definition">¶</a></dt>
+<dd><p>Draw onto an existing <code class="docutils literal notranslate"><span class="pre">skia.Canvas</span></code> (a raster surface, a PDF page, a picture recorder, …).</p>
+<p>The document is drawn at its size in user units from the canvas’s current origin, with the canvas’s
+current matrix and clip, so <code class="docutils literal notranslate"><span class="pre">canvas.translate</span></code> or <code class="docutils literal notranslate"><span class="pre">canvas.scale</span></code> beforehand places it. Images,
+text and filters draw as in <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<em>skia.Canvas</em>) – Where to draw.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.to" title="svgwriter.Document.to"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code> records a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> instead.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">surface</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Surface</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">canvas</span> <span class="o">=</span> <span class="n">surface</span><span class="o">.</span><span class="n">getCanvas</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">canvas</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">surface</span><span class="o">.</span><span class="n">makeImageSnapshot</span><span class="p">()</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="n">colorType</span><span class="o">=</span><span class="n">skia</span><span class="o">.</span><span class="n">kRGBA_8888_ColorType</span><span class="p">)[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0, 0, 255, 255]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -813,7 +896,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -864,7 +947,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -896,7 +979,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-18-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -928,7 +1011,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-19-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -963,7 +1046,7 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -980,7 +1063,7 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1018,7 +1101,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1036,7 +1119,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1069,7 +1152,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1186,7 +1269,7 @@ uses the document size times <cite>scale</cite>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1263,7 +1346,7 @@ Defaults to None, which raises; there is no default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-29-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1299,7 +1382,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1369,7 +1452,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1396,7 +1479,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1427,7 +1510,58 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.to">
+<span class="sig-name descname"><span class="pre">to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#svgwriter.Document.to" title="Link to this definition">¶</a></dt>
+<dd><p>Convert into a Python object with the converter <em>name</em> from <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code>.</p>
+<p>Built in: <code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code> (a float32 RGBA array; <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a> options), <code class="docutils literal notranslate"><span class="pre">&quot;pil&quot;</span></code> (a <code class="docutils literal notranslate"><span class="pre">PIL.Image</span></code>
+in RGBA; <a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rasterize()</span></code></a> options; needs pillow), <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code> (a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the
+document’s size, to replay onto any skia canvas) and <code class="docutils literal notranslate"><span class="pre">&quot;matplotlib&quot;</span></code> (draws onto <code class="docutils literal notranslate"><span class="pre">ax=</span></code> as
+editable <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists and returns them; <code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis up).
+Files and bytes are formats instead: <a class="reference internal" href="#svgwriter.Document.export" title="svgwriter.Document.export"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export()</span></code></a> and <a class="reference internal" href="#svgwriter.Document.save" title="svgwriter.Document.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A converter that makes objects (<code class="docutils literal notranslate"><span class="pre">svg.registry.converter.writers()</span></code>).</p></li>
+<li><p><strong>**options</strong> – The converter’s options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>object</em> – What the converter makes.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no converter has that name; the message suggests the closest names.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the converter only reads objects, or an option is unknown.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If the converter needs a library that is not installed (pillow, matplotlib).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.draw_on" title="svgwriter.Document.draw_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw_on</span></code></a></dt><dd><p>Draw onto an existing skia canvas.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Document.from_object" title="svgwriter.Document.from_object"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_object</span></code></a></dt><dd><p>The other direction: a document from a Python object.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"numpy"</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[1.0, 0.0, 0.0, 1.0]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"skia"</span><span class="p">)</span><span class="o">.</span><span class="n">cullRect</span><span class="p">()</span>
+<span class="go">Rect(0, 0, 4, 2)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1459,7 +1593,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1496,7 +1630,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1745,6 +1879,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document"><code class="docutils literal notranslate"><span class="pre">Document</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.Document.root"><code class="docutils literal notranslate"><span class="pre">Document.root</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.theme"><code class="docutils literal notranslate"><span class="pre">Document.theme</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.from_object"><code class="docutils literal notranslate"><span class="pre">Document.from_object()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.from_string"><code class="docutils literal notranslate"><span class="pre">Document.from_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.writing"><code class="docutils literal notranslate"><span class="pre">Document.writing()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.__getitem__"><code class="docutils literal notranslate"><span class="pre">Document.__getitem__()</span></code></a></li>
@@ -1759,6 +1894,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document.define"><code class="docutils literal notranslate"><span class="pre">Document.define()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.defs"><code class="docutils literal notranslate"><span class="pre">Document.defs</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.describe"><code class="docutils literal notranslate"><span class="pre">Document.describe()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.draw_on"><code class="docutils literal notranslate"><span class="pre">Document.draw_on()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.embed_fonts"><code class="docutils literal notranslate"><span class="pre">Document.embed_fonts()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.export"><code class="docutils literal notranslate"><span class="pre">Document.export()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.export_hints"><code class="docutils literal notranslate"><span class="pre">Document.export_hints</span></code></a></li>
@@ -1779,6 +1915,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document.sort"><code class="docutils literal notranslate"><span class="pre">Document.sort()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.style"><code class="docutils literal notranslate"><span class="pre">Document.style()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.title"><code class="docutils literal notranslate"><span class="pre">Document.title()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.to"><code class="docutils literal notranslate"><span class="pre">Document.to()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_string"><code class="docutils literal notranslate"><span class="pre">Document.to_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.used_faces"><code class="docutils literal notranslate"><span class="pre">Document.used_faces()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.wireframe"><code class="docutils literal notranslate"><span class="pre">Document.wireframe()</span></code></a></li>

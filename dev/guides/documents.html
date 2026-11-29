@@ -445,11 +445,66 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit()</s
 <img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
 </figure>
 </section>
-<section id="other-libraries">
-<h2>Other libraries<a class="headerlink" href="#other-libraries" title="Link to this heading">¶</a></h2>
-<p>Anything with <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (diagrams, formulas) or a matplotlib-style <code class="docutils literal notranslate"><span class="pre">savefig</span></code> can be added; it becomes
-a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so it can be moved and scaled. Objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code>
-(the IPython display protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>:</p>
+<section id="python-objects">
+<h2>Python objects<a class="headerlink" href="#python-objects" title="Link to this heading">¶</a></h2>
+<p>Files and bytes are formats (<code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>); live Python objects go
+through converters, in both directions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code> take objects from other libraries. Anything with
+<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (diagrams, formulas) or a matplotlib-style <code class="docutils literal notranslate"><span class="pre">savefig</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so
+it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="#graphs">Graphs</a>); PIL
+images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
+protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing.
+<code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">pixels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>               <span class="c1"># a red strip</span>
+<span class="n">strip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">pixels</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>        <span class="c1"># 40.0 20.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(name,</span> <span class="pre">**options)</span></code> goes the other way:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Gives</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;numpy&quot;,</span> <span class="pre">scale=2)</span></code></p></td>
+<td><p>a float32 RGBA array (the options of <code class="docutils literal notranslate"><span class="pre">doc.rasterize</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;pil&quot;)</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">PIL.Image</span></code> in RGBA (needs pillow)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the document’s size, to replay onto any skia canvas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;,</span> <span class="pre">ax=ax)</span></code></p></td>
+<td><p>draws onto matplotlib axes as editable <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists and returns them</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">doc.draw_on(canvas)</span></code> draws straight onto a <code class="docutils literal notranslate"><span class="pre">skia.Canvas</span></code> you already have (a raster surface, a PDF page,
+a picture recorder), at the canvas’s current matrix:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
+
+<span class="n">surface</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Surface</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">canvas</span> <span class="o">=</span> <span class="n">surface</span><span class="o">.</span><span class="n">getCanvas</span><span class="p">()</span>
+<span class="n">canvas</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">strip</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span>
+<span class="n">picture</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"skia"</span><span class="p">)</span>                        <span class="c1"># the same drawing, recorded</span>
+</pre></div>
+</div>
+<p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
+<a class="reference internal" href="extending.html"><span class="std std-doc">Extending</span></a>). For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to(&quot;pil&quot;)</span></code> makes a picture
+of just that element.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> protocol in practice:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Badge</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_repr_svg_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"&gt;&lt;circle cx="10" cy="10" r="9" fill="tomato"/&gt;&lt;/svg&gt;'</span>
@@ -458,7 +513,7 @@ a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
 </figure>
 <p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>).</p>
 </section>
@@ -482,7 +537,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
 </figure>
 <p>A layer is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every
 exporter treat it as a plain group.</p>
@@ -497,7 +552,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
 </figure>
 </section>
 <section id="parsing-and-writing">
@@ -508,7 +563,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -523,8 +578,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-10-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -550,7 +605,7 @@ can describe its own picture this way:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">add</span></code> also takes objects from other libraries: matplotlib figures (<code class="docutils literal notranslate"><span class="pre">savefig</span></code>), ziaplot plots, anything with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (parsed into elements), anything with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>),
@@ -558,9 +613,10 @@ and numpy pixel arrays.</p>
 </section>
 <section id="back-into-matplotlib">
 <h2>Back into matplotlib<a class="headerlink" href="#back-into-matplotlib" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter.ops.to_matplotlib(element_or_document,</span> <span class="pre">ax)</span></code> draws onto matplotlib axes as <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code>
-artists with their curves, colors, opacity and stroke widths, so svgwriter shapes can annotate plots
-and stay editable there. With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction, figures and drawings move both ways.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;,</span> <span class="pre">ax=ax)</span></code> draws onto matplotlib axes as <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists with their curves,
+colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
+(<code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis pointing up). With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction, figures
+and drawings move both ways.</p>
 </section>
 <section id="graphs">
 <h2>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">¶</a></h2>
@@ -601,8 +657,8 @@ box, dashed, which helps when something lands in the wrong place. The original i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-13-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -670,7 +726,7 @@ box, dashed, which helps when something lands in the wrong place. The original i
 <li><a class="reference internal" href="#definitions">Definitions</a></li>
 <li><a class="reference internal" href="#sharing-between-documents">Sharing between documents</a></li>
 <li><a class="reference internal" href="#auto-size">Auto-size</a></li>
-<li><a class="reference internal" href="#other-libraries">Other libraries</a></li>
+<li><a class="reference internal" href="#python-objects">Python objects</a></li>
 <li><a class="reference internal" href="#layers">Layers</a></li>
 <li><a class="reference internal" href="#attributes">Attributes</a></li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>

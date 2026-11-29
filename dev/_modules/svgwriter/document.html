@@ -458,6 +458,53 @@
                 <span class="n">message</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"; did you mean </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">))</span><span class="si">}</span><span class="s2">?"</span>
         <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
 
+<div class="viewcode-block" id="Document.from_object">
+<a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_object">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_object</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A new document holding a Python object, read by the first converter in ``svg.registry.converter`` that takes it.</span>
+
+<span class="sd">        Built in: matplotlib figures, networkx, igraph and rustworkx graphs, objects with ``_repr_svg_``</span>
+<span class="sd">        (or only ``_repr_png_`` / ``_repr_jpeg_``), PIL images, numpy pixel arrays, ``skia.Picture`` and</span>
+<span class="sd">        ``skia.Path``; elements, documents (copied) and objects with ``__svgwriter__`` work too. Objects</span>
+<span class="sd">        that bring their own ``&lt;svg&gt;`` (figures, ``_repr_svg_``, pictures) keep its size; the others are</span>
+<span class="sd">        fitted to their content. :meth:`add` takes the same objects into an existing document.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        item : object</span>
+<span class="sd">            What to read.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Document</span>
+<span class="sd">            A new document.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If no converter reads *item*.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        to : The other direction: a Python object from a document.</span>
+<span class="sd">        from_string : Parse text in a file format.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document.from_object(np.zeros((2, 3, 4)))</span>
+<span class="sd">        &gt;&gt;&gt; doc.root.width, doc.root.height</span>
+<span class="sd">        (3.0, 2.0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.Document.from_object(svg.circle(5, 5, 5)).root.view_box</span>
+<span class="sd">        ViewBox(min_x=0.0, min_y=0.0, width=10.0, height=10.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._document.ingest</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_object</span>
+
+        <span class="k">return</span> <span class="n">from_object</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span></div>
+
+
 <div class="viewcode-block" id="Document.from_string">
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
