@@ -44,13 +44,15 @@ __all__ = [
     "LMS_TO_XYZ",
     "LUMA_WEIGHTS",
     "MIN_POSTERIZE_STEPS",
-    "MIX_SPACES",
     "NAMED_TABLE",
     "OKLAB_TO_LMS",
     "P3_TO_XYZ",
     "PERCENT_MAX",
     "PERCENT_REFERENCE",
     "POLAR_SPACES",
+    "HUE_CHANNEL",
+    "HUE_METHODS",
+    "COLOR_SPACE_NAMES",
     "REC2020_ALPHA",
     "REC2020_BETA",
     "REC2020_GAMMA",
@@ -136,11 +138,17 @@ COLOR_SPACES: Final = frozenset({"srgb", "srgb-linear", "display-p3", "a98-rgb",
                                  "xyz-d50"})
 CSS_SPACE_NAMES: Final = {"xyz": "xyz-d65"}
 """``color()`` spaces CSS names differently from the colour space they mean."""
-MIX_SPACES: Final = {"srgb": "srgb", "linear": "srgb-linear", "display-p3": "display-p3", "lab": "lab",
-                     "lch": "lch", "oklab": "oklab", "oklch": "oklch", "xyz": "xyz-d65"}
-"""Each mixing space name and the colour space it interpolates in."""
+COLOR_SPACE_NAMES: Final = {"srgb": "srgb", "srgb-linear": "srgb-linear", "display-p3": "display-p3",
+                            "a98-rgb": "a98-rgb", "rec2020": "rec2020", "lab": "lab", "oklab": "oklab",
+                            "xyz": "xyz-d65", "xyz-d65": "xyz-d65", "xyz-d50": "xyz-d50", "hsl": "hsl", "hwb": "hwb",
+                            "lch": "lch", "oklch": "oklch"}
+"""Each CSS ``color-mix()`` space name and the colour space it means."""
 POLAR_SPACES: Final = frozenset({"lch", "oklch"})
-"""Spaces whose third channel is a hue in degrees."""
+"""The lab-like spaces whose third channel is a hue in degrees."""
+HUE_CHANNEL: Final = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}
+"""The hue's channel index in each polar space, the spaces where a hue interpolation method applies."""
+HUE_METHODS: Final = frozenset({"shorter", "longer", "increasing", "decreasing"})
+"""The CSS Color 4 hue interpolation methods."""
 CSS_FUNCTIONS: Final = frozenset({"lab", "lch", "oklab", "oklch"})
 """Spaces written by ``to_css`` as their own function rather than ``color(...)``."""
 CONVERT_CACHE: Final = 4096

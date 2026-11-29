@@ -16,14 +16,14 @@ from ...._internal._enums import Keyword
 from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
 from ...attributes.descriptors import Attr, LengthAttr
 from ...attributes.style import Style
-from ...color.paint import PaintValue, parse_paint
+from ...color.paint import parse_paint
 from ..core import Element
 from ._convert import Convertible
 from ._styling import PresentationMethods, StyleMethods
 from ._transformable import Transformable
 
 if TYPE_CHECKING:
-    from ....types import Child, LengthLike, StyleLike
+    from ....types import Child, LengthLike, PaintLike, StyleLike
 
 __all__ = [
     "ConditionalAttributes",
@@ -220,18 +220,18 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
     ('red', 2.0)
     """
 
-    fill = Attr[PaintValue](convert=parse_paint)
-    stroke = Attr[PaintValue](convert=parse_paint)
+    fill = Attr["PaintLike"](convert=parse_paint)
+    stroke = Attr["PaintLike"](convert=parse_paint)
     stroke_width = LengthAttr()
     opacity = Attr[float](convert=float)
 
     def __init__(
         self,
         *args: Child,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,

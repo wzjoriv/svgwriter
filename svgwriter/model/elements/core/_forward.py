@@ -13,9 +13,8 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
-    from ....types import LengthLike, Pivot, StyleLike, TransformLike
+    from ....types import LengthLike, PaintLike, Pivot, StyleLike, TransformLike
     from ...color.color import Color
-    from ...color.paint import PaintValue
     from .._behavior import XmlSpace
     from ..text import TextDecoration
     from . import Element
@@ -43,10 +42,10 @@ def forward_common(
     xlink_arcrole: str | None = None,
     class_: str | Sequence[str] | None = None,
     style: StyleLike | None = None,
-    fill: PaintValue = None,
+    fill: PaintLike = None,
     fill_opacity: Opacity | None = None,
     fill_rule: FillRule | None = None,
-    stroke: PaintValue = None,
+    stroke: PaintLike = None,
     stroke_width: LengthLike | None = None,
     stroke_opacity: Opacity | None = None,
     stroke_linecap: LineCap | None = None,

@@ -19,8 +19,8 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
+    from ....types import PaintLike
     from ...color.color import Color
-    from ...color.paint import PaintValue
     from .._behavior import XmlSpace
     from ..core import AttrValue
     from . import TextDecoration
@@ -73,10 +73,10 @@ class Font(FontGlyphs, PresentationAttributes, ExternalResourcesAttribute, CoreA
         vert_origin_x: float | None = None,
         vert_origin_y: float | None = None,
         vert_adv_y: float | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,

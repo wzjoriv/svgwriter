@@ -19,7 +19,7 @@ from ._document.theming import Theming
 from ._document.typography import Typography
 from ._internal._constants import GZIP_MAGIC, SUGGESTIONS
 from ._internal._tree import attach_cursor
-from ._internal._typing import AnyPath, Stack
+from ._internal._typing import Stack
 from .model.elements.core import Element, ElementFactory
 from .model.elements.structure import Svg
 from .model.theme.sheet import sheet_theme
@@ -27,7 +27,7 @@ from .model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness
-    from .types import LengthLike
+    from .types import LengthLike, PathLike
 
 __all__ = ["Document"]
 
@@ -264,7 +264,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
 
     @classmethod
     @contextmanager
-    def writing(cls, path: AnyPath, width: float, height: float, **kwargs: Any) -> Generator[Document, None, None]:
+    def writing(cls, path: PathLike, width: float, height: float, **kwargs: Any) -> Generator[Document, None, None]:
         """Build a document and save it to *path* when the block exits.
 
         Parameters

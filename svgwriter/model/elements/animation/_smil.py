@@ -5,14 +5,14 @@ Shared pieces of the SMIL animation elements: value helpers, private bases and s
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import Self
 from ..core import Element
 from ._easing import apply_ease
 
 if TYPE_CHECKING:
-    from ....types import Child, Clock, EaseLike
+    from ....types import AttributeType, Child, Clock, EaseLike
     from ._keywords import Accumulate, Additive, CalcMode
 
 __all__ = ["FadeShortcut", "SpinShortcut"]
@@ -35,7 +35,7 @@ class _AttributeTarget(Element):
         self,
         *args: Child,
         attribute_name: str | None = None,
-        attribute_type: Literal["CSS", "XML", "auto"] | None = None,
+        attribute_type: AttributeType | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)

@@ -18,9 +18,10 @@ from ._constants import (
     SRGB_OFFSET,
     SRGB_THRESHOLD,
 )
-from ._spaces import Triple, convert
+from ._spaces import Triple, color_space, convert
 
 if TYPE_CHECKING:
+    from ...types import ColorSpaceName
     from .color import Color
 
 __all__ = ["ColorChannels", "Source"]
@@ -50,15 +51,16 @@ class ColorChannels:
         """
         return "srgb" if self.source is None else self.source[0]
 
-    def coords(self, space: str | None = None) -> Triple:
+    def coords(self, space: ColorSpaceName | None = None) -> Triple:
         """The three channels in a colour space, unclipped.
 
         Parameters
         ----------
         space : str, optional
-            ``"srgb"``, ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,
-            ``"xyz-d65"``, ``"xyz-d50"``, ``"lab"``, ``"lch"``, ``"oklab"`` or ``"oklch"``. Defaults
-            to None, the color's own :attr:`space`.
+            A CSS ``color-mix()`` space name (``-`` or ``_``): ``"srgb"``, ``"srgb-linear"``,
+            ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"`` (``"xyz-d65"``), ``"xyz-d50"``,
+            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"`` or ``"hwb"``. Defaults to None,
+            the color's own :attr:`space`.
 
         Returns
         -------
@@ -83,7 +85,8 @@ class ColorChannels:
         [1.093, -0.227, -0.15]
         """
         own, values = self.source or ("srgb", self.rgb)
-        return values if space in (None, own) else convert(values, own, space)
+        target = own if space is None else color_space(space)
+        return values if target == own else convert(values, own, target)
 
     @property
     def in_gamut(self) -> bool:

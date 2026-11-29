@@ -80,8 +80,7 @@ c.saturate(0.2), c.desaturate(0.2)     # HSL saturation
 c.hue_shift(30), c.complement()        # HSL hue
 c.grayscale(), c.invert()              # same perceived lightness; negative
 c.tint(0.3), c.shade(0.3)              # mixed with white or black in OKLab
-c.mix("white", 0.3, space="oklch")     # "srgb" (default), "linear", "display-p3", "lab", "lch",
-                                       # "oklab", "oklch" or "xyz"
+c.mix("white", 0.3, space="oklch")     # mixed in OKLCH (see Mixing spaces below)
 c.posterize(4), c.sepia(0.8)           # 4 levels per channel; the CSS sepia() filter
 c.gamma(2.2)                           # every channel to a power, as feFuncX type="gamma"
 c.contrast("white"), c.is_dark         # WCAG ratio; whether white text reads better
@@ -92,7 +91,42 @@ c.delta("#0f7a70"), c.delta_e2000("#0f7a70")   # OKLab distance; CIEDE2000
 `lighten` and `darken` move HSL lightness: they reach pure white and black at the ends and keep the hue,
 which is what palettes expect. `tint` and `shade` mix with white or black in OKLab instead: white and
 black lie on OKLab's neutral axis, so the OKLab hue stays exactly the same and lightness changes in
-perceptually even steps. `space="linear"` mixes light as it adds physically.
+perceptually even steps.
+
+### Mixing spaces
+
+`mix` interpolates in any space CSS `color-mix()` knows, by the same names (`-` or `_`): `"srgb"` (the
+default), `"srgb-linear"`, `"display-p3"`, `"a98-rgb"`, `"rec2020"`, `"lab"`, `"oklab"`, `"xyz"`
+(`"xyz-d65"`) and `"xyz-d50"`, and the polar spaces `"hsl"`, `"hwb"`, `"lch"` and `"oklch"`, where the hue
+travels round the colour wheel. `to_css(space=)` takes the same names. The space changes the colours
+in between, not the ends:
+
+```python
+spaces = ["srgb", "srgb-linear", "oklab", "lab", "oklch", "lch", "hsl"]
+doc = svg.Document(330, 24 * len(spaces))
+for row, space in enumerate(spaces):
+    doc.text(space, x=0, y=24 * row + 15, font_size=11)
+    for step in range(11):
+        color = svg.Color.parse("red").mix("blue", step / 10, space=space)
+        doc.rect(90 + 22 * step, 24 * row + 2, 20, 20, fill=color)
+doc
+```
+
+`"srgb"` averages the channels and dips into a dull purple; `"srgb-linear"` mixes light as it adds
+physically, so the middle is brighter; `"oklab"` gives perceptually even steps. Polar spaces keep the
+colours saturated because chroma, not the channels, is averaged.
+
+In a polar space, `hue=` picks which way round the wheel the hue goes, as CSS hue interpolation methods
+do: `"shorter"` (the default), `"longer"`, `"increasing"` (degrees only go up) or `"decreasing"`:
+
+```python
+red = svg.Color.parse("red")
+red.mix("blue", space="hsl").hex                   # '#ff00ff': 0 to 240 degrees the short way, by 300
+red.mix("blue", space="hsl", hue="longer").hex     # '#00ff00': the long way, by 120
+```
+
+A grey has no hue, so mixing with white, black or a grey keeps the other colour's hue and only
+changes lightness and chroma, as in CSS.
 
 `delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `delta_e2000` is the
 CIEDE2000 formula on CIE Lab, the standard in print and colour science (about 1 is just noticeable).

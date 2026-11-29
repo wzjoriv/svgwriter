@@ -11,8 +11,7 @@ from typing import TYPE_CHECKING, Any
 from ._character import CharacterRange
 
 if TYPE_CHECKING:
-    from ....types import LengthLike
-    from ...color.paint import PaintValue
+    from ....types import LengthLike, PaintLike
     from .._accessors import PathEffects, SelectionEffects, SelectionInteractions
     from .._motion import Motion
     from ..shapes import Path
@@ -110,8 +109,8 @@ class CharacterSelection:
 
     __slots__ = ("ranges",)
 
-    fill: PaintValue
-    stroke: PaintValue
+    fill: PaintLike
+    stroke: PaintLike
     stroke_width: LengthLike
     opacity: float
     fill_opacity: float

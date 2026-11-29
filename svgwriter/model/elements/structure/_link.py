@@ -27,8 +27,8 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
+    from ....types import PaintLike
     from ...color.color import Color
-    from ...color.paint import PaintValue
     from .._behavior import XmlSpace
     from ..core import AttrValue
     from ..text import TextDecoration
@@ -82,10 +82,10 @@ class Use(
         height: LengthLike | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,
@@ -225,10 +225,10 @@ class A(PathOperand, GraphicsElement, XLinkAttributes, GraphicsContainer, tag="a
         target: str | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,

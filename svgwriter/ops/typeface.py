@@ -20,7 +20,7 @@ from ._constants import DEFAULT_FONT_SIZE
 from ._text import Face, FaceMetrics, css_family, family_of, installed_faces, load, load_face
 
 if TYPE_CHECKING:
-    from ..types import FontSource
+    from ..types import FontSource, PathLike
 
 __all__ = ["Face", "FaceMetrics", "Typeface", "font_families", "known_typefaces"]
 
@@ -168,7 +168,7 @@ class Typeface(Drawable):
         return typeface
 
     @classmethod
-    def from_folder(cls, folder: str | os.PathLike[str], name: str | None = None) -> Typeface:
+    def from_folder(cls, folder: PathLike, name: str | None = None) -> Typeface:
         """A typeface from the font files in a folder.
 
         Parameters

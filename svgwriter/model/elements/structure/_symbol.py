@@ -28,9 +28,9 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
+    from ....types import PaintLike
     from ...attributes.viewbox import PreserveAspectRatio
     from ...color.color import Color
-    from ...color.paint import PaintValue
     from .._behavior import XmlSpace
     from ..core import AttrValue
     from ..text import TextDecoration
@@ -75,10 +75,10 @@ class Symbol(
         *args: Child,
         view_box: ViewBoxLike | None = None,
         preserve_aspect_ratio: PreserveAspectRatio | str | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,
@@ -201,10 +201,10 @@ class Switch(PathOperand, GraphicsElement, GraphicsContainer, tag="switch", cate
         *args: Child,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,

@@ -4,11 +4,10 @@
 
 from __future__ import annotations
 
-import os
 from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...motion.video import Scene
 from ..widgets import Control, controls_of
@@ -27,6 +26,9 @@ from ._entry import (
 from ._gallery import Preview
 from ._notebook import headless, kernel_object, run_notebook
 from ._presets import SizeChoice, create
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["Project"]
 
@@ -72,7 +74,7 @@ class Project:
         return f"<Project {self.name!r} at {self.root}>"
 
     @classmethod
-    def load(cls, path: str | os.PathLike[str] = ".") -> Project:
+    def load(cls, path: PathLike = ".") -> Project:
         """Read the project whose manifest is in *path* or the nearest folder above it.
 
         ``svgwriter.toml`` comes first; otherwise a ``pyproject.toml`` with a ``[tool.svgwriter]`` table.
@@ -103,7 +105,7 @@ class Project:
         return cls(read_config(Path(path)))
 
     @classmethod
-    def new(cls, path: str | os.PathLike[str], preset: str = "blank", *, notebook: bool = False,
+    def new(cls, path: PathLike, preset: str = "blank", *, notebook: bool = False,
             name: str | None = None, theme: str | None = None, size: SizeChoice | None = None) -> Project:
         """Create a project folder from a preset and load it.
 

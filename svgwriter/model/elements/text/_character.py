@@ -14,8 +14,7 @@ from ._textlayout import collect, number_list
 
 if TYPE_CHECKING:
     from ....ops.text import GlyphBox
-    from ....types import LengthLike
-    from ...color.paint import PaintValue
+    from ....types import LengthLike, PaintLike
     from ...pathdata.data import BBox
     from ...transform.matrix import Point
     from ..shapes import Path
@@ -30,8 +29,8 @@ class _Characters(RangeEffects):
 
     __slots__ = ("start", "stop", "text")
 
-    fill: PaintValue
-    stroke: PaintValue
+    fill: PaintLike
+    stroke: PaintLike
     stroke_width: LengthLike
     opacity: float
     fill_opacity: float

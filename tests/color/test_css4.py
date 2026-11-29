@@ -53,14 +53,54 @@ class TestMix:
     def test_spaces(self) -> None:
         red = svg.Color.parse("red")
         assert red.mix("blue").hex == "#800080"
-        assert red.mix("blue", space="linear").hex == "#bc00bc"
+        assert red.mix("blue", space="srgb-linear").hex == "#bc00bc"
+        assert red.mix("blue", space="srgb_linear").hex == "#bc00bc"
+        assert red.mix("blue", space="xyz").hex == red.mix("blue", space="xyz-d50").hex == "#bc00bc"
         assert red.mix("blue", space="oklab").hex == "#8c53a2"
         assert red.mix("blue", space="oklch").hex == "#ba00c2"
         assert red.mix("blue", 0, space="oklch").hex == RED
 
     def test_unknown_space(self) -> None:
-        with pytest.raises(ValueError, match="mixing space"):
-            svg.Color.parse("red").mix("blue", space="hsl")  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="colour space"):
+            svg.Color.parse("red").mix("blue", space="linear")  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize(("hue", "expected"), [("shorter", "#ff00ff"), ("longer", "#00ff00"),
+                                                   ("increasing", "#00ff00"), ("decreasing", "#ff00ff")])
+    @pytest.mark.parametrize("space", ["hsl", "hwb"])
+    def test_hue_methods_in_hsl_and_hwb(self, space: str, hue: str, expected: str) -> None:
+        # red is at 0 degrees and blue at 240: the short way passes 300 (magenta), the long way 120 (lime)
+        assert svg.Color.parse("red").mix("blue", space=space, hue=hue).hex == expected  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize(("hue", "expected"), [("shorter", 326.64), ("longer", 146.64),
+                                                   ("increasing", 146.64), ("decreasing", 326.64)])
+    def test_oklch_hue_methods_match_css(self, hue: str, expected: float) -> None:
+        # CSS Color 4 values of red and blue in OKLCH; the mixed hue is the mean of the adjusted hues
+        red, blue = svg.Color.parse("oklch(0.62796 0.25768 29.2339)"), svg.Color.parse("oklch(0.45201 0.31321 264.052)")
+        lightness, chroma, mixed = red.mix(blue, space="oklch", hue=hue).coords("oklch")  # type: ignore[arg-type]
+        assert mixed == pytest.approx(expected, abs=0.01)
+        assert (lightness, chroma) == pytest.approx((0.539985, 0.285445), abs=1e-5)
+
+    def test_lch_mix_matches_css_color_5(self) -> None:
+        # color-mix(in lch, peru 40%, palegoldenrod) is lch(79.7256 40.448 84.771) in CSS Color 5
+        mixed = svg.Color.parse("peru").mix("palegoldenrod", 0.6, space="lch")
+        assert svg.Color.from_space("lch", (79.7256, 40.448, 84.771)).delta(mixed) < 1e-3
+
+    def test_grey_takes_the_other_hue(self) -> None:
+        tint = svg.Color.parse("oklch(0.6 0.2 30)").mix("white", 0.5, space="oklch")
+        assert tint.coords("oklch")[2] == pytest.approx(30)
+
+    def test_hue_method_needs_a_polar_space(self) -> None:
+        with pytest.raises(ValueError, match="needs a space with a hue"):
+            svg.Color.parse("red").mix("blue", space="oklab", hue="longer")
+        with pytest.raises(ValueError, match="hue method"):
+            svg.Color.parse("red").mix("blue", space="oklch", hue="sideways")  # type: ignore[arg-type]
+
+    def test_to_css_takes_mix_names(self) -> None:
+        red = svg.Color.parse("red")
+        assert red.to_css("srgb_linear") == red.to_css("srgb-linear") == "color(srgb-linear 1 0 0)"
+        assert red.to_css("xyz").startswith("color(xyz ")
+        with pytest.raises(ValueError):
+            red.to_css("linear")  # type: ignore[arg-type]
 
 
 class TestAdjust:

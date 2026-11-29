@@ -8,12 +8,12 @@ import os
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ..._internal._typing import AnyPath
 from ...errors import ThemeError
 from ._toml_read import theme_from_toml
 from ._toml_write import theme_to_toml
 
 if TYPE_CHECKING:
+    from ...types import PathLike
     from .theme import Theme
 
 __all__ = ["ThemeFiles"]
@@ -25,7 +25,7 @@ class ThemeFiles:
     __slots__ = ()
 
     @classmethod
-    def load(cls, path: AnyPath) -> Theme:
+    def load(cls, path: PathLike) -> Theme:
         """Read a TOML theme file (see :meth:`from_toml`).
 
         Parameters
@@ -58,7 +58,7 @@ class ThemeFiles:
         except ThemeError as error:
             raise ThemeError(f"{path}: {error}") from None
 
-    def save(self, path: AnyPath) -> None:
+    def save(self, path: PathLike) -> None:
         """Write the theme as TOML (see :meth:`to_toml`).
 
         Parameters

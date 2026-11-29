@@ -7,12 +7,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._drawable import notebook_markup
-from ...._internal._typing import AnyPath
 from ...attributes.protocols import TextSink
 from ...attributes.values import format_value
 from ._constants import INLINE_STYLE, PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVIEW_SCALE, REPR_WIDTH
 
 if TYPE_CHECKING:
+    from ....types import PathLike
     pass
 
 
@@ -50,7 +50,7 @@ class Displayable:
         with settled(self):
             return to_string(self, **options)
 
-    def save(self, target: AnyPath | TextSink, **options: Any) -> None:
+    def save(self, target: PathLike | TextSink, **options: Any) -> None:
         """Write to a path or text stream.
 
         Parameters

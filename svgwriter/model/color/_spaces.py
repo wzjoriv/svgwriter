@@ -16,6 +16,7 @@ from ._constants import (
     A98_TO_XYZ,
     BRADFORD_D50_TO_D65,
     BRADFORD_D65_TO_D50,
+    COLOR_SPACE_NAMES,
     CONVERT_CACHE,
     D50_WHITE,
     DEGREES,
@@ -43,6 +44,7 @@ from ._constants import (
 __all__ = [
     "RGB_SPACES",
     "SPACES",
+    "color_space",
     "convert",
     "lab_to_xyz_d50",
     "xyz_d50_to_lab",
@@ -231,7 +233,28 @@ def _xyz_to_oklab(xyz: Sequence[float]) -> Triple:
     return _apply(LMS_TO_OKLAB, tuple(math.copysign(abs(c) ** (1 / 3), c) for c in lms))
 
 
+def _hsl_to_srgb(hsl: Sequence[float]) -> Triple:
+    hue, saturation, lightness = hsl
+    return colorsys.hls_to_rgb((hue % DEGREES) / DEGREES, lightness, saturation)
+
+
+def _srgb_to_hsl(rgb: Sequence[float]) -> Triple:
+    hue, lightness, saturation = colorsys.rgb_to_hls(*rgb)
+    return (hue * DEGREES, saturation, lightness)
+
+
+def _hwb_to_srgb(hwb: Sequence[float]) -> Triple:
+    return hwb_to_srgb(*hwb)
+
+
+def _srgb_to_hwb(rgb: Sequence[float]) -> Triple:
+    hue, _, _ = colorsys.rgb_to_hsv(*rgb)
+    return (hue * DEGREES, min(rgb), 1 - max(rgb))
+
+
 TREE: dict[str, tuple[str, Convert, Convert]] = {
+    "hsl": ("srgb", _hsl_to_srgb, _srgb_to_hsl),
+    "hwb": ("srgb", _hwb_to_srgb, _srgb_to_hwb),
     "srgb": ("srgb-linear", srgb_to_linear, linear_to_srgb),
     "srgb-linear": (WHITE_POINT_ROOT, _matrix(SRGB_TO_XYZ), _matrix(XYZ_TO_SRGB)),
     "display-p3": ("display-p3-linear", srgb_to_linear, linear_to_srgb),
@@ -259,6 +282,14 @@ def _lineage(space: str) -> list[str]:
     while chain[-1] in TREE:
         chain.append(TREE[chain[-1]][0])
     return chain
+
+
+def color_space(name: str) -> str:
+    """The colour space a CSS ``color-mix()`` space name (``-`` or ``_``) means; ValueError if unknown."""
+    key = name.replace("_", "-") if isinstance(name, str) else name
+    if key not in COLOR_SPACE_NAMES:
+        raise ValueError(f"unknown colour space {name!r}; expected one of {sorted(COLOR_SPACE_NAMES)}")
+    return COLOR_SPACE_NAMES[key]
 
 
 @lru_cache(maxsize=CONVERT_CACHE)

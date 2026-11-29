@@ -9,12 +9,15 @@ import os
 import subprocess
 import tempfile
 from collections.abc import Iterable, Iterator
+from typing import TYPE_CHECKING
 
 from ..._internal._platform import find_executable, missing
-from ..._internal._typing import AnyPath
 from ...errors import FFmpegError, FFmpegNotFoundError
 from ._constants import FFMPEG, OUTPUTS, STDERR_TAIL
 from .frames import Frame
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["encode", "find_ffmpeg", "input_args", "output_args"]
 
@@ -58,7 +61,7 @@ def find_ffmpeg(executable: str | None = None) -> str:
     return found
 
 
-def output_args(path: AnyPath) -> list[str]:
+def output_args(path: PathLike) -> list[str]:
     """Encoder arguments chosen from the output file's extension.
 
     Parameters
@@ -144,7 +147,7 @@ def _write(process: subprocess.Popen[bytes], data: bytes) -> bool:
     return True
 
 
-def encode(frames: Iterable[Frame], path: AnyPath, fps: float, *, executable: str) -> None:
+def encode(frames: Iterable[Frame], path: PathLike, fps: float, *, executable: str) -> None:
     """Run ffmpeg once, writing every frame to its stdin.
 
     Parameters

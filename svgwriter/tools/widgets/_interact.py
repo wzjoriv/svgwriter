@@ -9,14 +9,16 @@ import traceback
 from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-from ..._internal._typing import AnyPath
 from ...document import Document
 from ._constants import DEBOUNCE_SECONDS, RENDER_CACHE
 from ._control import Control
 from ._draw import arguments, draw
 from ._infer import controls_of
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["Backend", "Interactive", "explore"]
 
@@ -237,7 +239,7 @@ class Interactive:
         self._timer.daemon = True
         self._timer.start()
 
-    def save(self, path: AnyPath, **options: Any) -> Path:
+    def save(self, path: PathLike, **options: Any) -> Path:
         """Save the drawing for the current values; the extension picks the format.
 
         Parameters

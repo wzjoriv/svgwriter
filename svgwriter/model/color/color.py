@@ -30,11 +30,11 @@ from ._css import ColorText
 from ._difference import ColorDifference
 from ._named import NAMED_COLORS
 from ._parsing import color_function
-from ._spaces import Triple, convert
+from ._spaces import Triple, color_space, convert
 from ._tones import ColorTones
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, ColorSpaceName
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
 
@@ -196,14 +196,15 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
         return cls(*(clamp(int(c), 0, CHANNEL_MAX) / CHANNEL_MAX for c in (r, g, b, a)))
 
     @classmethod
-    def from_space(cls, space: str, coords: Sequence[float], alpha: float = 1.0) -> Color:
+    def from_space(cls, space: ColorSpaceName, coords: Sequence[float], alpha: float = 1.0) -> Color:
         """Build a color from channels in any colour space, keeping them exactly.
 
         Parameters
         ----------
         space : str
-            ``"srgb"``, ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,
-            ``"xyz-d65"``, ``"xyz-d50"``, ``"lab"``, ``"lch"``, ``"oklab"`` or ``"oklch"``.
+            A CSS ``color-mix()`` space name (``-`` or ``_``): ``"srgb"``, ``"srgb-linear"``,
+            ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"`` (``"xyz-d65"``), ``"xyz-d50"``,
+            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"`` or ``"hwb"``.
         coords : sequence of float
             The three channels in `space`; any values, even outside the sRGB gamut.
         alpha : float, optional
@@ -233,10 +234,11 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
         >>> Color.from_space("oklch", (0.628, 0.2577, 29.23)).hex
         '#ff0000'
         """
+        name = color_space(space)
         values: Triple = (float(coords[0]), float(coords[1]), float(coords[2]))
-        r, g, b = (min(max(c, 0.0), 1.0) for c in convert(values, space, "srgb"))
-        exact = space == "srgb" and (r, g, b) == values
-        return cls(r, g, b, alpha, source=None if exact else (space, values))
+        r, g, b = (min(max(c, 0.0), 1.0) for c in convert(values, name, "srgb"))
+        exact = name == "srgb" and (r, g, b) == values
+        return cls(r, g, b, alpha, source=None if exact else (name, values))
 
     @classmethod
     def from_hsl(cls, hue: float, saturation: float, lightness: float, alpha: float = 1.0) -> Color:

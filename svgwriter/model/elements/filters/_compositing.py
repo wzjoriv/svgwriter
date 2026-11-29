@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin
     from ....ops.typeface import Typeface
-    from ...color.paint import PaintValue
+    from ....types import PaintLike
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
     from ..text import TextDecoration
@@ -105,10 +105,10 @@ class FeBlend(TwoInputs, tag="feBlend"):
         y: LengthLike | None = None,
         width: LengthLike | None = None,
         height: LengthLike | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,
@@ -254,10 +254,10 @@ class FeComposite(TwoInputs, tag="feComposite"):
         y: LengthLike | None = None,
         width: LengthLike | None = None,
         height: LengthLike | None = None,
-        fill: PaintValue = None,
+        fill: PaintLike = None,
         fill_opacity: Opacity | None = None,
         fill_rule: FillRule | None = None,
-        stroke: PaintValue = None,
+        stroke: PaintLike = None,
         stroke_width: LengthLike | None = None,
         stroke_opacity: Opacity | None = None,
         stroke_linecap: LineCap | None = None,

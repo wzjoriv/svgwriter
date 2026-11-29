@@ -4,19 +4,15 @@ The ``<paint>`` type used by ``fill`` and ``stroke``.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, TypeAlias, Union
+from typing import TypeAlias
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._enums import Keyword
 from ..attributes.reference import FuncIRI, parse_func_iri
 from .color import Color, parse_color
 
-if TYPE_CHECKING:
-    from ..elements.core import Element
-
-__all__ = ["Paint", "PaintKeyword", "PaintRef", "PaintValue", "parse_paint"]
+__all__ = ["Paint", "PaintKeyword", "PaintRef", "parse_paint"]
 
 
 class PaintKeyword(Keyword):
@@ -98,8 +94,6 @@ class PaintRef:
 
 
 Paint: TypeAlias = Color | PaintKeyword | PaintRef
-PaintValue: TypeAlias = Union[Paint, str, "Element", Sequence[float], None]
-"""A paint: color (name, CSS text, 0-1 tuple or array), keyword, reference, element or ``None``."""
 
 
 def parse_paint(text: str) -> Paint:

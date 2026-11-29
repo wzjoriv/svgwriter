@@ -24,8 +24,8 @@ from ._constants import (
 from ._ffmpeg import find_ffmpeg
 
 if TYPE_CHECKING:
-    from ..._internal._typing import AnyPath
     from ...model.elements.structure import Image
+    from ...types import PathLike
 
 __all__ = ["Video"]
 
@@ -71,7 +71,7 @@ class Video:
     >>> # clip = Video("clip.mp4"); first = clip[0]; len(clip), clip.fps
     """
 
-    def __init__(self, path: AnyPath, *, ffmpeg: str | None = None) -> None:
+    def __init__(self, path: PathLike, *, ffmpeg: str | None = None) -> None:
         self.path = os.fspath(path)
         self._ffmpeg = find_ffmpeg(ffmpeg)
         probe = subprocess.run([self._ffmpeg, "-hide_banner", "-i", self.path], capture_output=True, check=False)

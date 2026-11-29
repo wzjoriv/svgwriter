@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias, Union
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...._internal._tree import clip_outline, settle_parent
 from ...pathdata.data import PathData
@@ -19,9 +19,7 @@ if TYPE_CHECKING:
     from ....types import TransformLike
     from ..shapes import Path
 
-__all__ = ["Operand", "PathOperand"]
-
-Operand: TypeAlias = Union["PathOperand", PathData, str]
+__all__ = ["PathOperand"]
 
 
 class PathOperand(BooleanOps, Measurement, AlongPath, Element):

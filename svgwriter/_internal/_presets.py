@@ -12,7 +12,7 @@ import importlib
 import inspect
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Concatenate, Final, TypeAlias, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Final, TypeAlias, TypeVar, overload
 
 from ._constants import (
     BUILTIN_EVENTS,
@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from ..model.elements.text import Character, CharacterRange
     from ..model.pathdata.data import PathData
     from ..ops.typeface import Typeface
-    from ..types import LengthLike
+    from ..types import EffectFunction, InterpolatorFunction, LengthLike, StylerFunction
 
 __all__ = [
     "ANIMATIONS",
@@ -72,9 +72,6 @@ __all__ = [
 F = TypeVar("F", bound=Callable[..., Any])
 E = TypeVar("E", bound="Element")
 K = TypeVar("K", bound="type[Converter] | Converter")
-Target: TypeAlias = "Element | CharacterRange | Character"
-Styler: TypeAlias = Callable[Concatenate["Element", P], object]
-Effect: TypeAlias = Callable[Concatenate[Target, P], "Element"]
 
 _POSITIONAL = (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
 
@@ -391,13 +388,13 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
         return effect
 
     @overload
-    def register(self, item: Styler[P], /, *, name: str | None = None, replace: bool = False) -> Effect[P]: ...
+    def register(self, item: StylerFunction[P], /, *, name: str | None = None, replace: bool = False) -> EffectFunction[P]: ...
 
     @overload
     def register(self, /, *, name: str | None = None,
-                 replace: bool = False) -> Callable[[Styler[P]], Effect[P]]: ...
+                 replace: bool = False) -> Callable[[StylerFunction[P]], EffectFunction[P]]: ...
 
-    def register(self, item: Styler[P] | None = None, /, *, name: str | None = None,
+    def register(self, item: StylerFunction[P] | None = None, /, *, name: str | None = None,
                  replace: bool = False) -> Any:
         return super().register(item, name=name, replace=replace)  # type: ignore[arg-type]
 
@@ -405,7 +402,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
 
     def prepare(self, name: str, item: Callable[..., Any]) -> Callable[..., Element]:
         @functools.wraps(item)
-        def effect(target: Target, /, *args: Any, **kwargs: Any) -> Element:
+        def effect(target: Element | CharacterRange | Character, /, *args: Any, **kwargs: Any) -> Element:
             from ..model.elements.core import Element
 
             if isinstance(target, Element):
@@ -568,8 +565,7 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
         return item
 
 
-Interpolator: TypeAlias = Callable[[Any, Any, float], Any]
-Rule: TypeAlias = "tuple[Callable[[object], bool] | None, frozenset[str], Interpolator]"
+Rule: TypeAlias = "tuple[Callable[[object], bool] | None, frozenset[str], InterpolatorFunction]"
 
 
 def _matcher(kind: type | tuple[type, ...] | Callable[[object], bool]) -> Callable[[object], bool]:
@@ -578,7 +574,7 @@ def _matcher(kind: type | tuple[type, ...] | Callable[[object], bool]) -> Callab
     return kind
 
 
-class InterpolatorPresets(Registry[Interpolator]):
+class InterpolatorPresets(Registry["InterpolatorFunction"]):
     """Interpolators: how :func:`svgwriter.interpolate`, tweens, morphs and batch blends mix two values.
 
     Decorate ``function(a, b, t) -> value`` with ``kind=`` (a class, whose instances and subclasses match, or a
@@ -621,20 +617,20 @@ class InterpolatorPresets(Registry[Interpolator]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Interpolator) -> Interpolator:
+    def prepare(self, name: str, item: InterpolatorFunction) -> InterpolatorFunction:
         if not callable(item):
             raise TypeError(f"interpolator {name!r} must be a function (a, b, t) -> value")
         return item
 
-    def add(self, name: str, item: Interpolator, *, replace: bool = False) -> Interpolator:
+    def add(self, name: str, item: InterpolatorFunction, *, replace: bool = False) -> InterpolatorFunction:
         self._rules = None
         return super().add(name, item, replace=replace)
 
-    def unregister(self, name: str) -> Interpolator:
+    def unregister(self, name: str) -> InterpolatorFunction:
         self._rules = None
         return super().unregister(name)
 
-    def restore(self, state: dict[str, Interpolator]) -> None:
+    def restore(self, state: dict[str, InterpolatorFunction]) -> None:
         self._rules = None
         super().restore(state)
 
@@ -642,7 +638,7 @@ class InterpolatorPresets(Registry[Interpolator]):
         self._rules = None
         super().seal()
 
-    def match(self, a: object, b: object, attribute: str | None = None) -> Interpolator | None:
+    def match(self, a: object, b: object, attribute: str | None = None) -> InterpolatorFunction | None:
         """The interpolator that blends *a* with *b* (values of *attribute*, when given), or None."""
         for matches, names, function in self._rules or self._order():
             if (not names or attribute in names) and (matches is None or matches(a) and matches(b)):

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
-from ..._internal._typing import AnyPath
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
 from ...model.elements.animation import Ease
@@ -27,7 +26,7 @@ from ._infer import accepts, controls_of, is_color
 from ._numbers import IntSlider, Number, RangeSlider, Slider
 
 if TYPE_CHECKING:
-    from ...types import EaseLike, Renderer
+    from ...types import EaseLike, PathLike, Renderer
 
 __all__ = ["Sweep", "sweep"]
 
@@ -196,7 +195,7 @@ class Sweep(Scene):
         self._last = key
         morph(self.document.root, draw(self.function, values).root, attributes=self._sized)
 
-    def save(self, path: AnyPath | None = None, *, fps: float | None = None, duration: float | None = None,
+    def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
              renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
         """Save the sweep; ``.gif`` is encoded here, frame by frame, without ffmpeg.
 

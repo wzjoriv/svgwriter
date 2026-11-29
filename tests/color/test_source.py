@@ -46,7 +46,7 @@ def test_mixing_wide_colors_does_not_clip_first():
 
 
 def test_mixing_srgb_colors_gives_plain_srgb_colors():
-    for space in ("srgb", "linear", "oklab", "oklch", "lab", "lch", "display-p3", "xyz"):
+    for space in ("srgb", "srgb-linear", "oklab", "oklch", "lab", "lch", "display-p3", "xyz", "xyz-d50", "hsl", "hwb"):
         assert svg.Color.parse("red").mix("blue", 0.3, space=space).source is None
 
 

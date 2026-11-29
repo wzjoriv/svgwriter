@@ -42,6 +42,7 @@ Matrix6: TypeAlias = tuple[float, float, float, float, float, float]
 
 __all__ = [
     "Align",
+    "AttributeType",
     "AnyPath",
     "BlendModeName",
     "ElementId",
@@ -96,6 +97,7 @@ BlendModeName = Literal[
     "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity",
 ]
 LengthAdjust = Literal["spacing", "spacingAndGlyphs"]
+AttributeType = Literal["CSS", "XML", "auto"]
 Align = Literal[
     "none",
     "xMinYMin", "xMidYMin", "xMaxYMin",
