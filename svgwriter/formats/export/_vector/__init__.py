@@ -10,7 +10,17 @@ from typing import TYPE_CHECKING
 import skia
 
 from ...._internal._constants import PX_PER_INCH, PX_PER_PT
+from ..._constants import (
+    PDF_MAGIC,
+    PDF_WINDOW,
+    POSTSCRIPT_MAGIC,
+    PRIORITY_BINARY,
+    PRIORITY_TEX,
+    TIKZ_RE,
+    TIKZ_SNIFF_SIZE,
+)
 from ..._format import Format
+from ..._sniff import text_head
 from ._constants import PDF_LINK_KEY
 
 if TYPE_CHECKING:
@@ -325,17 +335,30 @@ def read_eps(data: bytes) -> Document:
     return read(data)
 
 
-class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True):
+class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
     write = staticmethod(pdf)
     read = staticmethod(read_pdf)
 
+    def recognizes(self, data: bytes) -> bool:
+        """The ``%PDF-`` header within the first kilobyte."""
+        return PDF_MAGIC in data[:PDF_WINDOW]
+
 
 class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False,
-                 extension_options={".tex": {"standalone": True}}):
+                 extension_options={".tex": {"standalone": True}}, priority=PRIORITY_TEX):
     write = staticmethod(tikz)
     read = staticmethod(read_tikz)
 
+    def recognizes(self, data: bytes) -> bool:
+        """A ``tikzpicture`` environment, ``\\tikz`` command or the ``tikz`` package."""
+        text = text_head(data, TIKZ_SNIFF_SIZE)
+        return text is not None and TIKZ_RE.search(text) is not None
 
-class EpsFormat(Format, name="eps", extensions=(".eps", ".ps")):
+
+class EpsFormat(Format, name="eps", extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
     write = staticmethod(eps)
     read = staticmethod(read_eps)
+
+    def recognizes(self, data: bytes) -> bool:
+        """The ``%!PS`` PostScript header (EPS and plain PostScript)."""
+        return data.startswith(POSTSCRIPT_MAGIC)
