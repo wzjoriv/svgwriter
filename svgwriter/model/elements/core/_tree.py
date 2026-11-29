@@ -131,6 +131,47 @@ def _refresh(copy: Element, source: Element, root: Element) -> None:
         copy.append(child)
 
 
+def _rename_copies(subtree: Element, root: Element) -> None:
+    """Give the ids a cloned *subtree* brought along fresh ones where *root*'s document already uses them.
+
+    References inside the subtree written as text (``url(#a)``, ``#a``, ``begin="a.click"``) follow;
+    references held as elements follow by themselves.
+    """
+    import re
+
+    flagged = [node for node in subtree.iter() if node.__dict__.pop("_copied_id", False)]
+    if not flagged:
+        return
+    inside = {id(node) for node in subtree.iter()}
+    taken = {str(node.attributes["id"]) for node in root.iter() if id(node) not in inside and "id" in node.attributes}
+    renamed: dict[str, str] = {}
+    for node in flagged:
+        old = str(node.attributes.get("id"))
+        if node._auto_id or old not in taken:
+            continue
+        count = 2
+        while f"{old}-{count}" in taken:
+            count += 1
+        new = f"{old}-{count}"
+        taken.add(new)
+        renamed[old] = new
+        node.attributes["id"] = new
+    if not renamed:
+        return
+    names = "|".join(re.escape(old) for old in sorted(renamed, key=len, reverse=True))
+    link = re.compile(rf"(url\(\s*#|^#)({names})(?=\s*\)|$)")
+    timing = re.compile(rf"(^|[;\s])({names})(?=\.)")
+    for node in subtree.iter():
+        for key, value in list(node.attributes.items()):
+            if not isinstance(value, str):
+                continue
+            text = link.sub(lambda m: m.group(1) + renamed[m.group(2)], value)
+            if key in ("begin", "end"):
+                text = timing.sub(lambda m: m.group(1) + renamed[m.group(2)], text)
+            if text != value:
+                node.attributes[key] = text
+
+
 def _localize(element: Element, root: Element) -> None:
     """Number *element*'s generated id within *root*'s document and collect what it references."""
     if element._auto_id and element._id_owner is not root:
@@ -241,6 +282,7 @@ class TreeEditing:
         root = self.root()
         if root.tag != "svg":
             return
+        _rename_copies(subtree, root)
         for element in subtree.iter():
             _localize(element, root)
 

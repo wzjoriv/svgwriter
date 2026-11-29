@@ -7,10 +7,10 @@ from __future__ import annotations
 from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, overload
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..attributes.rules import frozen_rules
-from ..elements import Group, Rect, Use
+from ..elements import Group, Rect
 from ..elements.core import Child, Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
@@ -368,24 +368,8 @@ class Frame(Group):
         self.arrange()
         return super().local_outline()
 
-    @overload
-    def clone(self, linked: Literal[False] = False) -> Frame: ...
-
-    @overload
-    def clone(self, linked: Literal[True]) -> Use: ...
-
-    def clone(self, linked: bool = False) -> Element:
-        """A deep, detached copy that keeps the layout settings; see :meth:`Element.clone`.
-
-        Parameters
-        ----------
-        linked : bool, optional
-            Return a ``<use>`` of this frame instead. Defaults to False.
-
-        Returns
-        -------
-        Element
-            The copy, or a ``<use>``.
+    def _duplicate(self) -> Element:
+        """The deep copy behind :meth:`clone`, keeping the layout settings and the background.
 
         Examples
         --------
@@ -395,12 +379,10 @@ class Frame(Group):
         >>> twin.background is twin.children[0], twin.bbox == card.bbox
         (True, True)
         """
-        duplicate = super().clone(linked)  # type: ignore[call-overload]
+        duplicate = super()._duplicate()
         background = self.background
         if isinstance(duplicate, Frame) and background is not None:
             index = next(i for i, child in enumerate(self.children) if child is background)
             duplicate._background_child = duplicate.children[index]  # type: ignore[assignment]
-        return duplicate  # type: ignore[no-any-return]
-
-    copy = clone
+        return duplicate
     """Same as :meth:`clone`."""

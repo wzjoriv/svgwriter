@@ -25,7 +25,9 @@ class MatrixConstructors:
         Parameters
         ----------
         tx : float
-            Offset along x.
+            Offset along x. A matrix knows no page, so a length such as ``svg.mm(5)``
+            converts as in SVG (96 user units per inch); move elements with
+            :meth:`Transformable.translate` for page units.
         ty : float, optional
             Offset along y. Defaults to 0.
 
@@ -40,7 +42,7 @@ class MatrixConstructors:
         >>> Matrix.translate(3, 4).apply(1, 1)
         Point(x=4.0, y=5.0)
         """
-        return cls(1.0, 0.0, 0.0, 1.0, tx, ty)
+        return cls(1.0, 0.0, 0.0, 1.0, float(tx), float(ty))
 
     @classmethod
     def scale(cls, sx: float, sy: float | None = None) -> Matrix:

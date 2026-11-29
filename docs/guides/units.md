@@ -31,6 +31,23 @@ convert when it is added; attribute text read from an SVG file keeps its SVG mea
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
 `svg.inch(1) == svg.mm(25.4)`.
 
+## Units in transforms and motion
+
+Moves follow the same rule. `translate`, `place`, `align` offsets, `position` and the edge setters
+(`left`, `top`, ...), `rotate`/`scale`/`skew` pivots given as points, and the motion presets
+(`move_by`, `move_to`, `slide_in`, `shake`, `bounce` and pivots of `animate.rotate` or
+`animate.scale`) take lengths, which count in the page's unit: on a millimetre page `svg.mm(5)` moves
+5 mm. A move made before the element joins the page is rescaled when it is added. A bare
+`svg.Matrix.translate(svg.mm(5))` knows no page and converts as in SVG (96 user units per inch).
+
+```python
+page = svg.Document(100 * svg.mm, 50 * svg.mm)
+label = svg.rect(0, 0, 20, 10, fill="teal").translate(svg.mm(5), svg.mm(5))  # not on the page yet
+page.add(label)
+print(label.matrix)                                # translate(5): five millimetres
+page.circle(0, 0, 3, fill="tomato").place(svg.cm(5), svg.mm(25)).animate.slide_in(distance=svg.mm(30))
+```
+
 The everyday units are on `svg` itself: `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent`, `deg`, `rad` and
 `turn`. Every unit, the rarer ones included, is in `svg.units`: `pc`, `q` (quarter millimetres, written `Q`),
 `ex`, `grad`, and units SVG has no suffix for, written in the nearest SVG unit: `m`, `km`, `um`
