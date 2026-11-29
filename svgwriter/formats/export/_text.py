@@ -11,18 +11,17 @@ from typing import TYPE_CHECKING
 from .._format import Format
 from ._constants import (
     BODY_SIZE,
-    BOLD_RE,
     BULLET,
     BULLET_RE,
-    CODE_FILL,
     HEADING_RE,
     HEADING_SIZES,
     INDENT_PER_LEVEL,
     INLINE_RE,
+    INLINE_SPAN_RE,
     LINE_HEIGHT,
     MARGIN,
-    MONOSPACE,
     NUMBERED_RE,
+    QUOTE_RE,
     SANS,
     SPACES_PER_LEVEL,
 )
@@ -49,6 +48,9 @@ class Line:
         Left offset in user units.
     style : Mapping of str to object
         Presentation attributes for the ``<text>``.
+    role : str, optional
+        Theme role of the ``<text>`` (``"body"``, ``"heading.1"``, ...), so the document's theme
+        styles it. Defaults to None.
 
     Examples
     --------
@@ -60,6 +62,7 @@ class Line:
     size: float = BODY_SIZE
     indent: float = 0.0
     style: Mapping[str, object] = field(default_factory=dict)
+    role: str | None = None
 
 
 @dataclass(frozen=True)
@@ -118,7 +121,9 @@ def stack(blocks: Iterable[Line | Figure], gap: float = 0.0) -> Group:
             continue
         y += block.size * LINE_HEIGHT
         if any(str(getattr(run, "text_content", run)).strip() for run in block.runs):
-            group.add(Text(*block.runs, x=block.indent, y=y, **block.style))  # type: ignore[arg-type]
+            text = group.add(Text(*block.runs, x=block.indent, y=y, **block.style))  # type: ignore[arg-type]
+            if block.role:
+                text.as_role(block.role)
     return group
 
 
@@ -166,16 +171,19 @@ def _plain(text: str) -> str:
     return INLINE_RE.sub(lambda m: next(g for g in m.groups() if g is not None), text)
 
 
-def _runs(text: str, **base: object) -> list[object]:
-    """``**bold**`` spans as bold ``<tspan>`` runs, the rest as plain strings."""
+def _runs(text: str) -> list[object]:
+    """``**bold**`` spans as bold ``<tspan>`` runs, links as ``link``-role runs, the rest as plain strings."""
     from ...model.elements.text import TSpan
 
     parts: list[object] = []
     position = 0
-    for match in BOLD_RE.finditer(text):
+    for match in INLINE_SPAN_RE.finditer(text):
         if match.start() > position:
             parts.append(_plain(text[position:match.start()]))
-        parts.append(TSpan(_plain(match.group(1) or match.group(2)), font_weight="bold"))
+        if match.group(3) is not None:
+            parts.append(TSpan(_plain(match.group(3))).as_role("link"))
+        else:
+            parts.append(TSpan(_plain(match.group(1) or match.group(2)), font_weight="bold"))
         position = match.end()
     if position < len(text):
         parts.append(_plain(text[position:]))
@@ -183,10 +191,12 @@ def _runs(text: str, **base: object) -> list[object]:
 
 
 def read_markdown(data: bytes) -> Document:
-    """A Markdown file as styled text: headings sized by level, bullets, bold runs and monospace code blocks.
+    """A Markdown file as themed text: headings, paragraphs, quotes, lists, links and code blocks.
 
-    Only the text survives; images and tables are reduced to their text,
-    links to their label. Lines are not re-wrapped.
+    Each line takes the theme role of what it is (``heading.1`` to ``heading.6``, ``body``,
+    ``quote``, ``list``, ``code``; links are ``link`` runs), so the document's theme styles it
+    and ``doc.theme = ...`` restyles it. Images and tables are reduced to their text.
+    Lines are not re-wrapped.
 
     Parameters
     ----------
@@ -201,8 +211,8 @@ def read_markdown(data: bytes) -> Document:
     Examples
     --------
     >>> doc = read_markdown(b"# Title\\n\\nSome **bold** text\\n\\n- item")
-    >>> [(t.text_content, t.get("font-size")) for t in doc[0]]
-    [('Title', 32.0), ('Some bold text', None), ('• item', None)]
+    >>> [(t.text_content, t.classes) for t in doc[0]]
+    [('Title', ['role-heading-1']), ('Some bold text', ['role-body']), ('• item', ['role-list'])]
     """
     lines: list[Line] = []
     in_code = False
@@ -211,19 +221,21 @@ def read_markdown(data: bytes) -> Document:
             in_code = not in_code
             continue
         if in_code:
-            lines.append(Line((line,), style={"font_family": MONOSPACE, "fill": CODE_FILL, "xml_space": "preserve"}))
+            lines.append(Line((line,), style={"xml_space": "preserve"}, role="code"))
         elif heading := HEADING_RE.match(line):
-            size = HEADING_SIZES[len(heading.group(1))]
-            lines.append(Line(tuple(_runs(heading.group(2))), size, style={"font_size": size, "font_weight": "bold"}))
+            level = len(heading.group(1))
+            lines.append(Line(tuple(_runs(heading.group(2))), HEADING_SIZES[level], role=f"heading.{level}"))
+        elif quote := QUOTE_RE.match(line):
+            lines.append(Line(tuple(_runs(quote.group(1).strip())), indent=INDENT_PER_LEVEL, role="quote"))
         elif bullet := BULLET_RE.match(line):
             indent = len(bullet.group(1)) // SPACES_PER_LEVEL * INDENT_PER_LEVEL
-            lines.append(Line((BULLET, *_runs(bullet.group(2))), indent=indent))
+            lines.append(Line((BULLET, *_runs(bullet.group(2))), indent=indent, role="list"))
         elif numbered := NUMBERED_RE.match(line):
             indent = len(numbered.group(1)) // SPACES_PER_LEVEL * INDENT_PER_LEVEL
-            lines.append(Line((f"{numbered.group(2)}. ", *_runs(numbered.group(3))), indent=indent))
+            lines.append(Line((f"{numbered.group(2)}. ", *_runs(numbered.group(3))), indent=indent, role="list"))
         else:
             content = line.strip()
-            lines.append(Line(tuple(_runs(content)) if content else ()))
+            lines.append(Line(tuple(_runs(content)), role="body") if content else Line(()))
     return _document(stack(lines))
 
 

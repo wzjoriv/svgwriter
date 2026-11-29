@@ -11,12 +11,14 @@ from typing import TYPE_CHECKING, Any, TypeVar, overload
 from .._internal._tree import attach_cursor
 from ..model.elements.core import Element, foreign_definition, share_definition
 from ..model.elements.structure import Desc, Title
+from ._constants import HEADING_LEVELS
 from .ingest import SupportsSVG, to_element
 
 if TYPE_CHECKING:
     from .._internal._typing import Stack
     from ..model.attributes.style import StyleSheet
     from ..model.elements.structure import Defs, Group, StyleElement, Svg
+    from ..model.elements.text import Text
 
 __all__ = ["Building"]
 
@@ -148,8 +150,8 @@ class Building:
         """
         return self._define(element)
 
-    def title(self, text: str) -> Title:
-        """Add a ``<title>`` as the first child of the root.
+    def accessible_title(self, text: str) -> Title:
+        """Add a ``<title>`` as the first child of the root: the name screen readers and tooltips use.
 
         Parameters
         ----------
@@ -164,15 +166,116 @@ class Building:
         See Also
         --------
         describe : Add a longer description.
+        title : Add a visible title instead.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(10, 10)
-        >>> doc.title("Chart").children
+        >>> doc.accessible_title("Chart").children
         ['Chart']
         """
         return self.root.insert(0, Title(text))
+
+    def _role_text(self, text: str, role: str, kwargs: dict[str, Any]) -> Text:
+        from ..model.elements.text import Text
+
+        return self.add(Text(text, **kwargs)).as_role(role)
+
+    def title(self, text: str, **kwargs: Any) -> Text:
+        """Add visible title text, styled by the theme's ``title`` role.
+
+        Parameters
+        ----------
+        text : str
+            The title.
+        **kwargs
+            Forwarded to :class:`~svgwriter.Text` (``x``, ``y``, ``anchor``, ...).
+
+        Returns
+        -------
+        Text
+            The new element, marked with the ``title`` role.
+
+        See Also
+        --------
+        heading : Section headings in six sizes.
+        accessible_title : The ``<title>`` element screen readers announce.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> doc.title("Report", x=10, y=30).classes
+        ['role-title']
+        """
+        return self._role_text(text, "title", kwargs)
+
+    def heading(self, text: str, level: int = 1, **kwargs: Any) -> Text:
+        """Add a heading, styled by the theme's ``heading.<level>`` role (sizes from the type scale).
+
+        Parameters
+        ----------
+        text : str
+            The heading.
+        level : int, optional
+            1 (largest) to 6 (smallest). Defaults to 1.
+        **kwargs
+            Forwarded to :class:`~svgwriter.Text`.
+
+        Returns
+        -------
+        Text
+            The new element, marked with the ``heading.<level>`` role.
+
+        Raises
+        ------
+        ValueError
+            If *level* is not 1 to 6.
+
+        See Also
+        --------
+        title, body
+        svgwriter.model.theme.Fonts : ``scale`` sets the heading sizes.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> doc.heading("Results", level=2, x=10, y=30).classes
+        ['role-heading-2']
+        """
+        if isinstance(level, bool) or not isinstance(level, int) or not 1 <= level <= HEADING_LEVELS:
+            raise ValueError(f"heading level must be 1 to {HEADING_LEVELS}, got {level!r}")
+        return self._role_text(text, f"heading.{level}", kwargs)
+
+    def body(self, text: str, **kwargs: Any) -> Text:
+        """Add body text, styled by the theme's ``body`` role (``fonts.scale.base`` size).
+
+        Parameters
+        ----------
+        text : str
+            The text.
+        **kwargs
+            Forwarded to :class:`~svgwriter.Text`.
+
+        Returns
+        -------
+        Text
+            The new element, marked with the ``body`` role.
+
+        See Also
+        --------
+        title, heading
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> doc.body("Sales rose.", x=10, y=20).classes
+        ['role-body']
+        """
+        return self._role_text(text, "body", kwargs)
 
     def describe(self, text: str) -> Desc:
         """Add a ``<desc>`` at the insertion point.
@@ -189,7 +292,7 @@ class Building:
 
         See Also
         --------
-        title : Add a short name.
+        accessible_title : Add a short name.
 
         Examples
         --------

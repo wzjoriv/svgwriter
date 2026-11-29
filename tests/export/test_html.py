@@ -5,7 +5,7 @@ import svgwriter as svg
 
 def _doc():
     doc = svg.Document(40, 20)
-    doc.title("Demo page")
+    doc.accessible_title("Demo page")
     doc.rect(0, 0, 40, 20, id="box", fill="teal")
     return doc
 

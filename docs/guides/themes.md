@@ -62,7 +62,59 @@ rest of the `shape` role.
 | `title` | bold `primary` text |
 | `subtitle`, `caption` | `muted` text |
 | `label` | bold `on_primary` text, for text on a `shape` |
+| `body`, `list` | `foreground` text at the [type scale](#type-scale)'s `base` size |
+| `heading.1` ... `heading.6` | bold `foreground` text, sized by the type scale (`heading.1` largest) |
+| `quote` | italic `muted` text |
+| `link` | underlined text in the `link` palette color (`secondary` unless a theme sets it) |
+| `footnote` | `muted` text one scale step below `base` |
 | `success`, `warning`, `error` | filled with the status colors |
+
+## Type scale
+
+`[fonts.scale]` sets the size of body text (`base`) and the factor between heading levels (`ratio`).
+`heading.5` and `body` are `base`, each level up multiplies by `ratio` (`heading.1` is
+`base * ratio**4`), and `heading.6` and `footnote` are one step below. The default is base 14 and
+ratio 1.25; `paper` and `print` use a gentler 1.2, `brutalist` a louder 1.333.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(360, 250)
+doc.rect(0, 0, 360, 250).as_role("background")
+for level, y in zip(range(1, 7), (42, 80, 110, 136, 157, 175)):
+    doc.heading(f"Heading {level}", level=level, x=12, y=y)
+doc.body("Body text at the base size", x=12, y=200)
+doc.text("A quote, muted and italic", x=12, y=220).as_role("quote")
+doc.text("A footnote", x=12, y=238).as_role("footnote")
+```
+
+Change the scale and every heading follows; a role entry still wins for one level:
+
+```python
+import svgwriter as svg
+
+big = svg.themes.get("light").replace(fonts={"scale": {"base": 12, "ratio": 1.5}},
+                                     roles={"heading.1": {"fill": "{palette.primary}"}})
+doc = svg.Document(360, 140, theme=big)
+doc.heading("Bold claim", level=1, x=12, y=62)
+doc.heading("Supporting point", level=3, x=12, y=100)
+doc.body("Details in body text.", x=12, y=126)
+```
+
+In a theme file:
+
+```toml
+[fonts.scale]
+base = 15
+ratio = 1.333
+
+[roles.heading.2]   # one level of the scale, overridden
+fill = "{palette.primary}"
+```
+
+Role names may have number segments (`heading.1`); the CSS class is `role-heading-1`. The
+[Markdown and Word readers](export.md) mark headings, paragraphs, quotes, lists and links with these
+roles, so an imported document restyles with `doc.theme = ...`.
 
 ## Built-in themes
 
@@ -89,8 +141,8 @@ entry-point group (see [Extending svgwriter](extending.md)).
 too faint for caption text, the theme uses a lighter grey from the same palette.
 
 Palette roles: `background`, `foreground`, `surface`, `border`, `muted`, `primary`, `on_primary` (ink on
-`primary`), `secondary`, `accent`, `success`, `warning`, `error`, `shadow`. Unless a theme gives them, four
-are [expressions](#expressions) over the others:
+`primary`), `secondary`, `accent`, `link`, `success`, `warning`, `error`, `shadow`. Unless a theme gives them, five
+are [expressions](#expressions) or references to the others:
 
 | Role | Default |
 | --- | --- |
@@ -98,6 +150,7 @@ are [expressions](#expressions) over the others:
 | `muted` | `=mix({palette.foreground}, {palette.background}, 0.25)` |
 | `shadow` | `=alpha({palette.foreground}, 0.2)` |
 | `on_primary` | `=readable({palette.primary}, {palette.background}, {palette.foreground})` |
+| `link` | `{palette.secondary}` |
 
 ## Variants
 

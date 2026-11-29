@@ -14,7 +14,7 @@ __all__ = [
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
     "GROUP_CHARS", "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN", "MATHML_NS",
-    "MATH_FONT", "MC_NS", "MITER_SCALE", "M_NS", "NARY_CHARS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT",
+    "MATH_FONT", "MC_NS", "MITER_SCALE", "M_NS", "NARY_CHARS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL",
     "ROUND_RECT_ADJUST", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
@@ -60,6 +60,7 @@ CAPS: Final = {"butt": "flat", "round": "rnd", "square": "sq"}
 JOINS: Final = {"miter": "miter", "round": "round", "bevel": "bevel"}
 HEADING_STYLE_RE: Final = re.compile(r"^Heading(\d)$")
 TITLE_STYLE: Final = "Title"
+QUOTE_STYLES: Final = frozenset({"Quote", "IntenseQuote"})
 NUMBERED_STYLE: Final = "ListNumber"
 OFF_VALUES: Final = frozenset({"0", "false", "none", "off"})
 HEX_COLOR_RE: Final = re.compile(r"[0-9A-Fa-f]{6}")

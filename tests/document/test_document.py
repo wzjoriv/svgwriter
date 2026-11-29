@@ -16,7 +16,7 @@ class Foreign:
 class TestAccess:
     def test_index_slice_id_iteration(self) -> None:
         doc = svg.Document(100, 100)
-        doc.title("T")
+        doc.accessible_title("T")
         doc.define(svg.LinearGradient(id="g"))
         a = doc.rect(0, 0, 1, 1, id="logo")
         b = doc.circle(5, 5, 1)

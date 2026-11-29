@@ -11,6 +11,7 @@ __all__ = [
     "BUILTIN_SIZES",
     "CLOSEPOLY",
     "CURVE4",
+    "HEADING_LEVELS",
     "IDENTIFIER_SEPARATORS",
     "INLINE_STYLE",
     "LANDSCAPE_SUFFIX",
@@ -22,6 +23,8 @@ __all__ = [
 ]
 
 RASTER_REPRS: Final = ("_repr_png_", "_repr_jpeg_")
+HEADING_LEVELS: Final = 6
+"""Heading levels ``doc.heading`` takes; the theme roles ``heading.1`` to ``heading.6``."""
 
 MOVETO: Final = 1
 LINETO: Final = 2
