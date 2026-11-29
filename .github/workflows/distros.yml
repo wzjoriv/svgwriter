@@ -36,7 +36,7 @@ jobs:
             tests: tests
           - image: debian:stable-slim
             setup: apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 python3-venv git libegl1 libgl1 libfontconfig1
-            tests: tests/platform tests/pathdata tests/transform tests/io
+            tests: tests/_internal/_platform tests/model/pathdata tests/model/transform tests/formats/io
     steps:
       - name: Distribution packages
         run: ${{ matrix.setup }}

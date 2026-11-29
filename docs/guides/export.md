@@ -112,7 +112,7 @@ design: a D2 file that opens with a `#` comment also looks like Markdown, and D2
 ## What each format keeps
 
 Checked by exporting a small drawing for each feature to every format that also reads, reading it back
-and comparing (`tests/formats/test_roundtrips.py`). "shapes" means the effect is drawn into plain
+and comparing (`tests/formats/test_kept_features.py`). "shapes" means the effect is drawn into plain
 outlines, which look the same but are no longer the effect itself; "reported" means the export says so
 in its `ExportLossWarning`.
 

@@ -30,7 +30,7 @@ MAX_PICTURES = 4
 INTERACTIVE = re.compile(
     r":hover|:active|:focus|<a[\s>]|begin=\"[^\"]*(?:click|dblclick|mouse\w+|focus\w*|activate)")
 """What marks a picture as responding to the pointer: a pseudo-class rule, a link, or event-based timing."""
-SAMPLE = ROOT / "tests" / "export" / "data" / "sample.excalidraw"
+SAMPLE = ROOT / "tests" / "formats" / "export" / "data" / "sample.excalidraw"
 
 def pages() -> list[Path]:
     """Docs pages with Python blocks."""

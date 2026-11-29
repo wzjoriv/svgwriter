@@ -25,9 +25,9 @@ MENU = ("New game", "Continue", "Options")
 # the menu, centred on the page.
 
 # %%
-def effect_choice(label: str, value: str) -> svg.widgets.Dropdown:
-    """The dropdown that picks the effect of *label*, starting at *value*."""
-    return svg.widgets.Dropdown(EFFECT_NAMES, value=value, label=label)
+def effect_choice(label: str) -> svg.widgets.Dropdown:
+    """The dropdown that picks the effect of *label*."""
+    return svg.widgets.Dropdown(EFFECT_NAMES, label=label)
 
 
 def heading(title: str, first: str, second: str) -> svg.Group:
@@ -41,8 +41,8 @@ def heading(title: str, first: str, second: str) -> svg.Group:
     return block
 
 
-@svg.widgets.controls(title=svg.widgets.Text("Star Drift"), first=effect_choice("first word", "fire"),
-                      second=effect_choice("second word", "metal"), buttons=effect_choice("buttons", "neon"))
+@svg.widgets.controls(title=svg.widgets.Text(), first=effect_choice("first word"),
+                      second=effect_choice("second word"), buttons=effect_choice("buttons"))
 def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "fire", second: str = "metal",
                  buttons: str = "neon") -> svg.Document:
     """Draw the starry backdrop, the title with an effect on each word, the blinking prompt and the menu."""
