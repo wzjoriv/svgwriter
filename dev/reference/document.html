@@ -364,7 +364,7 @@ the theme sheet of an existing <cite>root</cite>, else takes <code class="xref p
 <dl class="simple">
 <dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.elements.Svg</span></code></dt><dd><p>The root element wrapped by a document.</p>
 </dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Add a named size.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Add a named size.</p>
 </dd>
 </dl>
 </div>
@@ -1544,7 +1544,7 @@ screen sizes are pixels. Append <code class="docutils literal notranslate"><span
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>A canvas size: a width and a height counted in one unit.</p>
 <p>Look the built-in ones up as attributes of <a class="reference internal" href="#svgwriter.size" title="svgwriter.size"><code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.size</span></code></a> (<code class="docutils literal notranslate"><span class="pre">svg.size.a4</span></code>), add your own
-with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code>, and pass either to <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> or a
+with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code>, and pass either to <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> or a
 project’s <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1560,7 +1560,7 @@ project’s <code class="docutils literal notranslate"><span class="pre">size</s
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.size" title="svgwriter.size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.size</span></code></a></dt><dd><p>The built-in sizes by name.</p>
 </dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Register a size under a name.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Register a size under a name.</p>
 </dd>
 </dl>
 </div>
@@ -1653,7 +1653,7 @@ project’s <code class="docutils literal notranslate"><span class="pre">size</s
 <dd><p>The width and height of a size, turned for a <code class="docutils literal notranslate"><span class="pre">-landscape</span></code> or <code class="docutils literal notranslate"><span class="pre">-portrait</span></code> suffix.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><em>PageSize</em></a>) – A <a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageSize</span></code></a>, or a name from <code class="docutils literal notranslate"><span class="pre">svg.preset.size.list()</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;a4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>,
+<dd class="field-odd"><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><em>PageSize</em></a>) – A <a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageSize</span></code></a>, or a name from <code class="docutils literal notranslate"><span class="pre">svg.registry.size.list()</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;a4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;slide-16:9&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;instagram-story&quot;</span></code>, …), optionally followed by <code class="docutils literal notranslate"><span class="pre">-landscape</span></code> (long side
 across) or <code class="docutils literal notranslate"><span class="pre">-portrait</span></code> (long side down).</p>
 </dd>
@@ -1667,7 +1667,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.size</span></code></dt><dd><p>Add a size.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.size</span></code></dt><dd><p>Add a size.</p>
 </dd>
 </dl>
 </div>
@@ -1678,7 +1678,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">page_size</span><span class="p">(</span><span class="s2">"a44"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="c">...</span>
-<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown size 'a44'; did you mean 'a4'? (svg.preset.size adds one)</span>
+<span class="gr">svgwriter.errors.UnknownNameError</span>: <span class="n">unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)</span>
 </pre></div>
 </div>
 </dd></dl>

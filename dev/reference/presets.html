@@ -326,13 +326,13 @@
           <section id="preset-libraries">
 <h1>Preset libraries<a class="headerlink" href="#preset-libraries" title="Link to this heading">¶</a></h1>
 <p>Ready-made patterns, gradients, filters, markers and effects; see the <a class="reference internal" href="../guides/presets.html"><span class="std std-doc">Presets guide</span></a>
-for pictures of each. <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code> and <code class="docutils literal notranslate"><span class="pre">effect</span></code> (documented
-under <a class="reference internal" href="paths.html"><span class="std std-doc">Composite shapes and effects</span></a>) add your own to these catalogues; <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interpolator</span></code> adds how two values blend.</p>
+for pictures of each. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code> and <code class="docutils literal notranslate"><span class="pre">effect</span></code> (documented
+under <a class="reference internal" href="paths.html"><span class="std std-doc">Composite shapes and effects</span></a>) add your own to these catalogues; <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interpolator</span></code> adds how two values blend.</p>
 <p id="module-svgwriter.library.patterns">Ready-made patterns, used as paints: <code class="docutils literal notranslate"><span class="pre">fill=svg.patterns.stripes(angle=45,</span> <span class="pre">gap=6)</span></code>.</p>
 <p>Every pattern returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code> in user units that goes into the document’s
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when an element refers to it. Shapes take the theme role <code class="docutils literal notranslate"><span class="pre">&quot;pattern&quot;</span></code> (the palette’s primary
 color) unless a <code class="docutils literal notranslate"><span class="pre">color=</span></code> or another <code class="docutils literal notranslate"><span class="pre">role=</span></code> is given; <code class="docutils literal notranslate"><span class="pre">background=</span></code> fills behind them. Patterns
-registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.pattern</span></code> answer here too, and a built-in replaced with
+registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.pattern</span></code> answer here too, and a built-in replaced with
 <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> answers with the replacement.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -644,7 +644,7 @@ color); None draws them black.</p></li>
 <p>Blends between distant colors are sampled in OKLCH, so they stay vivid where a plain sRGB blend turns
 grey. Gradients are in bounding-box units, so one paint stretches to any shape; <code class="docutils literal notranslate"><span class="pre">mesh</span></code> is a pattern of
 layered radial blends. Colors left to the theme come from <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current</span></code>
-when the gradient is built. Gradients registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.gradient</span></code> answer here too.</p>
+when the gradient is built. Gradients registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.gradient</span></code> answer here too.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
@@ -838,7 +838,7 @@ when the gradient is built: build it inside <code class="docutils literal notran
 <p>Every function returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">Filter</span></code> that goes into the document’s <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when an element
 refers to it, with a region enlarged so blurs and shadows are not clipped, computed in sRGB. Single
 colors (shadows, outlines) default to theme roles (<code class="docutils literal notranslate"><span class="pre">&quot;filter.shadow&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;filter.ink&quot;</span></code>), so they follow
-the document theme. Filters registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.filter</span></code> answer here too.</p>
+the document theme. Filters registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.filter</span></code> answer here too.</p>
 <p>Filters combine into new filters: <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">&gt;&gt;</span> <span class="pre">g</span></code> chains, <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">+</span> <span class="pre">g</span></code> layers, <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">|</span> <span class="pre">g</span></code> blends (<code class="docutils literal notranslate"><span class="pre">screen</span></code>),
 <code class="docutils literal notranslate"><span class="pre">f.blend(g,</span> <span class="pre">mode=)</span></code> blends with any mode, and <code class="xref py py-meth docutils literal notranslate"><span class="pre">svgwriter.Filter.from_image()</span></code> turns a picture or
 element into a filter.</p>
@@ -2033,7 +2033,7 @@ Defaults to 4.</p></li>
 <p>Markers are sized in stroke widths, so heads grow with the line, and turn with it (<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>).
 They take the line-end theme role <code class="docutils literal notranslate"><span class="pre">&quot;arrow.head&quot;</span></code> (the palette’s foreground) unless a <code class="docutils literal notranslate"><span class="pre">color=</span></code> is given, and go into
 the document’s <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when a line refers to them. Markers registered with
-<code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.preset.marker</span></code> answer here too.</p>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.library.registry.marker</span></code> answer here too.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
@@ -2207,7 +2207,7 @@ where an effect and a filter share a name (<code class="docutils literal notrans
 anything else to the shorter side of its bounding box. Text stays text, selectable and searchable. On a range
 of a text, the characters move onto a copy of the text placed just above it (see
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">CharacterRange.isolate</span></code>), so filters reach exactly those characters;
-the text must already be in a document or group. Effects registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.preset.effect</span></code>
+the text must already be in a document or group. Effects registered with <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.registry.effect</span></code>
 answer here too.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -2539,7 +2539,7 @@ has none).</p></li>
 </dd></dl>
 
 <p id="module-svgwriter.library.interpolators">Built-in interpolators: how <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, tweens, morphs and batch blends mix numbers, transforms, path
-data, arrays, batches, elements, sequences and colours; add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interpolator</span></code>.</p>
+data, arrays, batches, elements, sequences and colours; add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interpolator</span></code>.</p>
 <p>They are tried in that order, after any of your own; the first whose <code class="docutils literal notranslate"><span class="pre">kind</span></code> matches both values blends them.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.library.interpolators.array">
@@ -2772,7 +2772,7 @@ name is not found or the registry is listed.</p>
 None, for registries filled at import time.</p></li>
 <li><p><strong>group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The entry-point group plugins register into. Defaults to None, which is <code class="docutils literal notranslate"><span class="pre">&quot;svgwriter.&lt;kind&gt;&quot;</span></code>.</p></li>
 <li><p><strong>adds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – What adds an entry, for the unknown-name message (<code class="docutils literal notranslate"><span class="pre">&quot;svg.themes.register&quot;</span></code>). Defaults to None,
-which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.preset.&lt;kind&gt;&quot;</span></code>.</p></li>
+which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.registry.&lt;kind&gt;&quot;</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2893,8 +2893,8 @@ which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.
 <dd><p>The message for an unknown <em>name</em>: the closest names and what adds one.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unknown</span><span class="p">(</span><span class="s2">"neonn"</span><span class="p">)</span>
-<span class="go">"unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unknown</span><span class="p">(</span><span class="s2">"neonn"</span><span class="p">)</span>
+<span class="go">"unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"</span>
 </pre></div>
 </div>
 </dd></dl>

@@ -363,7 +363,7 @@ The same steps from Python:</p>
 ├─ components/         reusable pieces: functions that return groups
 │  ├─ __init__.py
 │  └─ title_block.py
-├─ animations/         animation presets of this project (@svg.preset.animation)
+├─ animations/         animation presets of this project (@svg.registry.animation)
 │  ├─ __init__.py
 │  └─ bob.py
 ├─ assets/
@@ -552,7 +552,7 @@ PowerPoint slides read back as drawings.</p>
 </section>
 <section id="animations-and-components-of-your-own">
 <h2>Animations and components of your own<a class="headerlink" href="#animations-and-components-of-your-own" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code> (see
+<p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> (see
 <a class="reference internal" href="animation.html#presets-of-your-own"><span class="std std-ref">the animation guide</span></a>); importing the package registers them, so
 <code class="docutils literal notranslate"><span class="pre">element.animate.bob()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.apply(bob,</span> <span class="pre">height=8)</span></code> calls
 one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that return groups, styled by theme roles

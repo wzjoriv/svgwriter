@@ -392,7 +392,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.preset.font : Register font files or folders by family name.</span>
+<span class="sd">    svgwriter.registry.font : Register font files or folders by family name.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -556,10 +556,10 @@
 <div class="viewcode-block" id="Typeface.register">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Register the family in :data:`svgwriter.preset.font` under its name (done on construction).</span>
+<span class="w">        </span><span class="sd">"""Register the family in :data:`svgwriter.registry.font` under its name (done on construction).</span>
 
 <span class="sd">        A family registered earlier under the same name is replaced; to register a family from several</span>
-<span class="sd">        files without replacing, give them all to one :data:`svgwriter.preset.font` call. Installed</span>
+<span class="sd">        files without replacing, give them all to one :data:`svgwriter.registry.font` call. Installed</span>
 <span class="sd">        families need no registering, so this does nothing for them.</span>
 
 <span class="sd">        Returns</span>

@@ -512,7 +512,7 @@ just sets it, so the two lines below make the same picture:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
 </figure>
-<p>This holds for plugin filters and ones you register later with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.filter</span></code>. Where an effect and a
+<p>This holds for plugin filters and ones you register later with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.filter</span></code>. Where an effect and a
 filter share a name, the effect builds on the filter and wins in <code class="docutils literal notranslate"><span class="pre">el.effect</span></code>: <code class="docutils literal notranslate"><span class="pre">el.effect.neon()</span></code> paints a
 tube, adds the <code class="docutils literal notranslate"><span class="pre">neon</span></code> filter sized to the element and flickers, while <code class="docutils literal notranslate"><span class="pre">svg.filters.neon()</span></code> is only the glow.
 The effects are in the <a class="reference internal" href="presets.html#effects"><span class="std std-ref">Presets guide</span></a>.</p>

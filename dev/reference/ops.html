@@ -327,7 +327,7 @@
 <h1>Geometry operations and rendering<a class="headerlink" href="#geometry-operations-and-rendering" title="Link to this heading">¶</a></h1>
 <p>Boolean operations, measurement, text outlines and rendering, backed by skia.</p>
 <p>Font families live here too: <code class="docutils literal notranslate"><span class="pre">Typeface</span></code> (also <code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code>), its <code class="docutils literal notranslate"><span class="pre">Face</span></code> objects with <code class="docutils literal notranslate"><span class="pre">FaceMetrics</span></code>,
-registered by name in <code class="docutils literal notranslate"><span class="pre">svg.preset.font</span></code>; see <a class="reference internal" href="../guides/text.html#typography"><span class="std std-ref">Typography</span></a>. <code class="docutils literal notranslate"><span class="pre">Document.embed_fonts</span></code>
+registered by name in <code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code>; see <a class="reference internal" href="../guides/text.html#typography"><span class="std std-ref">Typography</span></a>. <code class="docutils literal notranslate"><span class="pre">Document.embed_fonts</span></code>
 writes the faces a document uses as <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rules.</p>
 <p id="module-svgwriter.ops">Geometry backed by skia: boolean operations, measurement, text outlines.</p>
 <p>The same features are reachable from elements: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">b</span></code>,
@@ -807,7 +807,7 @@ None.</p></li>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.preset.font</span></code></dt><dd><p>Register font files or folders by family name.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.registry.font</span></code></dt><dd><p>Register font files or folders by family name.</p>
 </dd>
 </dl>
 </div>
@@ -920,9 +920,9 @@ requires every file to belong to one family.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.ops.Typeface.register">
 <span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.ops.Typeface" title="svgwriter.ops.typeface.Typeface"><span class="pre">Typeface</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/typeface.html#Typeface.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.Typeface.register" title="Link to this definition">¶</a></dt>
-<dd><p>Register the family in <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.preset.font</span></code> under its name (done on construction).</p>
+<dd><p>Register the family in <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.registry.font</span></code> under its name (done on construction).</p>
 <p>A family registered earlier under the same name is replaced; to register a family from several
-files without replacing, give them all to one <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.preset.font</span></code> call. Installed
+files without replacing, give them all to one <code class="xref py py-data docutils literal notranslate"><span class="pre">svgwriter.registry.font</span></code> call. Installed
 families need no registering, so this does nothing for them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1345,7 +1345,7 @@ size blend every item at once.
 Inside elements, attribute values that cannot be blended (keywords,
 different strings, lists of different lengths) switch at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0.5</span></code>, as
 SMIL’s discrete mode does. Each kind of value blends with an
-interpolator; add or replace them with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interpolator</span></code>.</p>
+interpolator; add or replace them with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interpolator</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1384,7 +1384,7 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="c">...</span>
-<span class="gr">TypeError</span>: <span class="n">cannot interpolate int and str; teach it with @svg.preset.interpolator</span>
+<span class="gr">TypeError</span>: <span class="n">cannot interpolate int and str; teach it with @svg.registry.interpolator</span>
 </pre></div>
 </div>
 </dd></dl>

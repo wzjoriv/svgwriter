@@ -468,7 +468,7 @@ None resets it to 0.</p>
 <dt class="sig sig-object py" id="svgwriter.model.elements.Element.interact">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interact</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Interactions</span><span class="p"><span class="pre">[</span></span><span class="pre">Self</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Element.interact" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">button.interact.button()</span></code> or <code class="docutils literal notranslate"><span class="pre">button.interact(&quot;button&quot;)</span></code>;
-add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.interaction</span></code>.</p>
+add your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Interactions</em> – The presets; each call applies one and returns this element.</p>
@@ -541,7 +541,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.preset.behavior</span></code></dt><dd><p>Write a behavior.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.behavior</span></code></dt><dd><p>Write a behavior.</p>
 </dd>
 </dl>
 </div>
@@ -9728,7 +9728,7 @@ Defaults to False.</p></li>
 </section>
 <section id="animation-presets">
 <h2>Animation presets<a class="headerlink" href="#animation-presets" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">element.animate</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Motion</span></code>; its methods add SMIL children and chain. <code class="docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">element.animate</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Motion</span></code>; its methods add SMIL children and chain. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code>
 adds presets of your own as more methods, and <code class="docutils literal notranslate"><span class="pre">Motion.apply</span></code> runs any animation function with typed
 options (see <a class="reference internal" href="paths.html#preset-functions"><span class="std std-ref">Preset functions</span></a>).</p>
 <dl class="py class">
@@ -9744,8 +9744,8 @@ state; default True) and <code class="docutils literal notranslate"><span class=
 (a name such as <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, a bézier 4-tuple, <code class="docutils literal notranslate"><span class="pre">(&quot;steps&quot;,</span> <span class="pre">n)</span></code> or
 a function; see <code class="xref py py-class docutils literal notranslate"><span class="pre">Ease</span></code>). <code class="docutils literal notranslate"><span class="pre">show</span></code> and <code class="docutils literal notranslate"><span class="pre">hide</span></code> act at
 one instant, so they take only the moment. Presets added with
-<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code> are methods too, and so are behaviors
-(<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.behavior</span></code>), which attach to the scene owning the element.</p>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> are methods too, and so are behaviors
+(<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior</span></code>), which attach to the scene owning the element.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – What to animate.</p>
@@ -9817,7 +9817,7 @@ this element.</p></li>
 <span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">function:</span> <span class="pre">~collections.abc.Callable[[~typing.Concatenate[~svgwriter.model.elements._motion.Motion,</span> <span class="pre">~P]],</span> <span class="pre">~svgwriter.model.elements._motion.Motion</span> <span class="pre">|</span> <span class="pre">None],</span> <span class="pre">*args:</span> <span class="pre">~typing.~P,</span> <span class="pre">**kwargs:</span> <span class="pre">~typing.~P</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Motion" title="svgwriter.model.elements._motion.Motion"><span class="pre">Motion</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/_motion.html#Motion.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Motion.apply" title="Link to this definition">¶</a></dt>
 <dd><p>Run an animation function on this element: <code class="docutils literal notranslate"><span class="pre">function(self,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code>.</p>
 <p>Typed with the function’s own parameters, so editors complete and check its options. The
-function need not be registered; <code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.preset.animation</span></code> also makes it
+function need not be registered; <code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> also makes it
 <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

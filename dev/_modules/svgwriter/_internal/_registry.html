@@ -366,7 +366,7 @@
 <span class="sd">        The entry-point group plugins register into. Defaults to None, which is ``"svgwriter.&lt;kind&gt;"``.</span>
 <span class="sd">    adds : str, optional</span>
 <span class="sd">        What adds an entry, for the unknown-name message (``"svg.themes.register"``). Defaults to None,</span>
-<span class="sd">        which is ``"svg.preset.&lt;kind&gt;"``.</span>
+<span class="sd">        which is ``"svg.registry.&lt;kind&gt;"``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -379,7 +379,7 @@
                  <span class="n">adds</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">kind</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">group</span> <span class="ow">or</span> <span class="n">ENTRY_POINT_PREFIX</span> <span class="o">+</span> <span class="n">kind</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">adds</span> <span class="o">=</span> <span class="n">adds</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"svg.preset.</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adds</span> <span class="o">=</span> <span class="n">adds</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"svg.registry.</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">builtins</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_load_builtins</span> <span class="o">=</span> <span class="n">builtins</span>
@@ -571,8 +571,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.preset.effect.unknown("neonn")</span>
-<span class="sd">        "unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"</span>
+<span class="sd">        &gt;&gt;&gt; svg.registry.effect.unknown("neonn")</span>
+<span class="sd">        "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"</span>
 <span class="sd">        """</span>
         <span class="n">close</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="n">n</span><span class="o">=</span><span class="n">SUGGESTIONS</span><span class="p">)</span>
         <span class="n">hint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; did you mean </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">))</span><span class="si">}</span><span class="s2">?"</span> <span class="k">if</span> <span class="n">close</span> <span class="k">else</span> <span class="s2">""</span>

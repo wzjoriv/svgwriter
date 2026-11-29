@@ -1,8 +1,8 @@
 # Preset libraries
 
 Ready-made patterns, gradients, filters, markers and effects; see the [Presets guide](../guides/presets.md)
-for pictures of each. `@svg.preset.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
-under [Composite shapes and effects](paths.md)) add your own to these catalogues; `@svg.preset.interpolator` adds how two values blend.
+for pictures of each. `@svg.registry.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
+under [Composite shapes and effects](paths.md)) add your own to these catalogues; `@svg.registry.interpolator` adds how two values blend.
 
 ```{eval-rst}
 .. automodule:: svgwriter.library.patterns

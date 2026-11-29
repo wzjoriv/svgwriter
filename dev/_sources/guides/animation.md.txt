@@ -117,27 +117,27 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
 flashes it when pressed, and `el.interact.highlight(color=...)` outlines it on hover (`el.interact("button")`
 takes the name as data). Register your own
-with `@svg.preset.interaction`; `on()` also accepts any SVG 1.1 event name (`"mousemove"`, `"activate"`, ...):
+with `@svg.registry.interaction`; `on()` also accepts any SVG 1.1 event name (`"mousemove"`, `"activate"`, ...):
 
 ```python
-@svg.preset.interaction
+@svg.registry.interaction
 def nudge(element: svg.Element, *, distance: float = 4) -> None:
     element.interact.hover(opacity=0.9)
     element.animate.on("click").move_by(0, -distance, dur=0.15)
 
 
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
-svg.preset.interaction.unregister("nudge")
+svg.registry.interaction.unregister("nudge")
 ```
 
 ## Presets of your own
 
-A reusable animation is a typed function decorated with `@svg.preset.animation`. Its first positional
+A reusable animation is a typed function decorated with `@svg.registry.animation`. Its first positional
 parameter is the element's `Motion` (what `el.animate` returns), every option is keyword-only with a
 default, and it returns the motion so calls chain:
 
 ```python
-@svg.preset.animation
+@svg.registry.animation
 def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
         ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
@@ -154,16 +154,16 @@ row = stage.group()
 row += [svg.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
 row.animate.stagger("bob", step=0.2, height=6)
 stage.at(0.5)       # the dot at the top of its bob, the row part-way through its stagger
-print(svg.preset.animation.list()[-1])
-svg.preset.animation.unregister("bob")
+print(svg.registry.animation.list()[-1])
+svg.registry.animation.unregister("bob")
 ```
 
 The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`
 showing the expected signature. Returning None is accepted too; `apply` returns the motion either way.
-`@svg.preset.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
+`@svg.registry.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
 the function that owns it, built-in presets included; `replace=True` replaces one on purpose (a
 replacement can still call the original as `svg.Motion.spin(motion, ...)`), and unregistering the
-replacement brings the built-in back. `svg.preset.animation.list()` lists the built-in presets and
+replacement brings the built-in back. `svg.registry.animation.list()` lists the built-in presets and
 yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
 `el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
 answer both forms the same way.
@@ -256,7 +256,7 @@ Attribute values inside elements that cannot blend (keywords such as `none`, fon
 lengths) switch halfway, as SMIL does. Called directly on two values it cannot blend, `interpolate` raises
 `TypeError`.
 
-Each kind of value blends with an interpolator from `svg.preset.interpolator`, a registry like the other
+Each kind of value blends with an interpolator from `svg.registry.interpolator`, a registry like the other
 presets: `number`, `matrix`, `path`, `array`, `batch`, `element`, `sequence` and `color`, tried in that order.
 Register `f(a, b, t) -> value` for a type or predicate (`kind=`), for an attribute (`attribute=`), or both;
 yours are tried first, and `replace=True` under a built-in's name changes how that kind blends. Attribute
@@ -267,12 +267,12 @@ class Weight(int):
     pass
 
 
-@svg.preset.interpolator(kind=Weight)
+@svg.registry.interpolator(kind=Weight)
 def weight(a: Weight, b: Weight, t: float) -> Weight:
     return Weight(round(a + (b - a) * t, -2))
 
 
-@svg.preset.interpolator(attribute="stroke_width")
+@svg.registry.interpolator(attribute="stroke_width")
 def whole_widths(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t)
 
@@ -284,8 +284,8 @@ thick = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=12)
 steps = svg.Document(260, 80)                            # widths 1 to 12 in whole steps
 for i in range(9):
     steps.add(svg.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
-svg.preset.interpolator.unregister("weight")
-svg.preset.interpolator.unregister("whole_widths")
+svg.registry.interpolator.unregister("weight")
+svg.registry.interpolator.unregister("whole_widths")
 ```
 
 Packages ship interpolators through the `svgwriter.interpolator` entry-point group (see
