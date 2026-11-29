@@ -148,8 +148,8 @@
   </g>
   <text x="16" y="267" style="font-family:Arial;font-weight:bold" class="role-text">Gloves, bags and tea are provided.</text>
   <line x1="16" y1="277" x2="194" y2="277" stroke="#c9bfae" stroke-width="0.3"/>
-  <a xlink:href="https://coastwatch.example/cleanup">
-    <text x="16" y="284" style="font-family:Arial" class="role-caption">Organised by Coastwatch Volunteers  ·  sign up at coastwatch.example/cleanup</text>
+  <a xlink:href="https://oceanconservancy.org/work/plastics/cleanups-icc/">
+    <text x="16" y="284" style="font-family:Arial" class="role-caption">Organised by Coastwatch Volunteers  ·  find a clean-up near you at oceanconservancy.org</text>
   </a>
   <text x="194" y="284" style="font-family:Arial;text-anchor:end" class="role-caption">svgwriter</text>
 </svg>
