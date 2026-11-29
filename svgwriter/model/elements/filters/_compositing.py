@@ -30,7 +30,7 @@ __all__ = ["BlendMode", "CompositeOperator", "FeBlend", "FeComposite"]
 
 
 class BlendMode(Keyword):
-    """Blend modes of :class:`FeBlend`.
+    """Blend modes of :class:`FeBlend`: the five of SVG 1.1 and the CSS modes of Filter Effects 1.
 
     Examples
     --------
@@ -44,6 +44,17 @@ class BlendMode(Keyword):
     SCREEN = "screen"
     DARKEN = "darken"
     LIGHTEN = "lighten"
+    OVERLAY = "overlay"
+    COLOR_DODGE = "color-dodge"
+    COLOR_BURN = "color-burn"
+    HARD_LIGHT = "hard-light"
+    SOFT_LIGHT = "soft-light"
+    DIFFERENCE = "difference"
+    EXCLUSION = "exclusion"
+    HUE = "hue"
+    SATURATION = "saturation"
+    COLOR = "color"
+    LUMINOSITY = "luminosity"
 
 
 class CompositeOperator(Keyword):
