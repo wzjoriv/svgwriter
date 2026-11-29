@@ -111,7 +111,7 @@ def _picture_run(number: int, identifier: str, box: Any) -> str:
 
 def _shape_run(number: int, item: Item, parse_xml: Any) -> list[str]:
     """A flattened item as an anchored custom-geometry Word shape, or nothing when it has no area."""
-    from lxml import etree
+    from lxml import etree  # type: ignore[attr-defined]
 
     from ....ops import from_skia, to_skia
 

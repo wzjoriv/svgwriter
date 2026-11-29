@@ -41,6 +41,7 @@ class SupportsSVG(Protocol):
         str
             The attribute value as SVG text.
         """
+        ...
 
 
 @runtime_checkable

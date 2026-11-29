@@ -28,7 +28,7 @@ from ._typing import P
 if TYPE_CHECKING:
     from .._document.sizes import PageSize
     from ..document import Document
-    from ..model.elements import Motion
+    from ..model.elements import Filter, LinearGradient, Marker, Motion, Pattern, RadialGradient
     from ..model.elements.core import Element
     from ..model.elements.text import Character, CharacterRange
     from ..model.pathdata.data import PathData
@@ -71,6 +71,7 @@ __all__ = [
 
 F = TypeVar("F", bound=Callable[..., Any])
 E = TypeVar("E", bound="Element")
+D = TypeVar("D", bound="Element")
 K = TypeVar("K", bound="type[Converter] | Converter")
 
 _POSITIONAL = (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
@@ -240,7 +241,7 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
     __call__ = register
 
 
-class DefinitionPresets(Registry[Callable[..., "Element"]]):
+class DefinitionPresets(Registry[Callable[..., D]]):
     """Pattern, filter, gradient or marker presets: functions building a reusable definition.
 
     Each registered function joins its catalogue (``svg.patterns``, ``svg.filters``, ``svg.gradients``,
@@ -284,11 +285,11 @@ class DefinitionPresets(Registry[Callable[..., "Element"]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., Element]) -> Callable[..., Element]:
+    def prepare(self, name: str, item: Callable[..., D]) -> Callable[..., D]:
         kind, types = self.kind, self._types
 
         @functools.wraps(item)
-        def wrapper(*args: Any, **kwargs: Any) -> Element:
+        def wrapper(*args: Any, **kwargs: Any) -> D:
             from ..model.theme.theme import remember_definition, theme_probe
 
             with theme_probe() as themed:
@@ -341,7 +342,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
     'feGaussianBlur'
     """
 
-    def __init__(self, kind: str, filters: Registry[Callable[..., Element]]) -> None:
+    def __init__(self, kind: str, filters: Registry[Callable[..., Filter]]) -> None:
         super().__init__(kind)
         self._filters = filters
         self._from_filters: dict[str, tuple[Callable[..., Element], Callable[..., Element]]] = {}
@@ -1005,10 +1006,11 @@ ANIMATIONS: Final = AnimationPresets("animation")
 BEHAVIORS: Final = BehaviorPresets("behavior")
 SHAPES: Final = ShapePresets("shape")
 SIZES: Final = SizePresets("size")
-PATTERNS: Final = DefinitionPresets("pattern", _types("Pattern"))
-FILTERS: Final = DefinitionPresets("filter", _types("Filter"))
-GRADIENTS: Final = DefinitionPresets("gradient", _types("LinearGradient", "RadialGradient", "Pattern"))
-MARKERS: Final = DefinitionPresets("marker", _types("Marker"))
+PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
+FILTERS: Final[DefinitionPresets[Filter]] = DefinitionPresets("filter", _types("Filter"))
+GRADIENTS: Final[DefinitionPresets[LinearGradient | RadialGradient | Pattern]] = DefinitionPresets(
+    "gradient", _types("LinearGradient", "RadialGradient", "Pattern"))
+MARKERS: Final[DefinitionPresets[Marker]] = DefinitionPresets("marker", _types("Marker"))
 EFFECTS: Final = EffectPresets("effect", FILTERS)
 INTERACTIONS: Final = InteractionPresets("interaction")
 PATH_EFFECTS: Final = PathEffectPresets("path_effect")

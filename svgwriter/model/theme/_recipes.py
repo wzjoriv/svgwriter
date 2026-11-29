@@ -177,7 +177,9 @@ def _patch(current: object, new: object, root: Element, held: Held) -> object:
 
 def defs_of(root: Element) -> Element | None:
     """The first ``<defs>`` child of *root*, or None."""
-    return next((child for child in root.children if getattr(child, "tag", None) == "defs"), None)
+    from ..elements.core import Element
+
+    return next((child for child in root.children if isinstance(child, Element) and child.tag == "defs"), None)
 
 
 @contextmanager

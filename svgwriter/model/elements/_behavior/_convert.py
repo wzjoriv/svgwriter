@@ -13,6 +13,7 @@ from ._transformable import Transformable
 if TYPE_CHECKING:
     import numpy as np
 
+    from ...._internal._typing import Units
     from ....types import ColorLike
     from ...pathdata.data import BBox
     from ..filters import Filter
@@ -164,7 +165,7 @@ class Convertible(Transformable):
         copy.set("filter", filter)
         return copy
 
-    def clip(self: E, *shapes: Element, units: str | None = None) -> E:
+    def clip(self: E, *shapes: Element, units: Units | None = None) -> E:
         """Clip to the union of *shapes* (or a ``ClipPath``) and return ``self``.
 
         Shapes are in this element's local coordinates, so the clip moves

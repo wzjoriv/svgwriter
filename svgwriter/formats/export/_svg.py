@@ -117,7 +117,8 @@ def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
     sheet.root.set("height", None)
     for index, page in enumerate(pages, 1):
         copy = Document.from_string(page.to_string())
-        content = [child.clone() for child in copy.root.children if child.get("id") != STYLE_ID]
+        content = [child.clone() for child in copy.root.children
+                   if not isinstance(child, str) and child.get("id") != STYLE_ID]
         name = page.root.get("id") or SPRITE_ID.format(index)
         sheet.add(Symbol(*content, id=name, view_box=copy.root.get("viewBox")))
     return sheet.to_string(**options)
@@ -158,8 +159,13 @@ def read_svg(data: bytes, **options: Any) -> Document:
 
 class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
                 interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP):
-    write = staticmethod(svg_text)
-    read = staticmethod(read_svg)
+    def write(self, document: Document, **options: Any) -> str:
+        """SVG 1.1 text (links, ``<a>`` and ids preserved); options as :class:`~svgwriter.formats.io.SerializeOptions`."""
+        return svg_text(document, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """SVG or gzip-compressed SVG."""
+        return read_svg(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """An ``<svg>`` root after the XML prolog, plain or gzip-compressed (SVGZ)."""
@@ -170,9 +176,14 @@ class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svg
 
 class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,
                    interactive=True, animated=True, links=True):
-    write = staticmethod(sprite)
+    def write(self, documents: Document | Sequence[Document], **options: Any) -> str:
+        """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``."""
+        return sprite(documents, **options)
 
 
 class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True, animated=True,
                  links=True):
-    write = staticmethod(svgz)
+    def write(self, document: Document, **options: Any) -> bytes:
+        """Gzip-compressed SVG."""
+        return svgz(document, **options)
+

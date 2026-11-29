@@ -191,19 +191,22 @@ class _PathReader:
         every = _expand(styles.get("every node", []), styles)
         options = self.inherited + every + _expand(pairs, styles)
         keys = dict(options)
-        fraction = float(keys["pos"]) if keys.get("pos") else next((f for k, f in NODE_POSITIONS.items() if k in keys), None)
+        pos = keys.get("pos")
+        fraction = float(pos) if pos else next((f for k, f in NODE_POSITIONS.items() if k in keys), None)
         if at is not None:
             x, y = self.lookup(at) or self.frame.absolute(at)
         else:
             x, y = self.last if fraction is None else self.along(fraction)
         label = "" if coordinate else _plain(content or "")
-        if label and keys.get("anchor") in BASE_ANCHORS:
+        base_anchor = BASE_ANCHORS.get(keys.get("anchor") or "")
+        if label and base_anchor is not None:
             style = _style("path", options, self.context.colors)
             x, y = x + _length(keys, "xshift", 0.0), y - _length(keys, "yshift", 0.0)
-            text = Text(label, x=x, y=y, text_anchor=BASE_ANCHORS[keys["anchor"]],
+            text = Text(label, x=x, y=y, text_anchor=base_anchor,
                         fill=_hex(style.text_color or style.color), **_font(keys))
-            if keys.get("rotate"):
-                text.rotate(-float(keys["rotate"]), about=(x, y))
+            rotate = keys.get("rotate")
+            if rotate:
+                text.rotate(-float(rotate), about=(x, y))
             self.extras.append(text)
             return i
         shape, half_width, half_height = ("rectangle", 0.0, 0.0) if coordinate else _geometry(label, keys)
@@ -295,7 +298,8 @@ def _geometry(label: str, keys: dict[str, str | None]) -> tuple[str, float, floa
     height = (NODE_TEXT_HEIGHT if label else 0.0) + 2 * _length(keys, "inner ysep", sep)
     size = _length(keys, "minimum size", 0.0)
     least_width, least_height = (max(size, _length(keys, f"minimum {axis}", 0.0)) / 2 for axis in ("width", "height"))
-    shape = keys.get("shape") if keys.get("shape") in NODE_SHAPES else next((k for k in NODE_SHAPES if k in keys), "rectangle")
+    named = keys.get("shape")
+    shape = named if named is not None and named in NODE_SHAPES else next((k for k in NODE_SHAPES if k in keys), "rectangle")
     if shape == "circle":
         radius = max(math.hypot(width, height) / 2, least_width, least_height)
         return shape, radius, radius

@@ -4,7 +4,10 @@ Constants for layout groups: alignment and distribution names, track keywords an
 
 from __future__ import annotations
 
-from typing import Final
+from typing import TYPE_CHECKING, Final
+
+if TYPE_CHECKING:
+    from ...types import LayoutMeasure
 
 __all__ = [
     "ALIGNMENTS",
@@ -33,7 +36,7 @@ __all__ = [
 VISUAL: Final = "visual"
 """Layouts measure children by their visual box unless told otherwise."""
 GEOMETRY: Final = "geometry"
-MEASURES: Final = (VISUAL, GEOMETRY)
+MEASURES: Final[tuple[LayoutMeasure, ...]] = (VISUAL, GEOMETRY)
 """The boxes a layout can measure children by."""
 
 START: Final = "start"

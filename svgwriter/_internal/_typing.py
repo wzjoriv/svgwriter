@@ -64,6 +64,7 @@ __all__ = [
     "SpreadMethod",
     "Stack",
     "T",
+    "TransformKind",
     "Units",
     "ValueRange",
 ]
@@ -91,6 +92,7 @@ LineCap = Literal["butt", "round", "square", "inherit"]
 LineJoin = Literal["miter", "round", "bevel", "inherit"]
 FillRule = Literal["nonzero", "evenodd", "inherit"]
 Units = Literal["userSpaceOnUse", "objectBoundingBox"]
+TransformKind = Literal["translate", "scale", "rotate", "skewX", "skewY"]
 SpreadMethod = Literal["pad", "reflect", "repeat"]
 BlendModeName = Literal[
     "normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light",

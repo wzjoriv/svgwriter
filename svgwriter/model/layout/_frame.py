@@ -255,7 +255,7 @@ class Frame(Group):
     def measure(self, value: LayoutMeasure) -> None:
         from ._stack import check_choice
 
-        self._measure = check_choice(value, MEASURES, "measure")
+        self._measure: LayoutMeasure = check_choice(value, MEASURES, "measure")
 
     def append(self, child: C) -> C:
         """Append a child, which takes the last layout slot, and return it.

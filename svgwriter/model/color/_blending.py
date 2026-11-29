@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import replace
 from numbers import Real
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from ..._internal._typing import Opacity
 from ._channels import ColorChannels
@@ -15,6 +15,8 @@ from ._constants import DEGREES, HUE_CHANNEL, HUE_METHODS
 from ._spaces import Triple, color_space, convert
 
 if TYPE_CHECKING:
+    from typing_extensions import Self
+
     from ...types import ColorLike, ColorSpaceName, HueMethod
     from .color import Color
 
@@ -62,7 +64,7 @@ def _lerp(start: Sequence[float], end: Sequence[float], weight: float) -> Triple
 class ColorBlending(ColorChannels):
     """Adjustments and operators shared by :class:`~svgwriter.model.color.Color`."""
 
-    def with_alpha(self, alpha: Opacity) -> Color:
+    def with_alpha(self, alpha: Opacity) -> Self:
         """Return the same color with a different alpha.
 
         Parameters
@@ -217,7 +219,8 @@ class ColorBlending(ColorChannels):
             channels[index] = (first + (second - first) * weight) % DEGREES
             mixed = (channels[0], channels[1], channels[2])
         if self.source is None and other.source is None:
-            return Color(*(min(max(c, 0.0), 1.0) for c in convert(mixed, target, "srgb")), alpha)
+            r, g, b = (min(max(c, 0.0), 1.0) for c in convert(mixed, target, "srgb"))
+            return Color(r, g, b, alpha)
         return Color.from_space(space, mixed, alpha)
 
     def scale(self, factor: float) -> Color:
@@ -243,7 +246,8 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, clamp
 
-        return Color(*(clamp(c * factor, 0.0, 1.0) for c in self.rgb), self.a)
+        r, g, b = (clamp(c * factor, 0.0, 1.0) for c in self.rgb)
+        return Color(r, g, b, self.a)
 
     def __add__(self, other: ColorLike) -> Color:
         """Mix evenly with another color (``color + other``)."""
@@ -256,7 +260,7 @@ class ColorBlending(ColorChannels):
         from .color import as_color
 
         try:
-            return as_color(other).mix(self)
+            return as_color(other).mix(cast("Color", self))
         except (TypeError, ValueError):
             return NotImplemented
 
@@ -265,7 +269,8 @@ class ColorBlending(ColorChannels):
         from .color import Color
 
         if isinstance(factor, Color):
-            return Color(*(a * b for a, b in zip(self.rgba, factor.rgba, strict=True)))
+            r, g, b, a = (x * y for x, y in zip(self.rgba, factor.rgba, strict=True))
+            return Color(r, g, b, a)
         if isinstance(factor, Real):
             return self.scale(float(factor))
         return NotImplemented
