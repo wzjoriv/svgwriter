@@ -73,11 +73,11 @@ class HeroBanner(svg.Scene):
 
 # %%
 @svg.widgets.controls(
-    count=svg.widgets.IntSlider(1, len(BLOBS), value=5, label="blobs"),
-    melt=svg.widgets.Slider(4, 30, step=1, value=MELT, label="gooeyness"),
-    speed=svg.widgets.Slider(0.5, 3, step=0.25, value=1.0),
-    headline=svg.widgets.Text(HEADLINE),
-    action=svg.widgets.Text(ACTION, label="button"),
+    count=svg.widgets.IntSlider(1, len(BLOBS), label="blobs"),
+    melt=svg.widgets.Slider(4, 30, step=1, label="gooeyness"),
+    speed=svg.widgets.Slider(0.5, 3, step=0.25),
+    headline=svg.widgets.Text(),
+    action=svg.widgets.Text(label="button"),
 )
 def hero_banner(doc: svg.Document, *, count: int = 5, melt: float = MELT, speed: float = 1.0,
                 headline: str = HEADLINE, action: str = ACTION) -> svg.Document:

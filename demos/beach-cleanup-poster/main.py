@@ -41,12 +41,12 @@ ACCENTS = ("primary", "secondary", "accent")
 
 # %%
 @svg.widgets.controls(
-    theme=svg.widgets.Segmented(list(themes), value="project"),
-    hue=svg.widgets.Slider(-180, 180, step=5, value=0, format="{:.0f}°", label="accent hue shift"),
-    title=svg.widgets.Text("Beach Clean-Up"),
-    date=svg.widgets.Text("Saturday 14 March 2026"),
-    time=svg.widgets.Text("9:00 – 12:00"),
-    place=svg.widgets.Text("Long Strand, by the lifeguard flag"),
+    theme=svg.widgets.Segmented(list(themes)),
+    hue=svg.widgets.Slider(-180, 180, step=5, format="{:.0f}°", label="accent hue shift"),
+    title=svg.widgets.Text(),
+    date=svg.widgets.Text(),
+    time=svg.widgets.Text(),
+    place=svg.widgets.Text(),
 )
 def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: str = "Beach Clean-Up",
            date: str = "Saturday 14 March 2026", time: str = "9:00 – 12:00",
