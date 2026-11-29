@@ -7,21 +7,24 @@ from __future__ import annotations
 from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
+from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
 from ..elements.core import Child, Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
-from ._constants import TOLERANCE
+from ._constants import MEASURES, TOLERANCE, VISUAL
 from ._lengths import Edges, edges, resolve, user_scale
 from ._measure import extent, measuring, move, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength, PaddingLike
+    from ...types import LayoutLength, LayoutMeasure, PaddingLike
 
 __all__ = ["Frame", "settle", "settled"]
+
+C = TypeVar("C", bound=Child)
 
 _DONE: ContextVar[set[int] | None] = ContextVar("svgwriter_layout_pass", default=None)
 
@@ -124,6 +127,11 @@ class Frame(Group):
     background : Element or str, optional
         A shape sized to the frame and drawn behind the children, or a theme role name for a
         plain rect in that role. Defaults to None.
+    measure : {"visual", "geometry"}, optional
+        The box children take up: ``"visual"`` includes what paints outside the geometry
+        (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
+        keep clear of neighbours, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
+        Defaults to ``"visual"``.
     **kwargs
         Presentation, core and other ``<g>`` attributes in Python spelling.
 
@@ -132,6 +140,11 @@ class Frame(Group):
     Lengths are numbers of user units, or lengths with units (``"2mm"``, ``svg.mm(2)``). In a
     document whose ``viewBox`` counts in a physical unit (``Document(size="a4")``), lengths with
     units convert to that unit, so ``gap=svg.mm(2)`` is 2 mm on paper.
+
+    The layout order of the children (their :attr:`slots`) is kept apart from their drawing
+    order: :meth:`~svgwriter.Element.to_front`, :meth:`~svgwriter.Element.swap`,
+    :meth:`~svgwriter.Element.sort` and the other drawing-order methods change only which child
+    paints over which, never where it sits. :meth:`move` changes the slot.
 
     Examples
     --------
@@ -155,9 +168,11 @@ class Frame(Group):
         width: LayoutLength | None = None,
         height: LayoutLength | None = None,
         background: Element | str | None = None,
+        measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
         Frame.made = True
+        self.measure = measure
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -218,6 +233,177 @@ class Frame(Group):
     @height.setter
     def height(self, value: LayoutLength | None) -> None:
         self._height = value
+
+    @property
+    def measure(self) -> LayoutMeasure:
+        """The box children take up: ``"visual"`` (stroke and effects included) or ``"geometry"``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> ringed = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
+        >>> row = svg.HStack(ringed, svg.rect(0, 0, 10, 10))
+        >>> row[1].bbox.x
+        12.0
+        >>> row.measure = "geometry"
+        >>> row[1].bbox.x
+        10.0
+        """
+        return self._measure
+
+    @measure.setter
+    def measure(self, value: LayoutMeasure) -> None:
+        from ._stack import check_choice
+
+        self._measure = check_choice(value, MEASURES, "measure")
+
+    def append(self, child: C) -> C:
+        """Append a child, which takes the last layout slot, and return it.
+
+        Parameters
+        ----------
+        child : Element or str
+            The child to append.
+
+        Returns
+        -------
+        Element or str
+            The appended child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> row = svg.HStack(svg.rect(0, 0, 4, 4))
+        >>> late = row.append(svg.rect(0, 0, 4, 4))
+        >>> late.bbox.x
+        4.0
+        """
+        super().append(child)
+        if isinstance(child, Element) and child is not self._background_child:
+            slots = self._slot_list()
+            if any(item is child for item in slots):
+                slots.remove(child)
+            slots.append(child)
+        return child
+
+    def insert(self, index: int, child: C) -> C:
+        """Insert a child at *index*, in both drawing and layout order, and return it.
+
+        Parameters
+        ----------
+        index : int
+            Position among the children.
+        child : Element or str
+            The child to insert.
+
+        Returns
+        -------
+        Element or str
+            The inserted child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> row = svg.HStack(svg.rect(0, 0, 4, 4))
+        >>> first = row.insert(0, svg.rect(0, 0, 2, 2))
+        >>> row[1].bbox.x
+        2.0
+        """
+        super().insert(index, child)
+        if isinstance(child, Element) and child is not self._background_child:
+            slots = [item for item in self._slot_list() if item is not child]
+            position = next(i for i, item in enumerate(self.children) if item is child)
+            later = {id(item) for item in self.children[position + 1:]}
+            following = next((i for i, item in enumerate(slots) if id(item) in later), len(slots))
+            slots.insert(following, child)
+            self._slot_list()[:] = slots
+        return child
+
+    def _slot_list(self) -> list[Element]:
+        slots: list[Element] = self.__dict__.setdefault("_slots", [])
+        return slots
+
+    @property
+    def slots(self) -> list[Element]:
+        """The laid-out children in layout order (a new list); :meth:`move` changes it.
+
+        Drawing order (the children's order, changed by ``to_front``, ``swap``, ``sort``, ...)
+        does not change the layout order. A child put in place of another (``frame[i] = el``,
+        a swap with another group) takes over its slot.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> a, b = svg.rect(0, 0, 4, 4), svg.circle(0, 0, 2)
+        >>> row = svg.HStack(a, b)
+        >>> _ = a.to_front()
+        >>> [child.tag for child in row], [child.tag for child in row.slots]
+        (['circle', 'rect'], ['rect', 'circle'])
+        """
+        background = self.background
+        current = [child for child in self.children if isinstance(child, Element) and child is not background]
+        present = {id(child) for child in current}
+        slots = self._slot_list()
+        known = {id(child) for child in slots}
+        arrived = [child for child in current if id(child) not in known]
+        kept: list[Element] = []
+        for child in slots:
+            if id(child) in present:
+                kept.append(child)
+            elif arrived:
+                kept.append(arrived.pop(0))
+        kept.extend(arrived)
+        slots[:] = kept
+        return list(kept)
+
+    def move(self, item: Element, index: int) -> Self:
+        """Put *item* in layout slot *index* (negative counts from the end) and return this frame.
+
+        Only the position in the layout changes; the drawing order stays as it is.
+
+        Parameters
+        ----------
+        item : Element
+            A child of this frame.
+        index : int
+            The new slot among :attr:`slots`; ``-1`` is the last.
+
+        Returns
+        -------
+        Frame
+            This frame.
+
+        Raises
+        ------
+        ValueError
+            If *item* is not laid out by this frame.
+
+        See Also
+        --------
+        slots : The current layout order.
+        svgwriter.Element.to_front : Change only the drawing order.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> a, b, c = (svg.rect(0, 0, 4, 4, id=name) for name in "abc")
+        >>> row = svg.HStack(a, b, c)
+        >>> _ = row.move(c, 0)
+        >>> c.bbox.x, a.bbox.x, [child.id for child in row]
+        (0.0, 4.0, ['a', 'b', 'c'])
+        """
+        order = self.slots
+        if not any(child is item for child in order):
+            raise ValueError(f"<{item.tag}> is not laid out by this {type(self).__name__}")
+        order = [child for child in order if child is not item]
+        if index < 0:
+            index = max(len(order) + 1 + index, 0)
+        order.insert(index, item)
+        self._slot_list()[:] = order
+        done = _DONE.get()
+        if done is not None:
+            done.discard(id(self))
+        return self
 
     @property
     def background(self) -> Element | None:
@@ -305,7 +491,7 @@ class Frame(Group):
         inner = [None if side is None else max(side - extra, 0.0)
                  for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
         background = self.background
-        items = [child for child in self.children if isinstance(child, Element) and child is not background]
+        items = self.slots
         content = self._place(items, inner[0], inner[1], pad, scale)
         self._size = (outer[0] if outer[0] is not None else content[0] + pad.horizontal,
                       outer[1] if outer[1] is not None else content[1] + pad.vertical)
@@ -323,7 +509,7 @@ class Frame(Group):
     def _fit_background(self, background: Element) -> None:
         width, height = self._size
         if resizable(background):
-            box = extent(background)
+            box = extent(background, visual=False)
             if box is not None:
                 resize(background, box, width, height)
                 move(background, BBox(box.x, box.y, width, height), 0.0, 0.0)
@@ -384,5 +570,9 @@ class Frame(Group):
         if isinstance(duplicate, Frame) and background is not None:
             index = next(i for i, child in enumerate(self.children) if child is background)
             duplicate._background_child = duplicate.children[index]  # type: ignore[assignment]
+        if isinstance(duplicate, Frame):
+            positions = {id(child): i for i, child in enumerate(self.children)}
+            duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]
+                                         for child in self.slots]
         return duplicate
     """Same as :meth:`clone`."""

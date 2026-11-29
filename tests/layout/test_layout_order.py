@@ -1,0 +1,127 @@
+"""Layout slots apart from drawing order, ``move``, and measuring by visual or geometric boxes."""
+
+import pytest
+
+import svgwriter as svg
+
+
+def trio():
+    return [svg.rect(0, 0, 10, 10, id=name) for name in "abc"]
+
+
+def xs(*items):
+    return [item.bbox.x for item in items]
+
+
+@pytest.mark.parametrize("reorder", [
+    lambda a, b, c: a.to_front(),
+    lambda a, b, c: c.to_back(),
+    lambda a, b, c: a.bring_forward(),
+    lambda a, b, c: c.send_backward(2),
+    lambda a, b, c: a.swap(c),
+    lambda a, b, c: a.parent.sort(key=lambda child: -ord(child.id)),
+])
+def test_drawing_order_never_moves_slots(reorder):
+    a, b, c = trio()
+    row = svg.HStack(a, b, c, gap=2)
+    before = xs(a, b, c)
+    reorder(a, b, c)
+    assert xs(a, b, c) == before
+    assert [child.id for child in row] != ["a", "b", "c"]
+
+
+@pytest.mark.parametrize(("index", "order"), [(0, "cab"), (1, "acb"), (-1, "abc"), (-2, "acb"), (99, "abc")])
+def test_move_changes_only_the_slot(index, order):
+    a, b, c = trio()
+    row = svg.HStack(a, b, c)
+    row.move(c, index)
+    assert "".join(child.id for child in row.slots) == order
+    assert [child.id for child in row] == ["a", "b", "c"]
+    placed = sorted(row.slots, key=lambda child: child.bbox.x)
+    assert "".join(child.id for child in placed) == order
+
+
+def test_move_in_a_grid():
+    a, b, c = trio()
+    grid = svg.Grid(a, b, c, columns=2)
+    grid.move(c, 0)
+    assert (c.bbox.x, c.bbox.y) == (0, 0)
+    assert (b.bbox.x, b.bbox.y) == (0, 10)
+
+
+def test_move_rejects_strangers():
+    with pytest.raises(ValueError, match="not laid out"):
+        svg.HStack(svg.rect(0, 0, 1, 1)).move(svg.rect(0, 0, 1, 1), 0)
+
+
+def test_insert_takes_the_matching_slot():
+    a, b, c = trio()
+    row = svg.HStack(a, b)
+    b.to_back()
+    row.insert(1, c)
+    assert "".join(child.id for child in row.slots) == "cab"
+
+
+def test_append_after_reordering_goes_last():
+    a, b, c = trio()
+    row = svg.VStack(a, b)
+    a.to_front()
+    row.append(c)
+    assert c.bbox.y == 20
+
+
+def test_replacing_a_child_keeps_its_slot():
+    a, b, c = trio()
+    row = svg.HStack(a, b)
+    row[0] = c
+    assert row.slots == [c, b] and c.bbox.x == 0
+
+
+def test_clone_keeps_slots():
+    a, b, c = trio()
+    row = svg.HStack(a, b, c, background="surface")
+    row.move(a, -1)
+    twin = row.clone()
+    assert [child.id for child in twin.slots] == ["b", "c", "a"]
+    assert twin.bbox == row.bbox
+
+
+def test_visual_measure_keeps_shadows_apart():
+    a, b = svg.rect(0, 0, 40, 20), svg.rect(0, 0, 40, 20)
+    a.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+    row = svg.HStack(a, b, gap=4)
+    assert b.bbox.x == 49
+    assert row.bbox.height == 24
+
+
+def test_stroke_counts_in_stacks():
+    ringed = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
+    column = svg.VStack(ringed, svg.rect(0, 0, 10, 10))
+    assert ringed.bbox.y == 1 and column[1].bbox.y == 12
+
+
+def test_geometry_measure_is_the_old_box():
+    a, b = svg.rect(0, 0, 40, 20), svg.rect(0, 0, 40, 20)
+    a.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+    svg.HStack(a, b, gap=4, measure="geometry")
+    assert b.bbox.x == 44
+
+
+def test_measure_rejects_unknown_names():
+    with pytest.raises(ValueError, match="measure"):
+        svg.VStack(measure="ink")
+
+
+def test_stretch_keeps_the_stroke_inside():
+    ringed = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
+    svg.VStack(svg.rect(0, 0, 40, 4), ringed, align="stretch")
+    assert ringed.visual_bbox.width == pytest.approx(40)
+    assert ringed.get("width") == pytest.approx(38)
+
+
+def test_grid_cells_take_the_visual_box():
+    a = svg.rect(0, 0, 10, 10)
+    a.filter = svg.filters.blur(1)
+    b = svg.circle(0, 0, 5)
+    svg.Grid(a, b, columns=2, align="start", justify="start")
+    assert b.bbox.x == pytest.approx(14)

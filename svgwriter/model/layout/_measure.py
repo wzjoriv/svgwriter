@@ -11,6 +11,7 @@ from typing import Any
 
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
+from ..._internal._visual import filter_box, painted_box
 from ..elements import Transformable
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -114,16 +115,20 @@ def _text_box(text: Element) -> BBox | None:
     return BBox(left, top, right - left, bottom - top)
 
 
-def extent(child: Element) -> BBox | None:
+def extent(child: Element, visual: bool = True) -> BBox | None:
     """The box a layout gives *child*, in the group's coordinates.
 
     Text counts by its line box (:func:`text_box`), everything else by its
-    :attr:`~svgwriter.model.elements.Transformable.bbox`.
+    :attr:`~svgwriter.model.elements.Transformable.bbox`. With *visual* the box also takes in
+    what paints outside the geometry (stroke, markers, filter effects such as shadows and glows),
+    like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`.
 
     Parameters
     ----------
     child : Element
         A child of a layout group.
+    visual : bool, optional
+        Count the stroke, markers and filter effects. Defaults to True.
 
     Returns
     -------
@@ -136,13 +141,18 @@ def extent(child: Element) -> BBox | None:
     >>> from svgwriter.model.layout._measure import extent
     >>> extent(svg.rect(0, 0, 4, 2).translate(1, 1)), extent(svg.Title("x"))
     (BBox(x=1.0, y=1.0, width=4.0, height=2.0), None)
+    >>> ringed = svg.rect(0, 0, 4, 2, stroke="black", stroke_width=2)
+    >>> extent(ringed), extent(ringed, visual=False)
+    (BBox(x=-1.0, y=-1.0, width=6.0, height=4.0), BBox(x=0.0, y=0.0, width=4.0, height=2.0))
     """
     if not isinstance(child, Transformable):
         return None
     if child.tag == "text":
         box = text_box(child)
+        if box is not None and visual:
+            box = filter_box(child, box, painted_box(child, box))
         return None if box is None else _transformed(box, child.matrix)
-    return child.bbox
+    return child.visual_bbox if visual else child.bbox  # type: ignore[attr-defined]
 
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:
@@ -226,6 +236,9 @@ def release(child: Element) -> None:
 def resize(child: Element, box: BBox, width: float | None, height: float | None) -> None:
     """Stretch a :func:`resizable` *child*, measured at *box*, to *width* and/or *height* in group units.
 
+    When *box* is larger than the child's geometry (a visual box with stroke or shadow), the
+    geometry stretches so the whole box takes the new size.
+
     Parameters
     ----------
     child : Element
@@ -244,12 +257,16 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
     >>> r.get("width"), r.bbox.width
     (10.0, 20.0)
     """
+    geometry = child.bbox or box  # type: ignore[attr-defined]
+    margins = (box.width - geometry.width, box.height - geometry.height)
+    width = None if width is None else max(width - margins[0], 0.0)
+    height = None if height is None else max(height - margins[1], 0.0)
     if hasattr(child, "_stretch"):
         child._stretch = (width, height)
         return
     local = child.local_bbox()  # type: ignore[attr-defined]
     assigned = dict(child.__dict__.get(ASSIGNED, {}))
-    for key, target, measured, own in zip(SIDES, (width, height), (box.width, box.height),
+    for key, target, measured, own in zip(SIDES, (width, height), (geometry.width, geometry.height),
                                           (local.width, local.height), strict=True):
         if target is None:
             continue
