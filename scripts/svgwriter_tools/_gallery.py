@@ -90,9 +90,9 @@ class DemoPicture(NamedTuple):
 
 
 DEMO_GALLERY = {
-    "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}, (
-        DemoVariant({"rank": "K", "suit": "♠", "hue": 210}, scale=0.8), DemoVariant(),
-        DemoVariant({"rank": "A", "suit": "♦", "hue": 40}, scale=0.8))),
+    "animal-card": DemoPicture("animal-card", "png", "animal-card.png", {"scale": 1}, (
+        DemoVariant({"animal": "Owl", "accent": "#7c3aed"}, scale=0.72), DemoVariant(),
+        DemoVariant({"animal": "Turtle", "accent": "#0284c7"}, scale=0.72))),
     "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}, (
         DemoVariant({"style": "flat"}, "theme-dark.toml", 0.8), DemoVariant(),
         DemoVariant({"accent": "#0d9488", "shape": "circle"}, "theme-dark.toml", 0.8))),
