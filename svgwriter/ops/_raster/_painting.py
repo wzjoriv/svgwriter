@@ -135,11 +135,9 @@ def paint_tree(
     >>> surface = skia.Surface(4, 2)
     >>> paint_tree(surface.getCanvas(), doc.root, lambda text: text, 4, 2, viewport=True)
     """
-    from ...formats.io.writer import to_string
-    from ...model.elements import Image
-    from ...model.elements.text import Text
-    from .._filters import draw_filtered, needs_engine
-    from ._native_text import draw_text
+    from ..._internal._typography._settled import settled_text
+    from ...model.attributes.rules import frozen_rules
+    from .._filters import needs_engine
     from ._native_text import native_text as drawable
 
     root = renderable_copy(root, keep_text=drawable if native_text else None, color_glyphs=True,
@@ -149,6 +147,21 @@ def paint_tree(
     if view_box is not None:
         root.attributes["viewBox"] = view_box
     parts = layers(root, needs_engine)
+    with frozen_rules(), settled_text():
+        _paint_parts(canvas, root, parts, wrap, width, height, view, native_text)
+
+
+def _paint_parts(canvas: skia.Canvas, root: Element, parts: list[tuple[list[Element], Element | None]],
+                 wrap: Callable[[str], str], width: float, height: float, view: Matrix,
+                 native_text: bool) -> None:
+    """Paint the layers of :func:`paint_tree`, each vector run through the SVG renderer."""
+    from ...formats.io.writer import to_string
+    from ...model.elements import Image
+    from ...model.elements.text import Text
+    from .._filters import draw_filtered, needs_engine
+    from ._native_text import draw_text
+    from ._native_text import native_text as drawable
+
     for run, item in parts:
         if run or len(parts) == 1:
             with concealed(hidden(root, run, needs_engine) if len(parts) > 1 else []):

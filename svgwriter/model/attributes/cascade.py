@@ -16,7 +16,7 @@ from ._constants import (
     STYLE_MEMO,
 )
 from ._selectors import compile_selector, matches_selector
-from .names import PRESENTATION_ATTRIBUTES
+from .names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES
 from .rules import Rule, RuleSet, rule_set, rules_of
 from .style import Style
 
@@ -29,13 +29,14 @@ __all__ = ["INHERITED", "computed", "css_declarations", "matches", "resolve_styl
 INHERITED: Final = frozenset({
     "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering",
     "cursor", "direction", "fill", "fill-opacity", "fill-rule", "font", "font-family", "font-size",
-    "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-weight", "glyph-orientation-horizontal",
+    "font-optical-sizing", "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-variation-settings",
+    "font-weight", "glyph-orientation-horizontal",
     "glyph-orientation-vertical", "image-rendering", "kerning", "letter-spacing", "marker", "marker-end",
     "marker-mid", "marker-start", "pointer-events", "shape-rendering", "stroke", "stroke-dasharray",
     "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity",
     "stroke-width", "text-anchor", "text-rendering", "visibility", "word-spacing", "writing-mode",
 })
-"""Properties that inherit by default (SVG 1.1, appendix N)."""
+"""Properties that inherit by default (SVG 1.1, appendix N, and CSS Fonts 4 for the variation properties)."""
 
 
 def matches(element: Element, selector: str) -> bool:
@@ -292,7 +293,7 @@ def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
         if not keep_css:
             element.attributes.pop("style", None)
         for name, value in values.items():
-            if name in PRESENTATION_ATTRIBUTES or name in ("transform",):
+            if name in PRESENTATION_ATTRIBUTES or name in CSS_PROPERTIES or name == "transform":
                 dimension = CSS_DIMENSION_RE.match(str(value))
                 element.attributes[name] = (dimension[1] + dimension[2].lower()) if dimension else value
     if keep_css:

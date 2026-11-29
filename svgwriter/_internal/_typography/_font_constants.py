@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "AXIS_OPTICAL",
     "AXIS_SLANT",
     "AXIS_WEIGHT",
     "AXIS_WIDTH",
@@ -22,6 +23,9 @@ __all__ = [
     "FONT_FILE_SUFFIXES",
     "FONT_MIME",
     "HEAD_ADJUSTMENT",
+    "INSTANCE_CACHE_FILES",
+    "INSTANCE_DIGEST",
+    "INSTANCE_FOLDER",
     "HEAD_TABLE",
     "MATCH_WEIGHT_HIGH",
     "MATCH_WEIGHT_LOW",
@@ -60,6 +64,13 @@ STYLE_ORDER: Final = {
 AXIS_WEIGHT: Final = "wght"
 AXIS_WIDTH: Final = "wdth"
 AXIS_SLANT: Final = "slnt"
+AXIS_OPTICAL: Final = "opsz"
+INSTANCE_FOLDER: Final = "font-instances"
+"""Folder of the user cache holding static instances of variable fonts."""
+INSTANCE_DIGEST: Final = 16
+"""Bytes of the BLAKE2 digests naming cached instances."""
+INSTANCE_CACHE_FILES: Final = 256
+"""Instances kept on disk; the least recently used beyond this are removed."""
 TAG_BYTES: Final = 4
 FONT_FILE_SUFFIXES: Final = frozenset({".ttf", ".otf", ".ttc", ".otc"})
 STANDALONE_SUFFIXES: Final = frozenset({".ttf", ".otf"})

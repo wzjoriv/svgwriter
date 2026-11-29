@@ -262,8 +262,9 @@ class Typeface(Drawable):
             FONTS.add(self._name, self, replace=True)
         return self
 
-    def face(self, weight: float | str = NORMAL_WEIGHT, style: FontStyle | bool = "normal") -> Face:
-        """The face CSS font matching picks for a weight and style.
+    def face(self, weight: float | str = NORMAL_WEIGHT, style: FontStyle | bool = "normal", *,
+             axes: Mapping[str, float] | None = None) -> Face:
+        """The face CSS font matching picks for a weight and style, optionally set to other axis values.
 
         Parameters
         ----------
@@ -271,11 +272,19 @@ class Typeface(Drawable):
             The requested weight. Defaults to 400.
         style : {"normal", "italic", "oblique"} or bool, optional
             The requested style (True means italic). Defaults to "normal".
+        axes : mapping of str to float, optional
+            Variable font axis values by tag (``{"wdth": 80, "GRAD": 50}``), clamped to the face's
+            ranges; text gets the same with ``font_variation_settings``. Defaults to None.
 
         Returns
         -------
         Face
-            The nearest face; a variable face comes back pinned to *weight*.
+            The nearest face; a variable face comes back pinned to *weight* and *axes*.
+
+        Raises
+        ------
+        ValueError
+            If *axes* names an axis the chosen face does not have.
 
         Examples
         --------
@@ -287,10 +296,11 @@ class Typeface(Drawable):
 
         wanted, slant = float(font_weight(weight)), style_of(style)
         chosen = min(self._faces, key=lambda face: match_rank(face, wanted, slant))
-        return chosen.at(wanted) if chosen.weight[0] != chosen.weight[1] else chosen
+        chosen = chosen.at(wanted) if chosen.weight[0] != chosen.weight[1] else chosen
+        return chosen.at(axes=axes) if axes else chosen
 
     def measure(self, text: str, size: float = DEFAULT_FONT_SIZE, *, weight: float | str = NORMAL_WEIGHT,
-                style: FontStyle | bool = "normal") -> float:
+                style: FontStyle | bool = "normal", axes: Mapping[str, float] | None = None) -> float:
         """Shaped advance width of *text* in the face picked for *weight* and *style*.
 
         Parameters
@@ -303,6 +313,8 @@ class Typeface(Drawable):
             Font weight. Defaults to 400.
         style : {"normal", "italic", "oblique"} or bool, optional
             Font style. Defaults to "normal".
+        axes : mapping of str to float, optional
+            Variable font axis values by tag, as for :meth:`face`. Defaults to None.
 
         Returns
         -------
@@ -315,7 +327,7 @@ class Typeface(Drawable):
         >>> svg.Typeface("serif").measure("Hello", 20) > 0
         True
         """
-        return self.face(weight, style).measure(text, size)
+        return self.face(weight, style, axes=axes).measure(text, size)
 
     def to_css(self, faces: Iterable[Face] | None = None, *, embed: bool = True) -> str:
         """``@font-face`` rules, the font files embedded as data URIs or referenced.
