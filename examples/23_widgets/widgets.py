@@ -71,7 +71,7 @@ suits
 
 # %% [markdown]
 # `svg.sweep` turns settings into an animation: a `(start, end)` pair glides, a list steps through its values.
-# It saves as an animated SVG or a GIF. Next: [24 Presets](../24_presets/presets.py).
+# It saves as an animated SVG or a GIF.
 
 # %%
 sweep = svg.sweep(card, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out")
@@ -105,3 +105,43 @@ def hand(suit: str = "♠", hue: float = 220, radius: float = 12) -> svg.Documen
 svg.sweep(hand, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out").save(
     "23_hand_sweep.gif")
 hand()
+
+# %% [markdown]
+# **Explore the layout from step 22.** The calculator there is a stack of stacks, so it too is a function of
+# its settings: the card width, the padding, the gap between keys and the display text. The controls change
+# those numbers and the layout reflows on every change. Next: [24 Presets](../24_presets/presets.py).
+
+# %%
+OPERATORS = "÷×−+="
+LABELS = ["C", "±", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ".", "="]
+
+
+@svg.widgets.controls(
+    width=svg.widgets.Slider(220, 400, step=10),
+    padding=svg.widgets.Slider(8, 40, step=1),
+    gap=svg.widgets.Slider(2, 20, step=1, label="key gap"),
+    number=svg.widgets.Text(),
+)
+def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: str = "1,234.5") -> svg.Document:
+    """The step 22 calculator, sized by *width* and spaced by *padding* and *gap*."""
+    keys = []
+    for label in LABELS:
+        role = "accent" if label in OPERATORS else "box"
+        keys.append(svg.VStack(svg.text(label, font_size=20).as_role("text"), padding=(12, 16), align="center",
+                               background=svg.rect(0, 0, 1, 1, rx=10).as_role(role)))
+    keypad = svg.Grid(*keys, columns=4, gap=gap)
+    keypad.span(keys[LABELS.index("0")], columns=2)
+    display = svg.HStack(svg.Spacer(), svg.text(number, font_size=32).as_role("title"), padding=(10, 14),
+                         background=svg.rect(0, 0, 1, 1, rx=10).as_role("surface"))
+    card = svg.VStack(display, keypad, gap=12, padding=padding, align="stretch", width=width,
+                      background=svg.rect(0, 0, 1, 1, rx=20).as_role("background"))
+    doc = svg.Document(theme="dark")
+    doc += card
+    return doc
+
+
+calculator().save("23_calculator.svg")
+calculator()
+
+# %%
+svg.explore(calculator)
