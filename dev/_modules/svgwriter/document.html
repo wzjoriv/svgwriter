@@ -393,7 +393,9 @@
 <span class="sd">    ``doc += element`` (or a list) adds at the insertion point. Elements</span>
 <span class="sd">    used as references (``fill=gradient``, ``clip_path=clip``) go into</span>
 <span class="sd">    ``&lt;defs&gt;`` automatically; ``doc.define(x)`` or ``doc.defs += x`` does it</span>
-<span class="sd">    explicitly.</span>
+<span class="sd">    explicitly. A definition used by several documents is shared: each writes</span>
+<span class="sd">    its current state under its own ids. A drawn element lives in one document;</span>
+<span class="sd">    add a ``clone()`` to another.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

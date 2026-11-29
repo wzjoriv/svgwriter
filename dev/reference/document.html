@@ -372,7 +372,9 @@ the theme sheet of an existing <cite>root</cite>, else takes <code class="xref p
 <p><code class="docutils literal notranslate"><span class="pre">doc</span> <span class="pre">+=</span> <span class="pre">element</span></code> (or a list) adds at the insertion point. Elements
 used as references (<code class="docutils literal notranslate"><span class="pre">fill=gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">clip_path=clip</span></code>) go into
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> automatically; <code class="docutils literal notranslate"><span class="pre">doc.define(x)</span></code> or <code class="docutils literal notranslate"><span class="pre">doc.defs</span> <span class="pre">+=</span> <span class="pre">x</span></code> does it
-explicitly.</p>
+explicitly. A definition used by several documents is shared: each writes
+its current state under its own ids. A drawn element lives in one document;
+add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> to another.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rect</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>

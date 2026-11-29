@@ -605,8 +605,9 @@ both behave like <code class="docutils literal notranslate"><span class="pre">cl
 <dt class="sig sig-object py" id="svgwriter.model.elements.Element.append">
 <span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">C</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Element.append" title="Link to this definition">¶</a></dt>
 <dd><p>Append a child element or text node and return it.</p>
-<p>An element that already has a parent is moved. Elements referenced by
-the child but not yet placed are collected into the root <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>.</p>
+<p>An element that already has a parent is moved within its document. Elements
+referenced by the child but not yet placed are collected into the root <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>;
+definitions of another document are shared, written in both.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>child</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The child to append.</p>
@@ -615,7 +616,10 @@ the child but not yet placed are collected into the root <code class="docutils l
 <dd class="field-even"><p><em>Element or str</em> – The appended child.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the content model forbids the child, or it is not an element or str.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the content model forbids the child, or it is not an element or str.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.OtherDocumentError" title="svgwriter.errors.OtherDocumentError"><strong>OtherDocumentError</strong></a> – If the child is already in another document; add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> instead.</p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1294,7 +1298,10 @@ element’s old one.</p>
 <dd class="field-even"><p><em>Element</em> – This element.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If either element has no parent, or one contains the other.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If either element has no parent, or one contains the other.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.OtherDocumentError" title="svgwriter.errors.OtherDocumentError"><strong>OtherDocumentError</strong></a> – If the two elements are in different documents.</p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1657,8 +1664,9 @@ lines up left edges and <code class="docutils literal notranslate"><span class="
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.append">
 <span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">C</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.append" title="Link to this definition">¶</a></dt>
 <dd><p>Append a child element or text node and return it.</p>
-<p>An element that already has a parent is moved. Elements referenced by
-the child but not yet placed are collected into the root <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>.</p>
+<p>An element that already has a parent is moved within its document. Elements
+referenced by the child but not yet placed are collected into the root <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>;
+definitions of another document are shared, written in both.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>child</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The child to append.</p>
@@ -1667,7 +1675,10 @@ the child but not yet placed are collected into the root <code class="docutils l
 <dd class="field-even"><p><em>Element or str</em> – The appended child.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the content model forbids the child, or it is not an element or str.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the content model forbids the child, or it is not an element or str.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.OtherDocumentError" title="svgwriter.errors.OtherDocumentError"><strong>OtherDocumentError</strong></a> – If the child is already in another document; add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> instead.</p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -2672,7 +2683,10 @@ element’s old one.</p>
 <dd class="field-even"><p><em>Element</em> – This element.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If either element has no parent, or one contains the other.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If either element has no parent, or one contains the other.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.OtherDocumentError" title="svgwriter.errors.OtherDocumentError"><strong>OtherDocumentError</strong></a> – If the two elements are in different documents.</p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition seealso">

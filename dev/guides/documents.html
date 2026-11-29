@@ -411,6 +411,26 @@ references them is in the document:</p>
 <img alt="What the code above draws" src="../_images/guides-documents-3-0.svg" />
 </figure>
 </section>
+<section id="sharing-between-documents">
+<h2>Sharing between documents<a class="headerlink" href="#sharing-between-documents" title="Link to this heading">¶</a></h2>
+<p>Definitions are shared live: one gradient, filter, pattern or marker can fill shapes in several
+documents, and each document writes its current state, under ids numbered within that document.
+Drawn elements live in one place: adding a shape that is already in another document raises
+<code class="docutils literal notranslate"><span class="pre">svg.errors.OtherDocumentError</span></code>, so add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> instead.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">light</span><span class="p">,</span> <span class="n">dark</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"skyblue"</span><span class="p">,</span> <span class="s2">"navy"</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">light</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
+<span class="n">dark</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
+<span class="n">sky</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stop-color"</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">)</span>           <span class="c1"># both documents show the new colour</span>
+<span class="n">dark</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>                     <span class="c1"># dark.add(badge) would raise</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-4-1.svg" />
+</figcaption>
+</figure>
+</section>
 <section id="auto-size">
 <h2>Auto-size<a class="headerlink" href="#auto-size" title="Link to this heading">¶</a></h2>
 <p>A document created without a size takes it from its content whenever it is written, rendered or
@@ -422,7 +442,7 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit()</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
 </figure>
 </section>
 <section id="other-libraries">
@@ -438,7 +458,7 @@ a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
 </figure>
 <p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>).</p>
 </section>
@@ -462,7 +482,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
 </figure>
 <p>A layer is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every
 exporter treat it as a plain group.</p>
@@ -477,7 +497,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
 </figure>
 </section>
 <section id="parsing-and-writing">
@@ -488,7 +508,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -503,8 +523,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-9-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -530,7 +550,7 @@ can describe its own picture this way:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">add</span></code> also takes objects from other libraries: matplotlib figures (<code class="docutils literal notranslate"><span class="pre">savefig</span></code>), ziaplot plots, anything with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (parsed into elements), anything with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>),
@@ -581,8 +601,8 @@ box, dashed, which helps when something lands in the wrong place. The original i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -648,6 +668,7 @@ box, dashed, which helps when something lands in the wrong place. The original i
 <li><a class="reference internal" href="#access">Access</a></li>
 <li><a class="reference internal" href="#drawing-order">Drawing order</a></li>
 <li><a class="reference internal" href="#definitions">Definitions</a></li>
+<li><a class="reference internal" href="#sharing-between-documents">Sharing between documents</a></li>
 <li><a class="reference internal" href="#auto-size">Auto-size</a></li>
 <li><a class="reference internal" href="#other-libraries">Other libraries</a></li>
 <li><a class="reference internal" href="#layers">Layers</a></li>
