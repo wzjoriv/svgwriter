@@ -19,6 +19,7 @@ __all__ = [
     "GRID_COLUMNS",
     "GRID_GAP",
     "LABEL_WIDTH",
+    "MULTI_ROWS",
     "PANEL_SUMMARY",
     "READOUT_WIDTH",
     "RENDER_CACHE",
@@ -26,6 +27,7 @@ __all__ = [
     "SEGMENTED_WRAP",
     "SLIDER_SPAN",
     "SLIDER_STEPS",
+    "SWATCH_BLANK",
     "SWATCH_CHECK",
     "SWATCH_SIZE",
     "SWEEP_DURATION",
@@ -55,8 +57,12 @@ LABEL_WIDTH: Final = "96px"
 READOUT_WIDTH: Final = "64px"
 PANEL_SUMMARY: Final = "Controls for {names}; they appear while the notebook runs."
 SWATCH_CHECK: Final = "✓"
-"""The mark on the chosen swatch, drawn as the button text (icons do not clear in every notebook)."""
+"""The mark on the chosen swatch, drawn as the button text in black or white by the chip's lightness."""
+SWATCH_BLANK: Final = " "
+"""The text of the other swatches: not empty, as the notebook's button keeps its old text when given ``""``."""
 SWATCH_SIZE: Final = "28px"
+MULTI_ROWS: Final = 8
+"""The most rows a several-option list shows before it scrolls."""
 IMAGE_STYLE: Final = "width:100%;overflow:auto"
 IMAGE_RULE: Final = "<style>.svgwriter-drawing svg{max-width:100%;height:auto}</style>"
 ERROR_STYLE: Final = "color:#b91c1c;white-space:pre-wrap;font-size:12px;margin:4px 0"
