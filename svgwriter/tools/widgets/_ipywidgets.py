@@ -60,7 +60,7 @@ def _slider(w: Any, control: Slider | RangeSlider, value: Any) -> tuple[Any, Any
 def _swatches(w: Any, control: Swatches, value: Any, changed: Callable[[int], None]) -> tuple[Any, Setter]:
     buttons = []
     for position, chip in enumerate(control.chips):
-        button = w.Button(tooltip=control.labels[position], layout=w.Layout(width=SWATCH_SIZE, height=SWATCH_SIZE))
+        button = w.Button(tooltip=control.labels[position], layout=w.Layout(width=SWATCH_SIZE, height=SWATCH_SIZE, padding="0"))
         button.style.button_color = chip
         button.style.text_color = parse_color(chip).readable().hex
         buttons.append(button)
