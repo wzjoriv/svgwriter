@@ -16,6 +16,7 @@ from .._constants import (
     LATIN_EXTENDED_ADDITIONAL,
 )
 from .._platform import missing
+from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ def harfbuzz() -> Any:
 
 
 def hb_font(typeface: Any) -> Any:
-    """A HarfBuzz font reading *typeface*'s tables through skia (cached; table bytes kept alive)."""
+    """A HarfBuzz font reading *typeface*'s tables through skia, at its variation position (cached)."""
     key = typeface.uniqueID()
     if key not in _HB_FONTS:
         hb = harfbuzz()
@@ -77,7 +78,12 @@ def hb_font(typeface: Any) -> Any:
             return tables[tag]
 
         face = hb.Face.create_for_tables(table, None)
-        _HB_FONTS[key] = (hb.Font(face), face.upem, tables, table)
+        shaper = hb.Font(face)
+        position = {str(axis_tag(coordinate.axis)): coordinate.value
+                    for coordinate in typeface.getVariationDesignPosition()} if variation_axes(typeface) else {}
+        if position:
+            shaper.set_variations(position)
+        _HB_FONTS[key] = (shaper, face.upem, tables, table)
     return _HB_FONTS[key]
 
 

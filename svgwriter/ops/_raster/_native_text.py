@@ -190,6 +190,7 @@ def _glyph_font(box: Any) -> Any:
     """The skia font that draws *box* as one glyph, or None when it must be an outline."""
     from ..._internal._typography._fonts import font_for, font_size, font_weight
     from ..._internal._typography._shaping import needs_shaping
+    from ..._internal._typography._variations import run_axes
     from ...model.attributes.cascade import computed
 
     if needs_shaping(box.char) or box.source is None:
@@ -198,7 +199,7 @@ def _glyph_font(box: Any) -> Any:
     size = font_size(computed(box.source, "font-size", DEFAULT_FONT_SIZE, []))
     weight = font_weight(computed(box.source, "font-weight", "normal", []))
     italic = str(computed(box.source, "font-style", "", [])) in ("italic", "oblique")
-    font = font_for(box.char, family, size, weight, italic)
+    font = font_for(box.char, family, size, weight, italic, None, run_axes(box.source, size, []))
     if font is None or font.textToGlyphs(box.char)[:1] in ([], [MISSING_GLYPH]):
         return None
     return font
