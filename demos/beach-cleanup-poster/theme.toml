@@ -9,7 +9,9 @@ muted = "#5d6b73"
 primary = "#14506b"        # deep water
 secondary = "#e2703a"      # the route
 accent = "#f2c14e"
-border = "#c9bfae"
+border = "#c9bfae"         # rules
+sun = "#fde68a"
+on_photo = "#ffffff"       # text and foam on the sky and the sea
 
 [fonts]
 family = "Helvetica, Arial, sans-serif"
@@ -27,8 +29,21 @@ stroke-width = 0.8
 stroke-dasharray = "2.4 1.6"
 stroke-linecap = "round"
 
-[roles.pattern]
-fill = "{palette.primary}"
+[roles."route.marker"]
+fill = "{palette.secondary}"
+
+[roles.sun]
+fill = "{palette.sun}"
+opacity = 0.9
+
+[roles.foam]
+fill = "{palette.on_photo}"
+
+[roles.on_photo]
+fill = "{palette.on_photo}"
+
+[roles.rule]
+stroke = "{palette.border}"
 
 [roles.badge]
 fill = "{palette.accent}"

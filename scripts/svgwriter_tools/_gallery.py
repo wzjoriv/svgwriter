@@ -83,7 +83,7 @@ DEMO_GALLERY = {
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
                                        {"fps": 8, "scale": 0.375}),
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
-    "poster": DemoPicture("poster", "png", "poster.png", {"dpi": 72}),
+    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}),
 }
 
 

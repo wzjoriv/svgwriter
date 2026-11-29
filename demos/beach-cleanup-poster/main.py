@@ -6,7 +6,7 @@ out at 300 dpi.
 """
 
 # %%
-from components import bring, route, schedule
+from components import bring, footer, header, landscape, route, schedule
 
 import svgwriter as svg
 
@@ -15,6 +15,7 @@ TEXT = svg.Typeface("sans-serif")     # captions and labels
 MARGIN = 16
 PROJECT_URL = "https://wzjoriv.github.io/svgwriter"   # the credit links back to the docs
 SIGNUP_URL = "https://oceanconservancy.org/work/plastics/cleanups-icc/"   # International Coastal Cleanup: find one near you
+ORGANISER = "Organised by Coastwatch Volunteers  ·  find a clean-up near you at oceanconservancy.org"
 HORIZON = 96                          # where the sky meets the sea
 SHORE = 166                           # where the sea meets the details
 STOPS = (("Car park", 26, 150), ("Lifeguard flag", 70, 136), ("Dunes", 118, 154), ("Rock pools", 160, 132),
@@ -31,9 +32,11 @@ themes = {
 ACCENTS = ("primary", "secondary", "accent")
 
 # %% [markdown]
-# Gradients paint the sky and the sea, the `waves` pattern rolls across the water, and the walk along the
-# beach is a dashed route with markers sized in stroke widths. Under the sea, an `HStack` of drawn icons says
-# what to bring and a `Grid` read from `assets/data/schedule.csv` gives the morning's plan. The controls
+# `components/` draws the parts: `landscape` paints the sky and the sea with gradients and rolls the `waves`
+# pattern across the water, `header` sets the title and the date panel, and the walk along the beach is a
+# dashed `route` with markers sized in stroke widths. Under the sea, an `HStack` of drawn icons says
+# what to bring, a `Grid` read from `assets/data/schedule.csv` gives the morning's plan, and `footer` carries
+# the sign-up and credit links. Every colour is a palette entry or a role in `theme.toml`. The controls
 # restyle the poster (theme and accent hue) and change the event's title, date, time and place.
 
 # %%
@@ -58,27 +61,12 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
     width, height = box.width, box.height
     doc.rect(0, 0, width, height).as_role("background")
 
-    doc.rect(0, 0, width, HORIZON, fill=svg.gradients.sunset(angle=90))
-    doc.circle(width * 0.8, HORIZON - 6, 20, fill="#fde68a", opacity=0.9)
-    doc.rect(0, HORIZON, width, SHORE - HORIZON, fill=svg.gradients.ocean(angle=90))
-    doc.rect(0, HORIZON, width, SHORE - HORIZON,
-             fill=svg.patterns.waves(wavelength=9, amplitude=1.1, gap=4.5, width=0.35, color="#ffffff"),
-             opacity=0.35)
-
-    doc.text("YOU'RE INVITED", x=MARGIN + 1, y=26, font_family=TEXT, font_size=4.5, letter_spacing=2.2,
-             fill="#ffffff", font_weight="bold")
-    doc.text(title, x=MARGIN, y=50, font_family=DISPLAY, font_style="italic").as_role("title")
-    doc.text("Help keep our coast clean. All ages welcome.", x=MARGIN + 1, y=62, font_family=TEXT,
-             fill="#ffffff").as_role("subtitle")
-    when = doc.rect(MARGIN, 70, width - 2 * MARGIN - 44, 18).as_role("panel")
-    doc.text(f"{date}  ·  {time}", x=MARGIN + 5, y=78, font_family=TEXT, font_weight="bold",
-             fill="#ffffff").as_role("subtitle")
-    doc.text(place, x=MARGIN + 5, y=84.5, font_family=TEXT, fill="#ffffff").as_role("caption")
-    when.interact.hover(opacity=0.9)
-
+    doc += landscape(width, horizon=HORIZON, shore=SHORE)
+    doc += header(title, date=date, time=time, place=place, x=MARGIN, width=width - 2 * MARGIN - 44,
+                  display=DISPLAY, family=TEXT)
     doc += route(STOPS, family=TEXT)
-    doc.text("We meet at the flag and walk the beach together", x=MARGIN, y=SHORE - 4, font_family=TEXT,
-             fill="#ffffff").as_role("caption")
+    doc.text("We meet at the flag and walk the beach together", x=MARGIN, y=SHORE - 4,
+             font_family=TEXT).as_role("caption", "on_photo")
 
     doc.text("What to bring", x=MARGIN, y=SHORE + 13, font_family=DISPLAY).as_role("subtitle")
     items = bring(width - 2 * MARGIN, family=TEXT, gap=6)
@@ -92,13 +80,8 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
 
     doc.text("Gloves, bags and tea are provided.", x=MARGIN, y=height - 30, font_family=TEXT,
              font_weight="bold").as_role("text")
-    doc.line(MARGIN, height - 20, width - MARGIN, height - 20, stroke="#c9bfae", stroke_width=0.3)
-    signup = doc.add(svg.A(href=SIGNUP_URL))   # clickable in the SVG and the PDF
-    signup.text("Organised by Coastwatch Volunteers  ·  find a clean-up near you at oceanconservancy.org", x=MARGIN,
-                y=height - 13, font_family=TEXT).as_role("caption")
-    credit = doc.add(svg.A(href=PROJECT_URL))
-    credit.text("made with svgwriter", x=width - MARGIN, y=height - 13, text_anchor="end",
-                font_family=TEXT).as_role("caption")
+    doc += footer(ORGANISER, signup=SIGNUP_URL, credit=PROJECT_URL, width=width, y=height - 20, margin=MARGIN,
+                  family=TEXT)
     return doc
 
 
