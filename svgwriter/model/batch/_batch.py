@@ -373,7 +373,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
 
     def _sort_columns(self, reverse: bool) -> Self:
         """Reorder a compact batch's columns by :attr:`item_z`, stably."""
-        if self._item_z is None:
+        if self._item_z is None or self._columns is None:
             return self
         order = np.argsort(-self._item_z if reverse else self._item_z, kind="stable")
         self._columns = {name: frozen(column[order]) for name, column in self._columns.items()}

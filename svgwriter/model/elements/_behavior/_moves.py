@@ -15,8 +15,8 @@ from ...units.angles import Angle
 from ...units.lengths import Length
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
     from ....types import Pivot, TransformLike
-    from ._transformable import E
 
 __all__ = ["TransformMethods"]
 
@@ -55,8 +55,8 @@ class TransformMethods:
         """The CSS-pixel part of the translation still waiting for a page (see ``split_length``)."""
         return self.__dict__.get("_page_late", (0.0, 0.0))  # type: ignore[no-any-return]
 
-    def _compose(self: E, op: Matrix, local: bool, about: Pivot | None = None, pivot: bool = True,
-                 late: tuple[float, float] = (0.0, 0.0)) -> E:
+    def _compose(self, op: Matrix, local: bool, about: Pivot | None = None, pivot: bool = True,
+                 late: tuple[float, float] = (0.0, 0.0)) -> Self:
         """Compose *op*; *late* is the CSS-pixel part of its translation, rescaled on joining a page."""
         lx, ly = late
         if pivot:
@@ -75,11 +75,11 @@ class TransformMethods:
             self.__dict__["_page_late"] = (sx, sy)
         return self
 
-    def _shift_split(self: E, x: tuple[float, float], y: tuple[float, float]) -> E:
+    def _shift_split(self, x: tuple[float, float], y: tuple[float, float]) -> Self:
         """Translate by split lengths ``(now, deferred)`` (see ``split_length``)."""
         return self._compose(Matrix.translate(x[0], y[0]), False, pivot=False, late=(x[1], y[1]))
 
-    def translate(self: E, dx: float, dy: float = 0.0, *, local: bool = False) -> E:
+    def translate(self, dx: float, dy: float = 0.0, *, local: bool = False) -> Self:
         """Move by ``(dx, dy)`` and return ``self``.
 
         The offset is added to the transform, in the parent frame unless *local*.
@@ -112,7 +112,7 @@ class TransformMethods:
         (x, late_x), (y, late_y) = split_length(dx, self), split_length(dy, self)
         return self._compose(Matrix.translate(x, y), local, pivot=False, late=(late_x, late_y))
 
-    def rotate(self: E, degrees: float | Angle, *, about: Pivot | None = None, local: bool = False) -> E:
+    def rotate(self, degrees: float | Angle, *, about: Pivot | None = None, local: bool = False) -> Self:
         """Rotate by *degrees* (clockwise on screen) and return ``self``.
 
         Parameters
@@ -149,8 +149,8 @@ class TransformMethods:
         return self._compose(Matrix.rotate(degrees), local, about)
 
     def scale(
-        self: E, sx: float, sy: float | None = None, *, about: Pivot | None = None, local: bool = False
-    ) -> E:
+        self, sx: float, sy: float | None = None, *, about: Pivot | None = None, local: bool = False
+    ) -> Self:
         """Scale by *sx* and *sy* (default *sx*) about the anchor and return ``self``.
 
         Parameters
@@ -176,9 +176,9 @@ class TransformMethods:
         return self._compose(Matrix.scale(sx, sy), local, about)
 
     def skew(
-        self: E, x_degrees: float = 0.0, y_degrees: float = 0.0, *, about: Pivot | None = None,
+        self, x_degrees: float = 0.0, y_degrees: float = 0.0, *, about: Pivot | None = None,
         local: bool = False,
-    ) -> E:
+    ) -> Self:
         """Skew along x then y by angles in degrees about the anchor and return ``self``.
 
         Parameters
@@ -203,7 +203,7 @@ class TransformMethods:
         """
         return self._compose(Matrix.skew_y(y_degrees) @ Matrix.skew_x(x_degrees), local, about)
 
-    def flip_x(self: E, *, about: Pivot | None = None, local: bool = False) -> E:
+    def flip_x(self, *, about: Pivot | None = None, local: bool = False) -> Self:
         """Mirror left-right (across the vertical line through the anchor) and return ``self``.
 
         Parameters
@@ -230,7 +230,7 @@ class TransformMethods:
         """
         return self.scale(-1, 1, about=about, local=local)
 
-    def flip_y(self: E, *, about: Pivot | None = None, local: bool = False) -> E:
+    def flip_y(self, *, about: Pivot | None = None, local: bool = False) -> Self:
         """Mirror top-bottom (across the horizontal line through the anchor) and return ``self``.
 
         Parameters
@@ -257,7 +257,7 @@ class TransformMethods:
         """
         return self.scale(1, -1, about=about, local=local)
 
-    def apply(self: E, transform: TransformLike, *, local: bool = False) -> E:
+    def apply(self, transform: TransformLike, *, local: bool = False) -> Self:
         """Compose an arbitrary transform (no pivot), in the parent frame unless *local*.
 
         Parameters
@@ -280,7 +280,7 @@ class TransformMethods:
         """
         return self._compose(_as_matrix(transform), local, pivot=False)
 
-    def reset(self: E) -> E:
+    def reset(self) -> Self:
         """Drop the transform and return ``self``.
 
         Returns
@@ -297,7 +297,7 @@ class TransformMethods:
         self.matrix = None
         return self
 
-    def _transformed_by(self: E, operator: str, operand: object, in_place: bool) -> E:
+    def _transformed_by(self, operator: str, operand: object, in_place: bool) -> Self:
         """Apply an arithmetic operator; ``NotImplemented`` when *operand* does not fit."""
         from ._transformable import offset
 
@@ -351,31 +351,31 @@ class TransformMethods:
     def __isub__(self, other: Any) -> Any:
         return self._transformed_by("-", other, in_place=True)
 
-    def __mul__(self: E, factor: float | tuple[float, float]) -> E:
+    def __mul__(self, factor: float | tuple[float, float]) -> Self:
         """``el * k`` or ``el * (sx, sy)``: a copy scaled about the anchor."""
         return self._transformed_by("*", factor, in_place=False)
 
-    def __rmul__(self: E, factor: float) -> E:
+    def __rmul__(self, factor: float) -> Self:
         return self._transformed_by("*", factor, in_place=False)
 
-    def __imul__(self: E, factor: float | tuple[float, float]) -> E:
+    def __imul__(self, factor: float | tuple[float, float]) -> Self:
         return self._transformed_by("*", factor, in_place=True)
 
-    def __truediv__(self: E, divisor: float | tuple[float, float]) -> E:
+    def __truediv__(self, divisor: float | tuple[float, float]) -> Self:
         """``el / k``: a copy scaled by ``1/k`` about the anchor."""
         return self._transformed_by("/", divisor, in_place=False)
 
-    def __itruediv__(self: E, divisor: float | tuple[float, float]) -> E:
+    def __itruediv__(self, divisor: float | tuple[float, float]) -> Self:
         return self._transformed_by("/", divisor, in_place=True)
 
-    def __matmul__(self: E, operand: TransformLike | float) -> E:
+    def __matmul__(self, operand: TransformLike | float) -> Self:
         """``el @ degrees`` rotates a copy about the anchor; ``el @ M`` applies *M* in the local frame."""
         return self._transformed_by("@", operand, in_place=False)
 
-    def __imatmul__(self: E, operand: TransformLike | float) -> E:
+    def __imatmul__(self, operand: TransformLike | float) -> Self:
         return self._transformed_by("@", operand, in_place=True)
 
-    def __rmatmul__(self: E, transform: TransformLike) -> E:
+    def __rmatmul__(self, transform: TransformLike) -> Self:
         """``M @ el``: a copy with *M* applied in the parent frame."""
         if not isinstance(transform, (*_TRANSFORMS, str)):
             return NotImplemented

@@ -88,7 +88,7 @@ class Displayable:
         doc.fit(padding=PREVIEW_PADDING)
         box = doc.root.view_box
         longest = max(box.width, box.height) if box is not None else 0.0
-        if 0 < longest < PREVIEW_MIN_PIXELS:
+        if box is not None and 0 < longest < PREVIEW_MIN_PIXELS:
             zoom = PREVIEW_MIN_PIXELS / longest
             doc.root.set("width", box.width * zoom)
             doc.root.set("height", box.height * zoom)

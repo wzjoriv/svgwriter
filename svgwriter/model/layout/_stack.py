@@ -249,8 +249,9 @@ class Stack(Frame):
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]
         content = sum(size[main] for size in sizes) + gap * max(len(entries) - 1, 0)
         given = (width, height)
-        along = given[main] if given[main] is not None else content
-        across = given[cross] if given[cross] is not None else max((size[cross] for size in sizes), default=0.0)
+        given_along, given_across = given[main], given[cross]
+        along = given_along if given_along is not None else content
+        across = given_across if given_across is not None else max((size[cross] for size in sizes), default=0.0)
         free = along - content
         growth = sum(grow for _, _, grow in entries)
         lead, extra = (0.0, 0.0) if growth else _distribution(self._justify, free, len(entries))

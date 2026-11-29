@@ -13,7 +13,8 @@ from ._categories import Category
 from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY
 
 if TYPE_CHECKING:
-    from ._element import E, Element
+    from ...._internal._typing import Self
+    from ._element import Element
 
 __all__ = ["Construction"]
 
@@ -71,7 +72,7 @@ class Construction:
         }
 
     @classmethod
-    def from_attributes(cls: type[E], attributes: Mapping[str, str]) -> E:
+    def from_attributes(cls, attributes: Mapping[str, str]) -> Self:
         """Build an instance from raw SVG attributes, bypassing ``__init__``.
 
         Parameters
@@ -98,7 +99,7 @@ class Construction:
         return obj
 
     @classmethod
-    def many(cls: type[E], **columns: Any) -> list[E]:
+    def many(cls, **columns: Any) -> list[Self]:
         """Build many elements at once from columns that broadcast like numpy.
 
         Each keyword is an attribute in Python spelling; a scalar applies to

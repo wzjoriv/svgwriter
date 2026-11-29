@@ -1,0 +1,430 @@
+{
+ "svgwriter/_document/access.py": {
+  "reportAttributeAccessIssue": 8
+ },
+ "svgwriter/_document/building.py": {
+  "reportReturnType": 2
+ },
+ "svgwriter/_document/output.py": {
+  "reportArgumentType": 6,
+  "reportAttributeAccessIssue": 6
+ },
+ "svgwriter/_document/sizing.py": {
+  "reportAttributeAccessIssue": 5,
+  "reportGeneralTypeIssues": 1
+ },
+ "svgwriter/_document/theming.py": {
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/_internal/_animation/_smil.py": {
+  "reportAttributeAccessIssue": 1,
+  "reportIndexIssue": 1
+ },
+ "svgwriter/_internal/_color/_icc_output.py": {
+  "reportArgumentType": 2,
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/_internal/_flat/_flatten.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/_internal/_flat/_paints.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/_internal/_latex.py": {
+  "reportPrivateImportUsage": 2
+ },
+ "svgwriter/_internal/_page.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/_internal/_render/_keywords.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/_internal/_render/_layers.py": {
+  "reportArgumentType": 3,
+  "reportCallIssue": 3
+ },
+ "svgwriter/_internal/_render/_links.py": {
+  "reportArgumentType": 3,
+  "reportCallIssue": 1
+ },
+ "svgwriter/_internal/_render/_markers.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/_internal/_render/_servers.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/_internal/_render/_stops.py": {
+  "reportArgumentType": 4
+ },
+ "svgwriter/_internal/_render/_tiles.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/_internal/_typography/_emoji.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/_internal/_typography/_font_match.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/_internal/_typography/_fonts.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/_internal/_visual.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 8
+ },
+ "svgwriter/formats/export/_diagram/__init__.py": {
+  "reportAssignmentType": 4
+ },
+ "svgwriter/formats/export/_html.py": {
+  "reportAssignmentType": 2
+ },
+ "svgwriter/formats/export/_office/__init__.py": {
+  "reportAssignmentType": 5,
+  "reportReturnType": 1
+ },
+ "svgwriter/formats/export/_office/_docx.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/formats/export/_office/_docx_read.py": {
+  "reportArgumentType": 78
+ },
+ "svgwriter/formats/export/_office/_drawingml.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/formats/export/_office/_pptx_anim.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/formats/export/_office/_pptx_read.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/formats/export/_plotter/__init__.py": {
+  "reportAssignmentType": 6
+ },
+ "svgwriter/formats/export/_raster/__init__.py": {
+  "reportAssignmentType": 6
+ },
+ "svgwriter/formats/export/_raster/_tiff.py": {
+  "reportAssignmentType": 2
+ },
+ "svgwriter/formats/export/_scene/__init__.py": {
+  "reportAssignmentType": 2
+ },
+ "svgwriter/formats/export/_scene/_excalidraw.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/formats/export/_svg.py": {
+  "reportAssignmentType": 4,
+  "reportAttributeAccessIssue": 2
+ },
+ "svgwriter/formats/export/_text.py": {
+  "reportArgumentType": 1,
+  "reportAssignmentType": 2
+ },
+ "svgwriter/formats/export/_vector/__init__.py": {
+  "reportAssignmentType": 6
+ },
+ "svgwriter/formats/export/_vector/_eps.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/formats/export/_vector/_eps_machine.py": {
+  "reportAssignmentType": 1
+ },
+ "svgwriter/formats/export/_vector/_eps_text.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 2,
+  "reportGeneralTypeIssues": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/formats/export/_vector/_pdf_content.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/formats/export/_vector/_pdf_painter.py": {
+  "reportAssignmentType": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/formats/export/_vector/_reading.py": {
+  "reportArgumentType": 79,
+  "reportAttributeAccessIssue": 4,
+  "reportReturnType": 1
+ },
+ "svgwriter/formats/export/_vector/_tikz_paths.py": {
+  "reportArgumentType": 6,
+  "reportReturnType": 1
+ },
+ "svgwriter/formats/export/_vector/_tikz_styles.py": {
+  "reportArgumentType": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/library/effects/_looks.py": {
+  "reportArgumentType": 3,
+  "reportOperatorIssue": 2
+ },
+ "svgwriter/library/effects/_parts.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/library/filters/_distortions.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/library/filters/_photo.py": {
+  "reportArgumentType": 3
+ },
+ "svgwriter/library/filters/_surface.py": {
+  "reportArgumentType": 51
+ },
+ "svgwriter/library/fonts/_outline.py": {
+  "reportArgumentType": 3
+ },
+ "svgwriter/model/attributes/_selectors.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/attributes/protocols.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/batch/_batch.py": {
+  "reportAttributeAccessIssue": 2,
+  "reportIndexIssue": 4
+ },
+ "svgwriter/model/batch/_expand.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/model/color/_blending.py": {
+  "reportArgumentType": 4,
+  "reportAttributeAccessIssue": 1,
+  "reportCallIssue": 2
+ },
+ "svgwriter/model/color/_channels.py": {
+  "reportArgumentType": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/model/color/_tones.py": {
+  "reportCallIssue": 3
+ },
+ "svgwriter/model/color/color.py": {
+  "reportArgumentType": 5,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/elements/_behavior/_along.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/model/elements/_behavior/_boolean.py": {
+  "reportArgumentType": 5
+ },
+ "svgwriter/model/elements/_behavior/_convert.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/model/elements/_behavior/_measure.py": {
+  "reportArgumentType": 7,
+  "reportAttributeAccessIssue": 7
+ },
+ "svgwriter/model/elements/_behavior/_moves.py": {
+  "reportArgumentType": 5,
+  "reportAttributeAccessIssue": 7,
+  "reportOperatorIssue": 1,
+  "reportOptionalMemberAccess": 5,
+  "reportOptionalOperand": 1
+ },
+ "svgwriter/model/elements/_behavior/_placement.py": {
+  "reportArgumentType": 5,
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/model/elements/_behavior/_styling.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 8
+ },
+ "svgwriter/model/elements/_motion.py": {
+  "reportArgumentType": 6,
+  "reportAttributeAccessIssue": 2,
+  "reportOperatorIssue": 1
+ },
+ "svgwriter/model/elements/_motion_transform.py": {
+  "reportArgumentType": 12
+ },
+ "svgwriter/model/elements/animation/_smil.py": {
+  "reportCallIssue": 4
+ },
+ "svgwriter/model/elements/core/_access.py": {
+  "reportArgumentType": 3,
+  "reportAttributeAccessIssue": 7
+ },
+ "svgwriter/model/elements/core/_compose.py": {
+  "reportArgumentType": 5
+ },
+ "svgwriter/model/elements/core/_construct.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 3
+ },
+ "svgwriter/model/elements/core/_container.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/elements/core/_display.py": {
+  "reportArgumentType": 4,
+  "reportAttributeAccessIssue": 4
+ },
+ "svgwriter/model/elements/core/_element.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/model/elements/core/_query.py": {
+  "reportArgumentType": 1,
+  "reportAssignmentType": 1,
+  "reportAttributeAccessIssue": 4,
+  "reportReturnType": 1
+ },
+ "svgwriter/model/elements/core/_tree.py": {
+  "reportArgumentType": 4,
+  "reportAttributeAccessIssue": 13,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/elements/filters/_colormatrix.py": {
+  "reportCallIssue": 4
+ },
+ "svgwriter/model/elements/paint/_stops.py": {
+  "reportArgumentType": 3,
+  "reportAttributeAccessIssue": 2
+ },
+ "svgwriter/model/elements/paint/_tiling.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 6,
+  "reportCallIssue": 1,
+  "reportGeneralTypeIssues": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/model/elements/shapes/_commands.py": {
+  "reportAttributeAccessIssue": 2,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/elements/shapes/_path.py": {
+  "reportReturnType": 4
+ },
+ "svgwriter/model/elements/shapes/_rectbuild.py": {
+  "reportCallIssue": 5
+ },
+ "svgwriter/model/elements/structure/_pixel_compositing.py": {
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/model/elements/structure/_svg.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/elements/structure/_use.py": {
+  "reportArgumentType": 2,
+  "reportAttributeAccessIssue": 9,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/elements/text/_fontbase.py": {
+  "reportAttributeAccessIssue": 1,
+  "reportGeneralTypeIssues": 1
+ },
+ "svgwriter/model/elements/text/_textaccess.py": {
+  "reportArgumentType": 7,
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/model/elements/text/_textlayout.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/layout/_frame.py": {
+  "reportAttributeAccessIssue": 1,
+  "reportReturnType": 1
+ },
+ "svgwriter/model/layout/_stack.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/model/layout/_tracks.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/model/pathdata/_builder_curves.py": {
+  "reportAttributeAccessIssue": 5
+ },
+ "svgwriter/model/pathdata/_builder_shapes.py": {
+  "reportAttributeAccessIssue": 11
+ },
+ "svgwriter/model/pathdata/_geometry.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/model/theme/_motion.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/theme/_recipes.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/theme/_toml_write.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/model/theme/theme.py": {
+  "reportReturnType": 1
+ },
+ "svgwriter/model/transform/_matrix_constructors.py": {
+  "reportCallIssue": 7,
+  "reportOperatorIssue": 1,
+  "reportReturnType": 7
+ },
+ "svgwriter/model/transform/_matrix_text.py": {
+  "reportAttributeAccessIssue": 3
+ },
+ "svgwriter/model/transform/matrix.py": {
+  "reportArgumentType": 2,
+  "reportCallIssue": 2
+ },
+ "svgwriter/model/units/_factories.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/model/units/lengths.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/motion/video/_bake.py": {
+  "reportArgumentType": 8,
+  "reportReturnType": 2
+ },
+ "svgwriter/motion/video/scene.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/ops/_filters/_filter_frame.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "svgwriter/ops/_filters/_filter_inputs.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/ops/_raster/_native_text.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/ops/_raster/_painting.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/ops/_text/_sources.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 2,
+  "reportCallIssue": 1
+ },
+ "svgwriter/ops/parallel.py": {
+  "reportIndexIssue": 1
+ },
+ "svgwriter/ops/render.py": {
+  "reportArgumentType": 1,
+  "reportAttributeAccessIssue": 5,
+  "reportCallIssue": 1
+ },
+ "svgwriter/ops/text.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/ops/typeface.py": {
+  "reportArgumentType": 1
+ },
+ "svgwriter/tools/project/_config.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "svgwriter/tools/widgets/_draw.py": {
+  "reportArgumentType": 2
+ },
+ "svgwriter/tools/widgets/_numbers.py": {
+  "reportArgumentType": 4
+ }
+}

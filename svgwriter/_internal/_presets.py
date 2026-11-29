@@ -134,7 +134,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     def register(self, item: F, /, *, name: str | None = None, replace: bool = False) -> F: ...
 
     @overload
-    def register(self, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
 
     def register(self, item: F | None = None, /, *, name: str | None = None,
                  replace: bool = False) -> F | Callable[[F], F]:
@@ -177,7 +177,7 @@ class BehaviorPresets(Registry[Callable[..., None]]):
     def register(self, item: F, /, *, name: str | None = None, replace: bool = False) -> F: ...
 
     @overload
-    def register(self, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
 
     def register(self, item: F | None = None, /, *, name: str | None = None,
                  replace: bool = False) -> F | Callable[[F], F]:
@@ -219,7 +219,7 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
                  replace: bool = False) -> Callable[P, E]: ...
 
     @overload
-    def register(self, *, name: str | None = None, role: str | None = "shape",
+    def register(self, /, *, name: str | None = None, role: str | None = "shape",
                  replace: bool = False) -> Callable[[Callable[P, E]], Callable[P, E]]: ...
 
     def register(self, item: Callable[P, E] | None = None, /, *, name: str | None = None,
@@ -278,7 +278,7 @@ class DefinitionPresets(Registry[Callable[..., "Element"]]):
                  replace: bool = False) -> Callable[P, E]: ...
 
     @overload
-    def register(self, *, name: str | None = None,
+    def register(self, /, *, name: str | None = None,
                  replace: bool = False) -> Callable[[Callable[P, E]], Callable[P, E]]: ...
 
     def register(self, item: Callable[P, E] | None = None, /, *, name: str | None = None,
@@ -394,7 +394,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
     def register(self, item: Styler[P], /, *, name: str | None = None, replace: bool = False) -> Effect[P]: ...
 
     @overload
-    def register(self, *, name: str | None = None,
+    def register(self, /, *, name: str | None = None,
                  replace: bool = False) -> Callable[[Styler[P]], Effect[P]]: ...
 
     def register(self, item: Styler[P] | None = None, /, *, name: str | None = None,
@@ -513,7 +513,7 @@ class InteractionPresets(Registry[Callable[..., None]]):
     def register(self, item: F, /, *, name: str | None = None, replace: bool = False) -> F: ...
 
     @overload
-    def register(self, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
 
     def register(self, item: F | None = None, /, *, name: str | None = None,
                  replace: bool = False) -> F | Callable[[F], F]:
@@ -549,7 +549,7 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     def register(self, item: F, /, *, name: str | None = None, replace: bool = False, fills: bool = False) -> F: ...
 
     @overload
-    def register(self, *, name: str | None = None, replace: bool = False,
+    def register(self, /, *, name: str | None = None, replace: bool = False,
                  fills: bool = False) -> Callable[[F], F]: ...
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False,
@@ -963,7 +963,7 @@ class ConverterPresets(Registry[Converter]):
     def register(self, item: K, /, *, name: str | None = None, replace: bool = False) -> K: ...
 
     @overload
-    def register(self, *, name: str | None = None, replace: bool = False) -> Callable[[K], K]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[K], K]: ...
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False) -> Any:
         def decorate(entry: Any) -> Any:

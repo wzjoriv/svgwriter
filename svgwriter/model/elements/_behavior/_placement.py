@@ -13,9 +13,9 @@ from ...transform.matrix import Point
 from ._constants import BASELINE, ORIGIN
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
     from ....types import Pivot, PointLike
     from ..core import Element
-    from ._transformable import E
 
 __all__ = ["Placement"]
 
@@ -127,7 +127,7 @@ class Placement:
         here = self.position
         self._move_to((value[0], value[1]), here)
 
-    def place(self: E, x: float, y: float, *, at: str | None = None) -> E:
+    def place(self, x: float, y: float, *, at: str | None = None) -> Self:
         """Move the element so its anchor, or the named point of its bounds, lands on ``(x, y)``.
 
         Parameters
@@ -170,8 +170,8 @@ class Placement:
         self._move_to((x, y), here)
         return self
 
-    def align(self: E, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
-              offset: PointLike = (0.0, 0.0)) -> E:
+    def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
+              offset: PointLike = (0.0, 0.0)) -> Self:
         """Move the element so its point *at* meets the point *to* of *target*.
 
         Parameters

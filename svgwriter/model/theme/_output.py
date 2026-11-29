@@ -99,7 +99,7 @@ def _apply_path_effects(theme: Theme, effects: dict[str, tuple[str, RolePathEffe
         children = list(element.children)
         drawn.children = children
         for child in children:
-            if hasattr(child, "parent"):
+            if not isinstance(child, str):
                 child.parent = drawn
         element.children = []
         parent.children = [drawn if child is element else child for child in parent.children]

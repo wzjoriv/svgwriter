@@ -112,7 +112,7 @@ def resolve_servers(root: Element) -> None:
     for element in root.iter():
         for name in PAINT_PROPERTIES:
             value = element.attributes.get(name)
-            text = str(value.svg_value() if hasattr(value, "svg_value") else value).strip()
+            text = str(value.svg_value() if value is not None and hasattr(value, "svg_value") else value).strip()
             if not text.startswith(URL_PREFIX):
                 continue
             link, _, fallback = text.partition(")")
@@ -121,7 +121,7 @@ def resolve_servers(root: Element) -> None:
             usable = target is not None and target.tag in SERVER_ATTRIBUTES
             if usable and id(target) in empty:
                 element.attributes[name] = NONE
-            elif not usable or _empty_tile(target) or _degenerate(element, target):
+            elif target is None or not usable or _empty_tile(target) or _degenerate(element, target):
                 element.attributes[name] = fallback or NONE
             elif fallback:
                 element.attributes[name] = f"{link})"

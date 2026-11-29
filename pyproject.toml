@@ -96,6 +96,7 @@ dev = [
     "typer>=0.12",
     "pytest-cov",
     "ruff>=0.6",
+    "pyright>=1.1.400",
     "tomli; python_version < '3.11'",
 ]
 
@@ -125,6 +126,12 @@ svgwriter = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pyright]
+# Checked by `python scripts/dev.py svgwriter typing sources|stubs` on a copy holding only the .py or only the .pyi files.
+typeCheckingMode = "basic"
+pythonVersion = "3.10"
+reportMissingModuleSource = false
 
 [tool.ruff]
 line-length = 110

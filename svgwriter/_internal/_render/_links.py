@@ -39,8 +39,8 @@ def base_uri(element: Element) -> str:
         node = node.parent
     source = getattr(chain[-1], "_source_path", None)
     base = Path(source).resolve().as_uri() if source else Path(os.getcwd()).resolve().as_uri() + "/"
-    for node in reversed(chain):
-        extra = node.attributes.get("xml:base")
+    for link in reversed(chain):
+        extra = link.attributes.get("xml:base")
         if extra:
             base = urljoin(base, str(extra))
     return base

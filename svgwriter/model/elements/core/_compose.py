@@ -29,7 +29,7 @@ class Composable:
 
     __slots__ = ()
 
-    def __add__(self: Element, other: Element | Iterable[Element]) -> Group:
+    def __add__(self, other: Element | Iterable[Element]) -> Group:
         """``a + b``: a new ``<g>`` holding both; operands already in a tree are copied, never moved."""
         from ...._internal._tree import element_list
         from ..structure import Group
@@ -42,7 +42,7 @@ class Composable:
             return NotImplemented
         return Group(*(_free(item) for item in (self, *items)))
 
-    def __iadd__(self: Element, other: Element | Iterable[Element]) -> Group:
+    def __iadd__(self, other: Element | Iterable[Element]) -> Group:
         """``a += b``: a ``<g>`` holding *a* and *b* takes *a*'s place in its parent."""
         from ...._internal._tree import element_list, replace_in_parent
         from ..structure import Group
@@ -58,7 +58,7 @@ class Composable:
         group.extend([self, *(_free(item) for item in items)])
         return group
 
-    def __radd__(self: Element, other: Iterable[Element]) -> Group:
+    def __radd__(self, other: Iterable[Element]) -> Group:
         """``[a, b] + c``: a new ``<g>`` holding all three."""
         from ...._internal._tree import element_list
         from ..structure import Group
