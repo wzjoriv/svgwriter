@@ -12,7 +12,7 @@ import svgwriter as svg
 # how each role looks, so one drawing can wear many looks. Shapes from `svg.paths` come with a role already.
 
 # %%
-WIDTH, HEIGHT = 320, 190
+WIDTH, HEIGHT = 320, 220
 SHADOW = 4
 
 
@@ -24,15 +24,15 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     doc.text(f"theme: {doc.theme.name}", x=20, y=60).as_role("caption")
     for index, label in enumerate(("read", "draw", "save")):
         x = 20 + index * 100
-        doc.rect(x + SHADOW, 90 + SHADOW, 80, 50, rx=8).as_role("shadow")
-        doc.rect(x, 90, 80, 50, rx=8).as_role("box")
-        doc.text(label, x=x + 40, y=120, text_anchor="middle").as_role("text")
+        doc.rect(x + SHADOW, 100 + SHADOW, 80, 50, rx=8).as_role("shadow")
+        doc.rect(x, 100, 80, 50, rx=8).as_role("box")
+        doc.text(label, x=x + 40, y=130, text_anchor="middle").as_role("text")
         if index:
-            doc += svg.paths.arrow(x - 18, 115, x - 2, 115, head=6)
+            doc += svg.paths.arrow(x - 18, 125, x - 2, 125, head=6)
     for index in range(3):
-        doc += svg.paths.dot(26 + index * 16, 166, 5)
-    doc.rect(220, 154, 80, 24, rx=12).as_role("shape")
-    doc.text("done", x=260, y=171, text_anchor="middle").as_role("label")
+        doc += svg.paths.dot(26 + index * 16, 192, 5)
+    doc.rect(220, 180, 80, 24, rx=12).as_role("shape")
+    doc.text("done", x=260, y=197, text_anchor="middle").as_role("label")
     doc += svg.paths.star(290, 34, 14, 6)
     return doc
 
