@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 __all__ = ["DEMO_DIR", "DEMO_GALLERY", "GALLERY", "GALLERY_DIR", "DemoPicture", "Picture", "build_demos",
-           "build_gallery"]
+           "build_gallery", "build_site"]
 
 ROOT = Path(__file__).resolve().parents[2]
 GALLERY_DIR = ROOT / "docs" / "_static" / "examples"
@@ -171,6 +171,52 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
                 svg.Document.open(source).save(target, scale=scale, background=picture.background, padding=picture.padding)
             written.append(target)
         written.append(_readme_picture(out, Path(work), scale))
+    return written
+
+
+SITE_DEMOS = ("playing-card", "calculator-kit", "game-title-screen", "solar-system-lesson", "hero-banner",
+              "beach-cleanup-poster")
+
+
+def build_site(out: Path) -> list[Path]:
+    """Write the docs site's pictures to *out* as SVG: each example's own drawing and each demo's built SVGs.
+
+    Examples are run in a temporary copy of their folder (the picture is the example's ``.svg`` of the same
+    name as the gallery's ``.png``/``.gif``, so an animated example keeps its animation); demos contribute the
+    SVGs in their committed ``output/`` folder, as ``<demo>/<file>.svg``.
+
+    Parameters
+    ----------
+    out : Path
+        Destination folder, emptied of old ``.svg`` files first.
+
+    Returns
+    -------
+    list of Path
+        The files written: ``<name>.svg`` per gallery picture and ``<file>.svg`` per demo output.
+    """
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.svg"):
+        old.unlink()
+    written = []
+    ran: set[str] = set()
+    with tempfile.TemporaryDirectory(prefix="svgwriter-site-") as work:
+        env = {**os.environ, "PYTHONPATH": str(ROOT)}
+        for name, picture in GALLERY.items():
+            if picture.scenes:
+                continue
+            folder = Path(work) / picture.example
+            if picture.example not in ran:
+                script = example_script(picture.example)
+                shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
+                subprocess.run([sys.executable, script.name], cwd=folder, env=env, check=True, capture_output=True)
+                ran.add(picture.example)
+            source = folder / Path(picture.file).with_suffix(".svg")
+            if source.exists():
+                written.append(Path(shutil.copyfile(source, out / f"{name}.svg")))
+    for demo in SITE_DEMOS:
+        for source in sorted((DEMOS / demo / "output").glob("*.svg")):
+            written.append(Path(shutil.copyfile(source, out / source.name)))
     return written
 
 

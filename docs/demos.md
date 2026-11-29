@@ -13,7 +13,14 @@ values. `python scripts/dev.py svgwriter demo-notebooks build` writes them.
 
 ## Playing card
 
-![An adjustable playing card](_static/demos/playing-card.png)
+```{svg-figure} playing-card
+:alt: An adjustable playing card
+```
+
+```{svg-figure} playing-card-sweep
+:alt: The card sweeping through its hue, glow and corner radius
+```
+
 
 [`demos/playing-card`](https://github.com/wzjoriv/svgwriter/tree/main/demos/playing-card): a card with
 rank and suit buttons, hue, iridescence, glow, corner radius and width controls
@@ -22,7 +29,10 @@ the same parameters written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook]
 
 ## Calculator kit
 
-![A calculator UI](_static/demos/calculator-kit.png)
+```{svg-figure} calculator-kit
+:alt: A calculator UI
+```
+
 
 [`demos/calculator-kit`](https://github.com/wzjoriv/svgwriter/tree/main/demos/calculator-kit): a calculator
 UI from `VStack`, `HStack` and `Grid`, with controls for the shell style, key shape, keypad layout, display
@@ -30,7 +40,10 @@ font, size and alignment, history line, key font and weight, spacing and palette
 
 ## Game title screen
 
-![A retro game title screen with fire and metal title words and glowing menu buttons](_static/demos/game-title-screen.gif)
+```{svg-figure} game-title-screen
+:alt: A retro game title screen with fire and metal title words and glowing menu buttons
+```
+
 
 [`demos/game-title-screen`](https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen): a retro game title screen
 whose two title words carry their own effects (still selectable text), a blinking "Press start" and menu
@@ -39,7 +52,10 @@ animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/mai
 
 ## Solar System lesson
 
-![The eight planets with their orbits to scale](_static/demos/solar-system-lesson.gif)
+```{svg-figure} solar-system-lesson-Planets
+:alt: The eight planets with their orbits to scale
+```
+
 
 [`demos/solar-system-lesson`](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson): a four-slide
 classroom lesson on the Solar System as `Scene` classes: a title slide with the lesson's goals, the planets'
@@ -50,14 +66,20 @@ heading and time scale. Outputs: an animated SVG and a GIF per slide and one Pow
 
 ## Hero banner
 
-![A website hero banner with gooey blobs](_static/demos/hero-banner.gif)
+```{svg-figure} hero-banner
+:alt: A website hero banner with gooey blobs
+```
+
 
 [`demos/hero-banner`](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner): a website hero banner: a headline
 and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
 
 ## Beach clean-up poster
 
-![An A4 poster inviting people to a beach clean-up](_static/demos/beach-cleanup-poster.png)
+```{svg-figure} beach-cleanup-poster
+:alt: An A4 poster inviting people to a beach clean-up
+```
+
 
 [`demos/beach-cleanup-poster`](https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster): an A4 print poster drawn in
 millimetres: an invitation to a beach clean-up with gradients, patterns, a route with markers, drawn icons of what to bring and a schedule read from CSV, and controls for the theme, an accent hue shift and the event's title, date, time and place. Outputs: a true-size
