@@ -227,7 +227,9 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
             if picture.example not in ran:
                 script = example_script(picture.example)
                 shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-                subprocess.run([sys.executable, script.name], cwd=folder, env=env, check=True, capture_output=True)
+                done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
+                if done.returncode:
+                    raise RuntimeError(f"example {picture.example} failed: {done.stderr[-2000:]}")
                 ran.add(picture.example)
             source = folder / picture.file
             if source.suffix == ".gif":
@@ -272,7 +274,9 @@ def build_site(out: Path) -> list[Path]:
             if picture.example not in ran:
                 script = example_script(picture.example)
                 shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-                subprocess.run([sys.executable, script.name], cwd=folder, env=env, check=True, capture_output=True)
+                done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
+                if done.returncode:
+                    raise RuntimeError(f"example {picture.example} failed: {done.stderr[-2000:]}")
                 ran.add(picture.example)
             source = folder / Path(picture.file).with_suffix(".svg")
             if source.exists():
