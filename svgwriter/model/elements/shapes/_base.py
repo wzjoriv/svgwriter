@@ -5,10 +5,15 @@ The ``Shape`` base class and shared helpers.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING, Any
 
-from ...pathdata.data import BBox
+from ...._internal._tree import replace_in_parent
+from ...pathdata.data import BBox, PathData
 from .._behavior import GraphicsElement, PathOperand, user_units
 from ..core import Category
+
+if TYPE_CHECKING:
+    from ._path import Path
 
 __all__ = ["Shape", "parse_points", "require_sizes", "user_units"]
 
@@ -57,6 +62,9 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
 
     Every shape converts to a ``<path>`` (:meth:`to_path`) and supports the
     geometric operators of :class:`~svgwriter.model.elements.PathOperand`.
+    ``shape + shape`` joins both outlines into one ``<path>`` (subpaths, not a
+    boolean union) that keeps the left operand's attributes; ``shape + (dx, dy)``
+    still moves, and ``shape + other_element`` still groups.
 
     Parameters
     ----------
@@ -72,7 +80,34 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
     >>> import svgwriter as svg
     >>> str(svg.Rect(0, 0, 10, 5).to_path())
     '<path d="M0 0 H10 V5 H0 Z"/>'
+    >>> str(svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2))
+    '<path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/>'
     """
+
+    def _joinable(self, other: Shape) -> PathData:
+        """*other*'s outline as drawn, in this shape's own coordinates, to append as subpaths."""
+        data = other.outline()
+        return data if self.matrix.is_identity else data.transformed(self.matrix.inverse())
+
+    def _joined(self, other: Shape) -> Path:
+        from ._path import Path
+
+        result = self.clone() if isinstance(self, Path) else self.to_path()
+        result.d = result.d + result._joinable(other)
+        return result
+
+    def __add__(self, other: Any) -> Any:
+        """``a + b`` for two shapes: one ``<path>`` with both outlines; otherwise moves or groups as for elements."""
+        return self._joined(other) if isinstance(other, Shape) else super().__add__(other)
+
+    def __iadd__(self, other: Any) -> Any:
+        """``a += b`` for two shapes: the joined ``<path>`` takes *a*'s place in its parent."""
+        if not isinstance(other, Shape):
+            return super().__iadd__(other)
+        joined = self._joined(other)
+        if self.parent is not None:
+            replace_in_parent(self, joined)
+        return joined
 
     @abstractmethod
     def local_bbox(self) -> BBox | None:

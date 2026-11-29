@@ -230,7 +230,7 @@ class PathData(PathGeometry, Drawable, Sequence[PathCommand]):
 
     See Also
     --------
-    PathBuilder : Fluent construction of path data.
+    svgwriter.Path : Build path data fluently (``svg.path().move_to(0, 0)``).
 
     Examples
     --------

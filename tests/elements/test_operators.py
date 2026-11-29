@@ -35,7 +35,7 @@ class TestContainerOperators:
         assert len(g) == 3 and len(doc.root) == 1
 
     def test_plus_makes_a_new_group(self) -> None:
-        a, b, c = svg.Rect(0, 0, 1, 1), svg.Circle(0, 0, 1), svg.Line()
+        a, b, c = svg.Rect(0, 0, 1, 1), svg.Text("b"), svg.Line()
         group = a + b
         assert isinstance(group, svg.Group) and list(group) == [a, b]
         assert list(svg.Group(id="g") + [c]) [1] is c
@@ -114,7 +114,8 @@ class TestPathOperators:
         assert joined.get("stroke") == "red" and str(a.d) == "M0 0 H10"
         assert str((a + "M1 1 L2 2").d).endswith("L2 2")
         assert str((a + PathData("M3 3")).d).endswith("M3 3")
-        assert isinstance(a + svg.Circle(0, 0, 1), svg.Group)
+        assert isinstance(a + svg.Circle(0, 0, 1), svg.Path)
+        assert isinstance(a + svg.Text("t"), svg.Group)
 
     def test_path_in_place_concatenation(self) -> None:
         a = svg.Path("M0 0 H1")
@@ -292,7 +293,7 @@ class TestOwnership:
     def test_plus_copies_operands_that_have_a_parent(self):
         doc = svg.Document(20, 20)
         a = doc.rect(0, 0, 2, 2)
-        loose = svg.circle(1, 1, 1)
+        loose = svg.text("t")
         group = a + loose
         assert len(doc) == 1 and a.parent is doc.root
         assert group[0] is not a and group[1] is loose
@@ -300,8 +301,8 @@ class TestOwnership:
     def test_plus_equals_groups_in_place(self):
         doc = svg.Document(20, 20)
         b = doc.circle(3, 3, 1)
-        b += svg.rect(0, 0, 1, 1)
-        assert [e.tag for e in doc] == ["g"] and [e.tag for e in b] == ["circle", "rect"]
+        b += svg.text("t")
+        assert [e.tag for e in doc] == ["g"] and [e.tag for e in b] == ["circle", "text"]
 
     def test_container_plus_equals_appends(self):
         doc = svg.Document(20, 20)
