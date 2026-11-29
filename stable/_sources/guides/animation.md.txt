@@ -1,5 +1,11 @@
 # Animation
 
+This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
+things from Python instead, with `update(t)`, reusable behaviours and baking into SMIL (and combining the
+two), see [Scenes and video](scenes-and-video.md). `svg.interpolate` and the easing curves are at the end
+of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
+are in [Extending](extending.md).
+
 ## SMIL in the document
 
 Every SVG 1.1 animation element is available (`animate`, `set`, `animateMotion`, `animateTransform`,

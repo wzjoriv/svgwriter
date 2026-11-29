@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry and transforms - svgwriter 2.18.0</title>
+        <title>Geometry and transforms - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -459,6 +459,8 @@ element, numbers and offsets transform, so <code class="docutils literal notrans
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-geometry-4-0.svg" />
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">el.visual_bbox</span></code> is the box of what you see: <code class="docutils literal notranslate"><span class="pre">bbox</span></code> grown by half the stroke width, markers and filter
+effects such as shadows and glows. Layout containers measure with it (see <a class="reference internal" href="layout.html"><span class="std std-doc">Layout</span></a>).</p>
 </section>
 <section id="placing-and-aligning">
 <h2>Placing and aligning<a class="headerlink" href="#placing-and-aligning" title="Link to this heading">¶</a></h2>
@@ -495,6 +497,12 @@ point of the element’s bounds; assigning one moves the element so that edge or
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" />
 </figure>
+</section>
+<section id="typing-your-own-helpers">
+<h2>Typing your own helpers<a class="headerlink" href="#typing-your-own-helpers" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.types</span></code> names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">LengthLike</span></code>,
+<code class="docutils literal notranslate"><span class="pre">AngleLike</span></code>, <code class="docutils literal notranslate"><span class="pre">PathDataLike</span></code>, …), so a helper that forwards to svgwriter takes exactly what svgwriter
+takes: <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">badge(at:</span> <span class="pre">svg.types.PointLike,</span> <span class="pre">fill:</span> <span class="pre">svg.types.ColorLike)</span> <span class="pre">-&gt;</span> <span class="pre">svg.Group</span></code>.</p>
 </section>
 <section id="units-and-angles">
 <h2>Units and angles<a class="headerlink" href="#units-and-angles" title="Link to this heading">¶</a></h2>
@@ -591,6 +599,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
 <li><a class="reference internal" href="#operators">Operators</a></li>
 <li><a class="reference internal" href="#bounds">Bounds</a></li>
 <li><a class="reference internal" href="#placing-and-aligning">Placing and aligning</a></li>
+<li><a class="reference internal" href="#typing-your-own-helpers">Typing your own helpers</a></li>
 <li><a class="reference internal" href="#units-and-angles">Units and angles</a></li>
 <li><a class="reference internal" href="#many-elements-from-arrays">Many elements from arrays</a></li>
 <li><a class="reference internal" href="#matrices-and-numpy">Matrices and numpy</a></li>
@@ -605,7 +614,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

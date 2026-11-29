@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.18.0</title>
+        <title>Export and import - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -366,181 +366,187 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>gzip-compressed SVG</p></td>
 </tr>
-<tr class="row-even"><td><p>PNG</p></td>
+<tr class="row-even"><td><p>Sprite</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.sprite.svg</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PNG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>; text becomes pixels; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>JPEG</p></td>
+<tr class="row-even"><td><p>JPEG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.jpg</span></code> <code class="docutils literal notranslate"><span class="pre">.jpeg</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">quality</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>WebP</p></td>
+<tr class="row-odd"><td><p>WebP</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.webp</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">quality</span></code>; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>BMP</p></td>
+<tr class="row-even"><td><p>BMP</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.bmp</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>GIF (incl. animated)</p></td>
+<tr class="row-odd"><td><p>GIF (incl. animated)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.gif</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>animated automatically when the drawing has SMIL animation (<code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>; no ffmpeg); import is the first frame as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>APNG</p></td>
+<tr class="row-even"><td><p>APNG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code> plays the SMIL animation; import is the first frame</p></td>
 </tr>
-<tr class="row-even"><td><p>Animated WebP</p></td>
+<tr class="row-odd"><td><p>Animated WebP</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.webp</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code>; import is the first frame</p></td>
 </tr>
-<tr class="row-odd"><td><p>PPM / PGM / PNM</p></td>
+<tr class="row-even"><td><p>PPM / PGM / PNM</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ppm</span></code> <code class="docutils literal notranslate"><span class="pre">.pgm</span></code> <code class="docutils literal notranslate"><span class="pre">.pnm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>import also reads <code class="docutils literal notranslate"><span class="pre">.pbm</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>TIFF</p></td>
+<tr class="row-odd"><td><p>TIFF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tif</span></code> <code class="docutils literal notranslate"><span class="pre">.tiff</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>ICO</p></td>
+<tr class="row-even"><td><p>ICO</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ico</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>PNG entries at <code class="docutils literal notranslate"><span class="pre">sizes=</span></code>, <code class="docutils literal notranslate"><span class="pre">padding=</span></code>; import takes the largest image</p></td>
 </tr>
-<tr class="row-even"><td><p>ICNS</p></td>
+<tr class="row-odd"><td><p>ICNS</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.icns</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>standard and Retina sizes; import takes the largest image</p></td>
 </tr>
-<tr class="row-odd"><td><p>PDF</p></td>
+<tr class="row-even"><td><p>PDF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc</span></code> output intent; <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>EPS / PostScript</p></td>
+<tr class="row-odd"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter</p></td>
 </tr>
-<tr class="row-odd"><td><p>TikZ</p></td>
+<tr class="row-even"><td><p>TikZ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> <code class="docutils literal notranslate"><span class="pre">.tex</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> is a <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> to <code class="docutils literal notranslate"><span class="pre">\input</span></code>; <code class="docutils literal notranslate"><span class="pre">.tex</span></code> (or <code class="docutils literal notranslate"><span class="pre">standalone=True</span></code>) a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>DXF</p></td>
+<tr class="row-odd"><td><p>DXF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>CAD polylines in mm, one layer per colour; import reads lines, polylines, circles, arcs, ellipses</p></td>
 </tr>
-<tr class="row-odd"><td><p>HPGL</p></td>
+<tr class="row-even"><td><p>HPGL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.hpgl</span></code> <code class="docutils literal notranslate"><span class="pre">.plt</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>pen plotters and cutters, one pen per colour</p></td>
 </tr>
-<tr class="row-even"><td><p>G-code</p></td>
+<tr class="row-odd"><td><p>G-code</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.gcode</span></code> <code class="docutils literal notranslate"><span class="pre">.nc</span></code> <code class="docutils literal notranslate"><span class="pre">.ngc</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode=&quot;mill&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;laser&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">feed</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_z</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Excalidraw</p></td>
+<tr class="row-even"><td><p>Excalidraw</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.excalidraw</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p>HTML</p></td>
+<tr class="row-odd"><td><p>HTML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> <code class="docutils literal notranslate"><span class="pre">.htm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>standalone page with the SVG inline (text kept as text), <code class="docutils literal notranslate"><span class="pre">css=</span></code>, <code class="docutils literal notranslate"><span class="pre">handlers=</span></code>; import reads the first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>PowerPoint</p></td>
+<tr class="row-even"><td><p>PowerPoint</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes and text boxes both ways, <code class="docutils literal notranslate"><span class="pre">slide=</span></code> on import; text kept as text; a list of documents gives one slide each (<code class="docutils literal notranslate"><span class="pre">slide=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> formulas become editable equations</p></td>
 </tr>
-<tr class="row-even"><td><p>Word</p></td>
+<tr class="row-odd"><td><p>Word</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.docx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with pictures in flow; <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> formulas become editable equations</p></td>
 </tr>
-<tr class="row-odd"><td><p>Excel</p></td>
+<tr class="row-even"><td><p>Excel</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>—</p></td>
 <td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; the drawing as a picture</p></td>
 </tr>
-<tr class="row-even"><td><p>Markdown</p></td>
+<tr class="row-odd"><td><p>Markdown</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.md</span></code> <code class="docutils literal notranslate"><span class="pre">.markdown</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>headings, lists, code and bold become <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Plain text</p></td>
+<tr class="row-even"><td><p>Plain text</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.txt</span></code> <code class="docutils literal notranslate"><span class="pre">.text</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>one <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> per line</p></td>
 </tr>
-<tr class="row-even"><td><p>Graphviz DOT</p></td>
+<tr class="row-odd"><td><p>Graphviz DOT</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dot</span></code> <code class="docutils literal notranslate"><span class="pre">.gv</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>laid out by Graphviz (<code class="docutils literal notranslate"><span class="pre">dot</span></code>, or <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Mermaid</p></td>
+<tr class="row-even"><td><p>Mermaid</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.mmd</span></code> <code class="docutils literal notranslate"><span class="pre">.mermaid</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>flowcharts need no tool (built-in parser and layout); other diagrams use <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p>PlantUML</p></td>
+<tr class="row-odd"><td><p>PlantUML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.puml</span></code> <code class="docutils literal notranslate"><span class="pre">.plantuml</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>drawn by <code class="docutils literal notranslate"><span class="pre">plantuml</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>D2</p></td>
+<tr class="row-even"><td><p>D2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.d2</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>drawn by <code class="docutils literal notranslate"><span class="pre">d2</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>LaTeX math</p></td>
+<tr class="row-odd"><td><p>LaTeX math</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.latex(...)</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>formulas as glyph outlines: TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> + <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>), else Ziamath (<code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>), else matplotlib mathtext</p></td>
 </tr>
-<tr class="row-odd"><td><p>Video frames</p></td>
+<tr class="row-even"><td><p>Video frames</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
@@ -1132,7 +1138,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

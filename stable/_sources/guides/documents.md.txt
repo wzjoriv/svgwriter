@@ -50,10 +50,9 @@ doc = svg.Document(220, 90)
 label = doc.text("Behind?", x=20, y=52, font_size=28, font_weight="bold")
 for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
     doc.circle(x, 45, 30, fill=color)
-label.to_front()                        # the text was drawn first; now it is on top
-doc[0].z = 1                            # the gold circle: in front of the other circles
+doc[1].z = 1                            # the gold circle (doc[0] is the label): in front of the others
 doc.sort(key="z")                       # gold moves to the front; the rest keep their order
-label.to_front()
+label.to_front()                        # the text was drawn first; now it is on top of everything
 ```
 
 A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<style>`, `<title>`,
@@ -62,10 +61,6 @@ group (`HStack`, `VStack`, `Grid`, ...), these methods change only the drawing o
 its place in the row or grid, and the frame's background stays behind everything. Use
 `stack.move(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
 that has no parent, or swapping an element with one it contains, raises `ValueError`.
-
-```{note}
-`z` only orders drawing for now. It is the hook a future 3D extension will build on.
-```
 
 ## Definitions
 
@@ -93,7 +88,7 @@ light, dark = svg.Document(100, 50), svg.Document(100, 50)
 sky = svg.LinearGradient.horizontal("skyblue", "navy")
 badge = light.rect(0, 0, 100, 50, fill=sky)
 dark.rect(0, 0, 100, 50, fill=sky)
-sky[0].set("stop-color", "white")           # both documents show the new colour
+sky[0].stop_color = "white"               # both documents show the new colour
 dark.add(badge.clone())                     # dark.add(badge) would raise
 ```
 
@@ -114,9 +109,11 @@ sketch.fit(padding=10)
 Files and bytes are formats (`doc.save`, `doc.export`, `svg.Document.open`); live Python objects go
 through converters, in both directions.
 
+### In from Python objects
+
 `doc.add(obj)` and `svg.Document.from_object(obj)` take objects from other libraries. Anything with
 `_repr_svg_` (diagrams, formulas) or a matplotlib-style `savefig` becomes a `<g>` holding its `<svg>`, so
-it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](#graphs)); PIL
+it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](diagrams-and-office.md#graphs)); PIL
 images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
 protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing.
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
@@ -129,6 +126,8 @@ pixels[..., 0] = pixels[..., 3] = 1               # a red strip
 strip = svg.Document.from_object(pixels)
 print(strip.root.width, strip.root.height)        # 40.0 20.0
 ```
+
+### Out to Python objects
 
 `doc.to(name, **options)` goes the other way:
 
@@ -156,7 +155,29 @@ Add a converter of your own by decorating a `svg.Converter` subclass with `@svg.
 [Extending](extending.md)). For an element, `svg.Document.from_object(element).to("pil")` makes a picture
 of just that element.
 
-The `_repr_svg_` protocol in practice:
+### Your own classes
+
+Give any class a `__svgwriter__(self)` method that returns an element, a document or anything else
+`add` accepts, and `doc.add(obj)` and `group.add(obj)` draw it. A neural network, a graph or a circuit
+can describe its own picture this way:
+
+```python
+class Network:
+    def __init__(self, layers):
+        self.layers = layers
+
+    def __svgwriter__(self):
+        picture = svg.group()
+        for column, size in enumerate(self.layers):
+            for row in range(size):
+                picture.circle(20 + 60 * column, 20 + 25 * row, 8, fill="teal")
+        return picture
+
+doc = svg.Document(200, 150)
+doc.add(Network([3, 5, 2]))
+```
+
+The IPython display protocol works the same way for a class that already has `_repr_svg_`:
 
 ```python
 class Badge:
@@ -166,7 +187,12 @@ class Badge:
 doc.add(Badge()).translate(150, 10).scale(0.5)
 ```
 
-In Jupyter, documents display as SVG (`_repr_svg_`) and PNG (`_repr_png_`).
+### matplotlib, both ways
+
+`doc.to("matplotlib", ax=ax)` draws onto matplotlib axes as `PathPatch` artists with their curves,
+colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
+(`flip=False` keeps matplotlib's y axis pointing up). With `doc.add(fig)` in the other direction, figures
+and drawings move both ways.
 
 ## Layers
 
@@ -205,6 +231,18 @@ r.stroke_linejoin = "round"
 print(r.stroke_linejoin, r.width, r.computed("fill", "black"))
 ```
 
+Presentation attributes (`fill`, `stroke`, `opacity`, ...) can live as attributes or inside the `style`
+attribute. `el.inline_style()` moves them into `style`, and `el.expand_style()` moves them back out into
+attributes; both return the element, so they chain. Use them to match what another tool expects, or to
+make a file's styling uniform before saving.
+
+```python
+r.inline_style()
+print(r.has("fill"), r.style["fill"])         # False teal
+r.expand_style()
+print(r.get("fill"))                          # teal
+```
+
 ## Parsing and writing
 
 ```python
@@ -228,35 +266,9 @@ sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change
 
 Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
 
-## Drawing your own objects
-
-Give any class a `__svgwriter__(self)` method that returns an element, a document or anything else
-`add` accepts, and `doc.add(obj)` and `group.add(obj)` draw it. A neural network, a graph or a circuit
-can describe its own picture this way:
-
-```python
-class Network:
-    def __init__(self, layers):
-        self.layers = layers
-
-    def __svgwriter__(self):
-        picture = svg.group()
-        for column, size in enumerate(self.layers):
-            for row in range(size):
-                picture.circle(20 + 60 * column, 20 + 25 * row, 8, fill="teal")
-        return picture
-
-doc = svg.Document(200, 150)
-doc.add(Network([3, 5, 2]))
-```
-
-`add` also takes objects from other libraries: matplotlib figures (`savefig`), ziaplot plots, anything with
-`_repr_svg_` (parsed into elements), anything with only `_repr_png_` or `_repr_jpeg_` (an `<image>`),
-and numpy pixel arrays.
-
 ## Seeing objects in notebooks
 
-Every svgwriter object shows a picture when it is the last line of a notebook cell, and `doc.add(obj)`
+In Jupyter, documents display as SVG (`_repr_svg_`) and PNG (`_repr_png_`). Every svgwriter object shows a picture when it is the last line of a notebook cell, and `doc.add(obj)`
 draws the same picture, so a sheet of previews is one loop away:
 
 | Object | Picture |
@@ -272,7 +284,7 @@ draws the same picture, so a sheet of previews is one loop away:
 | `PathData`, `PathBuilder`, a path command, `CenterArc` | the outline |
 | filters, gradients, patterns, markers | a sample shape using them |
 | `Scene` | the baked animation (or the drawing) |
-| registries (`svg.registry.effect`, `svg.themes`) | a catalogue sheet: each name under a sample, 36 at most |
+| registries and catalogues (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |
 
 ```python
 doc = svg.Document()
@@ -292,42 +304,9 @@ viewers that strip styles (GitHub) still see the colors. Pictures are not drawn 
 it all (CSS styles, references, keywords, settings) or that live in a drawing already (`el.animate`,
 characters of a text).
 
-## Back into matplotlib
-
-`doc.to("matplotlib", ax=ax)` draws onto matplotlib axes as `PathPatch` artists with their curves,
-colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
-(`flip=False` keeps matplotlib's y axis pointing up). With `doc.add(fig)` in the other direction, figures
-and drawings move both ways.
-
 ## Graphs
 
-networkx, python-igraph and rustworkx graphs draw themselves: `doc.add(G)`, or
-`svgwriter.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
-with `pysvgwriter[graph]` (all three), or install just the one you use.
-Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
-with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,
-`stroke`, `width`) style single items; `edge_labels=True` writes each edge's `label` or `weight`.
-
-```python
-import igraph as ig
-
-g = ig.Graph([(0, 1), (1, 2), (2, 0)], directed=True)
-g.vs["name"] = ["a", "b", "c"]
-g.es["weight"] = [1, 2, 3]
-graph = svg.Document()
-graph.add(svg.graphs.draw(g, layout="kamada_kawai", edge_labels=True))
-graph.fit(padding=10)                    # the page wraps the drawing, with a margin
-```
-
-Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
-vertices keyed by `name` when set (else by index); rustworkx payloads, where a dict holds the
-attributes and any other node payload is the label (any other edge payload the weight).
-
-`layout=` takes a name from the graph's own library (`"spring"`, `"circular"`, `"kamada_kawai"` and
-`"random"` work for all three, plus each library's others, such as networkx `"spectral"`, igraph
-`"sugiyama"` or rustworkx `"spiral"`; an unknown name lists the choices), ready positions
-(`{node: (x, y)}`, an igraph `Layout`, a rustworkx `Pos2DMapping`), or a function of the graph
-returning them. `seed=` makes random layouts reproducible.
+networkx, igraph and rustworkx graphs draw themselves with `doc.add(G)`; see [Graphs](diagrams-and-office.md#graphs).
 
 ## Seeing the geometry
 

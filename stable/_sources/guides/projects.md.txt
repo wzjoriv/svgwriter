@@ -12,11 +12,12 @@ svgwriter build        # writes every output listed in svgwriter.toml into outpu
 svgwriter presets      # the presets, one line each
 ```
 
-Without `--preset`, `svgwriter new` asks in a terminal. With the optional `cli` extra
-(`pip install "pysvgwriter[cli]"`) it uses arrow-key prompts for the preset (each with its description),
-script or notebook, theme, page size (common names or a custom width and height) and the project name when
-`NAME` is left out; without it, a numbered menu picks the preset. Flags skip their prompts, and input that
-is not a terminal never prompts, so scripts stay non-interactive:
+`svgwriter new --help` lists every preset with a line on what it starts. Without `--preset`, `svgwriter new`
+asks in a terminal. With the optional `cli` extra (`pip install "pysvgwriter[cli]"`) it uses arrow-key
+prompts for the preset (each with its description), script or notebook, theme, page size (common names or
+a custom width and height) and the project name when `NAME` is left out; without it, a numbered menu picks
+the preset. Naming the preset skips the other prompts too (every unset choice takes the preset's own), and
+input that is not a terminal never prompts, so scripts stay non-interactive:
 
 ```console
 svgwriter new my-poster --preset poster --theme dracula --size a3
@@ -37,30 +38,48 @@ print([path.name for path in project.build(["png"])])      # svgwriter build --f
 
 ## Layout
 
+Every preset lays its folder out the same way, so moving between projects (and the
+[demos](https://github.com/wzjoriv/svgwriter/tree/main/demos)) needs no relearning:
+
 ```text
 my-poster/
 ├─ svgwriter.toml      project settings: entry, size, theme, outputs
-├─ main.py             the drawing: def build(doc) -> None
-├─ theme.toml          palette, fonts and roles; extends a built-in theme
-├─ components/         reusable pieces: functions that return groups
+├─ main.py             the entry: arranges the pieces, nothing more
+├─ theme.toml          palette, fonts and roles: the only place colours are written
+├─ data.py             reads assets/data/ into named tuples (presets with data)
+├─ components/         reusable pieces: functions that take options and return what they made
 │  ├─ __init__.py
-│  └─ title_block.py
+│  ├─ title_block.py
+│  └─ bar_chart.py
+├─ scenes/             one Scene per file on a shared base (slides, animation)
 ├─ animations/         animation presets of this project (@svg.registry.animation)
-│  ├─ __init__.py
-│  └─ rise.py
 ├─ assets/
 │  ├─ fonts/           registered before every build
 │  ├─ images/
-│  └─ data/            csv or json the drawing reads
+│  └─ data/            csv, toml or json the drawing reads
 ├─ output/             build results (git-ignored)
-├─ README.md
+├─ README.md           what the project is, its layout and its commands
 └─ .gitignore
 ```
 
-`build(doc)` receives an empty document with the project's size and theme already set, so it holds only
-drawing code. Builds run in the project folder, so relative paths such as `assets/data/values.csv` work,
-and modules the project imports (`components`, `animations`) are imported fresh on every build: the
-preview always shows the files as they are now.
+The presets follow a few habits worth keeping as a project grows:
+
+- **Colours live in the theme.** Code names a role (`.as_role("accent")`, or a role of the project's
+  own under `[roles.name]` in `theme.toml`); the theme decides what it looks like, so a new palette is a
+  one-file change and `--theme` restyles a whole project.
+- **The entry stays thin.** `build(doc)` receives an empty document with the project's size and theme
+  already set and only arranges pieces; reading data and drawing parts happen elsewhere.
+- **Components return handles.** A component takes options and returns what it made, a group or a small
+  named tuple of the parts a caller may animate or restyle (`heading.subtitle.animate.fade_in()`,
+  `chart.bars[0].as_role("accent")`), so nothing digs through `group.children[i]`.
+- **Scenes share a base.** In a deck or a multi-scene animation, a base `Scene` in `scenes/base.py` draws
+  what every scene shares (background, heading, frame) and each scene only draws its content.
+- **Data stays data.** Numbers and words sit in `assets/data/` and a small module reads them, so editing a
+  CSV or TOML file redraws the preview without touching code.
+
+Builds run in the project folder, so relative paths such as `assets/data/values.csv` work, and modules the
+project imports (`components`, `scenes`, `animations`) are imported fresh on every build: the preview
+always shows the files as they are now.
 
 ## svgwriter.toml
 
@@ -91,6 +110,8 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 | `outputs.directory` | `"output"` | Where outputs go |
 | `outputs.<format>` | none | Exporter options for that format, such as `png = { scale = 2 }` |
 | `outputs.<format>.deck` | `false` | For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene |
+| `outputs.<format>.sizes` | none | For PNG, JPEG and WebP: one file per width, `<name>-<width>.png`, keeping the page's proportions (`png = { sizes = [16, 32, 180] }`) |
+| `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/docs/Web/Manifest) keys, over the defaults (see below) |
 
 A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview).
 
@@ -118,11 +139,18 @@ The entry object decides what gets drawn:
 | Entry object | Outputs |
 |---|---|
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
-| A list of such functions | One page each: one PDF or PowerPoint file, numbered files for other formats |
+| A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
+| A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
 | A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `update` and behaviours baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
 
-Still formats such as PDF and PNG show a page once its animations have ended; `png = { seconds = 0 }`
-shows the start instead. SVG, GIF and PowerPoint keep the animations.
+Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
+ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.
+
+Two outputs exist for sets of files. `sprite` writes every page as a `<symbol>` of one
+`<name>.sprite.svg`, each named by its page's key, for `<use href="icons.sprite.svg#home"/>`.
+`webmanifest` writes `<name>.webmanifest`, listing the build's PNG and SVG files as web app icons, with
+`theme_color` and `background_color` from the theme's `primary` and `background`; keys in
+`[outputs] webmanifest = { ... }` replace any default.
 
 A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and icons](logos.md).
 
@@ -130,19 +158,24 @@ A logo kept as a function that writes every size and variant of its assets is a 
 
 | Preset | Starts as | Outputs |
 |---|---|---|
-| `blank` | an 800 x 600 canvas with a title component and a bobbing star | svg, png |
-| `poster` | an A4 page drawn in millimetres, a bar chart from `assets/data/values.csv` | pdf, svg, png |
-| `slides` | a 16:9 deck, one function per slide, items that fade in one by one | pptx, pdf |
-| `animation` | a `Scene` class with staggered presets and a bar grown in `update` | gif, svg |
+| `blank` ![](../_static/presets/blank.png) | an 800 x 600 canvas: a title component that returns its lines, and a star moved by the project's own `rise` animation | svg, png |
+| `poster` ![](../_static/presets/poster.png) | an A4 page drawn in millimetres: a bar chart from `assets/data/values.csv` (read by `data.py`), its tallest bar in the accent colour | pdf, svg, png |
+| `slides` ![](../_static/presets/slides.png) | a 16:9 deck of scenes in `scenes/` on a shared `Slide` base; points that fade in one by one become PowerPoint effects | pptx, pdf |
+| `animation` ![](../_static/presets/animation.png) | a `Scene` in `scenes/intro.py`: a fading title, staggered `rise` dots and a bar grown in `update` | gif, svg |
+| `social` ![](../_static/presets/social.png) | one card design drawn as a 1200 x 630 link preview and a 1080 x 1080 square post (a dict entry), its words in `assets/data/post.toml` | png, svg |
+| `logo` ![](../_static/presets/logo.png) | a `logo(doc)` mark on a 512 x 512 square and every file a site or app needs from it | svg, png at 16, 32, 180, 192 and 512, ico (favicon), icns, webmanifest |
+| `icons` ![](../_static/presets/icons.png) | four line icons on a 24 x 24 grid, one function each, every stroke styled by the theme's `icon` role | one svg per icon, sprite, 96 px png previews |
+| `diagram` ![](../_static/presets/diagram.png) | boxes and arrows placed on a grid from `assets/data/flow.toml` | svg, png, pdf |
+| `chart` ![](../_static/presets/chart.png) | a line chart from `assets/data/visits.csv` drawn with svgwriter shapes: grid, value labels, area, points and the latest value | svg, png, pdf |
 
-Every preset builds out of the box. Presets are a registry, so a team can ship its own starter folder;
+Every preset builds out of the box, with no other choice (`svgwriter new NAME --preset logo`). Presets are a registry, so a team can ship its own starter folder;
 `extends=` lays it over another preset, so the folder only holds what differs:
 
 ```python
 import pathlib
 
 folder = pathlib.Path("badge-preset")
-folder.mkdir()
+folder.mkdir(exist_ok=True)
 (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                        '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
 svg.registry.project_preset.register(svg.project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
@@ -177,8 +210,8 @@ PowerPoint slides read back as drawings.
 The `animations/` folder holds animation presets made with `@svg.registry.animation` (see
 [the animation guide](animation.md#presets-of-your-own)); importing the package registers them, so
 `element.animate.rise()` works anywhere in the project, and `element.animate.apply(rise, height=8)` calls
-one with typed options. `components/` holds plain functions that return groups, styled by theme roles
-so they follow `theme.toml`.
+one with typed options. `components/` holds plain functions that take options and return what they made,
+styled by theme roles so they follow `theme.toml`.
 
 ## Live preview
 

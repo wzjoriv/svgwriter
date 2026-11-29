@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Presets - svgwriter 2.18.0</title>
+        <title>Presets - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -358,7 +358,7 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 </div>
 <p>Every definition goes into the document’s <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when an element refers to it; you never add it there
 yourself. The singular names (<code class="docutils literal notranslate"><span class="pre">svg.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filter</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.marker</span></code>) stay the element classes; the
-plural catalogues hold the ready-made ones, and <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code> registers your own.</p>
+plural catalogues are what you browse and use, and <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code> is what you add your own to.</p>
 <section id="patterns">
 <h2>Patterns<a class="headerlink" href="#patterns" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -415,6 +415,9 @@ defaults come from the current theme when the gradient is built (<code class="do
 <img alt="What the code above draws" src="../_images/guides-presets-2-0.svg" />
 </figure>
 <p><img alt="Every built-in filter" src="../_images/filter_catalogue.png" /></p>
+<p>The leading arguments are the main amounts (<code class="docutils literal notranslate"><span class="pre">glow(4)</span></code>, <code class="docutils literal notranslate"><span class="pre">drop_shadow(2,</span> <span class="pre">3)</span></code>, <code class="docutils literal notranslate"><span class="pre">long_shadow(45,</span> <span class="pre">24)</span></code>); the
+less obvious options (<code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, <code class="docutils literal notranslate"><span class="pre">blur</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>, <code class="docutils literal notranslate"><span class="pre">frequency</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelength</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, …) are
+keyword-only, so <code class="docutils literal notranslate"><span class="pre">svg.filters.glow(4,</span> <span class="pre">color=&quot;gold&quot;)</span></code> works and <code class="docutils literal notranslate"><span class="pre">glow(4,</span> <span class="pre">&quot;gold&quot;)</span></code> raises.</p>
 <p>Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
 Shadows and outlines take their <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> from the theme roles <code class="docutils literal notranslate"><span class="pre">filter.shadow</span></code> and <code class="docutils literal notranslate"><span class="pre">filter.ink</span></code> unless
 you pass a color, so they restyle with the document theme. <code class="docutils literal notranslate"><span class="pre">bevel</span></code>, <code class="docutils literal notranslate"><span class="pre">relief</span></code>, <code class="docutils literal notranslate"><span class="pre">point_light</span></code> and
@@ -517,7 +520,7 @@ warning naming them.</p>
 </section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
-<p>Each catalogue has a decorator. The function joins its catalogue under its name (or <code class="docutils literal notranslate"><span class="pre">name=</span></code>), a taken
+<p>Each kind has a registry, and its decorator adds your function to the registry and to the matching catalogue under its name (or <code class="docutils literal notranslate"><span class="pre">name=</span></code>); a taken
 name raises an error naming its owner, and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose, a built-in included.
 The wrapper checks the return type, so a mistake fails where it is made.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span>
@@ -547,7 +550,7 @@ The wrapper checks the return type, so a mistake fails where it is made.</p>
 event-started animations, and answer as <code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code> (see the animation guide). An effect
 receives the element (for a range, the copy holding the range’s characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
-elements raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for the others. <code class="docutils literal notranslate"><span class="pre">svg.registry.filter.list()</span></code> lists a catalogue and <code class="docutils literal notranslate"><span class="pre">svg.registry.marker.get(&quot;arrow&quot;)</span></code> looks one up
+elements raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for the others. <code class="docutils literal notranslate"><span class="pre">svg.registry.filter.list()</span></code> lists the filter names and <code class="docutils literal notranslate"><span class="pre">svg.registry.marker.get(&quot;arrow&quot;)</span></code> looks one up
 by name. The functions are documented in the <a class="reference internal" href="../reference/presets.html"><span class="std std-doc">preset reference</span></a>; packages can ship presets
 through entry points (see <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
 </section>
@@ -630,7 +633,7 @@ through entry points (see <a class="reference internal" href="extending.html"><s
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

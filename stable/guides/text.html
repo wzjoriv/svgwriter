@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Text - svgwriter 2.18.0</title>
+        <title>Text - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -338,6 +338,27 @@
 ancestors, and CSS from <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> elements all apply, as in a browser. Whitespace follows SVG’s
 <code class="docutils literal notranslate"><span class="pre">xml:space</span></code> rules.</p>
 </section>
+<section id="titles-headings-and-body-text">
+<h2>Titles, headings and body text<a class="headerlink" href="#titles-headings-and-body-text" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">doc.title</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.heading</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.body</span></code> add text with the theme role of what it is: <code class="docutils literal notranslate"><span class="pre">title</span></code>,
+<code class="docutils literal notranslate"><span class="pre">heading.1</span></code> to <code class="docutils literal notranslate"><span class="pre">heading.6</span></code> (sized by the theme’s <a class="reference internal" href="themes.html#type-scale"><span class="std std-ref">type scale</span></a>) and <code class="docutils literal notranslate"><span class="pre">body</span></code>. They
+take the same keywords as <code class="docutils literal notranslate"><span class="pre">doc.text</span></code>, and changing <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> restyles them all.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">158</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">158</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Quarterly report"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">74</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Up 12</span><span class="si">% o</span><span class="s2">n the last quarter."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">98</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Outlook"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">126</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Steady."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">144</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-text-1-0.svg" />
+</figure>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> element that screen readers announce is <code class="docutils literal notranslate"><span class="pre">doc.accessible_title(&quot;...&quot;)</span></code>.</p>
+</section>
 <section id="characters-as-handles">
 <h2>Characters as handles<a class="headerlink" href="#characters-as-handles" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">text[i]</span></code> is a live <a class="reference internal" href="../reference/elements.html#svgwriter.model.elements.text.Character" title="svgwriter.model.elements.text.Character"><code class="xref py py-class docutils literal notranslate"><span class="pre">Character</span></code></a> and <code class="docutils literal notranslate"><span class="pre">text[a:b]</span></code> a <code class="docutils literal notranslate"><span class="pre">CharacterRange</span></code>. Moving and
@@ -355,7 +376,7 @@ character of each cluster carries its glyphs.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-2-0.svg" />
 </figure>
 <p>Setting a presentation attribute on a range wraps it in a <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Status: OK"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -365,7 +386,7 @@ character of each cluster carries its glyphs.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-3-0.svg" />
 </figure>
 <p>A list of positions, a mask with one bool per character, or a stepped slice picks several runs at
 once as a <code class="docutils literal notranslate"><span class="pre">CharacterSelection</span></code>; setting an attribute styles every run:</p>
@@ -376,7 +397,7 @@ once as a <code class="docutils literal notranslate"><span class="pre">Character
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-4-0.svg" />
 </figure>
 <p>Ranges and selections take the same accessors as elements. <code class="docutils literal notranslate"><span class="pre">effect</span></code>, <code class="docutils literal notranslate"><span class="pre">animate</span></code> and <code class="docutils literal notranslate"><span class="pre">interact</span></code> move the
 characters onto a layer of their own, a copy of the text placed just above it that shows only them
@@ -395,7 +416,7 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-5-0.svg" />
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="320" height="60" viewBox="0 0 320 60" version="1.1">
   <style type="text/css">.sbf49b3-filtered-1{filter:url(#sbf49b3-filter1)}</style>
   <style id="sbf49b3-svgwriter-hover" type="text/css">#sbf49b3-text1:hover { fill:crimson !important }</style>
@@ -453,7 +474,7 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-6-0.svg" />
 </figure>
 </section>
 <section id="outlines-and-measurement">
@@ -466,8 +487,8 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-6-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-text-6-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-7-1.svg" />
 </figcaption>
 </figure>
 <p>Text takes part in boolean operations (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">-</span> <span class="pre">text</span></code>) and clipping (<code class="docutils literal notranslate"><span class="pre">art.clip(text)</span></code>) through its
@@ -540,7 +561,7 @@ variable font covering a whole range). It works like a CSS <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-8-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">from_files</span></code> reads each face’s family, weight (OS/2 weight class), style and width from inside the
 file, never from its name: the typographic family comes first, so “Inter SemiBold” files join “Inter”,
@@ -570,7 +591,7 @@ instead (<code class="docutils literal notranslate"><span class="pre">local(...)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
 </figure>
 <p>Embed only fonts whose licence allows it. For output that needs no fonts at all, convert text to
 outlines with <code class="docutils literal notranslate"><span class="pre">text.to_path()</span></code>.</p>
@@ -600,7 +621,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first
@@ -673,6 +694,7 @@ and writing such files. A <code class="docutils literal notranslate"><span class
             <ul>
 <li><a class="reference internal" href="#">Text</a><ul>
 <li><a class="reference internal" href="#text-runs-and-styles">Text, runs and styles</a></li>
+<li><a class="reference internal" href="#titles-headings-and-body-text">Titles, headings and body text</a></li>
 <li><a class="reference internal" href="#characters-as-handles">Characters as handles</a></li>
 <li><a class="reference internal" href="#outlines-and-measurement">Outlines and measurement</a></li>
 <li><a class="reference internal" href="#fonts-and-scripts">Fonts and scripts</a></li>
@@ -694,7 +716,7 @@ and writing such files. A <code class="docutils literal notranslate"><span class
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

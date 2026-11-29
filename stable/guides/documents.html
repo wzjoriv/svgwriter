@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Documents - svgwriter 2.18.0</title>
+        <title>Documents - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -375,10 +375,9 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 <span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Behind?"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">40</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">)]:</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-<span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>                        <span class="c1"># the text was drawn first; now it is on top</span>
-<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">1</span>                            <span class="c1"># the gold circle: in front of the other circles</span>
+<span class="n">doc</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">1</span>                            <span class="c1"># the gold circle (doc[0] is the label): in front of the others</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>                       <span class="c1"># gold moves to the front; the rest keep their order</span>
-<span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>
+<span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>                        <span class="c1"># the text was drawn first; now it is on top of everything</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -390,10 +389,6 @@ group (<code class="docutils literal notranslate"><span class="pre">HStack</span
 its place in the row or grid, and the frame’s background stays behind everything. Use
 <code class="docutils literal notranslate"><span class="pre">stack.move(child,</span> <span class="pre">index)</span></code> to change the place (see the <a class="reference internal" href="layout.html"><span class="std std-doc">layout guide</span></a>). Moving an element
 that has no parent, or swapping an element with one it contains, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">z</span></code> only orders drawing for now. It is the hook a future 3D extension will build on.</p>
-</div>
 </section>
 <section id="definitions">
 <h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">¶</a></h2>
@@ -420,7 +415,7 @@ Drawn elements live in one place: adding a shape that is already in another docu
 <span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"skyblue"</span><span class="p">,</span> <span class="s2">"navy"</span><span class="p">)</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">light</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
 <span class="n">dark</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
-<span class="n">sky</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stop-color"</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">)</span>           <span class="c1"># both documents show the new colour</span>
+<span class="n">sky</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stop_color</span> <span class="o">=</span> <span class="s2">"white"</span>               <span class="c1"># both documents show the new colour</span>
 <span class="n">dark</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>                     <span class="c1"># dark.add(badge) would raise</span>
 </pre></div>
 </div>
@@ -448,9 +443,11 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit()</s
 <h2>Python objects<a class="headerlink" href="#python-objects" title="Link to this heading">¶</a></h2>
 <p>Files and bytes are formats (<code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>); live Python objects go
 through converters, in both directions.</p>
+<section id="in-from-python-objects">
+<h3>In from Python objects<a class="headerlink" href="#in-from-python-objects" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code> take objects from other libraries. Anything with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (diagrams, formulas) or a matplotlib-style <code class="docutils literal notranslate"><span class="pre">savefig</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so
-it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="#graphs">Graphs</a>); PIL
+it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="diagrams-and-office.html#graphs"><span class="std std-ref">Graphs</span></a>); PIL
 images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
 protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing.
 <code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.</p>
@@ -465,6 +462,9 @@ protocol) become an <code class="docutils literal notranslate"><span class="pre"
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
 </figure>
+</section>
+<section id="out-to-python-objects">
+<h3>Out to Python objects<a class="headerlink" href="#out-to-python-objects" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to(name,</span> <span class="pre">**options)</span></code> goes the other way:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -503,7 +503,31 @@ a picture recorder), at the canvas’s current matrix:</p>
 <p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
 <a class="reference internal" href="extending.html"><span class="std std-doc">Extending</span></a>). For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to(&quot;pil&quot;)</span></code> makes a picture
 of just that element.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> protocol in practice:</p>
+</section>
+<section id="your-own-classes">
+<h3>Your own classes<a class="headerlink" href="#your-own-classes" title="Link to this heading">¶</a></h3>
+<p>Give any class a <code class="docutils literal notranslate"><span class="pre">__svgwriter__(self)</span></code> method that returns an element, a document or anything else
+<code class="docutils literal notranslate"><span class="pre">add</span></code> accepts, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">group.add(obj)</span></code> draw it. A neural network, a graph or a circuit
+can describe its own picture this way:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
+                <span class="n">picture</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">column</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">row</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">picture</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Network</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
+</figure>
+<p>The IPython display protocol works the same way for a class that already has <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Badge</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_repr_svg_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"&gt;&lt;circle cx="10" cy="10" r="9" fill="tomato"/&gt;&lt;/svg&gt;'</span>
@@ -512,9 +536,16 @@ of just that element.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
 </figure>
-<p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>).</p>
+</section>
+<section id="matplotlib-both-ways">
+<h3>matplotlib, both ways<a class="headerlink" href="#matplotlib-both-ways" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;,</span> <span class="pre">ax=ax)</span></code> draws onto matplotlib axes as <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists with their curves,
+colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
+(<code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis pointing up). With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction, figures
+and drawings move both ways.</p>
+</section>
 </section>
 <section id="layers">
 <h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
@@ -536,7 +567,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
 </figure>
 <p>A layer is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every
 exporter treat it as a plain group.</p>
@@ -551,8 +582,18 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
 </figure>
+<p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
+attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
+attributes; both return the element, so they chain. Use them to match what another tool expects, or to
+make a file’s styling uniform before saving.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span><span class="o">.</span><span class="n">inline_style</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">])</span>         <span class="c1"># False teal</span>
+<span class="n">r</span><span class="o">.</span><span class="n">expand_style</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">))</span>                          <span class="c1"># teal</span>
+</pre></div>
+</div>
 </section>
 <section id="parsing-and-writing">
 <h2>Parsing and writing<a class="headerlink" href="#parsing-and-writing" title="Link to this heading">¶</a></h2>
@@ -562,7 +603,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -577,42 +618,15 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-14-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
 </section>
-<section id="drawing-your-own-objects">
-<h2>Drawing your own objects<a class="headerlink" href="#drawing-your-own-objects" title="Link to this heading">¶</a></h2>
-<p>Give any class a <code class="docutils literal notranslate"><span class="pre">__svgwriter__(self)</span></code> method that returns an element, a document or anything else
-<code class="docutils literal notranslate"><span class="pre">add</span></code> accepts, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">group.add(obj)</span></code> draw it. A neural network, a graph or a circuit
-can describe its own picture this way:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
-                <span class="n">picture</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">column</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">row</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">picture</span>
-
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Network</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
-</figure>
-<p><code class="docutils literal notranslate"><span class="pre">add</span></code> also takes objects from other libraries: matplotlib figures (<code class="docutils literal notranslate"><span class="pre">savefig</span></code>), ziaplot plots, anything with
-<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (parsed into elements), anything with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>),
-and numpy pixel arrays.</p>
-</section>
 <section id="seeing-objects-in-notebooks">
 <h2>Seeing objects in notebooks<a class="headerlink" href="#seeing-objects-in-notebooks" title="Link to this heading">¶</a></h2>
-<p>Every svgwriter object shows a picture when it is the last line of a notebook cell, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>
+<p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>). Every svgwriter object shows a picture when it is the last line of a notebook cell, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>
 draws the same picture, so a sheet of previews is one loop away:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -655,8 +669,8 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Scene</span></code></p></td>
 <td><p>the baked animation (or the drawing)</p></td>
 </tr>
-<tr class="row-odd"><td><p>registries (<code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>)</p></td>
-<td><p>a catalogue sheet: each name under a sample, 36 at most</p></td>
+<tr class="row-odd"><td><p>registries and catalogues (<code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>)</p></td>
+<td><p>a sheet: each name under a sample, 36 at most</p></td>
 </tr>
 </tbody>
 </table>
@@ -667,7 +681,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -676,46 +690,16 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
 it all (CSS styles, references, keywords, settings) or that live in a drawing already (<code class="docutils literal notranslate"><span class="pre">el.animate</span></code>,
 characters of a text).</p>
 </section>
-<section id="back-into-matplotlib">
-<h2>Back into matplotlib<a class="headerlink" href="#back-into-matplotlib" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;,</span> <span class="pre">ax=ax)</span></code> draws onto matplotlib axes as <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists with their curves,
-colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
-(<code class="docutils literal notranslate"><span class="pre">flip=False</span></code> keeps matplotlib’s y axis pointing up). With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction, figures
-and drawings move both ways.</p>
-</section>
 <section id="graphs">
 <h2>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">¶</a></h2>
-<p>networkx, python-igraph and rustworkx graphs draw themselves: <code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">svgwriter.graphs.draw(G,</span> <span class="pre">layout=&quot;circular&quot;,</span> <span class="pre">node_radius=8)</span></code> for options. Install the library
-with <code class="docutils literal notranslate"><span class="pre">pysvgwriter[graph]</span></code> (all three), or install just the one you use.
-Nodes are circles with ids <code class="docutils literal notranslate"><span class="pre">node-&lt;name&gt;</span></code>, edges are lines (arcs when a directed edge runs both ways)
-with arrowheads for directed graphs, and node or edge attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>,
-<code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>) style single items; <code class="docutils literal notranslate"><span class="pre">edge_labels=True</span></code> writes each edge’s <code class="docutils literal notranslate"><span class="pre">label</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">igraph</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ig</span>
-
-<span class="n">g</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">Graph</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">g</span><span class="o">.</span><span class="n">vs</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]</span>
-<span class="n">g</span><span class="o">.</span><span class="n">es</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"kamada_kawai"</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>                    <span class="c1"># the page wraps the drawing, with a margin</span>
-</pre></div>
-</div>
-<p>Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
-vertices keyed by <code class="docutils literal notranslate"><span class="pre">name</span></code> when set (else by index); rustworkx payloads, where a dict holds the
-attributes and any other node payload is the label (any other edge payload the weight).</p>
-<p><code class="docutils literal notranslate"><span class="pre">layout=</span></code> takes a name from the graph’s own library (<code class="docutils literal notranslate"><span class="pre">&quot;spring&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;circular&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;kamada_kawai&quot;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> work for all three, plus each library’s others, such as networkx <code class="docutils literal notranslate"><span class="pre">&quot;spectral&quot;</span></code>, igraph
-<code class="docutils literal notranslate"><span class="pre">&quot;sugiyama&quot;</span></code> or rustworkx <code class="docutils literal notranslate"><span class="pre">&quot;spiral&quot;</span></code>; an unknown name lists the choices), ready positions
-(<code class="docutils literal notranslate"><span class="pre">{node:</span> <span class="pre">(x,</span> <span class="pre">y)}</span></code>, an igraph <code class="docutils literal notranslate"><span class="pre">Layout</span></code>, a rustworkx <code class="docutils literal notranslate"><span class="pre">Pos2DMapping</span></code>), or a function of the graph
-returning them. <code class="docutils literal notranslate"><span class="pre">seed=</span></code> makes random layouts reproducible.</p>
+<p>networkx, igraph and rustworkx graphs draw themselves with <code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code>; see <a class="reference internal" href="diagrams-and-office.html#graphs"><span class="std std-ref">Graphs</span></a>.</p>
 </section>
 <section id="seeing-the-geometry">
 <h2>Seeing the geometry<a class="headerlink" href="#seeing-the-geometry" title="Link to this heading">¶</a></h2>
@@ -798,14 +782,18 @@ box, dashed, which helps when something lands in the wrong place. The original i
 <li><a class="reference internal" href="#definitions">Definitions</a></li>
 <li><a class="reference internal" href="#sharing-between-documents">Sharing between documents</a></li>
 <li><a class="reference internal" href="#auto-size">Auto-size</a></li>
-<li><a class="reference internal" href="#python-objects">Python objects</a></li>
+<li><a class="reference internal" href="#python-objects">Python objects</a><ul>
+<li><a class="reference internal" href="#in-from-python-objects">In from Python objects</a></li>
+<li><a class="reference internal" href="#out-to-python-objects">Out to Python objects</a></li>
+<li><a class="reference internal" href="#your-own-classes">Your own classes</a></li>
+<li><a class="reference internal" href="#matplotlib-both-ways">matplotlib, both ways</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#layers">Layers</a></li>
 <li><a class="reference internal" href="#attributes">Attributes</a></li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>
 <li><a class="reference internal" href="#documents-inside-documents">Documents inside documents</a></li>
-<li><a class="reference internal" href="#drawing-your-own-objects">Drawing your own objects</a></li>
 <li><a class="reference internal" href="#seeing-objects-in-notebooks">Seeing objects in notebooks</a></li>
-<li><a class="reference internal" href="#back-into-matplotlib">Back into matplotlib</a></li>
 <li><a class="reference internal" href="#graphs">Graphs</a></li>
 <li><a class="reference internal" href="#seeing-the-geometry">Seeing the geometry</a></li>
 </ul>
@@ -819,7 +807,7 @@ box, dashed, which helps when something lands in the wrong place. The original i
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

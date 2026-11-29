@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Design - svgwriter 2.18.0</title>
+        <title>Design - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -338,7 +338,7 @@ or pixels; impossible conversions raise a <code class="docutils literal notransl
 text, CSS and linked files around it on the same canvas, and uses the same painter for PDF.</p>
 <p><strong>Registries over branches.</strong> Exporters and importers, renderers for animation and composite shapes are
 registered by name, so third-party code plugs in the same way the built-ins do. Themes are registered
-the same way.</p>
+the same way, and the catalogues (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, …) are where you browse them.</p>
 <p><strong>Themes name roles, CSS applies them.</strong> Elements say what they are (<code class="docutils literal notranslate"><span class="pre">as_role(&quot;box&quot;)</span></code>), a <code class="docutils literal notranslate"><span class="pre">Theme</span></code> says
 how each role looks, and the document writes one CSS rule per role in use. The output is ordinary SVG
 that any viewer or editor can restyle by changing the sheet, and every svgwriter renderer and exporter
@@ -398,7 +398,7 @@ module setting, so concurrent code cannot change another’s drawings. Theme fil
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

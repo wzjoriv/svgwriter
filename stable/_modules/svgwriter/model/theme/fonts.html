@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.theme.fonts - svgwriter 2.18.0</title>
+        <title>svgwriter.model.theme.fonts - svgwriter 2.19.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.18.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.19.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.19.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.18.0</span>
+  <span class="sidebar-versions-label">2.19.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -322,7 +322,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONT_FAMILY</span><span class="p">,</span> <span class="n">FONT_SIZES</span><span class="p">,</span> <span class="n">FONT_WEIGHTS</span><span class="p">,</span> <span class="n">MONOSPACE_FAMILY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONT_FAMILY</span><span class="p">,</span> <span class="n">FONT_SIZES</span><span class="p">,</span> <span class="n">FONT_WEIGHTS</span><span class="p">,</span> <span class="n">MONOSPACE_FAMILY</span><span class="p">,</span> <span class="n">SCALE_KEYS</span><span class="p">,</span> <span class="n">TYPE_SCALE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typeface</span>
@@ -364,6 +364,10 @@
 <span class="sd">        subtitle 18 and caption 11.</span>
 <span class="sd">    weights : mapping of str to int, optional</span>
 <span class="sd">        Named weights such as ``"regular"`` and ``"bold"``. Defaults to 400 and 700.</span>
+<span class="sd">    scale : mapping of str to float, optional</span>
+<span class="sd">        The type scale: ``base`` (body text size) and ``ratio`` (the factor between heading</span>
+<span class="sd">        levels). Defaults to base 14 and ratio 1.25. The ``body``, ``heading.1`` to ``heading.6``</span>
+<span class="sd">        and ``footnote`` roles take their sizes from it.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -377,12 +381,20 @@
 <span class="sd">    (30, 14.0)</span>
 <span class="sd">    &gt;&gt;&gt; fonts.lookup("weights.bold")</span>
 <span class="sd">    700</span>
+<span class="sd">    &gt;&gt;&gt; Fonts().replace(scale={"ratio": 1.5}).scale["ratio"]</span>
+<span class="sd">    1.5</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Heading sizes follow the scale: ``heading.5`` is ``base``, each level up multiplies by</span>
+<span class="sd">    ``ratio`` and ``heading.6`` is one step below ``base``.</span>
 <span class="sd">    """</span>
 
     <span class="n">family</span><span class="p">:</span> <span class="n">Family</span> <span class="o">=</span> <span class="n">FONT_FAMILY</span>
     <span class="n">monospace</span><span class="p">:</span> <span class="n">Family</span> <span class="o">=</span> <span class="n">MONOSPACE_FAMILY</span>
     <span class="n">sizes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FONT_SIZES</span><span class="p">))</span>
     <span class="n">weights</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FONT_WEIGHTS</span><span class="p">))</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">TYPE_SCALE</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Each named size and weight set in the family (``doc.add(fonts)``, notebook display)."""</span>
@@ -393,18 +405,27 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"sizes"</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">)))</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"weights"</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">)))</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">TYPE_SCALE</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">}</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span> <span class="o">-</span> <span class="n">SCALE_KEYS</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown type scale keys </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">; expected </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">SCALE_KEYS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">scale</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fonts.scale.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: expected a positive number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">scale</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Fonts.replace">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Fonts.replace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="n">Family</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">monospace</span><span class="p">:</span> <span class="n">Family</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="n">sizes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Fonts</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A copy with some values replaced; ``sizes`` and ``weights`` merge by name.</span>
+                <span class="n">sizes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">scale</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Fonts</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A copy with some values replaced; ``sizes``, ``weights`` and ``scale`` merge by name.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        family, monospace : str or Typeface, optional</span>
 <span class="sd">            New families. Defaults to None, which keeps the current ones.</span>
-<span class="sd">        sizes, weights : mapping, optional</span>
+<span class="sd">        sizes, weights, scale : mapping, optional</span>
 <span class="sd">            Entries to replace or add. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
@@ -420,13 +441,14 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Fonts</span><span class="p">(</span><span class="n">family</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="p">,</span>
                      <span class="n">monospace</span> <span class="k">if</span> <span class="n">monospace</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">monospace</span><span class="p">,</span>
-                     <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">sizes</span> <span class="ow">or</span> <span class="p">{})},</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">weights</span> <span class="ow">or</span> <span class="p">{})})</span></div>
+                     <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">sizes</span> <span class="ow">or</span> <span class="p">{})},</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">weights</span> <span class="ow">or</span> <span class="p">{})},</span>
+                     <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">scale</span> <span class="ow">or</span> <span class="p">{})})</span></div>
 
 
 <div class="viewcode-block" id="Fonts.lookup">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Fonts.lookup">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">lookup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The value at a dotted path: ``family``, ``monospace``, ``sizes.&lt;name&gt;`` or ``weights.&lt;name&gt;``.</span>
+<span class="w">        </span><span class="sd">"""The value at a dotted path: ``family``, ``monospace``, ``sizes.&lt;name&gt;``, ``weights.&lt;name&gt;`` or ``scale.&lt;name&gt;``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -452,7 +474,7 @@
         <span class="n">head</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">key</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">head</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"family"</span><span class="p">,</span> <span class="s2">"monospace"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">key</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">head</span><span class="p">))</span>
-        <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sizes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">,</span> <span class="s2">"weights"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sizes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">,</span> <span class="s2">"weights"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">table</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown font value fonts.</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">table</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></div>
@@ -466,17 +488,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        dict</span>
-<span class="sd">            ``family``, ``monospace``, ``sizes`` and ``weights``; a typeface loaded</span>
+<span class="sd">            ``family``, ``monospace``, ``sizes``, ``weights`` and ``scale``; a typeface loaded</span>
 <span class="sd">            from files is written as the list of its files.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.theme import Fonts</span>
 <span class="sd">        &gt;&gt;&gt; sorted(Fonts().to_dict())</span>
-<span class="sd">        ['family', 'monospace', 'sizes', 'weights']</span>
+<span class="sd">        ['family', 'monospace', 'scale', 'sizes', 'weights']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"family"</span><span class="p">:</span> <span class="n">family_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="p">),</span> <span class="s2">"monospace"</span><span class="p">:</span> <span class="n">family_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">monospace</span><span class="p">),</span>
-                <span class="s2">"sizes"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">),</span> <span class="s2">"weights"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">)}</span></div>
+                <span class="s2">"sizes"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sizes</span><span class="p">),</span> <span class="s2">"weights"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">),</span>
+                <span class="s2">"scale"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">)}</span></div>
 </div>
 
 </pre></div>
@@ -511,7 +534,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=cf593800"></script>
+</div><script src="../../../../_static/documentation_options.js?v=ab96e844"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
