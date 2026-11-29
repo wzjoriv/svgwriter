@@ -14,7 +14,7 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 
 Every definition goes into the document's `<defs>` when an element refers to it; you never add it there
 yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
-plural catalogues hold the ready-made ones, and `svg.registry.<kind>` registers your own.
+plural catalogues are what you browse and use, and `svg.registry.<kind>` is what you add your own to.
 
 ## Patterns
 
@@ -68,6 +68,10 @@ blobs.filter = svg.filters.goo()                 # the circles melt together
 ```
 
 ![Every built-in filter](../_static/examples/filter_catalogue.png)
+
+The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
+less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
+keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
 
 Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
 Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
@@ -153,7 +157,7 @@ warning naming them.
 
 ## Presets of your own
 
-Each catalogue has a decorator. The function joins its catalogue under its name (or `name=`), a taken
+Each kind has a registry, and its decorator adds your function to the registry and to the matching catalogue under its name (or `name=`); a taken
 name raises an error naming its owner, and `replace=True` replaces one on purpose, a built-in included.
 The wrapper checks the return type, so a mistake fails where it is made.
 
@@ -182,6 +186,6 @@ Interactions (`@svg.registry.interaction`) are functions of an element too: they
 event-started animations, and answer as `el.interact.<name>()` (see the animation guide). An effect
 receives the element (for a range, the copy holding the range's characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
-elements raises `TypeError` for the others. `svg.registry.filter.list()` lists a catalogue and `svg.registry.marker.get("arrow")` looks one up
+elements raises `TypeError` for the others. `svg.registry.filter.list()` lists the filter names and `svg.registry.marker.get("arrow")` looks one up
 by name. The functions are documented in the [preset reference](../reference/presets.md); packages can ship presets
 through entry points (see [Extending svgwriter](extending.md)).

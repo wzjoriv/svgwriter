@@ -23,7 +23,7 @@ text, CSS and linked files around it on the same canvas, and uses the same paint
 
 **Registries over branches.** Exporters and importers, renderers for animation and composite shapes are
 registered by name, so third-party code plugs in the same way the built-ins do. Themes are registered
-the same way.
+the same way, and the catalogues (`svg.themes`, `svg.filters`, ...) are where you browse them.
 
 **Themes name roles, CSS applies them.** Elements say what they are (`as_role("box")`), a `Theme` says
 how each role looks, and the document writes one CSS rule per role in use. The output is ordinary SVG

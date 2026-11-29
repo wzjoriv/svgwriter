@@ -1,6 +1,7 @@
 # Diagrams and Office files
 
-Diagram languages come in through their own tools, and PowerPoint, Word and Excel files go both ways.
+Diagram languages come in through their own tools, graph libraries draw straight into a document, and
+PowerPoint, Word and Excel files go both ways.
 Saving and the other formats are in [Export and import](export.md).
 
 ## Diagrams
@@ -18,6 +19,37 @@ PlantUML (`.puml`) and D2 (`.d2`) load the same way through `plantuml` and `d2`.
 itself: `svg.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", display=True)` returns the typeset formula as
 outlines. Without TeX it falls back to Ziamath (pure Python, `pysvgwriter[math]`) and then to matplotlib's
 mathtext; `engine="tex"`, `"ziamath"` or `"mathtext"` picks one.
+
+## Graphs
+
+networkx, python-igraph and rustworkx graphs draw themselves: `doc.add(G)`, or
+`svgwriter.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
+with `pysvgwriter[graph]` (all three), or install just the one you use.
+Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
+with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,
+`stroke`, `width`) style single items; `edge_labels=True` writes each edge's `label` or `weight`.
+
+```python
+import igraph as ig
+import svgwriter as svg
+
+g = ig.Graph([(0, 1), (1, 2), (2, 0)], directed=True)
+g.vs["name"] = ["a", "b", "c"]
+g.es["weight"] = [1, 2, 3]
+graph = svg.Document()
+graph.add(svg.graphs.draw(g, layout="kamada_kawai", edge_labels=True))
+graph.fit(padding=10)                    # the page wraps the drawing, with a margin
+```
+
+Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
+vertices keyed by `name` when set (else by index); rustworkx payloads, where a dict holds the
+attributes and any other node payload is the label (any other edge payload the weight).
+
+`layout=` takes a name from the graph's own library (`"spring"`, `"circular"`, `"kamada_kawai"` and
+`"random"` work for all three, plus each library's others, such as networkx `"spectral"`, igraph
+`"sugiyama"` or rustworkx `"spiral"`; an unknown name lists the choices), ready positions
+(`{node: (x, y)}`, an igraph `Layout`, a rustworkx `Pos2DMapping`), or a function of the graph
+returning them. `seed=` makes random layouts reproducible.
 
 ## Office files
 
@@ -78,6 +110,7 @@ PowerPoint spins and scales about the shape's centre, so a named or custom pivot
 other than the centre is not kept, and motion paths are followed without turning. Anything else
 (`morph`, `draw`, `create`, `write`, `wipe`, `typewriter`, `skew`, `blink`, sync-based `begin`) is
 dropped, and listed in the export's one report (see below).
+
 ## Pictures where an effect has no shape
 
 TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the

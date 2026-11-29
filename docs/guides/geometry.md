@@ -106,6 +106,9 @@ for found, color in ((box.local_bbox(), "tomato"), (box.bbox, "seagreen"), (box.
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
 ```
 
+`el.visual_bbox` is the box of what you see: `bbox` grown by half the stroke width, markers and filter
+effects such as shadows and glows. Layout containers measure with it (see [Layout](layout.md)).
+
 ## Placing and aligning
 
 Boxes have edges (`left`, `right`, `top`, `bottom`) and named points (`center`, `top_left`,
@@ -139,6 +142,12 @@ print(heading.top_left, pin.center)
 sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
 ```
+
+## Typing your own helpers
+
+`svg.types` names every input form the API accepts (`svg.types.PointLike`, `ColorLike`, `LengthLike`,
+`AngleLike`, `PathDataLike`, ...), so a helper that forwards to svgwriter takes exactly what svgwriter
+takes: `def badge(at: svg.types.PointLike, fill: svg.types.ColorLike) -> svg.Group`.
 
 ## Units and angles
 
