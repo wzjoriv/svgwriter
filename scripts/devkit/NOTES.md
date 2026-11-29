@@ -206,6 +206,7 @@ execute = true             # run notebooks on build (false: cells only)
 timeout = 600              # seconds per cell
 kernel = "python3"         # Jupyter kernel name
 drop = ["image/png"]       # output mimetypes to leave out when another picture type remains (smaller files)
+outputs = "tools:outputs"  # optional "module:function" in scripts/ that rewrites each output's mimetypes first
 ```
 
 With one folder per example (`pattern = "*/*.py"` and `out` left as the source folder), each notebook is

@@ -370,5 +370,8 @@ class Scene(SceneMotion):
     def _repr_svg_(self) -> str:
         return self._shown()._repr_svg_()
 
+    def _repr_png_(self) -> bytes:
+        return self._shown()._repr_png_()
+
     def _repr_html_(self) -> str:
         return self._shown()._repr_html_()
