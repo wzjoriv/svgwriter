@@ -1,6 +1,6 @@
 # A retro game title screen: effects on the title, a blinking "Press start" and a menu; SVG plays in a browser, GIF anywhere.
 [project]
-name = "effects"
+name = "game-title-screen"
 entry = "main:title_screen"
 size = [960, 540]
 theme = "theme.toml"

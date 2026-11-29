@@ -28,14 +28,14 @@ the same parameters written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook]
 UI from `VStack`, `HStack` and `Grid`, with controls for the shell style, key shape, keypad layout, display
 font, size and alignment, history line, key font and weight, spacing and palette. Outputs: SVG, PNG and PDF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/calculator-kit/calculator-kit.ipynb).
 
-## Effects
+## Game title screen
 
-![A retro game title screen with fire and metal title words and glowing menu buttons](_static/demos/effects.gif)
+![A retro game title screen with fire and metal title words and glowing menu buttons](_static/demos/game-title-screen.gif)
 
-[`demos/effects`](https://github.com/wzjoriv/svgwriter/tree/main/demos/effects): a retro game title screen
+[`demos/game-title-screen`](https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen): a retro game title screen
 whose two title words carry their own effects (still selectable text), a blinking "Press start" and menu
 buttons that glow and respond to hover and click, with controls for the title and each effect. Outputs: an
-animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/effects/effects.ipynb).
+animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb).
 
 ## Planets lesson
 
