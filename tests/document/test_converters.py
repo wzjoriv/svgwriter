@@ -46,8 +46,8 @@ def box():
 
 
 def test_built_in_converters_in_reading_order():
-    assert CONVERTERS.list() == ["graph", "numpy", "matplotlib", "pil", "skia", "ipython"]
-    assert CONVERTERS.writers() == ["numpy", "matplotlib", "pil", "skia"]
+    assert CONVERTERS.list() == ["graph", "numpy", "matplotlib", "pil", "skia", "shapely", "ipython"]
+    assert CONVERTERS.writers() == ["numpy", "matplotlib", "pil", "skia", "shapely"]
     assert CONVERTERS.kind == "converter" and CONVERTERS.group == "svgwriter.converter"
     assert svg.registry.KINDS["converter"] is CONVERTERS
     assert repr(CONVERTERS.get("skia")) == "<skia converter>"

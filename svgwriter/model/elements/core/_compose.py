@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from ..structure import Group
@@ -14,7 +14,13 @@ if TYPE_CHECKING:
 __all__ = ["Composable"]
 
 
-class Composable:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class Composable(_Host):
     """Mixin giving every element ``+`` and reflected ``+``.
 
     The operands are moved into the new group, not copied.
@@ -40,7 +46,8 @@ class Composable:
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
-        return Group(*(_free(item) for item in (self, *items)))
+        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
+        return Group(*(_free(item) for item in (cast("Element", self), *elements)))
 
     def __iadd__(self, other: Element | Iterable[Element]) -> Group:
         """``a += b``: a ``<g>`` holding *a* and *b* takes *a*'s place in its parent."""
@@ -53,9 +60,10 @@ class Composable:
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
+        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
         group = Group()
-        replace_in_parent(self, group)
-        group.extend([self, *(_free(item) for item in items)])
+        replace_in_parent(cast("Element", self), group)
+        group.extend([cast("Element", self), *(_free(item) for item in elements)])
         return group
 
     def __radd__(self, other: Iterable[Element]) -> Group:
@@ -69,7 +77,8 @@ class Composable:
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
-        return Group(*(_free(item) for item in (*items, self)))
+        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
+        return Group(*(_free(item) for item in (*elements, cast("Element", self))))
 
 
 def _free(element: Element) -> Element:

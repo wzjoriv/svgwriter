@@ -39,10 +39,21 @@ def _symbol_outline(symbol: Element, use: Element) -> PathData:
     return data.transformed(fit @ Matrix.translate(-view.min_x, -view.min_y))
 
 
-class UseGeometry:
+if TYPE_CHECKING:
+    from .._behavior import PathOperand as _Host
+else:
+    _Host = object
+
+
+class UseGeometry(_Host):
     """Referenced element, bounds and outline of a ``<use>``; mixed into :class:`~svgwriter.model.elements.structure.Use`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, href: str | Element | None = None, **kwargs: Any) -> None: ...
+        @property
+        def target(self) -> str | None: ...
 
     @classmethod
     def of(cls, element: Element, **kwargs: Any) -> Self:

@@ -18,7 +18,13 @@ if TYPE_CHECKING:
 __all__ = ["PresentationMethods", "StyleMethods"]
 
 
-class PresentationMethods:
+if TYPE_CHECKING:
+    from ..core import Element as _Host
+else:
+    _Host = object
+
+
+class PresentationMethods(_Host):
     """Presentation attributes as a dict and as CSS; mixed into :class:`~svgwriter.model.elements.PresentationAttributes`."""
 
     __slots__ = ()
@@ -124,7 +130,7 @@ class PresentationMethods:
         return self
 
 
-class StyleMethods:
+class StyleMethods(_Host):
     """Classes and inline style; mixed into :class:`~svgwriter.model.elements.StyleAttributes`."""
 
     __slots__ = ()

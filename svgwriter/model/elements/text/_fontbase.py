@@ -80,7 +80,13 @@ class _Kern(CoreAttributes, category=Category.FONT, content=ContentModel.EMPTY):
         return cls(k, u1=first, u2=second, **kwargs)
 
 
-class FontGlyphs:
+if TYPE_CHECKING:
+    _Host = Container[Element]
+else:
+    _Host = object
+
+
+class FontGlyphs(_Host):
     """Glyph lookups; mixed into :class:`~svgwriter.model.elements.Font`."""
 
     __slots__ = ()
@@ -111,7 +117,9 @@ class FontGlyphs:
         """
         from ._glyphs import Glyph
 
-        return self.add(Glyph(unicode, d, **kwargs))
+        glyph = Glyph(unicode, d, **kwargs)
+        self.add(glyph)
+        return glyph
 
     def glyphs(self) -> dict[str, Glyph]:
         """The font's glyphs keyed by their ``unicode`` attribute.

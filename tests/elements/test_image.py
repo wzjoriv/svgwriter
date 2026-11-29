@@ -25,6 +25,14 @@ class TestConstruction:
     def test_opaque_rgba_compacts_to_scalar(self) -> None:
         assert svg.Image(np.ones((2, 2, 4))).alpha == 1.0
 
+    def test_from_pixels_copies_them(self) -> None:
+        photo = svg.Image(np.full((4, 6, 3), 0.5))
+        cut = photo.pixels & svg.rect(0, 0, 3, 4)
+        img = svg.Image(cut, x=2)
+        assert img.shape == (4, 6) and (img.x, img.width) == (2, 6)
+        assert img.alpha[0, 0, 0] == 1.0 and img.alpha[0, 5, 0] == 0.0 and img.pixels is not cut
+        assert svg.Image(cut, alpha=0.5).alpha == 0.5
+
     def test_grayscale_and_gray_alpha(self) -> None:
         g = svg.Image(np.linspace(0, 1, 6).reshape(2, 3))
         assert g.color.shape == (2, 3, 1)
@@ -193,3 +201,13 @@ class TestImageRendering:
         doc += blue().clip(svg.Rect(0, 0, 2, 4))
         px = svg.ops.rasterize(doc)
         assert px[1, 0, 3] == pytest.approx(1) and px[1, 3, 3] == 0
+
+
+@pytest.mark.xfail(strict=True, reason="embedded pixels are always written as PNG, so a JPEG photo grows several "
+                   "times larger inside an SVG; there is no way yet to keep the JPEG bytes or embed as JPEG")
+def test_opened_jpeg_embeds_near_its_file_size(tmp_path) -> None:
+    y, x = np.mgrid[0:240, 0:320] / 240
+    photo = np.dstack([np.sin(9 * x) ** 2, np.cos(7 * y) ** 2, (x * y) % 1])
+    path = tmp_path / "photo.jpg"
+    path.write_bytes(svg.Image(photo).encode("jpeg", quality=80))
+    assert len(svg.Image.open(path).pixels.svg_value()) < 1.5 * path.stat().st_size

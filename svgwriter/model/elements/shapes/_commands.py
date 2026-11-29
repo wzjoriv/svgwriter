@@ -4,6 +4,8 @@ Drawing commands for ``<path>``: ``move_to``, ``line_to``, curves, arcs, and ``c
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Any
+
 from ...._internal._typing import Self
 from ...pathdata.commands import (
     ArcTo,
@@ -20,13 +22,29 @@ from ...pathdata.commands import (
 )
 from ...pathdata.data import PathData
 
+if TYPE_CHECKING:
+    from ....types import PathDataLike
+
 __all__ = ["PathCommands"]
 
 
-class PathCommands:
+if TYPE_CHECKING:
+    from ._base import Shape as _Host
+else:
+    _Host = object
+
+
+class PathCommands(_Host):
     """Chainable drawing commands; mixed into :class:`~svgwriter.model.elements.shapes.Path`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, d: PathDataLike = "", **kwargs: Any) -> None: ...
+        @property
+        def d(self) -> PathData: ...
+        @d.setter
+        def d(self, value: PathDataLike) -> None: ...
 
     def _push(self, command: PathCommand) -> Self:
         data = self.d

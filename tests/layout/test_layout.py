@@ -226,3 +226,24 @@ def test_laying_out_twice_changes_nothing():
     doc = _keypad()
     first = doc.to_string()
     assert doc.to_string() == first
+
+
+def test_shortcuts_add_children_to_a_stack():
+    column = svg.VStack(gap=2)
+    column.rect(0, 0, 10, 4)
+    column.circle(0, 0, 3)
+    column.arrange()
+    assert [child.tag for child in column] == ["rect", "circle"]
+    assert column[1].bbox.y == 6
+
+
+def test_nested_with_blocks_insert_into_the_innermost_frame():
+    doc = svg.Document()
+    with doc.add(svg.VStack(gap=4)) as column:
+        doc.rect(0, 0, 40, 10)
+        with column.add(svg.HStack(gap=2)) as row:
+            doc.rect(0, 0, 10, 10)
+            doc.rect(0, 0, 10, 20)
+        doc.circle(0, 0, 8)
+    assert [child.tag for child in column] == ["rect", "g", "circle"]
+    assert len(row) == 2

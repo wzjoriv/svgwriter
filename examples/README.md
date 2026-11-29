@@ -42,3 +42,4 @@ example `cd examples/01_first_drawing && python first_drawing.py`; it saves its 
 | 25 | [Effects](25_effects/) | Words that burn, smoke and snow, gooey blobs and an effect of your own |
 | 26 | [Making fonts](26_fonts/) | A handwritten font and an icon font |
 | 27 | [Batches](27_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
+| 28 | [Photos](28_photos/) | A word filled with a city, a knockout poster, a duotone and a halftone |

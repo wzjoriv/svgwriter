@@ -26,6 +26,13 @@ Optional extras:
 
   Without it, `svgwriter new` asks for the preset with a numbered menu.
 
+- **geo** for `doc.to("shapely")` through [shapely](https://shapely.readthedocs.io/) (drawing geometries,
+  GeoJSON and WKT need nothing extra):
+
+  ```console
+  $ pip install "pysvgwriter[geo]"
+  ```
+
 - **office** for PowerPoint, Word and Excel files (read and write) through python-pptx, python-docx and
   openpyxl:
 

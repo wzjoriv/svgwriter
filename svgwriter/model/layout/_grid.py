@@ -213,7 +213,7 @@ class Grid(Frame):
         object.__setattr__(child, SPAN, (int(columns), int(rows)))
         return child
 
-    def _place(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
+    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         gaps = pair(self._gap, scale)
         columns = parse_tracks(self._columns, scale)

@@ -1,9 +1,9 @@
 """File formats, found by name or file extension, and the functions that export, save and load through them.
 
 Built in, out: SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, PPM, TIFF, PDF (vector, via skia), TikZ,
-EPS, DXF, HPGL, G-code, Excalidraw, HTML, ICO and ICNS. In: SVG, SVGZ, raster images (PNG,
+EPS, DXF, HPGL, G-code, Excalidraw, GeoJSON, WKT, HTML, ICO and ICNS. In: SVG, SVGZ, raster images (PNG,
 JPEG, WebP, GIF, BMP, PNM), PDF, TikZ and EPS (their vector paths), DXF, HPGL, G-code,
-Excalidraw, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
+Excalidraw, GeoJSON, WKT, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
 when their command-line tools are installed; with the ``office`` extra, PPTX (editable shapes,
 in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclassing
 :class:`~svgwriter.Format`; ``svg.formats`` lists them.
@@ -38,7 +38,7 @@ def load_formats() -> None:
     >>> from svgwriter.formats.export import load_formats
     >>> load_formats()
     """
-    from . import _diagram, _html, _office, _plotter, _raster, _scene, _svg, _text, _vector  # noqa: F401
+    from . import _diagram, _geo, _html, _office, _plotter, _raster, _scene, _svg, _text, _vector  # noqa: F401
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

@@ -12,6 +12,7 @@ from .._typing import Self
 if TYPE_CHECKING:  # bound at first use by the package's ``_bind``
     from ...model.pathdata.commands import ArcTo, CurveTo, PathCommand, QuadTo, SmoothCurveTo, SmoothQuadTo
 
+
 __all__ = ["CurveCommands"]
 
 

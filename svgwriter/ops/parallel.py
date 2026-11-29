@@ -28,7 +28,7 @@ def _render(job: tuple[str, str | None, dict[str, Any], bool]) -> np.ndarray:
     text, source, options, small = job
     document = Document.from_string(text)
     if source is not None:
-        document.root.__dict__["_source_path"] = source
+        vars(document.root)["_source_path"] = source
     pixels = document.rasterize(**options)
     return np.clip(np.rint(pixels * CHANNEL_SCALE), 0, CHANNEL_SCALE).astype(np.uint8) if small else pixels
 
