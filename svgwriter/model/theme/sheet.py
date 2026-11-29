@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from collections.abc import Generator
 from contextlib import contextmanager
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 from ...errors import ThemeError
 from ..color.color import Color
@@ -182,7 +182,7 @@ def page_lengths(text: str, root: Element) -> str:
     def convert(match: re.Match[str]) -> str:
         if match.group(1) is None:
             return match.group(0)
-        length = Length(float(match.group(1)), match.group(2))
+        length = Length(float(match.group(1)), cast(Any, match.group(2)))
         value = page_length(length, unit) if unit is not None else length.to_user_units()
         return f"{round(float(value), UNIT_DIGITS):g}px"  # type: ignore[arg-type]
 

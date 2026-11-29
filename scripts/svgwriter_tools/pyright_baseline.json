@@ -354,9 +354,6 @@
  "svgwriter/model/theme/_recipes.py": {
   "reportReturnType": 1
  },
- "svgwriter/model/theme/_toml_read.py": {
-  "reportArgumentType": 1
- },
  "svgwriter/model/theme/_toml_write.py": {
   "reportArgumentType": 1
  },
