@@ -76,6 +76,20 @@ class TestPresets:
         written = project.build(["svg"])
         assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written)
 
+    def test_custom_palette_colours_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
+        project = svg.Project.new(tmp_path / "custom")
+        (project.root / "theme.toml").write_text('extends = "light"\n[palette]\nbar_track = "#123456"\n',
+                                                 encoding="utf-8")
+        (project.root / "main.py").write_text(
+            "import svgwriter as svg\n"
+            "def page(doc, size=10):\n"
+            "    doc.rect(0, 0, size, size, fill=svg.Theme.current().palette.bar_track)\n"
+            "sweep = svg.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
+            "build = [page, sweep]\n", encoding="utf-8")
+        written = project.build(["svg", "gif"])
+        assert len(written) == 4
+        assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written if path.suffix == ".svg")
+
     def test_fonts_are_registered(self, tmp_path: Path) -> None:
         from ..ops.test_fonts import _box_font
 
