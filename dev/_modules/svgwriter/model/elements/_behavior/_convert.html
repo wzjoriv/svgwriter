@@ -394,7 +394,7 @@
 <span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no vector outline and cannot become a path; "</span>
-            <span class="s2">"use rasterize() for pixels or bounds() for its box"</span>
+            <span class="s2">"use rasterize() for pixels or bbox for its box"</span>
         <span class="p">)</span></div>
 
 
@@ -554,12 +554,12 @@
 <div class="viewcode-block" id="Convertible.render_bounds">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements._behavior.Convertible.render_bounds">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">""":meth:`bounds` grown by half the stroke width.</span>
+<span class="w">        </span><span class="sd">""":attr:`bbox` grown by half the stroke width.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        BBox or None</span>
-<span class="sd">            The box including the stroke, or None when :meth:`bounds` is unknown.</span>
+<span class="sd">            The box including the stroke, or None when :attr:`bbox` is unknown.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -567,7 +567,7 @@
 <span class="sd">        &gt;&gt;&gt; svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).render_bounds()</span>
 <span class="sd">        BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)</span>
 <span class="sd">        """</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="p">()</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">stroke</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>

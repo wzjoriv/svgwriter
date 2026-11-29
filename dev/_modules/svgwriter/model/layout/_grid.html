@@ -377,7 +377,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; keys = [svg.rect(0, 0, 10, 10) for _ in range(6)]</span>
 <span class="sd">    &gt;&gt;&gt; pad = svg.Grid(*keys, columns=3, gap=2)</span>
-<span class="sd">    &gt;&gt;&gt; pad.bounds(), keys[4].bounds()</span>
+<span class="sd">    &gt;&gt;&gt; pad.bbox, keys[4].bbox</span>
 <span class="sd">    (BBox(x=0.0, y=0.0, width=34.0, height=22.0), BBox(x=12.0, y=12.0, width=10.0, height=10.0))</span>
 <span class="sd">    """</span>
 
@@ -407,7 +407,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(*[svg.rect(0, 0, 10, 10) for _ in range(4)], columns=4)</span>
 <span class="sd">        &gt;&gt;&gt; grid.columns = 2</span>
-<span class="sd">        &gt;&gt;&gt; grid.bounds().height</span>
+<span class="sd">        &gt;&gt;&gt; grid.bbox.height</span>
 <span class="sd">        20.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span>
@@ -426,7 +426,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(svg.rect(0, 0, 10, 10), columns=1, rows=[30])</span>
-<span class="sd">        &gt;&gt;&gt; grid.bounds().height</span>
+<span class="sd">        &gt;&gt;&gt; grid.bbox.height</span>
 <span class="sd">        30.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rows</span>
@@ -445,7 +445,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), columns=2)</span>
 <span class="sd">        &gt;&gt;&gt; grid.gap = (6, 0)</span>
-<span class="sd">        &gt;&gt;&gt; grid.bounds().width</span>
+<span class="sd">        &gt;&gt;&gt; grid.bbox.width</span>
 <span class="sd">        26.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gap</span>
@@ -464,7 +464,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(svg.rect(0, 0, 10, 4), columns=1, rows=[10])</span>
 <span class="sd">        &gt;&gt;&gt; grid.align_items = "end"</span>
-<span class="sd">        &gt;&gt;&gt; grid[0].bounds().y</span>
+<span class="sd">        &gt;&gt;&gt; grid[0].bbox.y</span>
 <span class="sd">        6.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span>
@@ -481,7 +481,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(svg.circle(0, 0, 2), columns=[10], justify="center")</span>
-<span class="sd">        &gt;&gt;&gt; grid[0].bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; grid[0].bbox.x</span>
 <span class="sd">        3.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span>
@@ -517,7 +517,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; zero, dot = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)</span>
 <span class="sd">        &gt;&gt;&gt; grid = svg.Grid(zero, dot, columns=3, gap=2)</span>
-<span class="sd">        &gt;&gt;&gt; grid.span(zero, columns=2).bounds().width, dot.bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; grid.span(zero, columns=2).bbox.width, dot.bbox.x</span>
 <span class="sd">        (22.0, 24.0)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="p">:</span>

@@ -827,7 +827,7 @@
 <span class="sd">    &gt;&gt;&gt; @svg.preset.path_effect</span>
 <span class="sd">    ... def shifted(data: svg.PathData, *, dx: float = 5) -&gt; svg.PathData:</span>
 <span class="sd">    ...     return data.transformed(svg.Matrix.translate(dx, 0))</span>
-<span class="sd">    &gt;&gt;&gt; svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bounds().x</span>
+<span class="sd">    &gt;&gt;&gt; svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bbox.x</span>
 <span class="sd">    3.0</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.preset.path_effect.unregister("shifted")</span>
 <span class="sd">    """</span>

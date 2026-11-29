@@ -412,7 +412,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)</span>
 <span class="sd">    &gt;&gt;&gt; with svg.layout.settled(stack):</span>
-<span class="sd">    ...     stack.bounds().height</span>
+<span class="sd">    ...     stack.bbox.height</span>
 <span class="sd">    25.0</span>
 <span class="sd">    """</span>
     <span class="k">with</span> <span class="n">_layout_pass</span><span class="p">():</span>
@@ -456,7 +456,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), background="surface")</span>
-<span class="sd">    &gt;&gt;&gt; card.bounds()</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox</span>
 <span class="sd">    BBox(x=0.0, y=0.0, width=56.0, height=18.0)</span>
 <span class="sd">    """</span>
 
@@ -493,7 +493,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; box = svg.VStack(svg.rect(0, 0, 10, 10))</span>
 <span class="sd">        &gt;&gt;&gt; box.padding = (2, 4)</span>
-<span class="sd">        &gt;&gt;&gt; box.bounds().width</span>
+<span class="sd">        &gt;&gt;&gt; box.bbox.width</span>
 <span class="sd">        18.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span>
@@ -512,7 +512,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10))</span>
 <span class="sd">        &gt;&gt;&gt; row.width = 50</span>
-<span class="sd">        &gt;&gt;&gt; row.bounds().width</span>
+<span class="sd">        &gt;&gt;&gt; row.bbox.width</span>
 <span class="sd">        50.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_width</span>
@@ -529,7 +529,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 10, 10), height=40)</span>
-<span class="sd">        &gt;&gt;&gt; column.bounds().height</span>
+<span class="sd">        &gt;&gt;&gt; column.bbox.height</span>
 <span class="sd">        40.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_height</span>
@@ -549,7 +549,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5)</span>
 <span class="sd">        &gt;&gt;&gt; card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")</span>
-<span class="sd">        &gt;&gt;&gt; card.background.bounds()</span>
+<span class="sd">        &gt;&gt;&gt; card.background.bbox</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=40.0, height=20.0)</span>
 <span class="sd">        """</span>
         <span class="n">child</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span>
@@ -722,7 +722,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="surface")</span>
 <span class="sd">        &gt;&gt;&gt; twin = card.clone()</span>
-<span class="sd">        &gt;&gt;&gt; twin.background is twin.children[0], twin.bounds() == card.bounds()</span>
+<span class="sd">        &gt;&gt;&gt; twin.background is twin.children[0], twin.bbox == card.bbox</span>
 <span class="sd">        (True, True)</span>
 <span class="sd">        """</span>
         <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="p">)</span>  <span class="c1"># type: ignore[call-overload]</span>

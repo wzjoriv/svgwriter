@@ -622,17 +622,19 @@
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">builder</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+<div class="viewcode-block" id="Path.local_bbox">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Path.local_bbox">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Geometric bounding box of the path data; empty paths give a zero box.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Path("M0 0 L10 5").bbox</span>
+<span class="sd">        &gt;&gt;&gt; svg.Path("M0 0 L10 5").local_bbox()</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=10.0, height=5.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">bbox</span> <span class="ow">or</span> <span class="n">BBox</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">bbox</span> <span class="ow">or</span> <span class="n">BBox</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="Path.local_outline">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Path.local_outline">[docs]</a>

@@ -399,7 +399,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.HStack(a, svg.Spacer(), b, width=100)</span>
-<span class="sd">    &gt;&gt;&gt; b.bounds().x</span>
+<span class="sd">    &gt;&gt;&gt; b.bbox.x</span>
 <span class="sd">    90.0</span>
 <span class="sd">    """</span>
 
@@ -472,7 +472,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 4), gap=5, align="center")</span>
-<span class="sd">    &gt;&gt;&gt; row[1].bounds()</span>
+<span class="sd">    &gt;&gt;&gt; row[1].bbox</span>
 <span class="sd">    BBox(x=15.0, y=3.0, width=10.0, height=4.0)</span>
 <span class="sd">    """</span>
 
@@ -501,7 +501,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4))</span>
 <span class="sd">        &gt;&gt;&gt; column.gap = 6</span>
-<span class="sd">        &gt;&gt;&gt; column.bounds().height</span>
+<span class="sd">        &gt;&gt;&gt; column.bbox.height</span>
 <span class="sd">        14.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gap</span>
@@ -520,7 +520,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 20, 4), svg.rect(0, 0, 10, 4))</span>
 <span class="sd">        &gt;&gt;&gt; column.align_items = "end"</span>
-<span class="sd">        &gt;&gt;&gt; column[1].bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; column[1].bbox.x</span>
 <span class="sd">        10.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span>
@@ -538,7 +538,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 4), width=30)</span>
 <span class="sd">        &gt;&gt;&gt; row.justify_content = "center"</span>
-<span class="sd">        &gt;&gt;&gt; row[0].bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; row[0].bbox.x</span>
 <span class="sd">        10.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span>
@@ -598,7 +598,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=4, padding=2)</span>
-<span class="sd">    &gt;&gt;&gt; row.bounds(), row[1].bounds().x</span>
+<span class="sd">    &gt;&gt;&gt; row.bbox, row[1].bbox.x</span>
 <span class="sd">    (BBox(x=0.0, y=0.0, width=28.0, height=14.0), 16.0)</span>
 <span class="sd">    """</span>
 
@@ -616,7 +616,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),</span>
 <span class="sd">    ...                   gap=6, padding=10, align="stretch", background="surface")</span>
-<span class="sd">    &gt;&gt;&gt; card.bounds().width, card[2].bounds().width</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox.width, card[2].bbox.width</span>
 <span class="sd">    (100.0, 80.0)</span>
 <span class="sd">    """</span>
 

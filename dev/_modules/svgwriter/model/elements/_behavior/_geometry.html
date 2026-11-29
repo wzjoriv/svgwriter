@@ -342,7 +342,7 @@
 <span class="w">    </span><span class="sd">"""An element with an outline.</span>
 
 <span class="sd">    Adds :meth:`to_path`, exact measurement, walking the outline (:meth:`at`,</span>
-<span class="sd">    :meth:`sample`, :meth:`between`, :meth:`round_corners`, ...) and boolean operators:</span>
+<span class="sd">    :meth:`sample`, :meth:`between`, :meth:`rounded`, ...) and boolean operators:</span>
 
 <span class="sd">    - ``a | b``: union</span>
 <span class="sd">    - ``a &amp; b``: intersection</span>
@@ -360,7 +360,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)</span>
-<span class="sd">    &gt;&gt;&gt; (a | b).exact_bbox().width, (a &amp; b).exact_bbox().width</span>
+<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact.width, (a &amp; b).bbox_exact.width</span>
 <span class="sd">    (15.0, 5.0)</span>
 <span class="sd">    """</span>
 
@@ -465,7 +465,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))</span>
-<span class="sd">        &gt;&gt;&gt; art.flatten_clip().exact_bbox().width</span>
+<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact.width</span>
 <span class="sd">        5.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span></div>

@@ -66,7 +66,7 @@ outlines[1].scale(1.5)
 word = svg.text("Outline", x=0, y=40, font_size=36)
 path = word.to_path()                       # glyph outlines as a <path>
 path.update(fill="none", stroke="crimson", stroke_width=1.5)      # drawn as outlines only
-print(word.exact_bbox())
+print(word.bbox_exact)
 print(svg.ops.text_width("Outline", "sans-serif", 36))
 ```
 

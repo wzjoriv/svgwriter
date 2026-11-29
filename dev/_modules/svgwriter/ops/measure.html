@@ -330,13 +330,13 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"Cap"</span><span class="p">,</span>
     <span class="s2">"Join"</span><span class="p">,</span>
-    <span class="s2">"bounds"</span><span class="p">,</span>
+    <span class="s2">"at_length"</span><span class="p">,</span>
+    <span class="s2">"bbox_exact"</span><span class="p">,</span>
     <span class="s2">"contains"</span><span class="p">,</span>
-    <span class="s2">"point_at_length"</span><span class="p">,</span>
+    <span class="s2">"length"</span><span class="p">,</span>
     <span class="s2">"segment"</span><span class="p">,</span>
-    <span class="s2">"stroke_to_path"</span><span class="p">,</span>
+    <span class="s2">"stroked"</span><span class="p">,</span>
     <span class="s2">"tangent_at_length"</span><span class="p">,</span>
-    <span class="s2">"total_length"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">Cap</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"butt"</span><span class="p">,</span> <span class="s2">"round"</span><span class="p">,</span> <span class="s2">"square"</span><span class="p">]</span>
@@ -348,9 +348,9 @@
     <span class="k">return</span> <span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="bounds">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.bounds">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">bounds</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+<div class="viewcode-block" id="bbox_exact">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.bbox_exact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bbox_exact</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Tight bounding box computed from the curves, not from samples.</span>
 
 <span class="sd">    Parameters</span>
@@ -365,8 +365,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bounds</span>
-<span class="sd">    &gt;&gt;&gt; box = bounds("M0 0 L10 20")</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact</span>
+<span class="sd">    &gt;&gt;&gt; box = bbox_exact("M0 0 L10 20")</span>
 <span class="sd">    &gt;&gt;&gt; (box.width, box.height)</span>
 <span class="sd">    (10.0, 20.0)</span>
 <span class="sd">    """</span>
@@ -416,9 +416,9 @@
             <span class="k">return</span> <span class="n">lengths</span>
 
 
-<div class="viewcode-block" id="total_length">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.total_length">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">total_length</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<div class="viewcode-block" id="length">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.length">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Length of every subpath added together, like ``getTotalLength()``.</span>
 
 <span class="sd">    Parameters</span>
@@ -433,12 +433,12 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    point_at_length : Find the point at a given distance.</span>
+<span class="sd">    at_length : Find the point at a given distance.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import total_length</span>
-<span class="sd">    &gt;&gt;&gt; total_length("M0 0 L30 40")</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import length</span>
+<span class="sd">    &gt;&gt;&gt; length("M0 0 L30 40")</span>
 <span class="sd">    50.0</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
@@ -453,11 +453,11 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the outline has zero length"</span><span class="p">)</span>
     <span class="n">index</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">lengths</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">walked</span> <span class="o">=</span> <span class="mf">0.0</span>
-    <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lengths</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;=</span> <span class="n">walked</span> <span class="o">+</span> <span class="n">length</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">stretch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lengths</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;=</span> <span class="n">walked</span> <span class="o">+</span> <span class="n">stretch</span><span class="p">:</span>
             <span class="n">index</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">position</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">distance</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
             <span class="k">break</span>
-        <span class="n">walked</span> <span class="o">+=</span> <span class="n">length</span>
+        <span class="n">walked</span> <span class="o">+=</span> <span class="n">stretch</span>
     <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">index</span><span class="p">):</span>
         <span class="n">measure</span><span class="o">.</span><span class="n">nextContour</span><span class="p">()</span>
@@ -465,12 +465,12 @@
     <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">()),</span> <span class="n">Point</span><span class="p">(</span><span class="n">tangent</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">tangent</span><span class="o">.</span><span class="n">y</span><span class="p">())</span>
 
 
-<div class="viewcode-block" id="point_at_length">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.point_at_length">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">point_at_length</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<div class="viewcode-block" id="at_length">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.at_length">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">at_length</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Point *distance* along the outline, like ``getPointAtLength()``.</span>
 
-<span class="sd">    Distances are clamped to ``0..total_length``.</span>
+<span class="sd">    Distances are clamped to ``0..length``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -495,8 +495,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import point_at_length</span>
-<span class="sd">    &gt;&gt;&gt; point_at_length("M0 0 L30 40", 25)</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import at_length</span>
+<span class="sd">    &gt;&gt;&gt; at_length("M0 0 L30 40", 25)</span>
 <span class="sd">    Point(x=15.0, y=20.0)</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_position</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="s2">"point at length"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
@@ -513,7 +513,7 @@
 <span class="sd">    item : shape, text, PathData or str</span>
 <span class="sd">        The outline to walk along.</span>
 <span class="sd">    distance : float</span>
-<span class="sd">        Distance from the start in user units; clamped to ``0..total_length``.</span>
+<span class="sd">        Distance from the start in user units; clamped to ``0..length``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -527,7 +527,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    point_at_length : The position at the same distance.</span>
+<span class="sd">    at_length : The position at the same distance.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -544,7 +544,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">segment</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The part of the outline between two distances from its start.</span>
 
-<span class="sd">    Subpaths are walked in order, as for :func:`total_length`; a stretch that</span>
+<span class="sd">    Subpaths are walked in order, as for :func:`length`; a stretch that</span>
 <span class="sd">    spans several subpaths keeps them as separate pieces.</span>
 
 <span class="sd">    Parameters</span>
@@ -552,7 +552,7 @@
 <span class="sd">    item : shape, text, PathData or str</span>
 <span class="sd">        The outline to cut.</span>
 <span class="sd">    start, end : float</span>
-<span class="sd">        Distances from the start in user units, clamped to ``0..total_length``.</span>
+<span class="sd">        Distances from the start in user units, clamped to ``0..length``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -566,7 +566,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    point_at_length : One point instead of a stretch.</span>
+<span class="sd">    at_length : One point instead of a stretch.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -580,23 +580,23 @@
     <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="n">result</span><span class="p">,</span> <span class="n">walked</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">(),</span> <span class="mf">0.0</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">length</span> <span class="o">=</span> <span class="n">measure</span><span class="o">.</span><span class="n">getLength</span><span class="p">()</span>
-        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="n">high</span> <span class="ow">and</span> <span class="n">length</span><span class="p">:</span>
+        <span class="n">stretch</span> <span class="o">=</span> <span class="n">measure</span><span class="o">.</span><span class="n">getLength</span><span class="p">()</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="n">stretch</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="n">high</span> <span class="ow">and</span> <span class="n">stretch</span><span class="p">:</span>
             <span class="n">piece</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
             <span class="n">measure</span><span class="o">.</span><span class="n">getSegment</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">piece</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">measure</span><span class="o">.</span><span class="n">isClosed</span><span class="p">()</span> <span class="ow">and</span> <span class="n">high</span> <span class="o">-</span> <span class="n">low</span> <span class="o">&gt;=</span> <span class="n">length</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">measure</span><span class="o">.</span><span class="n">isClosed</span><span class="p">()</span> <span class="ow">and</span> <span class="n">high</span> <span class="o">-</span> <span class="n">low</span> <span class="o">&gt;=</span> <span class="n">stretch</span><span class="p">:</span>
                 <span class="n">piece</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
             <span class="n">result</span><span class="o">.</span><span class="n">addPath</span><span class="p">(</span><span class="n">piece</span><span class="p">)</span>
-        <span class="n">walked</span> <span class="o">+=</span> <span class="n">length</span>
+        <span class="n">walked</span> <span class="o">+=</span> <span class="n">stretch</span>
         <span class="k">if</span> <span class="n">walked</span> <span class="o">&gt;=</span> <span class="n">end</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">measure</span><span class="o">.</span><span class="n">nextContour</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
 
 
 
-<div class="viewcode-block" id="stroke_to_path">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.stroke_to_path">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">stroke_to_path</span><span class="p">(</span>
+<div class="viewcode-block" id="stroked">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.stroked">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stroked</span><span class="p">(</span>
     <span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span>
     <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_STROKE_WIDTH</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -628,12 +628,12 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    bounds : Measure the resulting outline.</span>
+<span class="sd">    bbox_exact : Measure the resulting outline.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import stroke_to_path</span>
-<span class="sd">    &gt;&gt;&gt; str(stroke_to_path("M0 0 L10 0", 2))</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import stroked</span>
+<span class="sd">    &gt;&gt;&gt; str(stroked("M0 0 L10 0", 2))</span>
 <span class="sd">    'M0 -1 L10 -1 L10 1 L0 1 L0 -1 Z'</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>

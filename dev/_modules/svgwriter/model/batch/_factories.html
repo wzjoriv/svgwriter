@@ -461,7 +461,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; heights = np.array([3, 7, 5])</span>
 <span class="sd">    &gt;&gt;&gt; bars = svg.batch.rects(np.arange(3) * 6, 10 - heights, 5, heights, fill="slateblue")</span>
-<span class="sd">    &gt;&gt;&gt; bars.bounds()</span>
+<span class="sd">    &gt;&gt;&gt; bars.bbox</span>
 <span class="sd">    BBox(x=0.0, y=3.0, width=17.0, height=7.0)</span>
 <span class="sd">    """</span>
     <span class="n">geometry</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">}</span>

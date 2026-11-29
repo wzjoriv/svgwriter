@@ -365,7 +365,7 @@ the result keeps the left side’s unit. Units also size pages and set print res
 <p>A document sized in a physical unit with a matching <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>, such as <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;a4&quot;)</span></code> or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
 everywhere: <code class="docutils literal notranslate"><span class="pre">rect(width=svg.mm(20))</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke_width=svg.pt(1)</span></code>, layout gaps and path tools such as
-<code class="docutils literal notranslate"><span class="pre">round_corners(svg.mm(3))</span></code> all resolve against the page, so the rectangle is written as
+<code class="docutils literal notranslate"><span class="pre">rounded(svg.mm(3))</span></code> all resolve against the page, so the rectangle is written as
 <code class="docutils literal notranslate"><span class="pre">width=&quot;20&quot;</span></code> and prints 20 mm wide in browsers and in every export (writing <code class="docutils literal notranslate"><span class="pre">20mm</span></code> there would make
 browsers scale the millimetres a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare

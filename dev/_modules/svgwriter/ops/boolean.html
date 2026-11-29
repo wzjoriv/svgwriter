@@ -327,7 +327,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">OPEN_BOOLEAN_WARNING</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BooleanOp"</span><span class="p">,</span> <span class="s2">"combine"</span><span class="p">,</span> <span class="s2">"difference"</span><span class="p">,</span> <span class="s2">"intersection"</span><span class="p">,</span> <span class="s2">"simplify"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"xor"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BooleanOp"</span><span class="p">,</span> <span class="s2">"combine"</span><span class="p">,</span> <span class="s2">"difference"</span><span class="p">,</span> <span class="s2">"intersection"</span><span class="p">,</span> <span class="s2">"simplified"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"xor"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_checked</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="n">operands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathData</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
@@ -441,13 +441,13 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bounds, union</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, union</span>
 <span class="sd">    &gt;&gt;&gt; merged = union(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; (bounds(merged).width, bounds(merged).height)</span>
+<span class="sd">    &gt;&gt;&gt; (bbox_exact(merged).width, bbox_exact(merged).height)</span>
 <span class="sd">    (15.0, 10.0)</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">others</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">simplify</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">simplified</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
     <span class="n">builder</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">OpBuilder</span><span class="p">()</span>
     <span class="n">operands</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">):</span>
@@ -483,9 +483,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bounds, intersection</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, intersection</span>
 <span class="sd">    &gt;&gt;&gt; overlap = intersection(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; bounds(overlap).width</span>
+<span class="sd">    &gt;&gt;&gt; bbox_exact(overlap).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">INTERSECTION</span><span class="p">)</span></div>
@@ -514,9 +514,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bounds, difference</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, difference</span>
 <span class="sd">    &gt;&gt;&gt; rest = difference(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; bounds(rest).width</span>
+<span class="sd">    &gt;&gt;&gt; bbox_exact(rest).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">DIFFERENCE</span><span class="p">)</span></div>
@@ -554,9 +554,9 @@
 
 
 
-<div class="viewcode-block" id="simplify">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.simplify">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">simplify</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<div class="viewcode-block" id="simplified">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.simplified">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">simplified</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Equivalent outline with no self-intersections or overlaps.</span>
 
 <span class="sd">    Parameters</span>
@@ -580,8 +580,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import simplify</span>
-<span class="sd">    &gt;&gt;&gt; str(simplify("M0 0H10V10H0Z"))</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import simplified</span>
+<span class="sd">    &gt;&gt;&gt; str(simplified("M0 0H10V10H0Z"))</span>
 <span class="sd">    'M0 0 L10 0 L10 10 L0 10 Z'</span>
 <span class="sd">    """</span>
     <span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>

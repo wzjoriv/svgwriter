@@ -329,8 +329,8 @@ registered by name in <code class="docutils literal notranslate"><span class="pr
 writes the faces a document uses as <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rules.</p>
 <p id="module-svgwriter.ops">Geometry backed by skia: boolean operations, measurement, text outlines.</p>
 <p>The same features are reachable from elements: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">|</span> <span class="pre">b</span></code>,
-<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">^</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">shape.total_length()</span></code>,
-<code class="docutils literal notranslate"><span class="pre">shape.contains_point(x,</span> <span class="pre">y)</span></code> and so on.</p>
+<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">^</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">shape.length</span></code>,
+<code class="docutils literal notranslate"><span class="pre">shape.contains(x,</span> <span class="pre">y)</span></code> and so on.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">ops</span>
@@ -1031,8 +1031,8 @@ next to its fonts stays small.</p></li>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.bounds">
-<span class="sig-name descname"><span class="pre">bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#bounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.bounds" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.bbox_exact">
+<span class="sig-name descname"><span class="pre">bbox_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#bbox_exact"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.bbox_exact" title="Link to this definition">¶</a></dt>
 <dd><p>Tight bounding box computed from the curves, not from samples.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1043,8 +1043,8 @@ next to its fonts stays small.</p></li>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bounds</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">bounds</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">bbox_exact</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(10.0, 20.0)</span>
 </pre></div>
@@ -1183,7 +1183,7 @@ definitions on premultiplied color.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.round_corners" title="svgwriter.ops.round_corners"><code class="xref py py-obj docutils literal notranslate"><span class="pre">round_corners</span></code></a></dt><dd><p>Replace corners with fillets.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.rounded" title="svgwriter.ops.rounded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rounded</span></code></a></dt><dd><p>Replace corners with fillets.</p>
 </dd>
 </dl>
 </div>
@@ -1287,9 +1287,9 @@ steps that do not repeat the start; an open one includes both ends.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">difference</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">difference</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rest</span> <span class="o">=</span> <span class="n">difference</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bounds</span><span class="p">(</span><span class="n">rest</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">rest</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
@@ -1410,19 +1410,19 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">intersection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">intersection</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">overlap</span> <span class="o">=</span> <span class="n">intersection</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bounds</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.point_at_length">
-<span class="sig-name descname"><span class="pre">point_at_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#point_at_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.point_at_length" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.at_length">
+<span class="sig-name descname"><span class="pre">at_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#at_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.at_length" title="Link to this definition">¶</a></dt>
 <dd><p>Point <em>distance</em> along the outline, like <code class="docutils literal notranslate"><span class="pre">getPointAtLength()</span></code>.</p>
-<p>Distances are clamped to <code class="docutils literal notranslate"><span class="pre">0..total_length</span></code>.</p>
+<p>Distances are clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1445,8 +1445,8 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">point_at_length</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">point_at_length</span><span class="p">(</span><span class="s2">"M0 0 L30 40"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">at_length</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">at_length</span><span class="p">(</span><span class="s2">"M0 0 L30 40"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
 <span class="go">Point(x=15.0, y=20.0)</span>
 </pre></div>
 </div>
@@ -1672,8 +1672,8 @@ and <a class="reference internal" href="#svgwriter.ops.rasterize" title="svgwrit
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.round_corners">
-<span class="sig-name descname"><span class="pre">round_corners</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">CornerFilter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fillet</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'arc'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/corners.html#round_corners"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.round_corners" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.rounded">
+<span class="sig-name descname"><span class="pre">rounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">CornerFilter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fillet</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'arc'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/corners.html#rounded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.rounded" title="Link to this definition">¶</a></dt>
 <dd><p>Replace sharp corners with fillets of <em>radius</em>.</p>
 <p>A fillet shrinks when its neighbours are too short for the radius (sharing
 a side with another fillet leaves each half of it), so the outline never
@@ -1705,8 +1705,8 @@ numbers (<code class="docutils literal notranslate"><span class="pre">Corner.ind
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">round_corners</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">round_corners</span><span class="p">(</span><span class="s2">"M0 0 H10 V10"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">rounded</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">rounded</span><span class="p">(</span><span class="s2">"M0 0 H10 V10"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="go">'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'</span>
 </pre></div>
 </div>
@@ -1744,14 +1744,14 @@ numbers (<code class="docutils literal notranslate"><span class="pre">Corner.ind
 <dt class="sig sig-object py" id="svgwriter.ops.segment">
 <span class="sig-name descname"><span class="pre">segment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#segment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.segment" title="Link to this definition">¶</a></dt>
 <dd><p>The part of the outline between two distances from its start.</p>
-<p>Subpaths are walked in order, as for <a class="reference internal" href="#svgwriter.ops.total_length" title="svgwriter.ops.total_length"><code class="xref py py-func docutils literal notranslate"><span class="pre">total_length()</span></code></a>; a stretch that
+<p>Subpaths are walked in order, as for <a class="reference internal" href="#svgwriter.ops.length" title="svgwriter.ops.length"><code class="xref py py-func docutils literal notranslate"><span class="pre">length()</span></code></a>; a stretch that
 spans several subpaths keeps them as separate pieces.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to cut.</p></li>
-<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..total_length</span></code>.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..total_length</span></code>.</p></li>
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1764,7 +1764,7 @@ spans several subpaths keeps them as separate pieces.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.point_at_length" title="svgwriter.ops.point_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_at_length</span></code></a></dt><dd><p>One point instead of a stretch.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.at_length" title="svgwriter.ops.at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">at_length</span></code></a></dt><dd><p>One point instead of a stretch.</p>
 </dd>
 </dl>
 </div>
@@ -1777,8 +1777,8 @@ spans several subpaths keeps them as separate pieces.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.simplify">
-<span class="sig-name descname"><span class="pre">simplify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/boolean.html#simplify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.simplify" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.simplified">
+<span class="sig-name descname"><span class="pre">simplified</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/boolean.html#simplified"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.simplified" title="Link to this definition">¶</a></dt>
 <dd><p>Equivalent outline with no self-intersections or overlaps.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1799,8 +1799,8 @@ spans several subpaths keeps them as separate pieces.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">simplify</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">simplify</span><span class="p">(</span><span class="s2">"M0 0H10V10H0Z"</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">simplified</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">simplified</span><span class="p">(</span><span class="s2">"M0 0H10V10H0Z"</span><span class="p">))</span>
 <span class="go">'M0 0 L10 0 L10 10 L0 10 Z'</span>
 </pre></div>
 </div>
@@ -1845,8 +1845,8 @@ decoding.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.stroke_to_path">
-<span class="sig-name descname"><span class="pre">stroke_to_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Cap</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'butt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">join</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Join</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'miter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">miter_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#stroke_to_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.stroke_to_path" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.stroked">
+<span class="sig-name descname"><span class="pre">stroked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Cap</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'butt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">join</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Join</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'miter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">miter_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#stroked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.stroked" title="Link to this definition">¶</a></dt>
 <dd><p>The filled outline a stroke of <em>width</em> would paint.</p>
 <p>The result can be filled, combined with other outlines or exported in place of the stroke.</p>
 <dl class="field-list simple">
@@ -1866,13 +1866,13 @@ decoding.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.bounds" title="svgwriter.ops.bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bounds</span></code></a></dt><dd><p>Measure the resulting outline.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.bbox_exact" title="svgwriter.ops.bbox_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bbox_exact</span></code></a></dt><dd><p>Measure the resulting outline.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">stroke_to_path</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">stroke_to_path</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">stroked</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">stroked</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="go">'M0 -1 L10 -1 L10 1 L0 1 L0 -1 Z'</span>
 </pre></div>
 </div>
@@ -1886,7 +1886,7 @@ decoding.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
-<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units; clamped to <code class="docutils literal notranslate"><span class="pre">0..total_length</span></code>.</p></li>
+<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units; clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1899,7 +1899,7 @@ decoding.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.point_at_length" title="svgwriter.ops.point_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_at_length</span></code></a></dt><dd><p>The position at the same distance.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.at_length" title="svgwriter.ops.at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">at_length</span></code></a></dt><dd><p>The position at the same distance.</p>
 </dd>
 </dl>
 </div>
@@ -2093,8 +2093,8 @@ converts.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.total_length">
-<span class="sig-name descname"><span class="pre">total_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#total_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.total_length" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.ops.length">
+<span class="sig-name descname"><span class="pre">length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Geometry</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.length" title="Link to this definition">¶</a></dt>
 <dd><p>Length of every subpath added together, like <code class="docutils literal notranslate"><span class="pre">getTotalLength()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2107,13 +2107,13 @@ converts.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.point_at_length" title="svgwriter.ops.point_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_at_length</span></code></a></dt><dd><p>Find the point at a given distance.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.at_length" title="svgwriter.ops.at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">at_length</span></code></a></dt><dd><p>Find the point at a given distance.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">total_length</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">total_length</span><span class="p">(</span><span class="s2">"M0 0 L30 40"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">length</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">length</span><span class="p">(</span><span class="s2">"M0 0 L30 40"</span><span class="p">)</span>
 <span class="go">50.0</span>
 </pre></div>
 </div>
@@ -2147,9 +2147,9 @@ converts.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">union</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">union</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">merged</span> <span class="o">=</span> <span class="n">union</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">bounds</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bounds</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bbox_exact</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(15.0, 10.0)</span>
 </pre></div>
 </div>
@@ -2303,7 +2303,7 @@ converts.</p>
 <li><a class="reference internal" href="#svgwriter.ops.Typeface.svg_value"><code class="docutils literal notranslate"><span class="pre">Typeface.svg_value()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#svgwriter.ops.bounds"><code class="docutils literal notranslate"><span class="pre">bounds()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.bbox_exact"><code class="docutils literal notranslate"><span class="pre">bbox_exact()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.combine"><code class="docutils literal notranslate"><span class="pre">combine()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.composite_rgba"><code class="docutils literal notranslate"><span class="pre">composite_rgba()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.contains"><code class="docutils literal notranslate"><span class="pre">contains()</span></code></a></li>
@@ -2314,26 +2314,26 @@ converts.</p>
 <li><a class="reference internal" href="#svgwriter.ops.from_skia"><code class="docutils literal notranslate"><span class="pre">from_skia()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.interpolate"><code class="docutils literal notranslate"><span class="pre">interpolate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.intersection"><code class="docutils literal notranslate"><span class="pre">intersection()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.point_at_length"><code class="docutils literal notranslate"><span class="pre">point_at_length()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.at_length"><code class="docutils literal notranslate"><span class="pre">at_length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize"><code class="docutils literal notranslate"><span class="pre">rasterize()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize_many"><code class="docutils literal notranslate"><span class="pre">rasterize_many()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.render_png"><code class="docutils literal notranslate"><span class="pre">render_png()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.render_svg"><code class="docutils literal notranslate"><span class="pre">render_svg()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.resolve_operator"><code class="docutils literal notranslate"><span class="pre">resolve_operator()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.round_corners"><code class="docutils literal notranslate"><span class="pre">round_corners()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.rounded"><code class="docutils literal notranslate"><span class="pre">rounded()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.sample"><code class="docutils literal notranslate"><span class="pre">sample()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.segment"><code class="docutils literal notranslate"><span class="pre">segment()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.simplify"><code class="docutils literal notranslate"><span class="pre">simplify()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.simplified"><code class="docutils literal notranslate"><span class="pre">simplified()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.render_frame"><code class="docutils literal notranslate"><span class="pre">render_frame()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.stroke_to_path"><code class="docutils literal notranslate"><span class="pre">stroke_to_path()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.stroked"><code class="docutils literal notranslate"><span class="pre">stroked()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.tangent_at_length"><code class="docutils literal notranslate"><span class="pre">tangent_at_length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.text_outline"><code class="docutils literal notranslate"><span class="pre">text_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.text_to_path"><code class="docutils literal notranslate"><span class="pre">text_to_path()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.text_width"><code class="docutils literal notranslate"><span class="pre">text_width()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.to_matplotlib"><code class="docutils literal notranslate"><span class="pre">to_matplotlib()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.to_skia"><code class="docutils literal notranslate"><span class="pre">to_skia()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.total_length"><code class="docutils literal notranslate"><span class="pre">total_length()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.length"><code class="docutils literal notranslate"><span class="pre">length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.union"><code class="docutils literal notranslate"><span class="pre">union()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.xor"><code class="docutils literal notranslate"><span class="pre">xor()</span></code></a></li>
 </ul>
