@@ -96,6 +96,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     content: ClassVar[ContentModel] = ContentModel.ELEMENTS
     _registry: ClassVar[dict[str, type[Element]]] = {}
     _forward_common = staticmethod(forward_common)
+    z_attribute: ClassVar[bool] = False
+    """True for the light sources whose ``z=`` is the SVG ``z`` attribute; elsewhere ``z=`` sets :attr:`z`."""
 
     def __init_subclass__(
         cls,
@@ -128,6 +130,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             self.id = id
         for name, value in (attrs or {}).items():
             self.set(name, value)
+        if "z" in extra and not self.z_attribute:
+            self.z = extra.pop("z")  # type: ignore[assignment]
         for name in extra:
             key = svg_name(name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):
@@ -331,6 +335,15 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
         Notes
         -----
+        A copy keeps its ids until it joins a document. When it joins the
+        document of the original (or any document where an id it carries is
+        taken), each taken id gets a fresh one (``"r1"`` becomes ``"r1-2"``),
+        and references inside the copy follow: ``url(#...)`` and ``#...``
+        links, ``begin="r1.click"`` timing, events from ``animate.on`` and
+        ``:hover`` rules from ``interact.hover``. Generated ids are numbered
+        afresh in every document. Definitions outside the copy (gradients,
+        filters, effects) stay shared; those inside it are copied with it.
+
         A linked clone needs the original in the same document: placed
         anywhere, or unplaced, in which case it moves into ``<defs>`` when
         the ``<use>`` joins the document. ``copy.copy`` and ``copy.deepcopy``
@@ -342,11 +355,27 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         >>> star = svg.circle(0, 0, 5, id="dot")
         >>> star.clone().id, star.clone(linked=True).tag
         ('dot', 'use')
+        >>> doc = svg.Document(20, 20)
+        >>> doc.add(star).id, doc.add(star.clone()).id
+        ('dot', 'dot-2')
         """
         if linked:
             from ..structure import Use
 
             return Use(self)
+        duplicate = self._duplicate()
+        placed = {id(old): new for old, new in zip(self.iter(), duplicate.iter(), strict=True)}
+        for node in duplicate.iter():
+            for key, value in node.attributes.items():
+                moved = _follow_copy(value, placed)
+                if moved is not value:
+                    node.attributes[key] = moved
+            if "id" in node.attributes:
+                node.__dict__["_copied_id"] = True
+        return duplicate
+
+    def _duplicate(self) -> Element:
+        """The deep copy behind :meth:`clone`, ids and references untouched."""
         duplicate = type(self).__new__(type(self))
         object.__setattr__(duplicate, "__dict__", dict(self.__dict__))
         duplicate.attributes = {
@@ -358,7 +387,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.children = []
         for child in self.children:
             if isinstance(child, Element):
-                copied = child.clone()
+                copied = child._duplicate()
                 copied.parent = duplicate
                 duplicate.children.append(copied)
             else:
@@ -380,6 +409,19 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     def __deepcopy__(self: E, memo: dict[int, object]) -> E:
         return self.clone()
+
+
+def _follow_copy(value: Any, placed: dict[int, Element]) -> Any:
+    """*value* pointing at the copy of an element inside a cloned subtree, else *value* itself."""
+    import dataclasses
+
+    if isinstance(value, Element):
+        return placed.get(id(value), value)
+    for name in ("element", "source"):
+        target = getattr(value, name, None)
+        if isinstance(target, Element) and id(target) in placed and dataclasses.is_dataclass(value):
+            return dataclasses.replace(value, **{name: placed[id(target)]})  # type: ignore[type-var]
+    return value
 
 
 @format_value.register(Element)

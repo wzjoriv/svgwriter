@@ -347,7 +347,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
         --------
         >>> from svgwriter.model.transform import Matrix
         >>> Matrix.translate(5, 6).to_tuple()
-        (1.0, 0.0, 0.0, 1.0, 5, 6)
+        (1.0, 0.0, 0.0, 1.0, 5.0, 6.0)
         """
         return (self.a, self.b, self.c, self.d, self.e, self.f)
 

@@ -7,10 +7,12 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._page import split_length
 from ...transform.matrix import Matrix, Point
 from ...transform.ops import TransformOp
 from ...transform.transform import Transform, as_transform
 from ...units.angles import Angle
+from ...units.lengths import Length
 
 if TYPE_CHECKING:
     from ....types import Pivot, TransformLike
@@ -25,25 +27,57 @@ def _as_matrix(value: TransformLike) -> Matrix:
     return value if isinstance(value, Matrix) else as_transform(value).to_matrix()
 
 
+def _length_pair(value: object) -> bool:
+    """Whether *value* is an ``(x, y)`` pair holding a :class:`Length` (numbers allowed for the other)."""
+    return (isinstance(value, (tuple, list)) and len(value) == 2 and any(isinstance(v, Length) for v in value)
+            and all(isinstance(v, (Length, Real)) for v in value))
+
+
 class TransformMethods:
     """Translate, rotate, scale, skew and operators; mixed into :class:`~svgwriter.model.elements.Transformable`."""
 
     __slots__ = ()
 
     def _pivot(self, about: Pivot | None, local: bool) -> Point:
+        return self._pivot_split(about, local)[0]
+
+    def _pivot_split(self, about: Pivot | None, local: bool) -> tuple[Point, tuple[float, float]]:
+        """The pivot, and the CSS-pixel part of it still waiting for a page (see ``split_length``)."""
         if isinstance(about, str):
             point = self._local_point(about)
-            return point if local else self.matrix.apply(*point)
+            return (point, (0.0, 0.0)) if local else (self.matrix.apply(*point), self._page_shift())
         if about is not None:
-            return Point(float(about[0]), float(about[1]))
-        return self.anchor if local else self.position
+            (x, late_x), (y, late_y) = split_length(about[0], self), split_length(about[1], self)
+            return Point(x, y), (late_x, late_y)
+        return (self.anchor, (0.0, 0.0)) if local else (self.position, self._page_shift())
 
-    def _compose(self: E, op: Matrix, local: bool, about: Pivot | None = None, pivot: bool = True) -> E:
+    def _page_shift(self) -> tuple[float, float]:
+        """The CSS-pixel part of the translation still waiting for a page (see ``split_length``)."""
+        return self.__dict__.get("_page_late", (0.0, 0.0))  # type: ignore[no-any-return]
+
+    def _compose(self: E, op: Matrix, local: bool, about: Pivot | None = None, pivot: bool = True,
+                 late: tuple[float, float] = (0.0, 0.0)) -> E:
+        """Compose *op*; *late* is the CSS-pixel part of its translation, rescaled on joining a page."""
+        lx, ly = late
         if pivot:
-            p = self._pivot(about, local)
+            p, (px, py) = self._pivot_split(about, local)
+            lx, ly = lx + px - (op.a * px + op.c * py), ly + py - (op.b * px + op.d * py)
             op = Matrix.translate(p.x, p.y) @ op @ Matrix.translate(-p.x, -p.y)
-        self.matrix = self.matrix @ op if local else op @ self.matrix
+        before = self.matrix
+        sx, sy = self._page_shift()
+        self.matrix = before @ op if local else op @ before
+        if local:
+            lx, ly = before.a * lx + before.c * ly, before.b * lx + before.d * ly
+        else:
+            sx, sy = op.a * sx + op.c * sy, op.b * sx + op.d * sy
+        sx, sy = sx + lx, sy + ly
+        if sx or sy:
+            self.__dict__["_page_late"] = (sx, sy)
         return self
+
+    def _shift_split(self: E, x: tuple[float, float], y: tuple[float, float]) -> E:
+        """Translate by split lengths ``(now, deferred)`` (see ``split_length``)."""
+        return self._compose(Matrix.translate(x[0], y[0]), False, pivot=False, late=(x[1], y[1]))
 
     def translate(self: E, dx: float, dy: float = 0.0, *, local: bool = False) -> E:
         """Move by ``(dx, dy)`` and return ``self``.
@@ -52,8 +86,10 @@ class TransformMethods:
 
         Parameters
         ----------
-        dx, dy : float
-            Offset in user units. *dy* defaults to 0.
+        dx, dy : float or Length
+            Offset in user units, or lengths such as ``svg.mm(5)``: on a page sized in
+            physical units they count in that page's unit (5 mm moves 5 mm), as everywhere
+            else in Python. *dy* defaults to 0.
         local : bool, optional
             Measure along the element's own (rotated, scaled) axes instead
             of the parent's. Defaults to False.
@@ -73,7 +109,8 @@ class TransformMethods:
         >>> svg.rect(0, 0, 2, 2).rotate(90).translate(10, 0).position
         Point(x=11.0, y=1.0)
         """
-        return self._compose(Matrix.translate(dx, dy), local, pivot=False)
+        (x, late_x), (y, late_y) = split_length(dx, self), split_length(dy, self)
+        return self._compose(Matrix.translate(x, y), local, pivot=False, late=(late_x, late_y))
 
     def rotate(self: E, degrees: float | Angle, *, about: Pivot | None = None, local: bool = False) -> E:
         """Rotate by *degrees* (clockwise on screen) and return ``self``.
@@ -83,7 +120,7 @@ class TransformMethods:
         degrees : float or Angle
             Angle (numbers are degrees); positive turns from +x towards +y.
         about : str or (float, float), optional
-            Pivot: a point name (see :attr:`anchor`), read on the element's
+            Pivot (coordinates may be lengths, as for :meth:`translate`): a point name (see :attr:`anchor`), read on the element's
             own box, or a point in parent coordinates (local ones with
             *local*). Defaults to the :attr:`anchor`.
         local : bool, optional
@@ -272,6 +309,9 @@ class TransformMethods:
                 return target.apply(operand, local=True)  # type: ignore[arg-type]
             return NotImplemented
         pair = offset(operand)
+        if pair is None and operator in "+-" and _length_pair(operand):
+            x, y = operand  # type: ignore[misc]
+            return target.translate(x, y) if operator == "+" else target.translate(-x, -y)
         if pair is None:
             if operator == "*" and isinstance(operand, (*_TRANSFORMS, str)):
                 raise TypeError("use M @ element (parent frame) or element @ M (local frame) to apply a transform")

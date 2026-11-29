@@ -36,9 +36,15 @@ class Scene(SceneMotion):
     ----------
     document : Document, optional
         A finished drawing to animate as it is, instead of calling
-        :meth:`build`. Defaults to None.
+        :meth:`build`; only for scenes that do not define :meth:`build`.
+        Defaults to None.
     name : str, optional
         The scene's name, used for output files. Defaults to the class name.
+
+    Raises
+    ------
+    TypeError
+        If *document* is given to a scene class that defines :meth:`build`.
 
     Attributes
     ----------
@@ -110,6 +116,11 @@ class Scene(SceneMotion):
         self._behaviors = []
         self.name = name or type(self).__name__
         built = document is None
+        if not built and type(self).build is not Scene.build:
+            raise TypeError(
+                f"{type(self).__name__} defines build(), which draws into a new document of the class's size, so it "
+                f"cannot also take a finished document: create it as {type(self).__name__}() and draw in build(), "
+                "or animate an existing document with svg.Scene(document) and attach behaviors")
         if document is None:
             document = Document(size=self.size) if self.size else Document(self.width, self.height)
         self._document = document
