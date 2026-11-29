@@ -359,7 +359,7 @@ draws the same picture, so a sheet of previews is one loop away:
 | `Angle`, unit factories (`svg.deg`) | an arc through the angle |
 | `Point`, `BBox`, `ViewBox`, `PageSize` | a labelled dot; a dashed box; the page to scale |
 | `Matrix`, `Transform`, `Rotate` and the other operations, a `decompose()` result | a grid before and after |
-| `PathData`, `PathBuilder`, a path command, `CenterArc` | the outline |
+| `PathData`, a path command, `CenterArc` | the outline |
 | filters, gradients, patterns, markers | a sample shape using them |
 | `Scene` | the baked animation (or the drawing) |
 | registries and catalogues (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |
