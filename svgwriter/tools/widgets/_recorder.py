@@ -54,6 +54,9 @@ class Recorder:
     def panel(self, controls: Mapping[str, Control], values: Mapping[str, Any], changed: Changed) -> None:
         self.controls, self.inputs, self._changed = dict(controls), dict(values), changed
 
+    def sync(self, values: Mapping[str, Any]) -> None:
+        self.inputs.update(values)
+
     def draw(self, svg: str) -> None:
         self.drawings.append(svg)
 
