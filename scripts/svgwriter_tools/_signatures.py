@@ -35,6 +35,8 @@ FORWARD_ATTRIBUTE = "_forward_common"
 PRESENTATION = "PresentationAttributes"
 INDENT = "    "
 WRAP = 116
+IMPORT_WIDTH = 110
+"""ruff's line length: longer import lines are wrapped one name per line, as its isort does."""
 BUILTIN_NAMES = frozenset(dir(builtins))
 STDLIB = frozenset({"typing", "collections", "collections.abc", "os", "enum", "pathlib"})
 SHARED = "svgwriter._internal"
@@ -529,7 +531,12 @@ def _isort_key(name: str) -> tuple[int, str]:
 def render_imports(importer: str, needed: dict[str, set[str]], plain: set[str], indent: str = INDENT) -> list[str]:
     """``import`` lines in sections, sorted the way ruff's isort sorts them."""
     def from_line(module: str, names: set[str], spelled: str) -> str:
-        return f"{indent}from {spelled} import {', '.join(sorted(names, key=_isort_key))}"
+        ordered = sorted(names, key=_isort_key)
+        line = f"{indent}from {spelled} import {', '.join(ordered)}"
+        if len(line) <= IMPORT_WIDTH:
+            return line
+        body = "".join(f"{indent}{INDENT}{name},\n" for name in ordered)
+        return f"{indent}from {spelled} import (\n{body}{indent})"
 
     stdlib = [from_line(m, n, m) for m, n in sorted(needed.items()) if m in STDLIB]
     third = [indent + line for line in sorted(plain)]

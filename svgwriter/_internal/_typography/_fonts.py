@@ -32,6 +32,7 @@ from .._constants import (
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
 from ._font_match import FaceStyle, instance, match_rank, static_font
+from ._variations import Axes, varied
 
 if TYPE_CHECKING:
     from ...types import FontWeight
@@ -93,13 +94,21 @@ def registered_face(family: str, weight: int, italic: bool) -> Any:
     return instance(typeface, face, weight, style)
 
 
-def resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
-    """The font for a family list, size, weight and slant (static while writing PDF); see :func:`_resolve_font`."""
-    return static_font(_resolve_font(font_family, size, weight, italic))
+def resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool, axes: Axes = ()) -> Any:
+    """The font for a family list, size, weight, slant and axis values (static while writing PDF).
+
+    See :func:`_resolve_font`.
+    """
+    return static_font(_resolve_font(font_family, size, weight, italic, axes))
 
 
 @lru_cache(maxsize=FONT_CACHE)
-def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
+def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool, axes: Axes = ()) -> Any:
+    """The skia font for a CSS family list, weight, slant and axis values; warns when the family is missing."""
+    return varied(_family_font(font_family, size, weight, italic), axes)
+
+
+def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
     """The skia font for a CSS family list, weight and slant; warns when the family is missing."""
     slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
     families = [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
@@ -120,7 +129,7 @@ def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: boo
     if typeface is None:
         typeface = skia.Typeface(families[-1], skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
         warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
-                      stacklevel=3)
+                      stacklevel=4)
     return skia.Font(typeface, size)
 
 
@@ -137,14 +146,14 @@ def _font_hint(families: list[str]) -> str:
 
 
 def font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
-             language: str | None = None) -> Any:
+             language: str | None = None, axes: Axes = ()) -> Any:
     """The font for *char* (static while writing PDF); see :func:`_font_for`."""
-    return static_font(_font_for(char, font_family, size, weight, italic, language))
+    return static_font(_font_for(char, font_family, size, weight, italic, language, axes))
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
 def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
-             language: str | None = None) -> Any:
+             language: str | None = None, axes: Axes = ()) -> Any:
     """The font for *char*: the requested family when it has the glyph, else a system font that does.
 
     Like a browser, layout falls back per character, so Devanagari, Bengali,
@@ -165,6 +174,9 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     language : str, optional
         BCP 47 language hint (``"zh"``, ``"ja"``, ...) for choosing among fonts
         that cover the character. Defaults to None.
+    axes : tuple of (str, float), optional
+        Variation axis values by tag (``font-variation-settings`` and optical sizing); axes a
+        font lacks are ignored. Defaults to none.
 
     Returns
     -------
@@ -177,7 +189,7 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     >>> font_for("A", "sans-serif", 16).getSize()
     16.0
     """
-    font = resolve_font(font_family, size, weight, italic)
+    font = resolve_font(font_family, size, weight, italic, axes)
     if not char or font.unicharToGlyph(ord(char[0])):
         return font
     slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
@@ -191,7 +203,7 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
         name = match.getFamilyName() if match is not None else None
     if name is None:
         return font
-    return skia.Font(skia.Typeface(name, style), size)
+    return varied(skia.Font(skia.Typeface(name, style), size), axes)
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
@@ -212,7 +224,7 @@ def _scanned_family(code: int, weight: int, italic: bool) -> str | None:
 
 
 def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
-                 language: str | None = None) -> Any:
+                 language: str | None = None, axes: Axes = ()) -> Any:
     """The font for one grapheme cluster: like :func:`font_for`, but an emoji sequence picks the emoji font.
 
     A cluster that asks for emoji presentation (variation selector 16, keycap, ZWJ or skin tone) is
@@ -233,6 +245,8 @@ def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight
         Prefer an italic face. Defaults to False.
     language : str, optional
         BCP 47 language hint. Defaults to None.
+    axes : tuple of (str, float), optional
+        Variation axis values by tag. Defaults to none.
 
     Returns
     -------
@@ -245,10 +259,10 @@ def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight
     >>> cluster_font("A", "sans-serif", 16).getSize()
     16.0
     """
-    font = font_for(cluster[:1], font_family, size, weight, italic, language)
+    font = font_for(cluster[:1], font_family, size, weight, italic, language, axes)
     if not any(char in EMOJI_JOINERS or EMOJI_MODIFIERS[0] <= ord(char) <= EMOJI_MODIFIERS[1] for char in cluster[1:]):
         return font
-    emoji = font_for(EMOJI_PROBE, font_family, size, weight, italic, language)
+    emoji = font_for(EMOJI_PROBE, font_family, size, weight, italic, language, axes)
     if color_font(emoji.getTypeface()) and emoji.unicharToGlyph(ord(cluster[0])):
         return emoji
     return font

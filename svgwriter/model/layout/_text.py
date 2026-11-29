@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
+from ..._internal._typography._variations import run_axes
 from ..elements import Text, TSpan
 from ..elements.core import Element
 from ._constants import CENTER, ELLIPSIS, END, LINE_HEIGHT, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
@@ -21,7 +22,9 @@ if TYPE_CHECKING:
 
 __all__ = ["TextBlock"]
 
-STYLE = ("font-family", "font-size", "font-weight", "font-style", "letter-spacing", "word-spacing")
+STYLE = ("font-family", "font-size", "font-weight", "font-style", "letter-spacing", "word-spacing",
+         "font-variation-settings", "font-optical-sizing")
+"""The computed properties a wrapped line's width depends on (the key of its cached width)."""
 ANCHORS = {TEXT_ALIGN: None, CENTER: "middle", END: "end"}
 SHARES = {TEXT_ALIGN: 0.0, CENTER: 0.5, END: 1.0}
 DIGITS = 6
@@ -270,7 +273,7 @@ class TextBlock(Frame):
         size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))
         font = resolve_font(str(text.computed("font-family", "sans-serif")), size,
                             font_weight(text.computed("font-weight", "normal")),
-                            str(text.computed("font-style", "")) in ("italic", "oblique"))
+                            str(text.computed("font-style", "")) in ("italic", "oblique"), run_axes(text, size))
         metrics = font.getMetrics()
         ascent, descent = -metrics.fAscent, metrics.fDescent
         step = self._line_height * size
