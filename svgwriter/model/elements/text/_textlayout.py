@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._typography._fonts import font_size, font_weight
+from ...._internal._typography._variations import run_axes
 from ...attributes.cascade import computed
 from ...attributes.rules import Rule, rules_of
 from ...units.lengths import Length, Unit
@@ -241,7 +242,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     shaped = _shaped_runs(chars, lists, fonts, rules)
     for index, char in enumerate(chars):
         source = char.chain[0]
-        family, size, weight, italic, language = _font_key(source, fonts, rules)
+        family, size, weight, italic, language, axes = _font_key(source, fonts, rules)
         x, y = lists.value(char, "x"), lists.value(char, "y")
         if x is not None:
             pen_x = x
@@ -252,7 +253,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
         pen_x += lists.value(char, "dx") or 0.0
         pen_y += lists.value(char, "dy") or 0.0
         outline, advance, color = shaped[index] if index in shaped else (*glyph_shape(
-            char.char, family, size, weight, italic, language), None)
+            char.char, family, size, weight, italic, language, axes), None)
         boxes.append(GlyphBox(char.char, outline, pen_x, pen_y, lists.value(char, "rotate") or 0.0, advance, source,
                               color))
         letter, word = _spacing(source, size, spacings, rules)
@@ -273,13 +274,16 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
 
 
 def _font_key(source: Element, fonts: dict[int, tuple[Any, ...]], rules: list[Rule]) -> tuple[Any, ...]:
+    """``(family, size, weight, italic, language, axes)`` of *source*: everything that picks its glyphs."""
     if id(source) not in fonts:
+        size = font_size(computed(source, "font-size", DEFAULT_FONT_SIZE, rules))
         fonts[id(source)] = (
             str(computed(source, "font-family", DEFAULT_FONT_FAMILY, rules)),
-            font_size(computed(source, "font-size", DEFAULT_FONT_SIZE, rules)),
+            size,
             font_weight(computed(source, "font-weight", "normal", rules)),
             str(computed(source, "font-style", "", rules)) in ("italic", "oblique"),
             _language(source),
+            run_axes(source, size, rules),
         )
     return fonts[id(source)]
 

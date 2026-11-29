@@ -94,6 +94,8 @@ def text_box(text: Element) -> BBox | None:
 
 
 def _text_box(text: Element) -> BBox | None:
+    from ..._internal._typography._variations import run_axes
+
     boxes = text.layout()  # type: ignore[attr-defined]
     if not boxes:
         return None
@@ -103,10 +105,10 @@ def _text_box(text: Element) -> BBox | None:
     for glyph in boxes:
         source = glyph.source if glyph.source is not None else text
         if id(source) not in metrics:
-            font = resolve_font(str(source.computed("font-family", "sans-serif")),
-                                font_size(source.computed("font-size", DEFAULT_FONT_SIZE)),
+            size = font_size(source.computed("font-size", DEFAULT_FONT_SIZE))
+            font = resolve_font(str(source.computed("font-family", "sans-serif")), size,
                                 font_weight(source.computed("font-weight", "normal")),
-                                str(source.computed("font-style", "")) in ("italic", "oblique"))
+                                str(source.computed("font-style", "")) in ("italic", "oblique"), run_axes(source, size))
             measured = font.getMetrics()
             metrics[id(source)] = (-measured.fAscent, measured.fDescent)
         ascent, descent = metrics[id(source)]

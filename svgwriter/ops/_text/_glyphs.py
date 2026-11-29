@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import ANCHOR_SHIFT
 from ..._internal._typography._fonts import resolve_font
-from ...model.pathdata.data import PathData
+from ...model.pathdata.data import BBox, PathData
 from ...model.transform.matrix import Matrix
 from .._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE
 from .._skia import from_skia
@@ -80,6 +80,29 @@ class GlyphBox:
         True
         """
         return self.outline.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle))
+
+    def placed_bbox(self) -> BBox | None:
+        """The box of :meth:`placed` without moving the outline when the glyph is upright.
+
+        The outline's own box is computed once per glyph shape (outlines are shared through the
+        glyph cache), so measuring text costs one shift per character.
+
+        Returns
+        -------
+        BBox or None
+            The glyph's box in text space; None for a glyph without outline.
+
+        Examples
+        --------
+        >>> from svgwriter.ops.text import layout_glyphs
+        >>> box = layout_glyphs("A", x=[5.0])[0]
+        >>> box.placed_bbox() == box.placed().bbox
+        True
+        """
+        if self.angle:
+            return self.placed().bbox
+        found = self.outline.bbox
+        return None if found is None else BBox(found.x + self.x, found.y + self.y, found.width, found.height)
 
 
 def _pick(values: Sequence[float], index: int) -> float | None:
