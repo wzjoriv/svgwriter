@@ -106,7 +106,7 @@ def _convolve(primitive: Element, first: Any) -> Any:
     divisor = float(primitive.get("divisor", 0) or 0) or sum(kernel) or 1.0
     target = (int(primitive.get("targetX", columns // 2)), int(primitive.get("targetY", rows // 2)))
     mode = EDGE_MODES.get(str(primitive.get("edgeMode", "duplicate")), skia.TileMode.kClamp)
-    keep_alpha = str(primitive.get("preserveAlpha", "false")) == "true"
+    keep_alpha = str(primitive.get("preserveAlpha", "false")).lower() == "true"  # True in memory, "true" when read
     bias = float(primitive.get("bias", 0))
     convolved = skia.ImageFilters.MatrixConvolution(
         skia.ISize(columns, rows), kernel[::-1], 1.0 / divisor, bias * CHANNEL_MAX if keep_alpha else 0.0,

@@ -230,3 +230,26 @@ class TestGlitch:
     def test_no_longer_a_separate_effect(self) -> None:
         assert "glitch" not in svg.effects.__all__ and "glitch" in svg.filters.__all__
         assert svg.rect(0, 0, 9, 9).effect.glitch().get("filter").element.find(svg.FeOffset) is not None
+
+
+def _landscape(look: svg.Filter) -> svg.Document:
+    """A small picture with a gradient, a shape and an outline under *look*, like the filter gallery's tile."""
+    doc = svg.Document(48, 48)
+    ramp = svg.gradients.blend("#3b0764", "#fde68a")
+    with doc.group() as tile:
+        doc.rect(4, 4, 40, 40, fill=ramp)
+        doc.rect(10, 10, 12, 12, rx=2, fill="#2563eb", stroke="white")
+        doc.circle(32, 18, 6, fill="#fde68a")
+        doc.rect(4, 32, 40, 12, fill="#166534")
+    tile.filter = look
+    return doc
+
+
+@pytest.mark.parametrize("name", svg.filters.__all__)
+def test_preset_renders_the_same_after_a_write_and_read(name: str) -> None:
+    doc = _landscape(getattr(svg.filters, name)())
+    memory = doc.rasterize()
+    again = svg.Document.from_string(doc.to_string()).rasterize()
+    assert memory[..., 3].max() > 0.5
+    assert np.ptp(memory[..., :3].reshape(-1, 3), axis=0).max() > 0.05
+    assert np.abs(memory - again).max() < 2 / 255
