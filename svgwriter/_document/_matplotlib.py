@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from .._internal._flat._paints import Shading
     from ..document import Document
     from ..model.elements.core import Element
+    from ..model.elements.structure import Image
     from ..model.pathdata.data import PathData
     from ..model.transform.matrix import Matrix
 
@@ -238,11 +239,11 @@ def _images(item: Item, to_data: Matrix, points: float, zorder: float, ax: Any) 
     return artists
 
 
-def _picture(image: Element, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
+def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
     from matplotlib.image import AxesImage
     from matplotlib.transforms import Affine2D
 
-    pixels = image.rgba()  # type: ignore[attr-defined]
+    pixels = image.rgba()
     rows, columns = pixels.shape[:2]
     placed = to_data @ matrix
     artist = AxesImage(ax, interpolation="none", origin="upper", extent=(0, columns, rows, 0), zorder=zorder)
