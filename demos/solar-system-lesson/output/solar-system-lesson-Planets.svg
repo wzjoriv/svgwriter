@@ -19,28 +19,28 @@
   </defs>
   <rect x="0" y="0" width="1280" height="720" class="role-background"/>
   <g>
-    <circle cx="90" cy="470" r="13.932" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="13.932" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="26.028" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="26.028" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="0.55s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="36" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="36" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="0.7s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="54.864" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="54.864" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="0.85s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="187.308" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="187.308" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="1s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="343.332" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="343.332" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="1.15s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="690.84" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="690.84" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="1.3s" dur="0.6s" fill="freeze"/>
     </circle>
-    <circle cx="90" cy="470" r="1082.52" class="role-orbit" opacity="0">
+    <circle cx="90" cy="470" r="1082.52" class="role-orbit" style="opacity:0">
       <animate attributeName="opacity" from="0" to="1" begin="1.45s" dur="0.6s" fill="freeze"/>
     </circle>
   </g>
@@ -98,7 +98,7 @@
   <text x="433.332" y="540" style="text-anchor:middle" class="role-caption">Saturn</text>
   <text x="780.84" y="514" style="text-anchor:middle" class="role-caption">Uranus</text>
   <text x="1172.52" y="540" style="text-anchor:middle" class="role-caption">Neptune</text>
-  <circle cx="90" cy="470" r="9" class="role-sun" filter="url(#filter1)"/>
+  <circle cx="90" cy="470" r="9" class="role-sun" style="filter:url(#filter1)"/>
   <text x="90" y="400" style="text-anchor:middle" class="role-caption">Mercury to Mars</text>
   <g>
     <text x="80" y="142" class="role-title">Eight planets</text>
