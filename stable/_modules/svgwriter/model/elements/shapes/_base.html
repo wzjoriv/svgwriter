@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.shapes._base - svgwriter 2.12.0</title>
+        <title>svgwriter.model.elements.shapes._base - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -320,8 +322,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Shape"</span><span class="p">,</span> <span class="s2">"parse_points"</span><span class="p">,</span> <span class="s2">"require_sizes"</span><span class="p">,</span> <span class="s2">"user_units"</span><span class="p">]</span>
-
-
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">require_sizes</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">sizes</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -387,22 +387,18 @@
 <span class="sd">    '&lt;path d="M0 0 H10 V5 H0 Z"/&gt;'</span>
 <span class="sd">    """</span>
 
-    <span class="nd">@property</span>
+<div class="viewcode-block" id="Shape.local_bbox">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Shape.local_bbox">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Geometric bounding box in user units, ignoring stroke and transform.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Circle(5, 5, 3).bbox</span>
+<span class="sd">        &gt;&gt;&gt; svg.Circle(5, 5, 3).local_bbox()</span>
 <span class="sd">        BBox(x=2.0, y=2.0, width=6.0, height=6.0)</span>
-<span class="sd">        """</span>
-
-<div class="viewcode-block" id="Shape.local_bbox">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Shape.local_bbox">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 </pre></div>
@@ -437,9 +433,11 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=734421b7"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

@@ -100,9 +100,9 @@ Things to keep in mind:
 doc = svg.Document(100, 100)
 box = doc.rect(30, 30, 40, 40, fill="lightsteelblue").rotate(45)
 print(box.local_bbox())     # before the transform
-print(box.bounds())         # after it, in parent coordinates
-print(box.exact_bbox())     # tight box of the transformed outline
-for found, color in ((box.local_bbox(), "tomato"), (box.bounds(), "seagreen"), (box.exact_bbox(), "purple")):
+print(box.bbox)             # after it, in parent coordinates
+print(box.bbox_exact)       # tight box of the transformed outline
+for found, color in ((box.local_bbox(), "tomato"), (box.bbox, "seagreen"), (box.bbox_exact, "purple")):
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
 ```
 
@@ -117,7 +117,7 @@ title = svg.rect(0, 0, 80, 20, fill="steelblue")
 badge = svg.circle(0, 0, 6, fill="tomato").align(title, "center_left", to="center_right", offset=(4, 0))
 note = svg.rect(0, 0, 30, 8, fill="gold").align(title, "top_left", to="bottom_left", offset=(0, 2))
 logo = svg.Polygon.regular(0, 0, 10, 5, fill="seagreen").place(100, 100, at="bottom_right")
-print(note.bounds().top, badge.bounds().left)
+print(note.bbox.top, badge.bbox.left)
 placed = svg.Document(110, 110, view_box=(-5, -5, 110, 110))
 placed += [title, badge, note, logo]
 ```

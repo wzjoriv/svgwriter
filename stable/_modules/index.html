@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Overview: module code - svgwriter 2.12.0</title>
+        <title>Overview: module code - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -318,7 +320,6 @@
 <li><a href="svgwriter/formats/inkscape/guides.html">svgwriter.formats.inkscape.guides</a></li>
 <li><a href="svgwriter/formats/inkscape/hints.html">svgwriter.formats.inkscape.hints</a></li>
 <li><a href="svgwriter/formats/inkscape/layers.html">svgwriter.formats.inkscape.layers</a></li>
-<li><a href="svgwriter/formats/inkscape/shapes.html">svgwriter.formats.inkscape.shapes</a></li>
 <li><a href="svgwriter/formats/io/_async.html">svgwriter.formats.io._async</a></li>
 <li><a href="svgwriter/formats/io/writer.html">svgwriter.formats.io.writer</a></li>
 <li><a href="svgwriter/library/effects/_elements.html">svgwriter.library.effects._elements</a></li>
@@ -328,10 +329,13 @@
 <li><a href="svgwriter/library/filters/_surface.html">svgwriter.library.filters._surface</a></li>
 <li><a href="svgwriter/library/fonts/builder.html">svgwriter.library.fonts.builder</a></li>
 <li><a href="svgwriter/library/gradients/_library.html">svgwriter.library.gradients._library</a></li>
+<li><a href="svgwriter/library/graphs/_draw.html">svgwriter.library.graphs._draw</a></li>
+<li><a href="svgwriter/library/interpolators.html">svgwriter.library.interpolators</a></li>
 <li><a href="svgwriter/library/markers/_library.html">svgwriter.library.markers._library</a></li>
 <li><a href="svgwriter/library/paths/_drawing.html">svgwriter.library.paths._drawing</a></li>
 <li><a href="svgwriter/library/paths/_functions.html">svgwriter.library.paths._functions</a></li>
 <li><a href="svgwriter/library/paths/_lines.html">svgwriter.library.paths._lines</a></li>
+<li><a href="svgwriter/library/paths/_parametric.html">svgwriter.library.paths._parametric</a></li>
 <li><a href="svgwriter/library/paths/_shapes.html">svgwriter.library.paths._shapes</a></li>
 <li><a href="svgwriter/library/paths/_symbols.html">svgwriter.library.paths._symbols</a></li>
 <li><a href="svgwriter/library/patterns/_geometric.html">svgwriter.library.patterns._geometric</a></li>
@@ -441,7 +445,6 @@
 <li><a href="svgwriter/ops/boolean.html">svgwriter.ops.boolean</a></li>
 <li><a href="svgwriter/ops/composite.html">svgwriter.ops.composite</a></li>
 <li><a href="svgwriter/ops/corners.html">svgwriter.ops.corners</a></li>
-<li><a href="svgwriter/ops/graph.html">svgwriter.ops.graph</a></li>
 <li><a href="svgwriter/ops/interpolate.html">svgwriter.ops.interpolate</a></li>
 <li><a href="svgwriter/ops/measure.html">svgwriter.ops.measure</a></li>
 <li><a href="svgwriter/ops/parallel.html">svgwriter.ops.parallel</a></li>
@@ -494,9 +497,11 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../_static/documentation_options.js?v=734421b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.filters._shadows - svgwriter 2.12.0</title>
+        <title>svgwriter.library.filters._shadows - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -422,8 +424,8 @@
 <div class="viewcode-block" id="drop_shadow">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.drop_shadow">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">drop_shadow</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
-                <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drop_shadow</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
+                <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span>
                 <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A blurred, offset, tinted copy of the element's shape, under the element.</span>
 
@@ -456,7 +458,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; shadow = svg.filters.drop_shadow(3, 3, 1, "navy", 0.4)</span>
+<span class="sd">    &gt;&gt;&gt; shadow = svg.filters.drop_shadow(3, 3, blur=1, color="navy", opacity=0.4)</span>
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in shadow.children]</span>
 <span class="sd">    ['feGaussianBlur', 'feOffset', 'feFlood', 'feComposite', 'feMerge']</span>
 <span class="sd">    """</span>
@@ -471,8 +473,8 @@
 <div class="viewcode-block" id="inner_shadow">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.inner_shadow">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">inner_shadow</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
-                 <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inner_shadow</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_OFFSET</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
+                 <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A shadow cast inside the shape, as if it were pressed in.</span>
 
@@ -504,8 +506,8 @@
 <div class="viewcode-block" id="long_shadow">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.long_shadow">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">long_shadow</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">45.0</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LONG_SHADOW_LENGTH</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">long_shadow</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">45.0</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LONG_SHADOW_LENGTH</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A hard shadow stretched *length* units along *angle*, the flat-design long shadow.</span>
 
 <span class="sd">    The shape is swept by doubling offsets, so the filter has a handful of primitives for any length.</span>
@@ -578,9 +580,11 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=734421b7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

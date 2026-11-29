@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.core._element - svgwriter 2.12.0</title>
+        <title>svgwriter.model.elements.core._element - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -324,15 +326,18 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._access</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttributeAccess</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._categories</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">Composable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">INSTANCE_FIELDS</span><span class="p">,</span> <span class="n">OPEN_PREFIXES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">GEOMETRY_PROPERTIES</span><span class="p">,</span> <span class="n">INSTANCE_FIELDS</span><span class="p">,</span> <span class="n">OPEN_PREFIXES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._construct</span><span class="w"> </span><span class="kn">import</span> <span class="n">Construction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Displayable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">_Shortcut</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._forward</span><span class="w"> </span><span class="kn">import</span> <span class="n">forward_common</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._order</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrawingOrder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._query</span><span class="w"> </span><span class="kn">import</span> <span class="n">Queryable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">TreeEditing</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interactions</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Use</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
@@ -352,7 +357,6 @@
 <span class="n">Child</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"Element"</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
 
-
 <span class="nd">@functools</span><span class="o">.</span><span class="n">cache</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_shortcut</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""</span>
@@ -360,7 +364,7 @@
 
 <div class="viewcode-block" id="Element">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">DrawingOrder</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base class for every SVG element.</span>
 
 <span class="sd">    Attributes are kept in ``attributes`` under their SVG names; keyword</span>
@@ -453,6 +457,9 @@
             <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">_ABSENT</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_ABSENT</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">GEOMETRY_PROPERTIES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no geometry, so it has no </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">; shapes, text, groups, "</span>
+                                 <span class="s2">"images and &lt;use&gt; have one"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">KNOWN_ATTRIBUTES</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">raise</span> <span class="n">UnknownAttributeError</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
@@ -477,7 +484,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">animate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Animation presets for this element: ``el.animate.fade_in(1).spin(2, begin=1)``.</span>
+<span class="w">        </span><span class="sd">"""Animation presets for this element: ``el.animate.fade_in(1).spin(2, begin=1)`` or ``el.animate("fade_in", 1)``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -494,9 +501,9 @@
         <span class="k">return</span> <span class="n">Motion</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">interact</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Interaction presets for this element: ``button.interact.button()``; add your own with</span>
-<span class="sd">        ``@svg.preset.interaction``.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">interact</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Interactions</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Interaction presets for this element: ``button.interact.button()`` or ``button.interact("button")``;</span>
+<span class="sd">        add your own with ``@svg.preset.interaction``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -507,8 +514,9 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; _ = svg.rect(0, 0, 10, 10).interact.highlight(color="crimson")</span>
+<span class="sd">        &gt;&gt;&gt; _ = svg.rect(0, 0, 10, 10).interact("highlight", color="crimson")</span>
 <span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.._interactions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interactions</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interactions</span>
 
         <span class="k">return</span> <span class="n">Interactions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -676,6 +684,13 @@
                 <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copied</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"svg"</span><span class="p">:</span>
+            <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_clone_source"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span>
+        <span class="n">shared</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_foreign_definitions"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">shared</span><span class="p">:</span>
+            <span class="n">placed</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">old</span><span class="p">):</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
+            <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_foreign_definitions"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">key</span><span class="p">:</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">placed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">copy</span><span class="p">),</span> <span class="n">copy</span><span class="p">))</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">copy</span><span class="p">)</span> <span class="ow">in</span> <span class="n">shared</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
         <span class="k">return</span> <span class="n">duplicate</span></div>
 
 
@@ -725,9 +740,11 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=734421b7"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

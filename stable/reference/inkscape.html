@@ -7,11 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Inkscape - svgwriter 2.12.0</title>
+        <title>Inkscape - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
     
     
 
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -275,6 +276,7 @@
 <li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -319,123 +321,16 @@
         <article role="main" id="furo-main-content">
           <section id="inkscape">
 <h1>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h1>
-<p>Layers, labels, editable stars and arcs, connectors, guides and export hints; see the
+<p>Layers, labels, connectors, guides and export hints; see the
 <a class="reference internal" href="../guides/inkscape.html"><span class="std std-doc">Inkscape guide</span></a> (layers are also in the <a class="reference internal" href="../guides/documents.html#layers"><span class="std std-ref">Documents guide</span></a>). <code class="docutils literal notranslate"><span class="pre">Document.layer</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.layers</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.guides</span></code>,
-<code class="docutils literal notranslate"><span class="pre">Document.guide</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.export_hints</span></code> are documented with <a class="reference internal" href="document.html"><span class="doc">Document</span></a>.</p>
-<p id="module-svgwriter.formats.inkscape">Inkscape documents: layers, labels, editable stars and arcs, connectors, guides and export hints.</p>
+<code class="docutils literal notranslate"><span class="pre">Document.guide</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.export_hints</span></code> are documented with <a class="reference internal" href="document.html"><span class="doc">Document</span></a>. Editable stars and arcs are
+<a class="reference internal" href="paths.html#parametric-stars-polygons-and-arcs"><span class="std std-ref">parametric shapes</span></a> in <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code>.</p>
+<p id="module-svgwriter.formats.inkscape">Inkscape documents: layers, labels, connectors, guides and export hints.</p>
 <p>Files saved by Inkscape read and write back with their <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and
-<code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data intact; this package gives that data a Python interface.
+<code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data intact; this package gives that data a Python interface. Editable stars and arcs
+are native: see <a class="reference internal" href="paths.html#svgwriter.library.paths.Star" title="svgwriter.library.paths.Star"><code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code></a> and <a class="reference internal" href="paths.html#svgwriter.library.paths.Arc" title="svgwriter.library.paths.Arc"><code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code></a>.
 <a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><code class="xref py py-class docutils literal notranslate"><span class="pre">Document</span></code></a> exposes the common parts directly
 (<code class="docutils literal notranslate"><span class="pre">doc.layer</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.layers</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.guides</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export_hints</span></code>).</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Arc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Arc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Arc" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_Shape</span></code></p>
-<p>The editable parameters of an Inkscape ellipse, arc or pie slice.</p>
-<p>A live view on a <code class="docutils literal notranslate"><span class="pre">&lt;path</span> <span class="pre">sodipodi:type=&quot;arc&quot;&gt;</span></code>; assigning a property writes the
-<code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> attribute and redraws <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>path</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><em>Path</em></a>) – A path carrying <code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;arc&quot;</span></code>.</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>path</cite> is not an Inkscape arc.</p>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.formats.inkscape.Star" title="svgwriter.formats.inkscape.Star"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Star</span></code></a></dt><dd><p>The same for stars and polygons.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Notes</p>
-<p>Angles are in degrees, clockwise from the x axis (Inkscape stores radians).</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">pie</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Arc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Arc</span><span class="p">(</span><span class="n">pie</span><span class="p">)</span><span class="o">.</span><span class="n">kind</span>
-<span class="go">'slice'</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-0-0-0.svg" />
-</figure>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.shape_type">
-<span class="sig-name descname"><span class="pre">shape_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'arc'</span></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.shape_type" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.create">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'slice'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Arc.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.create" title="Link to this definition">¶</a></dt>
-<dd><p>Build a new arc path with Inkscape’s parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre.</p></li>
-<li><p><strong>rx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii.</p></li>
-<li><p><strong>ry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii.</p></li>
-<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Angles in degrees; equal angles give a whole ellipse. Default to 0.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Angles in degrees; equal angles give a whole ellipse. Default to 0.</p></li>
-<li><p><strong>kind</strong> (<em>{&quot;slice&quot;</em><em>, </em><em>&quot;arc&quot;</em><em>, </em><em>&quot;chord&quot;}</em><em>, </em><em>optional</em>) – A pie slice, an open arc or a closed chord. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;slice&quot;</span></code>.</p></li>
-<li><p><strong>**kwargs</strong> – Presentation attributes for the path.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Path</em> – The arc, with <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> parameters and matching <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>kind</cite> is unknown.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Arc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
-<span class="go">BBox(x=1.0, y=3.0, width=8.0, height=4.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.redraw">
-<span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Arc.redraw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.redraw" title="Link to this definition">¶</a></dt>
-<dd><p>Recompute <code class="docutils literal notranslate"><span class="pre">d</span></code> from the parameters, as Inkscape does.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.rx">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.rx" title="Link to this definition">¶</a></dt>
-<dd><p>Horizontal radius (<code class="docutils literal notranslate"><span class="pre">sodipodi:rx</span></code>).</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.ry">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ry</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.ry" title="Link to this definition">¶</a></dt>
-<dd><p>Vertical radius (<code class="docutils literal notranslate"><span class="pre">sodipodi:ry</span></code>).</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.start">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.start" title="Link to this definition">¶</a></dt>
-<dd><p>Start angle in degrees (<code class="docutils literal notranslate"><span class="pre">sodipodi:start</span></code>).</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.end">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">end</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.end" title="Link to this definition">¶</a></dt>
-<dd><p>End angle in degrees (<code class="docutils literal notranslate"><span class="pre">sodipodi:end</span></code>); a whole turn when unset.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Arc.kind">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Arc.kind" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;slice&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;arc&quot;</span></code> (open) or <code class="docutils literal notranslate"><span class="pre">&quot;chord&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">sodipodi:arc-type</span></code>).</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.formats.inkscape.Connection">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/connectors.html#Connection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Connection" title="Link to this definition">¶</a></dt>
@@ -604,144 +499,6 @@ convert both, so guides line up with the drawing’s own coordinates.</p>
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Star"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Star" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_Shape</span></code></p>
-<p>The editable parameters of an Inkscape star or polygon.</p>
-<p>A live view on a <code class="docutils literal notranslate"><span class="pre">&lt;path</span> <span class="pre">sodipodi:type=&quot;star&quot;&gt;</span></code>: reading a property reads the
-<code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> attribute, and assigning one writes it and redraws <code class="docutils literal notranslate"><span class="pre">d</span></code> the way
-Inkscape does, so the file stays an editable star in Inkscape.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>path</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><em>Path</em></a>) – A path carrying <code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;star&quot;</span></code>.</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>path</cite> is not an Inkscape star.</p>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.formats.inkscape.Arc" title="svgwriter.formats.inkscape.Arc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Arc</span></code></a></dt><dd><p>The same for ellipses and arcs.</p>
-</dd>
-<dt><a class="reference internal" href="paths.html#svgwriter.library.paths.star" title="svgwriter.library.paths.star"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.paths.star</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">inkscape=True</span></code> builds one.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Notes</p>
-<p>Angles are in degrees, clockwise from the x axis (Inkscape stores radians).
-<code class="docutils literal notranslate"><span class="pre">inkscape:randomized</span></code> is kept but not applied to the redrawn outline;
-Inkscape applies it again when it opens the file.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="n">star</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">6</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">star</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sodipodi:sides"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-<span class="go">(6, 13)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-7-0-0.svg" />
-</figure>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.shape_type">
-<span class="sig-name descname"><span class="pre">shape_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'star'</span></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.shape_type" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.create">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">outer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-90.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatsided</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Star.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Star.create" title="Link to this definition">¶</a></dt>
-<dd><p>Build a new star path with Inkscape’s parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre.</p></li>
-<li><p><strong>outer</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii of the tips and of the notches.</p></li>
-<li><p><strong>inner</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii of the tips and of the notches.</p></li>
-<li><p><strong>sides</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of tips (corners for a polygon).</p></li>
-<li><p><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Direction of the first tip in degrees. Defaults to -90 (up).</p></li>
-<li><p><strong>flatsided</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – A regular polygon instead of a star. Defaults to False.</p></li>
-<li><p><strong>rounded</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Inkscape’s rounding factor; 0 keeps sharp corners. Defaults to 0.</p></li>
-<li><p><strong>**kwargs</strong> – Presentation attributes for the path.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Path</em> – The star, with <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> parameters and matching <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sodipodi:type"</span><span class="p">)</span>
-<span class="go">'star'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.redraw">
-<span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#Star.redraw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.Star.redraw" title="Link to this definition">¶</a></dt>
-<dd><p>Recompute <code class="docutils literal notranslate"><span class="pre">d</span></code> from the parameters, as Inkscape does.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">star</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="s2">"M0 0"</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="n">star</span><span class="p">)</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-<span class="go">7</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-9-0-0.svg" />
-</figure>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.outer">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.outer" title="Link to this definition">¶</a></dt>
-<dd><p>Radius of the tips (<code class="docutils literal notranslate"><span class="pre">sodipodi:r1</span></code>).</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.inner">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.inner" title="Link to this definition">¶</a></dt>
-<dd><p>Radius of the notches (<code class="docutils literal notranslate"><span class="pre">sodipodi:r2</span></code>).</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.sides">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sides</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.sides" title="Link to this definition">¶</a></dt>
-<dd><p>Number of tips or corners (<code class="docutils literal notranslate"><span class="pre">sodipodi:sides</span></code>); the notch angle follows.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.angle">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">angle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.angle" title="Link to this definition">¶</a></dt>
-<dd><p>Direction of the first tip in degrees (<code class="docutils literal notranslate"><span class="pre">sodipodi:arg1</span></code>); the notches turn with it.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.skew">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">skew</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.skew" title="Link to this definition">¶</a></dt>
-<dd><p>How far the notches turn away from halfway between tips, in degrees.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.flatsided">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flatsided</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.flatsided" title="Link to this definition">¶</a></dt>
-<dd><p>A regular polygon (<code class="docutils literal notranslate"><span class="pre">inkscape:flatsided</span></code>) instead of a star.</p>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.Star.rounded">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rounded</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.formats.inkscape.Star.rounded" title="Link to this definition">¶</a></dt>
-<dd><p>Inkscape’s rounding factor (<code class="docutils literal notranslate"><span class="pre">inkscape:rounded</span></code>); 0 is sharp.</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.formats.inkscape.by_label">
 <span class="sig-name descname"><span class="pre">by_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/layers.html#by_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.by_label" title="Link to this definition">¶</a></dt>
@@ -768,7 +525,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-5-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -805,7 +562,7 @@ turns the path back into a plain path.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-6-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -832,7 +589,7 @@ turns the path back into a plain path.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-7-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -877,7 +634,7 @@ turns the path back into a plain path.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-9-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -922,7 +679,7 @@ label, the first one is kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -949,7 +706,7 @@ label, the first one is kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-12-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1004,7 +761,7 @@ label, the first one is kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1029,30 +786,8 @@ label, the first one is kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-inkscape-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-inkscape-15-0-0.svg" />
 </figure>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.shape">
-<span class="sig-name descname"><span class="pre">shape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.formats.inkscape.Star" title="svgwriter.formats.inkscape.shapes.Star"><span class="pre">Star</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.formats.inkscape.Arc" title="svgwriter.formats.inkscape.shapes.Arc"><span class="pre">Arc</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/shapes.html#shape"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.shape" title="Link to this definition">¶</a></dt>
-<dd><p>The editable Inkscape star or arc behind <em>element</em>, or None for any other element.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – Any element, typically one read from an Inkscape file.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Star, Arc or None</em> – A live view of the parameters.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span><span class="o">.</span><span class="vm">__name__</span>
-<span class="go">'Star'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="go">True</span>
-</pre></div>
-</div>
 </dd></dl>
 
 </section>
@@ -1113,17 +848,6 @@ label, the first one is kept.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Inkscape</a><ul>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc"><code class="docutils literal notranslate"><span class="pre">Arc</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.shape_type"><code class="docutils literal notranslate"><span class="pre">Arc.shape_type</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.create"><code class="docutils literal notranslate"><span class="pre">Arc.create()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.redraw"><code class="docutils literal notranslate"><span class="pre">Arc.redraw()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.rx"><code class="docutils literal notranslate"><span class="pre">Arc.rx</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.ry"><code class="docutils literal notranslate"><span class="pre">Arc.ry</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.start"><code class="docutils literal notranslate"><span class="pre">Arc.start</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.end"><code class="docutils literal notranslate"><span class="pre">Arc.end</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Arc.kind"><code class="docutils literal notranslate"><span class="pre">Arc.kind</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.Connection"><code class="docutils literal notranslate"><span class="pre">Connection</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.Connection.start"><code class="docutils literal notranslate"><span class="pre">Connection.start</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.Connection.end"><code class="docutils literal notranslate"><span class="pre">Connection.end</span></code></a></li>
@@ -1146,19 +870,6 @@ label, the first one is kept.</p>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.Guide.vertical"><code class="docutils literal notranslate"><span class="pre">Guide.vertical()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star"><code class="docutils literal notranslate"><span class="pre">Star</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.shape_type"><code class="docutils literal notranslate"><span class="pre">Star.shape_type</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.create"><code class="docutils literal notranslate"><span class="pre">Star.create()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.redraw"><code class="docutils literal notranslate"><span class="pre">Star.redraw()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.outer"><code class="docutils literal notranslate"><span class="pre">Star.outer</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.inner"><code class="docutils literal notranslate"><span class="pre">Star.inner</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.sides"><code class="docutils literal notranslate"><span class="pre">Star.sides</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.angle"><code class="docutils literal notranslate"><span class="pre">Star.angle</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.skew"><code class="docutils literal notranslate"><span class="pre">Star.skew</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.flatsided"><code class="docutils literal notranslate"><span class="pre">Star.flatsided</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.Star.rounded"><code class="docutils literal notranslate"><span class="pre">Star.rounded</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.by_label"><code class="docutils literal notranslate"><span class="pre">by_label()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.connection"><code class="docutils literal notranslate"><span class="pre">connection()</span></code></a></li>
@@ -1170,7 +881,6 @@ label, the first one is kept.</p>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.new_layer"><code class="docutils literal notranslate"><span class="pre">new_layer()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.set_export_hints"><code class="docutils literal notranslate"><span class="pre">set_export_hints()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.inkscape.set_guides"><code class="docutils literal notranslate"><span class="pre">set_guides()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.shape"><code class="docutils literal notranslate"><span class="pre">shape()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1182,9 +892,11 @@ label, the first one is kept.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../_static/documentation_options.js?v=734421b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

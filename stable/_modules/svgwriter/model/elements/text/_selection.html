@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.text._selection - svgwriter 2.12.0</title>
+        <title>svgwriter.model.elements.text._selection - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -319,8 +321,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._character</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterRange</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...color.paint</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaintValue</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectionEffects</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CharacterSelection"</span><span class="p">,</span> <span class="s2">"runs_of"</span><span class="p">]</span>
@@ -402,14 +405,27 @@
         <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">:</span>
             <span class="nb">setattr</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-<div class="viewcode-block" id="CharacterSelection.effect">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.effect">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CharacterSelection</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Apply an effect from ``svg.effects`` to every run and return the selection."""</span>
-        <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">:</span>
-            <span class="n">run</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionEffects</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Effects on every run: ``sel.effect.neon()`` or ``sel.effect("neon")``; each returns the selection.</span>
 
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        SelectionEffects</span>
+<span class="sd">            The effects, bound to these runs.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
+<span class="sd">        &gt;&gt;&gt; line = doc.text("Hello world", x=0, y=30)</span>
+<span class="sd">        &gt;&gt;&gt; picked = line[[0, 6]]</span>
+<span class="sd">        &gt;&gt;&gt; picked.effect.neon(animate=False) is picked.effect("ice", animate=False) is picked</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectionEffects</span>
+
+        <span class="k">return</span> <span class="n">SelectionEffects</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"CharacterSelection(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="si">!r}</span><span class="s2">, runs=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span></div>
@@ -446,9 +462,11 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=734421b7"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

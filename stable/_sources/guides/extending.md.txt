@@ -19,7 +19,9 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.preset.shape` | functions returning an element (`svgwriter shapes`) | `svgwriter.shape` |
 | `svg.preset.size` | page sizes for `Document(size=...)` | `svgwriter.size` |
 | `svg.preset.pattern`, `filter`, `gradient`, `marker` | functions returning that definition, joining `svg.patterns` and the others | `svgwriter.pattern`, ... |
-| `svg.preset.effect` | `f(element, *, option=default)` styling any element (`el.effect(name)`) | `svgwriter.effect` |
+| `svg.preset.effect` | `f(element, *, option=default)` styling any element (`el.effect.<name>()`, `el.effect(name)`) | `svgwriter.effect` |
+| `svg.preset.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
+| `svg.preset.font` | font families from files, folders or bytes (`svg.preset.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
 | `svg.themes` | `svg.Theme` instances | `svgwriter.theme` |
 | `svg.formats` | `svg.Format` subclasses (one instance each) | `svgwriter.format` |
 | `svg.renderers` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter.renderer` |
@@ -27,6 +29,8 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svgwriter` command line | click commands | `svgwriter.command` |
 
 `svg.preset.KINDS` maps each preset kind to its registry.
+
+Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
 
 ## Presets
 
@@ -71,8 +75,20 @@ doc.add(svg.preset.shape.get("badge")(30, 30, 25, fill=svg.patterns.bricks())).e
 doc[0].animate.bob(height=2)
 print(svg.preset.effect.list())
 
-for kind, name in [("animation", "bob"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
-                   ("pattern", "bricks"), ("effect", "ember")]:
+
+@svg.preset.interpolator(attribute="opacity")
+def stepped_opacity(a: float, b: float, t: float) -> float:
+    return round(a + (b - a) * t, 1)
+
+
+faint, solid = svg.circle(10, 10, 5, opacity=0.1), svg.circle(10, 10, 5, opacity=0.9)
+print(svg.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepped_opacity
+
+[brand] = svg.preset.font(svg.Typeface("serif").faces[0].data, name="Brand Serif")
+doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
+
+for kind, name in [("font", "Brand Serif"), ("animation", "bob"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
+                   ("pattern", "bricks"), ("effect", "ember"), ("interpolator", "stepped_opacity")]:
     svg.preset.KINDS[kind].unregister(name)            # tests and notebooks can clean up
 ```
 

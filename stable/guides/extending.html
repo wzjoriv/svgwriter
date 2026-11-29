@@ -7,11 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Extending svgwriter - svgwriter 2.12.0</title>
+        <title>Extending svgwriter - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
     
     
 
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -275,6 +276,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -375,8 +377,16 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.pattern</span></code>, …</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.effect</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element (<code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element (<code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.effect</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.interpolator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code>, used by <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, tweens and morphs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.preset.font</span></code></p></td>
+<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.preset.font(path,</span> <span class="pre">name=None)</span></code>), used by measuring, outlines and PNG, PDF and EPS text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> (a path, paths, or a function returning them)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> instances</p></td>
@@ -402,6 +412,7 @@
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.preset.KINDS</span></code> maps each preset kind to its registry.</p>
+<p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -444,13 +455,28 @@
 <span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">bob</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 
-<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"bob"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
-                   <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">)]:</span>
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">stepped_opacity</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">faint</span><span class="p">,</span> <span class="n">solid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.1</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">faint</span><span class="p">,</span> <span class="n">solid</span><span class="p">,</span> <span class="mf">0.33</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span>   <span class="c1"># blended with stepped_opacity</span>
+
+<span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>       <span class="c1"># measured, outlined and rendered with the file</span>
+
+<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"bob"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
+                   <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"stepped_opacity"</span><span class="p">)]:</span>
     <span class="n">svg</span><span class="o">.</span><span class="n">preset</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>            <span class="c1"># tests and notebooks can clean up</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-extending-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-extending-0-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-extending-0-2.svg" />
+</figcaption>
 </figure>
 </section>
 <section id="themes">
@@ -626,9 +652,11 @@ svgwriter keeps working.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../_static/documentation_options.js?v=734421b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

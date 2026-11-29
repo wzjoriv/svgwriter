@@ -7,11 +7,12 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Working with Inkscape files - svgwriter 2.12.0</title>
+        <title>Working with Inkscape files - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=199654a5" />
     
     
 
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -275,6 +276,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -391,30 +393,22 @@ up; svgwriter converts both ways.</p>
 </section>
 <section id="stars-polygons-and-arcs">
 <h2>Stars, polygons and arcs<a class="headerlink" href="#stars-polygons-and-arcs" title="Link to this heading">¶</a></h2>
-<p>Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside.
-<code class="docutils literal notranslate"><span class="pre">svg.inkscape.Star</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.inkscape.Arc</span></code> are live views on those parameters: assigning one redraws the
-path the way Inkscape does, and the parameters stay editable with Inkscape’s tools.
-<code class="docutils literal notranslate"><span class="pre">svg.inkscape.shape(element)</span></code> returns the right view, or None for any other element. Angles are in
-degrees.</p>
+<p>Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside
+(<code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;star&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;arc&quot;</span></code>). These are svgwriter’s own
+<a class="reference internal" href="../reference/paths.html#parametric-stars-polygons-and-arcs"><span class="std std-ref">parametric shapes</span></a>: read from a file, they give
+<code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.paths.Arc</span></code> views, and the parameters are saved back so they stay editable with
+Inkscape’s tools.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">logo</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">inkscape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">))</span>
-<span class="n">hexagon</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">inkscape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">))</span>
-
-<span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">logo</span><span class="p">)</span>
-<span class="n">star</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">7</span>                          <span class="c1"># 7 tips, redrawn</span>
-<span class="n">star</span><span class="o">.</span><span class="n">rounded</span> <span class="o">=</span> <span class="mf">0.2</span>                      <span class="c1"># Inkscape's rounding</span>
-<span class="n">pie</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Arc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">270</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">Arc</span><span class="p">(</span><span class="n">pie</span><span class="p">)</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="s2">"chord"</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">sides</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">angle</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">hexagon</span><span class="p">)</span><span class="o">.</span><span class="n">flatsided</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">parametric</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">])</span>
+<span class="n">star</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-inkscape-3-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">svg.paths.star(...,</span> <span class="pre">inkscape=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.paths.regular_polygon(...,</span> <span class="pre">inkscape=True)</span></code> build these
-paths; <code class="docutils literal notranslate"><span class="pre">corner_radius</span></code> does not combine with them (use <code class="docutils literal notranslate"><span class="pre">rounded</span></code> instead).</p>
 </section>
 <section id="connectors">
 <h2>Connectors<a class="headerlink" href="#connectors" title="Link to this heading">¶</a></h2>
@@ -585,9 +579,11 @@ with svgwriter: either set Inkscape’s <code class="docutils literal notranslat
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../_static/documentation_options.js?v=734421b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+  <defs>
+    <filter id="s2d4c99-filter1" x="0%" y="0%" width="100%" height="100%">
+      <feImage id="s2d4c99-feImage1" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage1-out"/>
+      <feBlend in="feImage1-out" in2="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="s2d4c99-filter2" x="0%" y="0%" width="100%" height="100%">
+      <feImage id="s2d4c99-feImage2" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage2-out"/>
+      <feBlend in="feImage2-out" in2="SourceGraphic" mode="multiply"/>
+    </filter>
+    <filter id="s2d4c99-filter3" x="0%" y="0%" width="100%" height="100%">
+      <feImage id="s2d4c99-feImage3" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage3-out"/>
+      <feBlend in="feImage3-out" in2="SourceGraphic" mode="color-dodge"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="240" height="60" fill="#f1f5f9"/>
+  <rect x="10" y="10" width="60" height="40" fill="#2563eb" filter="url(#s2d4c99-filter1)"/>
+  <rect x="90" y="10" width="60" height="40" fill="#2563eb" filter="url(#s2d4c99-filter2)"/>
+  <rect x="170" y="10" width="60" height="40" fill="#2563eb" filter="url(#s2d4c99-filter3)"/>
+</svg>

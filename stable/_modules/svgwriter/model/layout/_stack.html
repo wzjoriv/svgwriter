@@ -6,11 +6,12 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._stack - svgwriter 2.12.0</title>
+        <title>svgwriter.model.layout._stack - svgwriter 2.15.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=bdbc586f" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=199654a5" />
     
     
 
@@ -168,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.12.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.15.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.12.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.15.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.12.0</span>
+  <span class="sidebar-versions-label">2.15.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -274,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -313,7 +315,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">Element</span>
@@ -333,8 +335,11 @@
     <span class="n">STRETCH</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">resolve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">resolve</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">extent</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HStack"</span><span class="p">,</span> <span class="s2">"Spacer"</span><span class="p">,</span> <span class="s2">"Stack"</span><span class="p">,</span> <span class="s2">"VStack"</span><span class="p">,</span> <span class="s2">"check_choice"</span><span class="p">]</span>
 
@@ -395,7 +400,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.HStack(a, svg.Spacer(), b, width=100)</span>
-<span class="sd">    &gt;&gt;&gt; b.bounds().x</span>
+<span class="sd">    &gt;&gt;&gt; b.bbox.x</span>
 <span class="sd">    90.0</span>
 <span class="sd">    """</span>
 
@@ -468,7 +473,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 4), gap=5, align="center")</span>
-<span class="sd">    &gt;&gt;&gt; row[1].bounds()</span>
+<span class="sd">    &gt;&gt;&gt; row[1].bbox</span>
 <span class="sd">    BBox(x=15.0, y=3.0, width=10.0, height=4.0)</span>
 <span class="sd">    """</span>
 
@@ -497,7 +502,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4))</span>
 <span class="sd">        &gt;&gt;&gt; column.gap = 6</span>
-<span class="sd">        &gt;&gt;&gt; column.bounds().height</span>
+<span class="sd">        &gt;&gt;&gt; column.bbox.height</span>
 <span class="sd">        14.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gap</span>
@@ -516,7 +521,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 20, 4), svg.rect(0, 0, 10, 4))</span>
 <span class="sd">        &gt;&gt;&gt; column.align_items = "end"</span>
-<span class="sd">        &gt;&gt;&gt; column[1].bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; column[1].bbox.x</span>
 <span class="sd">        10.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span>
@@ -534,7 +539,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 4), width=30)</span>
 <span class="sd">        &gt;&gt;&gt; row.justify_content = "center"</span>
-<span class="sd">        &gt;&gt;&gt; row[0].bounds().x</span>
+<span class="sd">        &gt;&gt;&gt; row[0].bbox.x</span>
 <span class="sd">        10.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span>
@@ -594,7 +599,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=4, padding=2)</span>
-<span class="sd">    &gt;&gt;&gt; row.bounds(), row[1].bounds().x</span>
+<span class="sd">    &gt;&gt;&gt; row.bbox, row[1].bbox.x</span>
 <span class="sd">    (BBox(x=0.0, y=0.0, width=28.0, height=14.0), 16.0)</span>
 <span class="sd">    """</span>
 
@@ -612,7 +617,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),</span>
 <span class="sd">    ...                   gap=6, padding=10, align="stretch", background="surface")</span>
-<span class="sd">    &gt;&gt;&gt; card.bounds().width, card[2].bounds().width</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox.width, card[2].bbox.width</span>
 <span class="sd">    (100.0, 80.0)</span>
 <span class="sd">    """</span>
 
@@ -650,9 +655,11 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=965a162a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=734421b7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     </body>
 </html>
