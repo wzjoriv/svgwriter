@@ -71,6 +71,18 @@ def _linear_transfer(primitive: Element) -> list[float] | None:
     return matrix
 
 
+def _table_transfer(primitive: Element) -> Any:
+    """``feComponentTransfer`` with table, discrete or gamma functions as a 256-entry lookup per channel."""
+    from ...model.elements.filters.transfer import FeFunc
+
+    tables: dict[str, list[int] | None] = dict.fromkeys(("feFuncA", "feFuncR", "feFuncG", "feFuncB"))
+    for func in primitive:
+        if isinstance(func, FeFunc) and func.tag in tables:
+            tables[func.tag] = [round(min(max(func.evaluate(i / CHANNEL_MAX), 0.0), 1.0) * CHANNEL_MAX)
+                                for i in range(int(CHANNEL_MAX) + 1)]
+    return skia.TableColorFilter.MakeARGB(*tables.values())
+
+
 def _flood(primitive: Element) -> Any:
     from ...model.color.color import as_color
 
@@ -130,8 +142,12 @@ def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[f
     if tag == "feOffset":
         return skia.ImageFilters.Offset(float(primitive.get("dx", 0)) * scale[0], float(primitive.get("dy", 0)) * scale[1],
                                         first)
-    if tag in ("feColorMatrix", "feComponentTransfer"):
-        matrix = _color_matrix(primitive) if tag == "feColorMatrix" else _linear_transfer(primitive)
+    if tag == "feComponentTransfer":
+        matrix = _linear_transfer(primitive)
+        made = skia.ColorFilters.Matrix(matrix) if matrix else _table_transfer(primitive)
+        return skia.ImageFilters.ColorFilter(made, first)
+    if tag == "feColorMatrix":
+        matrix = _color_matrix(primitive)
         return skia.ImageFilters.ColorFilter(skia.ColorFilters.Matrix(matrix), first) if matrix else first
     if tag == "feFlood":
         return _flood(primitive)
