@@ -404,7 +404,7 @@ class Frame(Group):
             self._referred = value
             done = _DONE.get()
             if done is not None:
-                done.discard(id(self))
+                done.pop(id(self), None)
 
     @property
     def measure(self) -> LayoutMeasure:
