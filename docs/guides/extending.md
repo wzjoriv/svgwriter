@@ -27,7 +27,7 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer (`el.interact.<name>()`) | `svgwriter.interaction` |
 | `svg.registry.path_effect` | `f(data, *, option=default) -> PathData` (`el.path_effect(name)`); `fills=True` for outlines to fill | `svgwriter.path_effect` |
 | `svg.registry.event` | events starting animations (`el.animate.on(name)`): `svg.registry.event(name, svg="mousedown")` with the SVG 1.1 event it starts on | `svgwriter.event` (an `svg.registry.Event`) |
-| `svg.registry.converter` | `svg.Converter` subclasses: Python objects out (`doc.to(name)`) and in (`doc.add(obj)`, `svg.Document.from_object(obj)`) | `svgwriter.converter` |
+| `svg.registry.converter` | `svg.Converter` subclasses: Python objects out (`doc.to(name)`), in (`doc.add(obj)`, `svg.Document.from_object(obj)`) and live targets drawn on (`doc.draw_on(target)`) | `svgwriter.converter` |
 | `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` or `attribute=`, used by `svg.interpolate`, tweens and morphs | `svgwriter.interpolator` |
 | `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`), used by measuring, outlines and PNG, PDF and EPS text | `svgwriter.font` (a path, paths, or a function returning them) |
 | `svg.registry.theme` | `svg.Theme` instances, joining `svg.themes` | `svgwriter.theme` |
@@ -184,6 +184,30 @@ class SwatchConverter(svg.Converter):
 
 doc.add(Swatch("gold"))
 svg.registry.converter.unregister("swatch")
+```
+
+Override `draws_on` with `draw_on` to add a target to `doc.draw_on(target, **options)`; the first converter
+whose `draws_on` accepts the target draws on it, and its options are yours to choose:
+
+```python
+class Plotter:
+    def __init__(self):
+        self.pages = []
+
+
+@svg.registry.converter(name="plotter")
+class PlotterConverter(svg.Converter):
+    def draws_on(self, target):
+        return isinstance(target, Plotter)
+
+    def draw_on(self, document, target, *, pen=1):
+        target.pages.append((document.to_string(), pen))
+        return len(target.pages)
+
+
+plotter = Plotter()
+doc.draw_on(plotter, pen=2)
+svg.registry.converter.unregister("plotter")
 ```
 
 ## Events

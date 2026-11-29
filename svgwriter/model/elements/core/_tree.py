@@ -5,7 +5,7 @@ Child editing for ``Element``: append, insert, remove and text content.
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
@@ -67,7 +67,8 @@ def _point_at_copy(element: Element, target: Element, root: Element) -> None:
     copy = share_definition(target, root)
     for name, value in list(element.attributes.items()):
         if isinstance(value, Mapping):
-            element.attributes[name] = type(value)({key: _swap(item, target, copy) for key, item in value.items()})
+            rebuild = cast("Callable[[dict[Any, Any]], Any]", type(value))
+            element.attributes[name] = rebuild({key: _swap(item, target, copy) for key, item in value.items()})
         else:
             element.attributes[name] = _swap(value, target, copy)
 
@@ -223,7 +224,7 @@ def check_same_document(element: Element, destination: Element) -> None:
 
 def _swap(value: Any, target: Element, copy: Element) -> Any:
     """*value* pointing at *copy* instead of *target*; other values unchanged."""
-    if getattr(value, "element", None) is target and dataclasses.is_dataclass(value):
+    if getattr(value, "element", None) is target and dataclasses.is_dataclass(value) and not isinstance(value, type):
         return dataclasses.replace(value, element=copy)
     return value
 

@@ -17,6 +17,66 @@ print(p.d)
 Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to`, `smooth_curve_to`,
 `quad_to`, `smooth_quad_to`, `arc_to(rx, ry, x, y, rotation=0, large=False, clockwise=True)`, `close`.
 Each takes `relative=True` for the lowercase command. Path data text works too: `svg.path("M0 0 H10")`.
+`svg.path()` is the one way to build path data step by step; `doc.path(...)` does the same inside a document.
+
+## Several shapes in one path
+
+Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,
+`ellipse`, `rect` (with `rx`/`ry`), `line`, `polygon`, `polyline` and every shape of `svg.paths` (`star`,
+`regular_polygon`, `gear`, `arrow`, `heart`, `callout`, `cross`, `grid`, `spiral`, `wave`). Shapes you register
+with `@svg.registry.shape` (plugins included) become path methods too, under their registered name.
+
+```python
+badges = svg.path(fill="gold", stroke="black").star(0, 0, 10).circle(30, 0, 6).heart(60, 0, 20)
+print(len(badges.d.subpaths()))   # 3 subpaths, one <path>
+
+@svg.registry.shape
+def diamond(cx: float, cy: float, r: float, **kwargs) -> svg.Polygon:
+    return svg.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], **kwargs)
+
+print(svg.path().diamond(0, 0, 5).d)
+svg.registry.shape.unregister("diamond")
+```
+
+A path has one style, so shape methods take geometry only: `svg.path().star(0, 0, 10, fill="red")` raises
+a `TypeError`; style the path instead (`svg.path(fill="red").star(0, 0, 10)`). The typed methods win over a
+registered shape of the same name, so the registered `polygon` (a regular polygon) is reached as
+`regular_polygon`, and `polygon(points)` takes vertices. The themed presets `dot`, `outline` and
+`dashed_line` are styling over `circle`, `rect` and `line`, so the path uses those.
+
+## Broadcasting
+
+Every `svg.paths` function, and every shape method of a path, takes arrays for its numeric arguments
+and broadcasts them with numpy rules: the result is one `<path>` with a subpath per item. With scalars
+only, a function returns what it always has (a `Polygon` from `star`, a `Circle` from `dot`, ...).
+
+```python
+import numpy as np
+
+row = svg.paths.star(np.arange(5) * 30, 0, 10, points=[4, 5, 6, 7, 8], fill="gold")
+print(row.tag, len(row.d.subpaths()))         # path 5
+dots = svg.path(fill="teal").circle(np.linspace(0, 100, 11), 0, 2)
+grid = svg.path().rect(np.arange(3)[:, None] * 12, np.arange(3) * 12, 10, 10)   # 3 x 3 squares
+print(len(grid.d.subpaths()))                 # 9
+```
+
+Shapes registered with `@svg.registry.shape` broadcast the same way: parameters annotated `float`, `int` or
+`svg.types.NumbersLike`, or not annotated, take arrays. Point arguments such as `callout(tail=...)` do not.
+
+## Joining shapes with `+`
+
+`a + b` with two shapes (`Rect`, `Circle`, `Ellipse`, `Line`, `Polyline`, `Polygon`, `Path`) joins their
+outlines into one `<path>`, no `to_path()` needed. The result keeps the left operand's attributes and each
+shape is placed as drawn (transforms are baked in). The subpaths are kept as they are, not merged: use
+`|` for a boolean union. `shape + (dx, dy)` still moves a shape, and `shape + text` or `shape + group`
+still groups; `a += b` puts the joined path where `a` was in its parent.
+
+```python
+icon = svg.rect(0, 0, 20, 20, fill="navy") + svg.circle(10, 10, 6) + svg.paths.star(30, 10, 8)
+print(icon.tag, len(icon.d.subpaths()))      # path 3
+moved = svg.circle(0, 0, 5) + (10, 0)        # still a moved circle
+print(moved.tag)
+```
 
 ## Ready-made shapes
 
@@ -50,11 +110,12 @@ numpy broadcasting edits the whole path at once:
 ```python
 import numpy as np
 
-wave = svg.path().move_to(0, 0)
+wave = svg.path(fill="none", stroke="black").move_to(0, 0)
 for x in range(10, 101, 10):
     wave.line_to(x, 0)
 wave.nodes = wave.nodes + np.column_stack([np.zeros(11), 5 * np.sin(np.arange(11))])
-poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), np.random.rand(50) * 10]))
+rng = np.random.default_rng(0)
+poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), rng.random(50) * 10]), fill="none", stroke="black")
 print(poly.points.shape)        # (50, 2), read-only
 ```
 

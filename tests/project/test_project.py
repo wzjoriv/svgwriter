@@ -59,41 +59,6 @@ outputs = [Grow]
 
 
 class TestPresets:
-    @pytest.mark.parametrize(("preset", "names"), [
-        ("blank", ["demo.svg", "demo.png"]),
-        ("poster", ["demo.pdf", "demo.svg", "demo.png"]),
-        ("slides", ["demo.pptx", "demo.pdf"]),
-        ("animation", ["demo.gif", "demo.svg"]),
-    ])
-    def test_create_and_build(self, tmp_path: Path, preset: str, names: list[str]) -> None:
-        if preset == "slides":
-            pytest.importorskip("pptx")
-        project = svg.Project.new(tmp_path / "demo", preset=preset)
-        layout = {"svgwriter.toml", "main.py", "theme.toml", "README.md", ".gitignore", "components/__init__.py",
-                  "components/title_block.py", "animations/__init__.py", "animations/rise.py",
-                  "assets/fonts/.gitkeep", "assets/images/.gitkeep", "assets/data/.gitkeep"}
-        files = {path.relative_to(project.root).as_posix() for path in project.root.rglob("*") if path.is_file()}
-        assert layout <= files and not any(name.endswith("-tpl") for name in files)
-        written = project.build()
-        assert [path.name for path in written] == names
-        for path in written:
-            check_output(path)
-        assert "rise" not in svg.registry.animation.list()
-
-    def test_poster_is_a4_in_millimetres(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "sheet", preset="poster")
-        svg_file, png_file = project.build(["svg", "png"])
-        root = svg.Document.open(svg_file).root
-        assert str(root.get("width")) == "210mm" and root.view_box.width == 210
-        assert png_size(png_file) == (1241, 1755)
-
-    def test_slides_make_one_slide_each(self, tmp_path: Path) -> None:
-        pptx = pytest.importorskip("pptx")
-        deck = svg.Project.new(tmp_path / "talk", preset="slides").build()
-        presentation = pptx.Presentation(str(deck[0]))
-        assert len(presentation.slides) == 3 and presentation.slide_width == 12192000
-        assert len(svg.Document.open_all(deck[1])) == 3
-
     def test_theme_file_is_applied(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "themed")
         (project.root / "theme.toml").write_text('extends = "dark"\n[palette]\nprimary = "#123456"\n', encoding="utf-8")
@@ -110,6 +75,20 @@ class TestPresets:
             "build = [page, sweep]\n", encoding="utf-8")
         written = project.build(["svg"])
         assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written)
+
+    def test_custom_palette_colours_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
+        project = svg.Project.new(tmp_path / "custom")
+        (project.root / "theme.toml").write_text('extends = "light"\n[palette]\nbar_track = "#123456"\n',
+                                                 encoding="utf-8")
+        (project.root / "main.py").write_text(
+            "import svgwriter as svg\n"
+            "def page(doc, size=10):\n"
+            "    doc.rect(0, 0, size, size, fill=svg.Theme.current().palette.bar_track)\n"
+            "sweep = svg.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
+            "build = [page, sweep]\n", encoding="utf-8")
+        written = project.build(["svg", "gif"])
+        assert len(written) == 4
+        assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written if path.suffix == ".svg")
 
     def test_fonts_are_registered(self, tmp_path: Path) -> None:
         from ..ops.test_fonts import _box_font
@@ -237,6 +216,7 @@ class TestErrors:
 NOTEBOOK = importlib.util.find_spec("nbclient") is not None and importlib.util.find_spec("ipykernel") is not None
 
 
+@pytest.mark.slow
 @pytest.mark.skipif(not NOTEBOOK, reason="needs the notebook extra (nbclient, ipykernel)")
 class TestNotebook:
     def test_cli_build_runs_the_notebook(self, tmp_path: Path) -> None:

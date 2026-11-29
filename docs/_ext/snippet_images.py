@@ -8,6 +8,7 @@ starts, and each documented object's examples (``>>>`` blocks) when its page is 
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -19,6 +20,9 @@ from sphinx import addnodes
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = "_snippets"
 ALT = "What the code above draws"
+MIN_SIDE = 160
+MAX_ZOOM = 6
+_SIZE = re.compile(r'<svg\s[^>]*?\bwidth="([\d.]+)(?:px)?"[^>]*?\bheight="([\d.]+)(?:px)?"')
 _TOOL: list[ModuleType] = []
 
 
@@ -38,17 +42,34 @@ def _render(app: Any) -> None:
     app.env.snippet_images = _tool().write_images(Path(app.srcdir) / FOLDER)
 
 
+def _display_width(svg: str) -> int | None:
+    """A width that shows a small drawing at least ``MIN_SIDE`` px on its longer side (vector, so it stays sharp)."""
+    match = _SIZE.search(svg)
+    if not match:
+        return None
+    width, height = float(match[1]), float(match[2])
+    longest = max(width, height)
+    if longest <= 0 or longest >= MIN_SIDE:
+        return None
+    return round(width * min(MIN_SIDE / longest, MAX_ZOOM))
+
+
 def _figure(app: Any, names: list[str]) -> Any:
     """The pictures as ``<img>``; those that react to the pointer inline, as images do not get pointer events."""
     tool = _tool()
     figure = nodes.figure(classes=["snippet-result"])
     for name in names:
         svg = (Path(app.srcdir) / FOLDER / name).read_text(encoding="utf-8")
+        width = _display_width(svg)
         if tool.is_interactive(svg):
-            html = f'<div class="snippet-inline">{tool.inline_markup(svg, ALT)}</div>'
+            markup = tool.inline_markup(svg, ALT)
+            if width:
+                markup = markup.replace("<svg", f'<svg style="width: {width}px; height: auto"', 1)
+            html = f'<div class="snippet-inline">{markup}</div>'
             figure += nodes.raw("", html, format="html")
         else:
-            figure += nodes.image(uri=f"/{FOLDER}/{name}", alt=ALT)
+            options = {"width": f"{width}px"} if width else {}
+            figure += nodes.image(uri=f"/{FOLDER}/{name}", alt=ALT, **options)
     return figure
 
 

@@ -12,7 +12,7 @@ import svgwriter as svg
 # `element.animate` adds ready-made animations that play in any browser. `draw` traces a ring like a pen.
 
 # %%
-WIDTH, HEIGHT = 300, 200
+WIDTH, HEIGHT = 300, 184
 NAVY, GOLD, CORAL, TEAL = "#14213d", "#fca311", "#ff6b6b", "#2ec4b6"
 
 doc = svg.Document(WIDTH, HEIGHT)
@@ -68,7 +68,7 @@ blocks = svg.Document(200, 200)
 blade = blocks.add(svg.Rect(95, 20, 10, 80, rx=5, fill="steelblue"))
 blade.append(svg.AnimateTransform.spin(100, 100, dur=SPEED))
 
-track = blocks.define(svg.Path(svg.PathBuilder().circle(100, 100, 70)))
+track = blocks.define(svg.path().circle(100, 100, 70))
 dot = blocks.add(svg.Circle(0, 0, 8, fill="tomato"))
 dot.append(svg.AnimateMotion(svg.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
 dot.append(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))

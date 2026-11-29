@@ -56,7 +56,8 @@ def specificity(selector: str) -> tuple[int, int, int]:
 
 def split_selector(selector: str) -> list[str]:
     """Compound selectors and the combinators (``>``, ``+``, ``~``) between them; attribute brackets stay whole."""
-    spaced, depth = [], 0
+    spaced: list[str] = []
+    depth = 0
     for char in selector:
         depth += (char == "[") - (char == "]")
         spaced.append(f" {char} " if depth == 0 and char in COMBINATORS else char)

@@ -23,9 +23,8 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
-    from ....types import PaintLike
+    from ....types import ColorLike, PaintLike
     from ...attributes.viewbox import PreserveAspectRatio
-    from ...color.color import Color
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
     from ..text import TextDecoration
@@ -123,7 +122,7 @@ class Marker(
         direction: str | None = None,
         dominant_baseline: str | None = None,
         enable_background: str | None = None,
-        flood_color: Color | str | None = None,
+        flood_color: ColorLike | None = None,
         flood_opacity: Opacity | None = None,
         font: Typeface | str | None = None,
         font_size_adjust: float | str | None = None,
@@ -135,7 +134,7 @@ class Marker(
         image_rendering: str | None = None,
         kerning: LengthLike | str | None = None,
         letter_spacing: LengthLike | str | None = None,
-        lighting_color: Color | str | None = None,
+        lighting_color: ColorLike | None = None,
         marker: str | Element | None = None,
         marker_end: str | Element | None = None,
         marker_mid: str | Element | None = None,
@@ -143,7 +142,7 @@ class Marker(
         overflow: str | None = None,
         pointer_events: str | None = None,
         shape_rendering: str | None = None,
-        stop_color: Color | str | None = None,
+        stop_color: ColorLike | None = None,
         stop_opacity: Opacity | None = None,
         text_decoration: TextDecoration | str | None = None,
         text_rendering: str | None = None,
@@ -155,7 +154,7 @@ class Marker(
         external_resources_required: bool | None = None,
         xml_base: str | None = None,
         xml_lang: str | None = None,
-        xml_space: XmlSpace | None = None,
+        xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
         attrs: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,

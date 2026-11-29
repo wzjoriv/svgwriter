@@ -11,21 +11,20 @@ Every demo also has a Jupyter notebook beside its `main.py`, named after the dem
 shows the code cell by cell with pictures, a panel for the demo's controls when run, and stills for other
 values. `python scripts/dev.py svgwriter demo-notebooks build` writes them.
 
-## Playing card
+## Animal card
 
-```{svg-figure} playing-card
-:alt: An adjustable playing card
+```{svg-figure} animal-card
+:alt: An animal trading card
 ```
 
-```{svg-figure} playing-card-sweep
-:alt: The card sweeping through its hue, glow and corner radius
+```{svg-figure} animal-card-sweep
+:alt: The card sweeping through the animals
 ```
 
-
-[`demos/playing-card`](https://github.com/wzjoriv/svgwriter/tree/main/demos/playing-card): a card with
-rank and suit buttons, hue, iridescence, glow, corner radius and width controls
-(`@svg.widgets.controls`), corner indices, pips and court panels built from layout groups, and a sweep of
-the same parameters written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/playing-card/playing-card.ipynb).
+[`demos/animal-card`](https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card): a trading card for an
+animal drawn from flat shapes, with a menu of ten animals (one drawing module and one CSV row each), swatches for the accent colour and a corner radius
+slider (`@svg.widgets.controls`), a habitat badge, stat bars and a fun fact, and a sweep through the animals
+written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb).
 
 ## Calculator kit
 

@@ -26,17 +26,18 @@ __all__ = ["Frame", "settle", "settled"]
 
 C = TypeVar("C", bound="Child")
 
-_DONE: ContextVar[set[int] | None] = ContextVar("svgwriter_layout_pass", default=None)
+_DONE: ContextVar[dict[int, Element] | None] = ContextVar("svgwriter_layout_pass", default=None)
+"""The groups arranged in the open pass, by id; holding them keeps their ids from being reused."""
 
 
 @contextmanager
-def _layout_pass() -> Generator[set[int], None, None]:
+def _layout_pass() -> Generator[dict[int, Element], None, None]:
     """One pass in which each layout group arranges at most once (joins an open pass)."""
     done = _DONE.get()
     if done is not None:
         yield done
         return
-    token = _DONE.set(set())
+    token = _DONE.set({})
     try:
         with frozen_rules(), measuring():
             yield _DONE.get()  # type: ignore[misc]
@@ -124,9 +125,11 @@ class Frame(Group):
         ``(top, right, bottom, left)``. Defaults to 0.
     width, height : length, optional
         Fixed outer size; None sizes the frame to its content. Defaults to None.
-    background : Element or str, optional
-        A shape sized to the frame and drawn behind the children, or a theme role name for a
-        plain rect in that role. Defaults to None.
+    background : Element, str, Color or paint, optional
+        A shape sized to the frame and drawn behind the children, or a plain rect filled with
+        a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a
+        :class:`~svgwriter.Color`) or a gradient or pattern. A string that parses as a colour
+        is a colour; any other string is a role name. Defaults to None.
     measure : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
@@ -255,7 +258,7 @@ class Frame(Group):
     def measure(self, value: LayoutMeasure) -> None:
         from ._stack import check_choice
 
-        self._measure = check_choice(value, MEASURES, "measure")
+        self._measure: LayoutMeasure = check_choice(value, MEASURES, "measure")
 
     def append(self, child: C) -> C:
         """Append a child, which takes the last layout slot, and return it.
@@ -402,14 +405,16 @@ class Frame(Group):
         self._slot_list()[:] = order
         done = _DONE.get()
         if done is not None:
-            done.discard(id(self))
+            done.pop(id(self), None)
         return self
 
     @property
     def background(self) -> Element | None:
-        """The shape behind the children, sized to the frame; assign a shape, a role name or None.
+        """The shape behind the children, sized to the frame; assign a shape, a paint or None.
 
-        A rect or image takes the frame's size; any other shape is scaled to fill it.
+        A rect or image takes the frame's size; any other shape is scaled to fill it. A role
+        name, colour, gradient or pattern becomes a plain rect in that role or fill; a string
+        that parses as a colour (``"#eef"``, ``"tomato"``) is a colour, any other a role name.
 
         Examples
         --------
@@ -418,17 +423,19 @@ class Frame(Group):
         >>> card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")
         >>> card.background.bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
+        >>> card.background = "#eef"
+        >>> str(card.background.fill)
+        '#eeeeff'
         """
         child = self._background_child
         return child if child is not None and child.parent is self else None
 
     @background.setter
-    def background(self, value: Element | str | None) -> None:
+    def background(self, value: Element | str | Any | None) -> None:
         old = self.background
         if old is not None:
             self.remove(old)
-        if isinstance(value, str):
-            value = Rect(0, 0, 1, 1).as_role(value)
+        value = _background_shape(value)
         self._background_child = value
         if value is not None:
             self.insert(0, value)
@@ -443,7 +450,7 @@ class Frame(Group):
             self._stretched = value
             done = _DONE.get()
             if done is not None:
-                done.discard(id(self))
+                done.pop(id(self), None)
 
     def arrange(self) -> Frame:
         """Place the children now (it also happens on its own before any measuring or output).
@@ -472,14 +479,14 @@ class Frame(Group):
                     top.arrange()  # type: ignore[attr-defined]
                     return self.arrange()
         with _layout_pass() as done:
-            if id(self) in done:
+            if done.get(id(self)) is self:
                 return self
             self._arranging = True
             try:
                 self._arrange_now()
             finally:
                 self._arranging = False
-            done.add(id(self))
+            done[id(self)] = self
         return self
 
     def _arrange_now(self) -> None:
@@ -492,7 +499,7 @@ class Frame(Group):
                  for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
         background = self.background
         items = self.slots
-        content = self._place(items, inner[0], inner[1], pad, scale)
+        content = self._position_items(items, inner[0], inner[1], pad, scale)
         self._size = (outer[0] if outer[0] is not None else content[0] + pad.horizontal,
                       outer[1] if outer[1] is not None else content[1] + pad.vertical)
         if background is not None:
@@ -501,7 +508,7 @@ class Frame(Group):
             if isinstance(child, Frame):
                 child.arrange()
 
-    def _place(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
+    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         """Place *items* in the content box and return its size; subclasses implement the layout."""
         raise NotImplementedError
@@ -576,3 +583,18 @@ class Frame(Group):
                                          for child in self.slots]
         return duplicate
     """Same as :meth:`clone`."""
+
+
+def _background_shape(value: object) -> Element | None:
+    """The background child for *value*: a shape as is, a role name or paint as a filled rect."""
+    from ..color.color import parse_color
+    from ..elements import Gradient, Pattern
+
+    if value is None or (isinstance(value, Element) and not isinstance(value, (Gradient, Pattern))):
+        return value  # type: ignore[return-value]
+    if isinstance(value, str):
+        try:
+            parse_color(value)
+        except ValueError:
+            return Rect(0, 0, 1, 1).as_role(value)
+    return Rect(0, 0, 1, 1, fill=value)  # type: ignore[arg-type]

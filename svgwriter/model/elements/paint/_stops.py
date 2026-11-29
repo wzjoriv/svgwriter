@@ -121,5 +121,8 @@ class GradientStops(_Host):
         """
         gradient = cls(**kwargs)
         for spec in stops:
-            gradient.add_stop(*spec)
+            if len(spec) == 3:
+                gradient.add_stop(spec[0], spec[1], spec[2])
+            else:
+                gradient.add_stop(spec[0], spec[1])
         return gradient

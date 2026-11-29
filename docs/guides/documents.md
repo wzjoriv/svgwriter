@@ -137,11 +137,18 @@ print(strip.root.width, strip.root.height)        # 40.0 20.0
 | `doc.to("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
 | `doc.to("pil")` | a `PIL.Image` in RGBA (needs pillow) |
 | `doc.to("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
-| `doc.to("matplotlib", ax=ax)` | draws onto matplotlib axes as editable `PathPatch` artists and returns them |
 | `doc.to("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
 
-`doc.draw_on(canvas)` draws straight onto a `skia.Canvas` you already have (a raster surface, a PDF page,
-a picture recorder), at the canvas's current matrix:
+### Drawing onto targets
+
+`doc.draw_on(target, **options)` draws onto something you already have. The converter that accepts the
+target does the drawing, so every target goes through the one method:
+
+| Target | What happens |
+| --- | --- |
+| `skia.Canvas` | drawn at the canvas's current matrix and clip (a raster surface, a PDF page, a picture recorder) |
+| matplotlib `Axes` | real artists in data coordinates; returns them |
+| matplotlib `Figure` | the same over the whole figure, in figure fractions (0 to 1) |
 
 ```python
 import skia
@@ -153,8 +160,33 @@ strip.draw_on(canvas)
 picture = strip.to("skia")                        # the same drawing, recorded
 ```
 
+On matplotlib axes, shapes become `PathPatch` artists with their fill, stroke, opacity, dashes, caps and
+joins, text becomes `Text` with its font family, size, weight and anchor, and pictures become images, so a
+saved PDF or SVG figure stays vector. `extent=(left, right, bottom, top)` places the page in data units,
+like `imshow`; it defaults to the axes' current limits. `keep_aspect=True` (the default) keeps the page's
+proportions on screen and centres it in the extent; `zorder=` stacks it among the plot's artists:
+
+```python
+import matplotlib.pyplot as plt
+
+badge = svg.Document(120, 60)
+badge.rect(0, 0, 120, 60, rx=10, fill="teal", opacity=0.8)
+badge.text("peak", x=60, y=38, font_size=24, fill="white", text_anchor="middle")
+
+fig, ax = plt.subplots()
+ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
+artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
+fig.savefig("plot.pdf")                           # the badge stays vector
+```
+
+Gradient fills become a small image clipped to their shape, and elements with filters or masks become a
+picture of how they look (`fallback="drop"` keeps them as plain shapes, `dpi=` sets the picture's
+resolution). Text is drawn above the shapes with matplotlib's fonts. Anything matplotlib cannot show is
+named in one `ExportLossWarning`.
+
 Add a converter of your own by decorating a `svg.Converter` subclass with `@svg.registry.converter` (see
-[Extending](extending.md)). For an element, `svg.Document.from_object(element).to("pil")` makes a picture
+[Extending](extending.md)); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
+adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to("pil")` makes a picture
 of just that element.
 
 ### Your own classes
@@ -191,10 +223,9 @@ doc.add(Badge()).translate(150, 10).scale(0.5)
 
 ### matplotlib, both ways
 
-`doc.to("matplotlib", ax=ax)` draws onto matplotlib axes as `PathPatch` artists with their curves,
-colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
-(`flip=False` keeps matplotlib's y axis pointing up). With `doc.add(fig)` in the other direction, figures
-and drawings move both ways.
+`doc.draw_on(ax)` draws onto matplotlib axes as artists (see [Drawing onto targets](#drawing-onto-targets)),
+so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
+figures and drawings move both ways.
 
 ### Maps and geometry
 
@@ -328,7 +359,7 @@ draws the same picture, so a sheet of previews is one loop away:
 | `Angle`, unit factories (`svg.deg`) | an arc through the angle |
 | `Point`, `BBox`, `ViewBox`, `PageSize` | a labelled dot; a dashed box; the page to scale |
 | `Matrix`, `Transform`, `Rotate` and the other operations, a `decompose()` result | a grid before and after |
-| `PathData`, `PathBuilder`, a path command, `CenterArc` | the outline |
+| `PathData`, a path command, `CenterArc` | the outline |
 | filters, gradients, patterns, markers | a sample shape using them |
 | `Scene` | the baked animation (or the drawing) |
 | registries and catalogues (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |

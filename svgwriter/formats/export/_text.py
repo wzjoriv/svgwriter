@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from .._constants import MARKDOWN_RE, PRIORITY_FALLBACK
 from .._format import Format
@@ -242,11 +242,15 @@ def read_markdown(data: bytes) -> Document:
 
 
 class TextFormat(Format, name="text", extensions=(".txt", ".text")):
-    read = staticmethod(read_text)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A plain-text file as one ``<text>`` per line (spaces kept), stacked in a group."""
+        return read_text(data, **options)
 
 
 class MarkdownFormat(Format, name="markdown", extensions=(".md", ".markdown"), priority=PRIORITY_FALLBACK):
-    read = staticmethod(read_markdown)
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A Markdown file as themed text: headings, paragraphs, quotes, lists, links and code blocks."""
+        return read_markdown(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``#`` heading as the first line; asked last, after every other format."""

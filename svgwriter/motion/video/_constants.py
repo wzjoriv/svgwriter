@@ -5,7 +5,10 @@ Constants for ``svgwriter.motion.video``: defaults, tables and patterns.
 from __future__ import annotations
 
 import re
-from typing import Final
+from typing import TYPE_CHECKING, Final
+
+if TYPE_CHECKING:
+    from ..._internal._typing import TransformKind
 
 __all__ = [
     "BAKE_DIGITS",
@@ -113,7 +116,8 @@ BAKE_VISIBILITY: Final = "visibility"
 BAKE_HIDDEN: Final = "hidden"
 BAKE_VISIBLE: Final = "visible"
 BAKE_PLACEHOLDER: Final = "\x00"
-BAKE_PARTS: Final = (("translate", (0.0, 0.0)), ("rotate", (0.0,)), ("skewX", (0.0,)), ("scale", (1.0, 1.0)))
+BAKE_PARTS: Final[tuple[tuple[TransformKind, tuple[float, ...]], ...]] = (
+    ("translate", (0.0, 0.0)), ("rotate", (0.0,)), ("skewX", (0.0,)), ("scale", (1.0, 1.0)))
 DEGREES_PER_TURN: Final = 360.0
 BAKE_INITIAL: Final = {
     "class": "", "display": "inline", "visibility": "visible", "stroke-dasharray": "none", "font-weight": "normal",

@@ -183,7 +183,12 @@ class GraphicsContainer(  # type: ignore[misc]
 
     def __enter__(self) -> Self:
         stack = cursor_of(self)
+        ancestor = self.parent
+        while stack is None and ancestor is not None:
+            stack = cursor_of(ancestor)
+            ancestor = ancestor.parent
         if stack is not None:
+            attach_cursor(self, stack)
             stack.push(self)
         return self
 

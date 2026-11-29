@@ -311,7 +311,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         from ...attributes.cascade import computed
 
         value = computed(self, svg_name(name), default)
-        return value.svg_value() if hasattr(value, "svg_value") and not isinstance(value, (int, float)) else value
+        svg_value = getattr(value, "svg_value", None)
+        return svg_value() if svg_value is not None and not isinstance(value, (int, float)) else value
 
     @overload
     def clone(self: E, *, linked: Literal[False] = False) -> E: ...

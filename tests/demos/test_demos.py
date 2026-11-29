@@ -7,6 +7,7 @@ import re
 import shutil
 import struct
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -41,6 +42,24 @@ def _quick_copy(name: str, folder: Path) -> svg.Project:
             outputs[format] = {**dict(outputs.get(format, {})), **options}
     manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
     return svg.Project.load(root)
+
+
+@pytest.fixture(scope="session")
+def built(tmp_path_factory: pytest.TempPathFactory) -> Callable[[str], tuple[svg.Project, list[Path]]]:
+    """Each demo's quick copy, built once with every format; the detail tests check these outputs."""
+    cache: dict[str, tuple[svg.Project, list[Path]]] = {}
+
+    def build(name: str) -> tuple[svg.Project, list[Path]]:
+        if name not in cache:
+            project = _quick_copy(name, tmp_path_factory.mktemp("demos"))
+            cache[name] = project, project.build()
+        return cache[name]
+
+    return build
+
+
+def _written(paths: list[Path], suffix: str) -> list[Path]:
+    return [path for path in paths if path.suffix == suffix]
 
 
 def _png_size(path: Path) -> tuple[int, int]:
@@ -81,10 +100,10 @@ def _check(path: Path) -> None:
         assert zipfile.is_zipfile(path) or path.stat().st_size > 0
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("name", NAMES)
-def test_demo_builds(name: str, tmp_path: Path) -> None:
-    project = _quick_copy(name, tmp_path)
-    written = project.build()
+def test_demo_builds(name: str, built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+    project, written = built(name)
     expected = set(project.config.formats)
     assert {path.suffix.lstrip(".") for path in written} == expected
     for path in written:
@@ -100,9 +119,10 @@ def test_every_demo_has_a_readme_and_the_project_layout() -> None:
         assert (root / "main.py").is_file() or (root / "main.ipynb").is_file()
 
 
-def test_beach_cleanup_poster_is_true_a4_and_300_dpi(tmp_path: Path) -> None:
-    project = _quick_copy("beach-cleanup-poster", tmp_path)
-    pdf, png = project.build(["pdf", "png"])
+@pytest.mark.slow
+def test_beach_cleanup_poster_is_true_a4_and_300_dpi(built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+    _, written = built("beach-cleanup-poster")
+    (pdf,), (png,) = _written(written, ".pdf"), _written(written, ".png")
     (width, height), = _pdf_pages_mm(pdf)
     assert (round(width), round(height)) == A4_MM
     dots = 300 / 25.4
@@ -117,25 +137,30 @@ def test_beach_cleanup_poster_invitation_shows_its_details(tmp_path: Path) -> No
     assert all(value in text for value in values.values()) and "What to bring" in text
 
 
-def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(tmp_path: Path) -> None:
-    import zipfile
-
+@pytest.mark.slow
+def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
+    built: Callable[[str], tuple[svg.Project, list[Path]]],
+) -> None:
     pytest.importorskip("pptx")
-    project = _quick_copy("solar-system-lesson", tmp_path)
-    (deck,) = project.build(["pptx"])
+    (deck,) = _written(built("solar-system-lesson")[1], ".pptx")
     slides = sorted(name for name in zipfile.ZipFile(deck).namelist()
                     if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
     assert deck.name == "solar-system-lesson.pptx" and len(slides) == 4
     assert "interactiveSeq" in zipfile.ZipFile(deck).read(slides[-1]).decode()
 
 
-def test_playing_card_has_controls_and_a_sweep(tmp_path: Path) -> None:
-    project = _quick_copy("playing-card", tmp_path)
-    assert {"rank", "suit", "hue", "iridescence", "glow", "radius", "width"} <= set(project.controls())
-    names = [path.name for path in project.build(["gif"])]
-    assert names == ["playing-card.gif", "playing-card-sweep.gif"]
-    narrow, wide = (_png_size(project.build(["png"], values={"width": width})[0]) for width in (160, 320))
-    assert narrow[0] < wide[0]
+@pytest.mark.slow
+def test_animal_card_has_controls_and_a_sweep(
+    built: Callable[[str], tuple[svg.Project, list[Path]]], tmp_path: Path,
+) -> None:
+    _, written = built("animal-card")
+    names = [path.name for path in _written(written, ".gif")]
+    assert names == ["animal-card.gif", "animal-card-sweep.gif"]
+    project = _quick_copy("animal-card", tmp_path)
+    assert {"animal", "accent", "radius"} <= set(project.controls())
+    fox, turtle = (project.build(["svg"], values={"animal": animal})[0].read_text(encoding="utf-8")
+                   for animal in ("Fox", "Turtle"))
+    assert "Forest" in fox and "Pond" in turtle
 
 
 def test_light_outputs_are_committed() -> None:

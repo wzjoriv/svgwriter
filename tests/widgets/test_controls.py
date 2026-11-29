@@ -160,3 +160,30 @@ class TestDeclaration:
         with pytest.raises(TypeError, match="no parameter radius"):
             controls_of(lambda doc: doc, radius=(0, 1))
         assert "radius" in controls_of(lambda doc, **kw: doc, radius=(0, 1))
+
+
+class TestOptionEdgeCases:
+    @pytest.mark.parametrize("options", [["a", "b", "a"], {"x": 1, "y": 1}, [True, 1, True]])
+    def test_repeated_option(self, options) -> None:
+        with pytest.raises(ValueError, match="twice"):
+            Dropdown(options)
+
+    @pytest.mark.parametrize("colors", [["red", "#f00"], ["#ff0000", "rgb(255, 0, 0)"], ["red", "blue", "RED"]])
+    def test_same_colour_spelled_differently(self, colors) -> None:
+        with pytest.raises(ValueError, match="same colour"):
+            Swatches(colors)
+
+    def test_spellings(self) -> None:
+        chips = Swatches(["tomato", "#0af", "#00aaff80", "rgb(1, 2, 3)"], value="#0af")
+        assert chips.chips == ("#ff6347", "#00aaff", "#00aaff80", "#010203") and chips.initial == "#0af"
+        with pytest.raises(ValueError, match="not one of"):
+            Swatches(["red", "blue"], value="green")
+
+    def test_equal_labels_keep_distinct_values(self) -> None:
+        control = Segmented([1, "1"])
+        assert control.labels == ("1", "1") and control.index("1") == 1 and control.from_form(1) == "1"
+
+    def test_many(self) -> None:
+        assert len(Swatches([f"#{n:06x}" for n in range(200)]).chips) == 200
+        assert not Segmented([str(n) for n in range(20)]).compact
+        assert MultiSelect([str(n) for n in range(300)]).check(["299", "0"]) == ("0", "299")

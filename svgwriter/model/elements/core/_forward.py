@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
+    from typing import Literal
 
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
-    from ....types import LengthLike, PaintLike, Pivot, StyleLike, TransformLike
-    from ...color.color import Color
+    from ....types import ColorLike, LengthLike, PaintLike, Pivot, StyleLike, TransformLike
     from .._behavior import XmlSpace
     from ..text import TextDecoration
     from . import Element
@@ -29,7 +29,7 @@ def forward_common(
     attrs: Mapping[str, AttrValue] | None = None,
     xml_base: str | None = None,
     xml_lang: str | None = None,
-    xml_space: XmlSpace | None = None,
+    xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
     required_features: str | Sequence[str] | None = None,
     required_extensions: str | Sequence[str] | None = None,
     system_language: str | Sequence[str] | None = None,
@@ -75,7 +75,7 @@ def forward_common(
     direction: str | None = None,
     dominant_baseline: str | None = None,
     enable_background: str | None = None,
-    flood_color: Color | str | None = None,
+    flood_color: ColorLike | None = None,
     flood_opacity: Opacity | None = None,
     font: Typeface | str | None = None,
     font_size_adjust: float | str | None = None,
@@ -87,7 +87,7 @@ def forward_common(
     image_rendering: str | None = None,
     kerning: LengthLike | str | None = None,
     letter_spacing: LengthLike | str | None = None,
-    lighting_color: Color | str | None = None,
+    lighting_color: ColorLike | None = None,
     marker: str | Element | None = None,
     marker_end: str | Element | None = None,
     marker_mid: str | Element | None = None,
@@ -95,7 +95,7 @@ def forward_common(
     overflow: str | None = None,
     pointer_events: str | None = None,
     shape_rendering: str | None = None,
-    stop_color: Color | str | None = None,
+    stop_color: ColorLike | None = None,
     stop_opacity: Opacity | None = None,
     text_decoration: TextDecoration | str | None = None,
     text_rendering: str | None = None,

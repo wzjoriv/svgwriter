@@ -92,6 +92,7 @@ __all__ = [
     "LengthAdjust",
     "LengthLike",
     "MarkerOrient",
+    "NumbersLike",
     "Operator",
     "PaddingLike",
     "PaintLike",
@@ -208,6 +209,8 @@ ArrayLike: TypeAlias = "npt.ArrayLike"
 """Anything numpy turns into an array: an array, nested sequences of numbers, or a scalar."""
 AlphaLike: TypeAlias = "float | npt.ArrayLike"
 """Image alpha: one opacity, or an array broadcastable to the image's ``(H, W)``."""
+NumbersLike: TypeAlias = "float | npt.ArrayLike"
+"""One number, or numbers to broadcast (numpy rules): shape functions then draw one subpath per item."""
 
 # structure
 Child: TypeAlias = Element | str

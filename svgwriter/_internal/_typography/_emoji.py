@@ -219,8 +219,8 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
     []
     """
     from ...model.color.color import Color
-    from ...model.pathdata import PathBuilder
     from .._flat._flatten import Item
+    from .._pathbuilder import PathBuilder
 
     items: list[Item] = []
     step = EMOJI_CELL_LEVELS - 1
@@ -236,7 +236,7 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
                     end += 1
                 if key[3]:
                     corners = [(column, row), (end, row), (end, row + 1), (column, row + 1)]
-                    cells.setdefault(key, []).extend(tuple(matrix.map(x, y)) for x, y in corners)
+                    cells.setdefault(key, []).extend((point.x, point.y) for point in (matrix.map(x, y) for x, y in corners))
                 column = end
         for (red, green, blue, alpha), points in cells.items():
             builder = PathBuilder()

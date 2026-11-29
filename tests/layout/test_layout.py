@@ -226,3 +226,51 @@ def test_laying_out_twice_changes_nothing():
     doc = _keypad()
     first = doc.to_string()
     assert doc.to_string() == first
+
+
+def test_shortcuts_add_children_to_a_stack():
+    column = svg.VStack(gap=2)
+    column.rect(0, 0, 10, 4)
+    column.circle(0, 0, 3)
+    column.arrange()
+    assert [child.tag for child in column] == ["rect", "circle"]
+    assert column[1].bbox.y == 6
+
+
+def test_nested_with_blocks_insert_into_the_innermost_frame():
+    doc = svg.Document()
+    with doc.add(svg.VStack(gap=4)) as column:
+        doc.rect(0, 0, 40, 10)
+        with column.add(svg.HStack(gap=2)) as row:
+            doc.rect(0, 0, 10, 10)
+            doc.rect(0, 0, 10, 20)
+        doc.circle(0, 0, 8)
+    assert [child.tag for child in column] == ["rect", "g", "circle"]
+    assert len(row) == 2
+
+
+def test_frame_background_accepts_colours_and_paints():
+    card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, background="#eef")
+    assert str(card.background.fill) == "#eeeeff"
+    assert card.background.bbox == svg.BBox(0, 0, 40, 20)
+    card.background = "tomato"
+    assert str(card.background.fill) == "tomato"
+    card.background = svg.Color(0, 0, 1)
+    assert str(card.background.fill) == "#0000ff"
+    gradient = svg.LinearGradient()
+    card.background = gradient
+    assert card.background.tag == "rect" and gradient not in card.children
+    card.background = "text.muted"
+    assert "role-text-muted" in card.background.to_string()
+    assert len(card.children) == 2
+
+
+def test_layout_pass_arranges_a_group_whose_id_was_left_by_another():
+    from svgwriter.model.layout._frame import _layout_pass
+
+    stale = svg.VStack(svg.rect(0, 0, 5, 5))
+    stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10))
+    with _layout_pass() as done:
+        done[id(stack)] = stale
+        stack.arrange()
+    assert stack.bbox.height == 20

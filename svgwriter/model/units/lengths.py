@@ -81,7 +81,7 @@ _ABSOLUTE_PER_INCH: Final = {
 }
 
 
-@dataclass(frozen=True, slots=True, eq=False)
+@dataclass(frozen=True, slots=True, eq=False, init=False)
 class Length(Drawable):
     """A number with an optional unit.
 
@@ -124,15 +124,15 @@ class Length(Drawable):
 
         return length_picture(self)
 
-    def __post_init__(self) -> None:
-        if isinstance(self.unit, Unit):
-            return
-        spelling = LENGTH_SPELLINGS.get(str(self.unit).lower())
-        if spelling is None:
-            raise ValueError(f"unknown length unit {self.unit!r}")
-        suffix, scale = LENGTH_SCALES.get(spelling, (spelling, 1.0))
-        object.__setattr__(self, "value", self.value * scale)
-        object.__setattr__(self, "unit", Unit(suffix))
+    def __init__(self, value: float, unit: Unit | str = Unit.NONE) -> None:
+        if not isinstance(unit, Unit):
+            spelling = LENGTH_SPELLINGS.get(str(unit).lower())
+            if spelling is None:
+                raise ValueError(f"unknown length unit {unit!r}")
+            suffix, scale = LENGTH_SCALES.get(spelling, (spelling, 1.0))
+            value, unit = value * scale, Unit(suffix)
+        object.__setattr__(self, "value", value)
+        object.__setattr__(self, "unit", unit)
 
     @overload
     @classmethod
@@ -143,8 +143,11 @@ class Length(Drawable):
     @overload
     @classmethod
     def parse(cls, text: Length) -> Length: ...
+    @overload
     @classmethod
-    def parse(cls, text: str | float | Length) -> Length:
+    def parse(cls, text: object) -> Length: ...
+    @classmethod
+    def parse(cls, text: object) -> Length:
         """Parse length text such as ``"12.5mm"``.
 
         Numbers become unitless lengths and `Length` values pass through unchanged.
