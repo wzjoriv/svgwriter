@@ -18,14 +18,18 @@ and more.
 `pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit), then draw a pine forest at dusk:
 
 ```python
+import random
 import svgwriter as svg
 
-doc = svg.Document(160, 60)                                                         # a 160 x 60 scene
+doc = svg.Document(160, 60)
 doc.rect(0, 0, 160, 60, fill=svg.LinearGradient.vertical("#16224f", "#7a5c9e", "#f6b39a"))   # dusk sky
-doc.circle(122, 14, 5.5, fill="#fff4cc", filter=svg.filters.glow())                 # a glowing moon
-for x, h, shade, mist in [(8, 30, "#5b4b86", 1), (72, 32, "#5b4b86", 1), (124, 28, "#5b4b86", 1),   # far, hazy
-                          (30, 40, "#2c4f63", 0.5), (96, 38, "#2c4f63", 0.5), (140, 42, "#2c4f63", 0.5),
-                          (14, 52, "#0f2d33", 0), (58, 56, "#0f2d33", 0), (112, 54, "#0f2d33", 0)]:  # near, sharp
+rng = random.Random(7)                                                              # the same stars every run
+for _ in range(9):
+    doc.circle(rng.uniform(4, 120), rng.uniform(3, 22), 0.35, fill=(1, 1, 1, rng.uniform(0.3, 0.7)))
+doc.circle(142, 13, 5, fill="#fff4cc", filter=svg.filters.glow())                   # a glowing moon
+for x, h, shade, mist in [(8, 24, "#5b4b86", 1), (74, 28, "#5b4b86", 1), (128, 26, "#5b4b86", 1),   # far, hazy
+                          (42, 34, "#2c4f63", 0.5), (96, 32, "#2c4f63", 0.5), (150, 30, "#2c4f63", 0.5),
+                          (18, 40, "#0f2d33", 0), (64, 44, "#0f2d33", 0), (116, 36, "#0f2d33", 0)]:  # near, sharp
     pine = svg.Group(fill=shade, filter=svg.filters.blur(mist) if mist else None)
     pine += svg.rect(x - 0.8, 53, 1.6, 7)                                           # trunk
     for k in range(4):                                                              # four tiers of needles
@@ -33,6 +37,7 @@ for x, h, shade, mist in [(8, 30, "#5b4b86", 1), (72, 32, "#5b4b86", 1), (124, 2
         pine += svg.polygon([(x - w, top + h * 0.34), (x + w, top + h * 0.34), (x, top)])
     doc += pine
 doc.ellipse(80, 66, 100, 11, fill="#0a2024")                                        # the hill in front
+doc.ellipse(80, 56, 60, 1.3, fill=(1, 1, 1, 0.1), filter=svg.filters.blur(1.5))     # a soft highlight on it
 doc.save("forest.svg")                                                              # also .png .pdf .pptx ...
 doc.save("forest.png", scale=2)
 ```
