@@ -31,13 +31,13 @@ ENTRY_GUARD = "if __name__ =="
 SKIPPED = ("output", "__pycache__", ".ipynb_checkpoints")
 CONTROLS_DECORATOR = "controls"
 WIDGET_MIME = "application/vnd.jupyter.widget-view+json"
-QUICK_SVG = {"planets-explainer": {"fps": 6}}
+QUICK_SVG = {"solar-system-lesson": {"fps": 6}}
 STILLS: dict[str, tuple[dict[str, Any], ...]] = {
     "hero-banner": ({"count": 3, "melt": 8}, {"count": 9, "melt": 24, "speed": 2.0}),
     "calculator-kit": ({"style": "glass", "accent": "#4f46e5", "shape": "pill"},
                        {"style": "brutal", "layout": "scientific 5x6", "font": "mono", "accent": "#0d9488"},
                        {"style": "soft", "layout": "compact 4x4", "shape": "circle", "accent": "#e11d48"}),
-    "planets-explainer": ({"scene": "Quiz"}, {"scene": "700× wider"}),
+    "solar-system-lesson": ({"scene": "Quiz"}, {"scene": "700× wider"}),
     "playing-card": ({"rank": "7", "suit": "♠", "hue": 210}, {"rank": "K", "suit": "♣", "hue": 140},
                      {"rank": "A", "suit": "♦", "iridescence": 0.8, "glow": False}),
     "poster": ({"theme": "night"}, {"theme": "mint", "title": "Dune Planting", "date": "Sunday 5 April 2026"},

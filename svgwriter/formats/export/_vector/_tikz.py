@@ -8,9 +8,10 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import PX_PER_INCH
+from ...._internal._constants import DEFAULT_MITER_LIMIT, PX_PER_INCH
 from ...._internal._flat._flatten import Item, flatten, to_cubic
-from ...._internal._flat._paints import Shading
+from ...._internal._flat._paints import Shading, _paint
+from ...._internal._losses import lost
 from ...._internal._numbers import format_number
 from ...._internal._typography._emoji import color_glyph_cells
 from .._units import unit_scale
@@ -22,8 +23,10 @@ from ._constants import (
     PX_PER_BP,
     PX_PER_TEX_PT,
     SERIF_WORDS,
+    SHADING_TOLERANCE,
     TIKZ_CAPS,
     TIKZ_EMOJI_PIXELS,
+    TIKZ_FONT_PRECISION,
     TIKZ_JOINS,
     TIKZ_PRECISION,
     TIKZ_STANDALONE,
@@ -69,23 +72,74 @@ def _family(family: str) -> str:
     return r"\sffamily"
 
 
-def _node(run: Any, color: Callable[[Color], str], tex_pt: float) -> str:
-    """A text run as a ``\\node`` anchored at its baseline start, sized, coloured and turned like the SVG."""
+def _node(run: Any, color: Callable[[Color], str], tex_pt: float, fill: Color | None) -> str:
+    """A text run as a ``\\node`` anchored at its baseline start, sized, coloured (*fill*) and turned like the SVG."""
     matrix = run.matrix
     size = run.size * math.sqrt(abs(matrix.determinant)) / tex_pt
     angle = math.degrees(math.atan2(matrix.b, matrix.a))
-    font = f"\\fontsize{{{_n(size)}}}{{{_n(size * LINE_SPREAD)}}}\\selectfont"
+    exact = format_number(size, TIKZ_FONT_PRECISION)
+    leading = format_number(float(exact) * LINE_SPREAD, TIKZ_FONT_PRECISION)
+    font = f"\\fontsize{{{exact}}}{{{leading}}}\\selectfont"
     font += _family(run.family)
     font += "\\bfseries" if run.bold else ""
     font += "\\itshape" if run.italic else ""
     options = ["anchor=base west", "inner sep=0pt", "outer sep=0pt", f"font={font}"]
-    if run.fill is not None:
-        options.append(f"text={color(run.fill)}")
+    if fill is not None:
+        options.append(f"text={color(fill)}")
     if run.opacity < 1:
         options.append(f"text opacity={_n(run.opacity)}")
     if abs(angle) > ANGLE_EPSILON:
         options.append(f"rotate={_n(-angle)}")
     return f"  \\node[{', '.join(options)}] at ({_n(matrix.e)},{_n(matrix.f)}) {{{_escape(run.text)}}};"
+
+
+def _nodes(runs: list[Any], color: Callable[[Color], str], tex_pt: float, document: Document) -> list[str]:
+    """The text runs as nodes; LaTeX fills text but cannot stroke it, so a stroke is reported (or stands in for no fill)."""
+    from ...._internal._flat._flatten import NONE
+    from ....model.attributes.rules import rules_of
+
+    rules = rules_of(document.root)
+    nodes, stroked, outlined = [], set(), set()
+    for run in runs:
+        fill = run.fill
+        stroke = _paint(run.source, "stroke", NONE, rules) if run.source is not None else None
+        if stroke is not None:
+            (stroked if fill is not None else outlined).add(id(run.source))
+            fill = fill or stroke
+        if fill is not None:
+            nodes.append(_node(run, color, tex_pt, fill))
+    lost("text stroke dropped", "text strokes dropped", len(stroked))
+    lost("outlined text filled with its stroke colour", "outlined texts filled with their stroke colour",
+         len(outlined))
+    return nodes
+
+
+def _report_group_opacity(items: list[Item]) -> None:
+    """Report groups whose opacity TikZ receives shape by shape, so their overlapping shapes show through."""
+    counts: dict[int, int] = {}
+    for item in items:
+        node = item.source.parent if item.source is not None else None
+        while node is not None and node.tag != "svg":
+            if float(node.get("opacity", 1.0)) < 1:
+                counts[id(node)] = counts.get(id(node), 0) + 1
+            node = node.parent
+    lost("group opacity applied shape by shape (overlaps show through)",
+         "group opacities applied shape by shape (overlaps show through)",
+         sum(1 for count in counts.values() if count > 1))
+
+
+def _shading_exact(shading: Shading) -> bool:
+    """Whether TikZ's shading keys hold the gradient: stops at 0 and 1, plus one at 0.5 for three, no focal shift."""
+    offsets = [offset for offset, _ in shading.stops]
+    even = [0.0, 1.0] if len(offsets) == 2 else [0.0, 0.5, 1.0] if len(offsets) == 3 else None
+    if shading.kind == "radial" and len(offsets) != 2:
+        return False
+    if even is None or any(abs(a - b) > SHADING_TOLERANCE for a, b in zip(offsets, even, strict=True)):
+        return False
+    if shading.kind == "radial":
+        fx, fy, _, cx, cy, _ = shading.coords
+        return abs(fx - cx) <= SHADING_TOLERANCE and abs(fy - cy) <= SHADING_TOLERANCE
+    return True
 
 
 def _shading_options(shading: Shading, color: Callable[[Color], str]) -> list[str]:
@@ -153,12 +207,14 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
         return colors[key]
 
     body = []
+    simplified = 0
     for item in [*scene.items, *color_glyph_cells(document, TIKZ_EMOJI_PIXELS)]:
         if not len(item.data):
             continue
         options = []
         if item.shading is not None:
             options += _shading_options(item.shading, color)
+            simplified += not _shading_exact(item.shading)
             if item.fill_opacity < 1:
                 options.append(f"fill opacity={_n(item.fill_opacity)}")
         elif item.fill is not None:
@@ -170,16 +226,23 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
         if item.stroke is not None and item.stroke_width > 0:
             options += [f"draw={color(item.stroke)}", f"line width={_n(item.stroke_width / bp)}bp",
                         f"line cap={TIKZ_CAPS.get(item.linecap, 'butt')}", f"line join={TIKZ_JOINS.get(item.linejoin, 'miter')}"]
+            if TIKZ_JOINS.get(item.linejoin, "miter") == "miter":
+                options.append(f"miter limit={_n(item.miter_limit if item.miter_limit >= 1 else DEFAULT_MITER_LIMIT)}")
             if item.stroke_opacity < 1:
                 options.append(f"draw opacity={_n(item.stroke_opacity)}")
             if item.dashes:
                 pattern = " ".join(f"{'on' if i % 2 == 0 else 'off'} {_n(d / bp)}bp"
                                    for i, d in enumerate(item.dashes * (2 if len(item.dashes) % 2 else 1)))
                 options.append(f"dash pattern={pattern}")
+                if item.dash_offset:
+                    options.append(f"dash phase={_n(item.dash_offset / bp)}bp")
         if not options:
             continue
         body.append(f"  \\path[{', '.join(options)}] {_path(item)};")
-    body += [_node(run, color, tex_pt) for run in scene.texts]
+    body += _nodes(scene.texts, color, tex_pt, document)
+    _report_group_opacity(scene.items)
+    lost("gradient reduced to a TikZ shading (two or three evenly spaced colours)",
+         "gradients reduced to TikZ shadings (two or three evenly spaced colours)", simplified)
     definitions = [f"\\definecolor{{{name}}}{{RGB}}{{{r},{g},{b}}}" for (r, g, b), name in colors.items()]
     picture = "\n".join([
         *definitions,

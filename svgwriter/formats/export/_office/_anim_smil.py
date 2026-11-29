@@ -87,11 +87,18 @@ def _values(animation: Element) -> list[str]:
 
 def _timing(animation: Element) -> dict[str, Any] | None:
     """Begin, duration, repeats, fill and ease of *animation*, or None when not a plain clock schedule."""
-    text = str(animation.get("begin", "0s"))
-    begin, trigger = clock(text), ""
-    event = CLICK_START_RE.match(text) if begin is None else None
-    if event is not None and event.group(2) in CLICK_EVENTS:
-        begin, trigger = clock(event.group(3) or "0s"), event.group(1)
+    from ....model.elements import EventStart
+
+    start = animation.get("begin", "0s")
+    if isinstance(start, EventStart):
+        token = start.svg_event
+        begin, trigger = (start.offset, start.source.ensure_id()) if token in CLICK_EVENTS else (None, "")
+    else:
+        text = str(start)
+        begin, trigger = clock(text), ""
+        event = CLICK_START_RE.match(text) if begin is None else None
+        if event is not None and event.group(2) in CLICK_EVENTS:
+            begin, trigger = clock(event.group(3) or "0s"), event.group(1)
     dur = clock(animation.get("dur", "0s")) if animation.tag != "set" else 0.0
     if begin is None or dur is None:
         return None

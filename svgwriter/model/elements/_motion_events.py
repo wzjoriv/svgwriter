@@ -1,5 +1,5 @@
 """
-Animations started by a click, a hover or another pointer event instead of the clock: ``el.animate.on("click")``.
+Animations started by a click, a hover or another registered event instead of the clock: ``el.animate.on("click")``.
 """
 
 from __future__ import annotations
@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._constants import DEFAULT_PRECISION, POINTER_EVENTS, SVG_EVENTS
+from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 
 if TYPE_CHECKING:
@@ -22,32 +22,47 @@ __all__ = ["EventStart", "Triggered"]
 class EventStart:
     """A SMIL ``begin`` that waits for an event on an element: ``button.click+0.5s``.
 
-    The element's current id is read when the value is written, so it follows ids assigned later.
+    The element's current id is read when the value is written, so it follows ids assigned later, and the
+    event's SVG token is looked up in ``svg.registry.event`` then, so ``replace=True`` changes it. A format
+    of your own reads :attr:`event` (the registered name) to map events itself.
 
     Parameters
     ----------
     source : Element
         The element the event happens on.
     event : str
-        The SVG event name (``"click"``, ``"mouseover"``, ...).
+        The registered event name (``"click"``, ``"hover"``, ``"longpress"``, ...).
     offset : float, optional
         Seconds after the event. Defaults to 0.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.model.elements._motion_events import EventStart
-    >>> str(EventStart(svg.rect(0, 0, 1, 1, id="key"), "click", 0.25))
+    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "click", 0.25))
     'key.click+0.25s'
+    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover"))
+    'key.mouseover'
     """
 
     source: Element
     event: str
     offset: float = 0.0
 
+    @property
+    def svg_event(self) -> str | None:
+        """The SVG 1.1 event (SMIL ``begin`` token) the event starts on, or None when SVG can't express it."""
+        from ..._internal._presets import EVENTS
+
+        found = EVENTS.find(self.event)
+        return None if found is None else found.svg
+
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
-        """The ``begin`` text, such as ``key.click`` or ``key.mouseover+1s``."""
-        start = f"{self.source.ensure_id()}.{self.event}"
+        """The ``begin`` text, such as ``key.click`` or ``key.mouseover+1s``; ``indefinite`` (resting state) when
+        SVG can't express the event."""
+        token = self.svg_event
+        if token is None:
+            return "indefinite"
+        start = f"{self.source.ensure_id()}.{token}"
         return f"{start}+{format_number(self.offset, precision)}s" if self.offset else start
 
     def __str__(self) -> str:
@@ -65,15 +80,16 @@ class Triggered:
     motion : Motion
         The element's animation presets.
     event : str
-        ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"`` or ``"blur"``, or an
-        SVG 1.1 event name as written (``"mousemove"``, ``"activate"``, ``"load"``, ...).
+        A name registered in ``svg.registry.event``: ``"click"``, ``"hover"``, ``"leave"``, ``"press"``,
+        ``"release"``, ``"focus"``, ``"blur"``, an SVG 1.1 event name as written (``"mousemove"``,
+        ``"activate"``, ``"load"``, ...) or one of your own.
     source : Element, optional
         The element the event happens on. Defaults to the animated element.
 
     Raises
     ------
-    ValueError
-        If *event* is not one of the names above.
+    UnknownNameError
+        If *event* is not registered; the message suggests the closest names.
 
     Examples
     --------
@@ -88,11 +104,10 @@ class Triggered:
     __slots__ = ("event", "motion", "source")
 
     def __init__(self, motion: Motion, event: str, source: Element | None = None) -> None:
-        if event not in POINTER_EVENTS and event not in SVG_EVENTS:
-            raise ValueError(f"unknown event {event!r}; choose one of {', '.join(POINTER_EVENTS)} or an SVG 1.1 "
-                             f"event ({', '.join(sorted(SVG_EVENTS))})")
+        from ..._internal._presets import EVENTS
+
         self.motion = motion
-        self.event = POINTER_EVENTS.get(event, event)
+        self.event = EVENTS.get(event).name
         self.source = motion.element if source is None else source
         self.source.ensure_id()
 

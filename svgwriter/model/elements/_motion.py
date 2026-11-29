@@ -118,7 +118,7 @@ class Motion(TransformPresets):
         self.element = element
 
     def on(self, event: str, source: Element | None = None) -> Triggered:
-        """The presets started by a pointer event instead of the clock: ``el.animate.on("click").pulse()``.
+        """The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.
 
         Each preset's ``begin`` becomes a delay after the event. SVG in browsers and viewers plays the
         animation when the event happens, and can replay it; still images, PDF and video show the resting
@@ -127,7 +127,8 @@ class Motion(TransformPresets):
         Parameters
         ----------
         event : str
-            ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"`` or ``"blur"``.
+            ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"``, ``"blur"``, an SVG
+            1.1 event name, or any name registered with ``svg.registry.event``.
         source : Element, optional
             The element the event happens on, such as a button that animates something else. Defaults to
             this element.
@@ -139,8 +140,8 @@ class Motion(TransformPresets):
 
         Raises
         ------
-        ValueError
-            If *event* is not a known event name.
+        UnknownNameError
+            If *event* is not registered; the message suggests the closest names.
 
         Examples
         --------

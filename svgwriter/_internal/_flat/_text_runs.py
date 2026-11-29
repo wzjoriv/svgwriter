@@ -145,7 +145,9 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
     family, size, bold, italic = font(first.source, rules)
     frame = page @ Matrix.translate(first.x, first.y) @ Matrix.rotate(first.angle)
     fill = paint(first.source, "fill", "black", rules)
-    alpha = opacity * number(first.source, "fill-opacity", 1.0, rules) * number(first.source, "opacity", 1.0, rules)
+    alpha = opacity * number(first.source, "fill-opacity", 1.0, rules)
+    if first.source.tag != "text":  # the <text>'s own opacity is already in *opacity*
+        alpha *= number(first.source, "opacity", 1.0, rules)
     width = last.x + last.advance - first.x if first.angle == 0 else math.fsum(b.advance for b in boxes)
     return TextRun("".join(b.char for b in boxes).rstrip(), frame, size, family, bold, italic, fill, alpha, width,
                    _text_of(first.source))

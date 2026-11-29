@@ -17,7 +17,7 @@ from typing import Any
 from ._constants import HOVER_STYLE
 from ._errors import ExportLossWarning
 
-__all__ = ["count_hovers", "lost", "reported", "reporting"]
+__all__ = ["count_hovers", "lost", "reported", "reporting", "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -78,7 +78,8 @@ def reporting(label: str) -> Generator[None, None, None]:
 
 
 def reported(write: Callable[..., Any], label: str, interactive: bool) -> Callable[..., Any]:
-    """Wrap a format's ``write`` so it reports its losses once, hover interactions included when not *interactive*.
+    """Wrap a format's ``write`` so it reports its losses once: hover interactions when not *interactive*, and
+    animations started by an event SVG can't express when *interactive* (they stay at rest).
 
     *write* is a plain function, a method or a ``staticmethod``; the document is its last positional argument.
     """
@@ -94,6 +95,11 @@ def reported(write: Callable[..., Any], label: str, interactive: bool) -> Callab
                 hovers = count_hovers(document)
                 lost("hover interaction dropped (resting state)", "hover interactions dropped (resting state)",
                      hovers)
+            else:
+                events = unexpressed_events(document)
+                lost("animation started by an event SVG can't express (resting state)",
+                     "animations started by an event SVG can't express (resting state)", len(events),
+                     sorted(set(events)))
         return result
 
     return wrapper
@@ -104,6 +110,22 @@ def count_hovers(document: Any) -> int:
     documents = document if isinstance(document, (list, tuple)) else [document]
     root = (getattr(page, "root", None) for page in documents)
     return sum(1 for top in root if top is not None for element in top.iter() if element.__dict__.get(HOVER_STYLE))
+
+
+def unexpressed_events(document: Any) -> list[str]:
+    """The event name of every animation in *document* (or a list of documents) started by an event that has no
+    SVG token (``svg.registry.event(name)`` without ``svg=``)."""
+    from ..model.elements import EventStart
+
+    documents = document if isinstance(document, (list, tuple)) else [document]
+    names = []
+    for page in documents:
+        top = getattr(page, "root", None)
+        for element in top.iter() if top is not None else ():
+            begin = element.attributes.get("begin")
+            if isinstance(begin, EventStart) and begin.svg_event is None:
+                names.append(begin.event)
+    return names
 
 
 def _warn(losses: _Losses) -> None:

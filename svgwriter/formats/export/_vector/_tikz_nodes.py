@@ -11,8 +11,10 @@ from ._constants import (
     ANCHORS,
     DIAGONAL,
     FONTSIZE_RE,
+    LATEX_SPECIALS,
     MARKUP_RE,
     NODE_FONT_SIZE,
+    PRIVATE_USE,
     PX_PER_TEX_PT,
     SPACE_RE,
     TEX_FAMILIES,
@@ -93,9 +95,19 @@ def _font(keys: dict[str, str]) -> dict[str, Any]:
 
 
 def _plain(latex: str) -> str:
-    r"""Node text without simple LaTeX markup: ``\textbf{x}`` keeps ``x``; ``\`` line breaks become spaces."""
-    text = latex.replace("\\\\", " ")
+    r"""Node text without simple LaTeX markup: ``\textbf{x}`` keeps ``x``; ``\`` line breaks become spaces.
+
+    Escaped specials (``\&``, ``\%``, ``\textbackslash{}``, ...) become their characters.
+    """
+    held = {escape: chr(PRIVATE_USE + i) for i, escape in enumerate(LATEX_SPECIALS.values())}
+    text = latex
+    for escape, mark in sorted(held.items(), key=lambda pair: -len(pair[0])):
+        text = text.replace(escape, mark)
+    text = text.replace("\\\\", " ")
     previous = None
     while previous != text:
         previous, text = text, MARKUP_RE.sub(r"\1", text)
-    return SPACE_RE.sub(" ", text.replace("{", "").replace("}", "")).strip()
+    text = SPACE_RE.sub(" ", text.replace("{", "").replace("}", "")).strip()
+    for char, escape in LATEX_SPECIALS.items():
+        text = text.replace(held[escape], char)
+    return text
