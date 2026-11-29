@@ -145,9 +145,9 @@ folder = pathlib.Path("badge-preset")
 folder.mkdir()
 (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                        '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
-svg.project.presets.register(svg.project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
+svg.registry.project_preset.register(svg.project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
 print(svg.project.presets.list())
-svg.project.presets.unregister("badge")
+svg.registry.project_preset.unregister("badge")
 ```
 
 In a preset folder, a `-tpl` suffix is dropped from file names (`main.py-tpl` becomes `main.py`, so the

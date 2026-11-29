@@ -77,13 +77,33 @@ class TestRegistry:
         assert widgets.get("knob") is print
 
     def test_every_registry_has_the_same_methods(self) -> None:
-        registries = [*svg.registry.KINDS.values(), svg.themes, FORMATS, svg.renderers, svg.project.presets]
-        for registry in registries:
-            assert isinstance(registry, Registry) and registry.group == f"svgwriter.{registry.kind}" or \
-                registry is svg.project.presets
+        for kind, registry in _kinds().items():
+            assert isinstance(registry, Registry) and registry.adds == f"svg.registry.{kind}"
+            assert registry.group == f"svgwriter.{kind}"
+            for method in ("register", "list", "get", "find", "unregister"):
+                assert callable(getattr(registry, method))
             names = registry.list()
-            assert names and registry.get(names[0]) is not None or registry is svg.registry.font
-        assert svg.project.presets.group == "svgwriter.project_preset"
+            assert names and registry.get(names[0]) is not None or registry is svg.registry.font or kind == "command"
+
+    def test_every_registry_lives_under_svg_registry(self) -> None:
+        from svgwriter._internal._commands import COMMANDS
+
+        found = set(map(id, _kinds().values()))
+        for registry in (*svg.registry.KINDS.values(), FORMATS, COMMANDS, svg.registry.theme, svg.registry.renderer,
+                         svg.registry.project_preset):
+            assert id(registry) in found
+        assert {"format", "command", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())
+        assert {"format", "theme", "renderer", "project_preset"} <= set(dir(svg.registry))
+
+    def test_catalogues_look_up_but_do_not_register(self) -> None:
+        for catalogue, registry in ((svg.themes, svg.registry.theme), (svg.renderers, svg.registry.renderer),
+                                    (svg.project.presets, svg.registry.project_preset)):
+            assert catalogue.list() == registry.list() and not hasattr(catalogue, "register")
+            assert catalogue.get(catalogue.list()[0]) is registry.get(registry.list()[0])
+        assert svg.themes.dark is svg.themes.get("dark") and "dark" in dir(svg.themes)
+        with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'dark'"):
+            svg.themes.drak  # noqa: B018
+        assert not hasattr(svg.formats, "register") and not hasattr(svg.formats, "unregister")
 
 
 def test_top_level_typos_suggest() -> None:
@@ -91,10 +111,13 @@ def test_top_level_typos_suggest() -> None:
         svg.circel  # noqa: B018
 
 
-def _registries() -> list[Registry[object]]:
-    from svgwriter.tools.cli import commands
+def _kinds() -> dict[str, Registry[object]]:
+    """Every registry under ``svg.registry`` by kind."""
+    return {name: getattr(svg.registry, name) for name in svg.registry.__all__ if name.islower()}
 
-    return [*svg.registry.KINDS.values(), svg.themes, FORMATS, svg.renderers, commands, svg.project.presets]
+
+def _registries() -> list[Registry[object]]:
+    return list(_kinds().values())
 
 
 @pytest.mark.parametrize("registry", _registries(), ids=lambda registry: registry.kind)

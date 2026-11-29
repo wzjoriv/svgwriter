@@ -16,6 +16,7 @@ from ..core import Category, Child, Element
 from ._operators import FilterOperators
 
 if TYPE_CHECKING:
+    from ....types import FilterLike
     from ._filter import Filter
 
 __all__ = ["FilterInput", "FilterPrimitive", "SingleInput", "StandardInput", "TwoInputs", "remember_source", "resolve_input"]
@@ -151,7 +152,7 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
     def __rshift__(self, other: FilterPrimitive) -> FilterPrimitive: ...
     @overload
     def __rshift__(self, other: Filter) -> Filter: ...
-    def __rshift__(self, other: FilterPrimitive | Filter) -> FilterPrimitive | Filter:
+    def __rshift__(self, other: FilterLike) -> FilterPrimitive | Filter:
         """``a >> b``: *b* reads *a* (its ``in``, or the next free merge layer) and is returned for chaining.
 
         ``a >> f`` with a :class:`Filter` *f* is a new filter running *a*'s graph, then *f* on its result.

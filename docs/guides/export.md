@@ -273,7 +273,7 @@ zigzag = svg.Document(120, 60)
 zigzag.add(svg.polyline([(10, 50), (40, 10), (70, 50), (100, 10)], fill="none", stroke="crimson", stroke_width=4))
 zigzag.save("zigzag.lines")
 again = svg.Document.open("zigzag.lines")
-svg.formats.unregister("lines")                      # plugins and tests can clean up
+svg.registry.format.unregister("lines")                      # plugins and tests can clean up
 ```
 
 `binary=True` (the default) means `write` returns `bytes`; `multipage=True` means `write` also takes a

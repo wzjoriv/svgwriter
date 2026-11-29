@@ -30,7 +30,8 @@ from .animation import Animate, AnimateMotion, Ease, Set
 
 if TYPE_CHECKING:
     from ...motion.video import behaviors as _behaviors
-    from ...types import EaseLike
+    from ...types import EaseLike, EventLike
+    from ..pathdata.data import PathData
     from .core import Element
 
 __all__ = ["Motion"]
@@ -134,7 +135,7 @@ class Motion(TransformPresets):
     def __init__(self, element: Element) -> None:
         self.element = element
 
-    def on(self, event: str, source: Element | None = None) -> Triggered:
+    def on(self, event: EventLike, source: Element | None = None) -> Triggered:
         """The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.
 
         Each preset's ``begin`` becomes a delay after the event. SVG in browsers and viewers plays the
@@ -143,7 +144,7 @@ class Motion(TransformPresets):
 
         Parameters
         ----------
-        event : str
+        event : str or Event
             ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"``, ``"blur"``, an SVG
             1.1 event name, or any name registered with ``svg.registry.event``.
         source : Element, optional
@@ -409,7 +410,7 @@ class Motion(TransformPresets):
             self.element.append(span)
         return self
 
-    def follow(self, path: Any, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
+    def follow(self, path: Element | PathData | str, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
                repeat: float | str | None = None, rotate: bool = True, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Travel along *path* (an element or path data), turning with it when *rotate*."""

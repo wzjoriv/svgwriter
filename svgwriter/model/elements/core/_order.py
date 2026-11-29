@@ -11,6 +11,7 @@ from ...._internal._constants import NON_CONTENT
 from ...._internal._typing import Self
 
 if TYPE_CHECKING:
+    from ....types import SortKey
     from ._element import Element
 
 __all__ = ["DrawingOrder"]
@@ -294,7 +295,7 @@ class DrawingOrder:
         theirs.insert(there, this)
         return self
 
-    def sort(self, key: Callable[[Element], Any] | str | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
         """Reorder the children by *key*, back to front, and return this element.
 
         The sort is stable: children with equal keys keep their order. Text nodes and

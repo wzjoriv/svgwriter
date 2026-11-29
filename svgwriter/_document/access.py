@@ -4,8 +4,8 @@ Document content access: ``+=``, iteration, ``len``, indexing by position or id,
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator
-from typing import Any, overload
+from collections.abc import Iterable, Iterator
+from typing import TYPE_CHECKING, overload
 
 from .._internal._constants import NON_CONTENT
 from .._internal._tree import element_list
@@ -13,6 +13,9 @@ from .._internal._typing import Self
 from ..formats.inkscape import by_label
 from ..model.elements.core import Element
 from .ingest import SupportsSVG, to_element
+
+if TYPE_CHECKING:
+    from ..types import SortKey
 
 __all__ = ["Access"]
 
@@ -106,7 +109,7 @@ class Access:
             return self.root.get_element_by_id(item) is not None or by_label(self.root, item) is not None
         return isinstance(item, Element) and any(e is item for e in self.root.iter())
 
-    def sort(self, key: Callable[[Element], Any] | str | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
         """Reorder the top-level content by *key*, back to front, and return the document.
 
         Parameters

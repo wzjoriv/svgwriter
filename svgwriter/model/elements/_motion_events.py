@@ -12,6 +12,7 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 
 if TYPE_CHECKING:
+    from ...types import EventLike
     from ._motion import Motion
     from .core import Element
 
@@ -103,11 +104,11 @@ class Triggered:
 
     __slots__ = ("event", "motion", "source")
 
-    def __init__(self, motion: Motion, event: str, source: Element | None = None) -> None:
-        from ..._internal._presets import EVENTS
+    def __init__(self, motion: Motion, event: EventLike, source: Element | None = None) -> None:
+        from ..._internal._presets import EVENTS, Event
 
         self.motion = motion
-        self.event = EVENTS.get(event).name
+        self.event = EVENTS.get(event.name if isinstance(event, Event) else event).name
         self.source = motion.element if source is None else source
         self.source.ensure_id()
 

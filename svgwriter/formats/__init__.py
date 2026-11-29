@@ -13,11 +13,12 @@ inkscape
     Inkscape files: layers, labels, editable stars and arcs, connectors,
     guides and export hints.
 
-The registry
-------------
-The package itself is the format registry, ``svg.formats``: ``list()``, ``get(name)``, ``register``,
-``unregister(name)``, ``writer(path)``, ``reader(path)``, ``writers()`` and ``readers()``. A
-:class:`~svgwriter.Format` subclass registers itself.
+The catalogue
+-------------
+The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
+``reader(path)``, ``writers()`` and ``readers()``. A :class:`~svgwriter.Format` subclass registers
+itself in the registry, ``svg.registry.format``, which also takes ``register(instance)`` and
+``unregister(name)``.
 
 Notes
 -----
@@ -39,13 +40,11 @@ from __future__ import annotations
 from ._format import FORMATS as _FORMATS
 from ._format import Format, FormatRegistry
 
-__all__ = ["Format", "FormatRegistry", "find", "get", "list", "reader", "readers", "register", "unregister", "writer", "writers"]
+__all__ = ["Format", "FormatRegistry", "find", "get", "list", "reader", "readers", "writer", "writers"]
 
-register = _FORMATS.register
 list = _FORMATS.list  # noqa: A001
 get = _FORMATS.get
 find = _FORMATS.find
-unregister = _FORMATS.unregister
 writer = _FORMATS.writer
 reader = _FORMATS.reader
 writers = _FORMATS.writers

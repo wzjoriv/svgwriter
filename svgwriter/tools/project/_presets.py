@@ -14,7 +14,7 @@ from typing import Any, Final
 import tomlkit
 
 from ..._internal._constants import ENTRY_POINT_PREFIX
-from ..._internal._registry import Registry
+from ..._internal._registry import Catalogue, Registry
 from ...errors import ProjectError
 from ._config import check_size
 from ._constants import (
@@ -31,7 +31,7 @@ from ._notebook import notebook_of
 
 SizeChoice = str | Sequence[float | str]
 
-__all__ = ["presets", "Preset", "ProjectPresets", "create"]
+__all__ = ["PROJECT_PRESETS", "presets", "Preset", "ProjectPresets", "create"]
 
 
 @dataclass(frozen=True)
@@ -77,9 +77,9 @@ class ProjectPresets(Registry[Preset]):
     --------
     >>> import svgwriter as svg, tempfile
     >>> with tempfile.TemporaryDirectory() as folder:
-    ...     preset = svg.project.presets.register(svg.project.Preset("badge", "A round badge", folder, "blank"))
+    ...     preset = svg.registry.project_preset.register(svg.project.Preset("badge", "A round badge", folder, "blank"))
     ...     print("badge" in svg.project.presets.list())
-    ...     _ = svg.project.presets.unregister("badge")
+    ...     _ = svg.registry.project_preset.unregister("badge")
     True
     """
 
@@ -92,15 +92,18 @@ class ProjectPresets(Registry[Preset]):
         return Preset(name, item.description, path, item.extends)
 
 
-presets: Final = ProjectPresets("preset", group=ENTRY_POINT_PREFIX + "project_preset", adds="svg.project.presets.register")
-"""Every project preset by name; ``svgwriter presets`` lists them."""
+PROJECT_PRESETS: Final = ProjectPresets("preset", group=ENTRY_POINT_PREFIX + "project_preset",
+                                        adds="svg.registry.project_preset")
+"""The project preset registry, ``svg.registry.project_preset``."""
+presets: Final[Catalogue[Preset]] = Catalogue(PROJECT_PRESETS)
+"""Every project preset by name, built-in and registered; ``svgwriter presets`` lists them."""
 
 
 def _find(name: str) -> Preset:
     """The preset registered as *name*; an unknown name raises :class:`ProjectError` listing the presets."""
     found = presets.find(name)
     if found is None:
-        raise ProjectError(f"{presets.unknown(name)}; presets: {', '.join(presets.list())}")
+        raise ProjectError(f"{PROJECT_PRESETS.unknown(name)}; presets: {', '.join(presets.list())}")
     return found
 
 
@@ -181,4 +184,4 @@ def create(path: str | os.PathLike[str], preset: str = "blank", *, notebook: boo
 
 
 for _name, (_description, _extends) in BUILTIN_PRESETS.items():
-    presets.add_builtin(_name, Preset(_name, _description, TEMPLATES / _name, _extends))
+    PROJECT_PRESETS.add_builtin(_name, Preset(_name, _description, TEMPLATES / _name, _extends))
