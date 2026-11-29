@@ -81,6 +81,7 @@ __all__ = [
     "FilterInput",
     "FilterLike",
     "FontSource",
+    "FontVariations",
     "FontWeight",
     "FrameData",
     "Geometry",
@@ -94,6 +95,7 @@ __all__ = [
     "MarkerOrient",
     "NumbersLike",
     "Operator",
+    "OpticalSizing",
     "PaddingLike",
     "PaintLike",
     "PaletteSource",
@@ -201,6 +203,10 @@ FontWeight: TypeAlias = int | Literal["normal", "bold"]
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
+FontVariations: TypeAlias = Mapping[str, float] | str
+"""Variable font axis values: ``{"wght": 650, "GRAD": 50}`` or the CSS text ``'"wght" 650, "GRAD" 50'``."""
+OpticalSizing: TypeAlias = Literal["auto", "none"]
+"""``font-optical-sizing``: ``"auto"`` sets a font's ``opsz`` axis to the font size, ``"none"`` leaves it."""
 LengthAdjust: TypeAlias = _LengthAdjust
 """How text stretches to its ``text_length``: spacing only, or spacing and glyphs."""
 

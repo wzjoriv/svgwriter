@@ -5,7 +5,7 @@ import inspect
 import pytest
 
 import svgwriter as svg
-from svgwriter.model.attributes.names import PRESENTATION_ATTRIBUTES, py_name
+from svgwriter.model.attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, py_name
 from svgwriter.model.elements import Element, PresentationAttributes
 from svgwriter.model.elements._behavior._presentation import PresentationKeywords
 
@@ -45,7 +45,7 @@ def test_presentation_keywords_complete_the_presentation_attributes() -> None:
     named = _keywords(PresentationAttributes.__init__)
     extra = set(PresentationKeywords.__annotations__)
     assert not named & extra
-    assert named | extra == {py_name(name) for name in PRESENTATION_ATTRIBUTES}
+    assert named | extra == {py_name(name) for name in PRESENTATION_ATTRIBUTES | CSS_PROPERTIES}
 
 
 def test_lowercase_aliases_share_the_signature() -> None:

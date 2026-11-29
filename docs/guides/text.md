@@ -180,6 +180,58 @@ sans.measure("Total", 18, weight=700) == width
 
 Measure with the face, then draw with the family: `measure` uses the same shaping and fallback as layout.
 
+### Variable fonts
+
+A variable font has axes: weight (`wght`), width (`wdth`), slant (`slnt`), optical size (`opsz`) and
+any the designer added, such as grade (`GRAD`) or casual (`CASL`). `font_weight` and `font_style` already
+move the standard axes. `font_variation_settings` sets any axis directly, as the CSS property of that name
+does: give a mapping of tags to values, or the CSS text `'"wght" 650, "GRAD" 50'`. A setting wins over
+`font_weight` for the same axis. Axes a font does not have are ignored, and values are clamped to each
+axis's range.
+
+`font_optical_sizing` is `"auto"` by default, as in browsers: the `opsz` axis follows the font size, so
+small text gets the sturdier shapes made for it. `"none"` keeps the font's default optical size, and an
+`opsz` value in `font_variation_settings` wins over both.
+
+```python
+import svgwriter as svg
+
+family = "'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif"
+doc = svg.Document(340, 100)
+doc.text("Regular", x=10, y=30, font_family=family, font_size=22)
+doc.text("Bold and narrow", x=10, y=60, font_family=family, font_size=22,
+         font_variation_settings={"wght": 700, "wdth": 80, "GRAD": 50})
+doc.text("Caption at its own optical size", x=10, y=85, font_family=family, font_size=9)
+doc.text("Caption with the default optical size", x=170, y=85, font_family=family, font_size=9,
+         font_optical_sizing="none")
+```
+
+Both properties inherit and cascade like the other font properties: set them on a group, a `tspan`
+(`text[0:4].wrap(font_variation_settings={"wght": 800})`), a theme role or a CSS rule. Layout,
+measurement, outlines and PNG and PDF output all draw the requested instance (PDF embeds a static copy
+of the font at that position). SVG output keeps them as CSS in the `style` attribute, where browsers
+read them. PowerPoint and Word name fonts but cannot set axes, so text there keeps its measured width
+and position but shows the font's default instance.
+
+A face takes axis values too, for measuring before drawing. `face.axes` lists each axis as
+`(minimum, default, maximum)`; asking for an axis the face lacks raises `ValueError`:
+
+```python
+sans = svg.Typeface("sans-serif")
+face = sans.face()
+narrow = face.at(axes={"wdth": face.axes["wdth"][0]}) if "wdth" in face.axes else face
+narrow.measure("Total", 18) <= face.measure("Total", 18)
+```
+
+`Typeface.face(weight, style, axes={...})` and `Typeface.measure(..., axes={...})` take the same mapping,
+and `face.variation` holds the values a face is set to.
+
+Making a static copy of a variable font for PDF takes a while for large fonts, so each copy is kept: in
+memory for the session and as a file in svgwriter's user cache folder (`%LOCALAPPDATA%\svgwriter\Cache`
+on Windows, `~/Library/Caches/svgwriter` on macOS, `~/.cache/svgwriter` elsewhere), named after the font's
+contents and the axis values. A changed font file gets new copies; delete the `font-instances` folder to
+clear the cache.
+
 ### Embedding fonts
 
 An SVG file names its fonts; viewers without them substitute others. `doc.embed_fonts()` adds a

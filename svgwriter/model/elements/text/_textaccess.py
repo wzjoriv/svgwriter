@@ -8,6 +8,7 @@ import operator
 from collections.abc import Iterator, Sequence
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
+from ...._internal._typography._settled import settled_value
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...transform.matrix import Point
 from ..core import Element
@@ -110,7 +111,19 @@ class TextAccess(_Host):
         >>> Text("Hi", x=0, y=20).local_bbox() is not None
         True
         """
-        return self.local_outline().bbox
+        return settled_value(self, "bbox", self._glyph_bbox)
+
+    def _glyph_bbox(self) -> BBox | None:
+        from ...pathdata.data import BBox
+
+        left = top = float("inf")
+        right = bottom = float("-inf")
+        for box in self.layout():
+            found = box.placed_bbox()
+            if found is not None:
+                left, top = min(left, found.x), min(top, found.y)
+                right, bottom = max(right, found.x + found.width), max(bottom, found.y + found.height)
+        return BBox(left, top, right - left, bottom - top) if left <= right else None
 
     def local_outline(self) -> PathData:
         """Glyph outlines of the text in local coordinates.
