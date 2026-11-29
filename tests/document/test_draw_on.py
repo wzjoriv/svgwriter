@@ -185,7 +185,8 @@ def test_to_matplotlib_makes_a_figure_sized_to_the_document(plt):
     assert isinstance(figure, Figure)
     assert tuple(figure.get_size_inches()) == pytest.approx((2.0, 1.0))
     assert figure.axes == []
-    assert len(figure.patches) >= 2 and figure.texts
+    kinds = {type(a).__name__ for a in figure.artists}
+    assert {"PathPatch", "Text"} <= kinds
 
     physical = svg.Document(210 * svg.mm, 297 * svg.mm).to("matplotlib")
     assert tuple(physical.get_size_inches()) == pytest.approx((210 / 25.4, 297 / 25.4))
@@ -201,7 +202,7 @@ def test_to_matplotlib_options_pass_through(plt):
     doc = _scene()
     doc.rect(0, 0, 10, 10, filter="blur")
     figure = doc.to("matplotlib", fallback="drop", zorder=7)
-    assert all(a.get_zorder() == 7 for a in figure.patches)
-    assert not figure.images
+    assert all(a.get_zorder() == 7 for a in [a for a in figure.artists if type(a).__name__ == "PathPatch"])
+    assert not figure.images and not any("Image" in type(a).__name__ for a in figure.artists)
     with pytest.raises(TypeError):
         doc.to("matplotlib", colour="red")
