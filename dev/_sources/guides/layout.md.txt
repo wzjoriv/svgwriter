@@ -79,6 +79,23 @@ vertically (CSS `justify-items` and `align-items`); both default to `"stretch"`,
 children to the cell. `grid.span(child, columns=, rows=)` lets a child cover several cells; children fill
 the grid row by row, skipping cells already taken.
 
+`span` also fixes a child's cell with `column=` and `row=` (counted from 0). Fixed children are placed
+first and the rest fill the cells left free, so a short row needs no `Spacer` padding. Spans and positions
+may be fractions of a cell, for layouts in key units: a `columns=2.25` key is as wide as 2.25 cells plus
+1.25 gaps, so it lines up with the 1u keys around it.
+
+```python
+import svgwriter as svg
+
+key = lambda label: svg.VStack(svg.text(label, font_size=10), padding=4, align="center", background="box")
+tab, q, w, caps, a, enter = (key(label) for label in ("Tab", "Q", "W", "Caps", "A", "Enter"))
+board = svg.Grid(tab, q, w, caps, a, enter, columns=[24] * 4, rows=[24, 24], gap=2)
+board.span(tab, columns=1.5)
+board.span(caps, columns=1.75, row=1)
+board.span(enter, columns=1.25, column=2.75, row=1)
+print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.0 and 71.5: on the key-unit lattice
+```
+
 ## Sizing children
 
 Each child fits its content unless told otherwise. `svg.layout.item(child, ...)` sets how layouts size and
@@ -196,6 +213,20 @@ print(button.bbox.width)
 Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.
 
+Since nothing is remembered between reads, each read lays the tree out again. Reading many children in a
+loop (`[key.bbox for key in keys]`) therefore costs one layout per child; wrap the loop in
+`svg.layout.settled(...)` to lay out once and reuse it while you read (don't change the tree inside it).
+A group's own `bbox`, `visual_bbox` and outline already do this for their children.
+
+```python
+import svgwriter as svg
+
+grid = svg.Grid(*(svg.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2)
+with svg.layout.settled(grid):
+    corners = [(key.bbox.x, key.bbox.y) for key in grid]
+print(corners[21])                             # (12.0, 12.0)
+```
+
 ## Shadows, glows and strokes take room
 
 Children are measured by their `visual_bbox`: the geometric `bbox` grown by half the stroke width,
@@ -212,6 +243,39 @@ row = svg.HStack(card, svg.rect(0, 0, 60, 30, rx=4, fill="white"), gap=8)
 print(card.bbox, card.visual_bbox)
 print(row[1].bbox.x)                                     # 73: after the shadow, not at 68
 tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometry")
+```
+
+### Effects and layout size
+
+Because effects take room, an effect on a child grows the group around it: a glow on a key's legend makes
+the key taller and wider by the glow's reach. Two rules keep sized things at their size:
+
+- A group with a `background`, or a fixed `width` or `height` (on that axis), counts as its own box in its
+  parent. Its children's glows and shadows paint outside it without moving its neighbours, so a row of
+  keycaps stays evenly spaced however much the legends glow.
+- Inside a group, `measure="geometry"` lays the children out by their geometry, so the effect paints over
+  the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.
+
+A content-sized group without a background still grows by its children's effects, as before.
+
+```python
+import svgwriter as svg
+
+def key(label, measure="visual"):
+    legend = svg.text(label, font_size=12)
+    legend.filter = svg.filters.glow(radius=3)
+    return svg.VStack(legend, padding=6, align="center", background="box", measure=measure)
+
+print(round(key("A").bbox.height, 1))                       # 37.4: grown by the glow
+print(round(key("A", measure="geometry").bbox.height, 1))   # 25.4: the text and padding only
+
+def cap(**size):
+    face = svg.rect(0, 0, 20, 20, fill="white")
+    face.filter = svg.filters.glow(radius=3)
+    return svg.VStack(face, measure="geometry", **size)
+
+print(svg.HStack(cap(), cap(), gap=2).bbox.width)                   # 66: room for both glows
+print(svg.HStack(cap(width=20), cap(width=20), gap=2).bbox.width)   # 42: the glows paint over the gap
 ```
 
 ## Layout order and drawing order

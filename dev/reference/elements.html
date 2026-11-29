@@ -5804,6 +5804,35 @@ is <code class="docutils literal notranslate"><span class="pre">0</span> <span c
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.structure.Svg.bbox">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Svg.bbox" title="Link to this definition">¶</a></dt>
+<dd><p>The box the <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> takes up in its parent’s coordinates.</p>
+<p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> takes up its viewport (<code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>), as its
+parent measures it. The root has no parent, so its box is its content’s, in its own user
+units, like a group’s <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code>; <code class="docutils literal notranslate"><span class="pre">Document.content_bbox()</span></code> gives the
+painted bounds (strokes and effects included) and <code class="docutils literal notranslate"><span class="pre">Document.fit()</span></code> sizes the canvas to them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>BBox or None</em> – The box, or None without content (root) or without a size in user units (nested).</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=10.0, y=20.0, width=30.0, height=40.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Svg</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">10</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=5.0, y=5.0, width=20.0, height=10.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-197-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-197-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Svg.defs">
 <span class="sig-name descname"><span class="pre">defs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.elements.structure.Defs" title="svgwriter.model.elements.structure._containers.Defs"><span class="pre">Defs</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_svg.html#Svg.defs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Svg.defs" title="Link to this definition">¶</a></dt>
@@ -5824,7 +5853,7 @@ is <code class="docutils literal notranslate"><span class="pre">0</span> <span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-197-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-198-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6010,7 +6039,7 @@ an id if it has none. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-203-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-204-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Use.geometry_attributes">
@@ -6218,7 +6247,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-208-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-209-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.Character.index">
@@ -6269,7 +6298,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-212-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-213-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6299,7 +6328,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-213-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-214-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6325,7 +6354,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-214-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-215-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.fill">
@@ -6423,7 +6452,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-215-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-216-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6451,7 +6480,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-216-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-217-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6510,7 +6539,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-218-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-219-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7385,7 +7414,7 @@ Defaults to the library’s default precision.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-240-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-241-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Gradient.transform_attribute">
@@ -9003,7 +9032,7 @@ merge come along in dependency order.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-292-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-293-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9045,7 +9074,7 @@ elements. A remote URL is left to the viewer; PNG/PDF export draws it transparen
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-293-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-294-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10017,7 +10046,7 @@ one instant, so they take only the moment. Presets added with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-323-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-324-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.Motion.element">
@@ -10096,7 +10125,7 @@ function need not be registered; <code class="xref py py-data docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-325-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-326-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10608,6 +10637,7 @@ rewritten to the matched start shape, which looks the same.</p>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg"><code class="docutils literal notranslate"><span class="pre">Svg</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg.with_size"><code class="docutils literal notranslate"><span class="pre">Svg.with_size()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg.bbox"><code class="docutils literal notranslate"><span class="pre">Svg.bbox</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg.defs"><code class="docutils literal notranslate"><span class="pre">Svg.defs()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg.category"><code class="docutils literal notranslate"><span class="pre">Svg.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Svg.tag"><code class="docutils literal notranslate"><span class="pre">Svg.tag</span></code></a></li>
