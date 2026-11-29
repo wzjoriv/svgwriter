@@ -4,6 +4,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -15,6 +17,8 @@ def _load(path: Path, name: str):
     return module
 
 
+pytest.importorskip("docutils")
+pytest.importorskip("sphinx")
 tool = _load(ROOT / "scripts" / "svgwriter_tools" / "_snippets.py", "_svgwriter_snippets_test")
 ext = _load(ROOT / "docs" / "_ext" / "snippet_images.py", "_snippet_images_test")
 
