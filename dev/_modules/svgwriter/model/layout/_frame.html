@@ -578,7 +578,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">LayoutMeasure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_choice</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_measure</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Frame.append">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.append">[docs]</a>

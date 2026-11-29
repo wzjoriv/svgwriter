@@ -798,7 +798,7 @@
 
 <div class="viewcode-block" id="Theme.attributes">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.attributes">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The geometry a role sets as attributes (``rx``, ``ry``, ``r``); SVG 1.1 CSS cannot style them.</span>
 
 <span class="sd">        Parameters</span>
@@ -808,7 +808,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        dict of str to str</span>
+<span class="sd">        dict of str to object</span>
 <span class="sd">            Attribute names and values; empty when the role sets no geometry.</span>
 
 <span class="sd">        Raises</span>
