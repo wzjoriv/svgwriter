@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Layout - svgwriter 2.16.0</title>
+        <title>Layout - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -449,6 +449,49 @@ a new child) all show on the next read.</p>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
 </section>
+<section id="shadows-glows-and-strokes-take-room">
+<h2>Shadows, glows and strokes take room<a class="headerlink" href="#shadows-glows-and-strokes-take-room" title="Link to this heading">¶</a></h2>
+<p>Children are measured by their <code class="docutils literal notranslate"><span class="pre">visual_bbox</span></code>: the geometric <code class="docutils literal notranslate"><span class="pre">bbox</span></code> grown by half the stroke width,
+markers and filter effects such as drop shadows, glows and blurs (clipped to the filter region). A card
+with a shadow therefore keeps its shadow clear of the next card. Pass <code class="docutils literal notranslate"><span class="pre">measure=&quot;geometry&quot;</span></code> to lay out
+by the bare geometry instead, letting effects overlap neighbours.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="n">dx</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">visual_bbox</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>                                     <span class="c1"># 73: after the shadow, not at 68</span>
+<span class="n">tight</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-4-1.svg" />
+</figcaption>
+</figure>
+</section>
+<section id="layout-order-and-drawing-order">
+<h2>Layout order and drawing order<a class="headerlink" href="#layout-order-and-drawing-order" title="Link to this heading">¶</a></h2>
+<p>A frame keeps the layout order of its children (its <code class="docutils literal notranslate"><span class="pre">slots</span></code>) apart from their drawing order.
+<code class="docutils literal notranslate"><span class="pre">to_front()</span></code>, <code class="docutils literal notranslate"><span class="pre">to_back()</span></code>, <code class="docutils literal notranslate"><span class="pre">bring_forward()</span></code>, <code class="docutils literal notranslate"><span class="pre">send_backward()</span></code>, <code class="docutils literal notranslate"><span class="pre">swap()</span></code> and <code class="docutils literal notranslate"><span class="pre">sort()</span></code> change only which
+child paints over which; nothing moves. <code class="docutils literal notranslate"><span class="pre">move(child,</span> <span class="pre">index)</span></code> changes the place in the layout and leaves
+the drawing order alone. It works for stacks and grids.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">))</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>              <span class="c1"># a now paints over b and c, still first in the row</span>
+<span class="n">row</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>            <span class="c1"># c goes first in the row, still painted between b and a</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">round</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">slots</span><span class="p">])</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-5-1.svg" />
+</figcaption>
+</figure>
+</section>
 <section id="text-sizes">
 <h2>Text sizes<a class="headerlink" href="#text-sizes" title="Link to this heading">¶</a></h2>
 <p>Text is measured by its line box: the advance width of its characters, shaped like the renderer shapes
@@ -469,7 +512,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -541,6 +584,8 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
 <li><a class="reference internal" href="#stacks">Stacks</a></li>
 <li><a class="reference internal" href="#grids">Grids</a></li>
 <li><a class="reference internal" href="#changes-re-lay-the-group-out">Changes re-lay the group out</a></li>
+<li><a class="reference internal" href="#shadows-glows-and-strokes-take-room">Shadows, glows and strokes take room</a></li>
+<li><a class="reference internal" href="#layout-order-and-drawing-order">Layout order and drawing order</a></li>
 <li><a class="reference internal" href="#text-sizes">Text sizes</a></li>
 <li><a class="reference internal" href="#units">Units</a></li>
 <li><a class="reference internal" href="#output-and-export">Output and export</a></li>
@@ -555,7 +600,7 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

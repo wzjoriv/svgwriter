@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._motion - svgwriter 2.16.0</title>
+        <title>svgwriter.model.elements._motion - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -317,8 +317,9 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">Generic</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._animation._scenes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -339,10 +340,22 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">AnimateMotion</span><span class="p">,</span> <span class="n">Ease</span><span class="p">,</span> <span class="n">Set</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">behaviors</span> <span class="k">as</span> <span class="n">_behaviors</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span><span class="p">,</span> <span class="n">EventLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Motion"</span><span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Behavior</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">P</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""Type-checking stand-in for a behavior on ``element.animate``: its options, without the element and time."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">function</span> <span class="o">=</span> <span class="n">function</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">motion</span><span class="p">:</span> <span class="n">Motion</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Motion</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>  <span class="c1"># pragma: no cover</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_longest_contour</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -427,13 +440,18 @@
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"element"</span><span class="p">,)</span>
 
+    <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+        <span class="n">bob</span> <span class="o">=</span> <span class="n">_Behavior</span><span class="p">(</span><span class="n">_behaviors</span><span class="o">.</span><span class="n">bob</span><span class="p">)</span>
+        <span class="n">breathe</span> <span class="o">=</span> <span class="n">_Behavior</span><span class="p">(</span><span class="n">_behaviors</span><span class="o">.</span><span class="n">breathe</span><span class="p">)</span>
+        <span class="n">wiggle</span> <span class="o">=</span> <span class="n">_Behavior</span><span class="p">(</span><span class="n">_behaviors</span><span class="o">.</span><span class="n">wiggle</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">element</span> <span class="o">=</span> <span class="n">element</span>
 
 <div class="viewcode-block" id="Motion.on">
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.on">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Triggered</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The presets started by a pointer event instead of the clock: ``el.animate.on("click").pulse()``.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">EventLike</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Triggered</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.</span>
 
 <span class="sd">        Each preset's ``begin`` becomes a delay after the event. SVG in browsers and viewers plays the</span>
 <span class="sd">        animation when the event happens, and can replay it; still images, PDF and video show the resting</span>
@@ -441,8 +459,9 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        event : str</span>
-<span class="sd">            ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"`` or ``"blur"``.</span>
+<span class="sd">        event : str or Event</span>
+<span class="sd">            ``"click"``, ``"hover"``, ``"leave"``, ``"press"``, ``"release"``, ``"focus"``, ``"blur"``, an SVG</span>
+<span class="sd">            1.1 event name, or any name registered with ``svg.registry.event``.</span>
 <span class="sd">        source : Element, optional</span>
 <span class="sd">            The element the event happens on, such as a button that animates something else. Defaults to</span>
 <span class="sd">            this element.</span>
@@ -454,8 +473,8 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If *event* is not a known event name.</span>
+<span class="sd">        UnknownNameError</span>
+<span class="sd">            If *event* is not registered; the message suggests the closest names.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -542,6 +561,12 @@
             <span class="n">scene</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span>
 
+        <span class="k">try</span><span class="p">:</span>  <span class="c1"># the options only: the scene supplies the element and the time</span>
+            <span class="n">signature</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+            <span class="n">attach</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">signature</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>  <span class="c1"># type: ignore[attr-defined]</span>
+                <span class="n">parameters</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">signature</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())[</span><span class="mi">2</span><span class="p">:],</span> <span class="n">return_annotation</span><span class="o">=</span><span class="s2">"Motion"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>  <span class="c1"># pragma: no cover - builtins without signatures</span>
+            <span class="k">pass</span>
         <span class="k">return</span> <span class="n">attach</span>
 
 <div class="viewcode-block" id="Motion.apply">
@@ -739,7 +764,7 @@
 
 <div class="viewcode-block" id="Motion.follow">
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.follow">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">follow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_DURATION</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">follow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="n">PathData</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_DURATION</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
                <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rotate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
                <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Travel along *path* (an element or path data), turning with it when *rotate*."""</span>
@@ -883,7 +908,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../../../../_static/documentation_options.js?v=cf593800"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

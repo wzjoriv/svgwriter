@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.document - svgwriter 2.16.0</title>
+        <title>svgwriter.document - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
@@ -338,7 +338,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.formats.io.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Document"</span><span class="p">]</span>
 
@@ -413,7 +413,7 @@
 <span class="sd">    (Length(value=210.0, unit=&lt;Unit.MM: 'mm'&gt;), 210.0)</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Svg</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -453,6 +453,53 @@
             <span class="k">if</span> <span class="n">close</span><span class="p">:</span>
                 <span class="n">message</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"; did you mean </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">))</span><span class="si">}</span><span class="s2">?"</span>
         <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Document.from_object">
+<a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_object">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_object</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A new document holding a Python object, read by the first converter in ``svg.registry.converter`` that takes it.</span>
+
+<span class="sd">        Built in: matplotlib figures, networkx, igraph and rustworkx graphs, objects with ``_repr_svg_``</span>
+<span class="sd">        (or only ``_repr_png_`` / ``_repr_jpeg_``), PIL images, numpy pixel arrays, ``skia.Picture`` and</span>
+<span class="sd">        ``skia.Path``; elements, documents (copied) and objects with ``__svgwriter__`` work too. Objects</span>
+<span class="sd">        that bring their own ``&lt;svg&gt;`` (figures, ``_repr_svg_``, pictures) keep its size; the others are</span>
+<span class="sd">        fitted to their content. :meth:`add` takes the same objects into an existing document.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        item : object</span>
+<span class="sd">            What to read.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Document</span>
+<span class="sd">            A new document.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If no converter reads *item*.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        to : The other direction: a Python object from a document.</span>
+<span class="sd">        from_string : Parse text in a file format.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document.from_object(np.zeros((2, 3, 4)))</span>
+<span class="sd">        &gt;&gt;&gt; doc.root.width, doc.root.height</span>
+<span class="sd">        (3.0, 2.0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.Document.from_object(svg.circle(5, 5, 5)).root.view_box</span>
+<span class="sd">        ViewBox(min_x=0.0, min_y=0.0, width=10.0, height=10.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._document.ingest</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_object</span>
+
+        <span class="k">return</span> <span class="n">from_object</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span></div>
+
 
 <div class="viewcode-block" id="Document.from_string">
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_string">[docs]</a>
@@ -603,7 +650,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../../_static/documentation_options.js?v=cf593800"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

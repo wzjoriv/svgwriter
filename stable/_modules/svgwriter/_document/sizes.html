@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter._document.sizes - svgwriter 2.16.0</title>
+        <title>svgwriter._document.sizes - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -316,8 +316,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIZES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BUILTIN_SIZES</span><span class="p">,</span> <span class="n">IDENTIFIER_SEPARATORS</span><span class="p">,</span> <span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span>
@@ -339,7 +340,7 @@
 <div class="viewcode-block" id="PageSize">
 <a class="viewcode-back" href="../../../reference/document.html#svgwriter.PageSize">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">PageSize</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PageSize</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A canvas size: a width and a height counted in one unit.</span>
 
 <span class="sd">    Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own</span>
@@ -373,6 +374,12 @@
     <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">units</span><span class="p">:</span> <span class="n">Unit</span> <span class="o">=</span> <span class="n">Unit</span><span class="o">.</span><span class="n">NONE</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The page to scale with its size (``doc.add(size)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">page_picture</span>
+
+        <span class="k">return</span> <span class="n">page_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="PageSize.of">
 <a class="viewcode-back" href="../../../reference/document.html#svgwriter.PageSize.of">[docs]</a>
@@ -560,7 +567,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../../../_static/documentation_options.js?v=cf593800"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

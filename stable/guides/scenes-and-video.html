@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Scenes and video - svgwriter 2.16.0</title>
+        <title>Scenes and video - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -448,7 +448,7 @@ animation presets):</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
         <span class="n">stem</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">76</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
         <span class="n">stem</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">sway</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>                        <span class="c1"># by name, once it is in the scene</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sun</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">behaviors</span><span class="o">.</span><span class="n">hover</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sun</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">behaviors</span><span class="o">.</span><span class="n">bob</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sun</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.84</span> <span class="o">-</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
@@ -463,12 +463,13 @@ animation presets):</p>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">self.attach(element,</span> <span class="pre">function,</span> <span class="pre">**options)</span></code> is typed with the function’s own options, so editors
 complete and check them, and it returns the element; <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code> does the same by
-name once the element is in a scene’s document (outside one it raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>). Behaviours run in
+name once the element is in a scene’s document (outside one it raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>). There it shows only
+the behaviour’s options (<code class="docutils literal notranslate"><span class="pre">element.animate.bob(height=,</span> <span class="pre">period=)</span></code>), in editors and <code class="docutils literal notranslate"><span class="pre">inspect.signature</span></code> alike. Behaviours run in
 the order they were attached, all before <code class="docutils literal notranslate"><span class="pre">update(seconds)</span></code>, so <code class="docutils literal notranslate"><span class="pre">update</span></code> sees their result.</p>
 <p><code class="docutils literal notranslate"><span class="pre">element.home</span></code> is a copy of the element taken when its first behaviour is attached. Start each frame
 from it (<code class="docutils literal notranslate"><span class="pre">element.matrix</span> <span class="pre">=</span> <span class="pre">element.home.matrix</span></code>, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in behaviours <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>, <code class="docutils literal notranslate"><span class="pre">hover</span></code> and <code class="docutils literal notranslate"><span class="pre">breathe</span></code> (in <code class="docutils literal notranslate"><span class="pre">svg.video.behaviors</span></code>) work this way, about the
+built-in behaviours <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>, <code class="docutils literal notranslate"><span class="pre">bob</span></code> and <code class="docutils literal notranslate"><span class="pre">breathe</span></code> (in <code class="docutils literal notranslate"><span class="pre">svg.video.behaviors</span></code>) work this way, about the
 element’s anchor. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior(name=...,</span> <span class="pre">replace=True)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.list()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.get</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.unregister</span></code> follow the same rules as animation presets, and behaviours
 and animation presets share one set of names, since both are reached through <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>.</p>
@@ -621,7 +622,7 @@ numpy array. Mix footage with vector animation in <code class="docutils literal 
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

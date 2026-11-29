@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.16.0</title>
+        <title>Export and import - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -355,7 +355,8 @@ in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclass
 <li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A registered format name or an extension such as <code class="docutils literal notranslate"><span class="pre">&quot;.pdf&quot;</span></code>.</p></li>
 <li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Export the SMIL animation frame at this many seconds (see
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.at()</span></code>) instead of the document as written. Defaults to
-None, which keeps animations (formats without animation show t = 0).</p></li>
+None, which keeps animations (formats without animation draw the
+document as written and report the animations dropped).</p></li>
 <li><p><strong>**options</strong> – Passed to the exporter function (see each format in <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>).</p></li>
 </ul>
 </dd>
@@ -561,7 +562,7 @@ animated document. Defaults to None.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

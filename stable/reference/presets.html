@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Preset libraries - svgwriter 2.16.0</title>
+        <title>Preset libraries - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -530,6 +530,9 @@ registered with <code class="xref py py-data docutils literal notranslate"><span
 <span class="go">(True, True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-6-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -567,6 +570,9 @@ color); None draws them black.</p></li>
 <span class="go">(8, 'rotate(30)')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-7-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -729,6 +735,9 @@ the current theme’s primary, secondary, accent and surface colors.</p></li>
 <span class="go">('pattern', 5)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-12-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -828,6 +837,9 @@ when the gradient is built: build it inside <code class="docutils literal notran
 <span class="go">(1.0, 6)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-16-0-0.svg" />
+</figure>
 </dd></dl>
 
 <p id="module-svgwriter.library.filters">Ready-made filters: <code class="docutils literal notranslate"><span class="pre">element.filter</span> <span class="pre">=</span> <span class="pre">svg.filters.glow(4)</span></code>.</p>
@@ -1095,6 +1107,9 @@ palette’s translucent shadow color).</p></li>
 <span class="go">['feGaussianBlur', 'feOffset', 'feFlood', 'feComposite', 'feMerge']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-25-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2068,6 +2083,9 @@ draws black.</p></li>
 <span class="go">('auto', 10.0, 'red')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-61-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2748,12 +2766,14 @@ when none applies; the transforms blend about the elements’ anchors.</p>
 
 <section id="registries">
 <h2>Registries<a class="headerlink" href="#registries" title="Link to this heading">¶</a></h2>
-<p>Every registry (the preset kinds, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code> and
-the command line’s <code class="docutils literal notranslate"><span class="pre">commands</span></code>) is a <code class="docutils literal notranslate"><span class="pre">Registry</span></code>; see <a class="reference internal" href="../guides/extending.html"><span class="std std-doc">Extending svgwriter</span></a>.</p>
+<p>Every registry lives under <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code> (the preset kinds, <code class="docutils literal notranslate"><span class="pre">theme</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">renderer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">project_preset</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span></code>) and is a <code class="docutils literal notranslate"><span class="pre">Registry</span></code>; see <a class="reference internal" href="../guides/extending.html"><span class="std std-doc">Extending svgwriter</span></a>.
+The catalogues <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code> are <code class="docutils literal notranslate"><span class="pre">Catalogue</span></code> views that look
+entries up.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.Registry">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Registry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">builtins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Registry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Registry" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>]</p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>Entries of one kind by name: built-in ones, and user ones that add to or replace them.</p>
 <p>Every registry works the same way: <a class="reference internal" href="#svgwriter.Registry.register" title="svgwriter.Registry.register"><code class="xref py py-meth docutils literal notranslate"><span class="pre">register()</span></code></a> as a decorator (bare or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and
 <code class="docutils literal notranslate"><span class="pre">replace=</span></code>) or a call, <a class="reference internal" href="#svgwriter.Registry.list" title="svgwriter.Registry.list"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list()</span></code></a>, <a class="reference internal" href="#svgwriter.Registry.get" title="svgwriter.Registry.get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a> and <a class="reference internal" href="#svgwriter.Registry.unregister" title="svgwriter.Registry.unregister"><code class="xref py py-meth docutils literal notranslate"><span class="pre">unregister()</span></code></a>. A taken name raises an error
@@ -2767,14 +2787,14 @@ name is not found or the registry is listed.</p>
 <li><p><strong>builtins</strong> (<em>callable</em><em>, </em><em>optional</em>) – Imports the built-in entries; called once, before the first lookup or registration. Defaults to
 None, for registries filled at import time.</p></li>
 <li><p><strong>group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The entry-point group plugins register into. Defaults to None, which is <code class="docutils literal notranslate"><span class="pre">&quot;svgwriter.&lt;kind&gt;&quot;</span></code>.</p></li>
-<li><p><strong>adds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – What adds an entry, for the unknown-name message (<code class="docutils literal notranslate"><span class="pre">&quot;svg.themes.register&quot;</span></code>). Defaults to None,
+<li><p><strong>adds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – What adds an entry, for the unknown-name message (<code class="docutils literal notranslate"><span class="pre">&quot;svg.registry.theme&quot;</span></code>). Defaults to None,
 which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.registry.&lt;kind&gt;&quot;</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">group</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">group</span>
 <span class="go">(True, 'svgwriter.theme')</span>
 </pre></div>
 </div>
@@ -2912,6 +2932,46 @@ which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.
 <dt class="sig sig-object py" id="svgwriter.Registry.restore">
 <span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">T</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Registry.restore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Registry.restore" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.Catalogue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Catalogue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><span class="pre">Registry</span></a><span class="p"><span class="pre">[</span></span><span class="pre">T</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Catalogue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Catalogue" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<p>A read-only view of a registry: the entries by name, built-in and registered ones alike.</p>
+<p>Catalogues (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>) look entries up; adding one goes through the registry
+under <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>. An entry is also an attribute (<code class="docutils literal notranslate"><span class="pre">svg.themes.dark</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>registry</strong> (<a class="reference internal" href="#svgwriter.Registry" title="svgwriter.Registry"><em>Registry</em></a>) – The registry viewed.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">dark</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="s2">"register"</span><span class="p">)</span>
+<span class="go">(True, False)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Catalogue.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Catalogue.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Catalogue.get" title="Link to this definition">¶</a></dt>
+<dd><p>The entry named <em>name</em>; an unknown name raises <code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code> with the closest names.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Catalogue.find">
+<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Catalogue.find"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Catalogue.find" title="Link to this definition">¶</a></dt>
+<dd><p>The entry named <em>name</em>, or None.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Catalogue.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_registry.html#Catalogue.list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Catalogue.list" title="Link to this definition">¶</a></dt>
+<dd><p>Every name, built-in and registered.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -3078,6 +3138,12 @@ which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.
 <li><a class="reference internal" href="#svgwriter.Registry.restore"><code class="docutils literal notranslate"><span class="pre">Registry.restore()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.Catalogue"><code class="docutils literal notranslate"><span class="pre">Catalogue</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.Catalogue.get"><code class="docutils literal notranslate"><span class="pre">Catalogue.get()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Catalogue.find"><code class="docutils literal notranslate"><span class="pre">Catalogue.find()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Catalogue.list"><code class="docutils literal notranslate"><span class="pre">Catalogue.list()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -3091,7 +3157,7 @@ which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

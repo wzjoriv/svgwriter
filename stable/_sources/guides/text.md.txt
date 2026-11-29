@@ -52,6 +52,24 @@ word[[0, -1]].font_weight = "bold"                           # first and last le
 print(word[::2].chars)
 ```
 
+Ranges and selections take the same accessors as elements. `effect`, `animate` and `interact` move the
+characters onto a layer of their own, a copy of the text placed just above it that shows only them
+(`text[a:b].isolate()`), so a filter, an animation or a hover style reaches exactly those characters while
+everything stays live text. The same range reuses its layer, and a text that is not in a document yet keeps
+the layer and places it beside itself when it joins one. `path_effect` reshapes the characters' outlines
+into a new `<path>` and leaves the text as it is.
+
+```python
+banner = svg.Document(320, 60)
+line = svg.text("into the cold night", x=10, y=40, font_size=28)
+line[9:13].effect.ice(animate=False)              # before the text joins the document
+banner.add(line)
+line[9:13].animate.fade_in(1)                     # the same layer, now animated
+line[14:19].interact.hover(fill="crimson")        # only "night" reacts to the pointer
+line[[0, 1, 2, 3]].animate.spin(4)                # a selection animates every run
+scribble = line[0:4].path_effect.roughen(seed=1)  # a new <path>
+```
+
 Scaling or skewing one character has no SVG text form; those calls raise and point to
 `text.glyphs()`, which returns one outline `<path>` per character, styled like its run:
 

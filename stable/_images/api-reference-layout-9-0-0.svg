@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="136.8421" viewBox="-2 -2 38 26" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="13.92" height="5.92" viewBox="-0.96 -0.96 13.92 5.92" version="1.1">
   <g>
-    <rect x="0" y="0" width="10" height="10"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(24)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(0 12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(12 12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(24 12)"/>
+    <rect id="s4f9bdd-a" x="0" y="0" width="4" height="4"/>
+    <rect id="s4f9bdd-b" x="0" y="0" width="4" height="4" transform="translate(4)"/>
+    <rect id="s4f9bdd-c" x="0" y="0" width="4" height="4" transform="translate(8)"/>
   </g>
 </svg>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Demos - svgwriter 2.16.0</title>
+        <title>Demos - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -345,35 +345,36 @@ the same parameters written as a GIF. Outputs: SVG, PNG, PDF and GIF. <a class="
 UI from <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code> and <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, with controls for the shell style, key shape, keypad layout, display
 font, size and alignment, history line, key font and weight, spacing and palette. Outputs: SVG, PNG and PDF. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/calculator-kit/calculator-kit.ipynb">Notebook</a>.</p>
 </section>
-<section id="effects">
-<h2>Effects<a class="headerlink" href="#effects" title="Link to this heading">¶</a></h2>
-<p><img alt="A retro game title screen with fire and metal title words and glowing menu buttons" src="_images/effects.gif" /></p>
-<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/effects"><code class="docutils literal notranslate"><span class="pre">demos/effects</span></code></a>: a retro game title screen
+<section id="game-title-screen">
+<h2>Game title screen<a class="headerlink" href="#game-title-screen" title="Link to this heading">¶</a></h2>
+<p><img alt="A retro game title screen with fire and metal title words and glowing menu buttons" src="_images/game-title-screen.gif" /></p>
+<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen"><code class="docutils literal notranslate"><span class="pre">demos/game-title-screen</span></code></a>: a retro game title screen
 whose two title words carry their own effects (still selectable text), a blinking “Press start” and menu
 buttons that glow and respond to hover and click, with controls for the title and each effect. Outputs: an
-animated SVG and a GIF. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/effects/effects.ipynb">Notebook</a>.</p>
+animated SVG and a GIF. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb">Notebook</a>.</p>
 </section>
-<section id="planets-lesson">
-<h2>Planets lesson<a class="headerlink" href="#planets-lesson" title="Link to this heading">¶</a></h2>
-<p><img alt="The eight planets with their orbits to scale" src="_images/planets-explainer.gif" /></p>
-<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/planets-explainer"><code class="docutils literal notranslate"><span class="pre">demos/planets-explainer</span></code></a>: a four-slide
+<section id="solar-system-lesson">
+<h2>Solar System lesson<a class="headerlink" href="#solar-system-lesson" title="Link to this heading">¶</a></h2>
+<p><img alt="The eight planets with their orbits to scale" src="_images/solar-system-lesson.gif" /></p>
+<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson"><code class="docutils literal notranslate"><span class="pre">demos/solar-system-lesson</span></code></a>: a four-slide
 classroom lesson on the Solar System as <code class="docutils literal notranslate"><span class="pre">Scene</span></code> classes: a title slide with the lesson’s goals, the planets’
 orbits to scale, the Sun beside Betelgeuse with 100 Suns counted up, and a quiz whose answers appear when their
-question is clicked. Outputs: a video, an animated SVG per slide and one PowerPoint deck
-(<code class="docutils literal notranslate"><span class="pre">pptx</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">deck</span> <span class="pre">=</span> <span class="pre">true</span> <span class="pre">}</span></code>) with slide effects and click triggers for the quiz. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/planets-explainer/planets-explainer.ipynb">Notebook</a>.</p>
+question is clicked. A shared <code class="docutils literal notranslate"><span class="pre">LessonSlide</span></code> base in <code class="docutils literal notranslate"><span class="pre">scenes/</span></code> gives every slide its size, background,
+heading and time scale. Outputs: an animated SVG and a GIF per slide and one PowerPoint deck
+(<code class="docutils literal notranslate"><span class="pre">pptx</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">deck</span> <span class="pre">=</span> <span class="pre">true</span> <span class="pre">}</span></code>) with slide effects and click triggers for the quiz. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb">Notebook</a>.</p>
 </section>
-<section id="blobs">
-<h2>Blobs<a class="headerlink" href="#blobs" title="Link to this heading">¶</a></h2>
-<p><img alt="A website hero banner with gooey blobs" src="_images/blobs.gif" /></p>
-<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/blobs"><code class="docutils literal notranslate"><span class="pre">demos/blobs</span></code></a>: a website hero banner: a headline
-and a “Get started” button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/blobs/blobs.ipynb">Notebook</a>.</p>
+<section id="hero-banner">
+<h2>Hero banner<a class="headerlink" href="#hero-banner" title="Link to this heading">¶</a></h2>
+<p><img alt="A website hero banner with gooey blobs" src="_images/hero-banner.gif" /></p>
+<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner"><code class="docutils literal notranslate"><span class="pre">demos/hero-banner</span></code></a>: a website hero banner: a headline
+and a “Get started” button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb">Notebook</a>.</p>
 </section>
-<section id="poster">
-<h2>Poster<a class="headerlink" href="#poster" title="Link to this heading">¶</a></h2>
-<p><img alt="An A4 poster inviting people to a beach clean-up" src="_images/poster.png" /></p>
-<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/poster"><code class="docutils literal notranslate"><span class="pre">demos/poster</span></code></a>: an A4 print poster drawn in
+<section id="beach-clean-up-poster">
+<h2>Beach clean-up poster<a class="headerlink" href="#beach-clean-up-poster" title="Link to this heading">¶</a></h2>
+<p><img alt="An A4 poster inviting people to a beach clean-up" src="_images/beach-cleanup-poster.png" /></p>
+<p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster"><code class="docutils literal notranslate"><span class="pre">demos/beach-cleanup-poster</span></code></a>: an A4 print poster drawn in
 millimetres: an invitation to a beach clean-up with gradients, patterns, a route with markers, drawn icons of what to bring and a schedule read from CSV, and controls for the theme, an accent hue shift and the event’s title, date, time and place. Outputs: a true-size
-PDF, a 300 dpi PNG and an SVG. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/poster/poster.ipynb">Notebook</a>.</p>
+PDF, a 300 dpi PNG and an SVG. <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb">Notebook</a>.</p>
 <p>Each demo’s <code class="docutils literal notranslate"><span class="pre">output/</span></code> folder holds its built SVG, PDF, PNG and PowerPoint files, so you can open the results
 without running anything (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/dev.py</span> <span class="pre">svgwriter</span> <span class="pre">demo-outputs</span> <span class="pre">build</span></code> rebuilds them). The pictures on this page are built from the demos by <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/dev.py</span> <span class="pre">svgwriter</span> <span class="pre">gallery</span></code>.</p>
 </section>
@@ -437,10 +438,10 @@ without running anything (<code class="docutils literal notranslate"><span class
 <li><a class="reference internal" href="#">Demos</a><ul>
 <li><a class="reference internal" href="#playing-card">Playing card</a></li>
 <li><a class="reference internal" href="#calculator-kit">Calculator kit</a></li>
-<li><a class="reference internal" href="#effects">Effects</a></li>
-<li><a class="reference internal" href="#planets-lesson">Planets lesson</a></li>
-<li><a class="reference internal" href="#blobs">Blobs</a></li>
-<li><a class="reference internal" href="#poster">Poster</a></li>
+<li><a class="reference internal" href="#game-title-screen">Game title screen</a></li>
+<li><a class="reference internal" href="#solar-system-lesson">Solar System lesson</a></li>
+<li><a class="reference internal" href="#hero-banner">Hero banner</a></li>
+<li><a class="reference internal" href="#beach-clean-up-poster">Beach clean-up poster</a></li>
 </ul>
 </li>
 </ul>
@@ -452,7 +453,7 @@ without running anything (<code class="docutils literal notranslate"><span class
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=de14517b"></script>
+</div><script src="_static/documentation_options.js?v=cf593800"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

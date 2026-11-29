@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Extending svgwriter - svgwriter 2.16.0</title>
+        <title>Extending svgwriter - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,7 +321,8 @@
         <article role="main" id="furo-main-content">
           <section id="extending-svgwriter">
 <h1>Extending svgwriter<a class="headerlink" href="#extending-svgwriter" title="Link to this heading">¶</a></h1>
-<p>Everything svgwriter finds by name lives in a registry, and every registry works the same way:</p>
+<p>Everything you can add to svgwriter lives in one place, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>, and every registry works
+the same way:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -383,6 +384,22 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element (<code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.effect</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> making an element respond to the pointer (<code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interaction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code> (<code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>); <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.path_effect</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
+<td><p>events starting animations (<code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code>): <code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code> with the SVG 1.1 event it starts on</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.event</span></code> (an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>) and in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code></p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code>, used by <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, tweens and morphs</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code></p></td>
@@ -391,30 +408,32 @@
 <td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>), used by measuring, outlines and PNG, PDF and EPS text</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> (a path, paths, or a function returning them)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> instances</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> instances, joining <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.formats</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Format</span></code> subclasses (one instance each)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Format</span></code> subclasses (one instance each; the class line registers it), joining <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array, joining <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.renderer</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.project.Preset</span></code> starter folders (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.project.Preset</span></code> starter folders (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>), joining <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command line</p></td>
-<td><p>click commands</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.command</span></code></p></td>
+<td><p>click commands for the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command line</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry. The catalogues (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, …) look entries up, built-in and registered alike;
+adding one always goes through <code class="docutils literal notranslate"><span class="pre">svg.registry</span></code>.</p>
 <p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
@@ -422,7 +441,7 @@
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">bob</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 
 
@@ -455,8 +474,16 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"poster-50x70"</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>   <span class="c1"># the size preset, by name</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">()))</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
-<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">bob</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rise</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">glow</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"gold"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+
+<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>
@@ -470,14 +497,51 @@
 <span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>       <span class="c1"># measured, outlined and rendered with the file</span>
 
-<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"bob"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
-                   <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"stepped_opacity"</span><span class="p">)]:</span>
+<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"rise"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
+                   <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">),</span>
+                   <span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"stepped_opacity"</span><span class="p">)]:</span>
     <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>            <span class="c1"># tests and notebooks can clean up</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-0-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-extending-0-1.svg" />
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
+  <style type="text/css">.sd493ed-filtered-1{filter:url(#sd493ed-filter1)}</style>
+  <style id="sd493ed-svgwriter-hover" type="text/css">#sd493ed-circle1:hover { stroke:orange !important;stroke-width:3 !important }</style>
+  <style id="sd493ed-svgwriter-theme" type="text/css">.sd493ed-role-shape { fill:#0f766e;stroke:none }</style>
+  <defs>
+    <pattern id="sd493ed-pattern1" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="6" fill="firebrick" stroke="white"/>
+    </pattern>
+    <linearGradient id="sd493ed-linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.1" stop-color="#fdd16c"/>
+      <stop offset="0.2" stop-color="#febc4f"/>
+      <stop offset="0.3" stop-color="#fea535"/>
+      <stop offset="0.4" stop-color="#fc8c1f"/>
+      <stop offset="0.5" stop-color="#f97316"/>
+      <stop offset="0.6" stop-color="#e1601f"/>
+      <stop offset="0.7" stop-color="#c84e22"/>
+      <stop offset="0.8" stop-color="#b03d22"/>
+      <stop offset="0.9" stop-color="#972d21"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <filter id="sd493ed-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sd493ed-feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
+      <feFlood id="sd493ed-feFlood1" flood-color="#f97316" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="sd493ed-feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle id="sd493ed-circle1" cx="30" cy="30" r="25" style="fill:url(#sd493ed-linearGradient1)" class="sd493ed-role-shape sd493ed-filtered-1" fill="url(#sd493ed-linearGradient1) #dc7b33" stroke="none">
+    <animateTransform attributeName="transform" from="0 0" to="0 -2" additive="sum" begin="0s" dur="0.5s" fill="freeze" type="translate"/>
+    <animateTransform attributeName="transform" from="0 0" to="0 2" additive="sum" begin="0.5s" dur="0.5s" fill="freeze" type="translate"/>
+  </circle>
+  <text x="5" y="55" font-family="Brand Serif">Brand</text>
+</svg>
+</div><img alt="What the code above draws" src="../_images/guides-extending-0-1.svg" />
 <img alt="What the code above draws" src="../_images/guides-extending-0-2.svg" />
 </figcaption>
 </figure>
@@ -485,11 +549,11 @@
 <section id="themes">
 <h2>Themes<a class="headerlink" href="#themes" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#ff6600"</span><span class="p">})</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>          <span class="c1"># the brand's primary colour, by role</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"brand"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"brand"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -506,7 +570,7 @@
 
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.count"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"count"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"count"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -514,15 +578,58 @@
 </figure>
 <p>See <a class="reference internal" href="export.html#your-own-formats"><span class="std std-ref">Export and import</span></a> for reading, multi-page formats and lookups.</p>
 </section>
+<section id="converters">
+<h2>Converters<a class="headerlink" href="#converters" title="Link to this heading">¶</a></h2>
+<p>Formats deal in files and bytes; converters deal in live Python objects. Override <code class="docutils literal notranslate"><span class="pre">to</span></code> to make an object
+(<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), and <code class="docutils literal notranslate"><span class="pre">reads</span></code> with <code class="docutils literal notranslate"><span class="pre">read</span></code> to take one in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>);
+yours are asked before the built-in ones:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Swatch</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"swatch"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SwatchConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Swatch</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Swatch</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">))</span>
+
+
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Swatch</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"swatch"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-extending-3-0.svg" />
+</figure>
+</section>
+<section id="events">
+<h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
+<p>Custom events register by name with the SVG 1.1 event they start on; see
+<a class="reference internal" href="animation.html#started-by-a-click-or-hover"><span class="std std-ref">Animation</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">,</span> <span class="n">svg</span><span class="o">=</span><span class="s2">"mousedown"</span><span class="p">)</span>
+<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">()</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" />
+</figure>
+</section>
 <section id="renderers">
 <h2>Renderers<a class="headerlink" href="#renderers" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
 
 
 <span class="c1"># svgwriter animate scene.py --renderer flat</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -533,8 +640,9 @@
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"badge-preset"</span><span class="p">)</span>
 <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"# {{ project_name }}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">presets</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A round badge"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">presets</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A round badge"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"badge"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">presets</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -543,9 +651,14 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">click</span>
 
 
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">command</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">help</span><span class="o">=</span><span class="s2">"Say hello."</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"hello from a plugin"</span><span class="p">)</span>
+
+
+<span class="c1"># svgwriter hello</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -640,6 +753,8 @@ svgwriter keeps working.</p>
 <li><a class="reference internal" href="#presets">Presets</a></li>
 <li><a class="reference internal" href="#themes">Themes</a></li>
 <li><a class="reference internal" href="#formats">Formats</a></li>
+<li><a class="reference internal" href="#converters">Converters</a></li>
+<li><a class="reference internal" href="#events">Events</a></li>
 <li><a class="reference internal" href="#renderers">Renderers</a></li>
 <li><a class="reference internal" href="#project-presets">Project presets</a></li>
 <li><a class="reference internal" href="#command-line-commands">Command-line commands</a></li>
@@ -655,7 +770,7 @@ svgwriter keeps working.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

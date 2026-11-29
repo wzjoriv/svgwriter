@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Command line - svgwriter 2.16.0</title>
+        <title>Command line - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -398,7 +398,7 @@ to a record with <code class="docutils literal notranslate"><span class="pre">av
 (<code class="docutils literal notranslate"><span class="pre">svg.capabilities(refresh=True)</span></code> checks again).</p>
 <p>Each program can also be named by an environment variable, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_&lt;NAME&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>,
 <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_LATEX</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DVISVGM</span></code>, …), which wins over <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
-<p>Packages add commands through the <code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code> entry-point group, and <code class="docutils literal notranslate"><span class="pre">commands.register(command)</span></code>
+<p>Packages add commands through the <code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code> entry-point group, and <code class="docutils literal notranslate"><span class="pre">svg.registry.command(command)</span></code>
 adds one at run time (see <a class="reference internal" href="../guides/extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.tools.cli.app">
@@ -464,30 +464,6 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 </div>
 </dd></dl>
 
-<dl class="py data">
-<dt class="sig sig-object py" id="svgwriter.tools.cli.commands">
-<span class="sig-name descname"><span class="pre">commands</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Final" title="(in Python v3.15)"><span class="pre">Final</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="presets.html#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><span class="pre">Registry</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Command</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.tools.cli.commands" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">commands.register(command)</span></code>, or the <code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code> entry points.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">click</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span><span class="p">,</span> <span class="n">main</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@commands</span><span class="o">.</span><span class="n">register</span>
-<span class="gp">... </span><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">help</span><span class="o">=</span><span class="s2">"Say hello."</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"hello"</span><span class="p">])</span>
-<span class="go">hello</span>
-<span class="go">0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">commands</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
-</pre></div>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Commands beside the built-in ones</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 
@@ -551,7 +527,6 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 <li><a class="reference internal" href="#svgwriter.tools.cli.app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.capabilities"><code class="docutils literal notranslate"><span class="pre">capabilities()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.tools.cli.commands"><code class="docutils literal notranslate"><span class="pre">commands</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -565,7 +540,7 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../_static/documentation_options.js?v=cf593800"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

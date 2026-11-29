@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.graphs._draw - svgwriter 2.16.0</title>
+        <title>svgwriter.library.graphs._draw - svgwriter 2.18.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.16.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.18.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.16.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.18.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.16.0</span>
+  <span class="sidebar-versions-label">2.18.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -337,6 +337,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"draw"</span><span class="p">,</span> <span class="s2">"is_graph"</span><span class="p">]</span>
 
@@ -402,8 +403,8 @@
 <div class="viewcode-block" id="draw">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.graphs.draw">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layout</span><span class="p">:</span> <span class="n">Layout</span> <span class="o">=</span> <span class="s2">"spring"</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">GRAPH_SIZE</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-               <span class="n">edge_labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">node_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">NODE_RADIUS</span><span class="p">,</span> <span class="n">node_fill</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">NODE_FILL</span><span class="p">,</span>
-               <span class="n">edge_stroke</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">EDGE_STROKE</span><span class="p">,</span> <span class="n">edge_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">EDGE_WIDTH</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
+               <span class="n">edge_labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">node_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">NODE_RADIUS</span><span class="p">,</span> <span class="n">node_fill</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="n">NODE_FILL</span><span class="p">,</span>
+               <span class="n">edge_stroke</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="n">EDGE_STROKE</span><span class="p">,</span> <span class="n">edge_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">EDGE_WIDTH</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Draw a networkx, igraph or rustworkx graph as SVG elements you can restyle afterwards.</span>
 
 <span class="sd">    Nodes become ``&lt;circle&gt;`` elements (id ``node-&lt;name&gt;``), edges ``&lt;line&gt;``</span>
@@ -564,7 +565,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=de14517b"></script>
+</div><script src="../../../../_static/documentation_options.js?v=cf593800"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
