@@ -425,7 +425,7 @@
 <span class="sd">    element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and it returns the motion</span>
 <span class="sd">    for chaining (None is accepted). The function stays an ordinary typed function, so</span>
 <span class="sd">    :meth:`Motion.apply &lt;svgwriter.Motion.apply&gt;` calls it with full completion; the name works wherever</span>
-<span class="sd">    presets are looked up (``element.animate.bob(...)``, :meth:`Motion.stagger &lt;svgwriter.Motion.stagger&gt;`).</span>
+<span class="sd">    presets are looked up (``element.animate.rise(...)``, :meth:`Motion.stagger &lt;svgwriter.Motion.stagger&gt;`).</span>
 <span class="sd">    Use bare, or with ``name=`` and ``replace=``; a replaced built-in stays reachable as a class attribute</span>
 <span class="sd">    (``svg.Motion.spin(motion, ...)``), so a replacement can wrap it.</span>
 
@@ -433,18 +433,18 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; @svg.registry.animation</span>
-<span class="sd">    ... def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -&gt; svg.Motion:</span>
+<span class="sd">    ... def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -&gt; svg.Motion:</span>
 <span class="sd">    ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)</span>
 <span class="sd">    &gt;&gt;&gt; dot = svg.circle(10, 10, 4)</span>
-<span class="sd">    &gt;&gt;&gt; _ = dot.animate.apply(bob, height=4).fade_out(begin=1)</span>
-<span class="sd">    &gt;&gt;&gt; _ = dot.animate.bob(begin=2)</span>
+<span class="sd">    &gt;&gt;&gt; _ = dot.animate.apply(rise, height=4).fade_out(begin=1)</span>
+<span class="sd">    &gt;&gt;&gt; _ = dot.animate.rise(begin=2)</span>
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in dot.children]</span>
 <span class="sd">    ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']</span>
-<span class="sd">    &gt;&gt;&gt; svg.registry.animation(bob)  # doctest: +ELLIPSIS</span>
+<span class="sd">    &gt;&gt;&gt; svg.registry.animation(rise)  # doctest: +ELLIPSIS</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
-<span class="sd">    ValueError: animation 'bob' is already registered by ...bob; pass replace=True to replace it</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.registry.animation.unregister("bob")</span>
+<span class="sd">    ValueError: animation 'rise' is already registered by ...rise; pass replace=True to replace it</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.animation.unregister("rise")</span>
 <span class="sd">    """</span>
 
     <span class="nd">@overload</span>

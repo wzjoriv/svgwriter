@@ -550,7 +550,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 <span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Hop</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mf">1.0</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
-<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">element</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">bob</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">element</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span> <span class="o">=</span> <span class="n">Hop</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">cy</span> <span class="o">=</span> <span class="mi">31</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">cy</span><span class="p">)</span>
@@ -6268,6 +6268,111 @@ be transformed freely.</p>
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.animate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">animate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">SelectionMotion</span></span><a class="headerlink" href="#svgwriter.model.elements.text.CharacterSelection.animate" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">sel.animate.fade_in(1)</span></code>; each run moves onto a layer of its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>SelectionMotion</em> – The presets, run on the layer of every run.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello world"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isolate</span><span class="p">(),</span> <span class="n">line</span><span class="p">[</span><span class="mi">6</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span><span class="o">.</span><span class="n">isolate</span><span class="p">())]</span>
+<span class="go">['animate', 'animate']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-212-0-0.svg" />
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Animation presets on every run</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.interact">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interact</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">SelectionInteractions</span></span><a class="headerlink" href="#svgwriter.model.elements.text.CharacterSelection.interact" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">sel.interact.hover(fill=&quot;tomato&quot;)</span></code>; each returns the selection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>SelectionInteractions</em> – The presets, applied to the layer of every run.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello world"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">picked</span> <span class="o">=</span> <span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">picked</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">picked</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+  <style id="s9de946-svgwriter-hover" type="text/css">#s9de946-text2:hover { fill:tomato !important } #s9de946-text1:hover { fill:tomato !important }</style>
+  <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
+  <text id="s9de946-text2" x="0" y="30"><tspan visibility="hidden"><tspan visibility="hidden">H</tspan></tspan><tspan visibility="hidden">ello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text id="s9de946-text1" x="0" y="30">H<tspan visibility="hidden">ello world</tspan></text>
+</svg>
+</div></figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Interaction presets on every run</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.path_effect">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">path_effect</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">PathEffects</span></span><a class="headerlink" href="#svgwriter.model.elements.text.CharacterSelection.path_effect" title="Link to this definition">¶</a></dt>
+<dd><p>Path effects on the outline of every selected character (<a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.to_path" title="svgwriter.model.elements.text.CharacterSelection.to_path"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_path()</span></code></a>); each returns a new path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>PathEffects</em> – The path effects, bound to the selection’s outline.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello world"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span>
+<span class="go">'path'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-214-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.to_path">
+<span class="sig-name descname"><span class="pre">to_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/text/_selection.html#CharacterSelection.to_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.text.CharacterSelection.to_path" title="Link to this definition">¶</a></dt>
+<dd><p>The outlines of every selected character as one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code>, styled like the first run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>**kwargs</strong> – Attributes set on the path.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Path</em> – The outline path, with the text’s transform baked in.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the selection is empty.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+<span class="go">'red'</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.ranges">
 <span class="sig-name descname"><span class="pre">ranges</span></span><a class="headerlink" href="#svgwriter.model.elements.text.CharacterSelection.ranges" title="Link to this definition">¶</a></dt>
@@ -9763,7 +9868,7 @@ one instant, so they take only the moment. Presets added with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-316-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-320-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.Motion.element">
@@ -9842,7 +9947,7 @@ function need not be registered; <code class="xref py py-data docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-318-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-322-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10423,6 +10528,10 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.of"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.of()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.chars"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.chars</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.effect"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.effect</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.animate"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.animate</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.interact"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.interact</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.path_effect"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.path_effect</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.to_path"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.to_path()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.text.CharacterSelection.ranges"><code class="docutils literal notranslate"><span class="pre">CharacterSelection.ranges</span></code></a></li>
 </ul>
 </li>

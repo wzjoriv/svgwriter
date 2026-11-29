@@ -323,7 +323,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">overload</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span><span class="p">,</span> <span class="n">FOLLOWERS</span><span class="p">,</span> <span class="n">ISOLATED_LAYERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownAttributeError</span><span class="p">,</span> <span class="n">UnknownKeywordError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNOWN_ATTRIBUTES</span><span class="p">,</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">,</span> <span class="n">svg_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_value</span>
@@ -589,7 +589,7 @@
 <span class="sd">        &gt;&gt;&gt; class Hop(svg.Scene):</span>
 <span class="sd">        ...     width, height, duration = 40, 40, 1.0</span>
 <span class="sd">        ...     def build(self, doc):</span>
-<span class="sd">        ...         self.dot = doc.circle(20, 30, 4).animate.hover(height=10).element</span>
+<span class="sd">        ...         self.dot = doc.circle(20, 30, 4).animate.bob(height=10).element</span>
 <span class="sd">        &gt;&gt;&gt; scene = Hop()</span>
 <span class="sd">        &gt;&gt;&gt; scene.dot.cy = 31</span>
 <span class="sd">        &gt;&gt;&gt; float(scene.dot.home.cy)</span>
@@ -709,6 +709,8 @@
             <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="p">}</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="s2">"_id_owner"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">FOLLOWERS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># the original's pending layers and isolation cache stay its own</span>
+        <span class="n">duplicate</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">ISOLATED_LAYERS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">duplicate</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>

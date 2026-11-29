@@ -319,7 +319,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._character</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterRange</span>
@@ -327,10 +328,12 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...color.paint</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaintValue</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectionEffects</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathEffects</span><span class="p">,</span> <span class="n">SelectionEffects</span><span class="p">,</span> <span class="n">SelectionInteractions</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motion</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CharacterSelection"</span><span class="p">,</span> <span class="s2">"runs_of"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CharacterSelection"</span><span class="p">,</span> <span class="s2">"SelectionMotion"</span><span class="p">,</span> <span class="s2">"runs_of"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">runs_of</span><span class="p">(</span><span class="n">positions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
@@ -342,6 +345,61 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">runs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">position</span><span class="p">,</span> <span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">runs</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SelectionMotion</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``selection.animate``: each animation preset or behavior runs on the layer of every run of the selection.</span>
+
+<span class="sd">    Every :attr:`Element.animate &lt;svgwriter.model.elements.Element.animate&gt;` preset is here with its own</span>
+<span class="sd">    arguments; each call returns this object to chain.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    motions : sequence of Motion</span>
+<span class="sd">        The presets of each run's layer.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
+<span class="sd">    &gt;&gt;&gt; line = doc.text("Hello world", x=0, y=30)</span>
+<span class="sd">    &gt;&gt;&gt; _ = line[[0, 6]].animate.fade_in(1).spin(2)</span>
+<span class="sd">    &gt;&gt;&gt; [[child.tag for child in layer.children if not isinstance(child, str) and child.tag.startswith("anim")]</span>
+<span class="sd">    ...  for layer in (line[0:1].isolate(), line[6:7].isolate())]</span>
+<span class="sd">    [['animate', 'animateTransform'], ['animate', 'animateTransform']]</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"motions"</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">motions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Motion</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">motions</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">motions</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionMotion</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run the animation preset or behavior registered as *name* on every run: ``sel.animate("fade_in", 1)``."""</span>
+        <span class="k">for</span> <span class="n">motion</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">motions</span><span class="p">:</span>
+            <span class="n">motion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">SelectionMotion</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="n">motion</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">motion</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">motions</span><span class="p">]</span>
+
+        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">methods</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">methods</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__call__</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionMotion</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">:</span>
+                <span class="n">method</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span>
+
+        <span class="k">return</span> <span class="n">run</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motion</span>
+
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">Motion</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"SelectionMotion(runs=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">motions</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
 
 
 <div class="viewcode-block" id="CharacterSelection">
@@ -430,6 +488,104 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectionEffects</span>
 
         <span class="k">return</span> <span class="n">SelectionEffects</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">animate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionMotion</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Animation presets on every run: ``sel.animate.fade_in(1)``; each run moves onto a layer of its own.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        SelectionMotion</span>
+<span class="sd">            The presets, run on the layer of every run.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
+<span class="sd">        &gt;&gt;&gt; line = doc.text("Hello world", x=0, y=30)</span>
+<span class="sd">        &gt;&gt;&gt; _ = line[[0, 6]].animate.fade_in(1)</span>
+<span class="sd">        &gt;&gt;&gt; [layer.children[-1].tag for layer in (line[0:1].isolate(), line[6:7].isolate())]</span>
+<span class="sd">        ['animate', 'animate']</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">SelectionMotion</span><span class="p">([</span><span class="n">run</span><span class="o">.</span><span class="n">animate</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">interact</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionInteractions</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Interaction presets on every run: ``sel.interact.hover(fill="tomato")``; each returns the selection.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        SelectionInteractions</span>
+<span class="sd">            The presets, applied to the layer of every run.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
+<span class="sd">        &gt;&gt;&gt; line = doc.text("Hello world", x=0, y=30)</span>
+<span class="sd">        &gt;&gt;&gt; picked = line[[0, 6]]</span>
+<span class="sd">        &gt;&gt;&gt; picked.interact.hover(fill="tomato") is picked</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectionInteractions</span>
+
+        <span class="k">return</span> <span class="n">SelectionInteractions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path_effect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathEffects</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Path effects on the outline of every selected character (:meth:`to_path`); each returns a new path.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PathEffects</span>
+<span class="sd">            The path effects, bound to the selection's outline.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; line = svg.text("Hello world", x=0, y=30, font_size=20)</span>
+<span class="sd">        &gt;&gt;&gt; line[[0, 6]].path_effect.roughen(seed=1).tag</span>
+<span class="sd">        'path'</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">path_effect</span>
+
+<div class="viewcode-block" id="CharacterSelection.to_path">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.to_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The outlines of every selected character as one ``&lt;path&gt;``, styled like the first run.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Attributes set on the path.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            The outline path, with the text's transform baked in.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the selection is empty.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.text("Hello", x=0, y=20, fill="red")[[0, 4]].to_path().get("fill")</span>
+<span class="sd">        'red'</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the selection is empty, so it has no outline"</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+        <span class="n">boxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">box</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">_boxes</span><span class="p">()]</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">placed</span><span class="p">()</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">),</span> <span class="n">PathData</span><span class="p">())</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">_styled_path</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">boxes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">source</span> <span class="k">if</span> <span class="n">boxes</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"CharacterSelection(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="si">!r}</span><span class="s2">, runs=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span></div>

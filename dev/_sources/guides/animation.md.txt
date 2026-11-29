@@ -36,7 +36,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups | `stagger(preset, step=)` (each child starts `step` seconds after the last) |
-| Behaviours (in a scene) | `wiggle(angle=, period=)`, `hover(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Behaviours](scenes-and-video.md#behaviours)) |
+| Behaviours (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Behaviours](scenes-and-video.md#behaviours)) |
 
 Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
 state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.at(t)`, video,
@@ -122,7 +122,8 @@ svg.registry.event.unregister("longpress")
 A misspelled name raises `svg.errors.UnknownNameError` with the closest names.
 
 For a style that holds only while the pointer is over an element, use `interact.hover` with presentation
-properties; it is written as a CSS `:hover` rule:
+properties; it is written as a CSS `:hover` rule. `fill`, `stroke`, `stroke_width`, `opacity`, `fill_opacity`,
+`stroke_opacity` and `filter` are typed keywords, and any other presentation property passes by name:
 
 ```python
 key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
@@ -152,7 +153,7 @@ default, and it returns the motion so calls chain:
 
 ```python
 @svg.registry.animation
-def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
+def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
         ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
     half = dur / 2
@@ -162,14 +163,14 @@ def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float =
 
 stage = svg.Document(100, 100)
 dot = stage.circle(20, 40, 6, fill="teal")
-dot.animate.apply(bob, height=12).fade_out(begin=1)   # typed: editors complete and check the options
-dot.animate.bob(begin=2)                              # by name, like the built-in presets
+dot.animate.apply(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
+dot.animate.rise(begin=2)                              # by name, like the built-in presets
 row = stage.group()
 row += [svg.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
-row.animate.stagger("bob", step=0.2, height=6)
-stage.at(0.5)       # the dot at the top of its bob, the row part-way through its stagger
+row.animate.stagger("rise", step=0.2, height=6)
+stage.at(0.5)       # the dot at the top of its rise, the row part-way through its stagger
 print(svg.registry.animation.list()[-1])
-svg.registry.animation.unregister("bob")
+svg.registry.animation.unregister("rise")
 ```
 
 The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`

@@ -382,6 +382,74 @@ once as a <code class="docutils literal notranslate"><span class="pre">Character
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-text-3-0.svg" />
 </figure>
+<p>Ranges and selections take the same accessors as elements. <code class="docutils literal notranslate"><span class="pre">effect</span></code>, <code class="docutils literal notranslate"><span class="pre">animate</span></code> and <code class="docutils literal notranslate"><span class="pre">interact</span></code> move the
+characters onto a layer of their own, a copy of the text placed just above it that shows only them
+(<code class="docutils literal notranslate"><span class="pre">text[a:b].isolate()</span></code>), so a filter, an animation or a hover style reaches exactly those characters while
+everything stays live text. The same range reuses its layer, and a text that is not in a document yet keeps
+the layer and places it beside itself when it joins one. <code class="docutils literal notranslate"><span class="pre">path_effect</span></code> reshapes the characters’ outlines
+into a new <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and leaves the text as it is.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">banner</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"into the cold night"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">)</span>
+<span class="n">line</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">13</span><span class="p">]</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">ice</span><span class="p">(</span><span class="n">animate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>              <span class="c1"># before the text joins the document</span>
+<span class="n">banner</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="n">line</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">13</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                     <span class="c1"># the same layer, now animated</span>
+<span class="n">line</span><span class="p">[</span><span class="mi">14</span><span class="p">:</span><span class="mi">19</span><span class="p">]</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>        <span class="c1"># only "night" reacts to the pointer</span>
+<span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>                <span class="c1"># a selection animates every run</span>
+<span class="n">scribble</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># a new &lt;path&gt;</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-text-4-0.svg" />
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="320" height="60" viewBox="0 0 320 60" version="1.1">
+  <style type="text/css">.sbf49b3-filtered-1{filter:url(#sbf49b3-filter1)}</style>
+  <style id="sbf49b3-svgwriter-hover" type="text/css">#sbf49b3-text1:hover { fill:crimson !important }</style>
+  <defs>
+    <linearGradient id="sbf49b3-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.05" stop-color="#f7fbff"/>
+      <stop offset="0.1" stop-color="#edf7ff"/>
+      <stop offset="0.15" stop-color="#e2f4ff"/>
+      <stop offset="0.2" stop-color="#d6f2fd"/>
+      <stop offset="0.25" stop-color="#caf0f8"/>
+      <stop offset="0.3" stop-color="#bfedf6"/>
+      <stop offset="0.35" stop-color="#b4eaf5"/>
+      <stop offset="0.4" stop-color="#a8e6f3"/>
+      <stop offset="0.45" stop-color="#9ce3f1"/>
+      <stop offset="0.5" stop-color="#90e0ef"/>
+      <stop offset="0.55" stop-color="#79d2e6"/>
+      <stop offset="0.6" stop-color="#62c3de"/>
+      <stop offset="0.65" stop-color="#49b4d6"/>
+      <stop offset="0.7" stop-color="#2ea5cf"/>
+      <stop offset="0.75" stop-color="#0096c7"/>
+      <stop offset="0.8" stop-color="#0084bc"/>
+      <stop offset="0.85" stop-color="#0073b0"/>
+      <stop offset="0.9" stop-color="#0061a4"/>
+      <stop offset="0.95" stop-color="#005097"/>
+      <stop offset="1" stop-color="#023e8a"/>
+    </linearGradient>
+    <filter id="sbf49b3-filter1" x="94.683" y="1.205" width="85.591" height="57.575" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="sbf49b3-feGaussianBlur1" in="SourceAlpha" stdDeviation="1.606" result="feGaussianBlur1-out"/>
+      <feFlood id="sbf49b3-feFlood1" flood-color="#bde0fe" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="sbf49b3-feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sbf49b3-feGaussianBlur2" in="SourceAlpha" stdDeviation="0.964" result="feGaussianBlur2-out"/>
+      <feSpecularLighting id="sbf49b3-feSpecularLighting1" in="feGaussianBlur2-out" surfaceScale="0.964" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
+        <feDistantLight azimuth="150" elevation="35"/>
+      </feSpecularLighting>
+      <feComposite id="sbf49b3-feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+      <feComposite id="sbf49b3-feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite3-out"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="10" y="40" font-size="28"><tspan visibility="hidden">into</tspan> the <tspan visibility="hidden">cold</tspan> <tspan visibility="hidden">night</tspan></text>
+  <text x="10" y="40" font-size="28">into<tspan visibility="hidden"> the </tspan><tspan visibility="hidden"><tspan visibility="hidden">cold</tspan></tspan><tspan visibility="hidden"> </tspan><tspan visibility="hidden"><tspan visibility="hidden">night</tspan></tspan><animateTransform attributeName="transform" from="0 122.7236 32.7607" to="360 122.7236 32.7607" additive="sum" begin="0s" dur="4s" fill="freeze" type="rotate"/></text>
+  <text id="sbf49b3-text1" x="10" y="40" font-size="28"><tspan visibility="hidden">into the </tspan><tspan visibility="hidden"><tspan visibility="hidden">cold</tspan></tspan><tspan visibility="hidden"> </tspan>night</text>
+  <text x="10" y="40" font-size="28" fill="url(#sbf49b3-linearGradient1) #7ac1dd" class="sbf49b3-filtered-1"><tspan visibility="hidden">into the </tspan>cold<tspan visibility="hidden"> night</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
+</svg>
+</div></figcaption>
+</figure>
 <p>Scaling or skewing one character has no SVG text form; those calls raise and point to
 <code class="docutils literal notranslate"><span class="pre">text.glyphs()</span></code>, which returns one outline <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> per character, styled like its run:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outlines</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"BIG"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">glyphs</span><span class="p">()</span>
@@ -389,7 +457,7 @@ once as a <code class="docutils literal notranslate"><span class="pre">Character
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-5-0.svg" />
 </figure>
 </section>
 <section id="outlines-and-measurement">
@@ -402,8 +470,8 @@ once as a <code class="docutils literal notranslate"><span class="pre">Character
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-text-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-6-1.svg" />
 </figcaption>
 </figure>
 <p>Text takes part in boolean operations (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">-</span> <span class="pre">text</span></code>) and clipping (<code class="docutils literal notranslate"><span class="pre">art.clip(text)</span></code>) through its
@@ -476,7 +544,7 @@ variable font covering a whole range). It works like a CSS <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-7-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">from_files</span></code> reads each face’s family, weight (OS/2 weight class), style and width from inside the
 file, never from its name: the typographic family comes first, so “Inter SemiBold” files join “Inter”,
@@ -506,7 +574,7 @@ instead (<code class="docutils literal notranslate"><span class="pre">local(...)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
 </figure>
 <p>Embed only fonts whose licence allows it. For output that needs no fonts at all, convert text to
 outlines with <code class="docutils literal notranslate"><span class="pre">text.to_path()</span></code>.</p>
@@ -536,7 +604,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first
