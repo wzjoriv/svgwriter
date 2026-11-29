@@ -37,15 +37,16 @@ whose two title words carry their own effects (still selectable text), a blinkin
 buttons that glow and respond to hover and click, with controls for the title and each effect. Outputs: an
 animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb).
 
-## Planets lesson
+## Solar System lesson
 
-![The eight planets with their orbits to scale](_static/demos/planets-explainer.gif)
+![The eight planets with their orbits to scale](_static/demos/solar-system-lesson.gif)
 
-[`demos/planets-explainer`](https://github.com/wzjoriv/svgwriter/tree/main/demos/planets-explainer): a four-slide
+[`demos/solar-system-lesson`](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson): a four-slide
 classroom lesson on the Solar System as `Scene` classes: a title slide with the lesson's goals, the planets'
 orbits to scale, the Sun beside Betelgeuse with 100 Suns counted up, and a quiz whose answers appear when their
-question is clicked. Outputs: a video, an animated SVG per slide and one PowerPoint deck
-(`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/planets-explainer/planets-explainer.ipynb).
+question is clicked. A shared `LessonSlide` base in `scenes/` gives every slide its size, background,
+heading and time scale. Outputs: an animated SVG and a GIF per slide and one PowerPoint deck
+(`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb).
 
 ## Hero banner
 

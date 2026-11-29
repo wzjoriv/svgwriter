@@ -1,5 +1,5 @@
 """
-matplotlib interop: svgwriter elements drawn onto matplotlib axes as native, editable artists.
+Documents drawn onto matplotlib axes as native, editable artists (the ``matplotlib`` converter).
 """
 
 from __future__ import annotations
@@ -13,15 +13,14 @@ from ._constants import CLOSEPOLY, CURVE4, LINETO, MOVETO, POINTS_PER_UNIT
 
 if TYPE_CHECKING:
     from ..document import Document
-    from ..model.elements.core import Element
 
-__all__ = ["to_matplotlib"]
+__all__ = ["draw_matplotlib"]
 
 
 def _codes(data: Any) -> tuple[np.ndarray, np.ndarray]:
     """Vertices and matplotlib path codes for path data (curves as cubic Béziers)."""
     from ..model.pathdata.commands import ClosePath, CurveTo, LineTo, MoveTo, QuadTo
-    from ._skia import from_skia, to_skia
+    from ..ops import from_skia, to_skia
 
     vertices: list[tuple[float, float]] = []
     codes: list[int] = []
@@ -52,43 +51,12 @@ def _codes(data: Any) -> tuple[np.ndarray, np.ndarray]:
     return np.array(vertices, dtype=float).reshape(-1, 2), np.array(codes, dtype=np.uint8)
 
 
-def to_matplotlib(item: Element | Document, ax: Any, *, flip: bool = True) -> list[Any]:
-    """Draw an element or document onto matplotlib axes as ``PathPatch`` artists.
+def draw_matplotlib(document: Document, ax: Any, *, flip: bool = True) -> list[Any]:
+    """Draw *document* onto matplotlib axes as editable ``PathPatch`` artists (the ``matplotlib`` converter).
 
-    Outlines keep their curves, solid fill and stroke colors, opacity and
-    stroke width; each artist stays editable in matplotlib (``set_facecolor``
-    and so on). Gradients become their average color and patterns their
-    tiles, as in the other vector exports.
-
-    Parameters
-    ----------
-    item : Element or Document
-        What to draw.
-    ax : matplotlib.axes.Axes
-        Target axes; data coordinates are svgwriter user units.
-    flip : bool, optional
-        Point the y axis down like SVG by inverting the axes' y limits.
-        Defaults to True.
-
-    Returns
-    -------
-    list of matplotlib.patches.PathPatch
-        The artists added, in paint order.
-
-    Raises
-    ------
-    ImportError
-        If matplotlib is not installed (``pip install 'pysvgwriter[plot]'``).
-
-    See Also
-    --------
-    svgwriter.Document.add : The other direction (figures into documents).
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> # import matplotlib.pyplot as plt; fig, ax = plt.subplots()
-    >>> # svg.ops.to_matplotlib(svg.star(0, 0, 10, fill="gold"), ax)
+    Outlines keep their curves, solid fill and stroke colors, opacity and stroke width. Gradients become
+    their average color and patterns their tiles, as in the other vector exports. *flip* points the y axis
+    down like SVG. Returns the artists in paint order.
     """
     try:
         from matplotlib.patches import PathPatch
@@ -97,11 +65,7 @@ def to_matplotlib(item: Element | Document, ax: Any, *, flip: bool = True) -> li
         raise missing("matplotlib", "drawing into matplotlib") from error
 
     from .._internal._flat._flatten import flatten
-    from ..document import Document
 
-    document = item if isinstance(item, Document) else Document()
-    if not isinstance(item, Document):
-        document.add(item.clone())
     scene = flatten(document)
     artists = []
     for entry in scene.items:

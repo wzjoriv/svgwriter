@@ -9,14 +9,27 @@ from typing import Final
 
 __all__ = [
     "BUILTIN_SIZES",
+    "CLOSEPOLY",
+    "CURVE4",
     "IDENTIFIER_SEPARATORS",
     "INLINE_STYLE",
     "LANDSCAPE_SUFFIX",
+    "LINETO",
+    "MOVETO",
+    "POINTS_PER_UNIT",
     "PORTRAIT_SUFFIX",
     "RASTER_REPRS",
 ]
 
 RASTER_REPRS: Final = ("_repr_png_", "_repr_jpeg_")
+
+MOVETO: Final = 1
+LINETO: Final = 2
+CURVE4: Final = 4
+CLOSEPOLY: Final = 79
+"""matplotlib path codes."""
+POINTS_PER_UNIT: Final = 0.75
+"""matplotlib line widths are in points: 0.75 per user unit (CSS pixel)."""
 
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 

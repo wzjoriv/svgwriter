@@ -40,16 +40,21 @@ def _path_effect(data: svg.PathData) -> svg.PathData:
     return data
 
 
+class _Converter(svg.Converter):
+    def to(self, document: svg.Document) -> str:
+        return "converted"
+
+
 ENTRIES: dict[str, Any] = {
     "animation": _animation, "behavior": _behavior, "shape": _element, "pattern": _definition,
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
-    "interaction": _interaction, "path_effect": _path_effect,
+    "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
 }
-"""A sample entry per decorator kind (sizes, fonts and interpolators register differently)."""
+"""A sample entry per decorator kind (sizes, fonts, events and interpolators register differently)."""
 
 
 def test_every_kind_is_reachable_by_name() -> None:
-    assert set(svg.registry.KINDS) == {*ENTRIES, "size", "font", "interpolator"}
+    assert set(svg.registry.KINDS) == {*ENTRIES, "size", "font", "interpolator", "event"}
     for kind, registry in svg.registry.KINDS.items():
         assert getattr(svg.registry, kind) is registry and registry.kind == kind
         assert registry.adds == f"svg.registry.{kind}" and registry.group == f"svgwriter.{kind}"
@@ -78,6 +83,14 @@ def test_decorator_and_call_forms(kind: str) -> None:
     assert "zz_called" not in registry.list()
     with pytest.raises(svg.errors.UnknownNameError, match=rf"\(svg\.registry\.{kind} adds one\)"):
         registry.get("zz_called")
+
+
+def test_events_register_by_call() -> None:
+    event = svg.registry.event("zz-tap", svg="click")
+    try:
+        assert event == svg.registry.Event("zz-tap", "click") and svg.registry.event.get("zz-tap") is event
+    finally:
+        svg.registry.event.unregister("zz-tap")
 
 
 def test_sizes_register_by_call() -> None:

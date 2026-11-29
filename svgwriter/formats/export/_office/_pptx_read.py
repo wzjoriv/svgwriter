@@ -70,14 +70,15 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
 
 def _clicked_effect(element: Any, effect: Any, source: Any) -> None:
     """Apply *effect* to *element* so it starts when *source* is clicked (``id.click+delay``)."""
+    from ....model.elements import EventStart
     from ....model.elements.animation import AnimationElement
 
+    source.ensure_id()
     before = {id(node) for node in element.iter()}
     apply_effect(element, effect)
-    start = f"{source.ensure_id()}.click"
     for node in element.iter():
         if id(node) not in before and isinstance(node, AnimationElement):
-            node.set("begin", f"{start}+{effect.begin:g}s" if effect.begin else start)
+            node.attributes["begin"] = EventStart(source, "click", effect.begin)
 
 
 def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:

@@ -117,15 +117,15 @@ def test_poster_invitation_shows_its_details(tmp_path: Path) -> None:
     assert all(value in text for value in values.values()) and "What to bring" in text
 
 
-def test_planets_lesson_writes_one_deck_with_a_quiz_trigger(tmp_path: Path) -> None:
+def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(tmp_path: Path) -> None:
     import zipfile
 
     pytest.importorskip("pptx")
-    project = _quick_copy("planets-explainer", tmp_path)
+    project = _quick_copy("solar-system-lesson", tmp_path)
     (deck,) = project.build(["pptx"])
     slides = sorted(name for name in zipfile.ZipFile(deck).namelist()
                     if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
-    assert deck.name == "planets-explainer.pptx" and len(slides) == 4
+    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 4
     assert "interactiveSeq" in zipfile.ZipFile(deck).read(slides[-1]).decode()
 
 

@@ -13,7 +13,7 @@ class Counter:
     def __init__(self, doc: svg.Document, *, x: float, y: float, places: int, size: float) -> None:
         self.size = size
         width = size * 0.62
-        window = doc.clip_path(svg.rect(x, y - size, width * places, size * 1.2))
+        window = doc.clip_path(svg.rect(x, y - size * 0.8, width * places, size))
         self.group = doc.group(clip_path=window)
         self.wheels = []
         for place in range(places):

@@ -1,8 +1,9 @@
 """Registries of presets, one per kind, each preset found by name.
 
 Every kind is a registry: animations, behaviors, shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects and interpolators register by decorator (bare, or with ``name=`` and ``replace=``), sizes by a call
-(``svg.registry.size(name, width, height)``) and fonts by a call with files or folders (``svg.registry.font(path)``); each has ``list()``, ``get(name)`` and ``unregister(name)``. A
+effects, interactions, path effects, interpolators and converters register by decorator (bare, or with ``name=``
+and ``replace=``), sizes by a call (``svg.registry.size(name, width, height)``), events by a call
+(``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``); each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogues
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
@@ -28,7 +29,9 @@ from typing import Final
 from ..._internal._presets import (
     ANIMATIONS,
     BEHAVIORS,
+    CONVERTERS,
     EFFECTS,
+    EVENTS,
     FILTERS,
     FONTS,
     GRADIENTS,
@@ -42,8 +45,11 @@ from ..._internal._presets import (
     SIZES,
     AnimationPresets,
     BehaviorPresets,
+    ConverterPresets,
     DefinitionPresets,
     EffectPresets,
+    Event,
+    EventPresets,
     FontPresets,
     InteractionPresets,
     InterpolatorPresets,
@@ -65,13 +71,18 @@ interaction: Final = INTERACTIONS
 path_effect: Final = PATH_EFFECTS
 interpolator: Final = INTERPOLATORS
 font: Final = FONTS
+event: Final = EVENTS
+converter: Final = CONVERTERS
 
 __all__ = [
     "KINDS",
     "AnimationPresets",
     "BehaviorPresets",
+    "ConverterPresets",
     "DefinitionPresets",
     "EffectPresets",
+    "Event",
+    "EventPresets",
     "FontPresets",
     "InteractionPresets",
     "InterpolatorPresets",
@@ -80,7 +91,9 @@ __all__ = [
     "SizePresets",
     "animation",
     "behavior",
+    "converter",
     "effect",
+    "event",
     "filter",
     "font",
     "gradient",
