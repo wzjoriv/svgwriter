@@ -1,4 +1,4 @@
-"""The planets, read from ``assets/data/planets.csv``."""
+"""The planet table: ``assets/data/planets.csv`` read into rows."""
 
 import csv
 from pathlib import Path
