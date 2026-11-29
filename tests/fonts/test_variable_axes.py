@@ -16,6 +16,14 @@ from svgwriter.ops.text import glyph_shape
 EM = 1000
 BAR = 400
 """Width of the test glyph's box at the default position; ``wght`` and ``GRAD`` widen it."""
+ROUNDING = 0.05
+"""Absolute tolerance in user units: skia on Linux and macOS quantizes advances to 1/1024 of a unit.
+
+Every axis effect tested moves widths by 15 units or more, so it stays far above this."""
+
+
+def _near(expected: object) -> object:
+    return pytest.approx(expected, abs=ROUNDING)
 
 
 def _flex(family: str = "SvgwAxes", grow: int = 300) -> bytes:
@@ -106,37 +114,37 @@ def test_attributes_live_in_the_inline_style_and_inherit():
 
 def test_axes_change_measured_width(flex):
     base = _width(flex)
-    assert base == pytest.approx(BAR / 10)
-    assert _width(flex, font_variation_settings={"wght": 900}) == pytest.approx((BAR + 300) / 10)
-    assert _width(flex, font_variation_settings={"GRAD": 100}) == pytest.approx((BAR + 300) / 10)
-    assert _width(flex, font_variation_settings={"GRAD": 50}) == pytest.approx((BAR + 150) / 10)
-    assert _width(flex, font_weight=900) == pytest.approx((BAR + 300) / 10)
-    assert _width(flex, font_weight=900, font_variation_settings={"wght": 400}) == pytest.approx(base)
+    assert base == _near(BAR / 10)
+    assert _width(flex, font_variation_settings={"wght": 900}) == _near((BAR + 300) / 10)
+    assert _width(flex, font_variation_settings={"GRAD": 100}) == _near((BAR + 300) / 10)
+    assert _width(flex, font_variation_settings={"GRAD": 50}) == _near((BAR + 150) / 10)
+    assert _width(flex, font_weight=900) == _near((BAR + 300) / 10)
+    assert _width(flex, font_weight=900, font_variation_settings={"wght": 400}) == _near(base)
 
 
 def test_axes_reach_advances_tspans_and_text_width(flex):
     text = svg.Text("AA", x=0, y=50, font_family=flex, font_size=100)
     text[1:].wrap(font_variation_settings={"GRAD": 100})
     boxes = text.layout()
-    assert boxes[1].x == pytest.approx((BAR + 100) / 10)
-    assert text.local_bbox().width == pytest.approx((BAR + 100 + BAR + 300) / 10)
+    assert boxes[1].x == _near((BAR + 100) / 10)
+    assert text.local_bbox().width == _near((BAR + 100 + BAR + 300) / 10)
     wide = svg.ops.text_width("A", flex, 100, font_variation_settings={"GRAD": 100})
-    assert wide == pytest.approx((BAR + 400) / 10)
+    assert wide == _near((BAR + 400) / 10)
 
 
 def test_css_rules_set_axes(flex):
     doc = svg.Document(200, 100)
     doc.root.append(svg.StyleElement(".heavy { font-variation-settings: 'wght' 900 }"))
     text = doc.text("A", x=0, y=50, font_family=flex, font_size=100, class_="heavy")
-    assert text.local_bbox().width == pytest.approx((BAR + 300) / 10)
+    assert text.local_bbox().width == _near((BAR + 300) / 10)
 
 
 def test_typeface_faces_take_axes(flex):
     typeface = svg.Typeface.from_files(_flex("SvgwFaceAxes"))
     face = typeface.face(axes={"GRAD": 100})
     assert face.variation == {"GRAD": 100.0}
-    assert face.measure("A", 100) == pytest.approx((BAR + 400) / 10)
-    assert typeface.measure("A", 100, axes={"GRAD": 100}) == pytest.approx(face.measure("A", 100))
+    assert face.measure("A", 100) == _near((BAR + 400) / 10)
+    assert typeface.measure("A", 100, axes={"GRAD": 100}) == _near(face.measure("A", 100))
     assert typeface.face(axes={"GRAD": 500}).variation == {"GRAD": 100.0}
     with pytest.raises(ValueError, match="CASL"):
         typeface.face(axes={"CASL": 1})
@@ -180,7 +188,7 @@ def test_instances_are_cached_by_content_and_position(flex, instance_cache, monk
     monkeypatch.setattr(_font_match, "_STATIC", {})
     again = _font_match.static_instance(typeface, {"wght": 700.0})  # a new process: read from disk
     assert len(calls) == 2 and again is not None and not _font_match.variation_axes(again)
-    assert again is not first and skia.Font(again, 100).measureText("A") == pytest.approx((BAR + 100 + 180) / 10)  # 3/5 of the way to 900
+    assert again is not first and skia.Font(again, 100).measureText("A") == _near((BAR + 100 + 180) / 10)  # 3/5 of the way to 900
 
 
 def test_a_changed_font_file_gets_new_instances(instance_cache):
@@ -191,7 +199,7 @@ def test_a_changed_font_file_gets_new_instances(instance_cache):
     wide = _font_match.static_instance(second, {"wght": 900.0})
     narrow = _font_match.static_instance(first, {"wght": 900.0})
     advance = [skia.Font(face, 100).measureText("A") for face in (narrow, wide)]
-    assert advance == pytest.approx([(BAR + 400) / 10, (BAR + 600) / 10])
+    assert advance == _near([(BAR + 400) / 10, (BAR + 600) / 10])
     assert len(list(instance_cache.glob("*.ttf"))) == 2
 
 
@@ -226,10 +234,10 @@ def test_spacing_and_axes_do_not_share_measurements(flex):
         return svg.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox().width
 
     base = measured()
-    assert measured(letter_spacing=10) == pytest.approx(base + 10)
-    assert measured(word_spacing=10) == pytest.approx(base)
-    assert measured(font_variation_settings={"GRAD": 100}) == pytest.approx(base + 60)
-    assert measured() == pytest.approx(base)
+    assert measured(letter_spacing=10) == _near(base + 10)
+    assert measured(word_spacing=10) == _near(base)
+    assert measured(font_variation_settings={"GRAD": 100}) == _near(base + 60)
+    assert measured() == _near(base)
 
 
 def test_settled_text_measures_once_and_forgets_after(flex):
@@ -238,9 +246,9 @@ def test_settled_text_measures_once_and_forgets_after(flex):
         first = text.local_bbox()
         assert text.local_bbox() is first
     text.set("font_variation_settings", {"GRAD": 100})
-    assert text.local_bbox().width == pytest.approx((BAR + 300) / 10)
+    assert text.local_bbox().width == _near((BAR + 300) / 10)
 
 
 def test_glyph_boxes_match_the_placed_outlines(flex):
     text = svg.Text("AA", x=3, y=50, font_family=flex, font_size=100, rotate=[0, 30])
-    assert text.local_bbox() == pytest.approx(sum((box.placed() for box in text.layout()), svg.PathData()).bbox)
+    assert text.local_bbox() == _near(sum((box.placed() for box in text.layout()), svg.PathData()).bbox)
