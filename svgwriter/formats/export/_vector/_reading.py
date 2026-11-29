@@ -109,7 +109,7 @@ class Outline:
 
     def move(self, matrix: Matrix, x: float, y: float) -> None:
         """Start a subpath at (*x*, *y*)."""
-        point = tuple(matrix.map(x, y))
+        point = _xy(matrix.map(x, y))
         self.ops.append(("M", point))
         self.current = self.start = point
 
@@ -118,7 +118,7 @@ class Outline:
         if self.current is None:
             self.move(matrix, x, y)
             return
-        self.current = tuple(matrix.map(x, y))
+        self.current = _xy(matrix.map(x, y))
         self.ops.append(("L", self.current))
 
     def curve(self, matrix: Matrix, *coords: float) -> None:
@@ -127,7 +127,7 @@ class Outline:
             self.move(matrix, coords[0], coords[1])
         points = [matrix.map(coords[i], coords[i + 1]) for i in range(0, 6, 2)]
         self.ops.append(("C", tuple(v for point in points for v in point)))
-        self.current = tuple(points[-1])
+        self.current = _xy(points[-1])
 
     def close(self) -> None:
         """Close the current subpath."""
@@ -161,7 +161,7 @@ class Outline:
         """The current point mapped back into the user space of *matrix*."""
         if self.current is None:
             return None
-        return tuple(matrix.inverse().map(*self.current))
+        return _xy(matrix.inverse().map(*self.current))
 
     def copy(self) -> Outline:
         """An independent copy, for graphics states that save the current path."""
@@ -174,6 +174,12 @@ class Outline:
         ops, self.ops = self.ops, []
         self.current = self.start = None
         return ops
+
+
+def _xy(point: Any) -> tuple[float, float]:
+    """A mapped point as a plain ``(x, y)`` pair."""
+    x, y = point
+    return x, y
 
 
 def cmyk_to_rgb(c: float, m: float, y: float, k: float) -> RGB:
@@ -198,18 +204,20 @@ def string_end(data: bytes, start: int) -> int:
 
 def _hex(rgb: RGB) -> str:
     """``#rrggbb`` of an RGB triple, clamped to 0-1."""
-    return Color(*(min(1.0, max(0.0, v)) for v in rgb)).hex
+    r, g, b = (min(1.0, max(0.0, v)) for v in rgb)
+    return Color(r, g, b).hex
 
 
-def _style(shape: Shape) -> dict[str, object]:
+def _style(shape: Shape) -> dict[str, Any]:
     """Path keyword arguments: paints, stroke geometry and opacity."""
-    style: dict[str, object] = {"fill": "none" if shape.fill is None else (
+    style: dict[str, Any] = {"fill": "none" if shape.fill is None else (
         shape.fill_paint if shape.fill_paint is not None else _hex(shape.fill))}
     if shape.evenodd and shape.fill is not None:
         style["fill_rule"] = "evenodd"
-    stroked = shape.stroke is not None and shape.stroke_width > 0
-    if stroked:
-        style.update(stroke=_hex(shape.stroke), stroke_width=shape.stroke_width)
+    stroke = shape.stroke if shape.stroke_width > 0 else None
+    stroked = stroke is not None
+    if stroke is not None:
+        style.update(stroke=_hex(stroke), stroke_width=shape.stroke_width)
         if shape.linecap != "butt":
             style["stroke_linecap"] = shape.linecap
         if shape.linejoin != "miter":

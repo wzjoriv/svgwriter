@@ -11,17 +11,26 @@ from ...pathdata.data import BBox
 from .._behavior import positioned_bbox
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
     from ..structure import Group, Image
-    from ._pattern import Pattern
 
 
 __all__ = ["PatternTiling"]
 
 
-class PatternTiling:
+if TYPE_CHECKING:
+    from .._behavior import Transformable as _Host
+else:
+    _Host = object
+
+
+class PatternTiling(_Host):
     """Tile documents, rasters and patterns made from images; mixed into :class:`~svgwriter.model.elements.Pattern`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, *children: Any, **kwargs: Any) -> None: ...
 
     def tile(self, target: BBox | None = None) -> BBox:
         """The tile rectangle in user units, resolving ``objectBoundingBox`` sizes against *target*.
@@ -98,7 +107,7 @@ class PatternTiling:
         return Image(pixels, tile.x, tile.y, tile.width, tile.height)
 
     @classmethod
-    def from_image(cls, image: Image, **kwargs: Any) -> Pattern:
+    def from_image(cls, image: Image, **kwargs: Any) -> Self:
         """A pattern whose tile is *image* (its ``x``, ``y``, ``width`` and ``height``), in user units.
 
         Parameters

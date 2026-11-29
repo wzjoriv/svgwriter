@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import operator
 from collections.abc import Iterator, Sequence
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...transform.matrix import Point
@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from ..shapes import Path
     from ..structure import Group
     from ._spans import TSpan
+    from ._text import Text
 
 
 __all__ = ["TextAccess"]
@@ -41,7 +42,13 @@ def _positions(index: Sequence[int] | Sequence[bool], count: int) -> list[int]:
         positions.append(int(item) % count)
     return positions
 
-class TextAccess:
+if TYPE_CHECKING:
+    from .._behavior import PathOperand as _Host
+else:
+    _Host = object
+
+
+class TextAccess(_Host):
     """Characters, layout, runs and glyphs; mixed into :class:`~svgwriter.model.elements.Text`."""
 
     __slots__ = ()
@@ -157,15 +164,15 @@ class TextAccess:
             start, stop, step = index.indices(count)
             if step != 1:
                 return CharacterSelection.of(self, range(start, stop, step), bounds)  # type: ignore[arg-type]
-            return CharacterRange(self, bounds[start], bounds[max(start, stop)])
+            return CharacterRange(cast("Text", self), bounds[start], bounds[max(start, stop)])
         if not isinstance(index, int) and hasattr(index, "__index__") and getattr(index, "ndim", 0) == 0:
-            index = operator.index(index)
+            index = operator.index(cast("SupportsIndex", index))  # a numpy integer scalar
         if not isinstance(index, int):
             return CharacterSelection.of(self, _positions(index, count), bounds)  # type: ignore[arg-type]
         if not -count <= index < count:
             raise IndexError(f"text has {count} characters, index {index} is out of range")
         index %= count
-        return Character(self, index, bounds[index], bounds[index + 1])
+        return Character(cast("Text", self), index, bounds[index], bounds[index + 1])
 
     def __iter__(self) -> Iterator[Character]:  # type: ignore[override]
         """The characters (grapheme clusters) as :class:`Character` handles; ``children`` holds the runs and spans."""

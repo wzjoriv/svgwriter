@@ -5,7 +5,7 @@ Class-level construction for ``Element``: tag lookup, the registry and batch cre
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ...attributes.names import svg_name
 from ._access import _check_paint, _color_column
@@ -19,7 +19,13 @@ if TYPE_CHECKING:
 __all__ = ["Construction"]
 
 
-class Construction:
+if TYPE_CHECKING:
+    from ._host import ElementHost as _Host
+else:
+    _Host = object
+
+
+class Construction(_Host):
     """Tag lookup, registry queries and ``many``; mixed into :class:`~svgwriter.model.elements.Element`."""
 
     __slots__ = ()
@@ -94,7 +100,7 @@ class Construction:
         from ._element import Element
 
         obj = cls.__new__(cls)
-        Element.__init__(obj)
+        Element.__init__(cast("Element", obj))
         obj.attributes.update(attributes)
         return obj
 

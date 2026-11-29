@@ -4,7 +4,7 @@ Boolean operations for path operands: union, intersection, difference, xor and t
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ...pathdata.data import PathData
 
@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from ....ops.boolean import BooleanOp
     from ....types import Geometry
     from ..shapes import Path
+    from ._geometry import PathOperand
 
 __all__ = ["BooleanOps"]
 
@@ -80,7 +81,7 @@ class BooleanOps:
         """
         from ....ops.boolean import BooleanOp
 
-        return self._boolean(self, other, BooleanOp.INTERSECTION)
+        return self._boolean(cast("PathOperand", self), other, BooleanOp.INTERSECTION)
 
     def difference(self, other: Geometry) -> Path:
         """Area covered by this outline but not by *other*.
@@ -103,7 +104,7 @@ class BooleanOps:
         """
         from ....ops.boolean import BooleanOp
 
-        return self._boolean(self, other, BooleanOp.DIFFERENCE)
+        return self._boolean(cast("PathOperand", self), other, BooleanOp.DIFFERENCE)
 
     def xor(self, other: Geometry) -> Path:
         """Area covered by exactly one of this outline and *other*.
@@ -126,7 +127,7 @@ class BooleanOps:
         """
         from ....ops.boolean import BooleanOp
 
-        return self._boolean(self, other, BooleanOp.XOR)
+        return self._boolean(cast("PathOperand", self), other, BooleanOp.XOR)
 
     def __or__(self, other: Geometry) -> Path:
         return self.union(other) if _operand(other) else NotImplemented
@@ -149,7 +150,7 @@ class BooleanOps:
     def __rsub__(self, other: Geometry) -> Path:
         from ....ops.boolean import BooleanOp
 
-        return self._boolean(other, self, BooleanOp.DIFFERENCE) if _operand(other) else NotImplemented
+        return self._boolean(other, cast("PathOperand", self), BooleanOp.DIFFERENCE) if _operand(other) else NotImplemented
 
     def __xor__(self, other: Geometry) -> Path:
         return self.xor(other) if _operand(other) else NotImplemented
@@ -163,7 +164,7 @@ class BooleanOps:
 
         if result is NotImplemented:
             return result
-        replace_in_parent(self, result)
+        replace_in_parent(cast("PathOperand", self), result)
         return result
 
     def __ior__(self, other: Geometry) -> Any:

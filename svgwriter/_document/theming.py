@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
+from typing import TYPE_CHECKING
 
 from .._internal._hover import hover_sheet
 from ..model.attributes.rules import set_class_rules
@@ -14,9 +15,19 @@ from ..model.layout import settle
 from ..model.theme.sheet import applied, check_color_scheme, role_rules
 from ..model.theme.theme import Theme, set_document_theme
 
+if TYPE_CHECKING:
+    from contextlib import AbstractContextManager
+
+    from ..model.elements.structure import Svg
+
 
 class Theming:
     """The document theme; mixed into :class:`~svgwriter.Document`."""
+
+    root: Svg
+
+    if TYPE_CHECKING:
+        def _sized(self) -> AbstractContextManager[None]: ...
 
     @property
     def theme(self) -> Theme:
