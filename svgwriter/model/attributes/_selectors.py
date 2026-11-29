@@ -158,7 +158,7 @@ def _siblings_before(element: Element) -> list[Element]:
     if parent is None:
         return []
     before = []
-    for child in parent:
+    for child in parent.children if parent.arranges_children else parent:  # a layout group's own iteration skips its background
         if child is element:
             break
         if isinstance(child, _Element):

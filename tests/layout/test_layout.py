@@ -188,7 +188,7 @@ def test_output_is_plain_groups_and_clones_keep_layout():
     assert "translate(14)" in text and "foreignObject" not in text
     twin = card.clone()
     twin.gap = 10
-    assert twin[2].bbox.x == 20 and b.bbox.x == 14
+    assert twin[1].bbox.x == 20 and b.bbox.x == 14
     assert svg.parse(text).tag == "g"
 
 

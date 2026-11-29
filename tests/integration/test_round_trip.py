@@ -19,7 +19,7 @@ def themed_card(typeface: svg.Typeface, theme: svg.Theme | str) -> tuple[svg.Doc
 @pytest.mark.parametrize("theme", ["dark", svg.themes.get("paper").replace(name="brand", palette={"surface": "#123456"})])
 def test_reopened_svg_keeps_roles_positions_fonts_and_theme(tmp_path, typeface, theme):
     doc, stack = themed_card(typeface, theme)
-    placed = [child.bbox for child in stack]
+    placed = [child.bbox for child in stack.children]
     doc.save(tmp_path / "card.svg")
     back = svg.Document.open(tmp_path / "card.svg")
     group = back.root.find(svg.Group)

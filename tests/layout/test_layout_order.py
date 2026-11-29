@@ -125,3 +125,20 @@ def test_grid_cells_take_the_visual_box():
     b = svg.circle(0, 0, 5)
     svg.Grid(a, b, columns=2, align="start", justify="start")
     assert b.bbox.x == pytest.approx(14)
+
+
+@pytest.mark.parametrize("measure", ["visual_bbox", "local_outline"])
+def test_measuring_a_frame_arranges_each_group_once(monkeypatch, measure):
+    from svgwriter.model.layout._frame import Frame
+
+    calls = []
+    original = Frame._arrange_now
+    monkeypatch.setattr(Frame, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
+    keys = [svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="box") for _ in range(40)]
+    grid = svg.Grid(*keys, columns=8, gap=2)
+    svg.VStack(grid, padding=4)
+    calls.clear()
+    result = getattr(grid, measure)
+    result = result() if callable(result) else result
+    assert result is not None
+    assert len(calls) <= len(keys) + 2

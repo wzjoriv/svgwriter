@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Generator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
@@ -495,6 +495,24 @@ class Frame(Group):
             self._slot_list()[:] = slots
         return child
 
+    def __iter__(self) -> Iterator[Element]:
+        """The child elements, without the :attr:`background` (``frame[0]`` is the first child).
+
+        ``frame.children`` still lists every node, background included, in drawing order.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.circle(0, 0, 2), padding=2, background="surface")
+        >>> card[0].tag, len(card), card.background.tag, len(card.children)
+        ('circle', 1, 'rect', 2)
+        """
+        background = self.background
+        return (child for child in self.children if isinstance(child, Element) and child is not background)
+
+    def __len__(self) -> int:
+        return len(self.children) - (self.background is not None)
+
     def _slot_list(self) -> list[Element]:
         slots: list[Element] = vars(self).setdefault("_slots", [])
         return slots
@@ -786,6 +804,10 @@ class Frame(Group):
         >>> card.visual_bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """
+        with self._held():
+            return self._painted_box()
+
+    def _painted_box(self) -> BBox | None:
         if not self._clip and not self._line_boxes and not any(
                 isinstance(child, Element) and pin_point(child) is not None for child in self.children):
             return super().visual_bbox
@@ -861,8 +883,26 @@ class Frame(Group):
         >>> svg.VStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4), gap=2).local_outline().bbox
         BBox(x=0.0, y=0.0, width=4.0, height=10.0)
         """
-        self.arrange()
-        return super().local_outline()
+        with self._held():
+            return super().local_outline()
+
+    @contextmanager
+    def _held(self) -> Generator[None, None, None]:
+        """Arrange the whole layout tree this frame is in and keep it for the block.
+
+        Measuring each child on its own would lay the tree out again per child (quadratic);
+        inside the block every group arranges at most once.
+        """
+        if _DONE.get() is not None:
+            self.arrange()
+            yield
+            return
+        top: Element = self
+        while top.parent is not None and top.parent.arranges_children:
+            top = top.parent
+        with _layout_pass():
+            top.arrange()  # type: ignore[attr-defined]
+            yield
 
     def _duplicate(self) -> Element:
         """The deep copy behind :meth:`clone`, keeping the layout settings and the background.

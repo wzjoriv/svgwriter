@@ -213,6 +213,20 @@ print(button.bbox.width)
 Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.
 
+Since nothing is remembered between reads, each read lays the tree out again. Reading many children in a
+loop (`[key.bbox for key in keys]`) therefore costs one layout per child; wrap the loop in
+`svg.layout.settled(...)` to lay out once and reuse it while you read (don't change the tree inside it).
+A group's own `bbox`, `visual_bbox` and outline already do this for their children.
+
+```python
+import svgwriter as svg
+
+grid = svg.Grid(*(svg.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2)
+with svg.layout.settled(grid):
+    corners = [(key.bbox.x, key.bbox.y) for key in grid]
+print(corners[21])                             # (12.0, 12.0)
+```
+
 ## Shadows, glows and strokes take room
 
 Children are measured by their `visual_bbox`: the geometric `bbox` grown by half the stroke width,

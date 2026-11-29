@@ -67,7 +67,7 @@ doc
 # Changing content works the same way: a longer number widens the display and the card follows.
 
 # %%
-display[2].text_content = "3.14159265358979"
+display[1].text_content = "3.14159265358979"
 doc.save("22_calculator.pdf")
 doc
 

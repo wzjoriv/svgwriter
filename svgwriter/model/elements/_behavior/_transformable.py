@@ -77,7 +77,9 @@ def children_bbox(element: Element) -> BBox | None:
     from ._viewport import positioned_bbox
 
     result: BBox | None = None
-    for child in element:
+    for child in element.children if element.arranges_children else element:  # a layout group's own iteration skips its background
+        if isinstance(child, str):
+            continue
         if isinstance(child, Transformable):
             box = child.bbox
         elif child.tag == "svg":

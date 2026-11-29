@@ -57,8 +57,8 @@ def drawable_order(root: Element, atomic: Callable[[Element], bool] | None = Non
     order: list[Element] = []
 
     def visit(node: Element) -> None:
-        for child in node:
-            if child.tag in NOT_RENDERED:
+        for child in node.children if node.arranges_children else node:  # a layout group's own iteration skips its background
+            if isinstance(child, str) or child.tag in NOT_RENDERED:
                 continue
             if child.tag in CONTAINERS and not (atomic is not None and atomic(child)) and not (
                     isinstance(child, Batch) and child.compact):
