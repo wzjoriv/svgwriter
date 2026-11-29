@@ -31,7 +31,8 @@ if TYPE_CHECKING:
 
 __all__ = ["Rule", "RuleSet", "frozen_rules", "parse_css", "rule_set", "rules_of", "set_class_rules"]
 
-_FROZEN: ContextVar[dict[int, RuleSet] | None] = ContextVar("svgwriter_frozen_rules", default=None)
+_FROZEN: ContextVar[dict[int, tuple[Element, RuleSet]] | None] = ContextVar("svgwriter_frozen_rules", default=None)
+"""Each tree's rules for the open block, by root id; the root is kept so a reused id never matches."""
 
 
 @dataclass(frozen=True)
@@ -286,8 +287,9 @@ def rules_of(root: Element) -> RuleSet:
     ['.a']
     """
     cache = _FROZEN.get()
-    if cache is not None and id(root) in cache:
-        return cache[id(root)]
+    known = cache.get(id(root)) if cache is not None else None
+    if known is not None and known[0] is root:
+        return known[1]
     by_class: dict[str, list[Rule]] = root.__dict__.get(ROOT_RULES) or {}
     sheets: list[str] = []
     used: set[str] = set()
@@ -301,7 +303,7 @@ def rules_of(root: Element) -> RuleSet:
         rules.extend(_parse_css(css, len(rules)))
     shared = rule_set(rules)
     if cache is not None:
-        cache[id(root)] = shared
+        cache[id(root)] = (root, shared)
     return shared
 
 

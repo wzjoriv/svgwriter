@@ -24,6 +24,9 @@ from ._constants import (
     LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
+    P_NS,
+    PAGE_SIZE_NS,
+    PAGE_SIZE_URI,
     SLIDE_MAX_EMU,
     SLIDE_MIN_EMU,
 )
@@ -81,6 +84,7 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     scale = _emu_scale(width, height)
     deck = presentation_module.Presentation()
     deck.slide_width, deck.slide_height = round(width * scale), round(height * scale)
+    _record_page_size(deck, width, height)
     dropped: list[str] = []
     for scene, (_, equations), animated in zip(scenes, parts, animations, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
@@ -103,6 +107,19 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     buffer = io.BytesIO()
     deck.save(buffer)
     return buffer.getvalue()
+
+
+def _record_page_size(deck: Any, width: float, height: float) -> None:
+    """Note the page size in an extension so reading back undoes any fit to PowerPoint's slide limits."""
+    from pptx.oxml import parse_xml
+
+    root = deck.part._element
+    extensions = root.find(f"{{{P_NS}}}extLst")
+    if extensions is None:
+        extensions = parse_xml(f'<p:extLst xmlns:p="{P_NS}"/>')
+        root.append(extensions)
+    extensions.append(parse_xml(f'<p:ext xmlns:p="{P_NS}" uri="{PAGE_SIZE_URI}"><s:page xmlns:s="{PAGE_SIZE_NS}" '
+                                f'width="{width!r}" height="{height!r}"/></p:ext>'))
 
 
 def _textbox(slide: Any, run: Any, place: _Place) -> Any:
