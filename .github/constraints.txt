@@ -1,0 +1,2 @@
+# lxml 6.2.1 has no CPython 3.15 wheels and fails to build from source on CI runners.
+lxml!=6.2.1
