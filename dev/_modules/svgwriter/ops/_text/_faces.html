@@ -324,7 +324,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
@@ -339,6 +339,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_names</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_count</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._sfnt</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">sfnt_bytes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">FAMILY_IDENTIFIER</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Face"</span><span class="p">,</span> <span class="s2">"FaceMetrics"</span><span class="p">,</span> <span class="s2">"css_family"</span><span class="p">]</span>
 
@@ -444,6 +447,9 @@
 <span class="sd">        The file the face came from; None for installed or in-memory fonts.</span>
 <span class="sd">    subfamily : str</span>
 <span class="sd">        The style name inside the font (typographic name first), such as ``"SemiBold Italic"``.</span>
+<span class="sd">    variation : dict of str to float</span>
+<span class="sd">        The axis values the face is set to beyond its weight (``{"GRAD": 50, "opsz": 12}``), as</span>
+<span class="sd">        ``font_variation_settings`` sets them on text; empty for the font's defaults.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -462,6 +468,7 @@
     <span class="n">subfamily</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">REGULAR_SUBFAMILY</span>
     <span class="n">typeface</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">blob</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">variation</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A sample line set in the face (``doc.add(face)``, notebook display)."""</span>
@@ -583,18 +590,26 @@
 
 <div class="viewcode-block" id="Face.at">
 <a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.ops.Face.at">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Face</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""This face pinned to one weight of its range (a variable instance).</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">axes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Face</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""This face pinned to one weight of its range and to other axis values (a variable instance).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        weight : float</span>
-<span class="sd">            The weight; clamped to the face's range.</span>
+<span class="sd">        weight : float, optional</span>
+<span class="sd">            The weight; clamped to the face's range. Defaults to the current weight range.</span>
+<span class="sd">        axes : mapping of str to float, optional</span>
+<span class="sd">            Values of other axes by tag (``{"GRAD": 50, "opsz": 12}``), clamped to their ranges and</span>
+<span class="sd">            merged over the values already set; ``wght`` here sets the weight. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Face</span>
-<span class="sd">            The same file with a single weight.</span>
+<span class="sd">            The same file at the requested position.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *axes* names an axis the face does not have.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -602,8 +617,22 @@
 <span class="sd">        &gt;&gt;&gt; svg.Typeface("sans-serif").face().at(400).weight[0] &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="n">pinned</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="k">return</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="p">(</span><span class="n">pinned</span><span class="p">,</span> <span class="n">pinned</span><span class="p">))</span></div>
+        <span class="n">values</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">axes</span> <span class="ow">or</span> <span class="p">{})</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"none (a static face)"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="si">!r}</span><span class="s2"> has no </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">unknown</span><span class="p">))</span><span class="si">}</span><span class="s2"> axis; its axes are </span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">AXIS_WEIGHT</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+            <span class="n">weight</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">AXIS_WEIGHT</span><span class="p">)</span>
+        <span class="n">variation</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variation</span><span class="p">)</span>
+        <span class="n">variation</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">tag</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="n">tag</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="n">tag</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+                          <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+        <span class="k">if</span> <span class="n">weight</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pinned</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">pinned</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">pinned</span><span class="p">,</span> <span class="n">variation</span><span class="o">=</span><span class="n">variation</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Face.measure">
@@ -634,7 +663,8 @@
 
         <span class="n">weight</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="n">AXIS_WEIGHT</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">AXIS_WEIGHT</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">axes</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> \
             <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">text_width</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">css_family</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="n">italic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">style</span> <span class="o">!=</span> <span class="s2">"normal"</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">text_width</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">css_family</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="n">italic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">style</span> <span class="o">!=</span> <span class="s2">"normal"</span><span class="p">,</span>
+                          <span class="n">font_variation_settings</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">variation</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Face.to_css">

@@ -325,6 +325,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANCHOR_SHIFT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_for</span><span class="p">,</span> <span class="n">resolve_font</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._variations</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">font_axes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FAMILY</span><span class="p">,</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">GLYPH_CACHE</span>
@@ -332,7 +333,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">layout_glyphs</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">FontWeight</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">FontVariations</span><span class="p">,</span> <span class="n">FontWeight</span><span class="p">,</span> <span class="n">OpticalSizing</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_width"</span><span class="p">,</span>
@@ -341,7 +342,7 @@
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="n">GLYPH_CACHE</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">glyph_shape</span><span class="p">(</span><span class="n">char</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">,</span>
-                <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PathData</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+                <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">axes</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PathData</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Outline (origin on the baseline) and advance width of one character; cached.</span>
 
 <span class="sd">    Parameters</span>
@@ -356,6 +357,10 @@
 <span class="sd">        Font weight. Defaults to "normal".</span>
 <span class="sd">    italic : bool, optional</span>
 <span class="sd">        Use the italic style. Defaults to False.</span>
+<span class="sd">    language : str, optional</span>
+<span class="sd">        BCP 47 language hint for font fallback. Defaults to None.</span>
+<span class="sd">    axes : tuple of (str, float), optional</span>
+<span class="sd">        Variation axis values by tag, sorted; axes the font lacks are ignored. Defaults to none.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -373,7 +378,7 @@
 <span class="sd">    &gt;&gt;&gt; advance &gt; 0</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
-    <span class="n">font</span> <span class="o">=</span> <span class="n">font_for</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+    <span class="n">font</span> <span class="o">=</span> <span class="n">font_for</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">,</span> <span class="n">language</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span>
     <span class="n">glyphs</span> <span class="o">=</span> <span class="n">font</span><span class="o">.</span><span class="n">textToGlyphs</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">glyphs</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">PathData</span><span class="p">(),</span> <span class="mf">0.0</span>
@@ -393,6 +398,8 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">,</span>
     <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">font_variation_settings</span><span class="p">:</span> <span class="n">FontVariations</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">font_optical_sizing</span><span class="p">:</span> <span class="n">OpticalSizing</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Advance width of *text* set in the given font.</span>
 
@@ -408,6 +415,10 @@
 <span class="sd">        Font weight. Defaults to "normal".</span>
 <span class="sd">    italic : bool, optional</span>
 <span class="sd">        Use the italic style. Defaults to False.</span>
+<span class="sd">    font_variation_settings : mapping of str to float or str, optional</span>
+<span class="sd">        Variable font axis values, as the CSS property: ``{"wght": 650, "GRAD": 50}``. Defaults to None.</span>
+<span class="sd">    font_optical_sizing : {"auto", "none"}, optional</span>
+<span class="sd">        ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -425,18 +436,22 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">isascii</span><span class="p">():</span>
-        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">resolve_font</span><span class="p">(</span><span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">)</span><span class="o">.</span><span class="n">measureText</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
-    <span class="n">boxes</span> <span class="o">=</span> <span class="n">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">)</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="n">font_axes</span><span class="p">(</span><span class="n">font_variation_settings</span><span class="p">,</span> <span class="n">font_optical_sizing</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">resolve_font</span><span class="p">(</span><span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span><span class="o">.</span><span class="n">measureText</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="n">boxes</span> <span class="o">=</span> <span class="n">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">,</span> <span class="n">font_variation_settings</span><span class="p">,</span> <span class="n">font_optical_sizing</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">advance</span> <span class="o">-</span> <span class="n">boxes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">boxes</span> <span class="k">else</span> <span class="mf">0.0</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span><span class="p">,</span> <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span><span class="p">,</span> <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+              <span class="n">variations</span><span class="p">:</span> <span class="n">FontVariations</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">optical_sizing</span><span class="p">:</span> <span class="n">OpticalSizing</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Glyph boxes from the full text engine (per-character font fallback and shaping included)."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
 
     <span class="n">element</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">font_family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">xml_space</span><span class="o">=</span><span class="s2">"preserve"</span><span class="p">,</span>
-                   <span class="n">font_weight</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">weight</span> <span class="o">==</span> <span class="s2">"normal"</span> <span class="k">else</span> <span class="n">weight</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span> <span class="k">if</span> <span class="n">italic</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+                   <span class="n">font_weight</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">weight</span> <span class="o">==</span> <span class="s2">"normal"</span> <span class="k">else</span> <span class="n">weight</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span> <span class="k">if</span> <span class="n">italic</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">font_variation_settings</span><span class="o">=</span><span class="n">variations</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">font_optical_sizing</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">optical_sizing</span> <span class="o">==</span> <span class="s2">"auto"</span> <span class="k">else</span> <span class="n">optical_sizing</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">element</span><span class="o">.</span><span class="n">layout</span><span class="p">()</span>
 
 
@@ -452,6 +467,8 @@
     <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor</span> <span class="o">=</span> <span class="s2">"start"</span><span class="p">,</span>
     <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">,</span>
     <span class="n">italic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">font_variation_settings</span><span class="p">:</span> <span class="n">FontVariations</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">font_optical_sizing</span><span class="p">:</span> <span class="n">OpticalSizing</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Glyph outlines of *text* as path data, baseline at ``(x, y)``.</span>
 
@@ -474,6 +491,10 @@
 <span class="sd">        Font weight. Defaults to "normal".</span>
 <span class="sd">    italic : bool, optional</span>
 <span class="sd">        Use the italic style. Defaults to False.</span>
+<span class="sd">    font_variation_settings : mapping of str to float or str, optional</span>
+<span class="sd">        Variable font axis values, as the CSS property. Defaults to None.</span>
+<span class="sd">    font_optical_sizing : {"auto", "none"}, optional</span>
+<span class="sd">        ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -493,7 +514,7 @@
 <span class="sd">    &gt;&gt;&gt; svg.Path(text_outline("Hi", size=24), fill="navy").tag</span>
 <span class="sd">    'path'</span>
 <span class="sd">    """</span>
-    <span class="n">boxes</span> <span class="o">=</span> <span class="n">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">)</span>
+    <span class="n">boxes</span> <span class="o">=</span> <span class="n">_laid_out</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_family</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">italic</span><span class="p">,</span> <span class="n">font_variation_settings</span><span class="p">,</span> <span class="n">font_optical_sizing</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">boxes</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">PathData</span><span class="p">()</span>
     <span class="n">width</span> <span class="o">=</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">advance</span> <span class="o">-</span> <span class="n">boxes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span>
