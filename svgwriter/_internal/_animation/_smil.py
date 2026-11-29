@@ -232,8 +232,13 @@ def snapshot(document: Document, time: float) -> Document:
     """
     from ...document import Document
     from ...model.elements.animation import AnimationElement
+    from ...model.elements.core import refresh_shared
 
+    refresh_shared(document.root)
     root = document.root.clone()
+    # A moment is frozen: its copies of shared definitions keep their animated values instead of
+    # being rewritten from the (unanimated) originals before output.
+    root.__dict__.pop("_foreign_definitions", None)
     root.__dict__["_source_path"] = document.root.__dict__.get("_source_path")
     copy = Document(root=root, theme=document.theme)
     animations = list(root.find_all(AnimationElement))
