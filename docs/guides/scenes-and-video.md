@@ -127,7 +127,7 @@ class Garden(svg.Scene):
     def build(self, doc):
         stem = doc.rect(76, 30, 8, 60, fill="seagreen", anchor="bottom")
         stem.animate.sway(angle=15)                        # by name, once it is in the scene
-        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.behaviors.hover, height=6)
+        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.behaviors.bob, height=6)
 
     def update(self, seconds):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
@@ -139,13 +139,14 @@ svg.registry.behavior.unregister("sway")
 
 `self.attach(element, function, **options)` is typed with the function's own options, so editors
 complete and check them, and it returns the element; `element.animate.<name>(...)` does the same by
-name once the element is in a scene's document (outside one it raises `ValueError`). Behaviours run in
+name once the element is in a scene's document (outside one it raises `ValueError`). There it shows only
+the behaviour's options (`element.animate.bob(height=, period=)`), in editors and `inspect.signature` alike. Behaviours run in
 the order they were attached, all before `update(seconds)`, so `update` sees their result.
 
 `element.home` is a copy of the element taken when its first behaviour is attached. Start each frame
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in behaviours `wiggle`, `hover` and `breathe` (in `svg.video.behaviors`) work this way, about the
+built-in behaviours `wiggle`, `bob` and `breathe` (in `svg.video.behaviors`) work this way, about the
 element's anchor. `@svg.registry.behavior(name=..., replace=True)`, `svg.registry.behavior.list()`,
 `svg.registry.behavior.get` and `svg.registry.behavior.unregister` follow the same rules as animation presets, and behaviours
 and animation presets share one set of names, since both are reached through `element.animate`.

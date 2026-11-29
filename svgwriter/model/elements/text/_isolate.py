@@ -1,16 +1,20 @@
 """
-Isolating characters of a ``<text>`` on a layer of their own, and text effects by name.
+Isolating characters of a ``<text>`` on a layer of their own, and the effects, animations, interactions and
+path effects of a character range.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
+from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS
 from ._textlayout import collect
 
 if TYPE_CHECKING:
     from ...pathdata.data import BBox
-    from .._accessors import TextEffects
+    from .._accessors import Interactions, PathEffects, TextEffects
+    from .._motion import Motion
+    from ..shapes import Path
     from ._text import Text
 
 __all__ = ["RangeEffects", "hide", "isolate", "visible_bbox"]
@@ -47,10 +51,18 @@ def visible_bbox(text: Text) -> BBox | None:
 
 
 def isolate(text: Text, start: int, stop: int) -> Text:
-    """Move characters ``[start, stop)`` of *text* onto a copy placed just above it, and return the copy."""
+    """Move characters ``[start, stop)`` of *text* onto a copy placed just above it, and return the copy.
+
+    The same range isolated again gives the same layer. A text without a parent keeps the layer and places it
+    right after itself when it joins one.
+    """
     parent = text.parent
-    if parent is None:
-        raise ValueError("add the text to a document or group before isolating part of it")
+    pending = text.__dict__.setdefault(FOLLOWERS, []) if parent is None else None
+    layers = text.__dict__.setdefault(ISOLATED_LAYERS, {})
+    layer = layers.get((start, stop))
+    if layer is not None and (any(item is layer for item in pending) if pending is not None
+                              else layer.parent is parent):
+        return layer  # type: ignore[no-any-return]
     layer = text.clone()
     for element in layer.iter():
         element.attributes.pop("id", None)
@@ -58,18 +70,26 @@ def isolate(text: Text, start: int, stop: int) -> Text:
     hide(layer, stop, count)
     hide(layer, 0, start)
     hide(text, start, stop)
-    parent.insert(parent.children.index(text) + 1, layer)
+    if pending is not None:
+        pending.append(layer)
+    else:
+        parent.insert(parent.children.index(text) + 1, layer)  # type: ignore[union-attr]
+    layers[(start, stop)] = layer
     return layer
 
 
 class RangeEffects:
-    """``isolate`` and ``effect`` for character handles; mixed into :class:`~svgwriter.CharacterRange`."""
+    """``isolate``, ``effect``, ``animate``, ``interact`` and ``path_effect`` for character handles; mixed into
+    :class:`~svgwriter.CharacterRange`."""
 
     __slots__ = ()
 
     text: Text
     start: int
     stop: int
+
+    if TYPE_CHECKING:
+        def to_path(self, **kwargs: Any) -> Path: ...
 
     def isolate(self) -> Text:
         """Move these characters onto a copy of the text placed just above it, and return the copy.
@@ -78,15 +98,13 @@ class RangeEffects:
         ``visibility="hidden"`` so every character keeps its place. Filters, paint and animations set
         on the copy then reach exactly these characters, and everything stays live text.
 
+        Isolating the same characters again returns the same copy. On a text that has no parent yet, the
+        copy waits and joins the parent right after the text.
+
         Returns
         -------
         Text
             The copy, placed right after the text in its parent.
-
-        Raises
-        ------
-        ValueError
-            If the text has no parent yet.
 
         Examples
         --------
@@ -139,3 +157,70 @@ class RangeEffects:
         from .._accessors import TextEffects
 
         return TextEffects(self)
+
+    @property
+    def animate(self) -> Motion:
+        """Animation presets for these characters only: ``text[a:b].animate.fade_in(1).spin(2)``.
+
+        The characters move onto a layer of their own (see :meth:`isolate`) and the presets animate that layer,
+        so the rest of the text stays still. Behaviors (``text[a:b].animate.bob()``) attach the layer to the
+        scene owning the text.
+
+        Returns
+        -------
+        Motion
+            The presets of the layer; each returns it to chain.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> motion = line[6:11].animate.fade_in(1)
+        >>> motion.element.children[-1].tag, motion.element is line[6:11].isolate()
+        ('animate', True)
+        """
+        return self.isolate().animate  # type: ignore[no-any-return]
+
+    @property
+    def interact(self) -> Interactions[Text]:
+        """Interaction presets for these characters only: ``text[a:b].interact.hover(fill="tomato")``.
+
+        The characters move onto a layer of their own (see :meth:`isolate`), which the pointer reaches; each
+        preset returns that layer.
+
+        Returns
+        -------
+        Interactions
+            The presets, bound to the layer.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> layer = line[6:11].interact.hover(fill="tomato")
+        >>> ":hover { fill:tomato !important }" in doc.to_string()
+        True
+        """
+        return self.isolate().interact  # type: ignore[no-any-return]
+
+    @property
+    def path_effect(self) -> PathEffects:
+        """Path effects on these characters' outlines: ``text[a:b].path_effect.roughen(seed=1)``.
+
+        Each effect returns a new ``<path>`` made from :meth:`to_path`; the text is not changed.
+
+        Returns
+        -------
+        PathEffects
+            The path effects, bound to the outline of these characters.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> line = svg.text("Hello world", x=0, y=30, font_size=20)
+        >>> line[0:5].path_effect.roughen(seed=1).tag
+        'path'
+        """
+        return self.to_path().path_effect

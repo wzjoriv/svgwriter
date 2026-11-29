@@ -5,22 +5,22 @@ import pytest
 import svgwriter as svg
 
 
-def bob(motion: svg.Motion, *, height: float = 8.0, dur: float = 1.0, begin: float = 0.0) -> svg.Motion:
+def rise(motion: svg.Motion, *, height: float = 8.0, dur: float = 1.0, begin: float = 0.0) -> svg.Motion:
     motion.move_by(0, -height, dur / 2, begin=begin)
     return motion.move_by(0, height, dur / 2, begin=begin + dur / 2)
 
 
 @pytest.fixture
 def registered():
-    assert svg.registry.animation(bob) is bob
-    yield "bob"
-    svg.registry.animation.unregister("bob")
+    assert svg.registry.animation(rise) is rise
+    yield "rise"
+    svg.registry.animation.unregister("rise")
 
 
 class TestAnimationPreset:
     def test_apply_without_registering(self) -> None:
         dot = svg.circle(0, 0, 2)
-        motion = dot.animate.apply(bob, height=4, begin=1).fade_in()
+        motion = dot.animate.apply(rise, height=4, begin=1).fade_in()
         assert isinstance(motion, svg.Motion) and motion.element is dot
         assert [child.tag for child in dot.children] == ["animateTransform", "animateTransform", "animate"]
         assert dot.children[1].get("begin") == "1.5s"
@@ -34,9 +34,9 @@ class TestAnimationPreset:
 
     def test_by_name(self, registered: str) -> None:
         dot = svg.circle(0, 0, 2)
-        assert dot.animate.bob(height=4).element is dot and len(dot.children) == 2
-        assert "bob" in svg.registry.animation.list() and "bob" in dir(dot.animate)
-        assert dot.animate.bob.__name__ == "bob" and svg.registry.animation.get("bob") is bob
+        assert dot.animate.rise(height=4).element is dot and len(dot.children) == 2
+        assert "rise" in svg.registry.animation.list() and "rise" in dir(dot.animate)
+        assert dot.animate.rise.__name__ == "rise" and svg.registry.animation.get("rise") is rise
 
     def test_builtins_are_listed(self) -> None:
         names = svg.registry.animation.list()
@@ -57,12 +57,12 @@ class TestAnimationPreset:
     def test_stagger_uses_user_presets(self, registered: str) -> None:
         group = svg.Group()
         group += [svg.circle(0, 0, 1), svg.circle(5, 0, 1)]
-        group.animate.stagger("bob", step=0.5, height=2)
+        group.animate.stagger("rise", step=0.5, height=2)
         assert group.children[1].children[0].get("begin") == "0.5s"
 
     def test_snapshot_plays_it(self) -> None:
         doc = svg.Document(20, 20)
-        doc.circle(10, 10, 2).animate.apply(bob, height=6)
+        doc.circle(10, 10, 2).animate.apply(rise, height=6)
         assert doc.at(0.5).root.to_string() != doc.at(0).root.to_string()
 
     @pytest.mark.parametrize("function", [
@@ -82,19 +82,19 @@ class TestAnimationPreset:
 
     def test_taken_names_name_their_owner(self, registered: str) -> None:
         with pytest.raises(ValueError, match=r"'spin' is already registered by svgwriter\..*spin \(built in\)"):
-            svg.registry.animation(name="spin")(bob)
-        with pytest.raises(ValueError, match=r"'bob' is already registered by .*bob; pass replace=True"):
-            svg.registry.animation(bob)
+            svg.registry.animation(name="spin")(rise)
+        with pytest.raises(ValueError, match=r"'rise' is already registered by .*rise; pass replace=True"):
+            svg.registry.animation(rise)
         for name in ("two words", "_hidden", "3d", "apply", "stagger"):
             with pytest.raises(ValueError, match="identifiers"):
-                svg.registry.animation(name=name)(bob)
+                svg.registry.animation(name=name)(rise)
 
     def test_replace_user_and_builtin(self, registered: str) -> None:
         def taller(motion: svg.Motion, *, height: float = 20.0) -> svg.Motion:
-            return bob(motion, height=height)
+            return rise(motion, height=height)
 
-        svg.registry.animation(name="bob", replace=True)(taller)
-        assert svg.registry.animation.get("bob") is taller
+        svg.registry.animation(name="rise", replace=True)(taller)
+        assert svg.registry.animation.get("rise") is taller
 
         def slow_spin(motion: svg.Motion, *, dur: float = 9.0) -> svg.Motion:
             return svg.Motion.spin(motion, dur)
@@ -112,8 +112,8 @@ class TestAnimationPreset:
 
     def test_unknown_name_suggests(self, registered: str) -> None:
         motion = svg.rect(0, 0, 1, 1).animate
-        with pytest.raises(AttributeError, match="did you mean 'bob'"):
-            motion.bobb()
+        with pytest.raises(AttributeError, match="did you mean 'rise'"):
+            motion.risee()
         with pytest.raises(AttributeError, match="did you mean 'fade_in'"):
             motion.fadein()
         assert not hasattr(motion, "nothing_like_it")

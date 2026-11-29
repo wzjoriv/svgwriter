@@ -8,6 +8,8 @@ import re
 from typing import Final
 
 __all__ = [
+    "FOLLOWERS",
+    "ISOLATED_LAYERS",
     "ROLE_CLASS_RE",
     "EFFECT_FREE",
     "HOVER_SHEET_ID",
@@ -420,6 +422,10 @@ ID_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])id="([^"]+)"')
 TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 """A SMIL ``begin`` or ``end`` attribute; group 2 is its value (may name other elements' ids)."""
 
+FOLLOWERS: Final = "_followers"
+"""Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
+ISOLATED_LAYERS: Final = "_isolated_layers"
+"""Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
 ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})
 """Tags of the SMIL animation elements."""

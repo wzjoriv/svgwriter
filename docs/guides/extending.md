@@ -46,7 +46,7 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1) -> svg.Motion:
+def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1) -> svg.Motion:
     return motion.move_by(0, -height, dur / 2).move_by(0, height, dur / 2, begin=dur / 2)
 
 
@@ -79,7 +79,7 @@ def ember(element: svg.Element, *, color: str = "#f97316") -> None:
 print(svg.Document(size="poster-50x70").root.get("width"))   # the size preset, by name
 doc = svg.Document(100, 60)
 doc.add(svg.registry.shape.get("badge")(30, 30, 25, fill=svg.patterns.bricks())).effect("ember")
-doc[0].animate.bob(height=2)
+doc[0].animate.rise(height=2)
 print(svg.registry.effect.list())
 
 
@@ -94,7 +94,7 @@ print(svg.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepp
 [brand] = svg.registry.font(svg.Typeface("serif").faces[0].data, name="Brand Serif")
 doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
 
-for kind, name in [("font", "Brand Serif"), ("animation", "bob"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
+for kind, name in [("font", "Brand Serif"), ("animation", "rise"), ("behavior", "drift"), ("shape", "badge"), ("size", "poster-50x70"),
                    ("pattern", "bricks"), ("effect", "ember"), ("interpolator", "stepped_opacity")]:
     svg.registry.KINDS[kind].unregister(name)            # tests and notebooks can clean up
 ```

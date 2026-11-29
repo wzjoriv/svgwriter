@@ -16,23 +16,35 @@ from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
+    from ...types import ColorLike, LengthLike
 
 __all__ = ["button", "highlight", "hover"]
 
 
 @INTERACTIONS
-def hover(element: Element, **properties: Any) -> None:
+def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike | None = None,
+          stroke_width: LengthLike | None = None, opacity: float | None = None, fill_opacity: float | None = None,
+          stroke_opacity: float | None = None, filter: str | None = None, **properties: Any) -> None:
     """Style the element while the pointer is over it: ``el.interact.hover(fill="tomato", stroke_width=2)``.
 
     Written as a CSS ``:hover`` rule (``!important``, so theme roles and inline styles do not hide it); still
     images, PDF, video and office formats show the resting state. Calling it again adds to the hover style.
+    Options left at ``None`` keep the resting value.
 
     Parameters
     ----------
     element : Element
         The element.
+    fill, stroke : ColorLike, optional
+        Paint under the pointer (a color, or a ``url(#id)`` reference to paint already in the document).
+    stroke_width : LengthLike, optional
+        Stroke width under the pointer.
+    opacity, fill_opacity, stroke_opacity : float, optional
+        Opacities under the pointer, from 0 to 1.
+    filter : str, optional
+        A CSS filter value, such as ``"url(#glow)"`` or ``"none"``.
     **properties
-        Presentation properties by Python name (``fill``, ``stroke``, ``stroke_width``, ``opacity``, ...).
+        Any other presentation property by Python name (``stroke_dasharray``, ``visibility``, ``color``, ...).
 
     Raises
     ------
@@ -47,7 +59,9 @@ def hover(element: Element, **properties: Any) -> None:
     >>> "#b:hover { fill:tomato !important }" in doc.to_string()
     True
     """
-    add_hover_style(element, **properties)
+    given = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "opacity": opacity,
+             "fill_opacity": fill_opacity, "stroke_opacity": stroke_opacity, "filter": filter}
+    add_hover_style(element, **{name: value for name, value in given.items() if value is not None}, **properties)
 
 
 @INTERACTIONS

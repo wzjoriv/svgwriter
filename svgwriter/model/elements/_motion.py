@@ -6,8 +6,9 @@ from __future__ import annotations
 
 import difflib
 import functools
+import inspect
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Concatenate
+from typing import TYPE_CHECKING, Any, Concatenate, Generic
 
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import (
@@ -28,10 +29,21 @@ from ._motion_transform import TransformPresets, timing
 from .animation import Animate, AnimateMotion, Ease, Set
 
 if TYPE_CHECKING:
+    from ...motion.video import behaviors as _behaviors
     from ...types import EaseLike
     from .core import Element
 
 __all__ = ["Motion"]
+
+
+class _Behavior(Generic[P]):
+    """Type-checking stand-in for a behavior on ``element.animate``: its options, without the element and time."""
+
+    def __init__(self, function: Callable[Concatenate[Any, float, P], object]) -> None:
+        self.function = function
+
+    def __get__(self, motion: Motion, owner: type | None = None) -> Callable[P, Motion]:
+        raise NotImplementedError  # pragma: no cover
 
 
 def _longest_contour(element: Element) -> float:
@@ -113,6 +125,11 @@ class Motion(TransformPresets):
     """
 
     __slots__ = ("element",)
+
+    if TYPE_CHECKING:
+        bob = _Behavior(_behaviors.bob)
+        breathe = _Behavior(_behaviors.breathe)
+        wiggle = _Behavior(_behaviors.wiggle)
 
     def __init__(self, element: Element) -> None:
         self.element = element
@@ -227,6 +244,12 @@ class Motion(TransformPresets):
             scene.attach(self.element, function, **options)
             return self
 
+        try:  # the options only: the scene supplies the element and the time
+            signature = inspect.signature(function)
+            attach.__signature__ = signature.replace(  # type: ignore[attr-defined]
+                parameters=list(signature.parameters.values())[2:], return_annotation="Motion")
+        except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
+            pass
         return attach
 
     def apply(self, function: Callable[Concatenate[Motion, P], Motion | None], *args: P.args,
