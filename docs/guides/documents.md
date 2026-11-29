@@ -181,8 +181,8 @@ fig.savefig("plot.pdf")                           # the badge stays vector
 ```
 
 `doc.to("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
-`210 * svg.mm` stays in inches, plain user units count 100 per inch) and holds one axes that fills it, with
-the axis off and equal aspect. It takes `keep_aspect=`, `zorder=`, `fallback=` and `dpi=` like `draw_on`:
+`210 * svg.mm` stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
+in figure fractions, with no axes (`fig.axes` is empty). It takes `keep_aspect=`, `zorder=`, `fallback=` and `dpi=` like `draw_on`:
 
 ```python
 fig = badge.to("matplotlib")

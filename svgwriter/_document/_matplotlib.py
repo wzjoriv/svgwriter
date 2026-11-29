@@ -85,12 +85,16 @@ def _mpl_path(data: PathData) -> Any:
 
 
 def _overlay(figure: Any) -> Any:
-    """A new, invisible axes over the whole of *figure* whose data coordinates are figure fractions."""
-    ax = figure.add_axes((0, 0, 1, 1), label=f"svgwriter-{len(figure.axes)}")
+    """Axes over the whole of *figure* whose data coordinates are figure fractions, never added to it.
+
+    They only place the drawing; the artists end up on the figure itself.
+    """
+    from matplotlib.axes import Axes
+
+    ax = Axes(figure, (0, 0, 1, 1))
     ax.set_axis_off()
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.set_navigate(False)
     return ax
 
 
@@ -278,7 +282,7 @@ def _text(run: Any, to_data: Matrix, points: float, zorder: float, ax: Any) -> A
 
 
 def figure_of(document: Document, **options: Any) -> Any:
-    """A new figure sized to *document* with one borderless axes drawn by :func:`draw_matplotlib`.
+    """A new figure sized to *document* with the drawing on the figure itself (no axes), made by :func:`draw_matplotlib`.
 
     A document with a physical size (``mm``, ``in``, ...) keeps it in inches; otherwise user units are 100 per inch.
     """
@@ -297,12 +301,7 @@ def figure_of(document: Document, **options: Any) -> Any:
     physical = all(unit not in (Unit.NONE, Unit.PX, Unit.PERCENT) for unit in units)
     per_inch = 96.0 if physical else 100.0
     figure = Figure(figsize=(width / per_inch, height / per_inch))
-    ax = figure.add_axes((0, 0, 1, 1))
-    ax.set_axis_off()
-    ax.set_aspect("equal")
-    ax.set_xlim(0, width)
-    ax.set_ylim(0, height)
-    draw_matplotlib(document, ax, **options)
+    draw_matplotlib(document, figure, extent=(0, 1, 0, 1), **options)
     return figure
 
 
@@ -372,4 +371,7 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         else:
             ax.add_artist(artist)
         artist.set_clip_box(ax.bbox)
+        if ax is not target:  # a figure: the artists live on it directly
+            artist.remove()
+            target.add_artist(artist)
     return artists

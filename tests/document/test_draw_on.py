@@ -120,8 +120,7 @@ def test_matplotlib_explicit_extent_autoscales_to_include_it(plt):
 def test_matplotlib_figure_target_draws_in_figure_fractions(plt):
     fig = plt.figure(figsize=(4, 2))
     artists = _scene().draw_on(fig)
-    layer = artists[0].axes
-    assert layer in fig.axes and not layer.axison and layer.get_xlim() == (0, 1)
+    assert fig.axes == [] and all(artist in fig.artists for artist in artists)
     assert artists[0].get_path().get_extents().bounds == pytest.approx((0, 0, 1, 1))
 
 
@@ -185,9 +184,8 @@ def test_to_matplotlib_makes_a_figure_sized_to_the_document(plt):
     figure = _scene().to("matplotlib")
     assert isinstance(figure, Figure)
     assert tuple(figure.get_size_inches()) == pytest.approx((2.0, 1.0))
-    (ax,) = figure.axes
-    assert not ax.axison and ax.get_aspect() == 1.0
-    assert len(ax.patches) >= 2 and ax.texts
+    assert figure.axes == []
+    assert len(figure.patches) >= 2 and figure.texts
 
     physical = svg.Document(210 * svg.mm, 297 * svg.mm).to("matplotlib")
     assert tuple(physical.get_size_inches()) == pytest.approx((210 / 25.4, 297 / 25.4))
@@ -203,7 +201,7 @@ def test_to_matplotlib_options_pass_through(plt):
     doc = _scene()
     doc.rect(0, 0, 10, 10, filter="blur")
     figure = doc.to("matplotlib", fallback="drop", zorder=7)
-    assert all(a.get_zorder() == 7 for a in figure.axes[0].patches)
-    assert not figure.axes[0].images
+    assert all(a.get_zorder() == 7 for a in figure.patches)
+    assert not figure.images
     with pytest.raises(TypeError):
         doc.to("matplotlib", colour="red")
