@@ -158,3 +158,30 @@ def test_filtered_returns_a_copy_and_leaves_the_element() -> None:
     soft = card.filtered(svg.filters.blur(2))
     assert card.get("filter") is None
     assert soft is not card and soft.get("filter").element.tag == "filter"
+
+
+def test_chain_rewires_source_alpha_to_the_first_output() -> None:
+    soft = svg.Filter(svg.FeGaussianBlur(1))
+    shadow = svg.Filter(svg.FeOffset(2, 2, in_="SourceAlpha"))
+    first, alpha, offset = (soft >> shadow).primitives
+    assert alpha.tag == "feColorMatrix" and alpha.get("in") == first.result
+    assert offset.get("in") == alpha.result
+    assert [p.tag for p in (svg.Filter() >> shadow).primitives] == ["feOffset"]
+
+
+def test_chain_keeps_filter_attributes_and_covers_both_regions() -> None:
+    wide = svg.Filter(svg.FeGaussianBlur(1), x="-20%", y="-20%", width="140%", height="140%",
+                      color_interpolation_filters="sRGB")
+    plain = svg.Filter(svg.FeOffset(2, 2))
+    chained = wide >> plain
+    assert chained.get("width") == "140%" and chained.get("color-interpolation-filters") == "sRGB"
+    assert (plain >> plain).get("width") is None
+
+
+def test_primitive_chains_into_a_filter() -> None:
+    blur = svg.FeGaussianBlur(2)
+    chained = blur >> svg.filters.blur(1)
+    assert isinstance(chained, svg.Filter)
+    assert [p.tag for p in chained.primitives] == ["feGaussianBlur", "feGaussianBlur"]
+    assert chained.primitives[1].get("in") == chained.primitives[0].result
+    assert isinstance(svg.Filter(svg.FeOffset()) >> svg.FeTile(), svg.Filter)

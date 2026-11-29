@@ -13,7 +13,7 @@ Example
 -------
 >>> import svgwriter as svg
 >>> doc = svg.Document(80, 40)
->>> card = doc.rect(10, 10, 50, 20, fill="white", filter=svg.filters.drop_shadow(2, 3, 2))
+>>> card = doc.rect(10, 10, 50, 20, fill="white", filter=svg.filters.drop_shadow(2, 3, blur=2))
 >>> doc.root.defs()[0].tag
 'filter'
 """

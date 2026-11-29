@@ -5,6 +5,7 @@ Curve and arc commands of the path builder.
 from __future__ import annotations
 
 from ..._internal._registry import chainable
+from ..._internal._typing import Self
 from .commands import ArcTo, CurveTo, QuadTo, SmoothCurveTo, SmoothQuadTo
 
 __all__ = ["CurveCommands"]
@@ -18,7 +19,7 @@ class CurveCommands:
     @chainable
     def curve_to(
         self, x1: float, y1: float, x2: float, y2: float, x: float, y: float, *, relative: bool = False
-    ) -> None:
+    ) -> Self:
         """Draw a cubic Bezier curve.
 
         Appends a ``C`` (or ``c``) command with two explicit control points.
@@ -50,9 +51,10 @@ class CurveCommands:
         'M0 0 C1 1 2 1 3 0'
         """
         self._push(CurveTo(x1, y1, x2, y2, x, y, relative=relative))
+        return self
 
     @chainable
-    def smooth_curve_to(self, x2: float, y2: float, x: float, y: float, *, relative: bool = False) -> None:
+    def smooth_curve_to(self, x2: float, y2: float, x: float, y: float, *, relative: bool = False) -> Self:
         """Draw a smooth cubic Bezier curve.
 
         Appends an ``S`` (or ``s``) command; the first control point is the reflection of the previous curve's second.
@@ -82,9 +84,10 @@ class CurveCommands:
         'M0 0 C1 1 2 1 3 0 S5 -1 6 0'
         """
         self._push(SmoothCurveTo(x2, y2, x, y, relative=relative))
+        return self
 
     @chainable
-    def quad_to(self, x1: float, y1: float, x: float, y: float, *, relative: bool = False) -> None:
+    def quad_to(self, x1: float, y1: float, x: float, y: float, *, relative: bool = False) -> Self:
         """Draw a quadratic Bezier curve.
 
         Appends a ``Q`` (or ``q``) command.
@@ -114,9 +117,10 @@ class CurveCommands:
         'M0 0 Q5 5 10 0'
         """
         self._push(QuadTo(x1, y1, x, y, relative=relative))
+        return self
 
     @chainable
-    def smooth_quad_to(self, x: float, y: float, *, relative: bool = False) -> None:
+    def smooth_quad_to(self, x: float, y: float, *, relative: bool = False) -> Self:
         """Draw a smooth quadratic Bezier curve.
 
         Appends a ``T`` (or ``t``) command; the control point is the reflection of the previous one.
@@ -144,6 +148,7 @@ class CurveCommands:
         'M0 0 Q5 5 10 0 T20 0'
         """
         self._push(SmoothQuadTo(x, y, relative=relative))
+        return self
 
     @chainable
     def arc_to(
@@ -157,7 +162,7 @@ class CurveCommands:
         y: float,
         *,
         relative: bool = False,
-    ) -> None:
+    ) -> Self:
         """Draw an elliptical arc.
 
         Appends an ``A`` (or ``a``) command; the flags choose one of the four arcs through the endpoints.
@@ -193,3 +198,4 @@ class CurveCommands:
         'M0 0 A5 5 0 0 1 10 0'
         """
         self._push(ArcTo(rx, ry, rotation, large_arc, sweep, x, y, relative=relative))
+        return self

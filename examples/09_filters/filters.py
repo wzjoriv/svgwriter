@@ -24,7 +24,7 @@ doc
 # Ready-made filters live in `svg.filters`. A drop shadow lifts the button off the page.
 
 # %%
-button.filter = svg.filters.drop_shadow(0, 6, 6, "#1e1b4b", 0.4)
+button.filter = svg.filters.drop_shadow(0, 6, blur=6, color="#1e1b4b", opacity=0.4)
 doc
 
 # %% [markdown]

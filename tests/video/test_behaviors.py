@@ -99,7 +99,7 @@ class TestAttach:
         scene = Stage()
         assert scene.box.animate.sway(angle=30).element is scene.box
         scene.render(0.25)
-        assert scene.box.matrix.decompose()[2] == pytest.approx(30)
+        assert scene.box.matrix.decompose().angle == pytest.approx(30)
         assert "sway" in dir(scene.box.animate)
 
     def test_by_name_in_build(self) -> None:
@@ -145,4 +145,4 @@ class TestBuiltins:
         scene.attach(scene.box, wiggle, angle=90, period=4)
         scene.render(1.0)
         assert scene.box.matrix.apply(20, 20).x == pytest.approx(20)
-        assert scene.box.matrix.decompose()[2] == pytest.approx(90)
+        assert scene.box.matrix.decompose().angle == pytest.approx(90)

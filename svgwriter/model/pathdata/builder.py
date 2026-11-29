@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._registry import chainable
+from ..._internal._typing import Self
 from ..transform.matrix import Point
 from ._builder_curves import CurveCommands
 from ._builder_shapes import ShapeCommands
@@ -78,7 +79,7 @@ class PathBuilder(CurveCommands, ShapeCommands):
             self._start = self._current
 
     @chainable
-    def move_to(self, x: float, y: float, *, relative: bool = False) -> None:
+    def move_to(self, x: float, y: float, *, relative: bool = False) -> Self:
         """Start a new subpath at a point.
 
         Lifts the pen and moves it without drawing.
@@ -106,9 +107,10 @@ class PathBuilder(CurveCommands, ShapeCommands):
         'M1 2'
         """
         self._push(MoveTo(x, y, relative=relative))
+        return self
 
     @chainable
-    def line_to(self, x: float, y: float, *, relative: bool = False) -> None:
+    def line_to(self, x: float, y: float, *, relative: bool = False) -> Self:
         """Draw a straight line to a point.
 
         Appends an ``L`` (or ``l``) command.
@@ -137,9 +139,10 @@ class PathBuilder(CurveCommands, ShapeCommands):
         'M0 0 L10 5'
         """
         self._push(LineTo(x, y, relative=relative))
+        return self
 
     @chainable
-    def horizontal_to(self, x: float, *, relative: bool = False) -> None:
+    def horizontal_to(self, x: float, *, relative: bool = False) -> Self:
         """Draw a horizontal line.
 
         Appends an ``H`` (or ``h``) command; the y coordinate is unchanged.
@@ -167,9 +170,10 @@ class PathBuilder(CurveCommands, ShapeCommands):
         'M0 0 H10'
         """
         self._push(HLineTo(x, relative=relative))
+        return self
 
     @chainable
-    def vertical_to(self, y: float, *, relative: bool = False) -> None:
+    def vertical_to(self, y: float, *, relative: bool = False) -> Self:
         """Draw a vertical line.
 
         Appends a ``V`` (or ``v``) command; the x coordinate is unchanged.
@@ -197,9 +201,10 @@ class PathBuilder(CurveCommands, ShapeCommands):
         'M0 0 v10'
         """
         self._push(VLineTo(y, relative=relative))
+        return self
 
     @chainable
-    def close(self) -> None:
+    def close(self) -> Self:
         """Close the current subpath.
 
         Appends a ``Z`` command and returns the pen to the subpath's start.
@@ -217,6 +222,7 @@ class PathBuilder(CurveCommands, ShapeCommands):
         'M0 0 L5 0 Z'
         """
         self._push(ClosePath())
+        return self
 
     def build(self) -> PathData:
         """Return the accumulated commands as immutable path data.

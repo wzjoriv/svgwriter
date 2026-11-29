@@ -17,25 +17,29 @@ from __future__ import annotations
 
 from ._skia import Geometry, from_skia, to_skia
 from .along import distribute, frames, sample
-from .boolean import BooleanOp, combine, difference, intersection, simplified, union, xor
+from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
 from .composite import Operator, composite_rgba, resolve_operator
-from .corners import Corner, CornerFilter, Fillet, corners, rounded
+from .corners import Corner, CornerFilter, Fillet, corners, round_corners
 from .interpolate import interpolate
 from .measure import (
     Cap,
     Join,
+    at,
     at_length,
     bbox_exact,
     contains,
     length,
+    normal_at,
+    normal_at_length,
     segment,
     stroked,
+    tangent_at,
     tangent_at_length,
 )
 from .parallel import rasterize_many
 from .plot import to_matplotlib
 from .render import encode, rasterize, render_frame, render_png, render_svg
-from .text import Anchor, FontWeight, text_outline, text_to_path, text_width
+from .text import Anchor, FontWeight, text_outline, text_width
 from .typeface import Face, FaceMetrics, FontSource, Typeface
 from .wireframe import wireframe
 
@@ -66,6 +70,7 @@ __all__ = [
     "from_skia",
     "interpolate",
     "intersection",
+    "at",
     "at_length",
     "encode",
     "rasterize",
@@ -73,15 +78,17 @@ __all__ = [
     "render_png",
     "render_svg",
     "resolve_operator",
-    "rounded",
+    "round_corners",
     "sample",
     "segment",
-    "simplified",
+    "simplify",
     "render_frame",
     "stroked",
+    "normal_at",
+    "normal_at_length",
+    "tangent_at",
     "tangent_at_length",
     "text_outline",
-    "text_to_path",
     "text_width",
     "to_matplotlib",
     "to_skia",

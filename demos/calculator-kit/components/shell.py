@@ -16,7 +16,7 @@ SOLID = {
 
 def _default(body: svg.Rect, accent: svg.Color) -> None:
     body.as_role("box")
-    body.filter = svg.filters.drop_shadow(0, 6, 10, opacity=0.25)
+    body.filter = svg.filters.drop_shadow(0, 6, blur=10, opacity=0.25)
 
 
 def _flat(body: svg.Rect, accent: svg.Color) -> None:
@@ -24,16 +24,16 @@ def _flat(body: svg.Rect, accent: svg.Color) -> None:
 
 
 def _brutal(body: svg.Rect, accent: svg.Color) -> None:
-    body.filter = svg.filters.drop_shadow(HARD_SHADOW, HARD_SHADOW, 0, color="#000000")
+    body.filter = svg.filters.drop_shadow(HARD_SHADOW, HARD_SHADOW, blur=0, color="#000000")
 
 
 def _soft(body: svg.Rect, accent: svg.Color) -> None:
     body.as_role("surface")
-    body.filter = svg.filters.drop_shadow(0, 10, SOFT_SHADOW, color=accent.darken(0.3), opacity=0.35)
+    body.filter = svg.filters.drop_shadow(0, 10, blur=SOFT_SHADOW, color=accent.darken(0.3), opacity=0.35)
 
 
 def _glass(body: svg.Rect, accent: svg.Color) -> None:
-    body.filter = svg.filters.drop_shadow(0, 8, 16, color="#1e1b4b", opacity=0.2)
+    body.filter = svg.filters.drop_shadow(0, 8, blur=16, color="#1e1b4b", opacity=0.2)
 
 
 SHELLS: dict[str, Callable[[svg.Rect, svg.Color], None]] = {

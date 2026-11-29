@@ -64,7 +64,7 @@ def _image(image: Any, matrix: Matrix, height: float) -> str:
     flip = Matrix(1, 0, 0, -1, 0, height) @ matrix
     lines = [data[i:i + HEX_LINE] for i in range(0, len(data), HEX_LINE)]
     return "\n".join([
-        "gsave", f"[{' '.join(_n(v) for v in flip.as_tuple())}] concat",
+        "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat",
         f"{columns} {rows} 8 [1 0 0 1 0 0] currentfile /ASCIIHexDecode filter false 3 colorimage",
         *lines, ">", "grestore",
     ])
@@ -83,7 +83,7 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
 
     grid = f"/Width {columns} /Height {rows} /ImageMatrix [1 0 0 1 0 0]"
     return "\n".join([
-        "gsave", f"[{' '.join(_n(v) for v in flip.as_tuple())}] concat", "/DeviceRGB setcolorspace",
+        "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat", "/DeviceRGB setcolorspace",
         "<< /ImageType 3 /InterleaveType 3",
         f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1] /DataSource",
         source(color), ">>",
@@ -118,7 +118,7 @@ def _shfill(shading: Shading, height: float) -> str:
     flip = Matrix(1, 0, 0, -1, 0, height) @ shading.matrix
     kind = AXIAL if shading.kind == "axial" else RADIAL
     coords = " ".join(_n(v) for v in shading.coords)
-    return (f"[{' '.join(_n(v) for v in flip.as_tuple())}] concat\n"
+    return (f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat\n"
             f"<< /ShadingType {kind} /ColorSpace /DeviceRGB /Coords [{coords}] /Extend [true true] "
             f"/Function {_function(shading.stops)} >> shfill")
 
@@ -141,11 +141,12 @@ def _text(run: Any, height: float) -> str:
         frame = flip @ run.matrix @ Matrix.scale(1, -1)
         escaped = "".join(PS_ESCAPES.get(char, char) for char in run.text)
         return "\n".join([
-            "gsave", f"[{' '.join(_n(v) for v in frame.as_tuple())}] concat", paint,
+            "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat", paint,
             f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
             f"0 0 moveto ({escaped}) show", "grestore",
         ])
-    outline = text_outline(run.text, run.family, run.size, weight="bold" if run.bold else "normal",
+    outline = text_outline(run.text, font_family=run.family, size=run.size,
+                           weight="bold" if run.bold else "normal",
                            italic=run.italic).transformed(run.matrix)
     item = Item(outline, run.fill, 1.0, False, None, 1.0, 0.0, "butt", "miter", 4.0, ())
     return "\n".join([_path(item, height), paint, "fill"])

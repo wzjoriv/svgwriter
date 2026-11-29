@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "ALPHA_ONLY",
     "COLOR_MATRIX_SIZE",
     "DEFAULT_BLEND_MODE",
     "DEFAULT_REGION",
@@ -15,6 +16,7 @@ __all__ = [
     "LUMA_GREEN",
     "LUMA_RED",
     "OPERATOR_HINT",
+    "SOURCE_ALPHA",
     "SOURCE_GRAPHIC",
     "SUBREGION",
 ]
@@ -27,5 +29,8 @@ DEFAULT_BLEND_MODE: Final = "screen"
 OPERATOR_HINT: Final = "filters combine with >> (chain), + (layer) and | (blend; .blend(mode=) for other modes)"
 SUBREGION: Final = ("x", "y", "width", "height")
 SOURCE_GRAPHIC: Final = "SourceGraphic"
+SOURCE_ALPHA: Final = "SourceAlpha"
+ALPHA_ONLY: Final = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)
+"""``feColorMatrix`` values keeping only the alpha channel, in black: ``SourceAlpha`` of any input."""
 ELEMENT_HINT: Final = "to draw an element through a filter use el.filtered(f), or el.filter = f"
 DEFAULT_REGION: Final = ("-10%", "-10%", "120%", "120%")

@@ -13,6 +13,7 @@ __all__ = [
     "COLOR_OPACITY",
     "HREF_ATTRIBUTES",
     "INLINE_STYLE",
+    "GEOMETRY_PROPERTIES",
     "INSTANCE_FIELDS",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
@@ -33,6 +34,8 @@ COLOR_ATTRIBUTES: Final = frozenset({*COLOR_OPACITY, "color", "lighting-color"})
 XML_NAME_RE: Final = re.compile(r"^[A-Za-z_][\w.\-]*$")
 OPEN_PREFIXES: Final = ("data-", "aria-", "inkscape:", "sodipodi:")
 INSTANCE_FIELDS: Final = frozenset({"attributes", "children", "parent"})
+GEOMETRY_PROPERTIES: Final = frozenset({"bbox"})
+"""Measurement properties that are also SVG attribute names; elements without geometry raise for them."""
 
 PREVIEW_PADDING: Final = 2.0
 PREVIEW_SCALE: Final = 1.0

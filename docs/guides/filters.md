@@ -69,7 +69,7 @@ layered = svg.Document(240, 60)
 layered.rect(0, 0, 240, 60, fill="#1e293b")
 layered.circle(30, 30, 16, fill="gold", filter=ghost + element)
 layered.circle(110, 30, 16, fill="gold", filter=element + ghost)
-layered.circle(190, 30, 16, fill="gold", filter=svg.filters.drop_shadow(4, 4, 2) + ghost + element)
+layered.circle(190, 30, 16, fill="gold", filter=svg.filters.drop_shadow(4, 4, blur=2) + ghost + element)
 ```
 
 `|` blends instead of stacking. Its mode is `screen`, which only lightens and gives the same picture

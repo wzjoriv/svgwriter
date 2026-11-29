@@ -69,7 +69,7 @@ def test_skew() -> None:
 def test_simplified_and_concat() -> None:
     t = Transform().translate(1, 2) @ Transform().scale(3)
     assert str(t) == "translate(1 2) scale(3)"
-    simple = t.simplified()
+    simple = t.simplify()
     assert str(simple) == "matrix(3 0 0 3 1 2)"
     assert simple.to_matrix().isclose(t.to_matrix())
     assert IDENTITY.is_identity
@@ -128,5 +128,13 @@ class TestReadableTransformText:
 
         circle = svg.circle(50, 50, 10).translate(20, 0).rotate(45)
         again = svg.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
-        assert svg.Transform.parse(again.get("transform")).to_matrix().as_tuple() == pytest.approx(
-            circle.matrix.as_tuple(), abs=1e-3)
+        assert svg.Transform.parse(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
+            circle.matrix.to_tuple(), abs=1e-3)
+
+
+def test_decompose_names_its_parts() -> None:
+    parts = (Matrix.translate(3, 4) @ Matrix.rotate(90) @ Matrix.scale(2, 5)).decompose()
+    tx, ty, angle, skew_x, sx, sy = parts
+    assert (parts.tx, parts.ty) == (tx, ty) == (3, 4)
+    assert parts.angle == pytest.approx(90) and parts.skew_x == pytest.approx(0)
+    assert (parts.sx, parts.sy) == pytest.approx((2, 5))

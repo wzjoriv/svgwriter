@@ -70,7 +70,7 @@ class TestMarkers:
 
 class TestFilters:
     def test_drop_shadow_is_a_valid_graph(self) -> None:
-        shadow = svg.filters.drop_shadow(3, 3, 2, "navy", 0.4, id="shadow")
+        shadow = svg.filters.drop_shadow(3, 3, blur=2, color="navy", opacity=0.4, id="shadow")
         results = {p.get("result") for p in shadow.primitives if p.has("result")}
         inputs = ({p.get("in") for p in shadow.iter() if p.has("in")}
                   | {p.get("in2") for p in shadow.iter() if p.has("in2")})

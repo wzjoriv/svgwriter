@@ -90,5 +90,5 @@ class MatrixText:
         if not (zero(sx - 1) and zero(sy - 1)):
             parts.append(f"scale({num(sx)})" if zero(sx - sy) else f"scale({num(sx)} {num(sy)})")
         text = " ".join(parts)
-        full = "matrix({})".format(" ".join(num(v) for v in self.as_tuple()))
+        full = "matrix({})".format(" ".join(num(v) for v in self.to_tuple()))
         return text if len(text) <= len(full) else full

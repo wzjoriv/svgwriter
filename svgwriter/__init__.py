@@ -118,7 +118,6 @@ from .ops import (
     Typeface,
     distribute,
     interpolate,
-    text_to_path,
 )
 from .tools import project, widgets
 from .tools.project import Project
@@ -248,7 +247,6 @@ __all__ = [
     "errors",
     "Format",
     "size",
-    "text_to_path",
     "theme",
     "to_string",
     "types",

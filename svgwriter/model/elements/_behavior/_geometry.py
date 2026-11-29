@@ -28,7 +28,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
     """An element with an outline.
 
     Adds :meth:`to_path`, exact measurement, walking the outline (:meth:`at`,
-    :meth:`sample`, :meth:`between`, :meth:`rounded`, ...) and boolean operators:
+    :meth:`sample`, :meth:`between`, :meth:`round_corners`, ...) and boolean operators:
 
     - ``a | b``: union
     - ``a & b``: intersection

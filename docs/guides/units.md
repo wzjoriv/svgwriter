@@ -24,7 +24,7 @@ spin = svg.rect(0, 0, 4, 2, fill="tomato") @ svg.turn(0.25)  # angles: deg, rad,
 A document sized in a physical unit with a matching `viewBox`, such as `svg.Document(size="a4")` or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
 everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, layout gaps and path tools such as
-`rounded(svg.mm(3))` all resolve against the page, so the rectangle is written as
+`round_corners(svg.mm(3))` all resolve against the page, so the rectangle is written as
 `width="20"` and prints 20 mm wide in browsers and in every export (writing `20mm` there would make
 browsers scale the millimetres a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare

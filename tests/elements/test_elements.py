@@ -177,10 +177,10 @@ class TestElementApi:
 
     def test_style_property_and_css_moves(self) -> None:
         r = svg.Rect(0, 0, 1, 1, fill="red", stroke="blue", style="mix-blend-mode:multiply")
-        r.to_css()
+        r.inline_style()
         assert str(r.attributes["style"]) == "mix-blend-mode:multiply;fill:red;stroke:blue"
         assert "fill" not in r.attributes
-        r.from_css()
+        r.expand_style()
         assert r.attributes["fill"] == "red"
         assert dict(r.style) == {"mix-blend-mode": "multiply"}
         assert isinstance(r.style, Style)
@@ -443,3 +443,33 @@ def test_notebook_html_keeps_text_selectable() -> None:
     doc = svg.Document(40, 20)
     doc.text("hi", x=0, y=15)
     assert "<text" in doc._repr_html_()
+
+
+@pytest.mark.parametrize("element", [svg.Title("t"), svg.Desc("d"), svg.Metadata(), svg.Filter(), svg.Marker()])
+def test_bbox_of_an_element_without_geometry_raises(element: Element) -> None:
+    with pytest.raises(AttributeError, match="no geometry"):
+        _ = element.bbox
+    assert getattr(element, "bbox", None) is None
+    assert svg.group().bbox is None
+
+
+def test_preset_accessors_answer_attribute_and_call_forms() -> None:
+    import inspect
+
+    ring = svg.circle(10, 10, 5, fill="none", stroke="black")
+    assert ring.effect.neon(animate=False) is ring.effect("neon", animate=False) is ring
+    assert str(ring.path_effect.roughen(seed=2)) == str(ring.path_effect("roughen", seed=2))
+    assert ring.interact("highlight") is ring.interact.button() is ring
+    assert ring.animate("spin", 2).element is ring
+    assert list(inspect.signature(ring.path_effect.taper).parameters) == ["widths", "samples"]
+    assert {"neon", "fire"} <= set(dir(ring.effect)) and "roughen" in dir(ring.path_effect)
+    with pytest.raises(AttributeError, match="did you mean 'neon'"):
+        _ = ring.effect.neo
+    with pytest.raises(svg.errors.UnknownNameError):
+        ring.path_effect("rough")
+
+
+def test_setters_return_the_element() -> None:
+    box = svg.rect(0, 0, 1, 1, fill="red")
+    assert box.set("stroke", "blue").update(opacity=0.5).as_role("box").inline_style() is box
+    assert box.expand_style().get("fill") == "red"

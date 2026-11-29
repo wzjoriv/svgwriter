@@ -24,7 +24,7 @@ class Measurement:
 
     __slots__ = ()
 
-    def simplified(self) -> Path:
+    def simplify(self) -> Path:
         """Same area without overlaps or self-intersections (skia).
 
         Returns
@@ -35,12 +35,12 @@ class Measurement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).simplified().bbox_exact.width
+        >>> svg.rect(0, 0, 4, 4).simplify().bbox_exact.width
         4.0
         """
-        from ....ops.boolean import simplified
+        from ....ops.boolean import simplify
 
-        return self._result(simplified(self))
+        return self._result(simplify(self))
 
     def stroked(
         self,
@@ -270,5 +270,6 @@ class Measurement:
         >>> svg.rect(0, 0, 10, 10).normal_at_length(5)
         Point(x=0.0, y=-1.0)
         """
-        tangent = self.tangent_at_length(distance)
-        return Point(tangent.y, -tangent.x)
+        from ....ops.measure import normal_at_length
+
+        return normal_at_length(self, distance)

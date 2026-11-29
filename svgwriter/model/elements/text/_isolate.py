@@ -4,12 +4,13 @@ Isolating characters of a ``<text>`` on a layer of their own, and text effects b
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from ._textlayout import collect
 
 if TYPE_CHECKING:
     from ...pathdata.data import BBox
+    from .._accessors import TextEffects
     from ._text import Text
 
 __all__ = ["RangeEffects", "hide", "isolate", "visible_bbox"]
@@ -101,26 +102,24 @@ class RangeEffects:
         """
         return isolate(self.text, self.start, self.stop)
 
-    def effect(self, name: str, /, **options: Any) -> Text:
-        """Apply the effect registered as *name* to these characters only.
+    @property
+    def effect(self) -> TextEffects:
+        """Effects on these characters only: ``text[a:b].effect.ice()`` or ``text[a:b].effect("ice")``.
 
-        Parameters
-        ----------
-        name : str
-            An effect: ``"fire"``, ``"ice"``, ``"smoke"``, ``"metal"``, ``"wind"``, ``"snow"``,
-            ``"neon"``, ``"glitch"`` or one registered with :data:`svgwriter.preset.effect`.
-        **options
-            The effect's options.
+        The characters move onto a layer of their own (see :meth:`isolate`) and the effect styles that
+        layer, which each preset returns. The built-in effects are ``fire``, ``ice``, ``smoke``, ``metal``,
+        ``wind``, ``snow``, ``neon`` and ``glitch``; ones registered with :data:`svgwriter.preset.effect`
+        appear too.
 
         Returns
         -------
-        Text
-            The layer holding the styled characters (see :meth:`isolate`).
+        TextEffects
+            The effects, bound to these characters.
 
         Raises
         ------
         UnknownNameError
-            If no effect has that name; the message suggests the closest names.
+            From the call form, if no effect has that name; the message suggests the closest names.
 
         See Also
         --------
@@ -134,7 +133,9 @@ class RangeEffects:
         >>> layer = line[9:13].effect("ice", animate=False)
         >>> layer.get("filter") is not None
         True
+        >>> line[14:19].effect.fire(animate=False).tag
+        'text'
         """
-        from ...._internal._presets import EFFECTS
+        from .._accessors import TextEffects
 
-        return EFFECTS.get(name)(self, **options)  # type: ignore[no-any-return]
+        return TextEffects(self)

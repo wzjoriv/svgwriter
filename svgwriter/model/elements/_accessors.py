@@ -1,0 +1,280 @@
+"""
+Preset accessors: ``el.effect``, ``el.path_effect`` and ``el.interact`` answer both ``el.effect.neon(...)`` and
+``el.effect("neon", ...)``.
+"""
+
+from __future__ import annotations
+
+import difflib
+import functools
+import inspect
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, ClassVar, Concatenate, Generic, TypeVar
+
+from ..._internal._constants import SUGGESTIONS
+from ..._internal._presets import EFFECTS, INTERACTIONS, PATH_EFFECTS
+from ..._internal._typing import P
+
+if TYPE_CHECKING:
+    from ..._internal._registry import Registry
+    from ...library import effects as _effects
+    from ...library import interactions as _interactions
+    from ...library import path_effects as _path_effects
+    from .shapes import Path  # noqa: F401 (named in a base class below)
+    from .text import CharacterSelection, Text  # noqa: F401 (named in base classes below)
+
+__all__ = ["Effects", "Interactions", "PathEffects", "PresetAccessor", "SelectionEffects", "TextEffects"]
+
+R = TypeVar("R")
+R_co = TypeVar("R_co", covariant=True)
+
+
+class _Preset(Generic[P]):
+    """Type-checking stand-in for one registered preset: the function's signature without its first parameter."""
+
+    def __init__(self, function: Callable[Concatenate[Any, P], object]) -> None:
+        self.function = function
+
+    def __get__(self, accessor: PresetAccessor[R], owner: type | None = None) -> Callable[P, R]:
+        raise NotImplementedError  # pragma: no cover
+
+
+class PresetAccessor(Generic[R_co]):
+    """The presets of one registry, bound to a target: ``accessor.name(**options)`` or ``accessor(name, **options)``.
+
+    Attributes list every registered preset (built-in, from plugins and your own), each with the preset's own
+    signature minus the target; a call with the name reaches the same preset, for names chosen at run time.
+
+    Parameters
+    ----------
+    target : object
+        What the presets apply to.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> dot = svg.circle(10, 10, 5)
+    >>> dot.effect.neon(color="deeppink") is dot.effect("neon", color="deeppink") is dot
+    True
+    >>> "neon" in dir(dot.effect)
+    True
+    """
+
+    __slots__ = ("target",)
+
+    registry: ClassVar[Registry[Any]]
+
+    def __init__(self, target: Any) -> None:
+        self.target = target
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        """Run one preset *function* on the target; subclasses shape the result."""
+        function(self.target, *args, **options)
+        return self.target
+
+    def __call__(self, name: str, /, *args: Any, **options: Any) -> R_co:
+        """Apply the preset registered as *name*.
+
+        Parameters
+        ----------
+        name : str
+            A registered preset name.
+        *args, **options
+            The preset's arguments.
+
+        Returns
+        -------
+        object
+            What the preset gives back (see the accessor).
+
+        Raises
+        ------
+        svgwriter.errors.UnknownNameError
+            If no preset has that name; the message suggests the closest names.
+        """
+        return self.apply(self.registry.get(name), *args, **options)  # type: ignore[no-any-return]
+
+    def __getattr__(self, name: str) -> Callable[..., R_co]:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        function = self.registry.find(name)
+        if function is None:
+            close = difflib.get_close_matches(name, self.registry.list(), n=SUGGESTIONS)
+            hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
+            raise AttributeError(f"no {self.registry.kind} preset {name!r}{hint} "
+                                 f"(@svg.preset.{self.registry.kind} adds one)", name=name, obj=self)
+
+        @functools.wraps(function)
+        def bound(*args: Any, **options: Any) -> Any:
+            return self.apply(function, *args, **options)
+
+        try:
+            signature = inspect.signature(function)
+            parameters = list(signature.parameters.values())[1:]
+            bound.__signature__ = signature.replace(  # type: ignore[attr-defined]
+                parameters=parameters, return_annotation=inspect.Signature.empty)
+        except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
+            pass
+        return bound
+
+    def __dir__(self) -> list[str]:
+        return sorted({*super().__dir__(), *self.registry.list()})
+
+    def __repr__(self) -> str:
+        return f"<{self.registry.kind} presets: {', '.join(self.registry.list())}>"
+
+
+class _EffectNames(PresetAccessor[R_co]):
+    """The built-in effects, typed for editors."""
+
+    __slots__ = ()
+    registry = EFFECTS
+
+    if TYPE_CHECKING:
+        fire = _Preset(_effects.fire)
+        glitch = _Preset(_effects.glitch)
+        ice = _Preset(_effects.ice)
+        metal = _Preset(_effects.metal)
+        neon = _Preset(_effects.neon)
+        smoke = _Preset(_effects.smoke)
+        snow = _Preset(_effects.snow)
+        wind = _Preset(_effects.wind)
+
+
+class Effects(_EffectNames[R_co]):
+    """``element.effect``: paint, a filter and a small animation sized to the element; each returns the element.
+
+    ``el.effect.neon(color="deeppink")`` and ``el.effect("neon", color="deeppink")`` are the same call. Effects
+    registered with :data:`svgwriter.preset.effect` appear here too.
+
+    Parameters
+    ----------
+    target : Element
+        The element to style.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> title = svg.text("Neon", x=0, y=30, font_size=28)
+    >>> title.effect.neon(color="deeppink") is title
+    True
+    >>> svg.rect(0, 0, 40, 20).effect("metal", animate=False).fill.element.tag
+    'linearGradient'
+    """
+
+    __slots__ = ()
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        return function(self.target, *args, **options)
+
+
+class TextEffects(_EffectNames["Text"]):
+    """``text[a:b].effect``: an effect on these characters only; each returns the layer holding them.
+
+    Parameters
+    ----------
+    target : CharacterRange
+        The characters to style.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(200, 40)
+    >>> line = doc.text("Hello world", x=0, y=30)
+    >>> layer = line[6:11].effect.neon(animate=False)
+    >>> layer.tag, line[0:5].effect("ice", animate=False).tag
+    ('text', 'text')
+    """
+
+    __slots__ = ()
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        return function(self.target, *args, **options)
+
+
+class SelectionEffects(_EffectNames["CharacterSelection"]):
+    """``text.chars("o").effect``: an effect on every run of the selection; each returns the selection.
+
+    Parameters
+    ----------
+    target : CharacterSelection
+        The runs to style.
+    """
+
+    __slots__ = ()
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        for run in self.target.ranges:
+            function(run, *args, **options)
+        return self.target
+
+
+class PathEffects(PresetAccessor["Path"]):
+    """``element.path_effect``: a new ``<path>`` made by a path effect from this element's outline.
+
+    ``el.path_effect.roughen(seed=1)`` and ``el.path_effect("roughen", seed=1)`` are the same call. Effects
+    registered with ``fills=True`` return an outline to fill, so the stroke paint becomes the fill. Path
+    effects registered with :data:`svgwriter.preset.path_effect` appear here too.
+
+    Parameters
+    ----------
+    target : Element
+        The element whose outline is reshaped; it is not changed.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> ring = svg.circle(20, 20, 15, fill="none", stroke="black")
+    >>> ring.path_effect.roughen(seed=1).tag, ring.path_effect("dash", intervals=(4, 2)).tag
+    ('path', 'path')
+    """
+
+    __slots__ = ()
+    registry = PATH_EFFECTS
+
+    if TYPE_CHECKING:
+        dash = _Preset(_path_effects.dash)
+        roughen = _Preset(_path_effects.roughen)
+        stamp = _Preset(_path_effects.stamp)
+        taper = _Preset(_path_effects.taper)
+
+    def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        element = self.target
+        result = element._result(function(element.outline(), *args, **options))
+        if getattr(function, "__svgwriter_fills__", False):
+            paint = result.get("stroke")
+            if paint is not None and str(paint) != "none":
+                result.set("fill", paint)
+            result.set("stroke", "none")
+        return result
+
+
+class Interactions(PresetAccessor[R_co]):
+    """``element.interact``: make the element respond to the pointer; each preset returns the element.
+
+    ``el.interact.button()`` and ``el.interact("button")`` are the same call. Interactions registered with
+    ``@svg.preset.interaction`` appear here too.
+
+    Parameters
+    ----------
+    target : Element
+        The element to make interactive.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(width=60, height=30)
+    >>> key = doc.rect(5, 5, 50, 20, id="key").interact.button()
+    >>> "#key:hover" in doc.to_string() and "key.mousedown" in doc.to_string()
+    True
+    >>> doc.rect(5, 5, 50, 20).interact("highlight", color="crimson").tag
+    'rect'
+    """
+
+    __slots__ = ()
+    registry = INTERACTIONS
+
+    if TYPE_CHECKING:
+        button = _Preset(_interactions.button)
+        highlight = _Preset(_interactions.highlight)
+        hover = _Preset(_interactions.hover)

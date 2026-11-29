@@ -52,6 +52,23 @@ class BatchMotion:
     def __init__(self, batch: Batch) -> None:
         self.batch = batch
 
+    def __call__(self, name: str, /, *args: Any, **options: Any) -> BatchMotion:
+        """Run the preset registered as *name* on every item: ``batch.animate("fade_in", 1, stagger=0.1)``.
+
+        Parameters
+        ----------
+        name : str
+            An animation preset name.
+        *args, **options
+            The preset's arguments, plus ``stagger``.
+
+        Returns
+        -------
+        BatchMotion
+            This object, to chain.
+        """
+        return getattr(self, name)(*args, **options)  # type: ignore[no-any-return]
+
     def __getattr__(self, name: str) -> Callable[..., BatchMotion]:
         if name.startswith("_"):
             raise AttributeError(name)

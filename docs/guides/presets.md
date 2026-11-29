@@ -59,7 +59,7 @@ defaults come from the current theme when the gradient is built (`with svg.theme
 doc = svg.Document(120, 100)
 doc.rect(0, 0, 120, 100, fill="#c7d2fe")
 card = doc.rect(10, 10, 60, 40, rx=6, fill="white")
-card.filter = svg.filters.drop_shadow(2, 3, 3)
+card.filter = svg.filters.drop_shadow(2, 3, blur=3)
 
 with doc.group(fill="teal") as blobs:
     doc.circle(30, 60, 12)
@@ -104,7 +104,7 @@ doc.save("sparks.gif")
 
 `fire`, `ice`, `smoke`, `metal`, `wind`, `snow`, `neon` and `glitch` each set a gradient or color, a
 filter and a small SMIL animation (`animate=False` leaves it still), on any element: a shape, group, image
-or text (`svg.circle(0, 0, 20).effect("neon")`). The glyphs of a text are never turned into outlines: the
+or text (`svg.circle(0, 0, 20).effect.neon()`, or `.effect("neon")` when the name is data). The glyphs of a text are never turned into outlines: the
 text stays selectable and searchable, and keeps its font. Effects size themselves to the element (a text to
 its glyph height, anything else to the shorter side of its bounding box), so the same effect looks the same
 at any size.

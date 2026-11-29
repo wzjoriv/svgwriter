@@ -112,7 +112,7 @@ def matrix(a: Matrix, b: Matrix, t: float) -> Matrix:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.library.interpolators import matrix
-    >>> abs(matrix(svg.Matrix.rotate(350), svg.Matrix.rotate(10), 0.5).decompose()[2]) < 1e-9
+    >>> abs(matrix(svg.Matrix.rotate(350), svg.Matrix.rotate(10), 0.5).decompose().angle) < 1e-9
     True
     """
     (ax, ay, ar, ak, asx, asy), (bx, by, br, bk, bsx, bsy) = a.decompose(), b.decompose()

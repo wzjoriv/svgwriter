@@ -14,7 +14,7 @@ from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
 from ._skia import Geometry, from_skia, geometry_data, to_skia
 
-__all__ = ["BooleanOp", "combine", "difference", "intersection", "simplified", "union", "xor"]
+__all__ = ["BooleanOp", "combine", "difference", "intersection", "simplify", "union", "xor"]
 
 
 def _checked(result: PathData, operands: list[PathData], name: str) -> PathData:
@@ -126,7 +126,7 @@ def union(first: Geometry, *others: Geometry) -> PathData:
     (15.0, 10.0)
     """
     if not others:
-        return simplified(first)
+        return simplify(first)
     builder = skia.OpBuilder()
     operands = []
     for item in (first, *others):
@@ -223,7 +223,7 @@ def xor(first: Geometry, second: Geometry) -> PathData:
     return combine(first, second, BooleanOp.XOR)
 
 
-def simplified(item: Geometry) -> PathData:
+def simplify(item: Geometry) -> PathData:
     """Equivalent outline with no self-intersections or overlaps.
 
     Parameters
@@ -247,8 +247,8 @@ def simplified(item: Geometry) -> PathData:
 
     Examples
     --------
-    >>> from svgwriter.ops import simplified
-    >>> str(simplified("M0 0H10V10H0Z"))
+    >>> from svgwriter.ops import simplify
+    >>> str(simplify("M0 0H10V10H0Z"))
     'M0 0 L10 0 L10 10 L0 10 Z'
     """
     data, evenodd = geometry_data(item)

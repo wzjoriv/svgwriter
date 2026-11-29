@@ -157,6 +157,39 @@ class Motion(TransformPresets):
         self.element.append(animation)
         return self
 
+    def __call__(self, name: str, /, *args: Any, **options: Any) -> Motion:
+        """Run the animation preset or behavior registered as *name*: ``el.animate("fade_in", 1)``.
+
+        Parameters
+        ----------
+        name : str
+            An animation preset (``"fade_in"``, ``"spin"``, ... or your own) or a behavior.
+        *args, **options
+            The preset's arguments.
+
+        Returns
+        -------
+        Motion
+            This object, to chain.
+
+        Raises
+        ------
+        svgwriter.errors.UnknownNameError
+            If no animation preset or behavior has that name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dot = svg.circle(10, 10, 5)
+        >>> _ = dot.animate("fade_in", 0.5).spin(2)
+        >>> [child.tag for child in dot.children]
+        ['animate', 'animateTransform']
+        """
+        if name not in ANIMATIONS and name in BEHAVIORS:
+            return self._attach(name)(*args, **options)
+        ANIMATIONS.get(name)
+        return getattr(self, name)(*args, **options)  # type: ignore[no-any-return]
+
     def __getattribute__(self, name: str) -> Any:
         function = ANIMATIONS.user.get(name)
         if function is None:

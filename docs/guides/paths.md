@@ -56,7 +56,7 @@ for x, (shape, label, color) in zip([175, 275, 375, 475, 605, 725], labels):
     row.text(label, x=x, y=104, font_size=11, text_anchor="middle")
 ```
 
-Results are `<path>` elements carrying the left operand's style. `simplified()` removes overlaps, and
+Results are `<path>` elements carrying the left operand's style. `simplify()` removes overlaps, and
 `stroked()` turns a stroke into a filled outline.
 
 Boolean operations combine filled areas. An open path (no `Z`) is treated as closed by a straight line,
@@ -116,15 +116,15 @@ rectangles, circles and ellipses. `sample` and `distribute` on a closed outline 
 ## Corners
 
 `corners()` lists the sharp vertices: their number (segment end points counted in drawing order),
-position and the angle the outline turns there. `rounded` replaces them with circular arcs (or
+position and the angle the outline turns there. `round_corners` replaces them with circular arcs (or
 quadratics with `fillet="quad"`) on any shape; fillets shrink when the sides are too short:
 
 ```python
 tri = svg.polygon([(0, 0), (60, 0), (0, 40)], fill="gold", stroke="black")
 print([(c.index, round(c.angle.degrees)) for c in tri.corners()])
-soft = tri.rounded(6)                                   # every corner
-blunt = tri.rounded(6, where=lambda c: c.angle > 120)   # only the sharpest
-one = tri.rounded_corner(1, 4, fillet="quad")           # a single vertex
+soft = tri.round_corners(6)                                  # every corner
+blunt = tri.round_corners(6, where=lambda c: c.angle > 120)  # only the sharpest
+one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
 
 row = svg.Document(340, 70)                                   # the four side by side
 for n, (shape, label) in enumerate([(tri, "tri"), (soft, "soft"), (blunt, "blunt"), (one, "one")]):
@@ -137,29 +137,30 @@ for n, (shape, label) in enumerate([(tri, "tri"), (soft, "soft"), (blunt, "blunt
 These turn an outline into new geometry, so every format (PDF, PowerPoint, DXF, plotters) draws the result
 as it looks here:
 
-- `roughened(segment, deviation, seed=)` breaks the outline into short pieces that wobble, for a hand-drawn look;
+- `roughen(segment, deviation, seed=)` breaks the outline into short pieces that wobble, for a hand-drawn look;
   the same seed draws the same wobble.
-- `dashed(*intervals, offset=)` cuts it into dashes as open paths, for formats that have no dash support.
+- `dash(*intervals, offset=)` cuts it into dashes as open paths, for formats that have no dash support.
 - `stamp(shape, spacing, orient=)` repeats a shape along it (`"rotate"` with the path, `"translate"` upright,
   `"morph"` bent along it), for dotted lines, arrows along a curve or ticks.
 
 ```python
 doc = svg.Document(width=420, height=150)
-doc.add(svg.rect(20, 20, 110, 70, rx=10, fill="#fde68a", stroke="#92400e", stroke_width=2).roughened(seed=2))
-doc.add(svg.circle(210, 60, 40, fill="none", stroke="#0ea5e9", stroke_width=3).dashed(12, 6))
+doc.add(svg.rect(20, 20, 110, 70, rx=10, fill="#fde68a", stroke="#92400e", stroke_width=2).roughen(seed=2))
+doc.add(svg.circle(210, 60, 40, fill="none", stroke="#0ea5e9", stroke_width=3).dash(12, 6))
 doc.add(svg.path("M290 90 C320 20 350 140 400 60", fill="#e11d48")
         .stamp(svg.Polygon([(-4, -4), (5, 0), (-4, 4)]), 14))      # an arrowhead every 14 units
 doc.add(svg.path("M20 125 L400 125", fill="#334155").stamp(svg.rect(-1, -6, 2, 12), 10))
 ```
 
-Every path effect is also a registered preset: `el.path_effect("tapered", widths=(0, 8, 0))` applies one by
-name, and `tapered(*widths)` draws a brush stroke whose width changes along the line (one width per point
-spread evenly, or `widths=` a function of the position 0..1), filled with the element's stroke paint. Add
+Every path effect is also a registered preset: `el.path_effect.taper(widths=(0, 8, 0))` applies one, and
+`el.path_effect("taper", widths=(0, 8, 0))` the same by a name held in a variable; `taper(*widths)` draws a
+brush stroke whose width changes along the line (one width per point spread evenly, or `widths=` a function
+of the position 0..1), filled with the element's stroke paint. Add
 your own with `@svg.preset.path_effect`: a function from path data to path data (`fills=True` when the
 result is an outline to fill). Plugins ship them through the `svgwriter.path_effect` entry point.
 
 ```python
-brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").tapered(0, 14, 0)
+brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").taper(0, 14, 0)
 
 
 @svg.preset.path_effect(fills=True)

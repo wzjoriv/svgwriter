@@ -12,6 +12,7 @@ from ._character import CharacterRange
 if TYPE_CHECKING:
     from ....types import LengthLike
     from ...color.paint import PaintValue
+    from .._accessors import SelectionEffects
     from ._text import Text
 
 __all__ = ["CharacterSelection", "runs_of"]
@@ -88,11 +89,27 @@ class CharacterSelection:
         for run in self.ranges:
             setattr(run, name, value)
 
-    def effect(self, name: str, /, **options: Any) -> CharacterSelection:
-        """Apply an effect from ``svg.effects`` to every run and return the selection."""
-        for run in self.ranges:
-            run.effect(name, **options)
-        return self
+    @property
+    def effect(self) -> SelectionEffects:
+        """Effects on every run: ``sel.effect.neon()`` or ``sel.effect("neon")``; each returns the selection.
+
+        Returns
+        -------
+        SelectionEffects
+            The effects, bound to these runs.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> picked = line[[0, 6]]
+        >>> picked.effect.neon(animate=False) is picked.effect("ice", animate=False) is picked
+        True
+        """
+        from .._accessors import SelectionEffects
+
+        return SelectionEffects(self)
 
     def __repr__(self) -> str:
         return f"CharacterSelection({self.chars!r}, runs={len(self.ranges)})"

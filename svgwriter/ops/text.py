@@ -5,7 +5,7 @@ Text outlines and measurement from installed fonts.
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, Literal
+from typing import Any, Literal
 
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
@@ -16,12 +16,8 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._skia import from_skia
 from ._text import GlyphBox, layout_glyphs
 
-if TYPE_CHECKING:
-    from ..model.elements.shapes import Path
-
 __all__ = [
-    "Anchor", "FontWeight", "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_to_path",
-    "text_width",
+    "Anchor", "FontWeight", "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
 ]
 
 Anchor = Literal["start", "middle", "end"]
@@ -128,9 +124,9 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
 
 def text_outline(
     text: str,
+    *,
     font_family: str = DEFAULT_FAMILY,
     size: float = DEFAULT_FONT_SIZE,
-    *,
     x: float = 0.0,
     y: float = 0.0,
     anchor: Anchor = "start",
@@ -166,13 +162,16 @@ def text_outline(
 
     See Also
     --------
-    text_to_path : The same outline wrapped in a ``<path>`` element.
+    svgwriter.Text.to_path : A text element as a ``<path>``; ``svg.Path(text_outline(...))`` wraps this data.
 
     Examples
     --------
     >>> from svgwriter.ops import text_outline
     >>> len(text_outline("Hi", size=24)) > 0
     True
+    >>> import svgwriter as svg
+    >>> svg.Path(text_outline("Hi", size=24), fill="navy").tag
+    'path'
     """
     boxes = _laid_out(text, font_family, size, weight, italic)
     if not boxes:
@@ -181,58 +180,3 @@ def text_outline(
     shift = Matrix.translate(x - ANCHOR_SHIFT[anchor] * width, y)
     return sum((box.placed() for box in boxes), PathData()).transformed(shift)
 
-
-def text_to_path(
-    text: str,
-    font_family: str = DEFAULT_FAMILY,
-    size: float = DEFAULT_FONT_SIZE,
-    *,
-    x: float = 0.0,
-    y: float = 0.0,
-    anchor: Anchor = "start",
-    weight: FontWeight = "normal",
-    italic: bool = False,
-    **kwargs: Any,
-) -> Path:
-    """A ``<path>`` tracing the glyphs of *text*.
-
-    Useful when the drawing must not depend on fonts being installed where it is viewed.
-
-    Parameters
-    ----------
-    text : str
-        The characters to outline.
-    font_family : str, optional
-        Family name or comma-separated fallback list. Defaults to "sans-serif".
-    size : float, optional
-        Font size in user units. Defaults to 16.0.
-    x, y : float, optional
-        Baseline position of the anchor point. Defaults to 0.0.
-    anchor : {"start", "middle", "end"}, optional
-        Horizontal alignment, as ``text-anchor``. Defaults to "start".
-    weight : int or {"normal", "bold"}, optional
-        Font weight. Defaults to "normal".
-    italic : bool, optional
-        Use the italic style. Defaults to False.
-    **kwargs
-        Attributes for the :class:`~svgwriter.Path`.
-
-    Returns
-    -------
-    Path
-        The ``<path>`` element.
-
-    See Also
-    --------
-    text_outline : The outline as bare path data.
-
-    Examples
-    --------
-    >>> from svgwriter.ops import text_to_path
-    >>> text_to_path("Hi", size=24, fill="navy").tag
-    'path'
-    """
-    from ..model.elements.shapes import Path
-
-    data = text_outline(text, font_family, size, x=x, y=y, anchor=anchor, weight=weight, italic=italic)
-    return Path(data, **kwargs)
