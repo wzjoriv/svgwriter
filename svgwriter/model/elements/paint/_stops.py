@@ -12,7 +12,8 @@ from ...color.color import Color
 from ...pathdata.data import BBox
 
 if TYPE_CHECKING:
-    from ._servers import Stop, StopSpec
+    from ....types import StopSpec
+    from ._servers import Stop
 
 __all__ = ["GradientStops"]
 

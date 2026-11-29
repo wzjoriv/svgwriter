@@ -43,7 +43,6 @@ __all__ = ["PreviewConfig", "ProjectConfig", "check_formats", "check_preview", "
 SizeSpec = str | PageSize | tuple[Length, Length] | None
 
 
-
 @dataclass(frozen=True)
 class PreviewConfig:
     """How ``svgwriter preview`` shows a project, read from the manifest's ``[preview]`` table.

@@ -40,7 +40,6 @@ __all__ = [
 MARKER_LONGHANDS: Final = ("marker-start", "marker-mid", "marker-end")
 
 
-
 ANGLE_ATTRIBUTES: Final = frozenset({"rotate", "azimuth", "elevation", "limitingConeAngle", "orient"})
 LENGTH_ATTRIBUTES: Final = frozenset({
     "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "fx", "fy", "fr", "dx", "dy",

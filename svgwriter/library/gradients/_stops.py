@@ -6,11 +6,14 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color, ColorLike, as_color
+from ...model.color.color import Color, as_color
 from ...model.elements import LinearGradient, Stop
 from ._constants import SAMPLES, SPACE
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["linear", "palette_color", "smooth_stops"]
 

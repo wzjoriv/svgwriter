@@ -18,7 +18,7 @@ from ._raster import make_surface, paint_svg, paint_tree, read_pixels, render_tr
 
 if TYPE_CHECKING:
     from ..document import Document
-    from ..model.color.color import ColorLike
+    from ..types import ColorLike
 
 __all__ = [
     "DEFAULT_SIZE",

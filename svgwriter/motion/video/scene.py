@@ -18,7 +18,7 @@ from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...model.color.color import ColorLike
+    from ...types import ColorLike
 
 __all__ = ["Scene"]
 

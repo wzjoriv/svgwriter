@@ -4,11 +4,14 @@ Methods of the style and presentation attribute groups: classes, ``style`` and C
 
 from __future__ import annotations
 
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from ...._internal._registry import chainable
 from ...attributes.names import PRESENTATION_ATTRIBUTES
-from ...attributes.style import Style, StyleLike
+from ...attributes.style import Style
+
+if TYPE_CHECKING:
+    from ....types import StyleLike
 
 __all__ = ["PresentationMethods", "StyleMethods"]
 

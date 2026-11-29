@@ -6,17 +6,17 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TypeAlias
+from typing import TYPE_CHECKING
 
 from ..._internal._constants import PAGE_LENGTH_DIGITS
 from ..._internal._page import page_unit
 from ..elements.core import Element
 from ..units.lengths import Length, Unit
 
-__all__ = ["Edges", "LayoutLength", "PaddingLike", "edges", "pair", "resolve", "user_scale"]
+if TYPE_CHECKING:
+    from ...types import LayoutLength, PaddingLike
 
-LayoutLength: TypeAlias = float | str | Length
-PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
+__all__ = ["Edges", "edges", "pair", "resolve", "user_scale"]
 
 
 def user_scale(element: Element) -> float:

@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Literal, NamedTuple
+from typing import TYPE_CHECKING, Literal, NamedTuple
 
 import numpy as np
 
@@ -17,6 +17,9 @@ from ..model.transform.matrix import Point
 from ..model.units.angles import Angle
 from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON
 from ._skia import Geometry, from_skia, geometry_data, to_skia
+
+if TYPE_CHECKING:
+    from ..types import AngleLike
 
 __all__ = ["Corner", "CornerFilter", "Fillet", "corners", "rounded"]
 
@@ -145,7 +148,7 @@ def _vertex_counts(pieces: list[_Subpath]) -> list[int]:
     return [len(piece.segments) + (0 if piece.closed else 1) for piece in pieces]
 
 
-def corners(item: Geometry, tolerance: Angle | float = CORNER_TOLERANCE) -> list[Corner]:
+def corners(item: Geometry, tolerance: AngleLike = CORNER_TOLERANCE) -> list[Corner]:
     """The sharp vertices of an outline, where the direction jumps.
 
     Parameters

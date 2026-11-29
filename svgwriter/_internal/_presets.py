@@ -23,8 +23,8 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.elements.text import Character, CharacterRange
     from ..model.pathdata.data import PathData
-    from ..model.units.lengths import LengthLike
     from ..ops.typeface import Typeface
+    from ..types import LengthLike
 
 __all__ = [
     "ANIMATIONS",
@@ -403,7 +403,6 @@ def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any
     return lookup, names
 
 
-
 class InteractionPresets(Registry[Callable[..., None]]):
     """Interactions: a function that makes an element respond to the pointer, reused as ``el.interact.<name>()``.
 
@@ -439,7 +438,6 @@ class InteractionPresets(Registry[Callable[..., None]]):
         if not callable(item):
             raise TypeError(f"interaction {name!r} must be a function taking the element first")
         return item
-
 
 
 class PathEffectPresets(Registry[Callable[..., "PathData"]]):

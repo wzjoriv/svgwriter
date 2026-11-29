@@ -10,18 +10,20 @@ from __future__ import annotations
 from collections.abc import Sequence
 from itertools import repeat
 from operator import is_not
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._enums import Keyword
 from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
 from ...attributes.descriptors import Attr, LengthAttr
-from ...attributes.style import Style, StyleLike
+from ...attributes.style import Style
 from ...color.paint import PaintValue, parse_paint
-from ...units.lengths import LengthLike
 from ..core import Child, Element
 from ._convert import Convertible
 from ._styling import PresentationMethods, StyleMethods
 from ._transformable import Transformable
+
+if TYPE_CHECKING:
+    from ....types import LengthLike, StyleLike
 
 __all__ = [
     "ConditionalAttributes",

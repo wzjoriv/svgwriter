@@ -17,7 +17,6 @@ from .scene import Scene
 __all__ = ["load_scenes"]
 
 
-
 def _split(source: str) -> tuple[str, str | None]:
     head, sep, attribute = source.rpartition(":")
     if sep and attribute.isidentifier() and len(head) > 1:

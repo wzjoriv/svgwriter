@@ -4,7 +4,9 @@ Effects of materials and motion: metal, wind, neon and glitch.
 
 from __future__ import annotations
 
-from ...model.color.color import ColorLike, as_color
+from typing import TYPE_CHECKING
+
+from ...model.color.color import as_color
 from ...model.elements import (
     ColorMatrixType,
     CompositeOperator,
@@ -42,6 +44,9 @@ from ._constants import (
     WIND_STREAK,
 )
 from ._parts import fit, loop, tinted
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["glitch", "metal", "neon", "wind"]
 

@@ -5,7 +5,7 @@ Transform lists: parsing, building and composition.
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from typing import overload
+from typing import TYPE_CHECKING, overload
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ._constants import ARITY, FUNCTION_RE, NUMBER_RE
@@ -13,7 +13,10 @@ from ._transform_builders import TransformBuilders
 from .matrix import Matrix, Point
 from .ops import MatrixOp, Rotate, Scale, SkewX, SkewY, TransformOp, Translate
 
-__all__ = ["Transform", "TransformLike", "as_transform", "parse_transform"]
+if TYPE_CHECKING:
+    from ...types import PointLike, TransformLike
+
+__all__ = ["Transform", "as_transform", "parse_transform"]
 
 
 class Transform(TransformBuilders):
@@ -139,7 +142,7 @@ class Transform(TransformBuilders):
     @overload
     def __matmul__(self, other: Transform | TransformOp | Matrix) -> Transform: ...
     @overload
-    def __matmul__(self, other: Point | tuple[float, float]) -> Point: ...
+    def __matmul__(self, other: PointLike) -> Point: ...
     def __matmul__(self, other: Transform | TransformOp | Matrix | Point | tuple[float, float]) -> Transform | Point:
         if isinstance(other, tuple):
             return self.apply(*other)
@@ -225,9 +228,6 @@ class Transform(TransformBuilders):
 
     def __str__(self) -> str:
         return self.svg_value()
-
-
-TransformLike = Transform | TransformOp | Matrix | str
 
 
 def _make_op(name: str, args: list[float]) -> TransformOp:

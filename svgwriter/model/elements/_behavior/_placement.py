@@ -13,7 +13,9 @@ from ...transform.matrix import Point
 from ._constants import BASELINE, ORIGIN
 
 if TYPE_CHECKING:
-    from ._transformable import E, Pivot, PointLike
+    from ....types import Pivot, PointLike
+    from ..core import Element
+    from ._transformable import E
 
 __all__ = ["Placement"]
 
@@ -168,7 +170,7 @@ class Placement:
         self.translate(x - here.x, y - here.y)
         return self
 
-    def align(self: E, target: Any, at: str = "center", *, to: str | None = None,
+    def align(self: E, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
               offset: PointLike = (0.0, 0.0)) -> E:
         """Move the element so its point *at* meets the point *to* of *target*.
 

@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import skia
 
@@ -26,6 +26,9 @@ from ._font_constants import (
     TAG_BYTES,
     WIDTH_PERCENT,
 )
+
+if TYPE_CHECKING:
+    pass
 
 __all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "instance", "match_rank",
            "static_font", "static_fonts", "static_instance", "style_of"]

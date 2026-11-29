@@ -13,7 +13,8 @@ import skia
 from .._constants import CHANNEL_MAX, PIXEL_EPSILON
 
 if TYPE_CHECKING:
-    from ...model.color.color import ColorLike
+    from ...types import ColorLike
+
 
 __all__ = ["make_surface", "paint_svg", "read_pixels"]
 

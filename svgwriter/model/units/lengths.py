@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, Final, TypeAlias, overload
+from typing import TYPE_CHECKING, Any, Final, overload
 
 from ..._internal._constants import (
     CM_PER_INCH,
@@ -26,10 +26,10 @@ from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SCALES, LENGTH_SPELLINGS
 from .quantities import Quantity
 
 if TYPE_CHECKING:
+    from ...types import AngleLike
     from ..transform.matrix import Point
-    from .angles import Angle
 
-__all__ = ["Length", "LengthLike", "Unit"]
+__all__ = ["Length", "Unit"]
 
 
 class Unit(Keyword):
@@ -338,7 +338,7 @@ class Length:
     def __pow__(self, power: int) -> Any:
         return Quantity.of(self) ** power
 
-    def __matmul__(self, angle: Angle | float) -> Point:
+    def __matmul__(self, angle: AngleLike) -> Point:
         """``distance @ angle``: the point at that distance from the origin, in that direction.
 
         Plain numbers are degrees; positive angles turn from +x towards +y.
@@ -386,9 +386,6 @@ class Length:
 
     def __ge__(self, other: Length | float) -> bool:
         return self.value >= self._other(other, "compare").value
-
-
-LengthLike: TypeAlias = Length | float | int | str
 
 
 def _dimension(value: object) -> str:

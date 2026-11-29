@@ -30,6 +30,8 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 
 `svg.preset.KINDS` maps each preset kind to its registry.
 
+Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
+
 ## Presets
 
 ```python

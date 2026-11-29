@@ -9,11 +9,12 @@ from typing import TYPE_CHECKING, Any
 
 from ...transform.matrix import Matrix, Point
 from ...transform.ops import TransformOp
-from ...transform.transform import Transform, TransformLike, as_transform
+from ...transform.transform import Transform, as_transform
 from ...units.angles import Angle
 
 if TYPE_CHECKING:
-    from ._transformable import E, Pivot
+    from ....types import Pivot, TransformLike
+    from ._transformable import E
 
 __all__ = ["TransformMethods"]
 

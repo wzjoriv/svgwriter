@@ -27,4 +27,5 @@ widgets
 project
 cli
 errors
+types
 ```

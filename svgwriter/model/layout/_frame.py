@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import Any, ClassVar, Literal, overload
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, overload
 
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect, Use
@@ -15,8 +15,11 @@ from ..elements.core import Child, Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
 from ._constants import TOLERANCE
-from ._lengths import Edges, LayoutLength, PaddingLike, edges, resolve, user_scale
+from ._lengths import Edges, edges, resolve, user_scale
 from ._measure import extent, measuring, move, resizable, resize
+
+if TYPE_CHECKING:
+    from ...types import LayoutLength, PaddingLike
 
 __all__ = ["Frame", "settle", "settled"]
 
@@ -65,7 +68,6 @@ def settle(root: Element) -> None:
         for element in root.iter():
             if isinstance(element, Frame):
                 element.arrange()
-
 
 
 @contextmanager

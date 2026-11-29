@@ -4,17 +4,18 @@ The ``viewBox``/``preserveAspectRatio`` attribute group and positioning.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...attributes.descriptors import LengthAttr
 from ...attributes.viewbox import PreserveAspectRatio, ViewBox
 from ...pathdata.data import BBox
-from ...units.lengths import Length, LengthLike
+from ...units.lengths import Length
 from ..core import Child, Element
 
-__all__ = ["FitToViewBox", "Positioned", "ViewBoxLike", "positioned_bbox", "user_units"]
+if TYPE_CHECKING:
+    from ....types import LengthLike, ViewBoxLike
 
-ViewBoxLike = ViewBox | tuple[float, float, float, float] | str
+__all__ = ["FitToViewBox", "Positioned", "positioned_bbox", "user_units"]
 
 
 def user_units(value: Any) -> float:

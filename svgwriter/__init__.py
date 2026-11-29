@@ -41,6 +41,9 @@ ops
     Boolean operations, text outlines, measurement, rendering and image
     compositing (skia).
 
+types
+    Type aliases for every input form (``svg.types.PointLike``, ``svg.types.ColorLike``).
+
 Every sub-package listed above by name is also an attribute of this
 package (``svg.patterns``, ``svg.export``, ``svg.video``), except ``cli``.
 """
@@ -49,7 +52,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from . import errors, ops
+from . import errors, ops, types
 from ._document.sizes import PageSize, page_size, size
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._registry import Registry
@@ -248,6 +251,7 @@ __all__ = [
     "text_to_path",
     "theme",
     "to_string",
+    "types",
     "video",
     "widgets",
     "explore",

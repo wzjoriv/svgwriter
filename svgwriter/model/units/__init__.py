@@ -35,14 +35,13 @@ from ._factories import (
     yd,
 )
 from .angles import Angle
-from .lengths import Length, LengthLike, Unit
+from .lengths import Length, Unit
 from .quantities import Quantity
 
 __all__ = [
     "Angle",
     "AngleUnit",
     "Length",
-    "LengthLike",
     "LengthUnit",
     "Quantity",
     "Unit",

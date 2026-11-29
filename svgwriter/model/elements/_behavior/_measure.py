@@ -4,13 +4,16 @@ Exact measurement for path operands: simplification, stroking, exact boxes, hit 
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, overload
 
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....ops.measure import Cap, Join
+    from ....types import PointLike, PointsLike
     from ..shapes import Path
 
 __all__ = ["Measurement"]
@@ -115,6 +118,12 @@ class Measurement:
 
         return bbox_exact(self)
 
+    @overload
+    def contains(self, x: float, y: float) -> bool: ...
+    @overload
+    def contains(self, x: PointLike) -> bool: ...
+    @overload
+    def contains(self, x: PointsLike) -> np.ndarray: ...
     def contains(self, x: Any, y: float | None = None) -> Any:
         """Whether points lie inside the filled outline (skia).
 

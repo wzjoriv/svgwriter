@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Final, NamedTuple, overload
+from typing import TYPE_CHECKING, Any, Final, NamedTuple, overload
 
 import numpy as np
 
@@ -15,6 +15,9 @@ from ..._internal._typing import Matrix6
 from ._constants import EPSILON
 from ._matrix_constructors import MatrixConstructors
 from ._matrix_text import MatrixText
+
+if TYPE_CHECKING:
+    from ...types import PointLike
 
 __all__ = ["IDENTITY", "Matrix", "Point"]
 
@@ -129,7 +132,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
     @overload
     def __matmul__(self, other: Matrix) -> Matrix: ...
     @overload
-    def __matmul__(self, other: Point | tuple[float, float]) -> Point: ...
+    def __matmul__(self, other: PointLike) -> Point: ...
     @overload
     def __matmul__(self, other: np.ndarray) -> np.ndarray: ...
     def __matmul__(self, other: Matrix | Point | tuple[float, float] | np.ndarray) -> Matrix | Point | np.ndarray:

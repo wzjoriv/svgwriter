@@ -7,17 +7,20 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping
 from contextvars import ContextVar, Token
 from types import MappingProxyType, TracebackType
-from typing import Any, Final, TypeAlias
+from typing import TYPE_CHECKING, Any, Final, TypeAlias
 
 from ..._internal._registry import Registry
 from ...errors import ThemeError
-from ..attributes.style import Style, StyleLike, StyleSheet
+from ..attributes.style import Style, StyleSheet
 from ._constants import DEFAULT_THEME, ROLE_ATTRIBUTES, ROLE_CLASS_PREFIX
 from ._files import ThemeFiles
 from ._resolve import check_role_name, resolve_role
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from .fonts import Fonts
 from .palette import Palette, PaletteSource
+
+if TYPE_CHECKING:
+    from ...types import StyleLike
 
 __all__ = ["themes", "RoleSource", "Theme"]
 

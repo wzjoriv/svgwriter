@@ -24,9 +24,10 @@ from ..._internal._presets import ANIMATIONS, BEHAVIORS
 from ..._internal._typing import P
 from ._motion_events import Triggered
 from ._motion_transform import TransformPresets, timing
-from .animation import Animate, AnimateMotion, Ease, EaseLike, Set
+from .animation import Animate, AnimateMotion, Ease, Set
 
 if TYPE_CHECKING:
+    from ...types import EaseLike
     from .core import Element
 
 __all__ = ["Motion"]

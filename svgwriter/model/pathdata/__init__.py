@@ -17,7 +17,7 @@ from .commands import (
     SmoothQuadTo,
     VLineTo,
 )
-from .data import BBox, PathData, PathDataLike
+from .data import BBox, PathData
 from .parser import iter_commands, parse_path
 
 __all__ = [
@@ -32,7 +32,6 @@ __all__ = [
     "PathBuilder",
     "PathCommand",
     "PathData",
-    "PathDataLike",
     "QuadTo",
     "SmoothCurveTo",
     "SmoothQuadTo",

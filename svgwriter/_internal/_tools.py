@@ -18,7 +18,6 @@ if TYPE_CHECKING:
 __all__ = ["find_tool", "run_tool", "svg_document"]
 
 
-
 def find_tool(name: str) -> str:
     """The executable for *name*, from ``SVGWRITER_<NAME>`` or ``PATH``."""
     found = find_executable(name)

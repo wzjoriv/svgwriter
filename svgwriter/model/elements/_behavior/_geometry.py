@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias, Union
 
 from ...._internal._tree import clip_outline, settle_parent
 from ...pathdata.data import PathData
-from ...transform.transform import TransformLike, as_transform
+from ...transform.transform import as_transform
 from ..core import Element
 from ._along import AlongPath
 from ._boolean import BooleanOps
@@ -16,6 +16,7 @@ from ._constants import NOT_COPIED
 from ._measure import Measurement
 
 if TYPE_CHECKING:
+    from ....types import TransformLike
     from ..shapes import Path
 
 __all__ = ["Operand", "PathOperand"]

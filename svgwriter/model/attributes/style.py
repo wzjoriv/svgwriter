@@ -4,13 +4,16 @@ Inline CSS declarations and small style sheets.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator, Mapping, MutableMapping
-from typing import TypeAlias
+from collections.abc import Iterable, Iterator, MutableMapping
+from typing import TYPE_CHECKING
 
 from ..._internal._constants import DEFAULT_PRECISION
 from .names import PRESENTATION_ATTRIBUTES, svg_name
 
-__all__ = ["Style", "StyleLike", "StyleSheet"]
+if TYPE_CHECKING:
+    from ...types import StyleLike
+
+__all__ = ["Style", "StyleSheet"]
 
 
 def _css_name(name: str) -> str:
@@ -139,9 +142,6 @@ class Style(MutableMapping[str, object]):
 
     def __str__(self) -> str:
         return self.svg_value()
-
-
-StyleLike: TypeAlias = Style | Mapping[str, object] | str
 
 
 class StyleSheet:

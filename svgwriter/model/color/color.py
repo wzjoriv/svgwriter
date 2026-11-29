@@ -8,7 +8,7 @@ import colorsys
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
-from typing import Any, TypeAlias
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -33,7 +33,10 @@ from ._parsing import color_function
 from ._spaces import Triple, convert
 from ._tones import ColorTones
 
-__all__ = ["Color", "ColorLike", "as_color", "clamp", "parse_color"]
+if TYPE_CHECKING:
+    from ...types import ColorLike
+
+__all__ = ["Color", "as_color", "clamp", "parse_color"]
 
 
 def clamp(value: N, low: N, high: N) -> N:
@@ -96,7 +99,7 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
 
     Notes
     -----
-    Everything that takes a color also takes a :data:`ColorLike`: a name or
+    Everything that takes a color also takes a :data:`~svgwriter.types.ColorLike`: a name or
     CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in
     matplotlib). Use :meth:`from_uint8` for ``0..255`` values.
 
@@ -274,12 +277,8 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
         return color_swatch(self)
 
 
-ColorLike: TypeAlias = Color | str | Sequence[float]
-"""A ``Color``, a color string, or a 3/4-sequence of floats in ``0..1``."""
-
-
 def as_color(value: ColorLike) -> Color:
-    """Coerce a :data:`ColorLike` into a :class:`Color`.
+    """Coerce a :data:`~svgwriter.types.ColorLike` into a :class:`Color`.
 
     Parameters
     ----------

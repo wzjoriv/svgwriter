@@ -6,16 +6,19 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from itertools import accumulate
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..elements.core import Child, Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH
 from ._frame import Frame
-from ._lengths import Edges, LayoutLength, pair
+from ._lengths import Edges, pair
 from ._measure import extent, move, release, resizable, resize
 from ._stack import Spacer, check_choice
-from ._tracks import TracksLike, auto_place, parse_tracks, size_tracks
+from ._tracks import auto_place, parse_tracks, size_tracks
+
+if TYPE_CHECKING:
+    from ...types import LayoutLength, TracksLike
 
 __all__ = ["Grid"]
 

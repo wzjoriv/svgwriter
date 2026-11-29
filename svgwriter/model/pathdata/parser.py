@@ -39,7 +39,6 @@ _COMMANDS: Final[dict[str, type[PathCommand]]] = {
 }
 
 
-
 class _Scanner:
     __slots__ = ("pos", "text")
 

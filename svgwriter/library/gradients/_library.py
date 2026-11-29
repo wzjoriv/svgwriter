@@ -4,9 +4,9 @@ The built-in gradients: theme, sunset, ocean, metallic, iridescent and mesh.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color, ColorLike, as_color
+from ...model.color.color import Color, as_color
 from ...model.elements import LinearGradient, Pattern, RadialGradient, Rect, Stop
 from ...model.theme import Theme
 from ..preset import gradient
@@ -22,6 +22,9 @@ from ._constants import (
     SUNSET,
 )
 from ._stops import linear, palette_color, smooth_stops
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["blend", "iridescent", "mesh", "metallic", "ocean", "sunset", "theme"]
 
