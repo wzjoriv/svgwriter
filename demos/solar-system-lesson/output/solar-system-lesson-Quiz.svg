@@ -8,10 +8,6 @@
 .role-card { fill:#1f2937;stroke:#2b3150;stroke-width:2px }
 .role-answer { fill:#ef6f3c;font-weight:bold }</style>
   <rect x="0" y="0" width="1280" height="720" class="role-background"/>
-  <g transform="translate(80 80)">
-    <text class="role-title" transform="translate(0 62)">Check your understanding</text>
-    <text class="role-subtitle" transform="translate(0 112.625)">Click a question to reveal its answer</text>
-  </g>
   <g id="g1">
     <rect x="80" y="250" width="1120" height="120" rx="16" class="role-card"/>
     <text x="112" y="300" style="font-size:30" class="role-text">Which planet is farthest from the Sun?</text>
@@ -27,4 +23,9 @@
     <text x="112" y="600" style="font-size:30" class="role-text">Why are the planets drawn bigger than they are?</text>
   </g>
   <text x="112" y="646" style="opacity:0;font-size:28" class="role-answer">At true size they would be invisible specks<animate attributeName="opacity" from="0" to="1" begin="g3.click" dur="0.4s" fill="freeze"/></text>
+  <g>
+    <text x="80" y="142" class="role-title">Check your understanding</text>
+    <text x="80" y="192" class="role-subtitle">Click a question to reveal its answer</text>
+    <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>
+  </g>
 </svg>
