@@ -55,13 +55,13 @@ heading and time scale. Outputs: an animated SVG and a GIF per slide and one Pow
 [`demos/hero-banner`](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner): a website hero banner: a headline
 and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
 
-## Poster
+## Beach clean-up poster
 
-![An A4 poster inviting people to a beach clean-up](_static/demos/poster.png)
+![An A4 poster inviting people to a beach clean-up](_static/demos/beach-cleanup-poster.png)
 
-[`demos/poster`](https://github.com/wzjoriv/svgwriter/tree/main/demos/poster): an A4 print poster drawn in
+[`demos/beach-cleanup-poster`](https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster): an A4 print poster drawn in
 millimetres: an invitation to a beach clean-up with gradients, patterns, a route with markers, drawn icons of what to bring and a schedule read from CSV, and controls for the theme, an accent hue shift and the event's title, date, time and place. Outputs: a true-size
-PDF, a 300 dpi PNG and an SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/poster/poster.ipynb).
+PDF, a 300 dpi PNG and an SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb).
 
 Each demo's `output/` folder holds its built SVG, PDF, PNG and PowerPoint files, so you can open the results
 without running anything (`python scripts/dev.py svgwriter demo-outputs build` rebuilds them). The pictures on this page are built from the demos by `python scripts/dev.py svgwriter gallery`.

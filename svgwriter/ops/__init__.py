@@ -1,4 +1,4 @@
-"""Geometry backed by skia: boolean operations, measurement, text outlines.
+"""Geometry backed by skia: boolean operations, measurement, text outlines, path effects.
 
 The same features are reachable from elements: ``a | b``,
 ``a & b``, ``a - b``, ``a ^ b``, ``shape.length``,
@@ -15,6 +15,7 @@ False
 
 from __future__ import annotations
 
+from ._path_effects import StampOrient, dash, roughen, stamp, taper
 from ._skia import Geometry, from_skia, to_skia
 from .along import distribute, frames, sample
 from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
@@ -57,7 +58,12 @@ __all__ = [
     "Geometry",
     "Join",
     "Operator",
+    "StampOrient",
     "Typeface",
+    "dash",
+    "roughen",
+    "stamp",
+    "taper",
     "bbox_exact",
     "combine",
     "composite_rgba",

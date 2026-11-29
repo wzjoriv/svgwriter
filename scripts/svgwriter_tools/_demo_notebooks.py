@@ -40,7 +40,7 @@ STILLS: dict[str, tuple[dict[str, Any], ...]] = {
     "solar-system-lesson": ({"scene": "Quiz"}, {"scene": "700× wider"}),
     "playing-card": ({"rank": "7", "suit": "♠", "hue": 210}, {"rank": "K", "suit": "♣", "hue": 140},
                      {"rank": "A", "suit": "♦", "iridescence": 0.8, "glow": False}),
-    "poster": ({"theme": "night"}, {"theme": "mint", "title": "Dune Planting", "date": "Sunday 5 April 2026"},
+    "beach-cleanup-poster": ({"theme": "night"}, {"theme": "mint", "title": "Dune Planting", "date": "Sunday 5 April 2026"},
                {"hue": 120, "time": "14:00 – 17:00"}),
     "game-title-screen": ({"first": "ice", "second": "neon"},
                               {"title": "Neon Ruins", "first": "glitch", "second": "neon", "buttons": "fire"}),

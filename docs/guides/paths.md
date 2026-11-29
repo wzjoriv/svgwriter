@@ -140,8 +140,10 @@ as it looks here:
 - `roughen(segment, deviation, seed=)` breaks the outline into short pieces that wobble, for a hand-drawn look;
   the same seed draws the same wobble.
 - `dash(*intervals, offset=)` cuts it into dashes as open paths, for formats that have no dash support.
-- `stamp(shape, spacing, orient=)` repeats a shape along it (`"rotate"` with the path, `"translate"` upright,
-  `"morph"` bent along it), for dotted lines, arrows along a curve or ticks.
+- `stamp(shape, spacing, offset=, orient=)` repeats a shape along it (`"rotate"` with the path, `"translate"`
+  upright, `"morph"` bent along it), for dotted lines, arrows along a curve or ticks.
+- `taper(*widths, samples=)` draws a brush stroke whose width changes along the line (widths spread evenly,
+  or one function of the position 0..1), filled with the element's stroke paint.
 
 ```python
 doc = svg.Document(width=420, height=150)
@@ -152,11 +154,14 @@ doc.add(svg.path("M290 90 C320 20 350 140 400 60", fill="#e11d48")
 doc.add(svg.path("M20 125 L400 125", fill="#334155").stamp(svg.rect(-1, -6, 2, 12), 10))
 ```
 
-Every path effect is also a registered preset: `el.path_effect.taper(widths=(0, 8, 0))` applies one, and
-`el.path_effect("taper", widths=(0, 8, 0))` the same by a name held in a variable; `taper(*widths)` draws a
-brush stroke whose width changes along the line (one width per point spread evenly, or `widths=` a function
-of the position 0..1), filled with the element's stroke paint. Add
-your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the
+Each effect has one name and one set of parameters in three places: the element method (`el.dash(6, 4)`),
+the registered preset (`el.path_effect.dash(6, 4)`, or `el.path_effect("dash", 6, 4)` with the name held in
+a variable) and the function on path data in `svg.ops` (`svg.ops.dash(el, 6, 4)`, the element or path data
+first). Lengths are numbers in user units or lengths such as `svg.mm(2)`, resolved against the document
+holding the element like any other length; an effect applied before the element joins a millimetre page is
+redone in page units when it does. The defaults are CSS pixels, so they keep their size on such a page.
+
+Add your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the
 result is an outline to fill). Plugins ship them through the `svgwriter.path_effect` entry point.
 
 ```python
