@@ -322,21 +322,24 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TOLERANCE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">VISUAL</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">resolve</span><span class="p">,</span> <span class="n">user_scale</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">extent</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">PaddingLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"settle"</span><span class="p">,</span> <span class="s2">"settled"</span><span class="p">]</span>
+
+<span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Child</span><span class="p">)</span>
 
 <span class="n">_DONE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_layout_pass"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
@@ -447,6 +450,11 @@
 <span class="sd">    background : Element or str, optional</span>
 <span class="sd">        A shape sized to the frame and drawn behind the children, or a theme role name for a</span>
 <span class="sd">        plain rect in that role. Defaults to None.</span>
+<span class="sd">    measure : {"visual", "geometry"}, optional</span>
+<span class="sd">        The box children take up: ``"visual"`` includes what paints outside the geometry</span>
+<span class="sd">        (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects</span>
+<span class="sd">        keep clear of neighbours, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.</span>
+<span class="sd">        Defaults to ``"visual"``.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation, core and other ``&lt;g&gt;`` attributes in Python spelling.</span>
 
@@ -455,6 +463,11 @@
 <span class="sd">    Lengths are numbers of user units, or lengths with units (``"2mm"``, ``svg.mm(2)``). In a</span>
 <span class="sd">    document whose ``viewBox`` counts in a physical unit (``Document(size="a4")``), lengths with</span>
 <span class="sd">    units convert to that unit, so ``gap=svg.mm(2)`` is 2 mm on paper.</span>
+
+<span class="sd">    The layout order of the children (their :attr:`slots`) is kept apart from their drawing</span>
+<span class="sd">    order: :meth:`~svgwriter.Element.to_front`, :meth:`~svgwriter.Element.swap`,</span>
+<span class="sd">    :meth:`~svgwriter.Element.sort` and the other drawing-order methods change only which child</span>
+<span class="sd">    paints over which, never where it sits. :meth:`move` changes the slot.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -478,9 +491,11 @@
         <span class="n">width</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">height</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">background</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">Frame</span><span class="o">.</span><span class="n">made</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">measure</span> <span class="o">=</span> <span class="n">measure</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">edges</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span> <span class="o">=</span> <span class="n">padding</span>
@@ -541,6 +556,186 @@
     <span class="nd">@height</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">height</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_height</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LayoutMeasure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The box children take up: ``"visual"`` (stroke and effects included) or ``"geometry"``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; ringed = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)</span>
+<span class="sd">        &gt;&gt;&gt; row = svg.HStack(ringed, svg.rect(0, 0, 10, 10))</span>
+<span class="sd">        &gt;&gt;&gt; row[1].bbox.x</span>
+<span class="sd">        12.0</span>
+<span class="sd">        &gt;&gt;&gt; row.measure = "geometry"</span>
+<span class="sd">        &gt;&gt;&gt; row[1].bbox.x</span>
+<span class="sd">        10.0</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_measure</span>
+
+    <span class="nd">@measure</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">LayoutMeasure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_choice</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_measure</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Frame.append">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.append">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">C</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Append a child, which takes the last layout slot, and return it.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        child : Element or str</span>
+<span class="sd">            The child to append.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Element or str</span>
+<span class="sd">            The appended child.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 4, 4))</span>
+<span class="sd">        &gt;&gt;&gt; late = row.append(svg.rect(0, 0, 4, 4))</span>
+<span class="sd">        &gt;&gt;&gt; late.bbox.x</span>
+<span class="sd">        4.0</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span><span class="p">:</span>
+            <span class="n">slots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">item</span> <span class="ow">is</span> <span class="n">child</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">):</span>
+                <span class="n">slots</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+            <span class="n">slots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">child</span></div>
+
+
+<div class="viewcode-block" id="Frame.insert">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.insert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">C</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Insert a child at *index*, in both drawing and layout order, and return it.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        index : int</span>
+<span class="sd">            Position among the children.</span>
+<span class="sd">        child : Element or str</span>
+<span class="sd">            The child to insert.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Element or str</span>
+<span class="sd">            The inserted child.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 4, 4))</span>
+<span class="sd">        &gt;&gt;&gt; first = row.insert(0, svg.rect(0, 0, 2, 2))</span>
+<span class="sd">        &gt;&gt;&gt; row[1].bbox.x</span>
+<span class="sd">        2.0</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span><span class="p">:</span>
+            <span class="n">slots</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">child</span><span class="p">]</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="n">child</span><span class="p">)</span>
+            <span class="n">later</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]}</span>
+            <span class="n">following</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">slots</span><span class="p">)</span> <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">in</span> <span class="n">later</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">slots</span><span class="p">))</span>
+            <span class="n">slots</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">following</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()[:]</span> <span class="o">=</span> <span class="n">slots</span>
+        <span class="k">return</span> <span class="n">child</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_slot_list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
+        <span class="n">slots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_slots"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">return</span> <span class="n">slots</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slots</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The laid-out children in layout order (a new list); :meth:`move` changes it.</span>
+
+<span class="sd">        Drawing order (the children's order, changed by ``to_front``, ``swap``, ``sort``, ...)</span>
+<span class="sd">        does not change the layout order. A child put in place of another (``frame[i] = el``,</span>
+<span class="sd">        a swap with another group) takes over its slot.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; a, b = svg.rect(0, 0, 4, 4), svg.circle(0, 0, 2)</span>
+<span class="sd">        &gt;&gt;&gt; row = svg.HStack(a, b)</span>
+<span class="sd">        &gt;&gt;&gt; _ = a.to_front()</span>
+<span class="sd">        &gt;&gt;&gt; [child.tag for child in row], [child.tag for child in row.slots]</span>
+<span class="sd">        (['circle', 'rect'], ['rect', 'circle'])</span>
+<span class="sd">        """</span>
+        <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">background</span><span class="p">]</span>
+        <span class="n">present</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">current</span><span class="p">}</span>
+        <span class="n">slots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">}</span>
+        <span class="n">arrived</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">current</span> <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
+        <span class="n">kept</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">in</span> <span class="n">present</span><span class="p">:</span>
+                <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">arrived</span><span class="p">:</span>
+                <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arrived</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="n">kept</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">arrived</span><span class="p">)</span>
+        <span class="n">slots</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">kept</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Frame.move">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.move">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Put *item* in layout slot *index* (negative counts from the end) and return this frame.</span>
+
+<span class="sd">        Only the position in the layout changes; the drawing order stays as it is.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        item : Element</span>
+<span class="sd">            A child of this frame.</span>
+<span class="sd">        index : int</span>
+<span class="sd">            The new slot among :attr:`slots`; ``-1`` is the last.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Frame</span>
+<span class="sd">            This frame.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *item* is not laid out by this frame.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        slots : The current layout order.</span>
+<span class="sd">        svgwriter.Element.to_front : Change only the drawing order.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; a, b, c = (svg.rect(0, 0, 4, 4, id=name) for name in "abc")</span>
+<span class="sd">        &gt;&gt;&gt; row = svg.HStack(a, b, c)</span>
+<span class="sd">        &gt;&gt;&gt; _ = row.move(c, 0)</span>
+<span class="sd">        &gt;&gt;&gt; c.bbox.x, a.bbox.x, [child.id for child in row]</span>
+<span class="sd">        (0.0, 4.0, ['a', 'b', 'c'])</span>
+<span class="sd">        """</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">child</span> <span class="ow">is</span> <span class="n">item</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">order</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not laid out by this </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">order</span> <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">item</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">index</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">index</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">order</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()[:]</span> <span class="o">=</span> <span class="n">order</span>
+        <span class="n">done</span> <span class="o">=</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">done</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">done</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">background</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -631,7 +826,7 @@
         <span class="n">inner</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span> <span class="k">if</span> <span class="n">side</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">side</span> <span class="o">-</span> <span class="n">extra</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
                  <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">extra</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">outer</span><span class="p">,</span> <span class="p">(</span><span class="n">pad</span><span class="o">.</span><span class="n">horizontal</span><span class="p">,</span> <span class="n">pad</span><span class="o">.</span><span class="n">vertical</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
         <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">background</span><span class="p">]</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span>
         <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_place</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">inner</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inner</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">pad</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="p">(</span><span class="n">outer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">outer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">content</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="o">.</span><span class="n">horizontal</span><span class="p">,</span>
                       <span class="n">outer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">outer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">content</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">pad</span><span class="o">.</span><span class="n">vertical</span><span class="p">)</span>
@@ -649,7 +844,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_fit_background</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
         <span class="k">if</span> <span class="n">resizable</span><span class="p">(</span><span class="n">background</span><span class="p">):</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">extent</span><span class="p">(</span><span class="n">background</span><span class="p">)</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">extent</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">visual</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">resize</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
                 <span class="n">move</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
@@ -716,6 +911,10 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">Frame</span><span class="p">)</span> <span class="ow">and</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">index</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="n">background</span><span class="p">)</span>
             <span class="n">duplicate</span><span class="o">.</span><span class="n">_background_child</span> <span class="o">=</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">Frame</span><span class="p">):</span>
+            <span class="n">positions</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">):</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)}</span>
+            <span class="n">duplicate</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">positions</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)]]</span>  <span class="c1"># type: ignore[misc]</span>
+                                         <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">duplicate</span>
 <span class="w">    </span><span class="sd">"""Same as :meth:`clone`."""</span></div>
 

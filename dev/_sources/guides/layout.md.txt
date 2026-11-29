@@ -99,6 +99,41 @@ print(button.bbox.width)
 Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.
 
+## Shadows, glows and strokes take room
+
+Children are measured by their `visual_bbox`: the geometric `bbox` grown by half the stroke width,
+markers and filter effects such as drop shadows, glows and blurs (clipped to the filter region). A card
+with a shadow therefore keeps its shadow clear of the next card. Pass `measure="geometry"` to lay out
+by the bare geometry instead, letting effects overlap neighbours.
+
+```python
+import svgwriter as svg
+
+card = svg.rect(0, 0, 60, 30, rx=4, fill="white")
+card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+row = svg.HStack(card, svg.rect(0, 0, 60, 30, rx=4, fill="white"), gap=8)
+print(card.bbox, card.visual_bbox)
+print(row[1].bbox.x)                                     # 73: after the shadow, not at 68
+tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometry")
+```
+
+## Layout order and drawing order
+
+A frame keeps the layout order of its children (its `slots`) apart from their drawing order.
+`to_front()`, `to_back()`, `bring_forward()`, `send_backward()`, `swap()` and `sort()` change only which
+child paints over which; nothing moves. `move(child, index)` changes the place in the layout and leaves
+the drawing order alone. It works for stacks and grids.
+
+```python
+import svgwriter as svg
+
+a, b, c = (svg.rect(0, 0, 20, 20, fill=color) for color in ("tomato", "gold", "teal"))
+row = svg.HStack(a, b, c, gap=4)
+a.to_front()              # a now paints over b and c, still first in the row
+row.move(c, 0)            # c goes first in the row, still painted between b and a
+print([round(child.bbox.x) for child in row.slots])
+```
+
 ## Text sizes
 
 Text is measured by its line box: the advance width of its characters, shaped like the renderer shapes

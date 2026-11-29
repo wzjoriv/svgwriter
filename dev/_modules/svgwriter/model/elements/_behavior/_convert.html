@@ -322,9 +322,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_NS</span><span class="p">,</span> <span class="n">XLINK_NS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">references_of</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_STROKE_WIDTH</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._transformable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformable</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -586,31 +584,62 @@
         <span class="n">region</span> <span class="o">=</span> <span class="n">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"clip-path"</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">region</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">ClipPath</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="Convertible.render_bounds">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements._behavior.Convertible.render_bounds">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">render_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">""":attr:`bbox` grown by half the stroke width.</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">visual_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Bounding box of what is painted, in parent coordinates: :attr:`bbox` plus the effects.</span>
+
+<span class="sd">        The geometric box grows by half the stroke width, by markers and by the filter's effects</span>
+<span class="sd">        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the</span>
+<span class="sd">        union of their children's visual boxes. Layouts and :meth:`Document.fit` measure this box,</span>
+<span class="sd">        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        BBox or None</span>
-<span class="sd">            The box including the stroke, or None when :attr:`bbox` is unknown.</span>
+<span class="sd">            The box, or None when :attr:`bbox` is unknown and no child paints.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        bbox : The geometric box.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        A blur counts two standard deviations, past which it is too faint to see; floods, turbulence and lighting fill the filter</span>
+<span class="sd">        region (``-10%``/``120%`` of the bounding box unless the filter sets ``x``, ``y``,</span>
+<span class="sd">        ``width`` and ``height``). Markers count by their full size on every side, an upper bound.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).render_bounds()</span>
+<span class="sd">        &gt;&gt;&gt; svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2).visual_bbox</span>
 <span class="sd">        BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.rect(0, 0, 40, 20)</span>
+<span class="sd">        &gt;&gt;&gt; card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)</span>
+<span class="sd">        &gt;&gt;&gt; card.bbox, card.visual_bbox</span>
+<span class="sd">        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))</span>
 <span class="sd">        """</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">settle_parent</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._visual</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTAINER_TAGS</span><span class="p">,</span> <span class="n">filter_box</span><span class="p">,</span> <span class="n">painted_box</span>
+
+        <span class="n">settle_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">CONTAINER_TAGS</span><span class="p">:</span>
+            <span class="n">painted</span> <span class="o">=</span> <span class="n">geometry</span>
+            <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+                <span class="n">part</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="s2">"visual_bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">painted</span> <span class="o">=</span> <span class="n">part</span> <span class="k">if</span> <span class="n">painted</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">painted</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">painted</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">geometry</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">painted_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">geometry</span><span class="p">)</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">filter_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">painted</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">stroke</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
-        <span class="n">half</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="k">if</span> <span class="n">stroke</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">stroke</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"none"</span><span class="p">:</span>
-            <span class="n">half</span> <span class="o">=</span> <span class="n">Length</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke-width"</span><span class="p">,</span> <span class="n">DEFAULT_STROKE_WIDTH</span><span class="p">))</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">box</span><span class="p">)(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">half</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">half</span><span class="p">)</span></div>
-
+        <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span>
+        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">is_identity</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">box</span>
+        <span class="n">corners</span> <span class="o">=</span> <span class="p">[(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">),</span>
+                   <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">box</span><span class="p">)</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">corners</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Convertible.rasterize">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements._behavior.Convertible.rasterize">[docs]</a>
@@ -620,7 +649,7 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Render this element alone into an RGBA array.</span>
 
-<span class="sd">        The canvas is the element's :meth:`render_bounds` in parent</span>
+<span class="sd">        The canvas is the element's :attr:`visual_bbox` in parent</span>
 <span class="sd">        coordinates, plus *padding* on every side.</span>
 
 <span class="sd">        Parameters</span>
@@ -652,7 +681,7 @@
 <span class="sd">        &gt;&gt;&gt; svg.rect(0, 0, 8, 4, fill="red").rasterize(scale=2).shape</span>
 <span class="sd">        (8, 16, 4)</span>
 <span class="sd">        """</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_bounds</span><span class="p">()</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">visual_bbox</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no known size; give it width and height or rasterize the document"</span><span class="p">)</span>
         <span class="n">canvas</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">box</span><span class="p">)(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">)</span>
@@ -721,7 +750,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_to_image</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Convertible</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 
-    <span class="n">box</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">render_bounds</span><span class="p">()</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">visual_bbox</span>
     <span class="n">pixels</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">padding</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="n">Image</span><span class="p">(</span><span class="n">pixels</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">)</span>

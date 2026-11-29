@@ -390,8 +390,9 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 </figure>
 <p>A few things stay put: text nodes, and children that are not drawn (<code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code>), so <code class="docutils literal notranslate"><span class="pre">to_back()</span></code> never moves anything in front of the definitions. In a layout
-group (<code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, …), the child order is the layout order too. Moving a child also
-moves it in the row or grid, while the frame’s background stays behind everything. Moving an element
+group (<code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, …), these methods change only the drawing order: the child keeps
+its place in the row or grid, and the frame’s background stays behind everything. Use
+<code class="docutils literal notranslate"><span class="pre">stack.move(child,</span> <span class="pre">index)</span></code> to change the place (see the <a class="reference internal" href="layout.html"><span class="std std-doc">layout guide</span></a>). Moving an element
 that has no parent, or swapping an element with one it contains, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
