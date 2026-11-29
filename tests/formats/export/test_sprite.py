@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import svgwriter as svg
-
 from tests.conftest import wellformed
 
 

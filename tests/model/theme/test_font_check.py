@@ -7,7 +7,6 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._presets import FONTS
 from svgwriter.model.theme import _font_check
-
 from tests.ops.test_fonts import _box_font
 
 

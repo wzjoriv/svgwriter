@@ -223,7 +223,6 @@ def test_png_preview():
 
 def test_font_registry_sheet_samples_each_registered_family():
     from svgwriter._internal._presets import FONTS
-
     from tests.ops.test_fonts import _box_font
 
     state = FONTS.state()

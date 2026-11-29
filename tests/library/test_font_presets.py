@@ -5,7 +5,6 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import FONTS
-
 from tests.ops.test_fonts import _box_font
 
 PLUGIN = "from pathlib import Path\n\ndef pack():\n    return [Path(__file__).with_name('pack')]\n"

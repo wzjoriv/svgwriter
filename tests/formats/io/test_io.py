@@ -18,7 +18,6 @@ from svgwriter.formats.io import (
     write_many_async,
 )
 from svgwriter.model.elements import UnknownElement
-
 from tests.conftest import SVG_NS, wellformed
 
 

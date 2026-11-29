@@ -16,7 +16,6 @@ import tomlkit
 import svgwriter as svg
 from svgwriter.tools.cli import main
 from svgwriter.tools.project import presets
-
 from tests.conftest import wellformed
 from tests.ops.test_typeface import _font
 

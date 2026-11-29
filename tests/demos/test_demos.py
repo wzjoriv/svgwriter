@@ -14,7 +14,6 @@ import pytest
 import tomlkit
 
 import svgwriter as svg
-
 from tests.conftest import wellformed
 
 DEMOS = Path(__file__).resolve().parents[2] / "demos"

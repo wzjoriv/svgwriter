@@ -49,9 +49,9 @@ def test_instances_and_documents(script: Path) -> None:
 
 
 def test_module_reference() -> None:
-    (scene,) = load_scenes("tests.video.test_scene:Orbit")
+    (scene,) = load_scenes("tests.motion.video.test_scene:Orbit")
     assert scene.name == "Orbit"
-    assert [s.name for s in load_scenes("tests.video.test_scene")] == ["Orbit"]
+    assert [s.name for s in load_scenes("tests.motion.video.test_scene")] == ["Orbit"]
 
 
 def test_svg_file(tmp_path: Path) -> None:

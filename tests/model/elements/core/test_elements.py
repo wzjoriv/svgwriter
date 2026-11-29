@@ -9,7 +9,6 @@ from svgwriter.model.elements import Category, ContentModel, Element, UnknownEle
 from svgwriter.model.pathdata import BBox, PathData
 from svgwriter.model.transform import Transform
 from svgwriter.model.units import Length
-
 from tests.conftest import SVG_NS, make, roundtrip, wellformed
 
 

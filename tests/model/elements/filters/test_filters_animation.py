@@ -41,7 +41,6 @@ from svgwriter.model.elements.filters import (
     TransferType,
     TurbulenceType,
 )
-
 from tests.conftest import roundtrip, wellformed
 
 

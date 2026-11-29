@@ -95,13 +95,13 @@ class TestRenderers:
     def test_resolve(self) -> None:
         assert _resolve_renderer(solid_png) is solid_png
         assert callable(_resolve_renderer("skia"))
-        assert _resolve_renderer("tests.video.test_video:gray_array") is gray_array
+        assert _resolve_renderer("tests.motion.video.test_video:gray_array") is gray_array
         with pytest.raises(ValueError, match="no renderer given"):
             _resolve_renderer(None)
         with pytest.raises(ValueError, match="unknown renderer"):
             _resolve_renderer("nope")
         with pytest.raises(TypeError, match="not callable"):
-            _resolve_renderer("tests.video.test_video:WIDTH")
+            _resolve_renderer("tests.motion.video.test_video:WIDTH")
 
     def test_register(self) -> None:
         @svg.registry.renderer.register(name="test-solid")
@@ -211,7 +211,7 @@ import svgwriter as svg
 
 class Grow(svg.Scene):
     width, height, fps, duration = 16, 12, 4, 1.0
-    renderer = "tests.video.test_video:solid_png"
+    renderer = "tests.motion.video.test_video:solid_png"
 
     def build(self, doc):
         self.dot = doc.circle(8, 6, 3)

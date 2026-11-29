@@ -9,7 +9,6 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.errors import ProjectError
-
 from tests.conftest import wellformed
 
 PNG_SIZE = slice(16, 24)
