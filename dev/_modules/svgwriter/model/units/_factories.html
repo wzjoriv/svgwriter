@@ -319,6 +319,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 
@@ -421,6 +423,7 @@
 
 <div class="viewcode-block" id="LengthUnit">
 <a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.LengthUnit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># frozen like its base, so type checkers accept it</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">LengthUnit</span><span class="p">(</span><span class="n">Length</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One of a unit, usable as a length or as a factory: ``mm(5)``, ``5 * mm`` and ``height=inch``.</span>
 
@@ -456,6 +459,7 @@
 
 <div class="viewcode-block" id="AngleUnit">
 <a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.AngleUnit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># frozen like its base, so type checkers accept it</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">AngleUnit</span><span class="p">(</span><span class="n">Angle</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One of a unit, usable as an angle or as a factory: ``deg(30)``, ``30 * deg`` and ``rotate=turn``.</span>
 
