@@ -361,7 +361,7 @@ class BmpFormat(Format, name="bmp", extensions=(".bmp",)):
     write = staticmethod(_raster("bmp"))
 
 
-class GifFormat(Format, name="gif", extensions=(".gif",)):
+class GifFormat(Format, name="gif", extensions=(".gif",), animated=True):
     write = staticmethod(gif)
 
 

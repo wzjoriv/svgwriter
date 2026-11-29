@@ -28,6 +28,7 @@ __all__ = [
     "encode_image",
     "paint_tree",
     "rasterize",
+    "rasterize_prepared",
     "render_png",
     "render_svg",
     "render_tree",
@@ -172,7 +173,8 @@ def rasterize(
     Parameters
     ----------
     document : Document
-        What to draw; SMIL animation is not evaluated.
+        What to draw; SMIL animation is not evaluated. Its theme and layout groups are applied
+        first, as for every output.
     scale : float, optional
         Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.
     pixels : (int, int) or int, optional
@@ -211,6 +213,12 @@ def rasterize(
     >>> rasterize(doc, pixels=(32, 32), padding=1).shape
     (32, 32, 4)
     """
+    return document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=snapshot)
+
+
+def rasterize_prepared(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
+                       padding: float = 0.0, background: ColorLike | None = None, snapshot: bool = False) -> Any:
+    """:func:`rasterize` on a document already prepared for output (theme applied, layout settled)."""
     width, height = document_size(document)
     box = document.root.view_box
     padded = None
@@ -348,7 +356,7 @@ def render_png(document: Document, *, scale: float = 1.0, background: ColorLike 
     >>> render_png(svg.Document(4, 4))[:4] == bytes.fromhex("89504e47")
     True
     """
-    return encode_image(rasterize(document, scale=scale, background=background, snapshot=True))
+    return document.render_png(scale=scale, background=background)
 
 
 def render_frame(document: Document, seconds: float) -> np.ndarray:

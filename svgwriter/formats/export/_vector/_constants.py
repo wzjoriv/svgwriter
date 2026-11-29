@@ -78,6 +78,7 @@ __all__ = [
     "LEVEL_LINE",
     "LINE_SPREAD",
     "LINE_WIDTHS",
+    "LINK_SLACK",
     "LITERALS",
     "MACRO_RE",
     "MARKUP_RE",
@@ -367,6 +368,8 @@ PATH_TOKEN_RE: Final = re.compile(r"\s*(\+\+|\+|--|\|-|-\||\.\.|[A-Za-z]+|.)", r
 DASH_RE: Final = re.compile(r"(?:on|off)\s+([+-]?(?:\d+\.?\d*|\.\d+)\s*(?:[a-z]{2}(?![a-z]))?)")
 BRACKETS: Final = {"(": ")", "[": "]", "{": "}"}
 PDF_LINK_KEY: Final = "SkAnnotationKey_URL"
+LINK_SLACK: Final = 1.0
+"""User units an element may reach past a PDF link rectangle and still be read as inside the link."""
 BASE_ANCHORS: Final = {"base west": "start", "base": "middle", "base east": "end"}
 TEX_FAMILIES: Final = {r"\sffamily": "sans-serif", r"\rmfamily": "serif", r"\ttfamily": "monospace"}
 FONTSIZE_RE: Final = re.compile(r"\\fontsize\{([\d.]+)\}")

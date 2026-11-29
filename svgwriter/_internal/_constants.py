@@ -13,6 +13,7 @@ __all__ = [
     "ROLE_CLASS_RE",
     "EFFECT_FREE",
     "HOVER_SHEET_ID",
+    "ANIMATION_TAGS",
     "HOVER_STYLE",
     "BUILTIN_EVENTS",
     "CONVERTER_LIBRARY",
@@ -426,6 +427,8 @@ FOLLOWERS: Final = "_followers"
 ISOLATED_LAYERS: Final = "_isolated_layers"
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
+ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})
+"""Tags of the SMIL animation elements."""
 """Where an element keeps the properties ``interact.hover`` gave it (SVG names to value text)."""
 HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""

@@ -81,5 +81,32 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
                        profile=None if target is None else target.data)
 
 
+def read_tiff(data: bytes) -> Document:
+    """A TIFF image as a document holding one embedded ``<image>`` at its pixel size.
+
+    Parameters
+    ----------
+    data : bytes
+        A baseline 8-bit TIFF: grey, RGB, RGBA or CMYK, uncompressed, PackBits or deflate.
+
+    Returns
+    -------
+    Document
+        A document whose only child is the ``<image>``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.formats.reader(".tiff").read(svg.export.export(svg.Document(4, 2), "tiff"))
+    >>> doc.root.view_box.width, len(doc)
+    (4, 1)
+    """
+    from ....model.elements.structure import Pixels
+    from . import _image_document
+
+    return _image_document(Pixels.decode(data))
+
+
 class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff")):
     write = staticmethod(tiff)
+    read = staticmethod(read_tiff)

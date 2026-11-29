@@ -117,7 +117,7 @@ def test_raster_formats_show_the_resting_state_without_an_event_report(swipe):
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         doc.export("png")
-    assert not _losses(caught)
+    assert not any("event" in line for line in _losses(caught))
 
 
 def test_powerpoint_maps_click_tokens_to_triggers(tmp_path, longpress):

@@ -281,7 +281,8 @@ def read_docx(data: bytes) -> Document:
     return read(data)
 
 
-class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide"):
+class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
+                 animated=True, links=True):
     write = staticmethod(pptx)
     read = staticmethod(read_pptx)
 

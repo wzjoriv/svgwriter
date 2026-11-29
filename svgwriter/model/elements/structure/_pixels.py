@@ -163,9 +163,12 @@ class Pixels(PixelCompositing, Drawable):
         Pixels(2x2, channels=3, opaque=True)
         """
         from ...._internal._codecs._pnm import decode_pnm, is_pnm
+        from ...._internal._codecs._tiff import decode_tiff, is_tiff
 
         if is_pnm(data):
             return cls.from_array(decode_pnm(data))
+        if is_tiff(data):
+            return cls.from_array(decode_tiff(data))
         return cls.from_array(_profiled_rgba(data, profile, intent))
 
     def _load(self) -> None:

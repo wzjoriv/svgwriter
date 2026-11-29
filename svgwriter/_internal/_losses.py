@@ -14,10 +14,10 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
 
-from ._constants import HOVER_STYLE
+from ._constants import ANIMATION_TAGS, HOVER_STYLE
 from ._errors import ExportLossWarning
 
-__all__ = ["count_hovers", "lost", "reported", "reporting", "unexpressed_events"]
+__all__ = ["count_animations", "count_hovers", "count_links", "lost", "reported", "reporting", "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -77,14 +77,19 @@ def reporting(label: str) -> Generator[None, None, None]:
         _warn(losses)
 
 
-def reported(write: Callable[..., Any], label: str, interactive: bool) -> Callable[..., Any]:
-    """Wrap a format's ``write`` so it reports its losses once: hover interactions when not *interactive*, and
-    animations started by an event SVG can't express when *interactive* (they stay at rest).
+def reported(write: Callable[..., Any], label: str, interactive: bool, animated: bool = False,
+             links: bool = False) -> Callable[..., Any]:
+    """Wrap a format's ``write`` so it reports its losses once.
+
+    Hover interactions count as lost when not *interactive*, SMIL animations when not *animated* (an
+    ``animate=`` option, as raster formats take, decides when given) and hyperlinks when the format keeps
+    no *links*. Formats that are *interactive* also report animations started by an event SVG can't
+    express (they stay at rest).
 
     *write* is a plain function, a method or a ``staticmethod``; the document is its last positional argument.
     """
     if isinstance(write, staticmethod):
-        return staticmethod(reported(write.__func__, label, interactive))
+        return staticmethod(reported(write.__func__, label, interactive, animated, links))
 
     @functools.wraps(write)
     def wrapper(*args: Any, **options: Any) -> Any:
@@ -100,6 +105,11 @@ def reported(write: Callable[..., Any], label: str, interactive: bool) -> Callab
                 lost("animation started by an event SVG can't express (resting state)",
                      "animations started by an event SVG can't express (resting state)", len(events),
                      sorted(set(events)))
+            if not (animated if options.get("animate") is None else options["animate"]):
+                lost("animation dropped (the drawing as written; seconds= picks a frame)",
+                     "animations dropped (the drawing as written; seconds= picks a frame)", count_animations(document))
+            if not links:
+                lost("link dropped", "links dropped", count_links(document))
         return result
 
     return wrapper
@@ -112,6 +122,24 @@ def count_hovers(document: Any) -> int:
     return sum(1 for top in root if top is not None for element in top.iter() if element.__dict__.get(HOVER_STYLE))
 
 
+def _elements(document: Any) -> Generator[Any, None, None]:
+    """Every element of *document* (or of each page of a list of documents)."""
+    documents = document if isinstance(document, (list, tuple)) else [document]
+    for page in documents:
+        top = getattr(page, "root", None)
+        if top is not None:
+            yield from top.iter()
+
+
+def count_animations(document: Any) -> int:
+    """How many SMIL animation elements *document* (or a list of documents) holds."""
+    return sum(1 for element in _elements(document) if getattr(element, "tag", None) in ANIMATION_TAGS)
+
+
+def count_links(document: Any) -> int:
+    """How many ``<a>`` elements with a target *document* (or a list of documents) holds."""
+    return sum(1 for element in _elements(document)
+               if getattr(element, "tag", None) == "a" and (element.get("href") or element.get("xlink:href")))
 def unexpressed_events(document: Any) -> list[str]:
     """The event name of every animation in *document* (or a list of documents) started by an event that has no
     SVG token (``svg.registry.event(name)`` without ``svg=``)."""
