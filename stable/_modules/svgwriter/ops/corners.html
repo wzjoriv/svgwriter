@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.ops.corners - svgwriter 2.20.0</title>
+        <title>svgwriter.ops.corners - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -316,9 +316,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">NamedTuple</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -327,15 +326,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARC_HANDLE</span><span class="p">,</span> <span class="n">CORNER_TOLERANCE</span><span class="p">,</span> <span class="n">LENGTH_SEARCH_STEPS</span><span class="p">,</span> <span class="n">PIXEL_EPSILON</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">CornerFilter</span><span class="p">,</span> <span class="n">Fillet</span><span class="p">,</span> <span class="n">Geometry</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Corner"</span><span class="p">,</span> <span class="s2">"CornerFilter"</span><span class="p">,</span> <span class="s2">"Fillet"</span><span class="p">,</span> <span class="s2">"corners"</span><span class="p">,</span> <span class="s2">"round_corners"</span><span class="p">]</span>
-
-<span class="n">Fillet</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"arc"</span><span class="p">,</span> <span class="s2">"quad"</span><span class="p">]</span>
-<span class="sd">"""How a rounded corner is drawn: a circular arc or a quadratic curve through the old vertex's pull."""</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Corner"</span><span class="p">,</span> <span class="s2">"corners"</span><span class="p">,</span> <span class="s2">"round_corners"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Corner">
@@ -365,10 +361,6 @@
     <span class="n">point</span><span class="p">:</span> <span class="n">Point</span>
     <span class="n">angle</span><span class="p">:</span> <span class="n">Angle</span></div>
 
-
-
-<span class="n">CornerFilter</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Corner</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
-<span class="sd">"""Which corners to round: all (None), those a predicate accepts, or the listed vertex numbers."""</span>
 
 
 <span class="nd">@dataclass</span>
@@ -563,7 +555,7 @@
 
 <div class="viewcode-block" id="round_corners">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.round_corners">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">round_corners</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="n">CornerFilter</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fillet</span><span class="p">:</span> <span class="n">Fillet</span> <span class="o">=</span> <span class="s2">"arc"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">round_corners</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="n">CornerFilter</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fillet</span><span class="p">:</span> <span class="n">Fillet</span> <span class="o">=</span> <span class="s2">"arc"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Replace sharp corners with fillets of *radius*.</span>
 
 <span class="sd">    A fillet shrinks when its neighbours are too short for the radius (sharing</span>
@@ -667,7 +659,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

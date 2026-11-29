@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._behavior._geometry - svgwriter 2.20.0</title>
+        <title>svgwriter.model.elements._behavior._geometry - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -315,7 +315,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">clip_outline</span><span class="p">,</span> <span class="n">settle_parent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
@@ -330,9 +330,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Operand"</span><span class="p">,</span> <span class="s2">"PathOperand"</span><span class="p">]</span>
-
-<span class="n">Operand</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"PathOperand"</span><span class="p">,</span> <span class="n">PathData</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PathOperand"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="PathOperand">
@@ -359,7 +357,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)</span>
-<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact.width, (a &amp; b).bbox_exact.width</span>
+<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact().width, (a &amp; b).bbox_exact().width</span>
 <span class="sd">    (15.0, 5.0)</span>
 <span class="sd">    """</span>
 
@@ -464,7 +462,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))</span>
-<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact.width</span>
+<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact().width</span>
 <span class="sd">        5.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span></div>
@@ -627,7 +625,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

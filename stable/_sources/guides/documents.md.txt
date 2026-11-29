@@ -100,7 +100,7 @@ displayed; `fit()` makes that permanent.
 ```python
 sketch = svg.Document()
 sketch.circle(100, 100, 30, fill="gold", stroke="crimson", stroke_width=4)
-print(sketch.content_bounds())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
+print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
 sketch.fit(padding=10)
 ```
 
@@ -216,8 +216,24 @@ print(list(doc.layers))                 # ['Background', 'Shapes', 'Labels']
 print(svg.inkscape.is_layer(doc.layers["Shapes"]))
 ```
 
-A layer is a `<g>` with `inkscape:groupmode="layer"` and `inkscape:label`, so browsers and every
-exporter treat it as a plain group.
+A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
+`inkscape:label`, so browsers and every exporter treat it as a plain group. It adds three properties:
+`name` (the label), `visible` (False writes `style="display:none"`, how Inkscape hides a layer) and
+`locked` (`sodipodi:insensitive="true"`). Files read back with their layers as `Layer` objects.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(100, 100)
+doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), name="Sky", locked=True))
+with doc.layer("Notes"):
+    doc.text("draft", x=10, y=50)
+doc.layers["Notes"].visible = False       # hidden in Inkscape and in every export
+print({name: (layer.visible, layer.locked) for name, layer in doc.layers.items()})
+```
+
+Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
+plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.
 
 
 ## Attributes
@@ -312,7 +328,8 @@ networkx, igraph and rustworkx graphs draw themselves with `doc.add(G)`; see [Gr
 
 `doc.wireframe()` (and `el.wireframe()`) returns a copy drawn as thin outlines: no fills, filters,
 masks or opacity, images as their box, text at its real size. `bounds=True` adds each shape's bounding
-box, dashed, which helps when something lands in the wrong place. The original is not changed.
+box, dashed, which helps when something lands in the wrong place; `stroke=` and `stroke_width=` set the
+outline. The original is not changed.
 
 ```python
 doc = svg.Document(width=200, height=80)

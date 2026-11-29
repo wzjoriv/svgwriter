@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Documents - svgwriter 2.20.0</title>
+        <title>Documents - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -431,7 +431,7 @@ Drawn elements live in one place: adding a shape that is already in another docu
 displayed; <code class="docutils literal notranslate"><span class="pre">fit()</span></code> makes that permanent.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bounds</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -569,8 +569,25 @@ layer and sublayer by label, including those read from a file.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
 </figure>
-<p>A layer is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every
-exporter treat it as a plain group.</p>
+<p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds three properties:
+<code class="docutils literal notranslate"><span class="pre">name</span></code> (the label), <code class="docutils literal notranslate"><span class="pre">visible</span></code> (False writes <code class="docutils literal notranslate"><span class="pre">style=&quot;display:none&quot;</span></code>, how Inkscape hides a layer) and
+<code class="docutils literal notranslate"><span class="pre">locked</span></code> (<code class="docutils literal notranslate"><span class="pre">sodipodi:insensitive=&quot;true&quot;</span></code>). Files read back with their layers as <code class="docutils literal notranslate"><span class="pre">Layer</span></code> objects.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Sky"</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Notes"</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"draft"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Notes"</span><span class="p">]</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">False</span>       <span class="c1"># hidden in Inkscape and in every export</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">locked</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+</figure>
+<p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
+plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.</p>
 </section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
@@ -582,7 +599,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -603,7 +620,7 @@ make a file’s styling uniform before saving.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -618,8 +635,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-14-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-15-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -681,7 +698,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -690,7 +707,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -705,7 +722,8 @@ characters of a text).</p>
 <h2>Seeing the geometry<a class="headerlink" href="#seeing-the-geometry" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.wireframe()</span></code> (and <code class="docutils literal notranslate"><span class="pre">el.wireframe()</span></code>) returns a copy drawn as thin outlines: no fills, filters,
 masks or opacity, images as their box, text at its real size. <code class="docutils literal notranslate"><span class="pre">bounds=True</span></code> adds each shape’s bounding
-box, dashed, which helps when something lands in the wrong place. The original is not changed.</p>
+box, dashed, which helps when something lands in the wrong place; <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> and <code class="docutils literal notranslate"><span class="pre">stroke_width=</span></code> set the
+outline. The original is not changed.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
@@ -713,8 +731,8 @@ box, dashed, which helps when something lands in the wrong place. The original i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-17-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-18-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -807,7 +825,7 @@ box, dashed, which helps when something lands in the wrong place. The original i
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.formats.io.parser - svgwriter 2.20.0</title>
+        <title>svgwriter.formats.io.parser - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -325,6 +325,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVGParseError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Layer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Strictness"</span><span class="p">,</span> <span class="s2">"parse"</span><span class="p">,</span> <span class="s2">"parse_file"</span><span class="p">]</span>
@@ -430,6 +431,8 @@
         <span class="n">element</span> <span class="o">=</span> <span class="n">UnknownElement</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">namespace</span> <span class="o">==</span> <span class="n">SVG_NS</span> <span class="k">else</span> <span class="n">namespace</span><span class="p">)</span>
         <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Group</span> <span class="ow">and</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"inkscape:groupmode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"layer"</span><span class="p">:</span>
+            <span class="bp">cls</span> <span class="o">=</span> <span class="n">Layer</span>
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
 
     <span class="n">_add_text</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
@@ -578,7 +581,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

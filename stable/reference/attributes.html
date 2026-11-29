@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Attribute values and styles - svgwriter 2.20.0</title>
+        <title>Attribute values and styles - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -840,7 +840,7 @@ mutable mapping that keeps insertion order.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleSheet</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span> <span class="o">=</span> <span class="n">StyleSheet</span><span class="p">()</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">".accent"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span>
 <span class="go">'.accent { fill:tomato }'</span>
 </pre></div>
 </div>
@@ -862,15 +862,15 @@ mutable mapping that keeps insertion order.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleSheet</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">StyleSheet</span><span class="p">()</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">})</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">".a"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">StyleSheet</span><span class="p">()</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">})</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">".a"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
 <span class="go">'rect { stroke:blue } .a { fill:red }'</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.attributes.StyleSheet.css">
-<span class="sig-name descname"><span class="pre">css</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">separator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'\n'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/attributes/style.html#StyleSheet.css"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.StyleSheet.css" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.model.attributes.StyleSheet.to_css">
+<span class="sig-name descname"><span class="pre">to_css</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">separator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'\n'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/attributes/style.html#StyleSheet.to_css"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.StyleSheet.to_css" title="Link to this definition">¶</a></dt>
 <dd><p>Render the sheet as CSS text.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -882,7 +882,7 @@ mutable mapping that keeps insertion order.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleSheet</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">StyleSheet</span><span class="p">()</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">".a"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">StyleSheet</span><span class="p">()</span><span class="o">.</span><span class="n">rule</span><span class="p">(</span><span class="s2">".a"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span>
 <span class="go">'.a { fill:red }'</span>
 </pre></div>
 </div>
@@ -1795,7 +1795,7 @@ classes the tree uses, so measuring before output sees the same styles as the ou
 </li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.StyleSheet"><code class="docutils literal notranslate"><span class="pre">StyleSheet</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.attributes.StyleSheet.rule"><code class="docutils literal notranslate"><span class="pre">StyleSheet.rule()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.attributes.StyleSheet.css"><code class="docutils literal notranslate"><span class="pre">StyleSheet.css()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.attributes.StyleSheet.to_css"><code class="docutils literal notranslate"><span class="pre">StyleSheet.to_css()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.SupportsSVG"><code class="docutils literal notranslate"><span class="pre">SupportsSVG</span></code></a><ul>
@@ -1855,7 +1855,7 @@ classes the tree uses, so measuring before output sees the same styles as the ou
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

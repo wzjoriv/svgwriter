@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.theme.theme - svgwriter 2.20.0</title>
+        <title>svgwriter.model.theme.theme - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -318,7 +318,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span><span class="p">,</span> <span class="n">Token</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span><span class="p">,</span> <span class="n">TracebackType</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">TypeAlias</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span><span class="p">,</span> <span class="n">Registry</span>
@@ -342,17 +342,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">DERIVED_PALETTE</span><span class="p">,</span> <span class="n">STANDARD_ROLES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fonts</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.palette</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span><span class="p">,</span> <span class="n">PaletteSource</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.palette</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaletteSource</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">,</span> <span class="n">StyleLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._specs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleEffect</span><span class="p">,</span> <span class="n">RolePaint</span><span class="p">,</span> <span class="n">RolePathEffect</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"RoleSource"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
            <span class="s2">"remember_effect"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"theme_probe"</span><span class="p">]</span>
 
-<span class="n">RoleSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"StyleLike | Callable[[Theme], StyleLike]"</span>
 
 <span class="n">THEMES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">Theme</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">)</span>
 <span class="sd">"""The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""</span>
@@ -758,9 +757,9 @@
         <span class="k">return</span> <span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">class_name</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span></div>
 
 
-<div class="viewcode-block" id="Theme.css">
-<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StyleSheet</span><span class="p">:</span>
+<div class="viewcode-block" id="Theme.to_css">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.to_css">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StyleSheet</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A style sheet with one ``.role-&lt;name&gt;`` rule per role.</span>
 
 <span class="sd">        Parameters</span>
@@ -781,7 +780,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.themes.get("mono").css(["dot"]).css()</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.get("mono").to_css(["dot"]).to_css()</span>
 <span class="sd">        '.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }'</span>
 <span class="sd">        """</span>
         <span class="n">wanted</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="p">)</span> <span class="k">if</span> <span class="n">roles</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">set</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span>
@@ -988,7 +987,7 @@
 
 <span class="sd">    With neither known the check waits for output, where the document theme is.</span>
 <span class="sd">    """</span>
-    <span class="n">theme</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="p">()</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">theme</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>
@@ -1027,7 +1026,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

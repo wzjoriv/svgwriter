@@ -72,6 +72,40 @@ links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw t
 declares what it keeps with `interactive=`, `animated=` and `links=`.
 `warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
 
+## Opening files: how the format is chosen
+
+Every readable format recognizes its own data from the first bytes: magic numbers for binary files (PNG,
+JPEG, GIF, WebP, BMP, TIFF, PNM, ICO, ICNS, PDF, PostScript, the ZIP parts of PowerPoint and Word) and
+the header for text (an `<svg>` root, gzipped too; an HTML page; Excalidraw JSON; DXF sections; HPGL and
+G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
+requirement:
+
+```python
+data = doc.export("pdf")
+svg.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
+again = svg.Document.from_string(data)                # no format needed for bytes or text
+chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
+```
+
+`Document.open(path)`, `Document.open_all` and `svg.export.load` choose like this:
+
+1. `format=` given: that format, no questions asked.
+2. No extension, or one no format reads: the format the content shows; when none recognizes it, a
+   `ValueError` (`svg.errors.UnknownNameError`) quotes the first bytes and lists the readers.
+3. A known extension whose format recognizes the content, or content no format recognizes: the
+   extension's format.
+4. A known extension but content of another format (a PNG saved as `figure.svg`): the content wins, with
+   a `UserWarning` naming both, since a renamed file is more likely than content that lies.
+
+`Document.from_string(data)` without a format detects the same way and reads unrecognized markup as SVG,
+so SVG parse errors stay as they were; other unrecognized text raises. `svg.formats.identify(data)` is
+`detect` that raises instead of returning `None`.
+
+Formats are asked by `priority`, highest first: binary signatures (100); markup and structured text
+(SVG, HTML, Excalidraw, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
+heuristic: only shape and `->` connection lines); Markdown (-100, a `#` heading first, the fallback when
+nothing else matches). Plain text is never detected; read it with `format="text"`. One overlap is by
+design: a D2 file that opens with a `#` comment also looks like Markdown, and D2 wins.
 
 ## What each format keeps
 
@@ -200,15 +234,15 @@ wide = svg.Document(size="a4-landscape")             # any name turns with -land
 wide.rect(20, 20, 257, 40, fill="tomato")
 slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
 slide.rect(80, 80, 1120, 160, fill="teal")
-typed = svg.Document(size=svg.size.letter.landscape)  # svg.size.<name> is a PageSize (width, height, units)
+typed = svg.Document(size=svg.sizes.letter.landscape)  # svg.sizes.<name> is a PageSize (width, height, units)
 typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
-print(svg.registry.size.list()[:6], svg.size.poster_50x70.landscape)
+svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
+print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
 svg.registry.size.unregister("poster-50x70")
 ```
 
-`svg.size.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
-(`svg.size.slide_16_9`, `svg.size.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
+`svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
+(`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
 turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
 
 | Kind | Names |
@@ -281,7 +315,10 @@ svg.registry.format.unregister("lines")                      # plugins and tests
 list of documents and `read` returns a list when its page option (`page_option=`, `"page"` by default)
 is None. `svg.formats.writer(path)` and `svg.formats.reader(path)` find a format by name, extension or
 file path. `read_extensions=` adds extensions the format only reads: the `svg` format also reads `.svgz`
-while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json`. A package can ship formats through the `svgwriter.format` entry-point group (see
+while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json`. A readable format
+that defines `recognizes(self, data)` (look at the head only; return `True` for your signature) is
+found from content too, at the `priority=` given in the class line (0 by default; see
+[Opening files](#opening-files-how-the-format-is-chosen)). A package can ship formats through the `svgwriter.format` entry-point group (see
 [Extending svgwriter](extending.md)).
 
 ## HTML pages

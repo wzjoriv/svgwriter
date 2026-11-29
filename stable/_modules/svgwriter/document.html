@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.document - svgwriter 2.20.0</title>
+        <title>svgwriter.document - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
@@ -324,13 +324,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.building</span><span class="w"> </span><span class="kn">import</span> <span class="n">Building</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">InkscapeData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">page_size</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sizing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.theming</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theming</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.typography</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typography</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUGGESTIONS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">GZIP_MAGIC</span><span class="p">,</span> <span class="n">SUGGESTIONS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">attach_cursor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyPath</span><span class="p">,</span> <span class="n">Stack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stack</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">ElementFactory</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Svg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">sheet_theme</span>
@@ -338,7 +338,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.formats.io.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PathLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Document"</span><span class="p">]</span>
 
@@ -361,8 +361,8 @@
 <span class="sd">        Canvas size; a matching ``viewBox`` is added unless one is given.</span>
 <span class="sd">        Defaults to None, which sizes the canvas from the content on output.</span>
 <span class="sd">    size : str or PageSize, optional</span>
-<span class="sd">        A :class:`~svgwriter.PageSize` (``svg.size.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,</span>
-<span class="sd">        ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.size`), with</span>
+<span class="sd">        A :class:`~svgwriter.PageSize` (``svg.sizes.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,</span>
+<span class="sd">        ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.sizes`), with</span>
 <span class="sd">        ``-landscape`` or ``-portrait`` appended to turn it. Paper sizes are in millimetres or</span>
 <span class="sd">        inches, so the ``viewBox`` counts in those units. Defaults to None.</span>
 <span class="sd">    root : Svg, optional</span>
@@ -419,7 +419,7 @@
         <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">height</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"give either size= or width and height, not both"</span><span class="p">)</span>
-            <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">page_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+            <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">resolve_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span>
         <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">height</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">root</span> <span class="o">=</span> <span class="n">Svg</span><span class="o">.</span><span class="n">with_size</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -504,9 +504,9 @@
 <div class="viewcode-block" id="Document.from_string">
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"svg"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                     <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Parse text in any registered format into a document: SVG by default, or Mermaid, DOT, TikZ, ...</span>
+<span class="w">        </span><span class="sd">"""Parse text or bytes in any registered format into a document: SVG, Mermaid, DOT, TikZ, PNG, ...</span>
 
 <span class="sd">        Text formats that are usually files (``"mermaid"``, ``"dot"``, ``"tikz"``, ``"markdown"``,</span>
 <span class="sd">        ``"txt"``, ``"eps"``, ...) are read from the string itself, with the same importer as</span>
@@ -517,7 +517,8 @@
 <span class="sd">        text : str or bytes</span>
 <span class="sd">            The source; ``str`` is encoded as UTF-8 for formats read as bytes.</span>
 <span class="sd">        format : str, optional</span>
-<span class="sd">            A format name or extension (see ``svg.formats.readers()``). Defaults to ``"svg"``.</span>
+<span class="sd">            A format name or extension (see ``svg.formats.readers()``). Defaults to None: the format</span>
+<span class="sd">            the content shows (``svg.formats.identify``), and SVG for markup no format recognizes.</span>
 <span class="sd">        strictness : Strictness, optional</span>
 <span class="sd">            How SVG treats unknown elements and unsupported attributes. Defaults to</span>
 <span class="sd">            ``Strictness.LENIENT``. SVG only.</span>
@@ -535,7 +536,8 @@
 <span class="sd">        SVGParseError</span>
 <span class="sd">            If the text is malformed or, when strict, unsupported.</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the root element is not ``&lt;svg&gt;``, or *format* is not a registered importer.</span>
+<span class="sd">            If the root element is not ``&lt;svg&gt;``, *format* is not a registered importer, or no format</span>
+<span class="sd">            recognizes the content when *format* is omitted.</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If *strictness* is given for a format other than SVG, or SVG is given an option other</span>
 <span class="sd">            than ``theme``.</span>
@@ -549,19 +551,27 @@
 <span class="sd">        &gt;&gt;&gt; doc = Document.from_string('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect width="4" height="4"/&gt;&lt;/svg&gt;')</span>
 <span class="sd">        &gt;&gt;&gt; [element.tag for element in doc]</span>
 <span class="sd">        ['rect']</span>
-<span class="sd">        &gt;&gt;&gt; chart = Document.from_string("flowchart LR\\n  A --&gt; B", "mermaid")</span>
+<span class="sd">        &gt;&gt;&gt; chart = Document.from_string("flowchart LR\\n  A --&gt; B")</span>
 <span class="sd">        &gt;&gt;&gt; len(chart.root.children) &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span><span class="p">,</span> <span class="n">identify</span><span class="p">,</span> <span class="n">reader</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.formats.io.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span><span class="p">,</span> <span class="n">parse</span>
 
+        <span class="n">data</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">text</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"&lt;"</span><span class="p">):</span>
+                <span class="n">found</span> <span class="o">=</span> <span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="nb">format</span> <span class="o">=</span> <span class="s2">"svg"</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span>
         <span class="k">if</span> <span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"svg"</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">.formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">reader</span>
-
             <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"strictness= applies to SVG only"</span><span class="p">)</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">text</span>
             <span class="k">return</span> <span class="n">reader</span><span class="p">(</span><span class="nb">format</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>  <span class="c1"># type: ignore[return-value]</span>
+        <span class="k">if</span> <span class="n">data</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">GZIP_MAGIC</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
+
+            <span class="n">text</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="n">theme</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SVG takes no option </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="nb">sorted</span><span class="p">(</span><span class="n">options</span><span class="p">)))</span><span class="si">}</span><span class="s2">; only theme="</span><span class="p">)</span>
@@ -575,7 +585,7 @@
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.writing">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="nd">@contextmanager</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">writing</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">AnyPath</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">writing</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Build a document and save it to *path* when the block exits.</span>
 
 <span class="sd">        Parameters</span>
@@ -650,7 +660,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

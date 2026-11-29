@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.ops.wireframe - svgwriter 2.20.0</title>
+        <title>svgwriter.ops.wireframe - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -334,20 +334,20 @@
 
 <div class="viewcode-block" id="wireframe">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.wireframe">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">wireframe</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">WIREFRAME_COLOR</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">wireframe</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stroke</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">WIREFRAME_COLOR</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
               <span class="n">bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A copy of *target* drawn as thin outlines, to see the geometry under the paint.</span>
 
-<span class="sd">    Shapes and text keep their geometry and type sizes with no fill and a *width* stroke in *color* (set in</span>
+<span class="sd">    Shapes and text keep their geometry and type sizes with no fill and a *stroke_width* outline in *stroke* (set in</span>
 <span class="sd">    their inline style, so theme roles cannot repaint them); images become their box. Filters, masks, opacity, markers and animations are left out, and the original is not changed.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    target : Document or Element</span>
 <span class="sd">        The drawing.</span>
-<span class="sd">    color : str, optional</span>
+<span class="sd">    stroke : str, optional</span>
 <span class="sd">        Outline colour. Defaults to sky blue.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Outline width in user units. Defaults to None: 1/600 of the drawing's larger side, a hairline at any</span>
 <span class="sd">        page size.</span>
 <span class="sd">    bounds : bool, optional</span>
@@ -378,6 +378,7 @@
 
     <span class="n">copy</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">theme</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">theme</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Document</span><span class="p">)</span> <span class="k">else</span> <span class="n">target</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
     <span class="n">root</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">root</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">copy</span><span class="p">,</span> <span class="n">Document</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="n">stroke_width</span>
     <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">view</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"viewBox"</span><span class="p">)</span> <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"svg"</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="n">box</span> <span class="o">=</span> <span class="n">view</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
@@ -405,13 +406,13 @@
             <span class="n">element</span> <span class="o">=</span> <span class="n">box</span>
         <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_PAINTED</span><span class="p">:</span>
             <span class="n">style</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">style</span>
-            <span class="n">style</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">color</span><span class="p">,</span> <span class="s2">"stroke-width"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">width</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">px"</span><span class="p">})</span>
+            <span class="n">style</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke-width"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">width</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">px"</span><span class="p">})</span>
             <span class="n">element</span><span class="o">.</span><span class="n">style</span> <span class="o">=</span> <span class="n">style</span>
             <span class="n">parent</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">parent</span>
             <span class="k">if</span> <span class="n">bounds</span> <span class="ow">and</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"text"</span> <span class="ow">and</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parent</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_DEFINITIONS</span><span class="p">:</span>
                 <span class="n">found</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="s2">"bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">box</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                    <span class="n">box</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">stroke</span><span class="p">,</span>
                                <span class="n">stroke_width</span><span class="o">=</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="n">WIREFRAME_BOUNDS_DASH</span><span class="p">)</span>
                     <span class="n">parent</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">box</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">copy</span></div>
@@ -456,7 +457,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

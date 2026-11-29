@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Themes - svgwriter 2.20.0</title>
+        <title>Themes - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -912,8 +912,8 @@ Derived values follow their sources: replacing <code class="docutils literal not
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tint(c,</span> <span class="pre">amount)</span></code>, <code class="docutils literal notranslate"><span class="pre">shade(c,</span> <span class="pre">amount)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">c</span></code> mixed with white or black in OKLab, keeping its hue; <code class="docutils literal notranslate"><span class="pre">amount</span></code> from 0 to 1</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mix(a,</span> <span class="pre">b,</span> <span class="pre">weight?,</span> <span class="pre">space?)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> blended toward <code class="docutils literal notranslate"><span class="pre">b</span></code> by <code class="docutils literal notranslate"><span class="pre">weight</span></code> (default 0.5) in <code class="docutils literal notranslate"><span class="pre">'srgb'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'linear'</span></code>, <code class="docutils literal notranslate"><span class="pre">'display-p3'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lch'</span></code>, <code class="docutils literal notranslate"><span class="pre">'oklab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'oklch'</span></code> or <code class="docutils literal notranslate"><span class="pre">'xyz'</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mix(a,</span> <span class="pre">b,</span> <span class="pre">weight?,</span> <span class="pre">space?,</span> <span class="pre">hue?)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> blended toward <code class="docutils literal notranslate"><span class="pre">b</span></code> by <code class="docutils literal notranslate"><span class="pre">weight</span></code> (default 0.5) in a CSS <code class="docutils literal notranslate"><span class="pre">color-mix()</span></code> space: <code class="docutils literal notranslate"><span class="pre">'srgb'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'srgb-linear'</span></code>, <code class="docutils literal notranslate"><span class="pre">'display-p3'</span></code>, <code class="docutils literal notranslate"><span class="pre">'a98-rgb'</span></code>, <code class="docutils literal notranslate"><span class="pre">'rec2020'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'oklab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xyz'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xyz-d50'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hsl'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hwb'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lch'</span></code> or <code class="docutils literal notranslate"><span class="pre">'oklch'</span></code>; <code class="docutils literal notranslate"><span class="pre">hue</span></code> is <code class="docutils literal notranslate"><span class="pre">'shorter'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'longer'</span></code>, <code class="docutils literal notranslate"><span class="pre">'increasing'</span></code> or <code class="docutils literal notranslate"><span class="pre">'decreasing'</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha(c,</span> <span class="pre">a)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">c</span></code> with opacity <code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
@@ -1223,7 +1223,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

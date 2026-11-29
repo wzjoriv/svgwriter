@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.theme.sheet - svgwriter 2.20.0</title>
+        <title>svgwriter.model.theme.sheet - svgwriter 2.22.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.20.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.20.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.22.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.20.0</span>
+  <span class="sidebar-versions-label">2.22.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -318,7 +318,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
@@ -456,7 +456,7 @@
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleSheet</span>
 
-    <span class="n">css</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+    <span class="n">css</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span>
     <span class="n">dark</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span>
     <span class="k">if</span> <span class="n">dark</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">css</span>
@@ -475,7 +475,7 @@
         <span class="k">return</span> <span class="n">StyleSheet</span><span class="p">(</span>
             <span class="p">(</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">role</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">hosts</span><span class="p">)</span> <span class="k">if</span> <span class="n">hosts</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">role</span><span class="p">),</span>
              <span class="n">declarations</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">role</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">css</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DARK_MEDIA</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2">"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">dark</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="p">()),</span> <span class="s2">"}"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">dark</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="n">DARK_HOSTS</span><span class="p">),</span>
                       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DARK_MEDIA</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2">"</span><span class="p">,</span> <span class="n">rules</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">dark</span><span class="p">,</span> <span class="n">LIGHT_HOSTS</span><span class="p">),</span> <span class="s2">"}"</span><span class="p">])</span></div>
@@ -510,7 +510,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="n">match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">length</span> <span class="o">=</span> <span class="n">Length</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="n">Length</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">cast</span><span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
         <span class="n">value</span> <span class="o">=</span> <span class="n">page_length</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span> <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">length</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span><span class="w"> </span><span class="n">UNIT_DIGITS</span><span class="p">)</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">px"</span>  <span class="c1"># type: ignore[arg-type]</span>
 
@@ -604,7 +604,7 @@
 <span class="w">    </span><span class="sd">"""Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleElement</span><span class="p">,</span> <span class="n">Title</span>
 
-    <span class="n">css</span> <span class="o">=</span> <span class="n">page_lengths</span><span class="p">(</span><span class="n">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)</span> <span class="k">if</span> <span class="n">paired</span> <span class="k">else</span> <span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">(),</span> <span class="n">root</span><span class="p">)</span>
+    <span class="n">css</span> <span class="o">=</span> <span class="n">page_lengths</span><span class="p">(</span><span class="n">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)</span> <span class="k">if</span> <span class="n">paired</span> <span class="k">else</span> <span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">(),</span> <span class="n">root</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">StyleElement</span><span class="p">):</span>
         <span class="n">saved</span> <span class="o">=</span> <span class="n">existing</span><span class="o">.</span><span class="n">css</span>
         <span class="n">existing</span><span class="o">.</span><span class="n">css</span> <span class="o">=</span> <span class="n">css</span>
@@ -703,7 +703,7 @@
     <span class="n">cached</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Rule</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">_class_rules</span>
     <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">cached</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">parse_css</span><span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">css</span><span class="p">()</span><span class="o">.</span><span class="n">css</span><span class="p">()):</span>
+        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">parse_css</span><span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span><span class="o">.</span><span class="n">to_css</span><span class="p">()):</span>
             <span class="n">cached</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"."</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rule</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="s2">"_class_rules"</span><span class="p">,</span> <span class="n">cached</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">cached</span></div>
@@ -741,7 +741,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=cdba6849"></script>
+</div><script src="../../../../_static/documentation_options.js?v=0425c8c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

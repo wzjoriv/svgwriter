@@ -1,0 +1,191 @@
+# Presets
+
+svgwriter ships catalogues of ready-made looks: patterns and gradients to paint with, filters, line
+markers and effects. Each catalogue is a module of functions that build an ordinary element, so the
+result is plain SVG you can inspect and edit, and each is open to presets of your own.
+
+| Catalogue | Use it as | Builds |
+| --- | --- | --- |
+| `svg.patterns` | `fill=svg.patterns.hatch()` | `<pattern>` |
+| `svg.gradients` | `fill=svg.gradients.sunset()` | `<linearGradient>`, `<radialGradient>` or a `<pattern>` of blends |
+| `svg.filters` | `el.filter = svg.filters.glow(4)` | `<filter>` |
+| `svg.markers` | `marker_end=svg.markers.arrow()` | `<marker>` |
+| `svg.effects` | `shape.effect("neon")`, `text[4:9].effect("fire")` | looks combining paint, a filter and an animation on any element, text staying text; every filter works here too |
+
+Every definition goes into the document's `<defs>` when an element refers to it; you never add it there
+yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
+plural catalogues are what you browse and use, and `svg.registry.<kind>` is what you add your own to.
+
+## Patterns
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(220, 80)
+doc.rect(10, 10, 60, 60, fill=svg.patterns.stripes(angle=45, gap=6))
+doc.rect(80, 10, 60, 60, fill=svg.patterns.dots(gap=5, color="crimson", background="mistyrose"))
+doc.rect(150, 10, 60, 60, fill=svg.patterns.noise(seed=7, density=0.4))
+```
+
+![Every built-in pattern](../_static/examples/pattern_catalogue.png)
+
+Patterns are in user units, so stripes keep their spacing on any shape. Without `color=` the shapes take
+the theme role `pattern` (the palette's primary color) and follow the document theme; `role=` picks
+another role and `background=` fills behind. `noise` is seeded: equal seeds give equal tiles.
+
+## Gradients
+
+```python
+sky = svg.gradients.sunset()
+brand = svg.gradients.theme()                    # primary to accent of the current theme
+heat = svg.gradients.blend("navy", "crimson", "gold", angle=90)
+
+bars = svg.Document(180, 90)                     # the three as bars
+for n, gradient in enumerate([sky, brand, heat]):
+    bars.rect(10, 10 + 26 * n, 160, 22, rx=4, fill=gradient)
+```
+
+![Every built-in gradient](../_static/examples/gradient_catalogue.png)
+
+A blend between distant colors in sRGB, the space SVG interpolates in, turns grey in the middle. The
+gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
+`angle=` sets the direction (0 left to right, 90 top to bottom). Gradients are in bounding-box units and
+stretch to the shape; `mesh` layers a radial blend from each corner. Stop colors are numbers, so theme
+defaults come from the current theme when the gradient is built (`with svg.themes.get("dark"):`).
+
+## Filters
+
+```python
+doc = svg.Document(120, 100)
+doc.rect(0, 0, 120, 100, fill="#c7d2fe")
+card = doc.rect(10, 10, 60, 40, rx=6, fill="white")
+card.filter = svg.filters.drop_shadow(2, 3, blur=3)
+
+with doc.group(fill="teal") as blobs:
+    doc.circle(30, 60, 12)
+    doc.circle(52, 60, 12)
+blobs.filter = svg.filters.goo()                 # the circles melt together
+```
+
+![Every built-in filter](../_static/examples/filter_catalogue.png)
+
+The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
+less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
+keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
+
+Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
+Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
+you pass a color, so they restyle with the document theme. `bevel`, `relief`, `point_light` and
+`spot_light` are lighting presets; `duotone` maps brightness onto two colors; `grain` and `noise` mix seeded
+noise into the shape. The CSS color functions (`grayscale`, `sepia`, `hue_rotate`, ...), photo looks,
+distortions and the gallery of every filter on one sample are in the [Filters guide](filters.md#ready-made-filters).
+
+![Gooey blobs](../_static/examples/goo.gif)
+
+## Markers
+
+```python
+doc = svg.Document(220, 90)
+doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
+         marker_start=svg.markers.dot(), marker_mid=svg.markers.diamond(), marker_end=svg.markers.arrow())
+```
+
+![Every built-in marker](../_static/examples/marker_catalogue.png)
+
+Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
+(`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`.
+
+## Effects
+
+```python
+doc = svg.Document(700, 90)
+doc.rect(0, 0, 700, 90, fill="#0f172a")
+line = doc.text("A bitter Wind carried sparks", x=15, y=60, font_size=44, fill="white")
+line[9:13].effect("wind")
+svg.effects.fire(line[22:28])               # the same, by function
+doc.save("sparks.gif")
+```
+
+![Smoke, metal, wind, fire and snow on one sentence](../_static/examples/effects.gif)
+
+`fire`, `ice`, `smoke`, `metal`, `wind`, `snow` and `neon` each set a gradient or color, a
+filter and a small SMIL animation (`animate=False` leaves it still), on any element: a shape, group, image
+or text (`svg.circle(0, 0, 20).effect.neon()`, or `.effect("neon")` when the name is data). The glyphs of a text are never turned into outlines: the
+text stays selectable and searchable, and keeps its font. Effects size themselves to the element (a text to
+its glyph height, anything else to the shorter side of its bounding box), so the same effect looks the same
+at any size.
+
+On a whole text the effect styles it directly. On a range the characters move onto a copy of the text
+placed just above it (`text[a:b].isolate()`): the copy hides every other character and the original
+hides the range, both with `visibility="hidden"` so every character keeps its place. Filters then reach
+exactly the range. The text has to be in a document or group first, so the copy has somewhere to go.
+
+### Filters and effects
+
+Filters are building blocks; effects are looks that may combine several things. Any filter works as an
+effect of the same name that just sets it (`el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`, and
+`el.effect.glitch()` is the animated `glitch` filter), including plugin filters and ones registered later.
+Where both exist (`neon`), the effect builds on the filter of that name, adds its paint and flicker, and wins.
+
+`glass`, `embossed`, `sticker`, `retro_print` and `spotlight` show what combining buys: each sets paint, a
+stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
+theme roles (`tint=`, `base=`, `ink=`, `color=` override them).
+
+```python
+looks = svg.Document(640, 120)
+looks.rect(0, 0, 640, 120, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
+for column, look in enumerate(["glass", "embossed", "sticker", "retro_print", "spotlight"]):
+    looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
+```
+
+![Glass, embossed metal, sticker, retro print and spotlight](../_static/examples/effect_looks.gif)
+
+| Effect | Combines |
+| --- | --- |
+| `glass` | a translucent gradient of the surface color, a bright rim, a soft `drop_shadow` and a gliding sheen |
+| `embossed` | a `metallic` gradient, `bevel >> grain` and a swinging light |
+| `sticker` | a thick border painted under the fill, a `drop_shadow` and a lift now and then |
+| `retro_print` | a halftone `dots` pattern on paper, `posterize >> grain` and flickering grain |
+| `spotlight` | a `spot_light` over a dark stage, sweeping across and back |
+
+## Exporting
+
+Every preset renders to PNG and the raster formats through skia, and animated ones to GIF and video.
+PDF keeps patterns, gradients, markers and text and draws filtered elements as images. PowerPoint keeps
+patterns, gradients, markers and the text itself, and skips filters and the filter animations with a
+warning naming them.
+
+## Presets of your own
+
+Each kind has a registry, and its decorator adds your function to the registry and to the matching catalogue under its name (or `name=`); a taken
+name raises an error naming its owner, and `replace=True` replaces one on purpose, a built-in included.
+The wrapper checks the return type, so a mistake fails where it is made.
+
+```python
+@svg.registry.pattern
+def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
+    mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
+    return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
+
+
+@svg.registry.effect
+def ember(element: svg.Element, *, color: str = "#f97316") -> None:
+    element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
+    element.filter = svg.filters.glow(3, color=color)
+
+
+sheet = svg.Document(240, 140)
+wall = sheet.rect(10, 10, 220, 70, fill=svg.patterns.bricks())
+title = sheet.text("still warm", x=10, y=120, font_size=44)
+title[6:].effect("ember")
+svg.registry.pattern.unregister("bricks")
+svg.registry.effect.unregister("ember")
+```
+
+Interactions (`@svg.registry.interaction`) are functions of an element too: they add hover styles and
+event-started animations, and answer as `el.interact.<name>()` (see the animation guide). An effect
+receives the element (for a range, the copy holding the range's characters) and styles it in
+place; registering it makes it work on every element and on ranges. An effect that only suits some
+elements raises `TypeError` for the others. `svg.registry.filter.list()` lists the filter names and `svg.registry.marker.get("arrow")` looks one up
+by name. The functions are documented in the [preset reference](../reference/presets.md); packages can ship presets
+through entry points (see [Extending svgwriter](extending.md)).

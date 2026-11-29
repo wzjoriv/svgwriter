@@ -28,6 +28,8 @@ with open("drawing.svg", "w", encoding="utf-8") as handle:
 doc = svg.Document.open("drawing.svg")
 doc["Logo"].rotate(15)                 # found by its Inkscape label
 print(list(doc.layers), doc.guides[0])
+shapes = doc.layers["Shapes"]          # an svg.Layer: name, visible and locked
+shapes.locked = True                   # sodipodi:insensitive, as Inkscape's lock
 doc.save("drawing.svg")                # still an Inkscape drawing
 ```
 

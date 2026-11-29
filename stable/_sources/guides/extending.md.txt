@@ -138,6 +138,26 @@ svg.registry.format.unregister("count")
 
 See [Export and import](export.md#your-own-formats) for reading, multi-page formats and lookups.
 
+A plugin format that reads can also recognize its files, so `Document.open` finds it without the
+extension and `Document.from_string` without `format=`. `svg.formats.detect` asks every readable format,
+plugins included, in descending `priority`:
+
+```python
+class Tally(svg.Format, name="tally", extensions=(".tally",), priority=50):
+    def recognizes(self, data):
+        return data.startswith(b"TALLY ")
+
+    def read(self, data, **options):
+        out = svg.Document(100, 20)
+        for index in range(int(data.split()[1])):
+            out.rect(index * 10, 0, 8, 20)
+        return out
+
+
+assert svg.formats.detect(b"TALLY 3").name == "tally"
+svg.registry.format.unregister("tally")
+```
+
 ## Converters
 
 Formats deal in files and bytes; converters deal in live Python objects. Override `to` to make an object
