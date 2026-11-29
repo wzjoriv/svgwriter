@@ -349,7 +349,8 @@ looks for a manifest; only <a class="reference internal" href="#svgwriter.Projec
 </div>
 <p class="rubric">Notes</p>
 <p>The entry may be a function taking a <a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><code class="xref py py-class docutils literal notranslate"><span class="pre">Document</span></code></a>, a <code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code> class, or a
-list of either (one slide or page each), and may live in a notebook (<code class="docutils literal notranslate"><span class="pre">&quot;main.ipynb:build&quot;</span></code>). Modules the
+list of either (one slide or page each), or a dict of them (each page’s files named after its key), and may
+live in a notebook (<code class="docutils literal notranslate"><span class="pre">&quot;main.ipynb:build&quot;</span></code>). Modules the
 project imports, and the animations and sizes they register, are forgotten after each build, so a build
 always runs the current files.</p>
 <p class="rubric">Examples</p>

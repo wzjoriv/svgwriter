@@ -368,7 +368,8 @@
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.Scene` class, or a</span>
-<span class="sd">    list of either (one slide or page each), and may live in a notebook (``"main.ipynb:build"``). Modules the</span>
+<span class="sd">    list of either (one slide or page each), or a dict of them (each page's files named after its key), and may</span>
+<span class="sd">    live in a notebook (``"main.ipynb:build"``). Modules the</span>
 <span class="sd">    project imports, and the animations and sizes they register, are forgotten after each build, so a build</span>
 <span class="sd">    always runs the current files.</span>
 

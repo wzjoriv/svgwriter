@@ -335,11 +335,12 @@ builds. <code class="docutils literal notranslate"><span class="pre">svgwriter</
 <span class="go">svgwriter presets      # the presets, one line each</span>
 </pre></div>
 </div>
-<p>Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks in a terminal. With the optional <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra
-(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[cli]&quot;</span></code>) it uses arrow-key prompts for the preset (each with its description),
-script or notebook, theme, page size (common names or a custom width and height) and the project name when
-<code class="docutils literal notranslate"><span class="pre">NAME</span></code> is left out; without it, a numbered menu picks the preset. Flags skip their prompts, and input that
-is not a terminal never prompts, so scripts stay non-interactive:</p>
+<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--help</span></code> lists every preset with a line on what it starts. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code>
+asks in a terminal. With the optional <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[cli]&quot;</span></code>) it uses arrow-key
+prompts for the preset (each with its description), script or notebook, theme, page size (common names or
+a custom width and height) and the project name when <code class="docutils literal notranslate"><span class="pre">NAME</span></code> is left out; without it, a numbered menu picks
+the preset. Naming the preset skips the other prompts too (every unset choice takes the preset’s own), and
+input that is not a terminal never prompts, so scripts stay non-interactive:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">svgwriter new my-poster --preset poster --theme dracula --size a3</span>
 <span class="go">svgwriter new my-deck --preset slides --notebook --size 1920,1080</span>
 </pre></div>
@@ -356,29 +357,46 @@ The same steps from Python:</p>
 </div>
 <section id="layout">
 <h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">¶</a></h2>
+<p>Every preset lays its folder out the same way, so moving between projects (and the
+<a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos">demos</a>) needs no relearning:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my-poster/
 ├─ svgwriter.toml      project settings: entry, size, theme, outputs
-├─ main.py             the drawing: def build(doc) -&gt; None
-├─ theme.toml          palette, fonts and roles; extends a built-in theme
-├─ components/         reusable pieces: functions that return groups
+├─ main.py             the entry: arranges the pieces, nothing more
+├─ theme.toml          palette, fonts and roles: the only place colours are written
+├─ data.py             reads assets/data/ into named tuples (presets with data)
+├─ components/         reusable pieces: functions that take options and return what they made
 │  ├─ __init__.py
-│  └─ title_block.py
+│  ├─ title_block.py
+│  └─ bar_chart.py
+├─ scenes/             one Scene per file on a shared base (slides, animation)
 ├─ animations/         animation presets of this project (@svg.registry.animation)
-│  ├─ __init__.py
-│  └─ rise.py
 ├─ assets/
 │  ├─ fonts/           registered before every build
 │  ├─ images/
-│  └─ data/            csv or json the drawing reads
+│  └─ data/            csv, toml or json the drawing reads
 ├─ output/             build results (git-ignored)
-├─ README.md
+├─ README.md           what the project is, its layout and its commands
 └─ .gitignore
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">build(doc)</span></code> receives an empty document with the project’s size and theme already set, so it holds only
-drawing code. Builds run in the project folder, so relative paths such as <code class="docutils literal notranslate"><span class="pre">assets/data/values.csv</span></code> work,
-and modules the project imports (<code class="docutils literal notranslate"><span class="pre">components</span></code>, <code class="docutils literal notranslate"><span class="pre">animations</span></code>) are imported fresh on every build: the
-preview always shows the files as they are now.</p>
+<p>The presets follow a few habits worth keeping as a project grows:</p>
+<ul class="simple">
+<li><p><strong>Colours live in the theme.</strong> Code names a role (<code class="docutils literal notranslate"><span class="pre">.as_role(&quot;accent&quot;)</span></code>, or a role of the project’s
+own under <code class="docutils literal notranslate"><span class="pre">[roles.name]</span></code> in <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>); the theme decides what it looks like, so a new palette is a
+one-file change and <code class="docutils literal notranslate"><span class="pre">--theme</span></code> restyles a whole project.</p></li>
+<li><p><strong>The entry stays thin.</strong> <code class="docutils literal notranslate"><span class="pre">build(doc)</span></code> receives an empty document with the project’s size and theme
+already set and only arranges pieces; reading data and drawing parts happen elsewhere.</p></li>
+<li><p><strong>Components return handles.</strong> A component takes options and returns what it made, a group or a small
+named tuple of the parts a caller may animate or restyle (<code class="docutils literal notranslate"><span class="pre">heading.subtitle.animate.fade_in()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chart.bars[0].as_role(&quot;accent&quot;)</span></code>), so nothing digs through <code class="docutils literal notranslate"><span class="pre">group.children[i]</span></code>.</p></li>
+<li><p><strong>Scenes share a base.</strong> In a deck or a multi-scene animation, a base <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/base.py</span></code> draws
+what every scene shares (background, heading, frame) and each scene only draws its content.</p></li>
+<li><p><strong>Data stays data.</strong> Numbers and words sit in <code class="docutils literal notranslate"><span class="pre">assets/data/</span></code> and a small module reads them, so editing a
+CSV or TOML file redraws the preview without touching code.</p></li>
+</ul>
+<p>Builds run in the project folder, so relative paths such as <code class="docutils literal notranslate"><span class="pre">assets/data/values.csv</span></code> work, and modules the
+project imports (<code class="docutils literal notranslate"><span class="pre">components</span></code>, <code class="docutils literal notranslate"><span class="pre">scenes</span></code>, <code class="docutils literal notranslate"><span class="pre">animations</span></code>) are imported fresh on every build: the preview
+always shows the files as they are now.</p>
 </section>
 <section id="svgwriter-toml">
 <span id="svgwritertoml"></span><h2>svgwriter.toml<a class="headerlink" href="#svgwriter-toml" title="Link to this heading">¶</a></h2>
@@ -442,6 +460,14 @@ preview always shows the files as they are now.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
 <td><p>For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.&lt;format&gt;.sizes</span></code></p></td>
+<td><p>none</p></td>
+<td><p>For PNG, JPEG and WebP: one file per width, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;width&gt;.png</span></code>, keeping the page’s proportions (<code class="docutils literal notranslate"><span class="pre">png</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">sizes</span> <span class="pre">=</span> <span class="pre">[16,</span> <span class="pre">32,</span> <span class="pre">180]</span> <span class="pre">}</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.webmanifest</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Any <a class="reference external" href="https://developer.mozilla.org/docs/Web/Manifest">web app manifest</a> keys, over the defaults (see below)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -476,16 +502,24 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <td><p>One page: <code class="docutils literal notranslate"><span class="pre">output/&lt;name&gt;.&lt;ext&gt;</span></code> per format</p></td>
 </tr>
 <tr class="row-odd"><td><p>A list of such functions</p></td>
-<td><p>One page each: one PDF or PowerPoint file, numbered files for other formats</p></td>
+<td><p>One page each: one PDF or PowerPoint file, numbered files (<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-1.svg</span></code>) for other formats</p></td>
 </tr>
-<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
+<tr class="row-even"><td><p>A dict of such functions</p></td>
+<td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
+</tr>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
 <td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">update</span></code> and behaviours baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Still formats such as PDF and PNG show a page once its animations have ended; <code class="docutils literal notranslate"><span class="pre">png</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">seconds</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">}</span></code>
-shows the start instead. SVG, GIF and PowerPoint keep the animations.</p>
+<p>Still formats such as PDF and PNG show a page or scene once its animations (and a scene’s clock) have
+ended; <code class="docutils literal notranslate"><span class="pre">png</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">seconds</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">}</span></code> shows the start instead. SVG, GIF and PowerPoint keep the animations.</p>
+<p>Two outputs exist for sets of files. <code class="docutils literal notranslate"><span class="pre">sprite</span></code> writes every page as a <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> of one
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.sprite.svg</span></code>, each named by its page’s key, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">webmanifest</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.webmanifest</span></code>, listing the build’s PNG and SVG files as web app icons, with
+<code class="docutils literal notranslate"><span class="pre">theme_color</span></code> and <code class="docutils literal notranslate"><span class="pre">background_color</span></code> from the theme’s <code class="docutils literal notranslate"><span class="pre">primary</span></code> and <code class="docutils literal notranslate"><span class="pre">background</span></code>; keys in
+<code class="docutils literal notranslate"><span class="pre">[outputs]</span> <span class="pre">webmanifest</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> replace any default.</p>
 <p>A logo kept as a function that writes every size and variant of its assets is a good first entry; see <a class="reference internal" href="logos.html"><span class="std std-doc">Logos and icons</span></a>.</p>
 </section>
 <section id="presets">
@@ -499,26 +533,46 @@ shows the start instead. SVG, GIF and PowerPoint keep the animations.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blank</span></code></p></td>
-<td><p>an 800 x 600 canvas with a title component and a bobbing star</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blank</span></code> <img alt="" src="../_images/blank.png" /></p></td>
+<td><p>an 800 x 600 canvas: a title component that returns its lines, and a star moved by the project’s own <code class="docutils literal notranslate"><span class="pre">rise</span></code> animation</p></td>
 <td><p>svg, png</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">poster</span></code></p></td>
-<td><p>an A4 page drawn in millimetres, a bar chart from <code class="docutils literal notranslate"><span class="pre">assets/data/values.csv</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">poster</span></code> <img alt="" src="../_images/poster.png" /></p></td>
+<td><p>an A4 page drawn in millimetres: a bar chart from <code class="docutils literal notranslate"><span class="pre">assets/data/values.csv</span></code> (read by <code class="docutils literal notranslate"><span class="pre">data.py</span></code>), its tallest bar in the accent colour</p></td>
 <td><p>pdf, svg, png</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slides</span></code></p></td>
-<td><p>a 16:9 deck, one function per slide, items that fade in one by one</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slides</span></code> <img alt="" src="../_images/slides.png" /></p></td>
+<td><p>a 16:9 deck of scenes in <code class="docutils literal notranslate"><span class="pre">scenes/</span></code> on a shared <code class="docutils literal notranslate"><span class="pre">Slide</span></code> base; points that fade in one by one become PowerPoint effects</p></td>
 <td><p>pptx, pdf</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">animation</span></code></p></td>
-<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class with staggered presets and a bar grown in <code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">animation</span></code> <img alt="" src="../_images/animation.png" /></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/intro.py</span></code>: a fading title, staggered <code class="docutils literal notranslate"><span class="pre">rise</span></code> dots and a bar grown in <code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
 <td><p>gif, svg</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">social</span></code> <img alt="" src="../_images/social.png" /></p></td>
+<td><p>one card design drawn as a 1200 x 630 link preview and a 1080 x 1080 square post (a dict entry), its words in <code class="docutils literal notranslate"><span class="pre">assets/data/post.toml</span></code></p></td>
+<td><p>png, svg</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logo</span></code> <img alt="" src="../_images/logo.png" /></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">logo(doc)</span></code> mark on a 512 x 512 square and every file a site or app needs from it</p></td>
+<td><p>svg, png at 16, 32, 180, 192 and 512, ico (favicon), icns, webmanifest</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">icons</span></code> <img alt="" src="../_images/icons.png" /></p></td>
+<td><p>four line icons on a 24 x 24 grid, one function each, every stroke styled by the theme’s <code class="docutils literal notranslate"><span class="pre">icon</span></code> role</p></td>
+<td><p>one svg per icon, sprite, 96 px png previews</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diagram</span></code> <img alt="" src="../_images/diagram.png" /></p></td>
+<td><p>boxes and arrows placed on a grid from <code class="docutils literal notranslate"><span class="pre">assets/data/flow.toml</span></code></p></td>
+<td><p>svg, png, pdf</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chart</span></code> <img alt="" src="../_images/chart.png" /></p></td>
+<td><p>a line chart from <code class="docutils literal notranslate"><span class="pre">assets/data/visits.csv</span></code> drawn with svgwriter shapes: grid, value labels, area, points and the latest value</p></td>
+<td><p>svg, png, pdf</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Every preset builds out of the box. Presets are a registry, so a team can ship its own starter folder;
+<p>Every preset builds out of the box, with no other choice (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--preset</span> <span class="pre">logo</span></code>). Presets are a registry, so a team can ship its own starter folder;
 <code class="docutils literal notranslate"><span class="pre">extends=</span></code> lays it over another preset, so the folder only holds what differs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 
@@ -555,8 +609,8 @@ PowerPoint slides read back as drawings.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> (see
 <a class="reference internal" href="animation.html#presets-of-your-own"><span class="std std-ref">the animation guide</span></a>); importing the package registers them, so
 <code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.apply(rise,</span> <span class="pre">height=8)</span></code> calls
-one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that return groups, styled by theme roles
-so they follow <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>.</p>
+one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that take options and return what they made,
+styled by theme roles so they follow <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>.</p>
 </section>
 <section id="live-preview">
 <h2>Live preview<a class="headerlink" href="#live-preview" title="Link to this heading">¶</a></h2>
