@@ -65,7 +65,7 @@ HELPERS = """def in_project(function):
 
 
 def show(function, **values):
-    ipy.display(ipy.SVG(data=in_project(function)(None, **values).to_string()))"""
+    ipy.display(in_project(function)(None, **values))"""
 INTERACT_NOTE = ("Every control of `{function}` becomes an input: in a running notebook (with the `widget` "
                  "extra) this panel redraws the drawing as you change them. A saved notebook cannot keep "
                  "live widgets, so the stills below show other values.")
@@ -75,7 +75,7 @@ STILL = "show({function}, **{values})"
 SHOW_NOTE = ("`project.build` writes the outputs listed in `svgwriter.toml` (here only the SVG, which keeps "
              "animations as SMIL) and the notebook shows each one.")
 SHOW = """for path in project.build(["svg"]):
-    ipy.display(ipy.SVG(filename=str(path)))"""
+    ipy.display(svg.Document.open(path))"""
 HELP = {"help_option_names": ["-h", "--help"]}
 
 app = typer.Typer(name="demo-notebooks", help="Jupyter notebooks of the demos, written as demos/<name>/<name>.ipynb.",
