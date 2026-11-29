@@ -6,11 +6,11 @@ it on every frame from Python.
 
 # %%
 import svgwriter as svg
-from animations import bob
+from animations import rise
 from components import title_block
 
 # %% [markdown]
-# The dots bob one after another through this project's `bob` preset, found by name in `stagger`; the bar
+# The dots rise one after another through this project's `rise` preset, found by name in `stagger`; the bar
 # grows in `update`.
 
 # %%
@@ -30,7 +30,7 @@ class Intro(svg.Scene):
         for index in range(5):
             dots += svg.paths.dot(96 + index * 60, 420, 16)
         doc += dots
-        dots.animate.stagger("bob", step=0.15, height=40, dur=1.2)
+        dots.animate.stagger("rise", step=0.15, height=40, dur=1.2)
         self.bar = doc.rect(96, 560, 0, 12, rx=6).as_role("shape")
 
     def update(self, seconds: float) -> None:

@@ -47,7 +47,7 @@ my-poster/
 │  └─ title_block.py
 ├─ animations/         animation presets of this project (@svg.registry.animation)
 │  ├─ __init__.py
-│  └─ bob.py
+│  └─ rise.py
 ├─ assets/
 │  ├─ fonts/           registered before every build
 │  ├─ images/
@@ -176,7 +176,7 @@ PowerPoint slides read back as drawings.
 
 The `animations/` folder holds animation presets made with `@svg.registry.animation` (see
 [the animation guide](animation.md#presets-of-your-own)); importing the package registers them, so
-`element.animate.bob()` works anywhere in the project, and `element.animate.apply(bob, height=8)` calls
+`element.animate.rise()` works anywhere in the project, and `element.animate.apply(rise, height=8)` calls
 one with typed options. `components/` holds plain functions that return groups, styled by theme roles
 so they follow `theme.toml`.
 

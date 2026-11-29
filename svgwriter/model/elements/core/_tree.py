@@ -9,6 +9,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._constants import FOLLOWERS
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 
@@ -275,6 +276,8 @@ class TreeEditing:
         self.children.append(child)
         if isinstance(child, Element):
             self._define_references(child)
+            for follower in child.__dict__.pop(FOLLOWERS, ()):  # layers isolated before the child had a parent
+                self.append(follower)
         return child
 
     def _define_references(self, subtree: Element) -> None:
@@ -328,8 +331,11 @@ class TreeEditing:
         >>> [c.tag for c in g]
         ['rect', 'circle']
         """
+        followers = child.__dict__.pop(FOLLOWERS, ()) if hasattr(child, "__dict__") else ()
         self.append(child)
         self.children.insert(index, self.children.pop())
+        for offset, follower in enumerate(followers, 1):
+            self.insert(index + offset, follower)
         return child
 
     def remove(self, child: Child) -> None:

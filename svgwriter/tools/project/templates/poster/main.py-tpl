@@ -9,7 +9,7 @@ import csv
 from pathlib import Path
 
 import svgwriter as svg
-from animations import bob
+from animations import rise
 from components import title_block
 
 MARGIN = 18
@@ -44,7 +44,7 @@ def build(doc: svg.Document) -> None:
     doc += bar_chart(rows, x=MARGIN, y=100, width=box.width - 2 * MARGIN, height=120)
     badge = svg.paths.star(box.width - 40, 36, 14, 6).as_role("accent")
     doc += badge
-    badge.animate.apply(bob, height=3)
+    badge.animate.apply(rise, height=3)
     doc.text("Source: assets/data/values.csv", x=MARGIN, y=box.height - MARGIN).as_role("caption")
 
 

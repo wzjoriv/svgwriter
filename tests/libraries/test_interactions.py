@@ -43,3 +43,15 @@ def test_raw_svg_events_are_accepted():
     assert f'begin="{dot.id}.mousemove"' in doc.to_string()
     with pytest.raises(ValueError, match="unknown event 'doubletap'"):
         dot.animate.on("doubletap")
+
+
+def test_hover_takes_typed_presentation_keywords():
+    import inspect
+
+    parameters = inspect.signature(svg.rect(0, 0, 1, 1).interact.hover).parameters
+    assert {"fill", "stroke", "stroke_width", "opacity", "fill_opacity", "stroke_opacity", "filter"} <= set(parameters)
+    doc = svg.Document(width=20, height=20)
+    dot = doc.circle(10, 10, 5).interact.hover(fill="red", stroke_width=2, visibility="hidden")
+    text = doc.to_string()
+    assert f"#{dot.id}:hover {{ fill:red !important;stroke-width:2 !important;visibility:hidden !important }}" in text
+    assert "stroke:" not in text

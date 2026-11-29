@@ -38,9 +38,21 @@ class TestRanges:
         layer = line[9:13].effect("metal")
         assert not layer.has("fill") and str(layer.style["fill"]).startswith("url(")
 
-    def test_unplaced_range_explains(self) -> None:
-        with pytest.raises(ValueError, match="add the text to a document"):
-            svg.text("loose", x=0, y=0)[0:2].effect("fire")
+    def test_unplaced_range_joins_with_its_text(self) -> None:
+        line = svg.text("loose", x=0, y=0)
+        layer = line[0:2].effect("fire")
+        assert layer.parent is None
+        doc = svg.Document(100, 20)
+        doc.add(line)
+        assert layer.parent is line.parent
+        siblings = line.parent.children
+        assert siblings.index(layer) == siblings.index(line) + 1
+
+    def test_same_range_reuses_its_layer(self) -> None:
+        doc, line = _line()
+        first = line[9:13].effect("ice", animate=False)
+        assert line[9:13].effect("neon", animate=False) is first
+        assert len(doc.root.find_all(svg.Text)) == 2
 
     def test_unknown_effect_suggests(self) -> None:
         _, line = _line()

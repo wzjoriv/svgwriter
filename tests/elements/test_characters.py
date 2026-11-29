@@ -257,3 +257,77 @@ class TestSelections:
             _ = t[[True, False]]
         with pytest.raises(IndexError, match="out of range"):
             _ = t[[0, 7]]
+
+
+class TestRangeAccessors:
+    def test_animate_moves_the_range_onto_its_layer(self):
+        doc = svg.Document(200, 40)
+        line = doc.text("Hello world", x=0, y=30)
+        motion = line[6:11].animate.fade_in(1).spin(2)
+        assert motion.element is line[6:11].isolate()
+        assert [child.tag for child in motion.element.children if not isinstance(child, str)][-2:] == [
+            "animate", "animateTransform"]
+        assert not any(getattr(child, "tag", "").startswith("anim") for child in line.children)
+
+    def test_interact_reaches_only_the_range(self):
+        doc = svg.Document(200, 40)
+        line = doc.text("Hello world", x=0, y=30)
+        layer = line[0:5].interact.hover(fill="tomato")
+        assert layer is line[0:5].isolate() and layer is not line
+        assert f"#{layer.id}:hover {{ fill:tomato !important }}" in doc.to_string()
+
+    def test_path_effect_reshapes_the_outline_and_leaves_the_text(self):
+        line = svg.text("Hello world", x=0, y=30, font_size=20)
+        before = str(line)
+        path = line[0:5].path_effect.roughen(seed=1)
+        assert path.tag == "path" and str(line) == before
+        assert line[0:5].path_effect("dash", 2, 1).tag == "path"
+
+    def test_accessors_work_before_the_text_joins_a_document(self):
+        line = svg.text("Hello world", x=0, y=30)
+        layer = line[6:11].effect.neon(animate=False)
+        line[6:11].animate.fade_in(1)
+        doc = svg.Document(200, 40)
+        doc.add(line)
+        assert layer.parent is line.parent and layer.children[-1].tag == "animate"
+
+    def test_clones_do_not_share_pending_layers(self):
+        line = svg.text("Hello world", x=0, y=30)
+        line[0:5].effect.neon(animate=False)
+        copy = line.clone()
+        doc = svg.Document(200, 40)
+        doc.add(copy)
+        assert len(doc.root.find_all(svg.Text)) == 1
+
+    def test_insert_places_the_layer_after_its_text(self):
+        doc = svg.Document(200, 40)
+        group = doc.group(svg.rect(0, 0, 1, 1))
+        line = svg.text("abcdef", x=0, y=20)
+        layer = line[1:3].animate.fade_in(1).element
+        group.insert(0, line)
+        assert group.children[:2] == [line, layer]
+
+
+class TestSelectionAccessors:
+    def test_animate_runs_on_every_run(self):
+        doc = svg.Document(200, 40)
+        line = doc.text("Hello world", x=0, y=30)
+        picked = line[[0, 6]]
+        assert picked.animate.fade_in(1).motions[0].element is line[0:1].isolate()
+        assert [line[0:1].isolate().children[-1].tag, line[6:7].isolate().children[-1].tag] == ["animate"] * 2
+        assert picked.animate("spin", 2) is not None
+        assert "fade_in" in dir(picked.animate)
+
+    def test_interact_returns_the_selection(self):
+        doc = svg.Document(200, 40)
+        line = doc.text("Hello world", x=0, y=30)
+        picked = line[[0, 6]]
+        assert picked.interact.hover(fill="tomato") is picked
+        assert doc.to_string().count("fill:tomato") == 2
+
+    def test_path_effect_and_to_path(self):
+        line = svg.text("Hello", x=0, y=20, fill="red")
+        assert line[[0, 4]].to_path().get("fill") == "red"
+        assert line[[0, 4]].path_effect.roughen(seed=1).tag == "path"
+        with pytest.raises(ValueError, match="empty"):
+            line[[False] * 5].to_path()

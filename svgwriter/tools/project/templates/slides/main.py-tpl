@@ -6,7 +6,7 @@ Animations become PowerPoint effects.
 
 # %%
 import svgwriter as svg
-from animations import bob
+from animations import rise
 from components import title_block
 
 MARGIN = 80
@@ -31,7 +31,7 @@ def cover(doc: svg.Document) -> None:
     title.animate.fade_in(1)
     star = svg.paths.star(box.width - 220, box.height / 2, 110, 48)
     doc += star
-    star.animate.apply(bob, height=20)
+    star.animate.apply(rise, height=20)
 
 
 def agenda(doc: svg.Document) -> None:
