@@ -82,3 +82,5 @@ the script; open it in a browser or image viewer. In a project, `svgwriter previ
 - {doc}`../guides/geometry` to move, rotate and align, {doc}`../guides/text` for type,
   {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move, and
   {doc}`../guides/export` for every file format.
+- `svg.types` names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, ...), for
+  annotating your own helpers; see {doc}`../guides/geometry`.
