@@ -327,7 +327,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">VISUAL</span>
@@ -335,11 +335,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">extent</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"settle"</span><span class="p">,</span> <span class="s2">"settled"</span><span class="p">]</span>
 
-<span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Child</span><span class="p">)</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Child"</span><span class="p">)</span>
 
 <span class="n">_DONE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_layout_pass"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
@@ -379,7 +379,7 @@
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)</span>
 <span class="sd">    &gt;&gt;&gt; stack = svg.VStack(a, b, gap=5)</span>
 <span class="sd">    &gt;&gt;&gt; svg.layout.settle(stack)</span>
-<span class="sd">    &gt;&gt;&gt; b.matrix.apply(0, 0)</span>
+<span class="sd">    &gt;&gt;&gt; b.matrix.map(0, 0)</span>
 <span class="sd">    Point(x=0.0, y=15.0)</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">Frame</span><span class="o">.</span><span class="n">made</span><span class="p">:</span>
@@ -792,7 +792,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)</span>
 <span class="sd">        &gt;&gt;&gt; _ = svg.HStack(a, b, gap=2).arrange()</span>
-<span class="sd">        &gt;&gt;&gt; b.matrix.apply(0, 0)</span>
+<span class="sd">        &gt;&gt;&gt; b.matrix.map(0, 0)</span>
 <span class="sd">        Point(x=12.0, y=0.0)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arranging</span><span class="p">:</span>

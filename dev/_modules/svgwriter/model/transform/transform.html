@@ -330,7 +330,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">MatrixOp</span><span class="p">,</span> <span class="n">Rotate</span><span class="p">,</span> <span class="n">Scale</span><span class="p">,</span> <span class="n">SkewX</span><span class="p">,</span> <span class="n">SkewY</span><span class="p">,</span> <span class="n">TransformOp</span><span class="p">,</span> <span class="n">Translate</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">TransformLike</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">PointsLike</span><span class="p">,</span> <span class="n">TransformLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Transform"</span><span class="p">,</span> <span class="s2">"as_transform"</span><span class="p">,</span> <span class="s2">"parse_transform"</span><span class="p">]</span>
 
@@ -432,28 +434,42 @@
         <span class="k">return</span> <span class="n">result</span></div>
 
 
-<div class="viewcode-block" id="Transform.apply">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.apply">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Map a single point through the whole list.</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">PointsLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span> <span class="o">...</span>
+<div class="viewcode-block" id="Transform.map">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.map">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="n">PointsLike</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Map a point, or an array of points, through the whole list.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        x, y : float</span>
-<span class="sd">            Coordinates of the point.</span>
+<span class="sd">        x : float, (float, float), Point or array-like</span>
+<span class="sd">            The x coordinate with `y`, or a point, or an ``(..., 2)`` array of points.</span>
+<span class="sd">        y : float, optional</span>
+<span class="sd">            The y coordinate when `x` is a number. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        Point</span>
-<span class="sd">            The transformed point.</span>
+<span class="sd">        Point or numpy.ndarray</span>
+<span class="sd">            The mapped point; a float array of the same shape for an array.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        Matrix.map : The same on a single matrix.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Transform</span>
-<span class="sd">        &gt;&gt;&gt; Transform().translate(10, 0).scale(2).apply(1, 1)</span>
+<span class="sd">        &gt;&gt;&gt; Transform().translate(10, 0).scale(2).map(1, 1)</span>
 <span class="sd">        Point(x=12.0, y=2.0)</span>
+<span class="sd">        &gt;&gt;&gt; Transform().translate(10, 0).map((1, 1))</span>
+<span class="sd">        Point(x=11.0, y=1.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">()</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></div>
 
 
 <div class="viewcode-block" id="Transform.simplify">
@@ -481,7 +497,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span> <span class="o">...</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Transform</span> <span class="o">|</span> <span class="n">TransformOp</span> <span class="o">|</span> <span class="n">Matrix</span> <span class="o">|</span> <span class="n">Point</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Transform</span> <span class="o">|</span> <span class="n">Point</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="p">(</span><span class="n">Transform</span><span class="p">,</span> <span class="n">TransformOp</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">)):</span>
             <span class="k">return</span> <span class="n">Transform</span><span class="p">([</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_ops</span><span class="p">,</span> <span class="o">*</span><span class="n">as_transform</span><span class="p">(</span><span class="n">other</span><span class="p">)</span><span class="o">.</span><span class="n">_ops</span><span class="p">])</span>
         <span class="k">return</span> <span class="bp">NotImplemented</span>

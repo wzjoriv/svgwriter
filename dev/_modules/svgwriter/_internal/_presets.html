@@ -494,7 +494,7 @@
 <span class="sd">    ...     width, height, duration = 40, 40, 2.0</span>
 <span class="sd">    ...     def build(self, doc):</span>
 <span class="sd">    ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)</span>
-<span class="sd">    &gt;&gt;&gt; Flag().render(0.5)[:4]</span>
+<span class="sd">    &gt;&gt;&gt; Flag().render_png(0.5)[:4]</span>
 <span class="sd">    b'\\x89PNG'</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.behavior.unregister("sway")</span>
 <span class="sd">    """</span>
@@ -803,13 +803,13 @@
 <span class="sd">    Register with a call, ``svg.registry.size(name, width, height, replace=False)``. Sizes with a physical unit</span>
 <span class="sd">    (``"210mm"``, ``svg.inch(11)``) make documents whose ``viewBox`` counts in that unit; plain numbers are</span>
 <span class="sd">    pixels. Every name also works with ``-landscape`` and ``-portrait`` appended, and appears as an attribute</span>
-<span class="sd">    of :data:`svgwriter.size` with the name turned into an identifier.</span>
+<span class="sd">    of :data:`svgwriter.sizes` with the name turned into an identifier.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.size("poster-50x70", "50cm", "70cm")</span>
-<span class="sd">    &gt;&gt;&gt; svg.size.poster_50x70.landscape.width</span>
+<span class="sd">    &gt;&gt;&gt; svg.sizes.poster_50x70.landscape.width</span>
 <span class="sd">    70.0</span>
 <span class="sd">    &gt;&gt;&gt; svg.Document(size="poster-50x70-landscape").root.get("viewBox").width</span>
 <span class="sd">    70.0</span>

@@ -322,7 +322,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">NORMAL_WEIGHT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
@@ -332,9 +332,12 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">match_rank</span><span class="p">,</span> <span class="n">style_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Face</span><span class="p">,</span> <span class="n">FaceMetrics</span><span class="p">,</span> <span class="n">FontSource</span><span class="p">,</span> <span class="n">css_family</span><span class="p">,</span> <span class="n">family_of</span><span class="p">,</span> <span class="n">installed_faces</span><span class="p">,</span> <span class="n">load</span><span class="p">,</span> <span class="n">load_face</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Face</span><span class="p">,</span> <span class="n">FaceMetrics</span><span class="p">,</span> <span class="n">css_family</span><span class="p">,</span> <span class="n">family_of</span><span class="p">,</span> <span class="n">installed_faces</span><span class="p">,</span> <span class="n">load</span><span class="p">,</span> <span class="n">load_face</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Face"</span><span class="p">,</span> <span class="s2">"FaceMetrics"</span><span class="p">,</span> <span class="s2">"FontSource"</span><span class="p">,</span> <span class="s2">"Typeface"</span><span class="p">,</span> <span class="s2">"font_families"</span><span class="p">,</span> <span class="s2">"known_typefaces"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontSource</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Face"</span><span class="p">,</span> <span class="s2">"FaceMetrics"</span><span class="p">,</span> <span class="s2">"Typeface"</span><span class="p">,</span> <span class="s2">"font_families"</span><span class="p">,</span> <span class="s2">"known_typefaces"</span><span class="p">]</span>
 
 <span class="n">_KNOWN</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Typeface</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -360,7 +363,7 @@
 
 
 <div class="viewcode-block" id="Typeface">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Typeface</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A font family: the faces (weights, styles, widths) that share one name.</span>
 
@@ -443,7 +446,7 @@
         <span class="n">_KNOWN</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="Typeface.from_files">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.from_files">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.from_files">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_files</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">sources</span><span class="p">:</span> <span class="n">FontSource</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                    <span class="n">faces</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">FontSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
@@ -485,7 +488,7 @@
 
 
 <div class="viewcode-block" id="Typeface.from_folder">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.from_folder">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.from_folder">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_folder</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A typeface from the font files in a folder.</span>
@@ -561,7 +564,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_installed</span>
 
 <div class="viewcode-block" id="Typeface.register">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Register the family in :data:`svgwriter.registry.font` under its name (done on construction).</span>
 
@@ -586,7 +589,7 @@
 
 
 <div class="viewcode-block" id="Typeface.face">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.face">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.face">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">face</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">NORMAL_WEIGHT</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FontStyle</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Face</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The face CSS font matching picks for a weight and style.</span>
 
@@ -616,7 +619,7 @@
 
 
 <div class="viewcode-block" id="Typeface.measure">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.measure">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.measure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">NORMAL_WEIGHT</span><span class="p">,</span>
                 <span class="n">style</span><span class="p">:</span> <span class="n">FontStyle</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Shaped advance width of *text* in the face picked for *weight* and *style*.</span>
@@ -647,7 +650,7 @@
 
 
 <div class="viewcode-block" id="Typeface.css">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.css">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.css">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Face</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``@font-face`` rules, the font files embedded as data URIs or referenced.</span>
 
@@ -676,7 +679,7 @@
 
 
 <div class="viewcode-block" id="Typeface.svg_value">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface.svg_value">[docs]</a>
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.svg_value">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">svg_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The family name as a ``font-family`` value (quoted when CSS needs it).</span>
 

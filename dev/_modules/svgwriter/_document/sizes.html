@@ -320,17 +320,18 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIZES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BUILTIN_SIZES</span><span class="p">,</span> <span class="n">IDENTIFIER_SEPARATORS</span><span class="p">,</span> <span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PageSize"</span><span class="p">,</span> <span class="s2">"page_size"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PageSize"</span><span class="p">,</span> <span class="s2">"resolve_size"</span><span class="p">,</span> <span class="s2">"sizes"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_length</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">LengthLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
@@ -347,7 +348,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">PageSize</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A canvas size: a width and a height counted in one unit.</span>
 
-<span class="sd">    Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own</span>
+<span class="sd">    Look the built-in ones up in :data:`svgwriter.sizes` (``svg.sizes.a4``), add your own</span>
 <span class="sd">    with :data:`svgwriter.library.registry.size`, and pass either to ``Document(size=...)``, ``Scene.size`` or a</span>
 <span class="sd">    project's ``size``.</span>
 
@@ -360,13 +361,13 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.size : The built-in sizes by name.</span>
+<span class="sd">    svgwriter.sizes : The registered sizes by name.</span>
 <span class="sd">    svgwriter.library.registry.size : Register a size under a name.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; a4 = svg.size.a4</span>
+<span class="sd">    &gt;&gt;&gt; a4 = svg.sizes.a4</span>
 <span class="sd">    &gt;&gt;&gt; a4</span>
 <span class="sd">    PageSize(width=210.0, height=297.0, units=&lt;Unit.MM: 'mm'&gt;)</span>
 <span class="sd">    &gt;&gt;&gt; str(a4.landscape), a4.landscape.portrait == a4</span>
@@ -439,8 +440,23 @@
 
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">_Sizes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The registered sizes as attributes: ``svg.size.a4``, ``svg.size.slide_16_9``, ``svg.size.&lt;your own&gt;``."""</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Sizes</span><span class="p">(</span><span class="n">Catalogue</span><span class="p">[</span><span class="n">PageSize</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.&lt;your own&gt;``.</span>
+
+<span class="sd">    A catalogue of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every</span>
+<span class="sd">    name is also an attribute, turned into an identifier (``"slide-16:9"`` is ``sizes.slide_16_9``), and</span>
+<span class="sd">    :meth:`get` and :meth:`find` take a ``-landscape`` or ``-portrait`` suffix.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; svg.sizes.a4</span>
+<span class="sd">    PageSize(width=210.0, height=297.0, units=&lt;Unit.MM: 'mm'&gt;)</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.sizes.get("a4-landscape"))</span>
+<span class="sd">    '297mm x 210mm'</span>
+<span class="sd">    &gt;&gt;&gt; "slide-16:9" in svg.sizes, svg.sizes.slide_16_9.width</span>
+<span class="sd">    (True, 1280.0)</span>
+<span class="sd">    """</span>
 
     <span class="n">a0</span><span class="p">:</span> <span class="n">PageSize</span>
     <span class="n">a1</span><span class="p">:</span> <span class="n">PageSize</span>
@@ -466,75 +482,82 @@
     <span class="n">apple_touch_icon</span><span class="p">:</span> <span class="n">PageSize</span>
     <span class="n">icon</span><span class="p">:</span> <span class="n">PageSize</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">SIZES</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The size named *name*, turned for a ``-landscape`` or ``-portrait`` suffix, or None."""</span>
+        <span class="n">base</span><span class="p">,</span> <span class="n">turn</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span> <span class="ow">and</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">base</span><span class="p">,</span> <span class="n">turn</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">),</span> <span class="n">suffix</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">page</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">turn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">page</span>
+        <span class="k">return</span> <span class="n">page</span><span class="o">.</span><span class="n">landscape</span> <span class="k">if</span> <span class="n">turn</span> <span class="o">==</span> <span class="n">LANDSCAPE_SUFFIX</span> <span class="k">else</span> <span class="n">page</span><span class="o">.</span><span class="n">portrait</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PageSize</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The size named *name*, turned for a ``-landscape`` or ``-portrait`` suffix.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            A name from ``svg.sizes.list()`` (``"a4"``, ``"letter"``, ``"slide-16:9"``,</span>
+<span class="sd">            ``"instagram-story"``, ...), optionally followed by ``-landscape`` (long side across) or</span>
+<span class="sd">            ``-portrait`` (long side down).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PageSize</span>
+<span class="sd">            The size; :attr:`PageSize.lengths` gives ``(width, height)`` as lengths.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        UnknownNameError</span>
+<span class="sd">            If the name is unknown; the message suggests the closest names.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        svgwriter.library.registry.size : Add a size.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; [str(side) for side in svg.sizes.get("a4-landscape").lengths]</span>
+<span class="sd">        ['297mm', '210mm']</span>
+<span class="sd">        &gt;&gt;&gt; svg.sizes.get("a44")</span>
+<span class="sd">        Traceback (most recent call last):</span>
+<span class="sd">        ...</span>
+<span class="sd">        svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)</span>
+<span class="sd">        """</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">page</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">name</span>
+            <span class="k">for</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span> <span class="ow">and</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">base</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">page</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PageSize</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">registered</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">_identifier</span><span class="p">(</span><span class="n">registered</span><span class="p">)</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">registered</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no size </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; svg.registry.size.list() lists every size"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no size </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; svg.sizes.list() lists every size"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">_identifier</span><span class="p">(</span><span class="n">registered</span><span class="p">)</span> <span class="k">for</span> <span class="n">registered</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"size(</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">object</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="o">*</span><span class="p">(</span><span class="n">_identifier</span><span class="p">(</span><span class="n">registered</span><span class="p">)</span> <span class="k">for</span> <span class="n">registered</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">)})</span>
 
 
-<span class="n">size</span> <span class="o">=</span> <span class="n">_Sizes</span><span class="p">()</span>
-<span class="sd">"""The registered sizes as attributes, names turned into identifiers (``"slide-16:9"`` is ``size.slide_16_9``).</span>
-
-<span class="sd">Every attribute is a :class:`PageSize`; sizes added with :data:`svgwriter.library.registry.size` appear here too.</span>
-<span class="sd">"""</span>
+<span class="n">sizes</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">_Sizes</span><span class="p">]</span> <span class="o">=</span> <span class="n">_Sizes</span><span class="p">()</span>
+<span class="sd">"""The registered sizes, by name or as attributes (``svg.sizes.a4``, ``svg.sizes.get("letter-landscape")``)."""</span>
 
 
-<div class="viewcode-block" id="page_size">
-<a class="viewcode-back" href="../../../reference/document.html#svgwriter.page_size">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">page_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Length</span><span class="p">,</span> <span class="n">Length</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The width and height of a size, turned for a ``-landscape`` or ``-portrait`` suffix.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    size : str or PageSize</span>
-<span class="sd">        A :class:`PageSize`, or a name from ``svg.registry.size.list()`` (``"a4"``, ``"letter"``,</span>
-<span class="sd">        ``"slide-16:9"``, ``"instagram-story"``, ...), optionally followed by ``-landscape`` (long side</span>
-<span class="sd">        across) or ``-portrait`` (long side down).</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    tuple of Length</span>
-<span class="sd">        ``(width, height)``.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    UnknownNameError</span>
-<span class="sd">        If the name is unknown; the message suggests the closest names.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    svgwriter.library.registry.size : Add a size.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [str(side) for side in svg.page_size("a4-landscape")]</span>
-<span class="sd">    ['297mm', '210mm']</span>
-<span class="sd">    &gt;&gt;&gt; svg.page_size("a44")</span>
-<span class="sd">    Traceback (most recent call last):</span>
-<span class="sd">    ...</span>
-<span class="sd">    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">PageSize</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">size</span><span class="o">.</span><span class="n">lengths</span>
-    <span class="n">base</span><span class="p">,</span> <span class="n">turn</span> <span class="o">=</span> <span class="n">size</span><span class="p">,</span> <span class="kc">None</span>
-    <span class="k">for</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">size</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span> <span class="ow">and</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">base</span><span class="p">,</span> <span class="n">turn</span> <span class="o">=</span> <span class="n">size</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">),</span> <span class="n">suffix</span>
-    <span class="n">page</span> <span class="o">=</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">page</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">SIZES</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">size</span> <span class="k">if</span> <span class="n">turn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">base</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">turn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">page</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">landscape</span> <span class="k">if</span> <span class="n">turn</span> <span class="o">==</span> <span class="n">LANDSCAPE_SUFFIX</span> <span class="k">else</span> <span class="n">page</span><span class="o">.</span><span class="n">portrait</span>
-    <span class="k">return</span> <span class="n">page</span><span class="o">.</span><span class="n">lengths</span></div>
-
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PageSize</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*size* itself when it is a :class:`PageSize`, else the registered size of that name."""</span>
+    <span class="k">return</span> <span class="n">size</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">PageSize</span><span class="p">)</span> <span class="k">else</span> <span class="n">sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
 
 
 <span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="p">(</span><span class="n">_width</span><span class="p">,</span> <span class="n">_height</span><span class="p">)</span> <span class="ow">in</span> <span class="n">BUILTIN_SIZES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

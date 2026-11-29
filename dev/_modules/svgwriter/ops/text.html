@@ -320,7 +320,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANCHOR_SHIFT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span>
@@ -331,12 +331,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">layout_glyphs</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"Anchor"</span><span class="p">,</span> <span class="s2">"FontWeight"</span><span class="p">,</span> <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_width"</span><span class="p">,</span>
-<span class="p">]</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">FontWeight</span>
 
-<span class="n">Anchor</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
-<span class="n">FontWeight</span> <span class="o">=</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_width"</span><span class="p">,</span>
+<span class="p">]</span>
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="n">GLYPH_CACHE</span><span class="p">)</span>

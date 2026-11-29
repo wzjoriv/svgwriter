@@ -319,7 +319,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
@@ -327,11 +327,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CAPS</span><span class="p">,</span> <span class="n">DEFAULT_STROKE_WIDTH</span><span class="p">,</span> <span class="n">JOINS</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cap</span><span class="p">,</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">Join</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"Cap"</span><span class="p">,</span>
-    <span class="s2">"Join"</span><span class="p">,</span>
     <span class="s2">"at"</span><span class="p">,</span>
     <span class="s2">"at_length"</span><span class="p">,</span>
     <span class="s2">"bbox_exact"</span><span class="p">,</span>
@@ -344,9 +345,6 @@
     <span class="s2">"tangent_at"</span><span class="p">,</span>
     <span class="s2">"tangent_at_length"</span><span class="p">,</span>
 <span class="p">]</span>
-
-<span class="n">Cap</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"butt"</span><span class="p">,</span> <span class="s2">"round"</span><span class="p">,</span> <span class="s2">"square"</span><span class="p">]</span>
-<span class="n">Join</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"miter"</span><span class="p">,</span> <span class="s2">"round"</span><span class="p">,</span> <span class="s2">"bevel"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>

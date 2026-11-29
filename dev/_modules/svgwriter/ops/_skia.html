@@ -319,7 +319,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
@@ -328,17 +328,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONIC_SUBDIVISION</span><span class="p">,</span> <span class="n">EVENODD</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathOperand</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"Geometry"</span><span class="p">,</span>
     <span class="s2">"from_skia"</span><span class="p">,</span>
     <span class="s2">"geometry_data"</span><span class="p">,</span>
     <span class="s2">"to_skia"</span><span class="p">,</span>
 <span class="p">]</span>
-
-<span class="n">Geometry</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="s2">"PathOperand"</span><span class="p">,</span> <span class="n">PathData</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
-<span class="sd">"""Anything with an outline: a shape, text, path data or ``d`` text."""</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">geometry_data</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PathData</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
@@ -410,7 +406,7 @@
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">normalized</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">normalize</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">MoveTo</span><span class="p">):</span>
             <span class="n">path</span><span class="o">.</span><span class="n">moveTo</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">LineTo</span><span class="p">):</span>

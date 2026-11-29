@@ -363,7 +363,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)</span>
-<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact.width, (a &amp; b).bbox_exact.width</span>
+<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact().width, (a &amp; b).bbox_exact().width</span>
 <span class="sd">    (15.0, 5.0)</span>
 <span class="sd">    """</span>
 
@@ -468,7 +468,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))</span>
-<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact.width</span>
+<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact().width</span>
 <span class="sd">        5.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span></div>

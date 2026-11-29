@@ -100,7 +100,7 @@ displayed; `fit()` makes that permanent.
 ```python
 sketch = svg.Document()
 sketch.circle(100, 100, 30, fill="gold", stroke="crimson", stroke_width=4)
-print(sketch.content_bounds())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
+print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
 sketch.fit(padding=10)
 ```
 

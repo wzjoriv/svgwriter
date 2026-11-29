@@ -435,7 +435,7 @@ Drawn elements live in one place: adding a shape that is already in another docu
 displayed; <code class="docutils literal notranslate"><span class="pre">fit()</span></code> makes that permanent.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bounds</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>

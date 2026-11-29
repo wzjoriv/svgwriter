@@ -200,15 +200,15 @@ wide = svg.Document(size="a4-landscape")             # any name turns with -land
 wide.rect(20, 20, 257, 40, fill="tomato")
 slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
 slide.rect(80, 80, 1120, 160, fill="teal")
-typed = svg.Document(size=svg.size.letter.landscape)  # svg.size.<name> is a PageSize (width, height, units)
+typed = svg.Document(size=svg.sizes.letter.landscape)  # svg.sizes.<name> is a PageSize (width, height, units)
 typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
-print(svg.registry.size.list()[:6], svg.size.poster_50x70.landscape)
+svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
+print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
 svg.registry.size.unregister("poster-50x70")
 ```
 
-`svg.size.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
-(`svg.size.slide_16_9`, `svg.size.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
+`svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
+(`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
 turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
 
 | Kind | Names |

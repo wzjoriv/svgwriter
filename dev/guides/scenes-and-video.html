@@ -403,7 +403,7 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span>
 
 <span class="n">pulse</span> <span class="o">=</span> <span class="n">Pulse</span><span class="p">()</span>
-<span class="n">still</span> <span class="o">=</span> <span class="n">pulse</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>        <span class="c1"># PNG bytes of the frame at 1 s</span>
+<span class="n">still</span> <span class="o">=</span> <span class="n">pulse</span><span class="o">.</span><span class="n">render_png</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>        <span class="c1"># PNG bytes of the frame at 1 s</span>
 <span class="n">pulse</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                    <span class="c1"># the same frame as a Document</span>
 <span class="n">frames</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pulse</span><span class="o">.</span><span class="n">frames</span><span class="p">())</span>    <span class="c1"># 48 frames, not encoded</span>
 <span class="c1"># pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames</span>
