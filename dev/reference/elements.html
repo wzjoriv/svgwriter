@@ -5022,8 +5022,10 @@ geometric operators of <a class="reference internal" href="#svgwriter.model.elem
 </div>
 <p class="rubric">Notes</p>
 <p><code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> (<code class="docutils literal notranslate"><span class="pre">C</span></code> is 1 for grayscale, else 3)
-and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when fully opaque, otherwise
-<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always broadcasts. Edit them in
+and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when fully opaque, else a float or a
+<code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels, kept in the shape
+given (a row, column or full grid), so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always
+broadcasts. Edit them in
 place or assign new arrays. Pixels are written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -5106,15 +5108,17 @@ place or assign new arrays. Pixels are written as a PNG <code class="docutils li
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.alpha">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">alpha</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Image.alpha" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>.</p>
-<p>Assign a scalar or an array broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> to replace it.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else a float or <code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels.</p>
+<p>Arrays are kept in the shape given (a row, column or full grid) with
+a trailing axis. Assign a scalar, an array broadcastable to
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> or a 3-D array broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> to replace it.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># horizontal fade</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(2, 2, 1)</span>
+<span class="go">(1, 4, 1)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -5230,14 +5234,16 @@ place or assign new arrays. Pixels are written as a PNG <code class="docutils li
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PixelCompositing</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>Image data: color channels plus a broadcastable alpha.</p>
 <p><code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> with <code class="docutils literal notranslate"><span class="pre">C</span></code> in {1, 3} and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> broadcasts
-to it. Both are <code class="docutils literal notranslate"><span class="pre">float32</span></code> in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>. A fully opaque image keeps
-<code class="docutils literal notranslate"><span class="pre">alpha</span></code> as the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
+to it. Both are in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>. A fully opaque image keeps <code class="docutils literal notranslate"><span class="pre">alpha</span></code> as the
+scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> and a uniform one as a float; otherwise alpha is a
+<code class="docutils literal notranslate"><span class="pre">float32</span></code> array kept in the shape given (a row, column or full grid),
+so it stays small. Written as a PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>color</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1|3)</span></code> color channels; None when the pixels are
 still an undecoded <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI.</p></li>
-<li><p><strong>alpha</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Opacity, <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or an array broadcastable to <code class="docutils literal notranslate"><span class="pre">color</span></code>. Defaults to 1.0.</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Opacity, a float or a 3-D array broadcastable to <code class="docutils literal notranslate"><span class="pre">color</span></code>. Defaults to 1.0.</p></li>
 <li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI to decode lazily when <cite>color</cite> is None. Defaults to None.</p></li>
 </ul>
 </dd>
@@ -5265,7 +5271,10 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>array</strong> (<em>array-like</em>) – <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> or <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1|2|3|4)</span></code> values, floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or
 <code class="docutils literal notranslate"><span class="pre">uint8</span></code>. Two and four channels carry alpha last.</p></li>
-<li><p><strong>alpha</strong> (<em>array-like</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>. Defaults to None.</p></li>
+<li><p><strong>alpha</strong> (<em>array-like</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha: a scalar, an array of up to two dimensions that
+broadcasts against <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> (a row <code class="docutils literal notranslate"><span class="pre">(W,)</span></code>, a column
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">1)</span></code> or the full grid), or a 3-D array that broadcasts
+against <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>. Kept in the shape given. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -5273,8 +5282,9 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the shape is unsupported, float values leave <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, or
-    alpha is given both in <cite>array</cite> and as <cite>alpha</cite>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the shape is unsupported, <cite>alpha</cite> does not broadcast against
+    the pixels, float values leave <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, or alpha is given both
+    in <cite>array</cite> and as <cite>alpha</cite>.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the array is not numeric.</p></li>
 </ul>
 </dd>
@@ -5282,9 +5292,11 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">px</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">px</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">px</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">px</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">((1, 2, 3), (1, 2, 1))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(1, 5, 1)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5340,14 +5352,18 @@ Defaults to perceptual.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Pixels.alpha">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">alpha</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Pixels.alpha" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code>.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> when opaque, else a float or <code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels.</p>
+<p>Arrays are kept in the shape given (a row, column or full grid) with
+a trailing axis, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> broadcasts.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">alpha</span>
 <span class="go">1.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(2, 3, 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">alpha</span>
+<span class="go">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]]))</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 1, 1)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">

@@ -357,8 +357,10 @@
 <span class="w">    </span><span class="sd">"""Image data: color channels plus a broadcastable alpha.</span>
 
 <span class="sd">    ``color`` is ``(H, W, C)`` with ``C`` in {1, 3} and ``alpha`` broadcasts</span>
-<span class="sd">    to it. Both are ``float32`` in ``0..1``. A fully opaque image keeps</span>
-<span class="sd">    ``alpha`` as the scalar ``1.0``. Written as a PNG ``data:`` URI.</span>
+<span class="sd">    to it. Both are in ``0..1``. A fully opaque image keeps ``alpha`` as the</span>
+<span class="sd">    scalar ``1.0`` and a uniform one as a float; otherwise alpha is a</span>
+<span class="sd">    ``float32`` array kept in the shape given (a row, column or full grid),</span>
+<span class="sd">    so it stays small. Written as a PNG ``data:`` URI.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -366,7 +368,7 @@
 <span class="sd">        ``float32`` ``(H, W, 1|3)`` color channels; None when the pixels are</span>
 <span class="sd">        still an undecoded ``data:`` URI.</span>
 <span class="sd">    alpha : numpy.ndarray or float, optional</span>
-<span class="sd">        Opacity, ``1.0`` or an array broadcastable to ``color``. Defaults to 1.0.</span>
+<span class="sd">        Opacity, a float or a 3-D array broadcastable to ``color``. Defaults to 1.0.</span>
 <span class="sd">    source : str, optional</span>
 <span class="sd">        The ``data:`` URI to decode lazily when `color` is None. Defaults to None.</span>
 
@@ -401,7 +403,10 @@
 <span class="sd">            ``(H, W)`` or ``(H, W, 1|2|3|4)`` values, floats in ``0..1`` or</span>
 <span class="sd">            ``uint8``. Two and four channels carry alpha last.</span>
 <span class="sd">        alpha : array-like or float, optional</span>
-<span class="sd">            Separate alpha broadcastable to ``(H, W)``. Defaults to None.</span>
+<span class="sd">            Separate alpha: a scalar, an array of up to two dimensions that</span>
+<span class="sd">            broadcasts against ``(H, W)`` (a row ``(W,)``, a column</span>
+<span class="sd">            ``(H, 1)`` or the full grid), or a 3-D array that broadcasts</span>
+<span class="sd">            against ``(H, W, 1)``. Kept in the shape given. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -411,8 +416,9 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the shape is unsupported, float values leave ``0..1``, or</span>
-<span class="sd">            alpha is given both in `array` and as `alpha`.</span>
+<span class="sd">            If the shape is unsupported, `alpha` does not broadcast against</span>
+<span class="sd">            the pixels, float values leave ``0..1``, or alpha is given both</span>
+<span class="sd">            in `array` and as `alpha`.</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If the array is not numeric.</span>
 
@@ -420,9 +426,11 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.elements.structure import Pixels</span>
-<span class="sd">        &gt;&gt;&gt; px = Pixels.from_array(np.zeros((1, 2, 4)))</span>
+<span class="sd">        &gt;&gt;&gt; px = Pixels.from_array(np.dstack([np.zeros((1, 2, 3)), [[0.0, 1.0]]]))</span>
 <span class="sd">        &gt;&gt;&gt; px.color.shape, px.alpha.shape</span>
 <span class="sd">        ((1, 2, 3), (1, 2, 1))</span>
+<span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape</span>
+<span class="sd">        (1, 5, 1)</span>
 <span class="sd">        """</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
@@ -433,10 +441,7 @@
         <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">embedded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"alpha given twice: in the array and as alpha="</span><span class="p">)</span>
-            <span class="n">given</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">given</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">given</span> <span class="o">=</span> <span class="n">given</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
-            <span class="n">embedded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">given</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
+            <span class="n">embedded</span> <span class="o">=</span> <span class="n">_shaped_alpha</span><span class="p">(</span><span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">)),</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">color</span><span class="p">),</span> <span class="n">_compact_alpha</span><span class="p">(</span><span class="n">embedded</span><span class="p">))</span></div>
 
 
@@ -510,7 +515,10 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">alpha</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Alpha: ``1.0`` when opaque, else ``float32`` ``(H, W, 1)``.</span>
+<span class="w">        </span><span class="sd">"""Alpha: ``1.0`` when opaque, else a float or ``float32`` array that broadcasts against the pixels.</span>
+
+<span class="sd">        Arrays are kept in the shape given (a row, column or full grid) with</span>
+<span class="sd">        a trailing axis, so ``color * alpha`` broadcasts.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -518,8 +526,10 @@
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.elements.structure import Pixels</span>
 <span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((2, 3, 3))).alpha</span>
 <span class="sd">        1.0</span>
-<span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha.shape</span>
-<span class="sd">        (2, 3, 1)</span>
+<span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha</span>
+<span class="sd">        0.5</span>
+<span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((2, 3, 3)), alpha=np.array([[0.0], [1.0]])).alpha.shape</span>
+<span class="sd">        (2, 1, 1)</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span>
@@ -675,7 +685,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Pixels(</span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">, channels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">, opaque=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Pixels(</span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">, channels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">, opaque=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">1.0</span><span class="si">}</span><span class="s2">)"</span></div>
 
 
 
@@ -715,11 +725,26 @@
     <span class="k">return</span> <span class="n">converted</span> <span class="k">if</span> <span class="n">converted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_skia_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_shaped_alpha</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Give *alpha* a trailing axis so it broadcasts with ``(H, W, C)`` color, checking it fits *grid*."""</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">grid</span> <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">(</span><span class="o">*</span><span class="n">grid</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">fits</span> <span class="o">=</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span> <span class="o">==</span> <span class="n">target</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="n">fits</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fits</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alpha of shape </span><span class="si">{</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> does not broadcast against the </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> pixels; "</span>
+                         <span class="s2">"pass a scalar, a row (W,), a column (H, 1), (H, W) or (H, W, 1)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">alpha</span>
+    <span class="k">return</span> <span class="n">alpha</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span> <span class="o">+</span> <span class="n">alpha</span><span class="o">.</span><span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_compact_alpha</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">1.0</span>
-    <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">==</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">max</span><span class="p">())):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">1.0</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
 

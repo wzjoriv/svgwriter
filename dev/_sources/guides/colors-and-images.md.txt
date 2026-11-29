@@ -124,8 +124,9 @@ doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
 ## Images are numpy arrays
 
 `svg.Image(array)` embeds pixels. They are stored as `color`, a float32 `(H, W, 3)` array (or
-`(H, W, 1)` for grayscale) in `0..1`, and `alpha`, which is the scalar `1.0` when the image is opaque or
-an `(H, W, 1)` array, so `color * alpha` always broadcasts.
+`(H, W, 1)` for grayscale) in `0..1`, and `alpha`, which is the scalar `1.0` when the image is opaque,
+a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
+shape given (a row, column or full grid) with a trailing axis, so `color * alpha` always broadcasts.
 
 ```python
 import numpy as np
@@ -136,6 +137,22 @@ img.alpha = np.clip(1.4 - 2 * np.hypot(x - 0.5, y - 0.5), 0, 1)  # (H, W) broadc
 img.color[..., 0] *= 0.5                                         # edit in place
 print(img.shape, img.color.dtype, img.alpha.shape)
 data = img.encode("png")
+```
+
+Alpha is any shape that broadcasts against the pixel grid: a row `(W,)` fades left to right, a column
+`(H, 1)` fades top to bottom, and only that row or column is stored:
+
+```python
+import numpy as np
+
+doc = svg.Document(200, 100)
+doc.rect(0, 0, 200, 100, fill="white")
+doc.text("behind", x=100, y=58, font_size=28, text_anchor="middle")
+color = np.ones((60, 80, 3)) * (0.06, 0.46, 0.43)
+across = doc.add(svg.Image(color, 10, 20, alpha=np.linspace(0, 1, 80)))      # row (W,)
+down = doc.add(svg.Image(color, 110, 20, alpha=np.linspace(1, 0, 60)[:, None]))  # column (H, 1)
+print(across.alpha.shape, down.alpha.shape)  # (1, 80, 1) (60, 1, 1)
+doc
 ```
 
 uint8 arrays are divided by 255. `Image.open("photo.jpg")` decodes a file; `Image("photo.jpg", ...)`
