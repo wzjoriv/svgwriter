@@ -8,6 +8,7 @@ import html
 from collections.abc import Mapping
 from typing import Any
 
+from ..._internal._constants import MULTI_ROWS
 from ..widgets import (
     Checkbox,
     ColorPicker,
@@ -50,7 +51,7 @@ def _radios(name: str, control: Dropdown, value: Any, chips: tuple[str, ...] | N
         named = _attributes(aria_label=label) if chips else ""
         radio = (f"<input type='radio'{_attributes(name=f'field-{name}', value=position, checked=position == chosen)}"
                  f"{named}>")
-        buttons.append(f"<label>{radio}{mark}</label>")
+        buttons.append(f"<label{_attributes(title=None if chips else label)}>{radio}{mark}</label>")
     if chips:
         return f"<span class='segmented swatches' role='radiogroup'{_labelled(name)}>{''.join(buttons)}</span>"
     widest = max(map(len, control.labels), default=0) * OPTION_CHARACTER
@@ -61,7 +62,8 @@ def _radios(name: str, control: Dropdown, value: Any, chips: tuple[str, ...] | N
 def _options(name: str, control: Dropdown, chosen: set[int], multiple: bool) -> str:
     items = "".join(f"<option{_attributes(value=position, selected=position in chosen)}>{html.escape(label)}</option>"
                     for position, label in enumerate(control.labels))
-    return f"<select{' multiple' if multiple else ''}{_labelled(name)}>{items}</select>"
+    size = f" multiple{_attributes(size=min(len(control.labels), MULTI_ROWS))}" if multiple else ""
+    return f"<select{size}{_labelled(name)}>{items}</select>"
 
 
 def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
