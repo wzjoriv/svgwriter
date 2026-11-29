@@ -150,7 +150,6 @@ class _EffectNames(PresetAccessor[R_co]):
 
     if TYPE_CHECKING:
         fire = _preset(_effects.fire)
-        glitch = _preset(_effects.glitch)
         ice = _preset(_effects.ice)
         metal = _preset(_effects.metal)
         neon = _preset(_effects.neon)
@@ -171,6 +170,7 @@ class _EffectNames(PresetAccessor[R_co]):
         erode = _filter_preset(_filters.erode)
         faded = _filter_preset(_filters.faded)
         frosted = _filter_preset(_filters.frosted)
+        glitch = _filter_preset(_filters.glitch)
         glow = _filter_preset(_filters.glow)
         goo = _filter_preset(_filters.goo)
         grain = _filter_preset(_filters.grain)
