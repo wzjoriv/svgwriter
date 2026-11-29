@@ -148,3 +148,9 @@ def test_empty_batch():
     batch = svg.batch.circles([], [], 1)
     assert len(batch) == 0 and batch.bbox is None
     assert batch.to_string(pretty=False, xml_declaration=False) == "<g/>"
+
+
+def test_translate_lengths_count_in_the_page_unit():
+    doc = svg.Document(100 * svg.mm, 50 * svg.mm)
+    dots = doc.add(svg.batch.circles([0, 10], 0, 1)).translate(svg.mm(5), [svg.mm(1), 2])
+    assert dots.column("transform")[:, 4:].tolist() == [[5.0, 1.0], [5.0, 2.0]]

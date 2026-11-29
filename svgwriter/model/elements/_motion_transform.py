@@ -20,11 +20,11 @@ from ..._internal._constants import (
     SIDES,
 )
 from ..._internal._numbers import format_number
+from ..._internal._page import split_length
 from .animation import AnimateTransform
 
 if TYPE_CHECKING:
     from ...types import EaseLike, Pivot
-    from ..transform.matrix import Point
     from ._motion import Motion
     from .core import Element
 
@@ -33,6 +33,17 @@ __all__ = ["TransformPresets", "timing"]
 
 def _pair(x: float, y: float) -> str:
     return f"{format_number(x)} {format_number(y)}"
+
+
+Late = tuple[float, float]
+"""A number now and its CSS-pixel part still waiting for a page (see ``split_length``)."""
+
+
+def _deferred(animation: Element, rows: dict[str, list[list[Late]]]) -> Element:
+    """Mark the attributes of *animation* whose numbers rescale when its element joins a page."""
+    if any(late for values in rows.values() for row in values for _, late in row):
+        animation.__dict__["_page_values"] = rows
+    return animation
 
 
 def timing(dur: float, begin: float, repeat: float | str | None, freeze: bool,
@@ -70,14 +81,23 @@ class TransformPresets:
 
     def _pivot(self, about: Pivot | None = None, local: bool = False) -> tuple[float, float]:
         """The pivot in the element's own coordinates, where SMIL transforms apply."""
+        return self._pivot_split(about, local)[0]
+
+    def _pivot_split(self, about: Pivot | None = None,
+                     local: bool = False) -> tuple[tuple[float, float], tuple[float, float]]:
+        """The pivot in the element's own coordinates, and its part waiting for a page."""
         element: Any = self.element
-        if not hasattr(element, "_pivot"):
+        if not hasattr(element, "_pivot_split"):
             box = element.local_bbox() if hasattr(element, "local_bbox") else None
-            return (box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)
-        point: Point = element._pivot(about, True)
+            return ((box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)), (0.0, 0.0)
+        point, late = element._pivot_split(about, True)
         if about is not None and not isinstance(about, str) and not local:
-            point = element.matrix.inverse().apply(point.x, point.y)
-        return point.x, point.y
+            inverse = element.matrix.inverse()
+            point = inverse.apply(point.x, point.y)
+            shift = element._page_shift()
+            lx, ly = late[0] - shift[0], late[1] - shift[1]
+            late = (inverse.a * lx + inverse.c * ly, inverse.b * lx + inverse.d * ly)
+        return (point.x, point.y), late
 
     def _vector(self, dx: float, dy: float, local: bool) -> tuple[float, float]:
         """An offset in the element's own axes; *dx*, *dy* are along the parent's unless *local*."""
@@ -89,23 +109,31 @@ class TransformPresets:
         return end.x - origin.x, end.y - origin.y
 
     def _transform(self, kind: str, start: str, end: str, dur: float, begin: float, repeat: Any, freeze: bool,
-                   ease: EaseLike | None) -> Motion:
-        return self._add(AnimateTransform(kind, attribute_name="transform", from_=start, to=end, additive="sum",
-                                          **timing(dur, begin, repeat, freeze, ease)))
+                   ease: EaseLike | None, late: dict[str, list[list[Late]]] | None = None) -> Motion:
+        animation = AnimateTransform(kind, attribute_name="transform", from_=start, to=end, additive="sum",
+                                     **timing(dur, begin, repeat, freeze, ease))
+        return self._add(_deferred(animation, late) if late else animation)
 
-    def _about(self, steps: list[tuple[str, str]], pivot: tuple[float, float], dur: float, begin: float,
+    def _about(self, steps: list[tuple[str, str]],
+               pivot: tuple[tuple[float, float], tuple[float, float]], dur: float, begin: float,
                repeat: Any, freeze: bool, ease: EaseLike | None) -> Motion:
-        """Translate to *pivot*, run each ``(kind, values)`` step, translate back (all additive)."""
-        cx, cy = pivot
+        """Translate to *pivot*, run each ``(kind, values)`` step, translate back (all additive).
+
+        *pivot* carries its part waiting for a page (see ``split_length``).
+        """
+        (cx, cy), (lx, ly) = pivot
         held = timing(dur, begin, repeat, freeze)
         there, back = _pair(cx, cy), _pair(-cx, -cy)
-        self._add(AnimateTransform("translate", attribute_name="transform", values=f"{there};{there}",
-                                   additive="sum", **held))
+        go = [(cx, lx), (cy, ly)]
+        self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=f"{there};{there}",
+                                             additive="sum", **held), {"values": [go, go]}))
         for kind, values in steps:
             self._add(AnimateTransform(kind, attribute_name="transform", values=values, additive="sum",
                                        **{**held, "ease": ease}))
-        return self._add(AnimateTransform("translate", attribute_name="transform", values=f"{back};{back}",
-                                          additive="sum", **held))
+        come = [(-cx, -lx), (-cy, -ly)]
+        return self._add(_deferred(AnimateTransform("translate", attribute_name="transform",
+                                                    values=f"{back};{back}", additive="sum", **held),
+                                   {"values": [come, come]}))
 
     def rotate(self, angle: float, dur: float = DEFAULT_DURATION, *, about: Pivot | None = None,
                local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
@@ -159,9 +187,10 @@ class TransformPresets:
         >>> svg.rect(0, 0, 40, 10).animate.rotate(90, about="bottom_left").element.children[0].get("to")
         '90 0 10'
         """
-        cx, cy = self._pivot(about, local)
+        (cx, cy), (lx, ly) = self._pivot_split(about, local)
+        late = {"from": [[(0.0, 0.0), (cx, lx), (cy, ly)]], "to": [[(angle, 0.0), (cx, lx), (cy, ly)]]}
         return self._transform("rotate", f"0 {_pair(cx, cy)}", f"{angle:g} {_pair(cx, cy)}", dur, begin,
-                               repeat, freeze, ease)
+                               repeat, freeze, ease, late)
 
     def scale(self, factor: float | tuple[float, float], dur: float = DEFAULT_DURATION, *,
               about: Pivot | None = None, local: bool = False, begin: float = 0.0,
@@ -200,7 +229,7 @@ class TransformPresets:
         ['1;2', '1 1;1 0.5']
         """
         values = f"1;{factor:g}" if isinstance(factor, int | float) else f"1 1;{factor[0]:g} {factor[1]:g}"
-        return self._about([("scale", values)], self._pivot(about, local), dur, begin, repeat, freeze, ease)
+        return self._about([("scale", values)], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
 
     def skew(self, x: float = 0.0, y: float = 0.0, dur: float = DEFAULT_DURATION, *,
              about: Pivot | None = None, local: bool = False, begin: float = 0.0,
@@ -242,7 +271,7 @@ class TransformPresets:
         steps = [(kind, f"0;{angle:g}") for kind, angle in (("skewY", y), ("skewX", x)) if angle]
         if not steps:
             raise ValueError("skew needs an angle: animate.skew(x=20) or animate.skew(y=-10)")
-        return self._about(steps, self._pivot(about, local), dur, begin, repeat, freeze, ease)
+        return self._about(steps, self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
 
     def move_by(self, dx: float, dy: float = 0.0, dur: float = DEFAULT_DURATION, *, local: bool = False,
                 begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
@@ -277,23 +306,34 @@ class TransformPresets:
         >>> dot.animate.move_by(30, 10).element.children[0].get("to")
         '30 10'
         """
-        x, y = self._vector(dx, dy, local)
-        return self._transform("translate", "0 0", _pair(x, y), dur, begin, repeat, freeze, ease)
+        (x, late_x), (y, late_y) = split_length(dx, self.element), split_length(dy, self.element)
+        return self._move_by((x, late_x), (y, late_y), dur, local, begin, repeat, freeze, ease)
+
+    def _move_by(self, dx: Late, dy: Late, dur: float, local: bool, begin: float, repeat: Any, freeze: bool,
+                 ease: EaseLike | None) -> Motion:
+        x, y = self._vector(dx[0], dy[0], local)
+        late_x, late_y = self._vector(dx[1], dy[1], local)
+        return self._transform("translate", "0 0", _pair(x, y), dur, begin, repeat, freeze, ease,
+                               {"to": [[(x, late_x), (y, late_y)]]})
 
     def move_to(self, x: float, y: float, dur: float = DEFAULT_DURATION, *, begin: float = 0.0,
                 repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide so the element's anchor (its centre unless set) ends at ``(x, y)`` in parent coordinates."""
         element: Any = self.element
         here = element.position if hasattr(element, "position") else self._pivot()
-        return self.move_by(x - here[0], y - here[1], dur, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
+        (tx, late_x), (ty, late_y) = split_length(x, element), split_length(y, element)
+        mx, my = element._page_shift() if hasattr(element, "_page_shift") else (0.0, 0.0)
+        return self._move_by((tx - here[0], late_x - mx), (ty - here[1], late_y - my), dur, False, begin, repeat, freeze,
+                             ease)
 
     def slide_in(self, side: str = "left", dur: float = DEFAULT_DURATION, *, distance: float = 100.0,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Arrive from *distance* units toward a side (``left``, ``right``, ``top``, ``bottom``)."""
         dx, dy = SIDES[side]
-        return self._transform("translate", f"{dx * distance:g} {dy * distance:g}", "0 0", dur, begin, repeat,
-                               freeze, ease)
+        far, late = split_length(distance, self.element)
+        return self._transform("translate", f"{dx * far:g} {dy * far:g}", "0 0", dur, begin, repeat,
+                               freeze, ease, {"from": [[(dx * far, dx * late), (dy * far, dy * late)]]})
 
     def spin(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
              turns: float = 1.0, about: Pivot | None = None, local: bool = False, freeze: bool = True,
@@ -306,33 +346,40 @@ class TransformPresets:
              about: Pivot | None = None, local: bool = False, freeze: bool = True,
              ease: EaseLike | None = None) -> Motion:
         """Scale up from nothing to full size about the anchor (or *about*, as for :meth:`scale`)."""
-        return self._about([("scale", "0;1")], self._pivot(about, local), dur, begin, repeat, freeze, ease)
+        return self._about([("scale", "0;1")], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
 
     def shrink(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
                about: Pivot | None = None, local: bool = False, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Scale down from full size to nothing about the anchor (or *about*, as for :meth:`scale`)."""
-        return self._about([("scale", "1;0")], self._pivot(about, local), dur, begin, repeat, freeze, ease)
+        return self._about([("scale", "1;0")], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
 
     def pulse(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = FOREVER,
               scale: float = PULSE_SCALE, about: Pivot | None = None, local: bool = False,
               ease: EaseLike | None = None) -> Motion:
         """Swell slightly and back about the anchor, by default forever."""
-        return self._about([("scale", f"1;{scale:g};1")], self._pivot(about, local), dur, begin, repeat, False,
+        return self._about([("scale", f"1;{scale:g};1")], self._pivot_split(about, local), dur, begin, repeat, False,
                            ease)
 
     def shake(self, dur: float = DEFAULT_DURATION / 2, *, begin: float = 0.0, distance: float = SHAKE_DISTANCE,
               repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
         """Jitter sideways and settle back."""
-        values = ";".join(["0 0", *(f"{distance if i % 2 == 0 else -distance:g} 0" for i in range(SHAKE_STEPS)),
-                           "0 0"])
-        return self._add(AnimateTransform("translate", attribute_name="transform", values=values, additive="sum",
-                                          **timing(dur, begin, repeat, False, ease)))
+        far, late = split_length(distance, self.element)
+        values = ";".join(["0 0", *(f"{far if i % 2 == 0 else -far:g} 0" for i in range(SHAKE_STEPS)), "0 0"])
+        rest = [(0.0, 0.0), (0.0, 0.0)]
+        signs = [1.0 if i % 2 == 0 else -1.0 for i in range(SHAKE_STEPS)]
+        rows = [rest, *([(sign * far, sign * late), (0.0, 0.0)] for sign in signs), rest]
+        return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=values,
+                                                    additive="sum", **timing(dur, begin, repeat, False, ease)),
+                                   {"values": rows}))
 
     def bounce(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, height: float = BOUNCE_HEIGHT,
                repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
         """Hop up and settle with smaller hops."""
-        values = ";".join(f"0 {-height * v:g}" for v in BOUNCE_VALUES)
+        high, late = split_length(height, self.element)
+        values = ";".join(f"0 {-high * v:g}" for v in BOUNCE_VALUES)
+        rows = [[(0.0, 0.0), (-high * v, -late * v)] for v in BOUNCE_VALUES]
         times = ";".join(f"{t:g}" for t in BOUNCE_TIMES)
-        return self._add(AnimateTransform("translate", attribute_name="transform", values=values, key_times=times,
-                                          additive="sum", **timing(dur, begin, repeat, False, ease)))
+        return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=values,
+                                                    key_times=times, additive="sum",
+                                                    **timing(dur, begin, repeat, False, ease)), {"values": rows}))

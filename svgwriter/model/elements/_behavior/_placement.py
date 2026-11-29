@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._page import to_page
+from ...._internal._page import split_length
 from ...._internal._tree import settle_parent
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
@@ -125,7 +125,7 @@ class Placement:
     @position.setter
     def position(self, value: PointLike) -> None:
         here = self.position
-        self.translate(value[0] - here.x, value[1] - here.y)
+        self._move_to((value[0], value[1]), here)
 
     def place(self: E, x: float, y: float, *, at: str | None = None) -> E:
         """Move the element so its anchor, or the named point of its bounds, lands on ``(x, y)``.
@@ -167,7 +167,7 @@ class Placement:
             self.position = (x, y)
             return self
         here = self._named_point(at)
-        self.translate(x - here.x, y - here.y)
+        self._move_to((x, y), here)
         return self
 
     def align(self: E, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
@@ -210,20 +210,37 @@ class Placement:
         >>> label.bbox
         BBox(x=15.0, y=12.0, width=10.0, height=4.0)
         """
-        goal = _target_point(target, to or at)
-        return self.place(goal.x + float(offset[0]), goal.y + float(offset[1]), at=at)
+        if isinstance(target, (BBox, Placement)):
+            goal = _target_point(target, to or at)
+            gx, gy = target._page_shift() if isinstance(target, Placement) else (0.0, 0.0)  # type: ignore[attr-defined]
+        else:
+            _target_point(target, to or at)
+            (x, gx), (y, gy) = split_length(target[0], self), split_length(target[1], self)  # type: ignore[index]
+            goal = Point(x, y)
+        (dx, late_x), (dy, late_y) = split_length(offset[0], self), split_length(offset[1], self)
+        here = self.position if at is None else self._named_point(at)
+        mx, my = self._page_shift()  # type: ignore[attr-defined]
+        return self._shift_split((goal.x + dx - here.x, gx + late_x - mx),  # type: ignore[attr-defined, no-any-return]
+                                 (goal.y + dy - here.y, gy + late_y - my))
+
+    def _move_to(self, point: tuple[Any, Any], here: Point) -> Any:
+        """Translate so *here* (a point of this element) lands on *point*, whose coordinates may be lengths."""
+        (x, late_x), (y, late_y) = split_length(point[0], self), split_length(point[1], self)
+        mx, my = self._page_shift()  # type: ignore[attr-defined]
+        return self._shift_split((x - here.x, late_x - mx), (y - here.y, late_y - my))  # type: ignore[attr-defined]
 
     def _move_point(self, name: str, value: PointLike) -> None:
-        here = self._named_point(name)
-        self.translate(to_page(value[0], self) - here.x, to_page(value[1], self) - here.y)  # type: ignore[arg-type]
+        self._move_to((value[0], value[1]), self._named_point(name))
 
     def _edge(self, side: str) -> float:
         box = self._named_point("top_left"), self._named_point("bottom_right")
         return {"left": box[0].x, "top": box[0].y, "right": box[1].x, "bottom": box[1].y}[side]
 
     def _move_edge(self, side: str, value: Any) -> None:
-        shift = to_page(value, self) - self._edge(side)
-        self.translate(shift, 0.0) if side in ("left", "right") else self.translate(0.0, shift)  # type: ignore[attr-defined]
+        now, late = split_length(value, self)
+        mx, my = self._page_shift()  # type: ignore[attr-defined]
+        shift = (now - self._edge(side), late - (mx if side in ("left", "right") else my))
+        self._shift_split(shift, (0.0, 0.0)) if side in ("left", "right") else self._shift_split((0.0, 0.0), shift)  # type: ignore[attr-defined]
 
     left = property(lambda self: self._edge("left"), lambda self, v: self._move_edge("left", v),
                     doc="Smallest x of :attr:`bbox`; assign to move the element so its left edge is there.")

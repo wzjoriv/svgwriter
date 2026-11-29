@@ -404,3 +404,62 @@ class TestNamedPoints:
     def test_align_rejects_unknown_targets(self):
         with pytest.raises(TypeError, match="align"):
             svg.rect(0, 0, 1, 1).align("x")
+
+
+class TestPageLengths:
+    """Lengths in moves count in the page unit of a physically sized document, added before or after."""
+
+    MOVES = [
+        lambda e, u: e.translate(5 * u, 2 * u),
+        lambda e, u: e.translate(5 * u).rotate(30).translate(3 * u, 0, local=True),
+        lambda e, u: e.rotate(45, about=(2 * u, 1 * u)).scale(2, about=(1 * u, 0)),
+        lambda e, u: e.translate(4 * u).skew(20, about=(0, 3 * u)).flip_x(about=(1 * u, 0)),
+        lambda e, u: e.translate(3 * u).place(10 * u, 2 * u, at="top_left"),
+        lambda e, u: setattr(e.rotate(30), "position", (8 * u, 4 * u)),
+        lambda e, u: setattr(e.translate(2 * u), "left", 7 * u),
+        lambda e, u: setattr(e.translate(0, 2 * u), "bottom", 9 * u),
+        lambda e, u: e.align((2 * u, 3 * u), "top_left", offset=(1 * u, 1 * u)),
+        lambda e, u: e.__iadd__((5 * u, 1)),
+    ]
+
+    @pytest.mark.parametrize("move", MOVES)
+    @pytest.mark.parametrize("before", [True, False])
+    def test_millimetres_are_page_units(self, move, before) -> None:
+        doc = svg.Document(100 * svg.mm, 50 * svg.mm)
+        moved = svg.rect(0, 0, 4, 2)
+        if not before:
+            doc.add(moved)
+        move(moved, svg.mm)
+        doc.add(moved)
+        expected = svg.rect(0, 0, 4, 2)
+        move(expected, 1.0)
+        assert moved.matrix.isclose(expected.matrix)
+        assert "_page_late" not in moved.__dict__
+        assert "Length" not in doc.to_string()
+
+    def test_crash_from_the_audit_is_gone(self) -> None:
+        doc = svg.Document(100 * svg.mm, 50 * svg.mm)
+        doc.rect(width=20, height=10).translate(5 * svg.mm, 0)
+        assert 'transform="translate(5)"' in doc.to_string()
+
+    def test_inches_on_a_millimetre_page_and_pixel_pages(self) -> None:
+        doc = svg.Document(size="a4")
+        assert str(doc.rect(width=1, height=1).translate(svg.inch(1)).matrix) == "translate(25.4)"
+        assert str(svg.Document(100, 50).rect(width=1, height=1).translate(svg.inch(1)).matrix) == "translate(96)"
+        assert str(svg.rect(width=1, height=1).translate("1in").matrix) == "translate(96)"
+
+    def test_nested_groups_rescale_when_the_outer_group_joins(self) -> None:
+        inner = svg.rect(0, 0, 1, 1).translate(svg.mm(5))
+        group = svg.group(inner)
+        svg.Document(size="a4").add(group)
+        assert str(inner.matrix) == "translate(5)"
+
+    def test_assigning_a_matrix_drops_the_pending_part(self) -> None:
+        r = svg.rect(0, 0, 1, 1).translate(svg.mm(5))
+        r.matrix = "translate(3)"
+        svg.Document(size="a4").add(r)
+        assert str(r.matrix) == "translate(3)"
+
+    def test_matrix_constructors_hold_floats(self) -> None:
+        m = Matrix.translate(svg.inch(1), svg.px(96))
+        assert (m.e, m.f) == (96.0, 96.0) and type(m.e) is float

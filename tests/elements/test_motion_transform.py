@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from PIL import Image
 
@@ -72,3 +74,26 @@ def test_transform_presets_play_in_gif_frames(tmp_path):
             image.seek(index)
             frames.append(image.convert("RGB").tobytes())
     assert len(frames) > 1 and len(set(frames)) > 1
+
+
+@pytest.mark.parametrize("before", [True, False])
+@pytest.mark.parametrize("preset", [
+    lambda a, u: a.slide_in("top", distance=5 * u),
+    lambda a, u: a.shake(distance=2 * u),
+    lambda a, u: a.bounce(height=3 * u),
+    lambda a, u: a.move_by(4 * u, 1 * u),
+    lambda a, u: a.move_to(10 * u, 5 * u),
+    lambda a, u: a.rotate(30, about=(2 * u, 1 * u)),
+    lambda a, u: a.scale(2, about=(2 * u, 1 * u)),
+])
+def test_lengths_in_motion_count_in_page_units(preset, before):
+    def drawn(unit, page):
+        doc = svg.Document(100 * page, 50 * page)
+        element = svg.rect(0, 0, 4, 2).translate(3 * unit)
+        if not before:
+            doc.add(element)
+        preset(element.animate, unit)
+        doc.add(element)
+        return re.sub(r"(?<![\d.])-0(?![\d.])", "0", doc.to_string())  # "-0" and "0" read alike
+
+    assert drawn(svg.mm, svg.mm) == drawn(1.0, svg.mm)
