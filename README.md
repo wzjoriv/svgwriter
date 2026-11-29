@@ -32,8 +32,8 @@ for x, h, shade, mist in [(8, 24, "#5b4b86", 1), (74, 28, "#5b4b86", 1), (128, 2
                           (18, 40, "#0f2d33", 0), (64, 44, "#0f2d33", 0), (116, 36, "#0f2d33", 0)]:  # near, sharp
     pine = svg.Group(fill=shade, filter=svg.filters.blur(mist) if mist else None)
     pine += svg.rect(x - 0.8, 53, 1.6, 7)                                           # trunk
-    for k in range(4):                                                              # four tiers of needles
-        w, top = h * (0.26 - 0.045 * k), 58 - h * (1 - 0.2 * k)
+    for k in range(4):                                                              # four tiers, widest at the bottom
+        w, top = h * 0.28 * (0.34 + 0.22 * k), 58 - h * (1 - 0.2 * k)
         pine += svg.polygon([(x - w, top + h * 0.34), (x + w, top + h * 0.34), (x, top)])
     doc += pine
 doc.ellipse(80, 66, 100, 11, fill="#0a2024")                                        # the hill in front
