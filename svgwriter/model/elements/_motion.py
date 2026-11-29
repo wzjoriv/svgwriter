@@ -33,10 +33,10 @@ __all__ = ["Motion"]
 
 
 def _longest_contour(element: Element) -> float:
-    from ...ops.measure import total_length
+    from ...ops.measure import length
 
     outline = element.local_outline()  # type: ignore[attr-defined]
-    return max((total_length(part) for part in outline.subpaths()), default=0.0)
+    return max((length(part) for part in outline.subpaths()), default=0.0)
 
 
 def _parts(element: Element) -> list[Element]:
@@ -257,11 +257,11 @@ class Motion(TransformPresets):
     def draw(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, repeat: float | str | None = None,
              freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Draw the stroke on from its start, as if by a pen (dash offset from full length to 0)."""
-        from ...ops.measure import total_length
+        from ...ops.measure import length
 
-        length = total_length(self.element.local_outline())  # type: ignore[attr-defined]
-        self.element.update(stroke_dasharray=f"{length:.4g} {length:.4g}", stroke_dashoffset=f"{length:.4g}")
-        return self.tween("stroke-dashoffset", f"{length:.4g}", 0, dur, begin=begin, repeat=repeat, freeze=freeze,
+        total = length(self.element.local_outline())  # type: ignore[attr-defined]
+        self.element.update(stroke_dasharray=f"{total:.4g} {total:.4g}", stroke_dashoffset=f"{total:.4g}")
+        return self.tween("stroke-dashoffset", f"{total:.4g}", 0, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
     def create(self, dur: float = DEFAULT_DURATION, *, begin: float = 0.0, freeze: bool = True,

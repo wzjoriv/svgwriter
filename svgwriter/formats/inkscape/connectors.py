@@ -112,7 +112,7 @@ def connect(path: Element, start: Element | None, end: Element | None, *, kind: 
             path.attributes.pop(name, None)
         else:
             path.attributes[name] = f"#{target.ensure_id()}"
-    boxes = [getattr(target, "bounds", lambda: None)() for target in (start, end)]
+    boxes = [getattr(target, "bbox", None) for target in (start, end)]
     if boxes[0] is not None and boxes[1] is not None and hasattr(path, "d"):
         (x1, y1), (x2, y2) = boxes[0].center, boxes[1].center
         path.d = PathBuilder().move_to(x1, y1).line_to(x2, y2).build()  # type: ignore[attr-defined]

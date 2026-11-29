@@ -13,6 +13,20 @@ class TestPositions:
         assert line.tangent_at(0.3) == (1, 0) and line.normal_at(0.3) == pytest.approx((0, -1))
         assert svg.circle(0, 0, 10).normal_at(0.1) == pytest.approx(svg.circle(0, 0, 10).at(0.1) / 10, abs=1e-6)
 
+    def test_at_tangent_and_normal_by_distance(self):
+        line = svg.line(0, 0, 20, 0)
+        assert line.at_length(5) == (5, 0) and line.at_length(50) == (20, 0)
+        assert line.tangent_at_length(5) == (1, 0) and line.normal_at_length(5) == pytest.approx((0, -1))
+        square = svg.rect(0, 0, 10, 10)
+        assert square.tangent_at_length(15) == pytest.approx((0, 1)) and square.normal_at_length(15) == pytest.approx((1, 0))
+        assert square.normal_at_length(25) == pytest.approx(square.normal_at(0.625))
+        with pytest.raises(ValueError, match="zero length"):
+            svg.path("M0 0").tangent_at_length(1)
+
+    def test_length_is_a_property_in_parent_coordinates(self):
+        assert svg.rect(0, 0, 10, 5).length == 30 and svg.line(0, 0, 3, 4).length == 5
+        assert svg.line(0, 0, 3, 4).scale(2, about=(0, 0)).length == pytest.approx(10)
+
     def test_positions_follow_the_transform(self):
         moved = svg.line(0, 0, 10, 0).translate(5, 5)
         assert moved.at(1) == (15, 5)

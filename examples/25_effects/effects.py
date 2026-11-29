@@ -56,16 +56,16 @@ goo.save("25_goo.gif")
 goo
 
 # %% [markdown]
-# Path effects reshape an outline: `roughen` makes it hand-drawn, `dashed` cuts it into dashes, `taper` makes a brush stroke.
+# Path effects reshape an outline: `roughened` makes it hand-drawn, `dashed` cuts it into dashes, `tapered` makes a brush stroke.
 
 # %%
 strokes = svg.Document(420, 110)
 strokes.rect(0, 0, 420, 110, fill="#fffbeb")
 star = svg.paths.star(70, 55, 40, points=5, fill="none", stroke="#1e3a8a", stroke_width=2)
-strokes += star.roughen(6, 2)
+strokes += star.roughened(6, 2)
 strokes += svg.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dashed(6, 4)
 wave = svg.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")
-strokes += wave.taper(1, 8, 1)
+strokes += wave.tapered(1, 8, 1)
 strokes.save("25_strokes.svg")
 strokes
 

@@ -183,7 +183,7 @@ class TestSpiral:
         coil = builder.spiral(0, 0, turns=2, start_radius=0, end_radius=20)
         pitch = 20 / (4 * math.pi)
         for index in range(1, 40):
-            point = coil.point_at_length(coil.total_length() * index / 40)
+            point = coil.at_length(coil.length * index / 40)
             radius = math.hypot(point.x, point.y)
             direction = math.atan2(point.y, point.x)
             assert math.cos(direction - radius / pitch) == pytest.approx(1, abs=1e-4)
@@ -204,7 +204,7 @@ class TestWave:
     def test_sine_matches_the_true_curve(self) -> None:
         line = builder.wave(0, 0, 40, amplitude=10, wavelength=40)
         for index in range(1, 40):
-            point = line.point_at_length(line.total_length() * index / 40)
+            point = line.at_length(line.length * index / 40)
             assert point.y == pytest.approx(-10 * math.sin(2 * math.pi * point.x / 40), abs=0.2)
 
     def test_sine_is_cut_at_the_width(self) -> None:

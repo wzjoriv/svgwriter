@@ -54,7 +54,7 @@ def offset(value: object) -> tuple[float, float] | None:
 
 
 def children_bbox(element: Element) -> BBox | None:
-    """Union of the children's :meth:`Transformable.bounds` (a nested ``<svg>`` counts its viewport).
+    """Union of the children's :attr:`Transformable.bbox` (a nested ``<svg>`` counts its viewport).
 
     Parameters
     ----------
@@ -78,7 +78,7 @@ def children_bbox(element: Element) -> BBox | None:
     result: BBox | None = None
     for child in element:
         if isinstance(child, Transformable):
-            box = child.bounds()
+            box = child.bbox
         elif child.tag == "svg":
             box = positioned_bbox(child)
         else:

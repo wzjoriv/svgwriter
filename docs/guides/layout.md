@@ -16,7 +16,7 @@ card = svg.VStack(
 )
 doc = svg.Document(theme="light")
 doc += card
-print(card.bounds())
+print(card.bbox)
 ```
 
 The card is one call: the background is sized to the stack, `align="stretch"` widens the bar to the
@@ -47,7 +47,7 @@ import svgwriter as svg
 button = lambda label: svg.HStack(svg.text(label, font_size=12), padding=(4, 10), background="box")
 bar = svg.HStack(button("Back"), svg.Spacer(), button("Save"), button("Share"),
                  width=300, gap=6, align="center")
-print([round(child.bounds().x) for child in bar if not isinstance(child, svg.Spacer)])
+print([round(child.bbox.x) for child in bar if not isinstance(child, svg.Spacer)])
 ```
 
 ## Grids
@@ -71,7 +71,7 @@ keys = [svg.VStack(svg.text(k, font_size=16), padding=10, align="center", backgr
 zero = svg.VStack(svg.text("0", font_size=16), padding=10, align="center", background="box")
 pad = svg.Grid(*keys, zero, columns=3, gap=(6, 6))
 pad.span(zero, columns=3)
-print(pad.bounds())
+print(pad.bbox)
 ```
 
 `gap` is one length or `(column gap, row gap)`. In a cell, `justify` places a child horizontally and `align`
@@ -82,7 +82,7 @@ the grid row by row, skipping cells already taken.
 ## Changes re-lay the group out
 
 Layout is lazy. Nothing is computed while you build or edit: a group arranges itself when it or one of its
-children is measured (`bounds()`, `place(...)`, `align(...)`) and before any output. Setting `gap`,
+children is measured (`bbox`, `place(...)`, `align(...)`) and before any output. Setting `gap`,
 `padding`, `width`, `align_items`, `justify_content`, the columns, or changing a child (its text, its size,
 a new child) all show on the next read.
 
@@ -91,9 +91,9 @@ import svgwriter as svg
 
 label = svg.text("OK", font_size=14)
 button = svg.HStack(label, padding=(6, 12), background="box")
-print(button.bounds().width)
+print(button.bbox.width)
 label.text_content = "Continue"
-print(button.bounds().width)
+print(button.bbox.width)
 ```
 
 Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
@@ -117,7 +117,7 @@ import svgwriter as svg
 
 doc = svg.Document(size="a6-landscape")
 panel = doc.add(svg.VStack(doc.rect(0, 0, 40, 10), doc.rect(0, 0, 40, 10), gap=svg.mm(3), padding="5mm"))
-print(panel.bounds())
+print(panel.bbox)
 ```
 
 ## Output and export

@@ -344,7 +344,7 @@ def draw_flowchart(chart: Flowchart) -> Group:
             mid = ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2)
             label = Text(edge.label, x=mid[0], y=mid[1] + FONT_SIZE * 0.35, text_anchor="middle", stroke="none",
                          fill=EDGE_STROKE, font_size=FONT_SIZE * 0.85)
-            box = label.bounds()
+            box = label.bbox
             if box is not None:
                 edges.rect(box.x - 3, box.y - 1, box.width + 6, box.height + 2, fill=LABEL_BACKGROUND, stroke="none")
             edges.add(label)

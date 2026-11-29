@@ -158,7 +158,7 @@ def test_markers_are_drawn_in_vector_formats(fmt):
     back = svg.formats.reader(fmt).read(data if isinstance(data, bytes) else data.encode())
     tip = [e for e in back if str(e.get("fill")) == "#ff0000"]
     assert len(tip) == 1
-    box = tip[0].bounds()
+    box = tip[0].bbox
     assert box.x == pytest.approx(145, abs=0.5) and box.y + box.height == pytest.approx(90, abs=0.5)
 
 
@@ -170,7 +170,7 @@ def test_markers_from_parsed_svg_and_every_vertex():
         '<polyline points="10,20 50,20 90,20" fill="none" stroke="black" marker-start="url(#dot)" '
         'marker-mid="url(#dot)" marker-end="url(#dot)"/></svg>')
     back = svg.formats.reader("eps").read(svg.export.export(doc, "eps"))
-    centres = sorted(round(e.bounds().x + 2) for e in back if str(e.get("fill")) == "#0000ff")
+    centres = sorted(round(e.bbox.x + 2) for e in back if str(e.get("fill")) == "#0000ff")
     assert centres == [10, 50, 90]
 
 
@@ -209,7 +209,7 @@ def test_tikz_rotated_text_keeps_its_turn():
     doc = svg.Document(200, 100)
     doc.text("Turn", x=100, y=50, font_size=12).rotate(30, about=(100, 50))
     back = svg.formats.reader("tikz").read(svg.export.export(doc, "tikz").encode())
-    assert back[0].bounds().y < 50 < back[0].bounds().y + back[0].bounds().height + 10
+    assert back[0].bbox.y < 50 < back[0].bbox.y + back[0].bbox.height + 10
     assert back[0].matrix.b == pytest.approx(0.5, abs=1e-6)
 
 

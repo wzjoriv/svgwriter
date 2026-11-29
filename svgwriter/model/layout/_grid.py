@@ -62,7 +62,7 @@ class Grid(Frame):
     >>> import svgwriter as svg
     >>> keys = [svg.rect(0, 0, 10, 10) for _ in range(6)]
     >>> pad = svg.Grid(*keys, columns=3, gap=2)
-    >>> pad.bounds(), keys[4].bounds()
+    >>> pad.bbox, keys[4].bbox
     (BBox(x=0.0, y=0.0, width=34.0, height=22.0), BBox(x=12.0, y=12.0, width=10.0, height=10.0))
     """
 
@@ -92,7 +92,7 @@ class Grid(Frame):
         >>> import svgwriter as svg
         >>> grid = svg.Grid(*[svg.rect(0, 0, 10, 10) for _ in range(4)], columns=4)
         >>> grid.columns = 2
-        >>> grid.bounds().height
+        >>> grid.bbox.height
         20.0
         """
         return self._columns
@@ -111,7 +111,7 @@ class Grid(Frame):
         --------
         >>> import svgwriter as svg
         >>> grid = svg.Grid(svg.rect(0, 0, 10, 10), columns=1, rows=[30])
-        >>> grid.bounds().height
+        >>> grid.bbox.height
         30.0
         """
         return self._rows
@@ -130,7 +130,7 @@ class Grid(Frame):
         >>> import svgwriter as svg
         >>> grid = svg.Grid(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), columns=2)
         >>> grid.gap = (6, 0)
-        >>> grid.bounds().width
+        >>> grid.bbox.width
         26.0
         """
         return self._gap
@@ -149,7 +149,7 @@ class Grid(Frame):
         >>> import svgwriter as svg
         >>> grid = svg.Grid(svg.rect(0, 0, 10, 4), columns=1, rows=[10])
         >>> grid.align_items = "end"
-        >>> grid[0].bounds().y
+        >>> grid[0].bbox.y
         6.0
         """
         return self._align
@@ -166,7 +166,7 @@ class Grid(Frame):
         --------
         >>> import svgwriter as svg
         >>> grid = svg.Grid(svg.circle(0, 0, 2), columns=[10], justify="center")
-        >>> grid[0].bounds().x
+        >>> grid[0].bbox.x
         3.0
         """
         return self._justify
@@ -200,7 +200,7 @@ class Grid(Frame):
         >>> import svgwriter as svg
         >>> zero, dot = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
         >>> grid = svg.Grid(zero, dot, columns=3, gap=2)
-        >>> grid.span(zero, columns=2).bounds().width, dot.bounds().x
+        >>> grid.span(zero, columns=2).bbox.width, dot.bbox.x
         (22.0, 24.0)
         """
         if child.parent is not self:

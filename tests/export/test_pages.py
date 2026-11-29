@@ -47,7 +47,7 @@ def test_time_applies_to_every_page():
     ball = doc.circle(10, 10, 5, fill="red")
     ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
     back = svg.formats.reader("pdf").read(svg.export.export([doc, doc], "pdf", seconds=1.0), page=None)
-    assert all(page[0].bounds().x == pytest.approx(45, abs=1) for page in back)
+    assert all(page[0].bbox.x == pytest.approx(45, abs=1) for page in back)
 
 
 def test_registry_flags():
@@ -65,7 +65,7 @@ def test_pptx_one_slide_per_document_centred_on_the_largest_size():
     circle = next(iter(deck.slides[1].shapes))
     assert (circle.left, circle.top) == ((50 + 30) * 9525, (25 + 5) * 9525)
     back = svg.formats.reader("pptx").read(data, slide=None)
-    assert len(back) == 2 and back[1][0].bounds().x == pytest.approx(80, abs=0.5)
+    assert len(back) == 2 and back[1][0].bbox.x == pytest.approx(80, abs=0.5)
     assert svg.formats.reader("pptx").read(data).root.get("width") == 200.0
 
 

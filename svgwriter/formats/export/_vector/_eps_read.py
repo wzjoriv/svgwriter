@@ -73,7 +73,7 @@ def read_eps(data: bytes) -> Document:
     --------
     >>> from svgwriter.formats.export._vector._eps_read import read_eps
     >>> doc = read_eps(b"%!PS\\n%%BoundingBox: 0 0 12 6\\n1 0 0 setrgbcolor 0 0 6 3 rectfill")
-    >>> doc[0].get("fill"), doc[0].bounds()
+    >>> doc[0].get("fill"), doc[0].bbox
     ('#ff0000', BBox(x=0.0, y=4.0, width=8.0, height=4.0))
     """
     data = _postscript(data)

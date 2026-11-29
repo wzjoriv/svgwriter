@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import math
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...attributes.descriptors import LengthAttr
@@ -172,26 +171,13 @@ class Line(Shape, tag="line"):
         super().__init__(**kwargs)
         self._assign(x1=x1, y1=y1, x2=x2, y2=y2)
 
-    @property
-    def length(self) -> float:
-        """Distance between the end points in user units.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.Line(0, 0, 3, 4).length
-        5.0
-        """
-        return math.hypot(user_units(self.x2) - user_units(self.x1), user_units(self.y2) - user_units(self.y1))
-
-    @property
-    def bbox(self) -> BBox:
+    def local_bbox(self) -> BBox:
         """Geometric bounding box in user units.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Line(0, 0, 3, 4).bbox
+        >>> svg.Line(0, 0, 3, 4).local_bbox()
         BBox(x=0.0, y=0.0, width=3.0, height=4.0)
         """
         return BBox.from_points([(user_units(self.x1), user_units(self.y1)), (user_units(self.x2), user_units(self.y2))])

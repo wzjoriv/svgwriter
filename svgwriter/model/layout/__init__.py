@@ -15,7 +15,7 @@ Examples
 ...                   gap=10, padding=12, background="surface")
 >>> doc = svg.Document()
 >>> doc += card
->>> card.bounds().width > 0
+>>> card.bbox.width > 0
 True
 """
 

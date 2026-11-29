@@ -177,21 +177,21 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
 
 def _motion(animation: Element, target: Element, p: float, base_t: dict[int, Matrix]) -> None:
     from ...model.transform.matrix import IDENTITY, Matrix
-    from ...ops.measure import point_at_length, tangent_at_length, total_length
+    from ...ops.measure import at_length, length, tangent_at_length
 
     data = _motion_path(animation)
     if data is None:
         return
-    length = total_length(data)
+    total = length(data)
     points = animation.get("keyPoints")
     if points is not None:
         a, b, fraction = _segment(animation, [v.strip() for v in str(points).split(";") if v.strip()], p)
         p = float(blend(a, b, fraction))
-    point = point_at_length(data, p * length)
+    point = at_length(data, p * total)
     rotate = str(animation.get("rotate", "0"))
     angle = 0.0
     if rotate in ("auto", "auto-reverse"):
-        tangent = tangent_at_length(data, p * length)
+        tangent = tangent_at_length(data, p * total)
         angle = math.degrees(math.atan2(tangent.y, tangent.x)) + (180.0 if rotate == "auto-reverse" else 0.0)
     elif _numbers(rotate):
         angle = _numbers(rotate)[0]

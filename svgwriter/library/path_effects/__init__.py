@@ -1,5 +1,5 @@
 """
-Ready-made path effects: ``el.path_effect("roughen")``, ``"dashed"``, ``"stamp"`` and ``"taper"``; add your own with
+Ready-made path effects: ``el.path_effect("roughened")``, ``"dashed"``, ``"stamp"`` and ``"tapered"``; add your own with
 ``@svg.preset.path_effect``.
 
 Each turns an outline into new path data, so every format draws the result as it looks here.
@@ -13,11 +13,11 @@ from ..._internal._presets import PATH_EFFECTS
 from ...model.pathdata.data import PathData
 from ...ops import path_effects as _ops
 
-__all__ = ["dashed", "roughen", "stamp", "taper"]
+__all__ = ["dashed", "roughened", "stamp", "tapered"]
 
 
 @PATH_EFFECTS
-def roughen(data: PathData, *, segment: float = 4.0, deviation: float = 1.5, seed: int = 0) -> PathData:
+def roughened(data: PathData, *, segment: float = 4.0, deviation: float = 1.5, seed: int = 0) -> PathData:
     """A hand-drawn wobble: the outline broken into *segment*-long pieces whose ends move up to *deviation*.
 
     Parameters
@@ -39,10 +39,10 @@ def roughen(data: PathData, *, segment: float = 4.0, deviation: float = 1.5, see
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.rect(0, 0, 40, 20, fill="gold").path_effect("roughen", seed=2).tag
+    >>> svg.rect(0, 0, 40, 20, fill="gold").path_effect("roughened", seed=2).tag
     'path'
     """
-    return _ops.roughen(data, segment, deviation, seed)
+    return _ops.roughened(data, segment, deviation, seed)
 
 
 @PATH_EFFECTS
@@ -105,7 +105,7 @@ def stamp(data: PathData, *, shape: Any, spacing: float = 10.0, offset: float = 
 
 
 @PATH_EFFECTS(fills=True)
-def taper(data: PathData, *, widths: _ops.Widths = (1.0, 6.0, 1.0), samples: int = 64) -> PathData:
+def tapered(data: PathData, *, widths: _ops.Widths = (1.0, 6.0, 1.0), samples: int = 64) -> PathData:
     """A stroke whose width changes along the line, as an outline to fill (brush strokes, thinning arrows).
 
     Parameters
@@ -126,8 +126,8 @@ def taper(data: PathData, *, widths: _ops.Widths = (1.0, 6.0, 1.0), samples: int
     Examples
     --------
     >>> import svgwriter as svg
-    >>> brush = svg.path("M0 20 C40 0 80 40 120 20", stroke="navy").path_effect("taper", widths=(0, 8, 0))
+    >>> brush = svg.path("M0 20 C40 0 80 40 120 20", stroke="navy").path_effect("tapered", widths=(0, 8, 0))
     >>> str(brush.get("fill")), str(brush.get("stroke"))
     ('navy', 'none')
     """
-    return _ops.taper(data, widths, samples=samples)
+    return _ops.tapered(data, widths, samples=samples)

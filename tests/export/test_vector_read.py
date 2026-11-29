@@ -30,7 +30,7 @@ def paints(doc: svg.Document) -> list[tuple[str, str]]:
 def assert_same_geometry(original: svg.Document, back: svg.Document) -> None:
     assert len(back) == len(original)
     for a, b in zip(original, back, strict=True):
-        (ax, ay, aw, ah), (bx, by, bw, bh) = a.bounds(), b.bounds()
+        (ax, ay, aw, ah), (bx, by, bw, bh) = a.bbox, b.bbox
         assert (bx, by, bw, bh) == pytest.approx((ax, ay, aw, ah), abs=TOLERANCE)
 
 
@@ -110,17 +110,17 @@ class TestPdf:
         assert form.get("clip-path") is not None
         assert line.get("stroke") == "#ff0000" and line.get("stroke-width") == pytest.approx(4 * PT)
         assert line.get("stroke-dasharray") == "2.66667 1.33333"
-        assert line.bounds().y == pytest.approx(10 * PT)
+        assert line.bbox.y == pytest.approx(10 * PT)
         assert square.get("fill") == "#00ff00" and square.get("opacity") == 0.5
-        assert square.bounds() == pytest.approx(tuple(v * PT for v in (10, 30, 20, 10)))
+        assert square.bbox == pytest.approx(tuple(v * PT for v in (10, 30, 20, 10)))
         assert curve.get("fill") == "#00ffff" and curve.get("fill-rule") == "evenodd"
-        assert form.get("fill") == "#0000ff" and form.bounds() == pytest.approx(tuple(v * PT for v in (50, 40, 10, 10)))
+        assert form.get("fill") == "#0000ff" and form.bbox == pytest.approx(tuple(v * PT for v in (50, 40, 10, 10)))
 
     def test_page_option(self, tmp_path) -> None:
         path = tmp_path / "two.pdf"
         path.write_bytes(pdf_file([PAGE_ONE, b"0 g 0 0 5 5 re f"], [FORM]))
         second = svg.export.load(path, page=1)
-        assert len(second) == 1 and second[0].bounds() == pytest.approx(tuple(v * PT for v in (0, 45, 5, 5)))
+        assert len(second) == 1 and second[0].bbox == pytest.approx(tuple(v * PT for v in (0, 45, 5, 5)))
         with pytest.raises(ValueError, match="page 2 out of range"):
             svg.export.load(path, page=2)
 
@@ -128,7 +128,7 @@ class TestPdf:
         data = (b"%PDF-1.1\n1 0 obj << /Type /Page /MediaBox [0 0 20 20] /Contents 2 0 R >> endobj\n"
                 b"2 0 obj << /Length 999 >> stream\n0.5 G 2 2 m 18 18 l S\nendstream endobj\n")
         line, = formats.reader("pdf").read(data)
-        assert line.get("stroke") == "#808080" and line.bounds() == pytest.approx(tuple(v * PT for v in (2, 2, 16, 16)))
+        assert line.get("stroke") == "#808080" and line.bbox == pytest.approx(tuple(v * PT for v in (2, 2, 16, 16)))
 
     def test_bad_input(self) -> None:
         reader = formats.reader("pdf").read
@@ -158,16 +158,16 @@ class TestEps:
     def test_procedures_and_operators(self) -> None:
         doc = formats.reader("eps").read(EPS_PROCEDURES)
         box, circle, dashed, rotated = doc
-        assert box.get("fill") == "#808080" and box.bounds() == pytest.approx(tuple(v * PT for v in (10, 70, 20, 20)))
-        assert circle.get("stroke") == "#0000ff" and circle.bounds() == pytest.approx(tuple(v * PT for v in (40, 40, 20, 20)), abs=TOLERANCE)
+        assert box.get("fill") == "#808080" and box.bbox == pytest.approx(tuple(v * PT for v in (10, 70, 20, 20)))
+        assert circle.get("stroke") == "#0000ff" and circle.bbox == pytest.approx(tuple(v * PT for v in (40, 40, 20, 20)), abs=TOLERANCE)
         assert dashed.get("stroke") == "#ff00ff" and dashed.get("stroke-dasharray") == "4 1.33333"
         assert dashed.get("stroke-linecap") == "round" and dashed.get("stroke-width") == pytest.approx(2 * PT)
-        assert rotated.bounds() == pytest.approx(tuple(v * PT for v in (80, 80, 10, 10)))
+        assert rotated.bbox == pytest.approx(tuple(v * PT for v in (80, 80, 10, 10)))
 
     def test_arcn_and_relative_curve(self) -> None:
         doc = formats.reader("eps").read(b"%!PS\n0 0 moveto 10 0 rlineto 10 0 10 180 0 arcn 0 10 0 10 10 10 rcurveto stroke")
         path, = doc
-        assert (path.bounds().width, path.bounds().height) == pytest.approx((30 * PT, 10 * PT), abs=TOLERANCE)
+        assert (path.bbox.width, path.bbox.height) == pytest.approx((30 * PT, 10 * PT), abs=TOLERANCE)
 
     def test_dictionary_scope_and_saved_path(self) -> None:
         program = b"""%!PS
@@ -177,7 +177,7 @@ class TestEps:
         1 0 0 setrgbcolor gsave fill grestore 0 setgray stroke"""
         path, = formats.reader("eps").read(program)
         assert (path.get("fill"), path.get("stroke")) == ("#ff0000", "#000000")
-        assert path.bounds().width == pytest.approx(5 * PT)
+        assert path.bbox.width == pytest.approx(5 * PT)
 
     def test_bad_input(self) -> None:
         with pytest.raises(ValueError, match="not PostScript"):
@@ -192,7 +192,7 @@ class TestEps:
         original.matrix = svg.Matrix.rotate(angle, 38, 22)
         back = formats.reader("eps").read(svg.export.export(doc, "eps"))
         image = next(e for e in back.root.iter() if e.tag == "image")
-        assert image.bounds() == pytest.approx(original.bounds(), abs=0.5)
+        assert image.bbox == pytest.approx(original.bbox, abs=0.5)
         assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
         assert image.rgba()[3, 5].tolist() == pytest.approx([0, 0, 1, 1], abs=0.02)
 
@@ -248,17 +248,17 @@ class TestTikz:
         triangle, circle, square, label, curve, dot = formats.reader("tikz").read(TIKZ.encode())
         assert label.text_content == "label"
         assert triangle.get("stroke") == "#ff0000" and triangle.get("stroke-width") == pytest.approx(0.8 * TEX_PT) and triangle.get("fill") == "none"
-        assert triangle.bounds() == pytest.approx((0, -cm, 2 * cm, cm))
+        assert triangle.bbox == pytest.approx((0, -cm, 2 * cm, cm))
         assert (circle.get("fill"), circle.get("stroke"), circle.get("opacity")) == ("#ff8000", "#336699", 0.5)
-        assert circle.bounds() == pytest.approx((2.5 * cm, -0.5 * cm, cm, cm), abs=TOLERANCE)
-        assert square.get("fill") == "#008000" and square.bounds() == pytest.approx((0, -3 * cm, cm, cm))
-        assert curve.get("stroke-dasharray") == "3.98506 3.98506" and curve.bounds().width == pytest.approx(30 * TEX_PT)
-        assert dot.bounds().width == pytest.approx(6 * TEX_PT, abs=TOLERANCE) and dot.get("fill") == "#336699"
+        assert circle.bbox == pytest.approx((2.5 * cm, -0.5 * cm, cm, cm), abs=TOLERANCE)
+        assert square.get("fill") == "#008000" and square.bbox == pytest.approx((0, -3 * cm, cm, cm))
+        assert curve.get("stroke-dasharray") == "3.98506 3.98506" and curve.bbox.width == pytest.approx(30 * TEX_PT)
+        assert dot.bbox.width == pytest.approx(6 * TEX_PT, abs=TOLERANCE) and dot.get("fill") == "#336699"
 
     def test_bounding_box_sets_the_page(self) -> None:
         doc = formats.reader("tikz").read(rb"\begin{tikzpicture}[x=0.75bp,y=-0.75bp]\useasboundingbox (0,0) rectangle (40,20);"
                                              rb"\fill (5,5) rectangle (10,10);\end{tikzpicture}")
-        assert doc.root.view_box == (0, 0, 40, 20) and doc[0].bounds() == pytest.approx((5, 5, 5, 5))
+        assert doc.root.view_box == (0, 0, 40, 20) and doc[0].bbox == pytest.approx((5, 5, 5, 5))
 
     def test_bad_input(self) -> None:
         with pytest.raises(ValueError, match="not TikZ"):
@@ -274,7 +274,7 @@ class TestPdfContent:
         tags = [e.tag for e in back.root.iter()]
         assert "image" in tags and "clipPath" in tags
         image = next(e for e in back.root.iter() if e.tag == "image")
-        assert image.bounds() == pytest.approx((10, 10, 30, 20), abs=0.5)
+        assert image.bbox == pytest.approx((10, 10, 30, 20), abs=0.5)
         assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
 
     def test_text_position_and_font(self) -> None:
@@ -291,7 +291,7 @@ def test_tikz_nodes_become_text():
     doc = read_tikz(r"\begin{tikzpicture}\draw (0,0) rectangle (2,1);"
                     r"\node[blue] (a) at (1,0.5) {\textbf{Hello} \\ world};\end{tikzpicture}")
     text = next(e for e in doc if e.tag == "text")
-    box = next(e for e in doc if e.tag == "path").bounds()
+    box = next(e for e in doc if e.tag == "path").bbox
     assert text.text_content == "Hello world" and text.get("fill") == "#0000ff"
     assert text.get("x") == pytest.approx(box.x + box.width / 2)
 
@@ -322,7 +322,7 @@ def test_tikz_nodes_inside_paths():
 
 def test_tikz_coordinate_names_in_paths():
     doc = tikz_doc(r"\path (3,4) coordinate (p); \coordinate (q) at (6,0); \draw (0,0) -- (p) -- (q);")
-    box = kinds(doc, "path")[0].bounds()
+    box = kinds(doc, "path")[0].bbox
     assert (box.width, box.height) == (pytest.approx(6.0), pytest.approx(4.0))
 
 
@@ -334,11 +334,11 @@ def test_tikz_node_shapes_and_anchors():
                    r"\node[draw, inner sep=2pt] (b) at (50,0) {Hi};"
                    r"\draw (b.north) -- (50,30);")
     circle, line, box, up = kinds(doc, "path")
-    assert circle.get("fill") == "#ffff00" and circle.bounds().width == pytest.approx(20.0 * TEX_PT)
-    assert line.bounds().x == pytest.approx(10.0 + 10.0 * TEX_PT)
+    assert circle.get("fill") == "#ffff00" and circle.bbox.width == pytest.approx(20.0 * TEX_PT)
+    assert line.bbox.x == pytest.approx(10.0 + 10.0 * TEX_PT)
     width = text_width("Hi", size=10.0 * TEX_PT) + 4.0 * TEX_PT
-    assert box.bounds().width == pytest.approx(width)
-    assert up.bounds().y == pytest.approx(-30.0) and up.bounds().height == pytest.approx(30.0 - box.bounds().height / 2)
+    assert box.bbox.width == pytest.approx(width)
+    assert up.bbox.y == pytest.approx(-30.0) and up.bbox.height == pytest.approx(30.0 - box.bbox.height / 2)
 
 
 def test_tikz_styles_expand_in_options():
@@ -358,7 +358,7 @@ def test_tikz_scopes_nest():
                    r"\begin{scope}[xshift=5pt, thick, scale=2]\draw (0,0) -- (1,0);\end{scope}"
                    r"\draw (0,0) -- (1,0);\end{scope}"
                    r"\begin{scope}[rotate=90]\draw (0,0) -- (3,0);\end{scope}\draw (0,0) -- (1,0);")
-    inner, outer, rotated, plain = (p.bounds() for p in kinds(doc, "path"))
+    inner, outer, rotated, plain = (p.bbox for p in kinds(doc, "path"))
     assert (inner.x, inner.width) == (pytest.approx(10.0 + 5.0 * TEX_PT), pytest.approx(2.0))
     assert (outer.x, outer.width) == (pytest.approx(10.0), pytest.approx(1.0))
     assert (rotated.width, rotated.height) == (pytest.approx(0.0), pytest.approx(3.0)) and rotated.y < 0
@@ -375,7 +375,7 @@ def test_tikz_foreach_unrolls():
                    r"\foreach \x in {1,3,...,7} \foreach \y in {0,1} \fill (\x,\y) circle (0.5);")
     paths = kinds(doc, "path")
     assert len(paths) == 3 + 5 + 8
-    assert [p.bounds().x for p in paths[:3]] == pytest.approx([1.0, 2.0, 3.0])
+    assert [p.bbox.x for p in paths[:3]] == pytest.approx([1.0, 2.0, 3.0])
     assert [t.text_content for t in kinds(doc, "text")] == ["a", "b"]
 
 

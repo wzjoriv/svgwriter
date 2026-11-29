@@ -89,7 +89,7 @@ field = svg.batch.instances(svg.polygon([(-3, -1.5), (3, 0), (-3, 1.5)]), 200 + 
                             angle=np.degrees(angle) + 90, fill=svg.batch.colormap("plasma", angle))
 field.scale(np.linspace(0.5, 2, n)).translate(0, -10)
 field.set(opacity=np.linspace(1, 0.3, n))
-print(field.bounds())
+print(field.bbox)
 ```
 
 The batch's own `<g>` transform is `batch.matrix`, and roles style the whole batch: `batch.as_role("dot")`.

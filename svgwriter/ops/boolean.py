@@ -14,7 +14,7 @@ from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
 from ._skia import Geometry, from_skia, geometry_data, to_skia
 
-__all__ = ["BooleanOp", "combine", "difference", "intersection", "simplify", "union", "xor"]
+__all__ = ["BooleanOp", "combine", "difference", "intersection", "simplified", "union", "xor"]
 
 
 def _checked(result: PathData, operands: list[PathData], name: str) -> PathData:
@@ -120,13 +120,13 @@ def union(first: Geometry, *others: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bounds, union
+    >>> from svgwriter.ops import bbox_exact, union
     >>> merged = union(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> (bounds(merged).width, bounds(merged).height)
+    >>> (bbox_exact(merged).width, bbox_exact(merged).height)
     (15.0, 10.0)
     """
     if not others:
-        return simplify(first)
+        return simplified(first)
     builder = skia.OpBuilder()
     operands = []
     for item in (first, *others):
@@ -159,9 +159,9 @@ def intersection(first: Geometry, second: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bounds, intersection
+    >>> from svgwriter.ops import bbox_exact, intersection
     >>> overlap = intersection(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> bounds(overlap).width
+    >>> bbox_exact(overlap).width
     5.0
     """
     return combine(first, second, BooleanOp.INTERSECTION)
@@ -187,9 +187,9 @@ def difference(first: Geometry, second: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bounds, difference
+    >>> from svgwriter.ops import bbox_exact, difference
     >>> rest = difference(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> bounds(rest).width
+    >>> bbox_exact(rest).width
     5.0
     """
     return combine(first, second, BooleanOp.DIFFERENCE)
@@ -223,7 +223,7 @@ def xor(first: Geometry, second: Geometry) -> PathData:
     return combine(first, second, BooleanOp.XOR)
 
 
-def simplify(item: Geometry) -> PathData:
+def simplified(item: Geometry) -> PathData:
     """Equivalent outline with no self-intersections or overlaps.
 
     Parameters
@@ -247,8 +247,8 @@ def simplify(item: Geometry) -> PathData:
 
     Examples
     --------
-    >>> from svgwriter.ops import simplify
-    >>> str(simplify("M0 0H10V10H0Z"))
+    >>> from svgwriter.ops import simplified
+    >>> str(simplified("M0 0H10V10H0Z"))
     'M0 0 L10 0 L10 10 L0 10 Z'
     """
     data, evenodd = geometry_data(item)

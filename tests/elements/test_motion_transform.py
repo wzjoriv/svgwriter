@@ -5,7 +5,7 @@ import svgwriter as svg
 
 
 def _bounds(doc, seconds=5.0):
-    box = doc.at(seconds).root.get_element_by_id("a").bounds()
+    box = doc.at(seconds).root.get_element_by_id("a").bbox
     return tuple(round(v, 3) for v in box)
 
 
@@ -29,14 +29,14 @@ BASES = [lambda e: e, lambda e: e.rotate(20).translate(5, 7), lambda e: e.scale(
     (lambda m: m.spin(turns=0.25), lambda e: e.rotate(90)),
 ])
 def test_end_state_matches_the_static_transform(base, preset, static):
-    expected = static(base(svg.rect(40, 50, 40, 20))).bounds()
+    expected = static(base(svg.rect(40, 50, 40, 20))).bbox
     assert _bounds(_animated(preset, base)) == tuple(round(v, 3) for v in expected)
 
 
 def test_skew_and_uneven_scale_match_the_static_ones_and_skew_needs_an_angle():
     for preset, static in [(lambda m: m.skew(20, 10), lambda e: e.skew(20, 10)),
                            (lambda m: m.scale((1.5, 0.5), about=(10, 10)), lambda e: e.scale(1.5, 0.5, about=(10, 10)))]:
-        expected = static(svg.rect(40, 50, 40, 20)).bounds()
+        expected = static(svg.rect(40, 50, 40, 20)).bbox
         assert _bounds(_animated(preset)) == tuple(round(v, 3) for v in expected)
     with pytest.raises(ValueError, match="skew needs an angle"):
         svg.rect(0, 0, 1, 1).animate.skew()

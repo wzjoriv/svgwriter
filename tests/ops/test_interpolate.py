@@ -48,9 +48,9 @@ def test_polygons_with_equal_point_counts_blend_points():
 def test_morph_endpoints_match_the_shapes(t):
     a, b = star(50, 50, 40), svg.circle(50, 50, 30)
     morph = svg.interpolate(a, b, t)
-    expected = (a if t == 0 else b).bounds()
+    expected = (a if t == 0 else b).bbox
     assert morph.tag == "path"
-    assert morph.bounds() == pytest.approx(expected, abs=0.05)
+    assert morph.bbox == pytest.approx(expected, abs=0.05)
 
 
 def test_morph_handles_different_subpath_counts():
@@ -106,4 +106,4 @@ def test_morph_pairs_outlines_with_outlines_and_holes_with_holes():
 def test_morph_is_deterministic_and_symmetric_at_the_ends():
     a, b = svg.text_to_path("A", size=100), RING
     assert str(svg.interpolate(a, b, 0.3).d) == str(svg.interpolate(a.clone(), b.clone(), 0.3).d)
-    assert svg.interpolate(a, b, 0).bounds() == pytest.approx(a.bounds(), abs=0.05)
+    assert svg.interpolate(a, b, 0).bbox == pytest.approx(a.bbox, abs=0.05)

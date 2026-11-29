@@ -113,7 +113,7 @@ class UseGeometry:
         from .._behavior import Transformable
 
         target = self.referenced()
-        inner = target.bounds() if isinstance(target, Transformable) else None
+        inner = target.bbox if isinstance(target, Transformable) else None
         if inner is None:
             return None
         return BBox(inner.x + user_units(self.get("x")), inner.y + user_units(self.get("y")), inner.width, inner.height)

@@ -1,5 +1,5 @@
 """
-Placement for transformable elements: anchors, ``place``, ``align`` and ``bounds``.
+Placement for transformable elements: anchors, ``place``, ``align`` and ``bbox``.
 """
 
 from __future__ import annotations
@@ -133,7 +133,7 @@ class Placement:
         x, y : float
             Target position in parent coordinates.
         at : str, optional
-            A named point of :meth:`bounds` (``"top_left"``, ``"center"``,
+            A named point of :attr:`bbox` (``"top_left"``, ``"center"``,
             ``"bottom"``, ...; see :meth:`BBox.point`). Defaults to None, which
             uses the anchor.
 
@@ -158,7 +158,7 @@ class Placement:
         >>> import svgwriter as svg
         >>> svg.circle(0, 0, 1).place(10, 20).position
         Point(x=10.0, y=20.0)
-        >>> svg.rect(0, 0, 4, 2).place(10, 10, at="bottom_right").bounds()
+        >>> svg.rect(0, 0, 4, 2).place(10, 10, at="bottom_right").bbox
         BBox(x=6.0, y=8.0, width=4.0, height=2.0)
         """
         if at is None:
@@ -175,7 +175,7 @@ class Placement:
         Parameters
         ----------
         target : Element, BBox or (float, float)
-            What to align with; an element's :meth:`bounds` are used.
+            What to align with; an element's :attr:`bbox` are used.
         at : str, optional
             Named point of this element's bounds. Defaults to ``"center"``.
         to : str, optional
@@ -205,7 +205,7 @@ class Placement:
         >>> import svgwriter as svg
         >>> base = svg.rect(0, 0, 40, 10)
         >>> label = svg.rect(0, 0, 10, 4).align(base, "top", to="bottom", offset=(0, 2))
-        >>> label.bounds()
+        >>> label.bbox
         BBox(x=15.0, y=12.0, width=10.0, height=4.0)
         """
         goal = _target_point(target, to or at)
@@ -224,46 +224,47 @@ class Placement:
         self.translate(shift, 0.0) if side in ("left", "right") else self.translate(0.0, shift)  # type: ignore[attr-defined]
 
     left = property(lambda self: self._edge("left"), lambda self, v: self._move_edge("left", v),
-                    doc="Smallest x of :meth:`bounds`; assign to move the element so its left edge is there.")
+                    doc="Smallest x of :attr:`bbox`; assign to move the element so its left edge is there.")
     right = property(lambda self: self._edge("right"), lambda self, v: self._move_edge("right", v),
-                     doc="Largest x of :meth:`bounds`; assign to move the right edge there.")
+                     doc="Largest x of :attr:`bbox`; assign to move the right edge there.")
     top = property(lambda self: self._edge("top"), lambda self, v: self._move_edge("top", v),
-                   doc="Smallest y of :meth:`bounds`; assign to move the top edge there.")
+                   doc="Smallest y of :attr:`bbox`; assign to move the top edge there.")
     bottom = property(lambda self: self._edge("bottom"), lambda self, v: self._move_edge("bottom", v),
-                      doc="Largest y of :meth:`bounds`; assign to move the bottom edge there.")
+                      doc="Largest y of :attr:`bbox`; assign to move the bottom edge there.")
     center = property(lambda self: self._named_point("center"), lambda self, v: self._move_point("center", v),
-                      doc="Centre of :meth:`bounds`; assign a point (``a.center = b.center``) to move it there.")
+                      doc="Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there.")
     top_left = property(lambda self: self._named_point("top_left"), lambda self, v: self._move_point("top_left", v),
-                        doc="Top-left corner of :meth:`bounds`; assign to move it there.")
+                        doc="Top-left corner of :attr:`bbox`; assign to move it there.")
     top_center = property(lambda self: self._named_point("top_center"),
                           lambda self, v: self._move_point("top_center", v),
-                          doc="Middle of the top edge of :meth:`bounds`; assign to move it there.")
+                          doc="Middle of the top edge of :attr:`bbox`; assign to move it there.")
     top_right = property(lambda self: self._named_point("top_right"),
                          lambda self, v: self._move_point("top_right", v),
-                         doc="Top-right corner of :meth:`bounds`; assign to move it there.")
+                         doc="Top-right corner of :attr:`bbox`; assign to move it there.")
     center_left = property(lambda self: self._named_point("center_left"),
                            lambda self, v: self._move_point("center_left", v),
-                           doc="Middle of the left edge of :meth:`bounds`; assign to move it there.")
+                           doc="Middle of the left edge of :attr:`bbox`; assign to move it there.")
     center_right = property(lambda self: self._named_point("center_right"),
                             lambda self, v: self._move_point("center_right", v),
-                            doc="Middle of the right edge of :meth:`bounds`; assign to move it there.")
+                            doc="Middle of the right edge of :attr:`bbox`; assign to move it there.")
     bottom_left = property(lambda self: self._named_point("bottom_left"),
                            lambda self, v: self._move_point("bottom_left", v),
-                           doc="Bottom-left corner of :meth:`bounds`; assign to move it there.")
+                           doc="Bottom-left corner of :attr:`bbox`; assign to move it there.")
     bottom_center = property(lambda self: self._named_point("bottom_center"),
                              lambda self, v: self._move_point("bottom_center", v),
-                             doc="Middle of the bottom edge of :meth:`bounds`; assign to move it there.")
+                             doc="Middle of the bottom edge of :attr:`bbox`; assign to move it there.")
     bottom_right = property(lambda self: self._named_point("bottom_right"),
                             lambda self, v: self._move_point("bottom_right", v),
-                            doc="Bottom-right corner of :meth:`bounds`; assign to move it there.")
+                            doc="Bottom-right corner of :attr:`bbox`; assign to move it there.")
 
     def _named_point(self, name: str) -> Point:
-        box = self.bounds()
+        box = self.bbox
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
         return box.point(name)
 
-    def bounds(self) -> BBox | None:
+    @property
+    def bbox(self) -> BBox | None:
         """Bounding box in parent coordinates (after :attr:`t`).
 
         Returns
@@ -274,7 +275,7 @@ class Placement:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 2, 2).translate(5, 5).bounds()
+        >>> svg.rect(0, 0, 2, 2).translate(5, 5).bbox
         BBox(x=5.0, y=5.0, width=2.0, height=2.0)
         """
         settle_parent(self)  # type: ignore[arg-type]

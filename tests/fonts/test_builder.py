@@ -58,7 +58,7 @@ def test_rendered_outline_matches_source_bounds(file_format: str) -> None:
     fb.glyph("B", source, left=50)
     typeface = svg.Typeface.from_files(fb.to_bytes(file_format))
     box = svg.text("B", x=0, y=0, font_family=typeface, font_size=1000).to_path().bbox
-    expected = svg.ops.bounds(source)
+    expected = svg.ops.bbox_exact(source)
     assert box.width == pytest.approx(expected.width, abs=2)
     assert box.height == pytest.approx(expected.height, abs=2)
     assert box.x == pytest.approx(50, abs=2)

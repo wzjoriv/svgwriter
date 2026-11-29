@@ -55,7 +55,7 @@ class ItemMeasures:
         if self._kind.boxes is not None:
             return self._kind.boxes(self._geometry())
         shape = self.shape
-        box = shape.bounds() if self._kind is INSTANCES and shape is not None else None  # type: ignore[attr-defined]
+        box = shape.bbox if self._kind is INSTANCES and shape is not None else None  # type: ignore[attr-defined]
         if box is None:
             return None
         return np.broadcast_to(np.array([box.x, box.y, box.x + box.width, box.y + box.height]), (self._count, 4))

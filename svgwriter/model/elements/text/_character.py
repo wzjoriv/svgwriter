@@ -64,7 +64,8 @@ class _Characters(RangeEffects):
     def _boxes(self) -> list[GlyphBox]:
         return self.text.layout()[self.start:self.stop]
 
-    def bounds(self) -> BBox | None:
+    @property
+    def bbox(self) -> BBox | None:
         """Tight box of these characters in the text's parent coordinates.
 
         Returns
@@ -75,7 +76,7 @@ class _Characters(RangeEffects):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.text("Hi", x=0, y=20)[0].bounds() is not None
+        >>> svg.text("Hi", x=0, y=20)[0].bbox is not None
         True
         """
         from ...pathdata.data import PathData

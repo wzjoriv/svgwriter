@@ -90,7 +90,7 @@ def read_tikz(text: str) -> Document:
     --------
     >>> from svgwriter.formats.export._vector._tikz_read import read_tikz
     >>> doc = read_tikz(r"\\begin{tikzpicture}\\fill[blue] (0,0) rectangle (1,1);\\end{tikzpicture}")
-    >>> doc[0].get("fill"), round(doc[0].bounds().width, 2)
+    >>> doc[0].get("fill"), round(doc[0].bbox.width, 2)
     ('#0000ff', 37.8)
     """
     text = _unroll(COMMENT_RE.sub("", text))

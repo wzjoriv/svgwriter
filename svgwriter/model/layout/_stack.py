@@ -84,7 +84,7 @@ class Spacer(Group):
     >>> import svgwriter as svg
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
     >>> _ = svg.HStack(a, svg.Spacer(), b, width=100)
-    >>> b.bounds().x
+    >>> b.bbox.x
     90.0
     """
 
@@ -154,7 +154,7 @@ class Stack(Frame):
     --------
     >>> import svgwriter as svg
     >>> row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 4), gap=5, align="center")
-    >>> row[1].bounds()
+    >>> row[1].bbox
     BBox(x=15.0, y=3.0, width=10.0, height=4.0)
     """
 
@@ -183,7 +183,7 @@ class Stack(Frame):
         >>> import svgwriter as svg
         >>> column = svg.VStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4))
         >>> column.gap = 6
-        >>> column.bounds().height
+        >>> column.bbox.height
         14.0
         """
         return self._gap
@@ -202,7 +202,7 @@ class Stack(Frame):
         >>> import svgwriter as svg
         >>> column = svg.VStack(svg.rect(0, 0, 20, 4), svg.rect(0, 0, 10, 4))
         >>> column.align_items = "end"
-        >>> column[1].bounds().x
+        >>> column[1].bbox.x
         10.0
         """
         return self._align
@@ -220,7 +220,7 @@ class Stack(Frame):
         >>> import svgwriter as svg
         >>> row = svg.HStack(svg.rect(0, 0, 10, 4), width=30)
         >>> row.justify_content = "center"
-        >>> row[0].bounds().x
+        >>> row[0].bbox.x
         10.0
         """
         return self._justify
@@ -277,7 +277,7 @@ class HStack(Stack):
     --------
     >>> import svgwriter as svg
     >>> row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=4, padding=2)
-    >>> row.bounds(), row[1].bounds().x
+    >>> row.bbox, row[1].bbox.x
     (BBox(x=0.0, y=0.0, width=28.0, height=14.0), 16.0)
     """
 
@@ -292,7 +292,7 @@ class VStack(Stack):
     >>> import svgwriter as svg
     >>> card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),
     ...                   gap=6, padding=10, align="stretch", background="surface")
-    >>> card.bounds().width, card[2].bounds().width
+    >>> card.bbox.width, card[2].bbox.width
     (100.0, 80.0)
     """
 

@@ -14,7 +14,7 @@ from ..model.pathdata.data import PathData
 from ._constants import STAMP_STYLES, TAPER_SAMPLES
 from ._skia import Geometry, from_skia, geometry_data, to_skia
 
-__all__ = ["StampOrient", "Widths", "dashed", "roughen", "stamp", "taper"]
+__all__ = ["StampOrient", "Widths", "dashed", "roughened", "stamp", "tapered"]
 
 Widths = float | Sequence[float] | Callable[[float], float]
 """A stroke width along a path: one number, values spread evenly from start to end, or a function of 0..1."""
@@ -32,7 +32,7 @@ def _apply(item: Geometry, effect: Any) -> PathData:
     return from_skia(result)
 
 
-def roughen(item: Geometry, segment: float, deviation: float, seed: int = 0) -> PathData:
+def roughened(item: Geometry, segment: float, deviation: float, seed: int = 0) -> PathData:
     """The outline of *item* broken into *segment*-long pieces, each end moved up to *deviation* at random.
 
     Parameters
@@ -59,8 +59,8 @@ def roughen(item: Geometry, segment: float, deviation: float, seed: int = 0) -> 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.path_effects import roughen
-    >>> data = roughen(svg.rect(0, 0, 40, 20), 4, 1, seed=3)
+    >>> from svgwriter.ops.path_effects import roughened
+    >>> data = roughened(svg.rect(0, 0, 40, 20), 4, 1, seed=3)
     >>> len(data) > 10
     True
     """
@@ -163,7 +163,7 @@ def _width_at(widths: Widths, t: float) -> float:
     return values[index] + (values[index + 1] - values[index]) * (position - index)
 
 
-def taper(item: Geometry, widths: Widths, *, samples: int = TAPER_SAMPLES) -> PathData:
+def tapered(item: Geometry, widths: Widths, *, samples: int = TAPER_SAMPLES) -> PathData:
     """The outline of a stroke along *item* whose width changes from start to end, as a shape to fill.
 
     Parameters
@@ -189,8 +189,8 @@ def taper(item: Geometry, widths: Widths, *, samples: int = TAPER_SAMPLES) -> Pa
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.path_effects import taper
-    >>> brush = taper(svg.line(0, 0, 100, 0), (0, 10, 0))
+    >>> from svgwriter.ops.path_effects import tapered
+    >>> brush = tapered(svg.line(0, 0, 100, 0), (0, 10, 0))
     >>> box = brush.bbox
     >>> round(box.width), round(box.height)
     (100, 10)

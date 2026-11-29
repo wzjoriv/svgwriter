@@ -405,8 +405,8 @@ class TestErrorMessages:
             svg.group(svg.rect(0, 0, 1, 1))["x"]
 
     def test_suggestions_include_methods(self) -> None:
-        with pytest.raises(AttributeError, match="point_at_length"):
-            svg.path().move_to(0, 0).point_at  # noqa: B018
+        with pytest.raises(AttributeError, match="at_length"):
+            svg.path().move_to(0, 0).at_lenght  # noqa: B018
 
     def test_plus_with_string_is_unsupported(self) -> None:
         with pytest.raises(TypeError, match="unsupported operand"):

@@ -64,7 +64,7 @@ def test_extensions_route_to_the_importers():
 @pytest.mark.skipif(shutil.which("latex") is None or shutil.which("dvisvgm") is None, reason="no TeX installed")
 def test_latex_formula_becomes_outlines():
     formula = svg.latex(r"\frac{a}{b}", display=True)
-    box = formula.bounds()
+    box = formula.bbox
     assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
 
 
@@ -73,7 +73,7 @@ def test_latex_falls_back_to_mathtext_without_tex(monkeypatch):
     monkeypatch.setenv("PATH", "")
     monkeypatch.delenv("SVGWRITER_LATEX", raising=False)
     formula = svg.latex(r"\frac{a}{b}")
-    assert formula.tag == "g" and formula.bounds() is not None
+    assert formula.tag == "g" and formula.bbox is not None
 
 
 def test_latex_reports_missing_tools_without_any_fallback(monkeypatch):
@@ -102,7 +102,7 @@ def test_plantuml_and_d2_use_their_tools(monkeypatch, tmp_path):
 def test_python_math_engines(engine):
     pytest.importorskip("ziamath" if engine == "ziamath" else "matplotlib")
     formula = svg.latex(r"\frac{a}{b}", display=True, engine=engine)
-    box = formula.bounds()
+    box = formula.bbox
     assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
 
 
@@ -115,7 +115,7 @@ def test_svg2_href_and_symbols_resolve():
     markup = ('<svg xmlns="http://www.w3.org/2000/svg"><symbol id="s" viewBox="0 0 10 10">'
               '<rect width="10" height="10"/></symbol><use href="#s" x="5" width="20" height="20"/></svg>')
     use = next(svg.parse(markup).iter("use"))
-    assert use.get("xlink:href") is not None and use.to_path().bounds() == pytest.approx((5, 0, 20, 20))
+    assert use.get("xlink:href") is not None and use.to_path().bbox == pytest.approx((5, 0, 20, 20))
 
 
 class TestMermaidFlowcharts:

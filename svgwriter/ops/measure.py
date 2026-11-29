@@ -17,13 +17,13 @@ from ._skia import Geometry, from_skia, geometry_data, to_skia
 __all__ = [
     "Cap",
     "Join",
-    "bounds",
+    "at_length",
+    "bbox_exact",
     "contains",
-    "point_at_length",
+    "length",
     "segment",
-    "stroke_to_path",
+    "stroked",
     "tangent_at_length",
-    "total_length",
 ]
 
 Cap = Literal["butt", "round", "square"]
@@ -35,7 +35,7 @@ def _skia_path(item: Geometry) -> Any:
     return to_skia(data, evenodd=evenodd)
 
 
-def bounds(item: Geometry) -> BBox:
+def bbox_exact(item: Geometry) -> BBox:
     """Tight bounding box computed from the curves, not from samples.
 
     Parameters
@@ -50,8 +50,8 @@ def bounds(item: Geometry) -> BBox:
 
     Examples
     --------
-    >>> from svgwriter.ops import bounds
-    >>> box = bounds("M0 0 L10 20")
+    >>> from svgwriter.ops import bbox_exact
+    >>> box = bbox_exact("M0 0 L10 20")
     >>> (box.width, box.height)
     (10.0, 20.0)
     """
@@ -97,7 +97,7 @@ def _lengths(path: Any) -> list[float]:
             return lengths
 
 
-def total_length(item: Geometry) -> float:
+def length(item: Geometry) -> float:
     """Length of every subpath added together, like ``getTotalLength()``.
 
     Parameters
@@ -112,12 +112,12 @@ def total_length(item: Geometry) -> float:
 
     See Also
     --------
-    point_at_length : Find the point at a given distance.
+    at_length : Find the point at a given distance.
 
     Examples
     --------
-    >>> from svgwriter.ops import total_length
-    >>> total_length("M0 0 L30 40")
+    >>> from svgwriter.ops import length
+    >>> length("M0 0 L30 40")
     50.0
     """
     path = _skia_path(item)
@@ -131,11 +131,11 @@ def _position(item: Geometry, distance: float, feature: str) -> tuple[Point, Poi
         raise ValueError("the outline has zero length")
     index, offset = len(lengths) - 1, lengths[-1]
     walked = 0.0
-    for position, length in enumerate(lengths):
-        if distance <= walked + length:
+    for position, stretch in enumerate(lengths):
+        if distance <= walked + stretch:
             index, offset = position, max(distance - walked, 0.0)
             break
-        walked += length
+        walked += stretch
     measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
     for _ in range(index):
         measure.nextContour()
@@ -143,10 +143,10 @@ def _position(item: Geometry, distance: float, feature: str) -> tuple[Point, Poi
     return Point(point.x(), point.y()), Point(tangent.x(), tangent.y())
 
 
-def point_at_length(item: Geometry, distance: float) -> Point:
+def at_length(item: Geometry, distance: float) -> Point:
     """Point *distance* along the outline, like ``getPointAtLength()``.
 
-    Distances are clamped to ``0..total_length``.
+    Distances are clamped to ``0..length``.
 
     Parameters
     ----------
@@ -171,8 +171,8 @@ def point_at_length(item: Geometry, distance: float) -> Point:
 
     Examples
     --------
-    >>> from svgwriter.ops import point_at_length
-    >>> point_at_length("M0 0 L30 40", 25)
+    >>> from svgwriter.ops import at_length
+    >>> at_length("M0 0 L30 40", 25)
     Point(x=15.0, y=20.0)
     """
     return _position(item, distance, "point at length")[0]
@@ -186,7 +186,7 @@ def tangent_at_length(item: Geometry, distance: float) -> Point:
     item : shape, text, PathData or str
         The outline to walk along.
     distance : float
-        Distance from the start in user units; clamped to ``0..total_length``.
+        Distance from the start in user units; clamped to ``0..length``.
 
     Returns
     -------
@@ -200,7 +200,7 @@ def tangent_at_length(item: Geometry, distance: float) -> Point:
 
     See Also
     --------
-    point_at_length : The position at the same distance.
+    at_length : The position at the same distance.
 
     Examples
     --------
@@ -214,7 +214,7 @@ def tangent_at_length(item: Geometry, distance: float) -> Point:
 def segment(item: Geometry, start: float, end: float) -> PathData:
     """The part of the outline between two distances from its start.
 
-    Subpaths are walked in order, as for :func:`total_length`; a stretch that
+    Subpaths are walked in order, as for :func:`length`; a stretch that
     spans several subpaths keeps them as separate pieces.
 
     Parameters
@@ -222,7 +222,7 @@ def segment(item: Geometry, start: float, end: float) -> PathData:
     item : shape, text, PathData or str
         The outline to cut.
     start, end : float
-        Distances from the start in user units, clamped to ``0..total_length``.
+        Distances from the start in user units, clamped to ``0..length``.
 
     Returns
     -------
@@ -236,7 +236,7 @@ def segment(item: Geometry, start: float, end: float) -> PathData:
 
     See Also
     --------
-    point_at_length : One point instead of a stretch.
+    at_length : One point instead of a stretch.
 
     Examples
     --------
@@ -250,20 +250,20 @@ def segment(item: Geometry, start: float, end: float) -> PathData:
     measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
     result, walked = skia.Path(), 0.0
     while True:
-        length = measure.getLength()
-        low, high = max(start - walked, 0.0), min(end - walked, length)
-        if low <= high and length:
+        stretch = measure.getLength()
+        low, high = max(start - walked, 0.0), min(end - walked, stretch)
+        if low <= high and stretch:
             piece = skia.Path()
             measure.getSegment(low, high, piece, True)
-            if measure.isClosed() and high - low >= length:
+            if measure.isClosed() and high - low >= stretch:
                 piece.close()
             result.addPath(piece)
-        walked += length
+        walked += stretch
         if walked >= end or not measure.nextContour():
             return from_skia(result)
 
 
-def stroke_to_path(
+def stroked(
     item: Geometry,
     width: float = DEFAULT_STROKE_WIDTH,
     *,
@@ -295,12 +295,12 @@ def stroke_to_path(
 
     See Also
     --------
-    bounds : Measure the resulting outline.
+    bbox_exact : Measure the resulting outline.
 
     Examples
     --------
-    >>> from svgwriter.ops import stroke_to_path
-    >>> str(stroke_to_path("M0 0 L10 0", 2))
+    >>> from svgwriter.ops import stroked
+    >>> str(stroked("M0 0 L10 0", 2))
     'M0 -1 L10 -1 L10 1 L0 1 L0 -1 Z'
     """
     path = _skia_path(item)

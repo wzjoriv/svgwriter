@@ -22,30 +22,30 @@ trail = doc.path(route, fill="none", stroke="#b45309", stroke_width=4, stroke_li
 doc
 
 # %% [markdown]
-# `total_length()` is how long the trail is, measured along its curves.
+# `length` is how long the trail is, measured along its curves.
 
 # %%
-length = trail.total_length()
+length = trail.length
 print(f"the trail is {length:.0f} units long")
 
 # %% [markdown]
-# `point_at_length(d)` finds the point `d` units along it. If 60 units is one kilometre, here are the markers.
+# `at_length(d)` finds the point `d` units along it. If 60 units is one kilometre, here are the markers.
 
 # %%
 KM = 60
 for km in range(1, int(length // KM) + 1):
-    spot = trail.point_at_length(km * KM)
+    spot = trail.at_length(km * KM)
     doc.circle(spot.x, spot.y, 9, fill="white", stroke="#b45309", stroke_width=2)
     doc.text(str(km), x=spot.x, y=spot.y + 4, font_size=11, text_anchor="middle", font_family=FONT)
 doc
 
 # %% [markdown]
-# `contains_point` checks points against a shape: campsites in the water turn grey, the rest green.
+# `contains` checks points against a shape: campsites in the water turn grey, the rest green.
 
 # %%
 rng = np.random.default_rng(3)
 camps = rng.uniform((160, 20), (340, 120), size=(40, 2))
-wet = lake.contains_point(camps)
+wet = lake.contains(camps)
 for (x, y), in_lake in zip(camps, wet, strict=True):
     doc.circle(x, y, 3, fill="#64748b" if in_lake else "#15803d")
 print(f"{wet.sum()} of {len(camps)} campsites are in the lake")

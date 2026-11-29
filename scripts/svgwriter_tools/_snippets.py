@@ -68,7 +68,7 @@ def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
     if len(drawn) < 2 or not all(isinstance(value, svg.Element) and value.tag != "svg" for value, _ in drawn):
         return [picture for _, picture in drawn]
     try:
-        boxes = [value.bounds() for value, _ in drawn]
+        boxes = [value.bbox for value, _ in drawn]
     except Exception:  # noqa: BLE001 - elements without bounds keep their own frames
         boxes = [None]
     if any(box is None for box in boxes):

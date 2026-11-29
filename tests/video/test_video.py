@@ -289,7 +289,7 @@ class TestRenderAndOutlineCommands:
         assert main(["outline", "Hi", "--size", "20", "-o", str(target)]) == 0
         doc = svg.Document.open(target)
         path = doc.root.find(svg.Path)
-        assert path is not None and path.bounds().x >= 3.9
+        assert path is not None and path.bbox.x >= 3.9
 
 
 def test_scene_at_combines_behaviors_update_and_smil() -> None:

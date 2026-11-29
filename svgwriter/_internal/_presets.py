@@ -455,7 +455,7 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     >>> @svg.preset.path_effect
     ... def shifted(data: svg.PathData, *, dx: float = 5) -> svg.PathData:
     ...     return data.transformed(svg.Matrix.translate(dx, 0))
-    >>> svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bounds().x
+    >>> svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bbox.x
     3.0
     >>> _ = svg.preset.path_effect.unregister("shifted")
     """

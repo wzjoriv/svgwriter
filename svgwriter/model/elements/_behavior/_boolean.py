@@ -52,7 +52,7 @@ class BooleanOps:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 2, 2).union(svg.rect(2, 0, 2, 2)).exact_bbox().width
+        >>> svg.rect(0, 0, 2, 2).union(svg.rect(2, 0, 2, 2)).bbox_exact.width
         4.0
         """
         from ....ops.boolean import union
@@ -75,7 +75,7 @@ class BooleanOps:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).intersection(svg.rect(2, 2, 4, 4)).exact_bbox().width
+        >>> svg.rect(0, 0, 4, 4).intersection(svg.rect(2, 2, 4, 4)).bbox_exact.width
         2.0
         """
         from ....ops.boolean import BooleanOp
@@ -98,7 +98,7 @@ class BooleanOps:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).difference(svg.rect(2, 0, 4, 4)).exact_bbox().width
+        >>> svg.rect(0, 0, 4, 4).difference(svg.rect(2, 0, 4, 4)).bbox_exact.width
         2.0
         """
         from ....ops.boolean import BooleanOp
@@ -121,7 +121,7 @@ class BooleanOps:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).xor(svg.rect(2, 0, 4, 4)).exact_bbox().width
+        >>> svg.rect(0, 0, 4, 4).xor(svg.rect(2, 0, 4, 4)).bbox_exact.width
         6.0
         """
         from ....ops.boolean import BooleanOp

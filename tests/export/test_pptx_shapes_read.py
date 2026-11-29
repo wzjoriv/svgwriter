@@ -79,5 +79,5 @@ def test_adjust_handles_change_the_outline(tmp_path):
     doc = svg.Document.open(_deck(tmp_path, build))
     plain, thin, round_box = [e for e in doc.root.iter() if e.tag == "path"]
     assert str(plain.get("d")) != str(thin.get("d"))
-    assert round_box.bounds().width == pytest.approx(2 * 96, abs=1)
+    assert round_box.bbox.width == pytest.approx(2 * 96, abs=1)
     assert len(str(round_box.get("d"))) > len("M0 0 L1 0 L1 1 L0 1 Z")
