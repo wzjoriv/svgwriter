@@ -95,12 +95,20 @@ def pixels_picture(pixels: Any) -> Any:
 
 
 def notebook_markup(markup: str) -> str:
-    """*markup* ready for a notebook output: CSS also written as attributes, ids and role classes made unique.
+    """*markup* ready for a notebook output: it degrades well in sanitizing viewers, ids and role classes made unique.
 
-    Some notebook viewers sanitize SVG outputs: GitHub's preview drops ``<style>`` sheets and ``style``
-    attributes, so theme roles (``.role-background``) and inline styles lose their colours and fonts. Every
-    value set by CSS is therefore also written as a presentation attribute; the CSS stays, and outranks the
-    attributes, so viewers that apply it (Jupyter, VS Code) show the same picture with ``:hover`` rules.
+    Some notebook viewers sanitize SVG outputs. GitHub's preview drops ``<style>`` sheets, every filter
+    primitive (a ``<filter>`` arrives empty), and the ``from``, ``to``, ``by`` and ``type`` animation attributes.
+    So that the picture still reads there:
+
+    - every value set by a sheet is also written as a presentation attribute (theme roles keep their colours
+      and fonts); the CSS stays, and outranks the attributes, so viewers that apply it (Jupyter, VS Code) show
+      the same picture with ``:hover`` rules;
+    - ``filter`` references move into the sheet, because an emptied filter would hide its element; stripped,
+      the element shows unfiltered;
+    - ``fill`` and ``stroke`` references to gradients and patterns get a representative fallback colour
+      (``url(#g) #fb5607``), used wherever the reference cannot be resolved;
+    - ``<animate>`` written with ``from`` and ``to`` is written with the equivalent ``values``.
 
     Notebook pages put every SVG output in one HTML page, so a second drawing's ``url(#filter1)`` would use
     the first drawing's filter, and theme rules (``.role-title``) of one drawing restyle the others. Ids and role
@@ -108,9 +116,9 @@ def notebook_markup(markup: str) -> str:
     (``#id``, ``url(#id)``, ``id.begin`` timing) follows. Viewers that mishandle non-ASCII in SVG outputs
     (GitHub shows escaped bytes) still read character references.
     """
-    if "<style" in markup or " style=" in markup:
-        markup = _css_as_attributes(markup)
     prefix = "s" + hashlib.blake2s(markup.encode("utf-8"), digest_size=3).hexdigest() + "-"
+    if any(token in markup for token in ("<style", " style=", "url(", " from=")):
+        markup = _sanitizer_safe(markup, prefix)
     markup = ROLE_CLASS_RE.sub(lambda match: match[1] + prefix + match[2], markup)
     ids = set(ID_ATTRIBUTE_RE.findall(markup))
     if ids:
@@ -123,14 +131,75 @@ def notebook_markup(markup: str) -> str:
     return markup.encode("ascii", "xmlcharrefreplace").decode("ascii")
 
 
-def _css_as_attributes(markup: str) -> str:
-    """*markup* with every CSS value also set as a presentation attribute, the CSS kept."""
+def _sanitizer_safe(markup: str, prefix: str) -> str:
+    """*markup* rewritten to degrade well in viewers that strip sheets, filter primitives and ``from``/``to``."""
     from ..formats.io.parser import parse
-    from ..model.attributes.cascade import resolve_styles
+    from ..model.attributes.cascade import resolve_styles, rules_of
+    from ..model.elements.structure import StyleElement
 
     try:
         root = parse(markup)
     except ValueError:
         return markup
-    resolve_styles(root, keep_css=True)
+    if "<style" in markup or " style=" in markup:
+        resolve_styles(root, keep_css=True)
+    rules = rules_of(root)
+    sheet = []
+    for element in root.iter():
+        attributes = element.attributes
+        value = str(attributes.get("filter", ""))
+        if "url(" in value:
+            del attributes["filter"]
+            if "style" in attributes:
+                style = re.sub(r"(?:^|;)\s*filter\s*:[^;]*", "", str(attributes["style"])).strip("; ")
+                if style:
+                    attributes["style"] = style
+                else:
+                    del attributes["style"]
+            name = f"{prefix}filtered-{len(sheet) + 1}"
+            attributes["class"] = f"{attributes['class']} {name}" if attributes.get("class") else name
+            sheet.append(f".{name}{{filter:{value}}}")
+        for paint in ("fill", "stroke"):
+            text = str(attributes.get(paint, "")).strip()
+            if text.startswith("url(") and text.endswith(")"):
+                fallback = _paint_fallback(element, text, rules)
+                if fallback:
+                    attributes[paint] = f"{text} {fallback}"
+        if element.tag == "animate" and "from" in attributes and "to" in attributes and "values" not in attributes:
+            attributes["values"] = f"{attributes.pop('from')};{attributes.pop('to')}"
+    if sheet:
+        root.insert(0, StyleElement("".join(sheet)))
     return root.to_string(xml_declaration=False)
+
+
+def _paint_fallback(element: Any, reference: str, rules: list) -> str | None:
+    """A solid colour standing in for the gradient or pattern *reference* names, or None."""
+    from collections import Counter
+
+    from ..model.color.color import as_color
+    from ._flat._paints import _mean_color, _stops
+    from ._tree import resolve
+
+    server = resolve(element, reference)
+    seen = set()
+    while server is not None and id(server) not in seen:
+        seen.add(id(server))
+        if server.tag in ("linearGradient", "radialGradient"):
+            stops = _stops(server, rules)
+            if stops:
+                return _mean_color(stops).svg_value()
+        elif server.tag == "pattern":
+            counts: Counter[str] = Counter()
+            for leaf in server.iter():
+                fill = str(leaf.attributes.get("fill", "")).strip()
+                if fill and fill not in ("none", "currentColor", "inherit") and not fill.startswith("url("):
+                    try:
+                        counts[as_color(fill).svg_value()] += 1
+                    except (TypeError, ValueError):
+                        continue
+            if counts:
+                return counts.most_common(1)[0][0]
+        else:
+            return None
+        server = resolve(server, server.attributes.get("href", server.attributes.get("xlink:href")))
+    return None
