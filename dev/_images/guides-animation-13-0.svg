@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="58" height="8" viewBox="-4 -4 58 8" version="1.1">
-  <line x1="0" y1="0" x2="50" y2="0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="80" viewBox="0 0 260 80" version="1.1">
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="1" transform="translate(20 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="2" transform="translate(48 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="4" transform="translate(76 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="5" transform="translate(104 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="6" transform="translate(132 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="8" transform="translate(160 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="9" transform="translate(188 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="11" transform="translate(216 10)"/>
+  <line x1="0" y1="0" x2="0" y2="60" stroke="#4682b4" stroke-width="12" transform="translate(244 10)"/>
 </svg>
