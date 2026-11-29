@@ -1,0 +1,61 @@
+# The poster's look, sized in millimetres because the page is drawn in millimetres.
+name = "beach-cleanup"
+extends = "print"
+
+[palette]
+background = "#f6f1e7"     # paper
+foreground = "#1d2a33"
+muted = "#5d6b73"
+primary = "#14506b"        # deep water
+secondary = "#e2703a"      # the route
+accent = "#f2c14e"
+border = "#c9bfae"         # rules
+sun = "#fde68a"
+on_photo = "#ffffff"       # text and foam on the sky and the sea
+
+[fonts]
+family = "Helvetica, Arial, sans-serif"
+
+[fonts.sizes]
+title = 21
+subtitle = 5.2
+text = 4
+caption = 3
+
+[roles.route]
+fill = "none"
+stroke = "{palette.secondary}"
+stroke-width = 0.8
+stroke-dasharray = "2.4 1.6"
+stroke-linecap = "round"
+
+[roles."route.marker"]
+fill = "{palette.secondary}"
+
+[roles.sun]
+fill = "{palette.sun}"
+opacity = 0.9
+
+[roles.foam]
+fill = "{palette.on_photo}"
+
+[roles.on_photo]
+fill = "{palette.on_photo}"
+
+[roles.rule]
+stroke = "{palette.border}"
+
+[roles.badge]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles.icon]
+fill = "{palette.primary}"
+stroke = "{palette.primary}"
+stroke-width = 0.6
+stroke-linejoin = "round"
+
+[roles.panel]
+fill = "{palette.primary}"
+stroke = "none"
+rx = 3

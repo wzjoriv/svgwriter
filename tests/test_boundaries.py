@@ -115,11 +115,11 @@ def test_all_names_exist(name: str) -> None:
 
 
 def _namespaces() -> list[str]:
-    """The modules reachable as ``svg.<name>`` (the ones users inspect and complete), plus ``svg.ops.path_effects``."""
+    """The modules reachable as ``svg.<name>`` (the ones users inspect and complete), plus ``svg.ops``."""
     import svgwriter as svg
 
     names = {value.__name__ for value in (getattr(svg, name) for name in dir(svg)) if isinstance(value, ModuleType)}
-    return sorted(names | {"svgwriter", "svgwriter.ops", "svgwriter.ops.path_effects"})
+    return sorted(names | {"svgwriter", "svgwriter.ops"})
 
 
 @pytest.mark.parametrize("name", _namespaces())

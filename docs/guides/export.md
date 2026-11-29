@@ -35,7 +35,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc` output intent; `units_per_inch` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
-| TikZ | `.tikz` `.tex` | ✓ | ✓ | `standalone=True` for a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
+| TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one layer per colour; import reads lines, polylines, circles, arcs, ellipses |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per colour |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance` |
@@ -162,6 +162,21 @@ operators it does not know. The TikZ reader takes `\draw`, `\fill`, `\filldraw` 
 `--`, `.. controls ..`, `cycle`, `rectangle`, `circle` and `grid`. It also reads colours from `\definecolor`
 and xcolor mixes, the common line options, shadings (`top color`, `inner color` and the like), nodes (with shapes and names), `\tikzset` styles,
 `scope` and `\foreach`. Other macros are not expanded.
+
+A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
+circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a `<path>` with the
+same outline, transforms already applied, and the same fill and stroke colour, opacity, width, caps, joins,
+miter limit, dash pattern and dash offset. Markers and clipped shapes come back as the shapes they draw. Text
+comes back as `<text>` at the same baseline start (a centred or end-anchored line keeps its place, as
+`text-anchor="start"`), with its size, serif/sans/mono family, weight, style, colour, opacity and rotation,
+one `<text>` per line. Two- and three-colour gradients come back as gradients. Sizes in `mm` and other units
+come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.
+
+What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
+and masks, the overlap of a group's opacity (each shape gets it on its own), text strokes, and gradients
+with more than three colours, uneven stops or a moved focus (TikZ shadings have two or three evenly spaced
+colours). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
+not change the picture.
 
 ```python
 page = svg.export.load("memo.pdf", page=0)

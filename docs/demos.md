@@ -37,15 +37,16 @@ whose two title words carry their own effects (still selectable text), a blinkin
 buttons that glow and respond to hover and click, with controls for the title and each effect. Outputs: an
 animated SVG and a GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb).
 
-## Planets lesson
+## Solar System lesson
 
-![The eight planets with their orbits to scale](_static/demos/planets-explainer.gif)
+![The eight planets with their orbits to scale](_static/demos/solar-system-lesson.gif)
 
-[`demos/planets-explainer`](https://github.com/wzjoriv/svgwriter/tree/main/demos/planets-explainer): a four-slide
+[`demos/solar-system-lesson`](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson): a four-slide
 classroom lesson on the Solar System as `Scene` classes: a title slide with the lesson's goals, the planets'
 orbits to scale, the Sun beside Betelgeuse with 100 Suns counted up, and a quiz whose answers appear when their
-question is clicked. Outputs: a video, an animated SVG per slide and one PowerPoint deck
-(`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/planets-explainer/planets-explainer.ipynb).
+question is clicked. A shared `LessonSlide` base in `scenes/` gives every slide its size, background,
+heading and time scale. Outputs: an animated SVG and a GIF per slide and one PowerPoint deck
+(`pptx = { deck = true }`) with slide effects and click triggers for the quiz. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb).
 
 ## Hero banner
 
@@ -54,13 +55,13 @@ question is clicked. Outputs: a video, an animated SVG per slide and one PowerPo
 [`demos/hero-banner`](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner): a website hero banner: a headline
 and a "Get started" button (hover and click in the SVG) beside metaballs that merge and split under the goo filter, moved by a project behaviour on a seamless loop, with controls for the number of blobs, their gooeyness, the speed, the headline and the button text. Outputs: GIF and animated SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
 
-## Poster
+## Beach clean-up poster
 
-![An A4 poster inviting people to a beach clean-up](_static/demos/poster.png)
+![An A4 poster inviting people to a beach clean-up](_static/demos/beach-cleanup-poster.png)
 
-[`demos/poster`](https://github.com/wzjoriv/svgwriter/tree/main/demos/poster): an A4 print poster drawn in
+[`demos/beach-cleanup-poster`](https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster): an A4 print poster drawn in
 millimetres: an invitation to a beach clean-up with gradients, patterns, a route with markers, drawn icons of what to bring and a schedule read from CSV, and controls for the theme, an accent hue shift and the event's title, date, time and place. Outputs: a true-size
-PDF, a 300 dpi PNG and an SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/poster/poster.ipynb).
+PDF, a 300 dpi PNG and an SVG. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb).
 
 Each demo's `output/` folder holds its built SVG, PDF, PNG and PowerPoint files, so you can open the results
 without running anything (`python scripts/dev.py svgwriter demo-outputs build` rebuilds them). The pictures on this page are built from the demos by `python scripts/dev.py svgwriter gallery`.

@@ -142,6 +142,50 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         raise AttributeError(message, name=name, obj=self)
 
     @classmethod
+    def from_object(cls, item: Any) -> Document:
+        """A new document holding a Python object, read by the first converter in ``svg.registry.converter`` that takes it.
+
+        Built in: matplotlib figures, networkx, igraph and rustworkx graphs, objects with ``_repr_svg_``
+        (or only ``_repr_png_`` / ``_repr_jpeg_``), PIL images, numpy pixel arrays, ``skia.Picture`` and
+        ``skia.Path``; elements, documents (copied) and objects with ``__svgwriter__`` work too. Objects
+        that bring their own ``<svg>`` (figures, ``_repr_svg_``, pictures) keep its size; the others are
+        fitted to their content. :meth:`add` takes the same objects into an existing document.
+
+        Parameters
+        ----------
+        item : object
+            What to read.
+
+        Returns
+        -------
+        Document
+            A new document.
+
+        Raises
+        ------
+        TypeError
+            If no converter reads *item*.
+
+        See Also
+        --------
+        to : The other direction: a Python object from a document.
+        from_string : Parse text in a file format.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> import svgwriter as svg
+        >>> doc = svg.Document.from_object(np.zeros((2, 3, 4)))
+        >>> doc.root.width, doc.root.height
+        (3.0, 2.0)
+        >>> svg.Document.from_object(svg.circle(5, 5, 5)).root.view_box
+        ViewBox(min_x=0.0, min_y=0.0, width=10.0, height=10.0)
+        """
+        from ._document.ingest import from_object
+
+        return from_object(item)  # type: ignore[no-any-return]
+
+    @classmethod
     def from_string(cls, text: str | bytes, format: str = "svg", *, strictness: Strictness | None = None,
                     **options: Any) -> Document:
         """Parse text in any registered format into a document: SVG by default, or Mermaid, DOT, TikZ, ...

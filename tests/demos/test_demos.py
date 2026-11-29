@@ -100,8 +100,8 @@ def test_every_demo_has_a_readme_and_the_project_layout() -> None:
         assert (root / "main.py").is_file() or (root / "main.ipynb").is_file()
 
 
-def test_poster_is_true_a4_and_300_dpi(tmp_path: Path) -> None:
-    project = _quick_copy("poster", tmp_path)
+def test_beach_cleanup_poster_is_true_a4_and_300_dpi(tmp_path: Path) -> None:
+    project = _quick_copy("beach-cleanup-poster", tmp_path)
     pdf, png = project.build(["pdf", "png"])
     (width, height), = _pdf_pages_mm(pdf)
     assert (round(width), round(height)) == A4_MM
@@ -109,23 +109,23 @@ def test_poster_is_true_a4_and_300_dpi(tmp_path: Path) -> None:
     assert _png_size(png) == pytest.approx((A4_MM[0] * dots, A4_MM[1] * dots), abs=3)
 
 
-def test_poster_invitation_shows_its_details(tmp_path: Path) -> None:
-    project = _quick_copy("poster", tmp_path)
+def test_beach_cleanup_poster_invitation_shows_its_details(tmp_path: Path) -> None:
+    project = _quick_copy("beach-cleanup-poster", tmp_path)
     assert {"title", "date", "time", "place"} <= set(project.controls())
     values = {"title": "Dune Planting", "date": "Sunday 5 April 2026", "place": "North end"}
     text = project.build(["svg"], values=values)[0].read_text(encoding="utf-8")
     assert all(value in text for value in values.values()) and "What to bring" in text
 
 
-def test_planets_lesson_writes_one_deck_with_a_quiz_trigger(tmp_path: Path) -> None:
+def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(tmp_path: Path) -> None:
     import zipfile
 
     pytest.importorskip("pptx")
-    project = _quick_copy("planets-explainer", tmp_path)
+    project = _quick_copy("solar-system-lesson", tmp_path)
     (deck,) = project.build(["pptx"])
     slides = sorted(name for name in zipfile.ZipFile(deck).namelist()
                     if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
-    assert deck.name == "planets-explainer.pptx" and len(slides) == 4
+    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 4
     assert "interactiveSeq" in zipfile.ZipFile(deck).read(slides[-1]).decode()
 
 

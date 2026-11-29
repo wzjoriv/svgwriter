@@ -44,6 +44,8 @@ class Shape:
         ``stroke-miterlimit``.
     dashes : tuple of float
         Dash lengths; empty for a solid stroke.
+    dash_offset : float
+        Distance into the dash pattern at which the stroke starts.
     fill_paint : Element or None
         A gradient painting the fill; ``fill`` is then its solid stand-in.
 
@@ -69,6 +71,7 @@ class Shape:
     linejoin: str = "miter"
     miter_limit: float = DEFAULT_MITER
     dashes: tuple[float, ...] = field(default=())
+    dash_offset: float = 0.0
     clip: list[Op] | None = None
     fill_paint: Any = None
 
@@ -215,6 +218,8 @@ def _style(shape: Shape) -> dict[str, object]:
             style["stroke_miterlimit"] = shape.miter_limit
         if shape.dashes and any(shape.dashes):
             style["stroke_dasharray"] = " ".join(f"{d:g}" for d in shape.dashes)
+            if shape.dash_offset:
+                style["stroke_dashoffset"] = shape.dash_offset
     opacities = {shape.fill_opacity} if shape.fill is not None else set()
     opacities |= {shape.stroke_opacity} if stroked else set()
     if len(opacities) == 1 and min(opacities) < 1:

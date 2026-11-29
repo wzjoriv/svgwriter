@@ -58,6 +58,9 @@ class Format:
     links : bool, optional
         Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:
         an export of a document with links reports them dropped.
+    extension_options : dict of str to dict, optional
+        Write options an extension implies, under any given explicitly: ``{".tex": {"standalone": True}}``
+        makes ``doc.save("a.tex")`` write a full LaTeX document. Defaults to {}.
     replace : bool, optional
         Replace a format already registered under the name, a built-in one included. Defaults to False.
 
@@ -104,11 +107,13 @@ class Format:
     interactive: ClassVar[bool] = False
     animated: ClassVar[bool] = False
     links: ClassVar[bool] = False
+    extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
                           page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False,
-                          links: bool = False, replace: bool = False, **kwargs: Any) -> None:
+                          links: bool = False, replace: bool = False,
+                          extension_options: dict[str, dict[str, Any]] | None = None, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
@@ -124,6 +129,7 @@ class Format:
         cls.binary = binary
         cls.multipage = multipage
         cls.page_option = page_option if multipage else None
+        cls.extension_options = {_extensions((ext,))[0]: dict(values) for ext, values in (extension_options or {}).items()}
         FORMATS.register(cls(), name=cls.name, replace=replace)
 
     @property
@@ -131,6 +137,29 @@ class Format:
         doc = type(self).__doc__ or (self.write.__doc__ if self.writable else self.read.__doc__) or ""
         lines = doc.strip().splitlines()
         return lines[0] if lines else ""
+
+    def options_for(self, key: str | os.PathLike[str]) -> dict[str, Any]:
+        """The write options the extension of *key* (a path, ``".tex"`` or ``"tex"``) implies; empty for a name.
+
+        Parameters
+        ----------
+        key : str or os.PathLike
+            What selected the format.
+
+        Returns
+        -------
+        dict
+            Options to apply under the caller's own.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get("tikz").options_for("figure.tex"), svg.formats.get("tikz").options_for("tikz")
+        ({'standalone': True}, {})
+        """
+        lowered = os.fspath(key).lower()
+        suffix = Path(lowered).suffix or (lowered if lowered.startswith(EXTENSION_DOT) else EXTENSION_DOT + lowered)
+        return dict(self.extension_options.get(suffix, {}))
 
     @property
     def readable(self) -> bool:

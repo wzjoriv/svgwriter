@@ -17,7 +17,7 @@ from typing import Any
 from ._constants import ANIMATION_TAGS, HOVER_STYLE
 from ._errors import ExportLossWarning
 
-__all__ = ["count_animations", "count_hovers", "count_links", "lost", "reported", "reporting"]
+__all__ = ["count_animations", "count_hovers", "count_links", "lost", "reported", "reporting", "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -83,7 +83,8 @@ def reported(write: Callable[..., Any], label: str, interactive: bool, animated:
 
     Hover interactions count as lost when not *interactive*, SMIL animations when not *animated* (an
     ``animate=`` option, as raster formats take, decides when given) and hyperlinks when the format keeps
-    no *links*.
+    no *links*. Formats that are *interactive* also report animations started by an event SVG can't
+    express (they stay at rest).
 
     *write* is a plain function, a method or a ``staticmethod``; the document is its last positional argument.
     """
@@ -99,6 +100,11 @@ def reported(write: Callable[..., Any], label: str, interactive: bool, animated:
                 hovers = count_hovers(document)
                 lost("hover interaction dropped (resting state)", "hover interactions dropped (resting state)",
                      hovers)
+            else:
+                events = unexpressed_events(document)
+                lost("animation started by an event SVG can't express (resting state)",
+                     "animations started by an event SVG can't express (resting state)", len(events),
+                     sorted(set(events)))
             if not (animated if options.get("animate") is None else options["animate"]):
                 lost("animation dropped (the drawing as written; seconds= picks a frame)",
                      "animations dropped (the drawing as written; seconds= picks a frame)", count_animations(document))
@@ -134,6 +140,20 @@ def count_links(document: Any) -> int:
     """How many ``<a>`` elements with a target *document* (or a list of documents) holds."""
     return sum(1 for element in _elements(document)
                if getattr(element, "tag", None) == "a" and (element.get("href") or element.get("xlink:href")))
+def unexpressed_events(document: Any) -> list[str]:
+    """The event name of every animation in *document* (or a list of documents) started by an event that has no
+    SVG token (``svg.registry.event(name)`` without ``svg=``)."""
+    from ..model.elements import EventStart
+
+    documents = document if isinstance(document, (list, tuple)) else [document]
+    names = []
+    for page in documents:
+        top = getattr(page, "root", None)
+        for element in top.iter() if top is not None else ():
+            begin = element.attributes.get("begin")
+            if isinstance(begin, EventStart) and begin.svg_event is None:
+                names.append(begin.event)
+    return names
 
 
 def _warn(losses: _Losses) -> None:

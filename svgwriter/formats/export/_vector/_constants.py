@@ -130,6 +130,7 @@ __all__ = [
     "RGB_SCALE",
     "SAVE_OBJECT",
     "SERIF_WORDS",
+    "SHADING_TOLERANCE",
     "SHADING",
     "SHADING_LEVEL",
     "SIMPLE_ESCAPES",
@@ -145,6 +146,7 @@ __all__ = [
     "TEX_PT_PER_INCH",
     "TEX_PT_PER_PC",
     "TEX_LINE_WIDTH",
+    "PRIVATE_USE",
     "PX_PER_BP",
     "PX_PER_TEX_PT",
     "TIKZSET_RE",
@@ -152,6 +154,7 @@ __all__ = [
     "TIKZ_CAPS",
     "TIKZ_CAP_NAMES",
     "TIKZ_EMOJI_PIXELS",
+    "TIKZ_FONT_PRECISION",
     "TIKZ_JOINS",
     "TIKZ_PRECISION",
     "TIKZ_STANDALONE",
@@ -283,6 +286,7 @@ DEFAULT_MITER: Final = 4.0
 HAIRLINE: Final = 0.25
 MAX_ARC_SEGMENT: Final = math.pi / 2
 BEZIER_ARC_FACTOR: Final = 4.0 / 3.0
+TIKZ_FONT_PRECISION: Final = 5
 TIKZ_PRECISION: Final = 3
 SIDE_SHADING_ANGLE: Final = 90.0
 TIKZ_GRID_STEP: Final = "1cm"
@@ -297,6 +301,8 @@ LATEX_SPECIALS: Final = {
     "_": r"\_", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
 }
 LINE_SPREAD: Final = 1.2
+PRIVATE_USE: Final = 0xE000
+SHADING_TOLERANCE: Final = 1e-3
 TEX_PT_PER_INCH: Final = 72.27
 TEX_PT_PER_PC: Final = 12.0
 TEX_PT_PER_EM: Final = 10.0

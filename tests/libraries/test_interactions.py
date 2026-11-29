@@ -41,5 +41,5 @@ def test_raw_svg_events_are_accepted():
     dot = doc.circle(20, 20, 10)
     dot.animate.on("mousemove").fade_out(0.3)
     assert f'begin="{dot.id}.mousemove"' in doc.to_string()
-    with pytest.raises(ValueError, match="SVG 1.1 event"):
+    with pytest.raises(ValueError, match="unknown event 'doubletap'"):
         dot.animate.on("doubletap")

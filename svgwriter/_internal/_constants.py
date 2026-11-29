@@ -13,8 +13,8 @@ __all__ = [
     "HOVER_SHEET_ID",
     "ANIMATION_TAGS",
     "HOVER_STYLE",
-    "POINTER_EVENTS",
-    "SVG_EVENTS",
+    "BUILTIN_EVENTS",
+    "CONVERTER_LIBRARY",
     "ID_ATTRIBUTE_RE",
     "TIMING_ATTRIBUTE_RE",
     "PAGE_LENGTH_DIGITS",
@@ -407,6 +407,8 @@ FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
 ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
+CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
+"""The module that registers the built-in converters of ``svg.registry.converter``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 
@@ -424,15 +426,12 @@ ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "
 """Where an element keeps the properties ``interact.hover`` gave it (SVG names to value text)."""
 HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""
-POINTER_EVENTS: Final = {
+BUILTIN_EVENTS: Final = {
     "click": "click", "hover": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
     "focus": "focusin", "blur": "focusout",
+    **{name: name for name in ("mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout",
+                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad")},
 }
-"""Event names for ``element.animate.on(...)`` and the SVG 1.1 event each starts on."""
-SVG_EVENTS: Final = frozenset({
-    "click", "mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout", "activate",
-    "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad",
-})
-"""SVG 1.1 event names ``element.animate.on(...)`` also accepts as written."""
+"""The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 """A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""

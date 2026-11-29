@@ -14,7 +14,7 @@ CONTROLLED = {
     "hero-banner": {"count", "melt", "speed"},
     "calculator-kit": {"style", "shape", "layout", "accent"},
     "playing-card": {"rank", "suit", "hue", "iridescence"},
-    "poster": {"theme", "hue", "title"},
+    "beach-cleanup-poster": {"theme", "hue", "title"},
     "game-title-screen": {"title", "first", "second", "buttons"},
 }
 
@@ -47,8 +47,8 @@ def test_page_controls_are_declared(name: str, tmp_path: Path) -> None:
     assert CONTROLLED[name] <= set(project.controls())
 
 
-def test_poster_controls_restyle_it(tmp_path: Path) -> None:
-    project = _quick_copy("poster", tmp_path)
+def test_beach_cleanup_poster_controls_restyle_it(tmp_path: Path) -> None:
+    project = _quick_copy("beach-cleanup-poster", tmp_path)
     plain = project.build(["svg"])[0].read_text(encoding="utf-8")
     styled = project.build(["svg"], values={"theme": "night", "hue": 90, "title": "Wave"})[0].read_text(encoding="utf-8")
     assert "Wave" in styled and "Wave" not in plain and styled != plain

@@ -80,10 +80,10 @@ DEMO_GALLERY = {
     "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}),
     "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}),
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
-    "planets-explainer": DemoPicture("planets-explainer", "gif", "planets-explainer-Planets.gif",
-                                     {"fps": 8, "scale": 0.375}),
+    "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
+                                       {"fps": 8, "scale": 0.375}),
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
-    "poster": DemoPicture("poster", "png", "poster.png", {"dpi": 72}),
+    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}),
 }
 
 

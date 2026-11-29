@@ -266,6 +266,10 @@ class PathEffects(PresetAccessor["Path"]):
     registered with ``fills=True`` return an outline to fill, so the stroke paint becomes the fill. Path
     effects registered with :data:`svgwriter.registry.path_effect` appear here too.
 
+    Lengths such as ``svg.mm(1)`` resolve against the document holding the element; given before the element
+    is on a physically sized page (and for the CSS-pixel defaults), the effect is redone in page units when
+    the result joins one.
+
     Parameters
     ----------
     target : Element
@@ -275,7 +279,7 @@ class PathEffects(PresetAccessor["Path"]):
     --------
     >>> import svgwriter as svg
     >>> ring = svg.circle(20, 20, 15, fill="none", stroke="black")
-    >>> ring.path_effect.roughen(seed=1).tag, ring.path_effect("dash", intervals=(4, 2)).tag
+    >>> ring.path_effect.roughen(seed=1).tag, ring.path_effect("dash", 4, 2).tag
     ('path', 'path')
     """
 
@@ -289,8 +293,14 @@ class PathEffects(PresetAccessor["Path"]):
         taper = _Preset(_path_effects.taper)
 
     def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
+        from ..._internal._page import on_page, page_unit
+
         element = self.target
-        result = element._result(function(element.outline(), *args, **options))
+        data = element.outline()
+        with on_page(element):
+            result = element._result(function(data, *args, **options))
+        if page_unit(element) is None:  # redone in page units if the result joins a physically sized page
+            result.__dict__["_page_effect"] = (function, data, args, options)
         if getattr(function, "__svgwriter_fills__", False):
             paint = result.get("stroke")
             if paint is not None and str(paint) != "none":
