@@ -452,7 +452,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> <code class="docutils literal notranslate"><span class="pre">.tex</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">standalone=True</span></code> for a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> is a <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> to <code class="docutils literal notranslate"><span class="pre">\input</span></code>; <code class="docutils literal notranslate"><span class="pre">.tex</span></code> (or <code class="docutils literal notranslate"><span class="pre">standalone=True</span></code>) a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>DXF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
@@ -881,6 +881,19 @@ operators it does not know. The TikZ reader takes <code class="docutils literal 
 <code class="docutils literal notranslate"><span class="pre">--</span></code>, <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">controls</span> <span class="pre">..</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle</span></code>, <code class="docutils literal notranslate"><span class="pre">rectangle</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code> and <code class="docutils literal notranslate"><span class="pre">grid</span></code>. It also reads colours from <code class="docutils literal notranslate"><span class="pre">\definecolor</span></code>
 and xcolor mixes, the common line options, shadings (<code class="docutils literal notranslate"><span class="pre">top</span> <span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">inner</span> <span class="pre">color</span></code> and the like), nodes (with shapes and names), <code class="docutils literal notranslate"><span class="pre">\tikzset</span></code> styles,
 <code class="docutils literal notranslate"><span class="pre">scope</span></code> and <code class="docutils literal notranslate"><span class="pre">\foreach</span></code>. Other macros are not expanded.</p>
+<p>A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
+circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> with the
+same outline, transforms already applied, and the same fill and stroke colour, opacity, width, caps, joins,
+miter limit, dash pattern and dash offset. Markers and clipped shapes come back as the shapes they draw. Text
+comes back as <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> at the same baseline start (a centred or end-anchored line keeps its place, as
+<code class="docutils literal notranslate"><span class="pre">text-anchor=&quot;start&quot;</span></code>), with its size, serif/sans/mono family, weight, style, colour, opacity and rotation,
+one <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> per line. Two- and three-colour gradients come back as gradients. Sizes in <code class="docutils literal notranslate"><span class="pre">mm</span></code> and other units
+come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.</p>
+<p>What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
+and masks, the overlap of a group’s opacity (each shape gets it on its own), text strokes, and gradients
+with more than three colours, uneven stops or a moved focus (TikZ shadings have two or three evenly spaced
+colours). The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> lists each of these, apart from ids, classes and groups, which do
+not change the picture.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
 </pre></div>
