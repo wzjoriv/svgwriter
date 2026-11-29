@@ -99,3 +99,14 @@ class TestSharing:
         small = stack.bbox.height
         label.set("font-size", 40)
         assert stack.bbox.height > small
+
+
+def test_frozen_rules_ignore_an_entry_left_by_a_tree_whose_id_was_reused():
+    from svgwriter.model.attributes.rules import _FROZEN, frozen_rules, rules_of
+
+    gone = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.old{fill:red}</style></svg>').root
+    live = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.new{fill:blue}</style></svg>').root
+    with frozen_rules():
+        cache = _FROZEN.get()
+        cache[id(live)] = (gone, rules_of(gone))
+        assert [rule.selector for rule in rules_of(live)] == [".new"]
