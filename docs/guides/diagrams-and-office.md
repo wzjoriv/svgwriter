@@ -34,6 +34,8 @@ mathtext; `engine="tex"`, `"ziamath"` or `"mathtext"` picks one.
   bottom like Markdown, with each run's bold, italics, underline, strike-through, size, colour and
   font as a styled `<tspan>`. Inline pictures and shapes take their place in the flow; floating ones
   keep their position, and their text boxes come back as text. Table cells are read as paragraphs.
+  A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
+  rightmost shape (Word records no width for it). Links are dropped, and reported.
 - `.xlsx` out: the drawing as a picture at its natural size.
 
 Formulas made with `svg.latex` remember their source (the group's `data-latex` attribute), so the

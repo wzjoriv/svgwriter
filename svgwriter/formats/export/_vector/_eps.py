@@ -12,6 +12,7 @@ import numpy as np
 from ...._internal._constants import PX_PER_INCH, PX_PER_PT
 from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading
+from ...._internal._losses import lost
 from ...._internal._numbers import format_number
 from ...._internal._typography._emoji import color_glyph_images
 from ....model.transform.matrix import Matrix
@@ -204,12 +205,15 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
         "gsave",
         f"{_n(1 / points)} {_n(1 / points)} scale",
     ]
+    translucent = 0
     for item in scene.painted():
         if isinstance(item, tuple):
             lines.append(_image(*item, scene.height))
             continue
         if not len(item.data):
             continue
+        translucent += ((item.fill is not None or item.shading is not None) and item.fill_opacity < 1) or (
+            item.stroke is not None and item.stroke_width > 0 and item.stroke_opacity < 1)
         path = _path(item, scene.height)
         if item.shading is not None:
             level = SHADING_LEVEL
@@ -228,6 +232,8 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
     for image, matrix in color_glyph_images(document):
         level = SHADING_LEVEL
         lines.append(_masked_image(image, matrix, scene.height))
+    lost("translucent shape written opaque (PostScript has no transparency)",
+         "translucent shapes written opaque (PostScript has no transparency)", translucent)
     lines += ["grestore", "showpage", "%%EOF"]
     lines[LEVEL_LINE] = f"%%LanguageLevel: {level}"
     return "\n".join(lines) + "\n"

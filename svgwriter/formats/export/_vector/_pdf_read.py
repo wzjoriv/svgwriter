@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_PT
 from ....model.transform.matrix import Matrix
-from ._constants import ENCRYPT_RE, HEADER_WINDOW, PDF_HEADER
-from ._pdf_objects import _content, _inherited, _media_box, _objects, _pages
+from ._constants import ENCRYPT_RE, HEADER_WINDOW, LINK_SLACK, PDF_HEADER
+from ._pdf_objects import _content, _inherited, _media_box, _objects, _pages, _resolve
 from ._pdf_painter import _Painter
 from ._reading import to_document
 
@@ -62,7 +62,8 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     font, decoded as single-byte text. Axial and radial shadings (``sh`` and
     shading patterns) become linear and radial gradients, and tiling
     patterns become ``<pattern>`` elements. Blend modes, mesh shadings and
-    ``/Rotate`` are ignored.
+    ``/Rotate`` are ignored. ``/Link`` annotations with a ``/URI`` action wrap the elements inside their
+    rectangle in ``<a>``.
 
     Examples
     --------
@@ -84,7 +85,51 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     painter.page = [("M", (0.0, 0.0)), ("L", (width, 0.0)), ("L", (width, height)), ("L", (0.0, height)), ("Z", ())]
     resources = _inherited(objects, leaf, "Resources")
     painter.run(_content(objects, leaf), resources if isinstance(resources, dict) else {})
-    return to_document(painter.shapes, (0.0, 0.0, width, height))
+    document = to_document(painter.shapes, (0.0, 0.0, width, height))
+    for target, box in _links(objects, leaf):
+        _wrap_link(document, target, ((box[0] - x0) * PX_PER_PT, (y1 - box[3]) * PX_PER_PT,
+                                      (box[2] - x0) * PX_PER_PT, (y1 - box[1]) * PX_PER_PT))
+    return document
+
+
+def _links(objects: dict[int, Any], leaf: dict[str, Any]) -> list[tuple[str, tuple[float, ...]]]:
+    """The URI targets of a page's link annotations with their rectangles in points."""
+    found = []
+    for annotation in _resolve(objects, leaf.get("Annots")) or []:
+        annotation = _resolve(objects, annotation)
+        if not isinstance(annotation, dict) or annotation.get("Subtype") != "Link":
+            continue
+        action = _resolve(objects, annotation.get("A"))
+        rect = _resolve(objects, annotation.get("Rect"))
+        if not isinstance(action, dict) or action.get("S") != "URI" or not isinstance(rect, list) or len(rect) != 4:
+            continue
+        target = _resolve(objects, action.get("URI"))
+        target = target.decode("latin-1") if isinstance(target, bytes) else str(target)
+        x_low, x_high = sorted(float(_resolve(objects, v)) for v in rect[::2])
+        y_low, y_high = sorted(float(_resolve(objects, v)) for v in rect[1::2])
+        found.append((target, (x_low, y_low, x_high, y_high)))
+    return found
+
+
+def _wrap_link(document: Document, target: str, box: tuple[float, float, float, float]) -> None:
+    """Wrap the top-level elements of *document* that lie inside *box* (user units) in one ``<a>``."""
+    from ....model.elements.structure import A
+
+    left, top, right, bottom = box
+    inside = []
+    for element in list(document.root):
+        found = getattr(element, "bbox", None) if getattr(element, "tag", "") not in ("defs", "a") else None
+        if found is None:
+            continue
+        if min(found.left - left, found.top - top, right - found.right, bottom - found.bottom) >= -LINK_SLACK:
+            inside.append(element)
+    if not inside:
+        return
+    link = A(href=target)
+    document.root.insert(list(document.root).index(inside[0]), link)
+    for element in inside:
+        document.root.remove(element)
+        link.add(element)
 
 
 def page_count(data: bytes) -> int:

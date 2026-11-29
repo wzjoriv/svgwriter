@@ -24,6 +24,7 @@ from ._constants import (
     OFF_VALUES,
     REL,
     TITLE_STYLE,
+    TWIPS_PER_UNIT,
     W_NS,
     WP,
     WPS,
@@ -60,6 +61,18 @@ def read_docx(data: bytes) -> Document:
         elif node.tag == _w("tbl"):
             for paragraph in node.iter(_w("p")):
                 flow.extend(reader.paragraph(paragraph))
+    canvas = _canvas_height(source.element.body)
+    if canvas is not None and not any(
+            isinstance(block, Figure) or "".join(str(getattr(r, "text_content", r)) for r in block.runs).strip()
+            for block in flow):
+        doc = Document()
+        for element in reader.floating:
+            doc.add(element)
+        right = max((box.right for box in (getattr(e, "bbox", None) for e in reader.floating) if box), default=0.0)
+        doc.root.set("viewBox", f"0 0 {right} {canvas}")
+        doc.root.set("width", right)
+        doc.root.set("height", canvas)
+        return doc
     doc = Document()
     group = stack(flow, gap=INLINE_GAP)
     if len(group):
@@ -67,6 +80,17 @@ def read_docx(data: bytes) -> Document:
     for element in reader.floating:
         doc.add(element)
     return doc.fit(padding=MARGIN)
+
+
+def _canvas_height(body: Any) -> float | None:
+    """The height of the drawing paragraph svgwriter writes, when it is the only one: exact spacing, anchors only."""
+    paragraphs = [node for node in body if node.tag == _w("p")]
+    if len(paragraphs) != 1 or next(paragraphs[0].iter(_wp("anchor")), None) is None:
+        return None
+    spacing = paragraphs[0].find(f"{_w('pPr')}/{_w('spacing')}")
+    if spacing is None or spacing.get(_w("lineRule")) != "exact" or not spacing.get(_w("line"), "").isdigit():
+        return None
+    return int(spacing.get(_w("line"))) / TWIPS_PER_UNIT
 
 
 class _Reader:
