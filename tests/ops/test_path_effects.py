@@ -38,19 +38,19 @@ def test_taper_fills_with_the_stroke_and_follows_its_widths():
 
 
 def test_users_register_their_own_path_effects():
-    @svg.preset.path_effect(fills=True)
+    @svg.registry.path_effect(fills=True)
     def thicken(data, *, width: float = 4) -> svg.PathData:
         return svg.path(data).stroked(width=width).get("d")
 
     try:
-        assert "thicken" in svg.preset.path_effect.list()
+        assert "thicken" in svg.registry.path_effect.list()
         made = svg.line(0, 0, 50, 0, stroke="teal").path_effect("thicken", width=6)
         assert str(made.get("fill")) == "teal" and made.bbox.height == pytest.approx(6, abs=0.5)
     finally:
-        svg.preset.path_effect.unregister("thicken")
+        svg.registry.path_effect.unregister("thicken")
 
 
 def test_built_ins_are_listed_and_unknown_names_suggest():
-    assert {"roughen", "dash", "stamp", "taper"} <= set(svg.preset.path_effect.list())
+    assert {"roughen", "dash", "stamp", "taper"} <= set(svg.registry.path_effect.list())
     with pytest.raises(Exception, match="taper"):
         svg.line(0, 0, 1, 0).path_effect("tapr")

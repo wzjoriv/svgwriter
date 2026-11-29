@@ -22,7 +22,7 @@ from ...model.elements import (
     TurbulenceType,
 )
 from ...model.theme import Theme
-from ..preset import filter
+from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
     GRAIN_AMOUNT,

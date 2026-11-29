@@ -9,7 +9,7 @@ Run it from this folder with ``python behaviors.py``, or open ``behaviors.ipynb`
 import svgwriter as svg
 
 # %% [markdown]
-# A behavior is a function that sets up a shape for a given time. `@svg.preset.behavior` gives it a name,
+# A behavior is a function that sets up a shape for a given time. `@svg.registry.behavior` gives it a name,
 # so any shape can use it as `shape.animate.turn()`. `element.home` is the shape as it started.
 
 # %%
@@ -19,7 +19,7 @@ STEEL = "#64748b"
 BRASS = "#d97706"
 
 
-@svg.preset.behavior
+@svg.registry.behavior
 def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
     """Turn about the anchor at *speed* degrees per second."""
     element.matrix = element.home.matrix

@@ -77,12 +77,12 @@ class TestRegistry:
         assert widgets.get("knob") is print
 
     def test_every_registry_has_the_same_methods(self) -> None:
-        registries = [*svg.preset.KINDS.values(), svg.themes, FORMATS, svg.renderers, svg.project.presets]
+        registries = [*svg.registry.KINDS.values(), svg.themes, FORMATS, svg.renderers, svg.project.presets]
         for registry in registries:
             assert isinstance(registry, Registry) and registry.group == f"svgwriter.{registry.kind}" or \
                 registry is svg.project.presets
             names = registry.list()
-            assert names and registry.get(names[0]) is not None or registry is svg.preset.font
+            assert names and registry.get(names[0]) is not None or registry is svg.registry.font
         assert svg.project.presets.group == "svgwriter.project_preset"
 
 
@@ -94,7 +94,7 @@ def test_top_level_typos_suggest() -> None:
 def _registries() -> list[Registry[object]]:
     from svgwriter.tools.cli import commands
 
-    return [*svg.preset.KINDS.values(), svg.themes, FORMATS, svg.renderers, commands, svg.project.presets]
+    return [*svg.registry.KINDS.values(), svg.themes, FORMATS, svg.renderers, commands, svg.project.presets]
 
 
 @pytest.mark.parametrize("registry", _registries(), ids=lambda registry: registry.kind)
@@ -109,8 +109,8 @@ def test_unknown_names_raise_one_error_with_one_message(registry: Registry[objec
 
 def test_every_access_style_raises_the_same_error() -> None:
     element = svg.rect(0, 0, 1, 1)
-    expected = "unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"
-    for lookup in (lambda: element.effect.neonn, lambda: element.effect("neonn"), lambda: svg.preset.effect.get("neonn"),
+    expected = "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
+    for lookup in (lambda: element.effect.neonn, lambda: element.effect("neonn"), lambda: svg.registry.effect.get("neonn"),
                    lambda: svg.effects.neonn):
         with pytest.raises(svg.errors.UnknownNameError) as raised:
             lookup()

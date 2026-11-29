@@ -170,7 +170,7 @@ Projects register every file in `assets/fonts` when they build, so those familie
 
 ### Registering fonts by name
 
-`svg.preset.font` is the registry of font families every renderer and exporter consults: measuring,
+`svg.registry.font` is the registry of font families every renderer and exporter consults: measuring,
 outlines, PNG and PDF text, and `embed_fonts`. Give it font files, folders of them, their contents,
 `{(weight, style): file}` mappings or typefaces; faces group by the family stored in each file unless
 `name=` is given, and the call returns the family names. A registered family wins over an installed one
@@ -178,10 +178,10 @@ of the same name, and every `Typeface` made from files registers itself here.
 
 ```python
 data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes
-[family] = svg.preset.font(data, name="Brand Sans")
+[family] = svg.registry.font(data, name="Brand Sans")
 label = svg.text("Hello", x=0, y=40, font_family=family, font_size=32)
 print(svg.ops.text_width("Hello", family, 32) > 0)
-svg.preset.font.unregister("Brand Sans")
+svg.registry.font.unregister("Brand Sans")
 ```
 
 Packages ship fonts through the `svgwriter.font` entry-point group: the object is a path, a list of

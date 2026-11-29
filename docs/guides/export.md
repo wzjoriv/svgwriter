@@ -171,9 +171,9 @@ slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's 
 slide.rect(80, 80, 1120, 160, fill="teal")
 typed = svg.Document(size=svg.size.letter.landscape)  # svg.size.<name> is a PageSize (width, height, units)
 typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.preset.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
-print(svg.preset.size.list()[:6], svg.size.poster_50x70.landscape)
-svg.preset.size.unregister("poster-50x70")
+svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.size.poster_50x70
+print(svg.registry.size.list()[:6], svg.size.poster_50x70.landscape)
+svg.registry.size.unregister("poster-50x70")
 ```
 
 `svg.size.<name>` gives a `PageSize` for every registered size with the name turned into an identifier

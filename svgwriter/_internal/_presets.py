@@ -99,7 +99,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.animation
+    >>> @svg.registry.animation
     ... def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -> svg.Motion:
     ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)
     >>> dot = svg.circle(10, 10, 4)
@@ -107,11 +107,11 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     >>> _ = dot.animate.bob(begin=2)
     >>> [child.tag for child in dot.children]
     ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']
-    >>> svg.preset.animation(bob)  # doctest: +ELLIPSIS
+    >>> svg.registry.animation(bob)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
     ValueError: animation 'bob' is already registered by ...bob; pass replace=True to replace it
-    >>> _ = svg.preset.animation.unregister("bob")
+    >>> _ = svg.registry.animation.unregister("bob")
     """
 
     @overload
@@ -144,7 +144,7 @@ class BehaviorPresets(Registry[Callable[..., None]]):
     --------
     >>> import math
     >>> import svgwriter as svg
-    >>> @svg.preset.behavior
+    >>> @svg.registry.behavior
     ... def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     ...     element.matrix = element.home.matrix
     ...     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
@@ -154,7 +154,7 @@ class BehaviorPresets(Registry[Callable[..., None]]):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)
     >>> Flag().render(0.5)[:4]
     b'\\x89PNG'
-    >>> _ = svg.preset.behavior.unregister("sway")
+    >>> _ = svg.registry.behavior.unregister("sway")
     """
 
     @overload
@@ -186,16 +186,16 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.shape
+    >>> @svg.registry.shape
     ... def disc(cx, cy, r, **kwargs):
     ...     return svg.Circle(cx, cy, r, **kwargs)
     >>> str(disc(0, 0, 2, stroke="red"))
     '<circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/>'
-    >>> svg.preset.shape(name="star")(disc)  # doctest: +ELLIPSIS
+    >>> svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
     ValueError: shape 'star' is already registered by svgwriter.library.paths._shapes.star (built in); pass replace=True ...
-    >>> _ = svg.preset.shape.unregister("disc")
+    >>> _ = svg.registry.shape.unregister("disc")
     """
 
     @overload
@@ -239,18 +239,18 @@ class DefinitionPresets(Registry[Callable[..., "Element"]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.pattern
+    >>> @svg.registry.pattern
     ... def bricks(size: float = 8, color: str = "firebrick") -> svg.Pattern:
     ...     return svg.Pattern(svg.rect(0, 0, size, size / 2, fill=color), width=size, height=size,
     ...                        pattern_units="userSpaceOnUse")
     >>> svg.patterns.bricks(4).tag
     'pattern'
-    >>> @svg.preset.filter(name="soften")
+    >>> @svg.registry.filter(name="soften")
     ... def blur(amount: float = 1.5) -> svg.Filter:
     ...     return svg.Filter(svg.FeGaussianBlur(amount))
     >>> svg.filters.soften().children[0].tag
     'feGaussianBlur'
-    >>> _ = svg.preset.pattern.unregister("bricks"), svg.preset.filter.unregister("soften")
+    >>> _ = svg.registry.pattern.unregister("bricks"), svg.registry.filter.unregister("soften")
     """
 
     def __init__(self, kind: str, types: Callable[[], tuple[type, ...]]) -> None:
@@ -303,7 +303,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.effect
+    >>> @svg.registry.effect
     ... def ink(element: svg.Element, *, color: str = "navy") -> None:
     ...     element.fill = color
     >>> doc = svg.Document(200, 40)
@@ -314,7 +314,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
     >>> layer = ink(doc.text("Hello world", x=0, y=30)[6:11], color="red")
     >>> layer.get("fill"), layer.children[0].get("visibility")
     ('red', 'hidden')
-    >>> _ = svg.preset.effect.unregister("ink")
+    >>> _ = svg.registry.effect.unregister("ink")
     >>> svg.circle(5, 5, 4).effect.blur(2).get("filter").element.children[0].tag
     'feGaussianBlur'
     """
@@ -394,7 +394,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
 class SizePresets(Registry["PageSize"]):
     """Named canvas sizes for ``Document(size=name)``, ``Scene.size`` and project files.
 
-    Register with a call, ``svg.preset.size(name, width, height, replace=False)``. Sizes with a physical unit
+    Register with a call, ``svg.registry.size(name, width, height, replace=False)``. Sizes with a physical unit
     (``"210mm"``, ``svg.inch(11)``) make documents whose ``viewBox`` counts in that unit; plain numbers are
     pixels. Every name also works with ``-landscape`` and ``-portrait`` appended, and appears as an attribute
     of :data:`svgwriter.size` with the name turned into an identifier.
@@ -402,12 +402,12 @@ class SizePresets(Registry["PageSize"]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> _ = svg.preset.size("poster-50x70", "50cm", "70cm")
+    >>> _ = svg.registry.size("poster-50x70", "50cm", "70cm")
     >>> svg.size.poster_50x70.landscape.width
     70.0
     >>> svg.Document(size="poster-50x70-landscape").root.get("viewBox").width
     70.0
-    >>> _ = svg.preset.size.unregister("poster-50x70")
+    >>> _ = svg.registry.size.unregister("poster-50x70")
     """
 
     def __call__(self, name: str, width: LengthLike, height: LengthLike, *, replace: bool = False) -> PageSize:
@@ -417,7 +417,7 @@ class SizePresets(Registry["PageSize"]):
         return self.register(PageSize.of(width, height), name=name, replace=replace)
 
     def name_of(self, item: object) -> str:
-        raise TypeError("sizes register with a name: svg.preset.size(name, width, height)")
+        raise TypeError("sizes register with a name: svg.registry.size(name, width, height)")
 
 
 def _types(*names: str) -> Callable[[], tuple[type, ...]]:
@@ -458,14 +458,14 @@ class InteractionPresets(Registry[Callable[..., None]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.interaction
+    >>> @svg.registry.interaction
     ... def glow(element: svg.Element, *, color: str = "gold") -> None:
     ...     element.interact.hover(stroke=color, stroke_width=3)
     >>> doc = svg.Document(width=40, height=20)
     >>> button = doc.rect(5, 5, 30, 10, id="b").interact.glow(color="orange")
     >>> "#b:hover { stroke:orange !important;stroke-width:3 !important }" in doc.to_string()
     True
-    >>> _ = svg.preset.interaction.unregister("glow")
+    >>> _ = svg.registry.interaction.unregister("glow")
     """
 
     @overload
@@ -496,12 +496,12 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.path_effect
+    >>> @svg.registry.path_effect
     ... def shifted(data: svg.PathData, *, dx: float = 5) -> svg.PathData:
     ...     return data.transformed(svg.Matrix.translate(dx, 0))
     >>> svg.line(0, 0, 10, 0, stroke="black").path_effect("shifted", dx=3).bbox.x
     3.0
-    >>> _ = svg.preset.path_effect.unregister("shifted")
+    >>> _ = svg.registry.path_effect.unregister("shifted")
     """
 
     @overload
@@ -549,12 +549,12 @@ class InterpolatorPresets(Registry[Interpolator]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.preset.interpolator(attribute="stroke-width")
+    >>> @svg.registry.interpolator(attribute="stroke-width")
     ... def stepped(a: float, b: float, t: float) -> float:
     ...     return round(a + (b - a) * t)
     >>> svg.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")
     2
-    >>> _ = svg.preset.interpolator.unregister("stepped")
+    >>> _ = svg.registry.interpolator.unregister("stepped")
     """
 
     def __init__(self, kind: str, builtins: Callable[[], object] | None = None) -> None:
@@ -632,23 +632,23 @@ class InterpolatorPresets(Registry[Interpolator]):
 class FontPresets(Registry["Typeface"]):
     """Font families by name, found by every text measurement, outline, render and export.
 
-    Register with a call, ``svg.preset.font(*sources, name=None, replace=False)``: font files (``.ttf``,
+    Register with a call, ``svg.registry.font(*sources, name=None, replace=False)``: font files (``.ttf``,
     ``.otf``, ``.ttc``, ``.otc``), folders of them, their contents, mappings of ``(weight, style)`` to a
     file, or :class:`~svgwriter.Typeface` instances. Faces group into families by the name stored in each
     file unless *name* is given; the call returns the family names. A registered family wins over an
     installed one of the same name, and text picks among its faces with CSS font matching. Packages add
     fonts through the ``svgwriter.font`` entry-point group, whose object is a source, a list of sources or
     a function returning them, registered under the entry point's name. Register all of a family's files in
-    one call, ``svg.preset.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family
+    one call, ``svg.registry.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family
     already registered raises unless ``replace=True``. Every
     :class:`~svgwriter.Typeface` made from files registers itself here.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> # families = svg.preset.font("assets/fonts")   # every family in the folder
+    >>> # families = svg.registry.font("assets/fonts")   # every family in the folder
     >>> # svg.text("Hi", x=0, y=20, font_family=families[0])
-    >>> "sans-serif" in svg.preset.font
+    >>> "sans-serif" in svg.registry.font
     False
     """
 
@@ -690,14 +690,14 @@ class FontPresets(Registry["Typeface"]):
                 if self.find(typeface.name, plugins=False) is not None:
                     raise ValueError(
                         f"font family {typeface.name!r} is already registered; register all of a family's files in "
-                        f"one call, e.g. svg.preset.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True")
+                        f"one call, e.g. svg.registry.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True")
         for typeface in families:
             self.add(typeface.name, typeface, replace=True)
         return [typeface.name for typeface in families]
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False) -> Any:
         if item is None:
-            raise TypeError("fonts register with a call: svg.preset.font(*sources, name=None)")
+            raise TypeError("fonts register with a call: svg.registry.font(*sources, name=None)")
         return self(item() if callable(item) and not hasattr(item, "faces") else item, name=name, replace=replace)
 
     def on_change(self, clear: Callable[[], object]) -> None:

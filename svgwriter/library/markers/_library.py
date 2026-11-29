@@ -10,7 +10,7 @@ from ..._internal._roles import with_role
 from ...model.color.color import Color
 from ...model.elements import Circle, Marker, Polygon, Rect
 from ...model.elements.core import Element
-from ..preset import marker
+from ..registry import marker
 from ._constants import BAR_WIDTH, BOX, CHEVRON_WIDTH, FALLBACK_INK, MARKER_SIZE, ROLE
 
 __all__ = ["arrow", "bar", "diamond", "dot", "open_arrow", "square"]

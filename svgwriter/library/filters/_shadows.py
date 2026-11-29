@@ -19,7 +19,7 @@ from ...model.elements import (
     StandardInput,
 )
 from ...model.elements.core import Element
-from ..preset import filter
+from ..registry import filter
 from ._constants import (
     DEFAULT_BLUR,
     DEFAULT_OFFSET,

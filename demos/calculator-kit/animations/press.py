@@ -3,7 +3,7 @@
 import svgwriter as svg
 
 
-@svg.preset.animation
+@svg.registry.animation
 def press(motion: svg.Motion, *, depth: float = 3, dur: float = 0.25, begin: float = 0) -> svg.Motion:
     """Move down by *depth* and back over *dur* seconds, once."""
     motion.element.append(svg.AnimateTransform("translate", attribute_name="transform", additive="sum",

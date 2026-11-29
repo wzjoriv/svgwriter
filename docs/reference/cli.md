@@ -10,7 +10,7 @@ fails (no scene, ffmpeg missing) and 2 for a usage error, an unreadable file or 
 | `build [--format F ...] [--path DIR]` | Write the project's outputs (all of `[outputs] formats`, or the ones given) |
 | `preview [--port N] [--open/--no-open] [--path DIR]` | Serve a live page that redraws as controls move and files change |
 | `presets` | List project presets |
-| `sizes` | List named canvas sizes (`svg.preset.size.list()`) |
+| `sizes` | List named canvas sizes (`svg.registry.size.list()`) |
 | `shapes`, `elements` | List shape presets and element classes |
 | `draw SHAPE [--size N] [--fill C] [-o FILE]` | Write a shape preset as SVG |
 | `format INPUT [-o FILE] [--compact] [--precision N]` | Parse an SVG file and write it back out |

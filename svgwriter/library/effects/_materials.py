@@ -23,7 +23,7 @@ from ...model.elements import (
 from ...model.elements.core import Element
 from ...model.theme import Theme
 from ..gradients import blend, metallic
-from ..preset import effect
+from ..registry import effect
 from ._constants import (
     METAL_DURATION,
     METAL_EDGE,

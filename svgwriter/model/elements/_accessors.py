@@ -194,7 +194,7 @@ class Effects(_EffectNames[R_co]):
     """``element.effect``: paint, a filter and a small animation sized to the element; each returns the element.
 
     ``el.effect.neon(color="deeppink")`` and ``el.effect("neon", color="deeppink")`` are the same call. Effects
-    registered with :data:`svgwriter.preset.effect` appear here too, and so does every filter preset:
+    registered with :data:`svgwriter.registry.effect` appear here too, and so does every filter preset:
     ``el.effect.glow(4)`` sets ``el.filter = svg.filters.glow(4)`` (an effect of the same name wins).
 
     Parameters
@@ -264,7 +264,7 @@ class PathEffects(PresetAccessor["Path"]):
 
     ``el.path_effect.roughen(seed=1)`` and ``el.path_effect("roughen", seed=1)`` are the same call. Effects
     registered with ``fills=True`` return an outline to fill, so the stroke paint becomes the fill. Path
-    effects registered with :data:`svgwriter.preset.path_effect` appear here too.
+    effects registered with :data:`svgwriter.registry.path_effect` appear here too.
 
     Parameters
     ----------
@@ -303,7 +303,7 @@ class Interactions(PresetAccessor[R_co]):
     """``element.interact``: make the element respond to the pointer; each preset returns the element.
 
     ``el.interact.button()`` and ``el.interact("button")`` are the same call. Interactions registered with
-    ``@svg.preset.interaction`` appear here too.
+    ``@svg.registry.interaction`` appear here too.
 
     Parameters
     ----------

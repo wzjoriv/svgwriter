@@ -147,7 +147,7 @@ building.circle(110, 30, 20, fill="#0ea5e9", filter=svg.filters.glow(4))  # the 
 building.circle(170, 30, 20, fill="#0ea5e9").effect.sticker()            # an effect: stroke + shadow + lift
 ```
 
-This holds for plugin filters and ones you register later with `@svg.preset.filter`. Where an effect and a
+This holds for plugin filters and ones you register later with `@svg.registry.filter`. Where an effect and a
 filter share a name, the effect builds on the filter and wins in `el.effect`: `el.effect.neon()` paints a
 tube, adds the `neon` filter sized to the element and flickers, while `svg.filters.neon()` is only the glow.
 The effects are in the [Presets guide](presets.md#effects).

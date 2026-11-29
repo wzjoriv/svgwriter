@@ -71,7 +71,7 @@ class TestAnimation:
         assert (first != later).any()
 
     def test_user_effect_works_on_ranges(self) -> None:
-        @svg.preset.effect
+        @svg.registry.effect
         def ink(text: svg.Text, *, color: str = "navy") -> None:
             text.fill = color
 
@@ -79,7 +79,7 @@ class TestAnimation:
             _, line = _line()
             assert line[0:4].effect("ink", color="red").get("fill") == "red"
         finally:
-            svg.preset.effect.unregister("ink")
+            svg.registry.effect.unregister("ink")
 
 
 EFFECT_NAMES = ("fire", "ice", "smoke", "metal", "wind", "snow", "neon", "glitch")
@@ -141,7 +141,7 @@ class TestFiltersAsEffects:
         import inspect
 
         accessor = svg.circle(0, 0, 1).effect
-        assert {"glow", "glitch", "blur"} <= set(dir(accessor)) & set(svg.preset.effect.list()) & set(dir(svg.effects))
+        assert {"glow", "glitch", "blur"} <= set(dir(accessor)) & set(svg.registry.effect.list()) & set(dir(svg.effects))
         assert list(inspect.signature(accessor.glow).parameters)[:2] == ["radius", "color"]
         assert "glow" in repr(accessor)
 
@@ -151,7 +151,7 @@ class TestFiltersAsEffects:
         assert layer is not line and _filter_tags(layer)[1] == "feGaussianBlur"
 
     def test_filters_registered_later_answer(self) -> None:
-        @svg.preset.filter
+        @svg.registry.filter
         def haze(amount: float = 2.0) -> svg.Filter:
             return svg.Filter(svg.FeGaussianBlur(amount))
 
@@ -160,18 +160,18 @@ class TestFiltersAsEffects:
             assert dot.get("filter").element.children[0].get("stdDeviation") == 3
             assert "haze" in dir(dot.effect) and svg.effects.haze(svg.rect(0, 0, 2, 2)).tag == "rect"
 
-            @svg.preset.filter(name="haze", replace=True)
+            @svg.registry.filter(name="haze", replace=True)
             def thicker(amount: float = 2.0) -> svg.Filter:
                 return svg.Filter(svg.FeMorphology("dilate", amount))
 
             assert svg.circle(5, 5, 4).effect.haze().get("filter").element.children[0].tag == "feMorphology"
         finally:
-            svg.preset.filter.unregister("haze")
+            svg.registry.filter.unregister("haze")
         with pytest.raises(AttributeError):
             svg.circle(5, 5, 4).effect.haze  # noqa: B018
 
     def test_an_effect_wins_over_a_filter_of_its_name(self) -> None:
-        @svg.preset.effect(name="blur")
+        @svg.registry.effect(name="blur")
         def tinted_blur(element: svg.Element) -> None:
             element.fill = "red"
             element.filter = svg.filters.blur(1)
@@ -180,7 +180,7 @@ class TestFiltersAsEffects:
             dot = svg.circle(5, 5, 4).effect.blur()
             assert dot.get("fill") == "red"
         finally:
-            svg.preset.effect.unregister("blur")
+            svg.registry.effect.unregister("blur")
         assert svg.circle(5, 5, 4).effect.blur().get("fill") is None
 
 
@@ -193,7 +193,7 @@ class TestNeonBuildsOnTheFilter:
         assert dot.stroke.hex == "#ff1493" and dot.find(svg.Animate).get("attributeName") == "opacity"
 
     def test_follows_a_replaced_neon_filter(self) -> None:
-        @svg.preset.filter(name="neon", replace=True)
+        @svg.registry.filter(name="neon", replace=True)
         def plain(color: object = None, *, blur: float = 1, **kwargs: object) -> svg.Filter:
             return svg.Filter(svg.FeGaussianBlur(blur), **kwargs)
 
@@ -201,7 +201,7 @@ class TestNeonBuildsOnTheFilter:
             dot = svg.circle(0, 0, 16).effect.neon(animate=False)
             assert [child.tag for child in dot.get("filter").element] == ["feGaussianBlur"]
         finally:
-            svg.preset.filter.unregister("neon")
+            svg.registry.filter.unregister("neon")
 
 
 LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")

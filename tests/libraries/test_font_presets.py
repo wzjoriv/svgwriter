@@ -25,40 +25,40 @@ def _width(family: str) -> float:
 
 
 def test_font_is_a_preset_kind():
-    assert svg.preset.KINDS["font"] is FONTS is svg.preset.font
+    assert svg.registry.KINDS["font"] is FONTS is svg.registry.font
     assert FONTS.group == "svgwriter.font"
 
 
 def test_registered_font_is_measured_and_unregistering_restores(clean_fonts):
     before = _width("SvgwPresetBox")
-    assert svg.preset.font(_box_font("SvgwPresetBox")) == ["SvgwPresetBox"]
+    assert svg.registry.font(_box_font("SvgwPresetBox")) == ["SvgwPresetBox"]
     assert _width("svgwpresetbox") == pytest.approx(140, abs=0.5)
-    svg.preset.font.unregister("SvgwPresetBox")
+    svg.registry.font.unregister("SvgwPresetBox")
     assert _width("SvgwPresetBox") == pytest.approx(before)
 
 
 def test_registered_font_wins_over_installed_and_generic_names(clean_fonts):
-    svg.preset.font(_box_font("Whatever"), name="serif")
+    svg.registry.font(_box_font("Whatever"), name="serif")
     assert _width("serif") == pytest.approx(140, abs=0.5)
 
 
 def test_taken_names_raise_unless_replaced(clean_fonts):
-    svg.preset.font(_box_font("SvgwTaken"))
+    svg.registry.font(_box_font("SvgwTaken"))
     with pytest.raises(ValueError, match=r"already registered; register all of a family's files in one call.*replace=True"):
-        svg.preset.font(_box_font("SvgwTaken"))
-    assert svg.preset.font(_box_font("SvgwTaken"), replace=True) == ["SvgwTaken"]
+        svg.registry.font(_box_font("SvgwTaken"))
+    assert svg.registry.font(_box_font("SvgwTaken"), replace=True) == ["SvgwTaken"]
     with pytest.raises(TypeError, match="call"):
-        svg.preset.font.register()
+        svg.registry.font.register()
 
 
 def test_folders_group_files_by_family(clean_fonts, tmp_path):
     (tmp_path / "a.ttf").write_bytes(_box_font("SvgwFolderA"))
     (tmp_path / "b.ttf").write_bytes(_box_font("SvgwFolderB"))
     (tmp_path / "notes.txt").write_text("not a font", encoding="utf-8")
-    assert svg.preset.font(tmp_path) == ["SvgwFolderA", "SvgwFolderB"]
+    assert svg.registry.font(tmp_path) == ["SvgwFolderA", "SvgwFolderB"]
     (tmp_path / "empty").mkdir()
     with pytest.raises(ValueError, match="no font files"):
-        svg.preset.font(tmp_path / "empty")
+        svg.registry.font(tmp_path / "empty")
 
 
 def test_registered_font_renders_to_png_and_pdf(clean_fonts, tmp_path):
@@ -72,7 +72,7 @@ def test_registered_font_renders_to_png_and_pdf(clean_fonts, tmp_path):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         fallback = render(".png"), render(".pdf")
-    svg.preset.font(_box_font("SvgwRenderBox"))
+    svg.registry.font(_box_font("SvgwRenderBox"))
     assert render(".png") != fallback[0]
     assert render(".pdf") != fallback[1]
 

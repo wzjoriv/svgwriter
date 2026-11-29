@@ -35,8 +35,8 @@ def _drawing(kind: str, name: str) -> svg.Document:
 @pytest.mark.parametrize(("kind", "name"), ENTRIES)
 class TestEveryPreset:
     def test_listed_and_named(self, kind: str, name: str) -> None:
-        assert name in svg.preset.KINDS[kind].list()
-        assert getattr(CATALOGUES[kind], name) is svg.preset.KINDS[kind].get(name)
+        assert name in svg.registry.KINDS[kind].list()
+        assert getattr(CATALOGUES[kind], name) is svg.registry.KINDS[kind].get(name)
 
     def test_writes_wellformed_svg(self, kind: str, name: str) -> None:
         wellformed(_drawing(kind, name).to_string())
@@ -59,30 +59,30 @@ class TestCatalogues:
             svg.patterns.stripe  # noqa: B018
 
     def test_user_presets_join_their_catalogue(self) -> None:
-        @svg.preset.pattern
+        @svg.registry.pattern
         def bricks(size: float = 4) -> svg.Pattern:
             return svg.Pattern(svg.rect(0, 0, size, size / 2), width=size, height=size)
 
         try:
             assert svg.patterns.bricks is bricks and "bricks" in dir(svg.patterns)
         finally:
-            svg.preset.pattern.unregister("bricks")
+            svg.registry.pattern.unregister("bricks")
         assert "bricks" not in dir(svg.patterns)
 
     def test_replacing_a_builtin_answers_with_the_replacement(self) -> None:
-        @svg.preset.filter(name="blur", replace=True)
+        @svg.registry.filter(name="blur", replace=True)
         def sharp() -> svg.Filter:
             return svg.Filter()
 
         try:
             assert svg.filters.blur is sharp
         finally:
-            svg.preset.filter.unregister("blur")
+            svg.registry.filter.unregister("blur")
         assert svg.filters.blur is not sharp
 
     @pytest.mark.parametrize("kind", ["pattern", "filter", "gradient", "marker"])
     def test_wrong_return_type_fails_loudly(self, kind: str) -> None:
-        decorator = getattr(svg.preset, kind)
+        decorator = getattr(svg.registry, kind)
 
         @decorator(name="broken")
         def broken() -> svg.Element:
@@ -92,8 +92,8 @@ class TestCatalogues:
             with pytest.raises(TypeError, match=f"{kind} 'broken' returned Circle"):
                 broken()
         finally:
-            svg.preset.KINDS[kind].unregister("broken")
+            svg.registry.KINDS[kind].unregister("broken")
 
     def test_taken_name_names_the_owner(self) -> None:
         with pytest.raises(ValueError, match="built in"):
-            svg.preset.marker(name="arrow")(lambda: svg.Marker())
+            svg.registry.marker(name="arrow")(lambda: svg.Marker())

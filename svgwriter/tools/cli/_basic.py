@@ -14,7 +14,7 @@ import click
 from ...document import Document
 from ...formats.io.parser import Strictness, parse_file
 from ...formats.io.writer import SerializeOptions
-from ...library import preset
+from ...library import registry
 from ...model.elements.core import Category, Element
 from ._constants import CANVAS_MARGIN, DEFAULT_CANVAS, DRAW_LAYOUTS, SIZE_COLUMN, STROKE_WIDTH
 
@@ -66,15 +66,15 @@ def emit(root: Element, output: str | None, compact: bool, precision: int) -> No
 @click.command()
 def shapes() -> None:
     """List registered composite shapes."""
-    for name in preset.shape.list():
+    for name in registry.shape.list():
         click.echo(name)
 
 
 @click.command()
 def sizes() -> None:
     """List named canvas sizes (Document(size=...))."""
-    for name in preset.size.list():
-        click.echo(f"{name:<{SIZE_COLUMN}} {preset.size.get(name)}")
+    for name in registry.size.list():
+        click.echo(f"{name:<{SIZE_COLUMN}} {registry.size.get(name)}")
 
 
 @click.command()
@@ -95,7 +95,7 @@ def elements() -> None:
 def draw(shape: str, size: float, fill: str, stroke: str | None, output: str | None, compact: bool, precision: int) -> None:
     """Render a registered shape (a name from `svgwriter shapes`)."""
     try:
-        factory = preset.shape.get(shape)
+        factory = registry.shape.get(shape)
     except KeyError as error:
         raise click.BadParameter(error.args[0], param_hint="SHAPE") from None
     doc = Document(size, size)

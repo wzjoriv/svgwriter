@@ -1,6 +1,6 @@
 """
 Interpolation between numbers, colors, transforms, path data and whole elements (morphing), through the
-interpolator registry (``svg.preset.interpolator``).
+interpolator registry (``svg.registry.interpolator``).
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def interpolate(a: T, b: T, t: float) -> T:
     Inside elements, attribute values that cannot be blended (keywords,
     different strings, lists of different lengths) switch at ``t = 0.5``, as
     SMIL's discrete mode does. Each kind of value blends with an
-    interpolator; add or replace them with ``@svg.preset.interpolator``.
+    interpolator; add or replace them with ``@svg.registry.interpolator``.
 
     Parameters
     ----------
@@ -69,10 +69,10 @@ def interpolate(a: T, b: T, t: float) -> T:
     >>> svg.interpolate(1, "bold", 0.5)
     Traceback (most recent call last):
     ...
-    TypeError: cannot interpolate int and str; teach it with @svg.preset.interpolator
+    TypeError: cannot interpolate int and str; teach it with @svg.registry.interpolator
     """
     blend = INTERPOLATORS.match(a, b)
     if blend is None:
         raise TypeError(f"cannot interpolate {type(a).__name__} and {type(b).__name__}; "
-                        "teach it with @svg.preset.interpolator")
+                        "teach it with @svg.registry.interpolator")
     return blend(a, b, t)  # type: ignore[no-any-return]

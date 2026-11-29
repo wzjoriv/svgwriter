@@ -22,7 +22,7 @@ from ...model.elements import (
 )
 from ...model.elements.core import Element
 from ..gradients import blend
-from ..preset import effect
+from ..registry import effect
 from ._constants import (
     FIRE_COLORS,
     FIRE_DURATION,

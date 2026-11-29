@@ -21,7 +21,7 @@ from ...model.elements import (
     MorphologyOperator,
     StandardInput,
 )
-from ..preset import filter
+from ..registry import filter
 from ._constants import (
     EMBOSS_KERNEL,
     FALLBACK_INK,

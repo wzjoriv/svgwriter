@@ -1,6 +1,6 @@
 """
 Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"stamp"`` and ``"taper"``; add your own with
-``@svg.preset.path_effect``.
+``@svg.registry.path_effect``.
 
 Each turns an outline into new path data, so every format draws the result as it looks here.
 """

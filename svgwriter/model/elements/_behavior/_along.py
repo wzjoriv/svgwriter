@@ -337,7 +337,7 @@ class AlongPath:
 
         ``el.path_effect.roughen(seed=1)`` or, with the name as data, ``el.path_effect("roughen", seed=1)``.
         The built-in effects are ``roughen``, ``dash``, ``stamp`` and ``taper``; ones registered with
-        :data:`svgwriter.preset.path_effect` appear too. Effects registered with ``fills=True`` return an
+        :data:`svgwriter.registry.path_effect` appear too. Effects registered with ``fills=True`` return an
         outline to fill, so the stroke paint becomes the fill.
 
         Returns

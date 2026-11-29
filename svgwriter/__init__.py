@@ -27,7 +27,7 @@ model
     ``svg.batch.circles``).
 library
     Ready-made content: ``paths``, ``graphs``, ``patterns``, ``gradients``, ``filters``,
-    ``markers``, ``effects``, ``interactions``, ``preset`` and ``fonts``
+    ``markers``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.FontBuilder``).
 formats
     Files: ``export`` (format registry by name or extension), ``io``
@@ -64,7 +64,17 @@ from .document import Document
 from .formats import Format, export, inkscape
 from .formats import io as io
 from .formats.io.writer import SerializeOptions, to_string, write
-from .library import effects, filters, fonts, gradients, interactions, markers, path_effects, patterns, preset
+from .library import (
+    effects,
+    filters,
+    fonts,
+    gradients,
+    interactions,
+    markers,
+    path_effects,
+    patterns,
+    registry,
+)
 from .library import graphs as graphs
 from .library import paths as paths
 from .library.fonts import FontBuilder
@@ -236,7 +246,7 @@ __all__ = [
     "ops",
     "path_effects",
     "patterns",
-    "preset",
+    "registry",
     "project",
     "Project",
     "percent",

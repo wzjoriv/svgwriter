@@ -15,7 +15,7 @@ from ...model.elements import Animate, FeDistantLight, FeOffset, FeSpotLight, Fe
 from ...model.elements.core import Element
 from ...model.theme import Theme
 from ..gradients import blend, metallic
-from ..preset import effect
+from ..registry import effect
 from ._constants import (
     EMBOSS_DEPTH,
     EMBOSS_DURATION,

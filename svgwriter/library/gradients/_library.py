@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 from ...model.color.color import Color, as_color
 from ...model.elements import LinearGradient, Pattern, RadialGradient, Rect, Stop
 from ...model.theme import Theme
-from ..preset import gradient
+from ..registry import gradient
 from ._constants import (
     IRIDESCENT_CHROMA,
     IRIDESCENT_LIGHTNESS,

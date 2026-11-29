@@ -194,7 +194,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     @property
     def interact(self) -> Interactions[Self]:
         """Interaction presets for this element: ``button.interact.button()`` or ``button.interact("button")``;
-        add your own with ``@svg.preset.interaction``.
+        add your own with ``@svg.registry.interaction``.
 
         Returns
         -------
@@ -261,7 +261,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
         See Also
         --------
-        svgwriter.library.preset.behavior : Write a behavior.
+        svgwriter.library.registry.behavior : Write a behavior.
 
         Examples
         --------
