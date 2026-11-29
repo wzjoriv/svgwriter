@@ -27,8 +27,8 @@ CLIPS = {"Title": TitleSlide, "Eight planets": Planets, "700× wider": Betelgeus
 
 
 @svg.widgets.controls(
-    scene=svg.widgets.Segmented(list(CLIPS), value="Eight planets"),
-    speed=svg.widgets.Slider(0.25, 4, step=0.25, value=1.0, label="time scale"),
+    scene=svg.widgets.Segmented(list(CLIPS)),
+    speed=svg.widgets.Slider(0.25, 4, step=0.25, label="time scale"),
 )
 def lesson(doc: svg.Document, *, scene: str = "Eight planets", speed: float = 1.0) -> svg.Document:
     """The chosen clip with its clock running *speed* times as fast, baked into an animated document."""
