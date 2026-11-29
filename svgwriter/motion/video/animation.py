@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Final, TypeAlias
 
 from ..._internal._registry import Registry
 from ..._internal._typing import AnyPath
-from ...errors import UnknownNameError
 from ._constants import FRAME_PATTERN, FRAME_SUFFIX, TIME_SCALE, TIMECOUNT_RE
 from ._ffmpeg import encode, find_ffmpeg
 from .frames import Frame, FrameData, frame_times, to_frame
@@ -38,7 +37,7 @@ Update: TypeAlias = "Callable[[Document, float], object]"
 
 DEFAULT_FPS: Final = 30.0
 
-renderers: Final[Registry[Callable[[Document, float], FrameData]]] = Registry("renderer")
+renderers: Final[Registry[Callable[[Document, float], FrameData]]] = Registry("renderer", adds="svg.renderers.register")
 """Renderers by name, chosen with ``renderer="name"``: ``@svg.renderers.register`` adds one.
 
 Examples
@@ -97,7 +96,7 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     >>> resolve_renderer("nope")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown renderer 'nope'; registered: skia
+    svgwriter.errors.UnknownNameError: unknown renderer 'nope' (svg.renderers.register adds one)
     """
     if callable(renderer):
         return renderer
@@ -111,7 +110,7 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     if not sep:
         found = renderers.find(renderer)
         if found is None:
-            raise UnknownNameError(f"{renderers.unknown(renderer)}; registered: {', '.join(renderers.list())}")
+            raise renderers.missing(renderer)
         return found
     found = getattr(importlib.import_module(module_name), attribute)
     if not callable(found):

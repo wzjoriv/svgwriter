@@ -35,3 +35,8 @@ def load_formats() -> None:
     >>> load_formats()
     """
     from . import _diagram, _html, _office, _plotter, _raster, _scene, _svg, _text, _vector  # noqa: F401
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -36,7 +36,7 @@ def test_triggers_read_back_as_click_starts(tmp_path):
 
 
 def test_hover_starts_have_no_trigger_and_keep_the_resting_state(tmp_path):
-    with pytest.warns(UserWarning, match="PowerPoint cannot play these animations"):
+    with pytest.warns(svg.errors.ExportLossWarning, match=r"animations? dropped \(PowerPoint can't play"):
         path = _deck(tmp_path, "hover")
     xml = zipfile.ZipFile(path).read("ppt/slides/slide1.xml").decode()
     assert "interactiveSeq" not in xml

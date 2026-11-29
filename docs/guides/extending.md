@@ -6,11 +6,14 @@ Everything svgwriter finds by name lives in a registry, and every registry works
 | --- | --- |
 | `@registry.register`, `@registry.register(name=..., replace=True)`, `registry.register(item)` | adds an entry, under its own name unless `name=` is given |
 | `registry.list()` | every name, built-in ones first |
-| `registry.get(name)` | the entry; an unknown name raises `svg.errors.UnknownNameError` suggesting the closest names |
+| `registry.get(name)` | the entry; an unknown name raises `svg.errors.UnknownNameError` suggesting the closest names and what adds one |
 | `registry.unregister(name)` | removes an entry you added; a built-in you replaced comes back |
 
 A taken name raises `ValueError` naming the function or module that owns it, built-ins included;
-`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is both a `KeyError` and a `ValueError`.
+`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError`, a `ValueError` and an
+`AttributeError`, and every lookup raises it with one message, whether by call or attribute:
+`el.effect.neonn` and `el.effect("neonn")` both say
+`unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)`.
 
 | Registry | Entries | Entry-point group |
 | --- | --- | --- |

@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import difflib
 from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypeVar
@@ -16,6 +17,7 @@ from ._document.sizes import PageSize, page_size
 from ._document.sizing import Sizing
 from ._document.theming import Theming
 from ._document.typography import Typography
+from ._internal._constants import SUGGESTIONS
 from ._internal._tree import attach_cursor
 from ._internal._typing import AnyPath, Stack
 from .model.elements.core import Element, ElementFactory
@@ -117,6 +119,27 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
             set_document_theme(root, None)  # the fallback may still change, so as_role waits for output
         self._stack: Stack[Element] = Stack([root])
         attach_cursor(root, self._stack)
+
+    def __getattr__(self, name: str) -> Any:
+        """Only reached for a missing attribute: raise AttributeError suggesting the closest public names.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> try:
+        ...     svg.Document(10, 10).sav
+        ... except AttributeError as error:
+        ...     print(error)
+        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_async'?
+        """
+        message = f"{type(self).__name__!r} object has no attribute {name!r}"
+        if not name.startswith("_"):
+            names = [member for member in dir(type(self)) if not member.startswith("_")]
+            close = [member for member in names if member.startswith(name)][:SUGGESTIONS] \
+                or difflib.get_close_matches(name, names, n=SUGGESTIONS)
+            if close:
+                message += f"; did you mean {' or '.join(map(repr, close))}?"
+        raise AttributeError(message, name=name, obj=self)
 
     @classmethod
     def from_string(cls, text: str | bytes, format: str = "svg", *, strictness: Strictness | None = None,
@@ -223,3 +246,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         doc = cls(width, height, **kwargs)
         yield doc
         doc.save(path, options=options)
+
+
+from ._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

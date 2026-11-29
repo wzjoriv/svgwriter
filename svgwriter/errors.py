@@ -11,13 +11,14 @@ Examples
 ...     svg.themes.get("drak")
 ... except svg.errors.UnknownNameError as error:
 ...     print(type(error).__module__, error)
-svgwriter.errors unknown theme 'drak'; did you mean 'dark'?
+svgwriter.errors unknown theme 'drak'; did you mean 'dark'? (svg.themes.register adds one)
 """
 
 from __future__ import annotations
 
 from ._internal._errors import (
     DiagramToolError,
+    ExportLossWarning,
     FFmpegError,
     FFmpegNotFoundError,
     OfficeExtraError,
@@ -34,6 +35,7 @@ from ._internal._errors import (
 
 __all__ = [
     "DiagramToolError",
+    "ExportLossWarning",
     "FFmpegError",
     "FFmpegNotFoundError",
     "OfficeExtraError",
@@ -47,3 +49,8 @@ __all__ = [
     "UnknownKeywordError",
     "UnknownNameError",
 ]
+
+
+from ._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

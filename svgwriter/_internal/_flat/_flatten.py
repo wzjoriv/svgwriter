@@ -5,11 +5,11 @@ Flatten a document into filled and stroked paths in page coordinates for simple 
 from __future__ import annotations
 
 import math
-import warnings
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from .._constants import DEFAULT_MITER, DROPPED_EFFECTS, EFFECT_FREE, MAX_SEGMENTS, NONE
+from .._losses import lost
 from .._tree import ancestors
 from ._paints import _paint, _shading
 from ._patterns import _ancestry, _expand_patterns
@@ -210,17 +210,19 @@ def _hidden(leaf: Element, root: Element) -> bool:
     return str(computed(leaf, "visibility", "visible")) in ("hidden", "collapse")
 
 
-def _effects_and_link(leaf: Element, root: Element) -> tuple[list[str], str | None]:
-    """The masks, filters and markers on *leaf* or its ancestors (dropped by flattening) and its link."""
-    dropped: list[str] = []
+def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int]], str | None]:
+    """The masks and filters on *leaf* or its ancestors (dropped by flattening), each with the outermost element
+    that has it, and the link."""
+    dropped: dict[str, int] = {}
     link: str | None = None
     node: Element | None = leaf
     while node is not None and node is not root:
-        dropped += [name for name, attributes in DROPPED_EFFECTS.items() if any(node.get(a) for a in attributes)]
+        dropped |= {name: id(node) for name, attributes in DROPPED_EFFECTS.items()
+                    if any(node.get(a) for a in attributes)}
         if link is None and node.tag == "a":
             link = str(node.get("href") or node.get("xlink:href") or "") or None
         node = node.parent
-    return dropped, link
+    return list(dropped.items()), link
 
 
 def _effects_as_images(root: Element, scale: float) -> None:
@@ -240,9 +242,16 @@ def _effects_as_images(root: Element, scale: float) -> None:
         parent.insert(parent.children.index(element), picture)
         parent.remove(element)
         replaced += 1
-    if replaced:
-        warnings.warn(f"{replaced} element(s) with filters or masks were drawn as images (fallback='image'); "
-                      "pass fallback='drop' to keep them as shapes without the effect", stacklevel=4)
+    lost("element with filters or masks drawn as an image (fallback='drop' keeps it as shapes)",
+         "elements with filters or masks drawn as images (fallback='drop' keeps them as shapes)", replaced)
+
+
+def _effect_texts(root: Element) -> int:
+    """How many ``<text>`` elements carry a filter or mask, themselves or through an ancestor (text written
+    as real text loses it)."""
+    effects = [attribute for attributes in DROPPED_EFFECTS.values() for attribute in attributes]
+    return sum(1 for element in root.iter() if element.tag == "text" and any(
+        node.get(name) for node in (element, *ancestors(element)) for name in effects))
 
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
@@ -274,8 +283,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
 
     Warns
     -----
-    UserWarning
-        When elements cannot be represented and are skipped.
+    svgwriter.errors.ExportLossWarning
+        When elements cannot be represented and are skipped (joined into the export's one report).
 
     See Also
     --------
@@ -309,6 +318,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         view = view_matrix(document, width, height)
         source = document.root
         if text:
+            lost("text effect dropped (the text stays editable)", "text effects dropped (the text stays editable)",
+                 _effect_texts(source))
             source = source.clone()
             for element in [e for e in source.iter() if e.tag == "text"]:
                 if element.parent is not None:
@@ -320,6 +331,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     rules = rules_of(root)
     items: list[Item] = []
     skipped: list[str] = []
+    effect_owners: dict[str, set[int]] = {}
     images: list[tuple[int, Any, Any]] = []
     for leaf in drawable_order(root):
         if _hidden(leaf, root):
@@ -338,7 +350,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             continue
         inherited, opacity = _ancestry(leaf, root)
         dropped, link = _effects_and_link(leaf, root)
-        skipped += dropped
+        for name, owner in dropped:
+            effect_owners.setdefault(name, set()).add(owner)
         matrix = view @ inherited
         opacity *= float(leaf.get("opacity", 1.0))
         stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
@@ -362,16 +375,29 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         ))
     if color_glyphs and not text and _has_emoji(document):
         skipped.append("colour emoji")
-    reported = [entry for entry in skipped if entry.strip("<>") not in handled]
-    if reported:
-        warnings.warn(f"not representable in this format, skipped: {', '.join(sorted(set(reported)))}",
-                      stacklevel=3)
+    skipped += sorted(effect_owners)
+    _report(skipped, effect_owners, handled)
     texts = []
     if text:
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
     return Scene(width, height, items, skipped, texts, images)
+
+
+def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:
+    """Note what flattening left out: effects by the elements that had them, skipped elements by tag."""
+    for name, owners in effect_owners.items():
+        lost(f"{name} dropped", f"{name}s dropped", len(owners))
+    counts: dict[str, int] = {}
+    for entry in skipped:
+        if entry not in effect_owners and entry.strip("<>") not in handled:
+            counts[entry] = counts.get(entry, 0) + 1
+    for entry, count in counts.items():
+        if entry.startswith("<"):
+            lost(f"{entry} element skipped", f"{entry} elements skipped", count)
+        else:
+            lost(f"{entry} dropped", f"{entry} dropped", count)
 
 
 def _has_emoji(document: Document) -> bool:

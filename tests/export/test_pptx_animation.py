@@ -68,9 +68,9 @@ class TestExport:
         doc = svg.Document(20, 20)
         path = doc.path("M0 0 L5 5")
         path.animate.morph(svg.path("M0 0 L5 0")).draw()
-        with pytest.warns(UserWarning, match="dropped: animate d on <path>, animate stroke-dashoffset") as caught:
+        with pytest.warns(svg.errors.ExportLossWarning, match=r"can't play them\): animate d on <path>, animate stroke-dashoffset") as caught:
             svg.export.export(doc, "pptx")
-        assert len([w for w in caught if "PowerPoint" in str(w.message)]) == 1
+        assert len([w for w in caught if w.category is svg.errors.ExportLossWarning]) == 1
 
     def test_motion_in_slide_fractions(self) -> None:
         xml = timing_xml([(2, Effect("motion", points=((0, 0), (50, 25))))], (200, 100))

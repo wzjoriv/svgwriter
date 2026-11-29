@@ -16,3 +16,8 @@ from .theme import RoleSource, Theme, themes
 __all__ = ["themes", "Fonts", "Palette", "PaletteSource", "RoleSource", "Theme"]
 
 register_builtins()
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

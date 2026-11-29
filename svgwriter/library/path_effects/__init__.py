@@ -131,3 +131,8 @@ def taper(data: PathData, *, widths: _ops.Widths = (1.0, 6.0, 1.0), samples: int
     ('navy', 'none')
     """
     return _ops.taper(data, widths, samples=samples)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

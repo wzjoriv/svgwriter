@@ -92,7 +92,7 @@ class ProjectPresets(Registry[Preset]):
         return Preset(name, item.description, path, item.extends)
 
 
-presets: Final = ProjectPresets("preset", group=ENTRY_POINT_PREFIX + "project_preset")
+presets: Final = ProjectPresets("preset", group=ENTRY_POINT_PREFIX + "project_preset", adds="svg.project.presets.register")
 """Every project preset by name; ``svgwriter presets`` lists them."""
 
 

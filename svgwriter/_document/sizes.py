@@ -8,7 +8,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .._internal._presets import SIZES
-from ..errors import UnknownNameError
 from ..model.units.lengths import Length, Unit
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
 
@@ -191,7 +190,7 @@ def page_size(size: str | PageSize) -> tuple[Length, Length]:
     >>> svg.page_size("a44")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.preset.size.list() lists every size)
+    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.preset.size adds one)
     """
     if isinstance(size, PageSize):
         return size.lengths
@@ -201,7 +200,7 @@ def page_size(size: str | PageSize) -> tuple[Length, Length]:
             base, turn = size.removesuffix(suffix), suffix
     page = SIZES.find(base)
     if page is None:
-        raise UnknownNameError(f"{SIZES.unknown(size if turn is None else base)} (svg.preset.size.list() lists every size)")
+        raise SIZES.missing(size if turn is None else base)
     if turn is not None:
         page = page.landscape if turn == LANDSCAPE_SUFFIX else page.portrait
     return page.lengths

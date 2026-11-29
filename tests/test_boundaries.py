@@ -112,3 +112,22 @@ def test_all_names_exist(name: str) -> None:
         if isinstance(value, ModuleType):
             owner, _, leaf = value.__name__.rpartition(".")
             assert leaf == exported and (owner == name or owner.startswith(f"{name}.")), f"{name}.{exported} is {value.__name__}"
+
+
+def _namespaces() -> list[str]:
+    """The modules reachable as ``svg.<name>`` (the ones users inspect and complete), plus ``svg.ops.path_effects``."""
+    import svgwriter as svg
+
+    names = {value.__name__ for value in (getattr(svg, name) for name in dir(svg)) if isinstance(value, ModuleType)}
+    return sorted(names | {"svgwriter", "svgwriter.ops", "svgwriter.ops.path_effects"})
+
+
+@pytest.mark.parametrize("name", _namespaces())
+def test_public_namespaces_hide_implementation_imports(name: str) -> None:
+    from svgwriter._internal._namespace import stray
+
+    module = importlib.import_module(name)
+    exported = set(getattr(module, "__all__", ()))
+    leaked = [entry for entry in dir(module) if not entry.startswith("_") and entry not in exported
+              and (entry == "TYPE_CHECKING" or stray(getattr(module, entry)))]
+    assert not leaked, f"dir({name}) shows implementation imports: {leaked}"

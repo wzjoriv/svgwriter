@@ -6,11 +6,11 @@ from __future__ import annotations
 
 import io
 import math
-import warnings
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import escape
 
+from ...._internal._losses import lost
 from . import require
 from ._constants import (
     A14_NS,
@@ -98,9 +98,8 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
         for equation in equations:
             _equation(slide, equation, place)
         dropped += animated.write(slide, (width, height))
-    if dropped:
-        warnings.warn(f"PowerPoint cannot play these animations, dropped: {', '.join(sorted(set(dropped)))}",
-                      stacklevel=3)
+    lost("animation dropped (PowerPoint can't play it)", "animations dropped (PowerPoint can't play them)",
+         len(dropped), sorted(set(dropped)))
     buffer = io.BytesIO()
     deck.save(buffer)
     return buffer.getvalue()

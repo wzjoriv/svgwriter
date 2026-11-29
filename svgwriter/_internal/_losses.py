@@ -1,0 +1,121 @@
+"""
+What an export could not keep, gathered while one format writes and reported once as an ``ExportLossWarning``.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import functools
+import os
+import sys
+import warnings
+from collections.abc import Callable, Generator, Iterable
+from contextlib import contextmanager
+from contextvars import ContextVar
+from typing import Any
+
+from ._constants import HOVER_STYLE
+from ._errors import ExportLossWarning
+
+__all__ = ["count_hovers", "lost", "reported", "reporting"]
+
+_PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class _Losses:
+    """The losses of one export by phrase, in the order first met: count, plural phrase, details."""
+
+    def __init__(self, label: str) -> None:
+        self.label = label
+        self.entries: dict[str, list[Any]] = {}
+
+    def add(self, singular: str, plural: str, count: int, details: Iterable[str]) -> None:
+        entry = self.entries.setdefault(singular, [0, plural, {}])
+        entry[0] += count
+        entry[2].update(dict.fromkeys(details))
+
+    def message(self) -> str:
+        parts = []
+        for singular, (count, plural, details) in self.entries.items():
+            listed = f": {', '.join(details)}" if details else ""
+            parts.append(f"{count} {singular if count == 1 else plural}{listed}")
+        return f"{self.label}: {'; '.join(parts)}"
+
+
+_ACTIVE: ContextVar[_Losses | None] = ContextVar("svgwriter_export_losses", default=None)
+
+
+def lost(singular: str, plural: str | None = None, count: int = 1, details: Iterable[str] = ()) -> None:
+    """Note that *count* things (*singular* / *plural* describe them and what happened) did not survive.
+
+    Inside :func:`reporting` it joins the export's single warning; elsewhere it warns on its own.
+    """
+    if count <= 0:
+        return
+    losses = _ACTIVE.get()
+    if losses is None:
+        alone = _Losses("export")
+        alone.add(singular, plural or singular, count, details)
+        _warn(alone)
+        return
+    losses.add(singular, plural or singular, count, details)
+
+
+@contextmanager
+def reporting(label: str) -> Generator[None, None, None]:
+    """Gather :func:`lost` notes until the block ends, then warn once; nested blocks join the outermost."""
+    if _ACTIVE.get() is not None:
+        yield
+        return
+    losses = _Losses(label)
+    token = _ACTIVE.set(losses)
+    try:
+        yield
+    finally:
+        _ACTIVE.reset(token)
+    if losses.entries:
+        _warn(losses)
+
+
+def reported(write: Callable[..., Any], label: str, interactive: bool) -> Callable[..., Any]:
+    """Wrap a format's ``write`` so it reports its losses once, hover interactions included when not *interactive*.
+
+    *write* is a plain function, a method or a ``staticmethod``; the document is its last positional argument.
+    """
+    if isinstance(write, staticmethod):
+        return staticmethod(reported(write.__func__, label, interactive))
+
+    @functools.wraps(write)
+    def wrapper(*args: Any, **options: Any) -> Any:
+        document = args[-1]
+        with reporting(label):
+            result = write(*args, **options)
+            if not interactive:
+                hovers = count_hovers(document)
+                lost("hover interaction dropped (resting state)", "hover interactions dropped (resting state)",
+                     hovers)
+        return result
+
+    return wrapper
+
+
+def count_hovers(document: Any) -> int:
+    """How many elements of *document* (or a list of documents) have a hover style."""
+    documents = document if isinstance(document, (list, tuple)) else [document]
+    root = (getattr(page, "root", None) for page in documents)
+    return sum(1 for top in root if top is not None for element in top.iter() if element.__dict__.get(HOVER_STYLE))
+
+
+def _warn(losses: _Losses) -> None:
+    warnings.warn(losses.message(), ExportLossWarning, stacklevel=_outside())
+
+
+def _outside() -> int:
+    """The ``stacklevel`` of the first caller outside svgwriter, so the warning points at the user's line."""
+    frame = sys._getframe(2)
+    level = 2
+    while frame is not None and (frame.f_code.co_filename.startswith(_PACKAGE_DIR)
+                                 or frame.f_code.co_filename == contextlib.__file__):
+        frame = frame.f_back  # type: ignore[assignment]
+        level += 1
+    return level

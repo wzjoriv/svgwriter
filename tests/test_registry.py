@@ -89,3 +89,39 @@ class TestRegistry:
 def test_top_level_typos_suggest() -> None:
     with pytest.raises(AttributeError, match="did you mean 'circle'"):
         svg.circel  # noqa: B018
+
+
+def _registries() -> list[Registry[object]]:
+    from svgwriter.tools.cli import commands
+
+    return [*svg.preset.KINDS.values(), svg.themes, FORMATS, svg.renderers, commands, svg.project.presets]
+
+
+@pytest.mark.parametrize("registry", _registries(), ids=lambda registry: registry.kind)
+def test_unknown_names_raise_one_error_with_one_message(registry: Registry[object]) -> None:
+    with pytest.raises(svg.errors.UnknownNameError) as raised:
+        registry.get("zzz_unknown")
+    message = str(raised.value)
+    assert message.startswith(f"unknown {registry.kind} 'zzz_unknown'") and message.endswith(f"({registry.adds} adds one)")
+    assert isinstance(raised.value, KeyError) and isinstance(raised.value, ValueError)
+    assert isinstance(raised.value, AttributeError)
+
+
+def test_every_access_style_raises_the_same_error() -> None:
+    element = svg.rect(0, 0, 1, 1)
+    expected = "unknown effect 'neonn'; did you mean 'neon'? (svg.preset.effect adds one)"
+    for lookup in (lambda: element.effect.neonn, lambda: element.effect("neonn"), lambda: svg.preset.effect.get("neonn"),
+                   lambda: svg.effects.neonn):
+        with pytest.raises(svg.errors.UnknownNameError) as raised:
+            lookup()
+        assert str(raised.value) == expected
+    with pytest.raises(AttributeError, match="did you mean 'glow'"):
+        svg.filters.glowy  # noqa: B018
+    with pytest.raises(KeyError, match="unknown theme 'drak'; did you mean 'dark'"):
+        svg.themes.get("drak")
+    assert not hasattr(element.effect, "neonn") and getattr(svg.filters, "glowy", None) is None
+
+
+def test_accessors_list_presets_not_plumbing() -> None:
+    names = dir(svg.rect(0, 0, 1, 1).effect)
+    assert "neon" in names and "apply" in names and "registry" not in names and "target" not in names

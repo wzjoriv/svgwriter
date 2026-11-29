@@ -35,7 +35,7 @@ from ._project import add_project_commands
 
 __all__ = ["commands", "app", "main"]
 
-commands: Final[Registry[click.Command]] = Registry("command")
+commands: Final[Registry[click.Command]] = Registry("command", adds="svg.tools.cli.commands.register")
 """Commands beside the built-in ones: ``commands.register(command)``, or the ``svgwriter.command`` entry points.
 
 Examples
