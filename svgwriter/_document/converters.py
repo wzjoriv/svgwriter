@@ -9,13 +9,13 @@ from __future__ import annotations
 
 import io
 import sys
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
 from .._internal._platform import missing
 from .._internal._presets import CONVERTERS, Converter
-from ._constants import RASTER_REPRS
+from ._constants import EFFECT_DPI, RASTER_REPRS
 
 if TYPE_CHECKING:
     from ..document import Document
@@ -91,18 +91,23 @@ class NumpyConverter(Converter):
 
 @CONVERTERS.register
 class MatplotlibConverter(Converter):
-    """Draws onto matplotlib axes (``ax=``, ``flip=True``) as editable artists; figures (``savefig``) in."""
+    """Draws onto matplotlib axes and figures as native artists (``extent=``, ``keep_aspect=``, ``zorder=``,
+    ``fallback=``, ``dpi=``); figures (``savefig``) in."""
 
     name = "matplotlib"
 
-    def to(self, document: Document, *, ax: Any = None, flip: bool = True, **options: Any) -> list[Any]:
-        if options:
-            raise TypeError(f"the matplotlib converter takes ax= and flip=, not {', '.join(map(repr, options))}")
-        if ax is None:
-            raise TypeError("the matplotlib converter draws onto axes: doc.to('matplotlib', ax=ax)")
+    def draws_on(self, target: object) -> bool:
+        from ._matplotlib import is_target
+
+        return is_target(target)
+
+    def draw_on(self, document: Document, target: Any, *, extent: tuple[float, float, float, float] | None = None,
+                keep_aspect: bool = True, zorder: float = 3, fallback: Literal["image", "drop"] = "image",
+                dpi: float = EFFECT_DPI) -> list[Any]:
         from ._matplotlib import draw_matplotlib
 
-        return draw_matplotlib(document, ax, flip=flip)
+        return draw_matplotlib(document, target, extent=extent, keep_aspect=keep_aspect, zorder=zorder,
+                               fallback=fallback, dpi=dpi)
 
     def reads(self, item: object) -> bool:
         return hasattr(item, "savefig")
@@ -141,7 +146,8 @@ class PilConverter(Converter):
 
 @CONVERTERS.register
 class SkiaConverter(Converter):
-    """``skia.Picture`` out (the document recorded at its size); ``skia.Picture`` and ``skia.Path`` in."""
+    """``skia.Picture`` out (the document recorded at its size); draws onto a ``skia.Canvas``; ``skia.Picture``
+    and ``skia.Path`` in."""
 
     name = "skia"
 
@@ -149,6 +155,20 @@ class SkiaConverter(Converter):
         if options:
             raise TypeError(f"the skia converter takes no options, not {', '.join(map(repr, options))}")
         return _picture(document)
+
+    def draws_on(self, target: object) -> bool:
+        import skia
+
+        return isinstance(target, skia.Canvas)
+
+    def draw_on(self, document: Document, target: Any) -> None:
+        from .._internal._render._rendering import view_matrix
+        from ..ops.render import document_size, paint_tree
+
+        with document._prepared():
+            width, height = document_size(document)
+            paint_tree(target, document.root, lambda text: text, width, height,
+                       view=view_matrix(document, width, height), viewport=True)
 
     def reads(self, item: object) -> bool:
         import skia
