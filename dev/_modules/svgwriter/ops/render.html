@@ -343,6 +343,7 @@
     <span class="s2">"encode_image"</span><span class="p">,</span>
     <span class="s2">"paint_tree"</span><span class="p">,</span>
     <span class="s2">"rasterize"</span><span class="p">,</span>
+    <span class="s2">"rasterize_prepared"</span><span class="p">,</span>
     <span class="s2">"render_png"</span><span class="p">,</span>
     <span class="s2">"render_svg"</span><span class="p">,</span>
     <span class="s2">"render_tree"</span><span class="p">,</span>
@@ -492,7 +493,8 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    document : Document</span>
-<span class="sd">        What to draw; SMIL animation is not evaluated.</span>
+<span class="sd">        What to draw; SMIL animation is not evaluated. Its theme and layout groups are applied</span>
+<span class="sd">        first, as for every output.</span>
 <span class="sd">    scale : float, optional</span>
 <span class="sd">        Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.</span>
 <span class="sd">    pixels : (int, int) or int, optional</span>
@@ -531,6 +533,13 @@
 <span class="sd">    &gt;&gt;&gt; rasterize(doc, pixels=(32, 32), padding=1).shape</span>
 <span class="sd">    (32, 32, 4)</span>
 <span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="n">pixels</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">padding</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="n">snapshot</span><span class="o">=</span><span class="n">snapshot</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rasterize_prepared</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">pixels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`rasterize` on a document already prepared for output (theme applied, layout settled)."""</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">document_size</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
     <span class="n">box</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span>
     <span class="n">padded</span> <span class="o">=</span> <span class="kc">None</span>
@@ -550,8 +559,7 @@
             <span class="n">scale</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">columns</span> <span class="o">/</span> <span class="n">width</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">height</span><span class="p">)</span>
             <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">columns</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">scale</span>
     <span class="k">return</span> <span class="n">render_tree</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="n">view_matrix</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">box</span><span class="p">),</span>
-                       <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="n">viewport</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">view_box</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">snapshot</span><span class="o">=</span><span class="n">snapshot</span><span class="p">)</span></div>
-
+                       <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="n">viewport</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">view_box</span><span class="o">=</span><span class="n">padded</span><span class="p">,</span> <span class="n">snapshot</span><span class="o">=</span><span class="n">snapshot</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">encode_image</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"png"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_QUALITY</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
@@ -674,7 +682,7 @@
 <span class="sd">    &gt;&gt;&gt; render_png(svg.Document(4, 4))[:4] == bytes.fromhex("89504e47")</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">encode_image</span><span class="p">(</span><span class="n">rasterize</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="n">snapshot</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">render_png</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span></div>
 
 
 
