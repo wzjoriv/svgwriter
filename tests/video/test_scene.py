@@ -78,3 +78,24 @@ def test_a_document_cannot_replace_a_scene_classes_build():
     with pytest.raises(TypeError, match="defines build"):
         Orbit(svg.Document(20, 10))
     assert Scene(svg.Document(20, 10)).document.root.get("viewBox").width == 20
+
+
+class _Stacked(svg.Scene):
+    width, height, duration = 120, 80, 1.0
+
+    def build(self, doc: svg.Document) -> None:
+        stack = svg.VStack(svg.text("Ab", font_size=20), svg.text("cd", font_size=10), gap=4)
+        stack.matrix = svg.Matrix.translate(10, 10)
+        doc += stack
+
+
+def test_render_settles_layout_like_rasterize():
+    import numpy as np
+    import skia
+
+    scene = _Stacked()
+    png = skia.Image.MakeFromEncoded(skia.Data(scene.render(0.5))).toarray()
+    rows = np.where(png[..., 3].max(axis=1) > 0)[0]
+    assert rows.min() >= 10 and rows.max() > 30
+    expected = np.rint(scene.at(0.5).rasterize() * 255)
+    assert np.abs(png[..., 3].astype(float) - expected[..., 3]).max() <= 1

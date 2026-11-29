@@ -221,3 +221,19 @@ def test_fraction_probes_match_the_element_methods() -> None:
     assert ops.tangent_at(square, 0.3) == square.tangent_at(0.3)
     assert ops.normal_at(square, 0.125) == square.normal_at(0.125) == (0, -1)
     assert ops.normal_at_length(square, 15) == square.normal_at_length(15)
+
+
+def test_rasterize_and_render_png_settle_layout_groups():
+    from svgwriter.ops import rasterize, render_png
+
+    def stacked():
+        doc = svg.Document(60, 60)
+        doc += svg.VStack(svg.rect(0, 0, 20, 20), svg.rect(0, 0, 20, 20), gap=10)
+        return doc
+
+    pixels = rasterize(stacked())
+    assert pixels[45, 5, 3] == 1.0 and pixels[25, 5, 3] == 0.0
+    import skia
+
+    image = skia.Image.MakeFromEncoded(skia.Data(render_png(stacked()))).toarray()
+    assert image[45, 5, 3] == 255
