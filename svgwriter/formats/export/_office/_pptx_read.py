@@ -55,11 +55,12 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
         raise IndexError(f"the deck has {len(slides)} slides, not slide {index}")
     docs = []
     page = _page_size(deck)
+    inset = _page_inset(deck)
     for slide in slides if index is None else [slides[index]]:
         size = (deck.slide_width / EMU_PER_UNIT, deck.slide_height / EMU_PER_UNIT)
         doc = Document(*(page or size))
         if page is not None:
-            doc.root.view_box = (0, 0, *size)
+            doc.root.view_box = (inset[0], inset[1], size[0] - 2 * inset[0], size[1] - 2 * inset[1])
         drawn: dict[int, list[Any]] = {}
         for shape in slide.shapes:
             _read_shape(doc, shape, drawn)
@@ -84,6 +85,18 @@ def _page_size(deck: Any) -> tuple[float, float] | None:
             except (TypeError, ValueError):
                 return None
     return None
+
+
+def _page_inset(deck: Any) -> tuple[float, float]:
+    """The letterbox margins, in slide units, around the drawing of an svgwriter deck."""
+    for extension in deck.part._element.iterfind(f"{{{P_NS}}}extLst/{{{P_NS}}}ext"):
+        page = extension.find(f"{{{PAGE_SIZE_NS}}}page")
+        if extension.get("uri") == PAGE_SIZE_URI and page is not None:
+            try:
+                return float(page.get("inset-x", 0)), float(page.get("inset-y", 0))
+            except ValueError:
+                return 0.0, 0.0
+    return 0.0, 0.0
 
 
 def _clicked_effect(element: Any, effect: Any, source: Any) -> None:
