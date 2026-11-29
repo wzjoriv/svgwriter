@@ -374,6 +374,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">controls</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_changed</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">controls</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">changed</span></div>
 
 
+<div class="viewcode-block" id="Recorder.sync">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Recorder.sync">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sync</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="Recorder.draw">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Recorder.draw">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">svg</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
