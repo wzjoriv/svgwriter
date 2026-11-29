@@ -1,13 +1,14 @@
 """
 What a theme adds to a tree while it is written, beyond its style sheet: presets rebuilt with its colors, role
-gradients and patterns in ``<defs>``, and role effects on their elements. Everything is undone afterwards.
+gradients and patterns in ``<defs>``, role path effects redrawing their shapes and role effects on their elements. Everything is undone afterwards.
 """
 
 from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
-from typing import TYPE_CHECKING
+from dataclasses import replace
+from typing import TYPE_CHECKING, Any
 
 from ._recipes import Held, apply_held, defs_of, hold, quiet, retheme
 from ._specs import paint_id
@@ -15,7 +16,7 @@ from .theme import Theme
 
 if TYPE_CHECKING:
     from ..elements.core import Element
-    from ._specs import RoleEffect
+    from ._specs import RoleEffect, RolePathEffect
 
 __all__ = ["theme_output"]
 
@@ -28,6 +29,8 @@ def theme_output(theme: Theme, roles: list[str], root: Element) -> Generator[boo
     """
     paints = [(role, prop, paint) for role in roles for prop, paint in theme._paints.get(role, {}).items()]
     effects = {Theme.class_name(role): (role, theme._effects[role]) for role in roles if role in theme._effects}
+    path_effects = {Theme.class_name(role): (role, theme._path_effects[role]) for role in roles
+                    if role in theme._path_effects}
     held: Held = []
     existing = defs_of(root)
     before = {id(child) for child in existing.children} if existing is not None else set()
@@ -37,6 +40,8 @@ def theme_output(theme: Theme, roles: list[str], root: Element) -> Generator[boo
         with quiet():
             for role, prop, paint in paints:
                 _place_paint(root, paint.build(theme, f"roles.{role}.{prop}"), paint_id(role, prop), held)
+            if path_effects:
+                _apply_path_effects(theme, path_effects, root, held)
             if effects:
                 _apply_effects(theme, effects, root, held)
         yield bool(held or paints)
@@ -61,6 +66,54 @@ def _place_paint(root: Element, paint: Element, name: str, held: Held) -> None:
         old.parent = None
     paint.id = name
     root.defs().append(paint)  # type: ignore[attr-defined]
+
+
+def _apply_path_effects(theme: Theme, effects: dict[str, tuple[str, RolePathEffect]], root: Element,
+                        held: Held) -> None:
+    """Swap each shape carrying a role with a path effect for the ``<path>`` the effect draws from it.
+
+    The path keeps the shape's id and children (titles, animations). Shapes without a ``seed`` option get one
+    each, in document order, so equal shapes do not wobble alike.
+    """
+    import inspect
+
+    from ..elements.shapes import Shape
+
+    targets = [element for element in root.iter()
+               if isinstance(element, Shape) and element.parent is not None and element.attributes.get("class")]
+    for count, element in enumerate(targets):
+        found = next((effects[name] for name in str(element.attributes["class"]).split() if name in effects), None)
+        if found is None:
+            continue
+        role, effect = found
+        where = f"roles.{role}.path-effect"
+        if "seed" not in effect.options and _takes_seed(effect.name, inspect):
+            effect = replace(effect, options={**effect.options, "seed": count})
+        drawn = effect.apply(element, theme, where)
+        if element.id:
+            drawn.attributes["id"] = element.id
+        parent = element.parent
+        assert parent is not None
+        hold(parent, held)
+        hold(element, held)
+        children = list(element.children)
+        drawn.children = children
+        for child in children:
+            if hasattr(child, "parent"):
+                child.parent = drawn
+        element.children = []
+        parent.children = [drawn if child is element else child for child in parent.children]
+        drawn.parent = parent
+        element.parent = None
+
+
+def _takes_seed(name: str, inspect: Any) -> bool:
+    from ..._internal._presets import PATH_EFFECTS
+
+    try:
+        return "seed" in inspect.signature(PATH_EFFECTS.get(name)).parameters
+    except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
+        return False
 
 
 def _apply_effects(theme: Theme, effects: dict[str, tuple[str, RoleEffect]], root: Element, held: Held) -> None:

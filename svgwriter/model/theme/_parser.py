@@ -11,7 +11,7 @@ Grammar, loosest binding first::
     sum        := product (("+" | "-") product)*
     product    := unary (("*" | "/") unary)*
     unary      := "-" unary | primary
-    primary    := number | text | color | reference | "true" | "false" | color name
+    primary    := number [unit] | text | color | reference | "true" | "false" | color name
                 | function "(" expression ("," expression)* ")" | "(" expression ")"
 """
 
@@ -29,7 +29,7 @@ from ._constants import (
     COMPARISONS,
     EXPONENT_RE,
     EXPRESSION_CACHE_SIZE,
-    LENGTH_UNIT,
+    EXPRESSION_UNITS,
     LOGIC_WORDS,
     MAX_EXPRESSION_DEPTH,
     MAX_EXPRESSION_LENGTH,
@@ -44,9 +44,10 @@ __all__ = ["Binary", "Call", "Literal", "Node", "Reference", "Unary", "check_mag
 
 @dataclass(frozen=True)
 class Literal:
-    """A constant: number, text, color or condition."""
+    """A constant: number (with the unit written after it, if any), text, color or condition."""
 
     value: Value
+    unit: str = ""
 
 
 @dataclass(frozen=True)
@@ -196,7 +197,7 @@ class _Parser:
     def _primary(self) -> Node:
         token = self._advance()
         if token.kind == "number":
-            return Literal(_number(token))
+            return Literal(_number(token), token.unit)
         if token.kind == "string":
             return Literal(token.text)
         if token.kind == "color":
@@ -236,8 +237,9 @@ class _Parser:
 def _number(token: Token) -> int | float:
     if EXPONENT_RE.fullmatch(token.unit):
         raise ExpressionError(f"exponent notation is not allowed at column {token.column}")
-    if token.unit not in ("", LENGTH_UNIT):
-        raise ExpressionError(f"unit {token.unit!r} is not supported; write plain numbers or {LENGTH_UNIT}")
+    if token.unit and token.unit not in EXPRESSION_UNITS:
+        raise ExpressionError(f"unit {token.unit!r} is not supported; use one of "
+                              f"{', '.join(sorted(EXPRESSION_UNITS, key=str.lower))}")
     value = float(token.text)
     check_magnitude(value)
     return int(token.text) if token.text.isdigit() else value
@@ -274,7 +276,7 @@ def parse(text: str) -> Node:
     --------
     >>> from svgwriter.model.theme._parser import parse
     >>> parse("-{fonts.sizes.text} * 2")
-    Binary(operator='*', left=Unary(operator='-', operand=Reference(path='fonts.sizes.text')), right=Literal(value=2))
+    Binary(operator='*', left=Unary(operator='-', operand=Reference(path='fonts.sizes.text')), right=Literal(value=2, unit=''))
     """
     if len(text) > MAX_EXPRESSION_LENGTH:
         raise ExpressionError(f"longer than {MAX_EXPRESSION_LENGTH} characters")

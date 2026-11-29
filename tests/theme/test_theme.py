@@ -9,7 +9,7 @@ from svgwriter.errors import ThemeError
 from svgwriter.model.theme import Fonts, Palette
 
 BUILTINS = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
-            "one-light")
+            "one-light", "sketch")
 AA_TEXT = 4.5
 AA_LARGE_TEXT = 3.0
 LARGE_TEXT_PX = 24.0

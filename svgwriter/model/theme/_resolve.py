@@ -15,11 +15,12 @@ from ._constants import (
     LENGTH_PROPERTIES,
     OPACITY_PROPERTIES,
     PAINT_SPEC_PROPERTIES,
+    PATH_EFFECT_KEY,
     REFERENCE_RE,
     ROLE_NAME_RE,
 )
 from ._expression import evaluate, is_expression
-from ._specs import is_paint_spec, paint_id, resolved_options, role_effect, role_paint
+from ._specs import is_paint_spec, paint_id, resolved_options, role_effect, role_paint, role_path_effect
 from ._validate import check_property, check_value
 
 if TYPE_CHECKING:
@@ -75,13 +76,13 @@ def _special(theme: Theme, name: str, where: str, prop: str, raw: object, style:
              specials: dict[str, Any] | None) -> None:
     """Check and collect a role's effect or gradient/pattern paint *raw*, given as *prop*."""
     if specials is None:
-        kind = "an effect" if prop == EFFECT_KEY else "a gradient or pattern"
+        kind = {EFFECT_KEY: "an effect", PATH_EFFECT_KEY: "a path effect"}.get(prop, "a gradient or pattern")
         raise ThemeError(f"{where}.{prop}: {kind} belongs in a theme role, not here")
-    if prop == EFFECT_KEY:
-        effect = role_effect(f"{where}.{prop}", raw)
+    if prop in (EFFECT_KEY, PATH_EFFECT_KEY):
+        effect = (role_effect if prop == EFFECT_KEY else role_path_effect)(f"{where}.{prop}", raw)
         if effect is not None:
             resolved_options(theme, f"{where}.{prop}", effect.options)
-        specials[EFFECT_KEY] = effect
+        specials[prop] = effect
         return
     paint = role_paint(f"{where}.{prop}", raw)
     resolved_options(theme, f"{where}.{prop}", paint.options)
@@ -99,7 +100,7 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
 
     Errors start with *where*, by default ``roles.<name>``. With *specials*, the role's ``effect`` and its
     gradient or pattern paints are checked and collected there (``"effect"``: a ``RoleEffect`` or None,
-    ``"paints"``: property to ``RolePaint``) and each paint property becomes ``url(#role-<name>-<property>)``;
+    ``"path-effect"``: a ``RolePathEffect`` or None, ``"paints"``: property to ``RolePaint``) and each paint property becomes ``url(#role-<name>-<property>)``;
     without, they are errors (hover styles and parsed sheets take plain CSS only).
     """
     where = f"roles.{name}" if where is None else where
@@ -112,7 +113,7 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
         raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}")
     style = Style()
     for prop, raw in Style(source).items():
-        if prop == EFFECT_KEY or (prop in PAINT_SPEC_PROPERTIES and is_paint_spec(raw)):
+        if prop in (EFFECT_KEY, PATH_EFFECT_KEY) or (prop in PAINT_SPEC_PROPERTIES and is_paint_spec(raw)):
             _special(theme, name, where, prop, raw, style, specials)
             continue
         check_property(f"{where}.{prop}", prop)

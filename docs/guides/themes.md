@@ -153,6 +153,60 @@ effect = {name = "drop_shadow", dy = 3, blur = 4}
 effect = "glow"
 ```
 
+## Hand-drawn roles: path effects
+
+A role can name a `path_effect`: any registered [path effect](presets.md) (`roughen`, `dash`, `taper`, `stamp`, or
+your own from `@svg.registry.path_effect`). When the document is written, every shape of the role (rectangles,
+circles, lines, polygons, paths; not text or groups) is drawn as the `<path>` that `el.path_effect(name, ...)`
+makes from it, so one theme can make a whole drawing look hand-drawn. The model keeps the original shapes;
+switching `doc.theme` switches the look. The path keeps the shape's id, titles and animations. Options are those
+of the path effect and may be lengths with units (`"1mm"`), which follow the page; shapes without a `seed`
+option get one each, so equal shapes do not wobble alike.
+
+```python
+import svgwriter as svg
+
+wobbly = svg.themes.get("light").replace(roles={
+    "box": {"path_effect": {"name": "roughen", "segment": 8, "deviation": 1.5}},
+    "line": {"path_effect": "roughen", "stroke-linecap": "round"},
+})
+doc = svg.Document(240, 100, theme=wobbly)
+doc.rect(16, 16, 90, 60).as_role("box")
+doc.rect(134, 16, 90, 60).as_role("box")
+doc.line(106, 46, 134, 46).as_role("line")
+```
+
+```toml
+[roles.box]
+path-effect = {name = "roughen", deviation = 1.5}
+```
+
+The built-in `sketch` theme uses this: a paper-white ground, graphite outlines redrawn with a gentle wobble,
+a handwriting font list (`'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE',
+cursive`) and a faint dashed grid.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(420, 260, theme="sketch")
+doc.rect(0, 0, 420, 260).as_role("background")
+for x in range(20, 420, 40):
+    doc.line(x, 0, x, 260).as_role("grid")
+doc.text("Hand-drawn plan", x=24, y=40).as_role("title")
+doc.rect(24, 64, 150, 80).as_role("box")
+doc.text("Collect", x=60, y=110).as_role("text")
+doc.line(176, 104, 254, 104).as_role("line")
+doc.circle(300, 104, 44).as_role("shape")
+doc.text("Ship", x=284, y=110).as_role("label")
+doc.rect(24, 170, 90, 50).as_role("accent")
+doc.polygon([(150, 220), (190, 170), (230, 220)]).as_role("success")
+doc.circle(290, 196, 8).as_role("dot")
+doc.text("a quick caption", x=260, y=240).as_role("caption")
+```
+
+`"path_effect": "none"` removes one in a variant; state roles cannot add one. Names and options are checked
+when the theme is made: `roles.box.path-effect: unknown path effect 'roughn'; did you mean 'roughen'?`.
+
 ## Gradient and pattern roles
 
 A role's `fill` or `stroke` may be a gradient or pattern instead of a color: a preset named with its options
@@ -256,6 +310,7 @@ stagger = 0.1
 | `brutalist` | yellow ground, black 2px borders and hard shadows, electric blue, heavy weights |
 | `dracula`, `alucard` | the Dracula palette, dark and light |
 | `one-dark`, `one-light` | the One palettes, dark and light |
+| `sketch` | hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid |
 
 Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both `background`
 and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns one;
@@ -307,6 +362,52 @@ A role value may also be a reference, `"{palette.primary}"` or `"{fonts.sizes.ti
 text (`"1px solid {palette.border}"`), or an expression starting with `=`. Unknown roles and references and reference cycles
 raise `svg.errors.ThemeError` with the path of the value.
 
+## Light and dark
+
+A theme can be paired with a dark theme, so a drawing follows the viewer's light or dark setting. `dark=` takes a
+theme, a registered name, or the changes (`palette`, `fonts`, `roles`, `motion`) over the light side, which then
+follow the light side's own changes:
+
+```python
+import svgwriter as svg
+
+duo = svg.themes.get("paper").replace(name="duo", dark={
+    "palette": {"background": "#24201b", "foreground": "#efe6d8", "surface": "#2f2a23",
+                "primary": "#e0a37a", "accent": "#d9b45a"},
+})
+pictures = []
+for scheme in ("light", "dark"):
+    doc = svg.Document(220, 110, theme=duo)
+    doc.color_scheme = scheme                  # one side each, for this page
+    doc.rect(0, 0, 220, 110).as_role("background")
+    doc.rect(16, 16, 110, 78, rx=8).as_role("box")
+    doc.circle(170, 55, 30).as_role("shape")
+    doc.text(scheme, x=30, y=60).as_role("title")
+    pictures.append(doc)
+```
+
+SVG and HTML output write the dark side's rules under `@media (prefers-color-scheme: dark)`, so one file shows
+the right side in any browser. In notebooks the drawing follows the notebook's own theme in VS Code and
+JupyterLab (by the classes their pages carry), and the system setting elsewhere; the plain attributes
+written for viewers that drop style sheets (GitHub) show the light side, and the sheet wins wherever it is
+read. Formats with one look (PNG, PDF, PowerPoint, Word, ...) show the light side. `doc.color_scheme` picks:
+`"auto"` (the default) as above, or `"light"` or `"dark"` everywhere.
+
+Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
+light side. In a theme file, `dark` is a registered name or a table:
+
+```toml
+name = "duo"
+extends = "paper"
+
+[dark.palette]
+background = "#24201b"
+foreground = "#efe6d8"
+
+[dark.roles.box]
+stroke-width = 2
+```
+
 ## Expressions
 
 An expression starts with `=`, like a spreadsheet formula: `"=readable({palette.primary})"`,
@@ -340,7 +441,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | Kind | Forms |
 | --- | --- |
 | Colors | anything `svg.Color.parse` reads: names (`navy`), hex (`#0f766e`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `device-cmyk()` |
-| Numbers | `12`, `0.5`, `.5`, optionally with `px` (`2px`); no exponents |
+| Numbers | `12`, `0.5`, `.5`, optionally with a unit (`2px`, `1mm`, `0.5em`, see [lengths](#lengths-with-units)); no exponents |
 | Text | `'oklch'` or `"oklch"`, without escapes |
 | Conditions | `true`, `false` |
 | References | `{palette.primary}`, `{fonts.family}`, `{fonts.sizes.title}`, `{fonts.weights.bold}` |
@@ -380,6 +481,35 @@ fill = "{palette.primary}"
 stroke = "=darken({palette.primary}, 0.3)"
 stroke-width = "=max(1, {fonts.sizes.text} / 10)"
 ```
+
+### Lengths with units
+
+Role lengths may carry CSS units, written plainly (`"stroke-width": "0.5mm"`) or in expressions
+(`"=1mm + 2pt"`, `"={fonts.sizes.text} * 0.1em"`). An expression computes in its first unit other than `px`:
+other absolute units (`px`, `pt`, `pc`, `mm`, `cm`, `in`, `Q`) convert into it, plain numbers count in it, and
+the result is CSS text such as `"1.7056mm"`. Relative units (`em`, `ex`, `%`) cannot mix with another unit.
+When the document is written, absolute lengths become user units of the document: on a physically sized page
+(`size="a4"`) they count in the page unit, as everywhere else, so `0.5mm` is half a millimetre on paper;
+elsewhere they convert at 96 per inch. `px` and relative units stay as written.
+
+```python
+import svgwriter as svg
+
+fine = svg.themes.get("print").replace(roles={"line": {"stroke-width": "=0.25mm * 2"}, "box": {"rx": "2mm"}})
+page = svg.Document(size="a6-landscape", theme=fine)
+page.rect(10, 10, 128, 85).as_role("box")
+page.line(20, 52, 128, 52).as_role("line")
+print(fine.style("line")["stroke-width"])
+```
+
+### Fonts
+
+When a document is written, the font families its text roles use are checked against registered fonts
+(`svg.registry.font`) and installed ones, once per family list. A family that looks like a typo of a known
+font warns with the closest names (`font family 'Robotto' is not registered or installed; did you mean
+'Roboto'?`), and so does a list where nothing is available and no generic family (`serif`, `sans-serif`,
+`monospace`, `cursive`, `fantasy`) ends it. A registered family used by a theme is drawn with its own files in
+PNG and embedded in PDF; for SVG, `doc.embed_fonts()` writes it into the file (see [Typography](text.md#typography)).
 
 ### Safety
 
@@ -470,8 +600,8 @@ fill = "{palette.primary}"
 fill = "{palette.accent}"
 ```
 
-A file may also hold a [`[motion]`](#motion) table, and roles may give `effect`, `fill` and `stroke` as inline
-tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python element
+A file may also hold a [`[motion]`](#motion) table and a [`dark`](#light-and-dark) entry, and roles may give
+`effect`, `path-effect`, `fill` and `stroke` as inline tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python element
 cannot be saved).
 
 Values are text (colors, CSS, references or `=` expressions), numbers, or color arrays: `[r, g, b]` or
