@@ -141,3 +141,80 @@ def test_hpgl_without_page_flips_about_drawing_top():
     assert back[0].bbox.y == pytest.approx(5, abs=0.1) and back.root.get("height") == pytest.approx(50, abs=0.1)
     pageless = "".join(line for line in written.splitlines() if not line.startswith("IP"))
     assert svg.formats.reader("hpgl").read(pageless.encode())[0].bbox.y == pytest.approx(0, abs=1e-3)
+
+
+def layered() -> svg.Document:
+    doc = svg.Document(96, 96)
+    doc.rect(0, 0, 10, 10, fill="none", stroke="blue")
+    outer = doc.add(svg.Layer(svg.Rect(10, 10, 20, 20, fill="none", stroke="red"), name="Outer", locked=True))
+    outer.add(svg.Layer(svg.Circle(50, 50, 10, fill="none", stroke="green"), name="Inner"))
+    doc.add(svg.Layer(svg.Rect(60, 60, 10, 10, fill="none", stroke="black"), name="Guides", visible=False))
+    doc.add(svg.Layer(name="Spare"))
+    return doc
+
+
+def layer_strokes(doc: svg.Document) -> dict[str | None, list[str]]:
+    found: dict[str | None, list[str]] = {}
+    for element in doc.root.iter():
+        if element.tag == "path":
+            owner = element.parent if isinstance(element.parent, svg.Layer) else None
+            found.setdefault(owner.name if owner else None, []).append(str(element.get("stroke")))
+    return found
+
+
+class TestLayers:
+    def test_dxf_round_trip_keeps_layers(self) -> None:
+        back = svg.formats.reader(".dxf").read(layered().export("dxf").encode())
+        layers = {layer.name: layer for layer in back.root.iter() if isinstance(layer, svg.Layer)}
+        assert list(layers) == ["Outer", "Inner", "Guides", "Spare"]
+        assert layers["Inner"].parent is layers["Outer"]
+        assert layers["Outer"].locked and layers["Outer"].visible
+        assert not layers["Guides"].visible and not layers["Spare"].locked
+        assert layer_strokes(back) == {None: ["#0000ff"], "Outer": ["#ff0000"], "Inner": ["#008000"],
+                                       "Guides": ["#000000"]}
+
+    def test_dxf_layer_table(self) -> None:
+        text = layered().export("dxf")
+        table = text[text.index("TABLES"):text.index("ENTITIES")].splitlines()
+        assert "Outer$Inner" in table
+        hidden = table.index("Guides")
+        assert table[hidden + 2] == "1" and table[hidden + 4] == "-7"
+        assert table[table.index("Outer") + 2] == "4"
+
+    def test_dxf_layers_read_by_ezdxf(self, tmp_path) -> None:
+        ezdxf = pytest.importorskip("ezdxf")
+        layered().save(tmp_path / "x.dxf")
+        drawing = ezdxf.readfile(tmp_path / "x.dxf")
+        guides = drawing.layers.get("Guides")
+        assert guides.is_off() and guides.is_frozen() and drawing.layers.get("Outer").is_locked()
+        assert {e.dxf.layer for e in drawing.modelspace()} == {"0", "Outer", "Outer$Inner", "Guides"}
+
+    def test_dxf_reads_foreign_layer_names(self) -> None:
+        text = "\n".join(["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "WALLS", "10", "0", "20", "0",
+                          "11", "10", "21", "0", "0", "ENDSEC", "0", "EOF"])
+        back = svg.formats.reader(".dxf").read(text.encode())
+        assert [layer.name for layer in back.root.iter() if isinstance(layer, svg.Layer)] == ["WALLS"]
+
+    def test_hpgl_pen_per_layer_skips_hidden(self) -> None:
+        text = layered().export("hpgl", pens={"Outer/Inner": 5})
+        assert [line for line in text.splitlines() if line.startswith("SP")] == ["SP1;", "SP2;", "SP5;", "SP0;"]
+        assert text.count("PD") == 3
+
+    def test_gcode_pass_per_layer(self) -> None:
+        text = layered().export("gcode", feeds={"Outer": 300}, mode="mill")
+        lines = text.splitlines()
+        assert [line for line in lines if line.startswith("(layer")] == [
+            "(layer 0)", "(layer Outer)", "(layer Outer/Inner)"]
+        outer = lines[lines.index("(layer Outer)"):lines.index("(layer Outer/Inner)")]
+        assert all("F300" in line for line in outer if line.startswith("G1"))
+        back = svg.formats.reader(".gcode").read(text.encode())
+        assert list(layer_strokes(back)) == [None, "Outer", "Inner"]
+
+    def test_laser_power_per_layer(self) -> None:
+        text = layered().export("gcode", mode="laser", powers={"Outer": 200})
+        assert "M3 S200" in text and "M3 S1000" in text
+
+    @pytest.mark.parametrize("fmt", ["dxf", "hpgl", "gcode"])
+    def test_documents_without_layers_unchanged(self, fmt) -> None:
+        text = drawing().export(fmt)
+        assert "(layer" not in text and "TABLES" not in text
