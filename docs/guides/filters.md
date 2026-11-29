@@ -133,5 +133,44 @@ pictured.rect(170, 10, 60, 40, fill="gold", filter=(backdrop + dot) >> svg.filte
 Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 `<defs>`: PNG/PDF export and Chromium draw it, Firefox does not.
 
-Ready-made filters live in `svg.filters` (`drop_shadow`, `glow`, `long_shadow`, `outline`, `goo`, ...),
-with patterns, gradients, markers and effects beside them; see the [Presets guide](presets.md).
+## Ready-made filters
+
+`svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
+keyword options; patterns, gradients, markers and effects sit beside them in the [Presets guide](presets.md).
+The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
+text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/examples/24_presets/presets.py) builds it):
+
+![Every filter on the same sample](../_static/examples/filter_gallery.png)
+
+| Group | Filters |
+|---|---|
+| Color, as in CSS `filter` | `grayscale`, `sepia`, `saturate`, `hue_rotate`, `brightness`, `contrast`, `invert`, `opacity` |
+| Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `vignette`, `noise`, `grain`, `duotone` |
+| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor` |
+| Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
+| Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
+| Shadows and edges | `drop_shadow`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
+
+The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
+values: `grayscale`, `sepia` and `invert` a fraction where 1 is the full effect, `saturate`, `brightness`,
+`contrast` and `opacity` a factor where 1 changes nothing, `hue_rotate` an angle in degrees (or an
+`svg.Angle`, or text such as `"0.5turn"`). Where the CSS default would change nothing, the preset's default
+is a visible amount instead (`saturate(2)`, `brightness(1.5)`, `hue_rotate(90)`, ...).
+
+```python
+photo = svg.Document(240, 60)
+for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
+                              svg.filters.contrast(2) >> svg.filters.vignette(0.8)]):
+    photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
+```
+
+They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain()` is an old print and
+`svg.filters.noir().strength(0.5)` keeps half the color. A few have limits worth knowing:
+
+- `mosaic` samples one point per cell (SVG has no averaging primitive), so details between samples can
+  drop out; cells start at the element's top left corner.
+- `point_light`, `spot_light` and `vignette` place their light and shading in fractions of the element's
+  box, so they fit any element; the noise-based filters (`noise`, `grain`, `wave`, `ripple`, `displace`,
+  `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
+- `sharpen` and `sketch` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
+  little with zoom.

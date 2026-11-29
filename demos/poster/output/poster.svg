@@ -151,5 +151,7 @@
   <a xlink:href="https://oceanconservancy.org/work/plastics/cleanups-icc/">
     <text x="16" y="284" style="font-family:Arial" class="role-caption">Organised by Coastwatch Volunteers  ·  find a clean-up near you at oceanconservancy.org</text>
   </a>
-  <text x="194" y="284" style="font-family:Arial;text-anchor:end" class="role-caption">svgwriter</text>
+  <a xlink:href="https://wzjoriv.github.io/svgwriter">
+    <text x="194" y="284" style="font-family:Arial;text-anchor:end" class="role-caption">made with svgwriter</text>
+  </a>
 </svg>

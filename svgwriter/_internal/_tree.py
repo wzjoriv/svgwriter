@@ -25,7 +25,7 @@ def resolve(element: Element, value: Any) -> Element | None:
     element : Element
         The element holding the value; its root is searched for ids.
     value : object
-        A reference, ``#id``, ``url(#id)`` text, or None.
+        A reference, ``#id``, ``url(#id)`` text (a paint fallback after it is ignored), or None.
 
     Returns
     -------
@@ -39,6 +39,8 @@ def resolve(element: Element, value: Any) -> Element | None:
     >>> g = svg.group(svg.circle(0, 0, 1, id="dot"))
     >>> resolve(g, "url(#dot)").tag
     'circle'
+    >>> resolve(g, "url(#dot) red").tag
+    'circle'
     """
     from ..model.elements.core import Element
 
@@ -49,8 +51,8 @@ def resolve(element: Element, value: Any) -> Element | None:
     if value is None:
         return None
     text = str(value.svg_value() if hasattr(value, "svg_value") else value).strip()
-    if text.startswith("url(") and text.endswith(")"):
-        text = text[4:-1].strip("'\" ")
+    if text.startswith("url(") and ")" in text:
+        text = text[4:text.index(")")].strip("'\" ")
     found = root.get_element_by_id(text[1:]) if text.startswith("#") else None
     return found if found is not None or not isinstance(target, Element) else target
 

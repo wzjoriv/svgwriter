@@ -40,8 +40,10 @@ class Pixels(PixelCompositing, Drawable):
     """Image data: color channels plus a broadcastable alpha.
 
     ``color`` is ``(H, W, C)`` with ``C`` in {1, 3} and ``alpha`` broadcasts
-    to it. Both are ``float32`` in ``0..1``. A fully opaque image keeps
-    ``alpha`` as the scalar ``1.0``. Written as a PNG ``data:`` URI.
+    to it. Both are in ``0..1``. A fully opaque image keeps ``alpha`` as the
+    scalar ``1.0`` and a uniform one as a float; otherwise alpha is a
+    ``float32`` array kept in the shape given (a row, column or full grid),
+    so it stays small. Written as a PNG ``data:`` URI.
 
     Parameters
     ----------
@@ -49,7 +51,7 @@ class Pixels(PixelCompositing, Drawable):
         ``float32`` ``(H, W, 1|3)`` color channels; None when the pixels are
         still an undecoded ``data:`` URI.
     alpha : numpy.ndarray or float, optional
-        Opacity, ``1.0`` or an array broadcastable to ``color``. Defaults to 1.0.
+        Opacity, a float or a 3-D array broadcastable to ``color``. Defaults to 1.0.
     source : str, optional
         The ``data:`` URI to decode lazily when `color` is None. Defaults to None.
 
@@ -82,7 +84,10 @@ class Pixels(PixelCompositing, Drawable):
             ``(H, W)`` or ``(H, W, 1|2|3|4)`` values, floats in ``0..1`` or
             ``uint8``. Two and four channels carry alpha last.
         alpha : array-like or float, optional
-            Separate alpha broadcastable to ``(H, W)``. Defaults to None.
+            Separate alpha: a scalar, an array of up to two dimensions that
+            broadcasts against ``(H, W)`` (a row ``(W,)``, a column
+            ``(H, 1)`` or the full grid), or a 3-D array that broadcasts
+            against ``(H, W, 1)``. Kept in the shape given. Defaults to None.
 
         Returns
         -------
@@ -92,8 +97,9 @@ class Pixels(PixelCompositing, Drawable):
         Raises
         ------
         ValueError
-            If the shape is unsupported, float values leave ``0..1``, or
-            alpha is given both in `array` and as `alpha`.
+            If the shape is unsupported, `alpha` does not broadcast against
+            the pixels, float values leave ``0..1``, or alpha is given both
+            in `array` and as `alpha`.
         TypeError
             If the array is not numeric.
 
@@ -101,9 +107,11 @@ class Pixels(PixelCompositing, Drawable):
         --------
         >>> import numpy as np
         >>> from svgwriter.model.elements.structure import Pixels
-        >>> px = Pixels.from_array(np.zeros((1, 2, 4)))
+        >>> px = Pixels.from_array(np.dstack([np.zeros((1, 2, 3)), [[0.0, 1.0]]]))
         >>> px.color.shape, px.alpha.shape
         ((1, 2, 3), (1, 2, 1))
+        >>> Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
+        (1, 5, 1)
         """
         data = _normalize(np.asarray(array))
         if data.ndim == 2:
@@ -114,10 +122,7 @@ class Pixels(PixelCompositing, Drawable):
         if alpha is not None:
             if embedded is not None:
                 raise ValueError("alpha given twice: in the array and as alpha=")
-            given = _normalize(np.asarray(alpha))
-            if given.ndim == 2:
-                given = given[..., None]
-            embedded = np.broadcast_to(given, color.shape[:2] + (1,))
+            embedded = _shaped_alpha(_normalize(np.asarray(alpha)), color.shape[:2])
         return cls(np.ascontiguousarray(color), _compact_alpha(embedded))
 
     @classmethod
@@ -187,7 +192,10 @@ class Pixels(PixelCompositing, Drawable):
 
     @property
     def alpha(self) -> np.ndarray | float:
-        """Alpha: ``1.0`` when opaque, else ``float32`` ``(H, W, 1)``.
+        """Alpha: ``1.0`` when opaque, else a float or ``float32`` array that broadcasts against the pixels.
+
+        Arrays are kept in the shape given (a row, column or full grid) with
+        a trailing axis, so ``color * alpha`` broadcasts.
 
         Examples
         --------
@@ -195,8 +203,10 @@ class Pixels(PixelCompositing, Drawable):
         >>> from svgwriter.model.elements.structure import Pixels
         >>> Pixels.from_array(np.zeros((2, 3, 3))).alpha
         1.0
-        >>> Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha.shape
-        (2, 3, 1)
+        >>> Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha
+        0.5
+        >>> Pixels.from_array(np.zeros((2, 3, 3)), alpha=np.array([[0.0], [1.0]])).alpha.shape
+        (2, 1, 1)
         """
         self._load()
         return self._alpha
@@ -340,7 +350,7 @@ class Pixels(PixelCompositing, Drawable):
 
     def __repr__(self) -> str:
         rows, columns = self.shape
-        return f"Pixels({rows}x{columns}, channels={self.color.shape[2]}, opaque={np.isscalar(self.alpha)})"
+        return f"Pixels({rows}x{columns}, channels={self.color.shape[2]}, opaque={np.isscalar(self.alpha) and self.alpha == 1.0})"
 
 
 def _skia_rgba(data: bytes, *, managed: bool) -> np.ndarray:
@@ -379,11 +389,26 @@ def _profiled_rgba(data: bytes, profile: bytes | str | None, intent: str | None)
     return converted if converted is not None else _skia_rgba(data, managed=True)
 
 
+def _shaped_alpha(alpha: np.ndarray, grid: tuple[int, ...]) -> np.ndarray:
+    """Give *alpha* a trailing axis so it broadcasts with ``(H, W, C)`` color, checking it fits *grid*."""
+    target = grid if alpha.ndim <= 2 else (*grid, 1)
+    try:
+        fits = alpha.ndim <= len(target) and np.broadcast_shapes(alpha.shape, target) == target
+    except ValueError:
+        fits = False
+    if not fits:
+        raise ValueError(f"alpha of shape {alpha.shape} does not broadcast against the {target} pixels; "
+                         "pass a scalar, a row (W,), a column (H, 1), (H, W) or (H, W, 1)")
+    if alpha.ndim == 3:
+        return alpha
+    return alpha.reshape((1,) * (2 - alpha.ndim) + alpha.shape + (1,))
+
+
 def _compact_alpha(alpha: np.ndarray | None) -> np.ndarray | float:
     if alpha is None:
         return 1.0
-    if alpha.size and float(alpha.min()) == 1.0:
-        return 1.0
+    if alpha.ndim == 0 or (alpha.size and float(alpha.min()) == float(alpha.max())):
+        return float(np.float32(alpha.flat[0])) if alpha.size else 1.0
     return np.ascontiguousarray(alpha, dtype=np.float32)
 
 

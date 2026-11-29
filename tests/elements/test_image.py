@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pytest
 
@@ -26,15 +28,41 @@ class TestConstruction:
     def test_grayscale_and_gray_alpha(self) -> None:
         g = svg.Image(np.linspace(0, 1, 6).reshape(2, 3))
         assert g.color.shape == (2, 3, 1)
-        ga = svg.Image(np.zeros((2, 3, 2)))
+        ga = svg.Image(np.dstack([np.zeros((2, 3)), np.eye(2, 3)]))
         assert ga.color.shape == (2, 3, 1) and ga.alpha.shape == (2, 3, 1)
         assert g.rgba().shape == (2, 3, 4)
 
     @pytest.mark.parametrize("alpha", [0.5, np.full((2, 3), 0.5), np.full((2, 3, 1), 0.5), np.full((1, 3), 0.5)])
-    def test_separate_alpha_broadcasts(self, alpha: object) -> None:
+    def test_uniform_alpha_compacts_to_float(self, alpha: object) -> None:
         img = svg.Image(np.zeros((2, 3, 3)), alpha=alpha)
-        assert img.alpha.shape == (2, 3, 1) and np.allclose(img.alpha, 0.5)
+        assert img.alpha == 0.5 and isinstance(img.alpha, float)
         assert (img.color * img.alpha).shape == (2, 3, 3)
+
+    @pytest.mark.parametrize(("alpha", "stored"), [
+        (np.linspace(0, 1, 3), (1, 3, 1)),
+        (np.array([[0.0, 0.5, 1.0]]), (1, 3, 1)),
+        (np.array([[0.0], [1.0]]), (2, 1, 1)),
+        (np.arange(6).reshape(2, 3) / 5, (2, 3, 1)),
+        (np.arange(6).reshape(2, 3, 1) / 5, (2, 3, 1)),
+        (np.array([[[0.0], [0.5], [1.0]]]), (1, 3, 1)),
+        (np.array([[[0.0]], [[1.0]]]), (2, 1, 1)),
+    ])
+    def test_alpha_keeps_broadcastable_shape(self, alpha: np.ndarray, stored: tuple[int, ...]) -> None:
+        color = np.random.default_rng(0).random((2, 3, 3))
+        img = svg.Image(color, alpha=alpha)
+        assert img.alpha.shape == stored and img.alpha.dtype == np.float32
+        full = np.broadcast_to(alpha.reshape(stored) if alpha.ndim < 3 else alpha, (2, 3, 1))
+        expected = svg.Image(np.dstack([color, full[..., 0]]))
+        assert np.array_equal(img.rgba(), expected.rgba())
+        assert img.encode("png") == expected.encode("png")
+        assert (img.color * img.alpha).shape == (2, 3, 3)
+        assert img.pixels.clone() == img.pixels
+
+    @pytest.mark.parametrize("alpha", [np.zeros(2), np.zeros((3, 1)), np.zeros((2, 2)), np.zeros((2, 3, 3)),
+                                       np.zeros((1, 2, 3, 1))])
+    def test_alpha_that_does_not_broadcast_raises(self, alpha: np.ndarray) -> None:
+        with pytest.raises(ValueError, match=re.escape(f"alpha of shape {alpha.shape} does not broadcast")):
+            svg.Image(np.zeros((2, 3, 3)), alpha=alpha)
 
     def test_errors(self) -> None:
         with pytest.raises(ValueError, match="0..1"):
