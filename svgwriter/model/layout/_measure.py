@@ -265,6 +265,8 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
         child._stretch = (width, height)
         return
     local = child.local_bbox()  # type: ignore[attr-defined]
+    if local is None:
+        return
     assigned = dict(child.__dict__.get(ASSIGNED, {}))
     for key, target, measured, own in zip(SIDES, (width, height), (geometry.width, geometry.height),
                                           (local.width, local.height), strict=True):

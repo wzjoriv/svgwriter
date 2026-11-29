@@ -119,7 +119,7 @@ def test_css_and_cheatsheet(tmp_path: Path) -> None:
     css = fb.save_css(tmp_path / "icons.css", font="Icons.woff2").read_text(encoding="utf-8")
     assert 'src: url("Icons.woff2") format("woff2")' in css
     assert r'.icon-rocket::before { content: "\e000"; }' in css
-    assert "ic-rocket" in fb.css("Icons.ttf", prefix="ic")
+    assert "ic-rocket" in fb.to_css("Icons.ttf", prefix="ic")
     sheet = fb.cheatsheet(columns=2).to_string()
     for label in ("rocket", "U+E000", "U+0041", ">o<"):
         assert label in sheet

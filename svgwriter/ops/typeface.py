@@ -54,7 +54,7 @@ class Typeface(Drawable):
     fonts); text then gets the face that CSS font matching picks for its
     ``font-weight`` and ``font-style``. Faces loaded from files are
     registered for rendering at once, so nothing needs installing.
-    :meth:`css` and :meth:`Document.embed_fonts <svgwriter.Document.embed_fonts>`
+    :meth:`to_css` and :meth:`Document.embed_fonts <svgwriter.Document.embed_fonts>`
     write ``@font-face`` rules so saved SVG files carry the fonts.
 
     This is not :class:`~svgwriter.Font`, the SVG 1.1 ``<font>`` element that
@@ -317,7 +317,7 @@ class Typeface(Drawable):
         """
         return self.face(weight, style).measure(text, size)
 
-    def css(self, faces: Iterable[Face] | None = None, *, embed: bool = True) -> str:
+    def to_css(self, faces: Iterable[Face] | None = None, *, embed: bool = True) -> str:
         """``@font-face`` rules, the font files embedded as data URIs or referenced.
 
         Parameters
@@ -338,10 +338,10 @@ class Typeface(Drawable):
         --------
         >>> import svgwriter as svg
         >>> sans = svg.Typeface("sans-serif")
-        >>> sans.css([sans.face()]).count("@font-face")
+        >>> sans.to_css([sans.face()]).count("@font-face")
         1
         """
-        return "\n".join(face.css(embed=embed) for face in (self._faces if faces is None else faces))
+        return "\n".join(face.to_css(embed=embed) for face in (self._faces if faces is None else faces))
 
     def svg_value(self, precision: int | None = None) -> str:
         """The family name as a ``font-family`` value (quoted when CSS needs it).

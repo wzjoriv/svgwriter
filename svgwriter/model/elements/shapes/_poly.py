@@ -322,8 +322,8 @@ class Polyline(Shape, tag="polyline"):
         angles = np.radians(np.arange(sides) * step)
         return cls(np.column_stack((cx + radius * np.sin(angles), cy - radius * np.cos(angles))), **kwargs)
 
-    def local_bbox(self) -> BBox:
-        """Geometric bounding box of the vertices; no points give a zero box.
+    def local_bbox(self) -> BBox | None:
+        """Geometric bounding box of the vertices; None when there are no points.
 
         Examples
         --------
@@ -333,7 +333,7 @@ class Polyline(Shape, tag="polyline"):
         """
         pts = self.points
         if not len(pts):
-            return BBox(0.0, 0.0, 0.0, 0.0)
+            return None
         low, high = pts.min(axis=0), pts.max(axis=0)
         return BBox(float(low[0]), float(low[1]), float(high[0] - low[0]), float(high[1] - low[1]))
 

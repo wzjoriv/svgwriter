@@ -21,20 +21,20 @@ if TYPE_CHECKING:
 __all__ = ["wireframe"]
 
 
-def wireframe(target: Document | Element, *, color: str = WIREFRAME_COLOR, width: float | None = None,
+def wireframe(target: Document | Element, *, stroke: str = WIREFRAME_COLOR, stroke_width: float | None = None,
               bounds: bool = False) -> Any:
     """A copy of *target* drawn as thin outlines, to see the geometry under the paint.
 
-    Shapes and text keep their geometry and type sizes with no fill and a *width* stroke in *color* (set in
+    Shapes and text keep their geometry and type sizes with no fill and a *stroke_width* outline in *stroke* (set in
     their inline style, so theme roles cannot repaint them); images become their box. Filters, masks, opacity, markers and animations are left out, and the original is not changed.
 
     Parameters
     ----------
     target : Document or Element
         The drawing.
-    color : str, optional
+    stroke : str, optional
         Outline colour. Defaults to sky blue.
-    width : float, optional
+    stroke_width : float, optional
         Outline width in user units. Defaults to None: 1/600 of the drawing's larger side, a hairline at any
         page size.
     bounds : bool, optional
@@ -65,6 +65,7 @@ def wireframe(target: Document | Element, *, color: str = WIREFRAME_COLOR, width
 
     copy = Document(root=target.root.clone(), theme=target.theme) if isinstance(target, Document) else target.clone()
     root = copy.root if isinstance(copy, Document) else copy
+    width = stroke_width
     if width is None:
         view = root.get("viewBox") if root.tag == "svg" else None
         box = view if hasattr(view, "width") else (root.local_bbox() if hasattr(root, "local_bbox") else None)
@@ -92,13 +93,13 @@ def wireframe(target: Document | Element, *, color: str = WIREFRAME_COLOR, width
             element = box
         if element.tag in _PAINTED:
             style = element.style
-            style.update({"fill": "none", "stroke": color, "stroke-width": f"{width:g}px"})
+            style.update({"fill": "none", "stroke": stroke, "stroke-width": f"{width:g}px"})
             element.style = style
             parent = element.parent
             if bounds and element.tag != "text" and parent is not None and parent.tag not in _DEFINITIONS:
                 found = getattr(element, "bbox", None)
                 if found is not None:
-                    box = Rect(found.x, found.y, found.width, found.height, fill="none", stroke=color,
+                    box = Rect(found.x, found.y, found.width, found.height, fill="none", stroke=stroke,
                                stroke_width=width / 2, stroke_dasharray=WIREFRAME_BOUNDS_DASH)
                     parent.insert(parent.children.index(element) + 1, box)
     return copy

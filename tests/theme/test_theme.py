@@ -132,10 +132,10 @@ class TestTheme:
 
     def test_css_and_unknown_role(self) -> None:
         theme = svg.themes.get("light")
-        assert len(theme.css()) == len(theme.roles)
-        assert [s for s, _ in theme.css(["dot", "box"])] == [".role-box", ".role-dot"]
+        assert len(theme.to_css()) == len(theme.roles)
+        assert [s for s, _ in theme.to_css(["dot", "box"])] == [".role-box", ".role-dot"]
         with pytest.raises(ThemeError, match="no role"):
-            theme.css(["nope"])
+            theme.to_css(["nope"])
         with pytest.raises(ThemeError, match="no role"):
             theme.style("nope")
 
@@ -187,7 +187,7 @@ class TestRobustness:
         with pytest.raises(ThemeError, match="no role 'boxx'; did you mean 'box'"):
             svg.themes.get("light").style("boxx")
         with pytest.raises(ThemeError, match="did you mean 'box'"):
-            svg.themes.get("light").css(["boxx"])
+            svg.themes.get("light").to_css(["boxx"])
 
     def test_out_of_order_exit_raises_and_keeps_the_stack(self) -> None:
         outer, inner = svg.themes.get("dark"), svg.themes.get("mono")

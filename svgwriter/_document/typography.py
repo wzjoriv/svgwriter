@@ -93,7 +93,7 @@ class Typography:
         See Also
         --------
         used_faces : The faces that would be written.
-        Typeface.css : The rules of one family.
+        Typeface.to_css : The rules of one family.
 
         Examples
         --------
@@ -107,4 +107,4 @@ class Typography:
         faces = self.used_faces(*typefaces)
         if not faces:
             return None
-        return self.style("\n".join(face.css() for face in faces))  # type: ignore[attr-defined]
+        return self.style("\n".join(face.to_css() for face in faces))  # type: ignore[attr-defined]

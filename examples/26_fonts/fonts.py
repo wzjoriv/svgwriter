@@ -67,7 +67,7 @@ icons.icon("bell", svg.group(
 ))
 icons.save("26_icons.woff")
 icons.save_css("26_icons.css", font="26_icons.woff")
-print(icons.css("26_icons.woff").splitlines()[-1])
+print(icons.to_css("26_icons.woff").splitlines()[-1])
 
 # %%
 icon_face = icons.typeface()

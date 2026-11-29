@@ -100,7 +100,7 @@ class StyleElement(CoreAttributes, tag="style", content=ContentModel.TEXT):
 
     @css.setter
     def css(self, value: str | StyleSheet) -> None:
-        self.text_content = value.css() if isinstance(value, StyleSheet) else value
+        self.text_content = value.to_css() if isinstance(value, StyleSheet) else value
 
 
 class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view", content=ContentModel.EMPTY):

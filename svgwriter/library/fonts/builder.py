@@ -305,7 +305,7 @@ class FontBuilder:
 
         return Typeface.from_files(self.to_bytes(), name=self.info.family)
 
-    def css(self, font: str, *, prefix: str = DEFAULT_ICON_PREFIX) -> str:
+    def to_css(self, font: str, *, prefix: str = DEFAULT_ICON_PREFIX) -> str:
         """An icon stylesheet: ``@font-face`` for *font* and a ``.prefix-name::before`` class per icon.
 
         Parameters
@@ -325,13 +325,13 @@ class FontBuilder:
         >>> import svgwriter as svg
         >>> fb = svg.FontBuilder(family="Icons")
         >>> _ = fb.icon("rocket", svg.rect(0, 0, 24, 24))
-        >>> '.icon-rocket::before { content: "\\\\e000"; }' in fb.css("Icons.woff2")
+        >>> '.icon-rocket::before { content: "\\\\e000"; }' in fb.to_css("Icons.woff2")
         True
         """
         return icon_css(self.info.family, font, CSS_FORMATS[font_format(font)], prefix, self.icons)
 
     def save_css(self, path: PathLike, font: str, *, prefix: str = DEFAULT_ICON_PREFIX) -> Path:
-        """Write :meth:`css` to *path*.
+        """Write :meth:`to_css` to *path*.
 
         Parameters
         ----------
@@ -354,7 +354,7 @@ class FontBuilder:
         >>> # fb.save("Icons.woff2"); fb.save_css("icons.css", font="Icons.woff2")
         """
         target = Path(path)
-        target.write_text(self.css(font, prefix=prefix), encoding="utf-8")
+        target.write_text(self.to_css(font, prefix=prefix), encoding="utf-8")
         return target
 
     def cheatsheet(self, columns: int | None = None) -> Document:
