@@ -45,3 +45,27 @@ def test_theme_role_classes_are_scoped_per_drawing():
     assert not classes[0] & classes[1]
     for markup, names in zip((dark, light), classes, strict=True):
         assert all(f".{name}" in markup for name in names)
+
+
+def _without_css(markup: str) -> str:
+    """The markup as a sanitizing viewer (GitHub's notebook preview) shows it: no sheets, no style attributes."""
+    return re.sub(r'\sstyle="[^"]*"', "", re.sub(r"<style[^>]*>.*?</style>", "", markup, flags=re.S))
+
+
+def test_theme_and_inline_styles_survive_viewers_that_strip_css():
+    doc = svg.Document(width=60, height=30, theme="dark")
+    doc.rect(0, 0, 60, 30).as_role("background")
+    doc.text("Hi", x=5, y=20, style="fill:red;font-size:12px").as_role("title")
+    markup = doc._repr_svg_()
+    stripped = _without_css(markup)
+    assert re.search(r'<rect[^>]* fill="#', stripped)
+    assert re.search(r'<text[^>]* fill="red"', stripped) and 'font-size="12px"' in stripped
+    assert "<style" in markup and 'style="fill:red' in markup
+
+
+def test_hover_rules_stay_css_only():
+    doc = svg.Document(width=20, height=20)
+    group = doc.group(id="button")
+    group.rect(0, 0, 20, 20, fill="red")
+    markup = notebook_markup(doc.to_string().replace("<rect", "<style>#button:hover { opacity:0.5 }</style><rect", 1))
+    assert ":hover" in markup and 'opacity="0.5"' not in markup

@@ -95,7 +95,12 @@ def pixels_picture(pixels: Any) -> Any:
 
 
 def notebook_markup(markup: str) -> str:
-    """*markup* ready for a notebook output: ids and theme role classes made unique to this drawing.
+    """*markup* ready for a notebook output: CSS also written as attributes, ids and role classes made unique.
+
+    Some notebook viewers sanitize SVG outputs: GitHub's preview drops ``<style>`` sheets and ``style``
+    attributes, so theme roles (``.role-background``) and inline styles lose their colours and fonts. Every
+    value set by CSS is therefore also written as a presentation attribute; the CSS stays, and outranks the
+    attributes, so viewers that apply it (Jupyter, VS Code) show the same picture with ``:hover`` rules.
 
     Notebook pages put every SVG output in one HTML page, so a second drawing's ``url(#filter1)`` would use
     the first drawing's filter, and theme rules (``.role-title``) of one drawing restyle the others. Ids and role
@@ -103,6 +108,8 @@ def notebook_markup(markup: str) -> str:
     (``#id``, ``url(#id)``, ``id.begin`` timing) follows. Viewers that mishandle non-ASCII in SVG outputs
     (GitHub shows escaped bytes) still read character references.
     """
+    if "<style" in markup or " style=" in markup:
+        markup = _css_as_attributes(markup)
     prefix = "s" + hashlib.blake2s(markup.encode("utf-8"), digest_size=3).hexdigest() + "-"
     markup = ROLE_CLASS_RE.sub(lambda match: match[1] + prefix + match[2], markup)
     ids = set(ID_ATTRIBUTE_RE.findall(markup))
@@ -114,3 +121,16 @@ def notebook_markup(markup: str) -> str:
         markup = TIMING_ATTRIBUTE_RE.sub(
             lambda match: match[1] + '="' + timing.sub(prefix + r"\g<1>", match[2]) + '"', markup)
     return markup.encode("ascii", "xmlcharrefreplace").decode("ascii")
+
+
+def _css_as_attributes(markup: str) -> str:
+    """*markup* with every CSS value also set as a presentation attribute, the CSS kept."""
+    from ..formats.io.parser import parse
+    from ..model.attributes.cascade import resolve_styles
+
+    try:
+        root = parse(markup)
+    except ValueError:
+        return markup
+    resolve_styles(root, keep_css=True)
+    return root.to_string(xml_declaration=False)

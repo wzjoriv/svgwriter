@@ -93,3 +93,12 @@ def test_resolved_sheets_are_removed_so_inline_values_keep_winning():
     rect = root.find(svg.Rect)
     assert rect.get("fill") == "red" and root.find(svg.StyleElement) is None
     assert computed(rect, "fill") == "red"
+
+
+def test_resolve_styles_can_keep_the_css_next_to_the_attributes():
+    root = svg.Svg(svg.StyleElement(".a { fill: blue; stroke: green }"),
+                   svg.Rect(0, 0, 1, 1, class_="a", style="fill:red", stroke="black"))
+    resolve_styles(root, keep_css=True)
+    rect = root.find(svg.Rect)
+    assert rect.get("fill") == "red" and rect.get("stroke") == "green" and rect.has("style")
+    assert root.find(svg.StyleElement) is not None and computed(rect, "fill") == "red"
