@@ -573,6 +573,44 @@ links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw t
 (<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped. A format class
 declares what it keeps with <code class="docutils literal notranslate"><span class="pre">interactive=</span></code>, <code class="docutils literal notranslate"><span class="pre">animated=</span></code> and <code class="docutils literal notranslate"><span class="pre">links=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone.</p>
+<section id="opening-files-how-the-format-is-chosen">
+<h2>Opening files: how the format is chosen<a class="headerlink" href="#opening-files-how-the-format-is-chosen" title="Link to this heading">¶</a></h2>
+<p>Every readable format recognizes its own data from the first bytes: magic numbers for binary files (PNG,
+JPEG, GIF, WebP, BMP, TIFF, PNM, ICO, ICNS, PDF, PostScript, the ZIP parts of PowerPoint and Word) and
+the header for text (an <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> root, gzipped too; an HTML page; Excalidraw JSON; DXF sections; HPGL and
+G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
+requirement:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                         <span class="c1"># 'pdf'; None when nothing recognizes the data</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                <span class="c1"># no format needed for bytes or text</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"flowchart LR</span><span class="se">\n</span><span class="s2">  A --&gt; B"</span><span class="p">)</span>   <span class="c1"># Mermaid, from its first keyword</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-export-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-1-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-1-2.svg" />
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">Document.open(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.export.load</span></code> choose like this:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">format=</span></code> given: that format, no questions asked.</p></li>
+<li><p>No extension, or one no format reads: the format the content shows; when none recognizes it, a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code>) quotes the first bytes and lists the readers.</p></li>
+<li><p>A known extension whose format recognizes the content, or content no format recognizes: the
+extension’s format.</p></li>
+<li><p>A known extension but content of another format (a PNG saved as <code class="docutils literal notranslate"><span class="pre">figure.svg</span></code>): the content wins, with
+a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> naming both, since a renamed file is more likely than content that lies.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">Document.from_string(data)</span></code> without a format detects the same way and reads unrecognized markup as SVG,
+so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">svg.formats.identify(data)</span></code> is
+<code class="docutils literal notranslate"><span class="pre">detect</span></code> that raises instead of returning <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>Formats are asked by <code class="docutils literal notranslate"><span class="pre">priority</span></code>, highest first: binary signatures (100); markup and structured text
+(SVG, HTML, Excalidraw, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
+heuristic: only shape and <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> connection lines); Markdown (-100, a <code class="docutils literal notranslate"><span class="pre">#</span></code> heading first, the fallback when
+nothing else matches). Plain text is never detected; read it with <code class="docutils literal notranslate"><span class="pre">format=&quot;text&quot;</span></code>. One overlap is by
+design: a D2 file that opens with a <code class="docutils literal notranslate"><span class="pre">#</span></code> comment also looks like Markdown, and D2 wins.</p>
+</section>
 <section id="what-each-format-keeps">
 <h2>What each format keeps<a class="headerlink" href="#what-each-format-keeps" title="Link to this heading">¶</a></h2>
 <p>Checked by exporting a small drawing for each feature to every format that also reads, reading it back
@@ -895,7 +933,7 @@ reader of the file may lack the fonts:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
 </figure>
 <p>PDF, EPS and TikZ read back as filled and stroked <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements with solid colours or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
@@ -930,8 +968,8 @@ not change the picture.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-2-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-3-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -957,10 +995,10 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-3-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-3-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-3-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
@@ -1046,15 +1084,18 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-1.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">binary=True</span></code> (the default) means <code class="docutils literal notranslate"><span class="pre">write</span></code> returns <code class="docutils literal notranslate"><span class="pre">bytes</span></code>; <code class="docutils literal notranslate"><span class="pre">multipage=True</span></code> means <code class="docutils literal notranslate"><span class="pre">write</span></code> also takes a
 list of documents and <code class="docutils literal notranslate"><span class="pre">read</span></code> returns a list when its page option (<code class="docutils literal notranslate"><span class="pre">page_option=</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;page&quot;</span></code> by default)
 is None. <code class="docutils literal notranslate"><span class="pre">svg.formats.writer(path)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.formats.reader(path)</span></code> find a format by name, extension or
 file path. <code class="docutils literal notranslate"><span class="pre">read_extensions=</span></code> adds extensions the format only reads: the <code class="docutils literal notranslate"><span class="pre">svg</span></code> format also reads <code class="docutils literal notranslate"><span class="pre">.svgz</span></code>
-while <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> writes through the <code class="docutils literal notranslate"><span class="pre">svgz</span></code> format, and Excalidraw also reads <code class="docutils literal notranslate"><span class="pre">.json</span></code>. A package can ship formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group (see
+while <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> writes through the <code class="docutils literal notranslate"><span class="pre">svgz</span></code> format, and Excalidraw also reads <code class="docutils literal notranslate"><span class="pre">.json</span></code>. A readable format
+that defines <code class="docutils literal notranslate"><span class="pre">recognizes(self,</span> <span class="pre">data)</span></code> (look at the head only; return <code class="docutils literal notranslate"><span class="pre">True</span></code> for your signature) is
+found from content too, at the <code class="docutils literal notranslate"><span class="pre">priority=</span></code> given in the class line (0 by default; see
+<a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files</a>). A package can ship formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group (see
 <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
 </section>
 <section id="html-pages">
@@ -1125,6 +1166,7 @@ interaction is attached by the page, by element id:</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Export and import</a><ul>
+<li><a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files: how the format is chosen</a></li>
 <li><a class="reference internal" href="#what-each-format-keeps">What each format keeps</a></li>
 <li><a class="reference internal" href="#text-stays-text">Text stays text</a></li>
 <li><a class="reference internal" href="#page-sizes">Page sizes</a></li>

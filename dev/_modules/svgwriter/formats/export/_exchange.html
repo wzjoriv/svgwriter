@@ -320,10 +320,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._format</span><span class="w"> </span><span class="kn">import</span> <span class="n">FORMATS</span><span class="p">,</span> <span class="n">Format</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -457,14 +459,14 @@
 <div class="viewcode-block" id="load">
 <a class="viewcode-back" href="../../../../reference/export.html#svgwriter.formats.export.load">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Read a document from *path* with the format chosen by *format* or the extension.</span>
+<span class="w">    </span><span class="sd">"""Read a document from *path* in the format *format* names, else the one its content and extension show.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    path : str or path-like</span>
 <span class="sd">        The file to read.</span>
 <span class="sd">    format : str, optional</span>
-<span class="sd">        Format name overriding the extension. Defaults to None.</span>
+<span class="sd">        Format name or extension, used as given. Defaults to None: see Notes.</span>
 <span class="sd">    **options</span>
 <span class="sd">        Passed to the format's ``read``.</span>
 
@@ -481,10 +483,23 @@
 <span class="sd">    ValueError</span>
 <span class="sd">        If no format reads it (an :class:`~svgwriter.UnknownNameError`).</span>
 
+<span class="sd">    Warns</span>
+<span class="sd">    -----</span>
+<span class="sd">    UserWarning</span>
+<span class="sd">        If the content belongs to another format than the extension says; the content wins.</span>
+
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    save : Write a document.</span>
 <span class="sd">    Document.open_all : Every page of a file as a list.</span>
+<span class="sd">    svgwriter.formats.detect : The format of some bytes.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Without *format*, a file with no or an unknown extension is read in the format its content shows</span>
+<span class="sd">    (``svg.formats.identify``). A known extension selects its format, unless the content carries another</span>
+<span class="sd">    format's signature: then that format reads it, with a warning, since a renamed file is more likely</span>
+<span class="sd">    than content that lies.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -496,12 +511,69 @@
 <span class="sd">    ...     svg.export.load(target).root.tag</span>
 <span class="sd">    'svg'</span>
 <span class="sd">    """</span>
-    <span class="n">importer</span> <span class="o">=</span> <span class="n">FORMATS</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="nb">format</span> <span class="ow">or</span> <span class="n">path</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">importer</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">(),</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="n">importer</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_sourced</span><span class="p">(</span><span class="n">importer</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">),</span> <span class="n">path</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Format</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The contents of *path* and the format that reads them, as :func:`load` chooses it.</span>
+
+<span class="sd">    Plumbing for ``Document.open_all``, kept out of ``__all__`` like ``load_formats``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or path-like</span>
+<span class="sd">        The file to read.</span>
+<span class="sd">    format : str, optional</span>
+<span class="sd">        Format name or extension, used as given. Defaults to None, which follows the content and</span>
+<span class="sd">        the extension.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of (Format, bytes)</span>
+<span class="sd">        The reader and the file contents.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If no format reads it (an :class:`~svgwriter.UnknownNameError`).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import tempfile</span>
+<span class="sd">    &gt;&gt;&gt; from pathlib import Path</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
+<span class="sd">    ...     target = svg.export.save(svg.Document(4, 4), Path(folder) / "a.pdf")</span>
+<span class="sd">    ...     read_file(target.rename(target.with_suffix("")))[0].name</span>
+<span class="sd">    'pdf'</span>
+<span class="sd">    """</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">FORMATS</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="nb">format</span><span class="p">),</span> <span class="n">data</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="n">FORMATS</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">suffix</span><span class="p">)</span> <span class="k">if</span> <span class="n">suffix</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">except</span> <span class="n">UnknownNameError</span><span class="p">:</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">FORMATS</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">data</span>
+    <span class="k">if</span> <span class="n">named</span><span class="o">.</span><span class="n">recognizes</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">named</span><span class="p">,</span> <span class="n">data</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">FORMATS</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">named</span><span class="p">,</span> <span class="n">data</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> has a </span><span class="si">{</span><span class="n">named</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> extension but holds </span><span class="si">{</span><span class="n">found</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> data; reading it as "</span>
+                  <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">found</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (pass format= to override)"</span><span class="p">,</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">found</span><span class="p">,</span> <span class="n">data</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sourced</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">],</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""*result* with relative image links resolving against *path*."""</span>
     <span class="k">for</span> <span class="n">document</span> <span class="ow">in</span> <span class="n">result</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">result</span><span class="p">]:</span>
         <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">_source_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">result</span></div>
-
+    <span class="k">return</span> <span class="n">result</span>
 </pre></div>
         </article>
       </div>

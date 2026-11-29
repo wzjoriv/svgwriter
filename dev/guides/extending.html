@@ -581,6 +581,24 @@ adding one always goes through its registry, <code class="docutils literal notra
 <img alt="What the code above draws" src="../_images/guides-extending-2-0.svg" />
 </figure>
 <p>See <a class="reference internal" href="export.html#your-own-formats"><span class="std std-ref">Export and import</span></a> for reading, multi-page formats and lookups.</p>
+<p>A plugin format that reads can also recognize its files, so <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> finds it without the
+extension and <code class="docutils literal notranslate"><span class="pre">Document.from_string</span></code> without <code class="docutils literal notranslate"><span class="pre">format=</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code> asks every readable format,
+plugins included, in descending <code class="docutils literal notranslate"><span class="pre">priority</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Tally</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"tally"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".tally"</span><span class="p">,),</span> <span class="n">priority</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recognizes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"TALLY "</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">])):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">assert</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"TALLY 3"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"tally"</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"tally"</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="converters">
 <h2>Converters<a class="headerlink" href="#converters" title="Link to this heading">¶</a></h2>
@@ -609,7 +627,7 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" />
 </figure>
 </section>
 <section id="events">
@@ -622,7 +640,7 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-extending-5-0.svg" />
 </figure>
 </section>
 <section id="renderers">
