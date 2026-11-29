@@ -6,14 +6,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._pathbuilder import path_data
 from ...._internal._typing import Self
-from ...pathdata.builder import PathBuilder
 from ...pathdata.data import PathData
 from .._behavior import CoreAttributes, PresentationAttributes
 from ..core import Category, Container, ContentModel, Element
 
 if TYPE_CHECKING:
     from ....types import Child
+    from ..shapes import Path
     from ._glyphs import Glyph
 
 __all__ = ["FontGlyphs"]
@@ -23,7 +24,7 @@ class _GlyphBase(PresentationAttributes, CoreAttributes, Container[Element], cat
     def __init__(
         self,
         *children: Child,
-        d: PathData | PathBuilder | str | None = None,
+        d: PathData | Path | str | None = None,
         horiz_adv_x: float | None = None,
         vert_origin_x: float | None = None,
         vert_origin_y: float | None = None,
@@ -31,10 +32,8 @@ class _GlyphBase(PresentationAttributes, CoreAttributes, Container[Element], cat
         **kwargs: Any,
     ) -> None:
         super().__init__(*children, **kwargs)
-        if isinstance(d, PathBuilder):
-            d = d.build()
-        elif isinstance(d, str):
-            d = PathData(d)
+        if d is not None:
+            d = path_data(d)
         self._assign(d=d, horiz_adv_x=horiz_adv_x, vert_origin_x=vert_origin_x, vert_origin_y=vert_origin_y, vert_adv_y=vert_adv_y)
 
 
@@ -86,14 +85,14 @@ class FontGlyphs:
 
     __slots__ = ()
 
-    def glyph(self, unicode: str, d: PathData | PathBuilder | str, **kwargs: Any) -> Glyph:
+    def glyph(self, unicode: str, d: PathData | Path | str, **kwargs: Any) -> Glyph:
         """Append a glyph and return it.
 
         Parameters
         ----------
         unicode : str
             The character sequence the glyph draws.
-        d : PathData or PathBuilder or str
+        d : PathData, Path or str
             The outline.
         **kwargs
             Further attributes of the :class:`Glyph`.

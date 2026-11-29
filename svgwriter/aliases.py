@@ -7,9 +7,9 @@ snake_case spelling, for code that reads closer to the markup.
 
 ``filter`` and ``set`` shadow builtins, so they are attributes of the
 package but left out of ``__all__``; ``from svgwriter import *`` will not
-replace the builtins. ``svg.path`` is the ``Path`` element class; path
-data (commands, parsing, ``PathBuilder``) lives in the ``svgwriter.model.pathdata``
-sub-package.
+replace the builtins. ``svg.path`` is the ``Path`` element class and the way
+to build paths (``svg.path().move_to(0, 0).line_to(5, 5)``); path data
+(commands, parsing) lives in the ``svgwriter.model.pathdata`` sub-package.
 
 Examples
 --------

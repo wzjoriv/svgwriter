@@ -151,7 +151,7 @@ def _mathtext(source: str, display: bool) -> Group | None:
         return None
     from ..model.elements.shapes import Path
     from ..model.elements.structure import Group
-    from ..model.pathdata.builder import PathBuilder
+    from ._pathbuilder import PathBuilder
 
     text = source if "$" in source else f"${source}$"
     try:

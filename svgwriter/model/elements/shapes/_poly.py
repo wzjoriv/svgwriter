@@ -11,8 +11,8 @@ import numpy as np
 
 from ...._internal._constants import DEFAULT_PRECISION
 from ...._internal._numbers import format_number
+from ...._internal._pathbuilder import PathBuilder
 from ...._internal._typing import Self
-from ...pathdata.builder import PathBuilder
 from ...pathdata.data import BBox, PathData
 from ._base import Shape, parse_points
 from ._constants import DEFAULT_SIDES, EMPTY_POINTS, FULL_CIRCLE

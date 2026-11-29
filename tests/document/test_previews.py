@@ -11,7 +11,8 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import Typeface
-from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo, PathBuilder
+from svgwriter._internal._pathbuilder import PathBuilder
+from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
 

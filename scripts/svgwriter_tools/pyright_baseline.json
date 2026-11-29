@@ -296,8 +296,7 @@
   "reportReturnType": 1
  },
  "svgwriter/model/elements/shapes/_commands.py": {
-  "reportAttributeAccessIssue": 2,
-  "reportCallIssue": 1
+  "reportAttributeAccessIssue": 2
  },
  "svgwriter/model/elements/shapes/_path.py": {
   "reportReturnType": 4
@@ -338,12 +337,6 @@
  },
  "svgwriter/model/layout/_tracks.py": {
   "reportArgumentType": 1
- },
- "svgwriter/model/pathdata/_builder_curves.py": {
-  "reportAttributeAccessIssue": 5
- },
- "svgwriter/model/pathdata/_builder_shapes.py": {
-  "reportAttributeAccessIssue": 11
  },
  "svgwriter/model/pathdata/_geometry.py": {
   "reportArgumentType": 1

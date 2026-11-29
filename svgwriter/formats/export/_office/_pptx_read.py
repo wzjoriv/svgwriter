@@ -278,7 +278,7 @@ def _local_name(node: Any) -> str:
 
 def _custom_path(geometry: Any, left: float, top: float, width: float, height: float) -> Any:
     """The ``<a:path>`` commands mapped from their own ``w``/``h`` box onto the shape."""
-    from ....model.pathdata.builder import PathBuilder
+    from ...._internal._pathbuilder import PathBuilder
 
     builder = PathBuilder()
     for path in geometry.iter(_a("path")):

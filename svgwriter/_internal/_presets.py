@@ -14,6 +14,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, TypeAlias, TypeVar, overload
 
+from ._broadcast import broadcast_shape
 from ._constants import (
     BUILTIN_EVENTS,
     CONVERTER_LIBRARY,
@@ -193,7 +194,9 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
 
     The registered wrapper checks the return type, so plugins fail loudly, and marks the element with a theme
     role (``role=``, default ``"shape"``; None leaves it unthemed); presentation keywords the caller passes
-    move into the inline style so they keep priority over the role. Use bare, or with ``name=``, ``role=``
+    move into the inline style so they keep priority over the role. Numeric parameters (annotated ``float``,
+    ``int`` or ``NumbersLike``, or not annotated) broadcast: arrays give one ``<path>`` with a subpath per item.
+    Every registered shape is also a drawing method of ``svg.path()``. Use bare, or with ``name=``, ``role=``
     and ``replace=``.
 
     Examples
@@ -204,6 +207,10 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
     ...     return svg.Circle(cx, cy, r, **kwargs)
     >>> str(disc(0, 0, 2, stroke="red"))
     '<circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/>'
+    >>> str(disc([0, 5], 0, 2))
+    '<path d="M-2 0 A2 2 0 0 1 2 0 A2 2 0 0 1 -2 0 Z M3 0 A2 2 0 0 1 7 0 A2 2 0 0 1 3 0 Z" class="role-shape"/>'
+    >>> str(svg.path().disc(0, 0, 1).d)
+    'M-1 0 A1 1 0 0 1 1 0 A1 1 0 0 1 -1 0 Z'
     >>> svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
@@ -233,7 +240,7 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
                     raise TypeError(f"shape {label!r} returned {type(result).__name__}")
                 return with_role(result, role, kwargs)
 
-            return self.add(label, wrapper, replace=replace)  # type: ignore[return-value]
+            return self.add(label, broadcast_shape(wrapper), replace=replace)  # type: ignore[return-value]
 
         return decorate if item is None else decorate(item)
 

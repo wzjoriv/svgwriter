@@ -102,7 +102,7 @@ from .model.color import Color, PaintKeyword, parse_color, parse_paint
 from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
 from .model.layout import Grid, HStack, Spacer, VStack
-from .model.pathdata import BBox, PathBuilder, PathData
+from .model.pathdata import BBox, PathData
 from .model.theme import Theme
 from .model.theme.theme import themes
 from .model.transform import Matrix, Point, Transform
@@ -195,7 +195,6 @@ __all__ = [
     "MeetOrSlice",
     "PageSize",
     "PaintKeyword",
-    "PathBuilder",
     "PathData",
     "PreserveAspectRatio",
     "Quantity",

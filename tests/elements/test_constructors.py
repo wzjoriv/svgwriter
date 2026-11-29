@@ -42,11 +42,9 @@ def test_rect_outline_has_no_redundant_closing_segment() -> None:
     assert "A" in str(svg.Rect(0, 0, 4, 3, rx=1).local_outline())
 
 
-def test_builder_extend_continues_from_the_current_point() -> None:
-    from svgwriter.model.pathdata import PathBuilder
-
-    b = PathBuilder().move_to(1, 1).extend("l2 0 L5 5").extend("M9 9 h1")
-    assert str(b.build()) == "M1 1 l2 0 L5 5 M9 9 h1"
+def test_path_plus_text_appends_subpaths() -> None:
+    p = svg.path("M1 1 l2 0 L5 5") + "M9 9 h1"
+    assert str(p.d) == "M1 1 l2 0 L5 5 M9 9 h1"
 
 
 def test_points_after_close_restart_from_the_subpath_start() -> None:

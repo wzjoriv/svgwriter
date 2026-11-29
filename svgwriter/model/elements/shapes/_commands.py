@@ -1,13 +1,10 @@
 """
-Drawing commands for ``<path>``: ``move_to``, ``line_to``, curves, arcs, ``close`` and ``build``.
+Drawing commands for ``<path>``: ``move_to``, ``line_to``, curves, arcs, and ``close``.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
 from ...._internal._typing import Self
-from ...pathdata.builder import PathBuilder
 from ...pathdata.commands import (
     ArcTo,
     ClosePath,
@@ -301,27 +298,3 @@ class PathCommands:
         'M0 0 L5 0 Z'
         """
         return self._push(ClosePath())
-
-    @classmethod
-    def build(cls, builder: PathBuilder, **kwargs: Any) -> Self:
-        """Create a path from a finished builder.
-
-        Parameters
-        ----------
-        builder : PathBuilder
-            The builder whose data to use.
-        **kwargs
-        Presentation, core and other SVG attributes in Python spelling.
-
-        Returns
-        -------
-        Path
-            The new path.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> str(svg.Path.build(svg.PathBuilder().move_to(0, 0).line_to(1, 1)))
-        '<path d="M0 0 L1 1"/>'
-        """
-        return cls(builder.build(), **kwargs)

@@ -22,7 +22,7 @@ class Composable:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> pair = svg.circle(0, 0, 1) + svg.rect(0, 0, 1, 1)
+    >>> pair = svg.circle(0, 0, 1) + svg.text("dot")
     >>> pair.tag, len(pair)
     ('g', 2)
     """
