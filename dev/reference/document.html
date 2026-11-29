@@ -1332,6 +1332,45 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.sort">
+<span class="sig-name descname"><span class="pre">sort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Self" title="(in Python v3.15)"><span class="pre">Self</span></a></span></span><a class="headerlink" href="#svgwriter.Document.sort" title="Link to this definition">¶</a></dt>
+<dd><p>Reorder the top-level content by <em>key</em>, back to front, and return the document.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>callable</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A function of an element, or the name of an attribute read from each one (<code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code>
+for the depth). Defaults to None, which compares the elements themselves.</p></li>
+<li><p><strong>reverse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Sort front to back instead. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Document</em> – This document.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="elements.html#svgwriter.model.elements.Element.sort" title="svgwriter.model.elements.Element.sort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.elements.Element.sort</span></code></a></dt><dd><p>The same for any group.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">r</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)]</span>
+<span class="go">[2.0, 4.0]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">r</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)]</span>
+<span class="go">[4.0, 2.0]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.style">
 <span class="sig-name descname"><span class="pre">style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">css</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="attributes.html#svgwriter.model.attributes.StyleSheet" title="svgwriter.model.attributes.StyleSheet"><span class="pre">StyleSheet</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleElement" title="svgwriter.model.elements.structure.StyleElement"><span class="pre">StyleElement</span></a></span></span><a class="headerlink" href="#svgwriter.Document.style" title="Link to this definition">¶</a></dt>
 <dd><p>Add a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet near the top of the document.</p>
@@ -1354,7 +1393,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-31-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1385,7 +1424,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1417,7 +1456,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1454,7 +1493,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1734,6 +1773,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document.render_png"><code class="docutils literal notranslate"><span class="pre">Document.render_png()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.save"><code class="docutils literal notranslate"><span class="pre">Document.save()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.save_async"><code class="docutils literal notranslate"><span class="pre">Document.save_async()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.sort"><code class="docutils literal notranslate"><span class="pre">Document.sort()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.style"><code class="docutils literal notranslate"><span class="pre">Document.style()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.title"><code class="docutils literal notranslate"><span class="pre">Document.title()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_string"><code class="docutils literal notranslate"><span class="pre">Document.to_string()</span></code></a></li>

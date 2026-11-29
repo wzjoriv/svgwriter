@@ -334,6 +334,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Displayable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">_Shortcut</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._forward</span><span class="w"> </span><span class="kn">import</span> <span class="n">forward_common</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._order</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrawingOrder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._query</span><span class="w"> </span><span class="kn">import</span> <span class="n">Queryable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">TreeEditing</span>
 
@@ -364,7 +365,7 @@
 
 <div class="viewcode-block" id="Element">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">DrawingOrder</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base class for every SVG element.</span>
 
 <span class="sd">    Attributes are kept in ``attributes`` under their SVG names; keyword</span>

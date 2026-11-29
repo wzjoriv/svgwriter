@@ -356,6 +356,47 @@
 <img alt="What the code above draws" src="../_images/guides-documents-1-0.svg" />
 </figure>
 </section>
+<section id="drawing-order">
+<h2>Drawing order<a class="headerlink" href="#drawing-order" title="Link to this heading">¶</a></h2>
+<p>SVG paints children in order, so a later sibling covers an earlier one. Every element can move among
+its siblings, in a document or in any group, and returns itself:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">el.to_front()</span></code> and <code class="docutils literal notranslate"><span class="pre">el.to_back()</span></code> move it to the top or the bottom.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">el.bring_forward(n=1)</span></code> and <code class="docutils literal notranslate"><span class="pre">el.send_backward(n=1)</span></code> step it over <code class="docutils literal notranslate"><span class="pre">n</span></code> siblings, stopping at the ends.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a.swap(b)</span></code> trades places. Siblings swap positions. With different parents, each takes the other’s
+place in the other parent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">group.sort(key=...,</span> <span class="pre">reverse=False)</span></code> (or <code class="docutils literal notranslate"><span class="pre">doc.sort(...)</span></code>) reorders every child, back to front. The key is a
+function or an attribute name, and the sort is stable.</p></li>
+</ul>
+<p>Each element also has a <code class="docutils literal notranslate"><span class="pre">z</span></code>: a depth that stays on the Python object and is never written to the SVG.
+It is 0 unless set, so <code class="docutils literal notranslate"><span class="pre">group.sort(key=&quot;z&quot;)</span></code> brings the higher values to the front and leaves the rest in
+their order. A batch takes one depth per item as a vectorized column, <code class="docutils literal notranslate"><span class="pre">batch.item_z</span></code>. Sorting a compact
+batch with <code class="docutils literal notranslate"><span class="pre">sort(key=&quot;z&quot;)</span></code> reorders its columns without expanding it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Behind?"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">40</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">)]:</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+<span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>                        <span class="c1"># the text was drawn first; now it is on top</span>
+<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">1</span>                            <span class="c1"># the gold circle: in front of the other circles</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>                       <span class="c1"># gold moves to the front; the rest keep their order</span>
+<span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-2-0.svg" />
+</figure>
+<p>A few things stay put: text nodes, and children that are not drawn (<code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code>), so <code class="docutils literal notranslate"><span class="pre">to_back()</span></code> never moves anything in front of the definitions. In a layout
+group (<code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, …), the child order is the layout order too. Moving a child also
+moves it in the row or grid, while the frame’s background stays behind everything. Moving an element
+that has no parent, or swapping an element with one it contains, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">z</span></code> only orders drawing for now. It is the hook a future 3D extension will build on.</p>
+</div>
+</section>
 <section id="definitions">
 <h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">¶</a></h2>
 <p>Gradients, clip paths, patterns, markers and filters go into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> as soon as something that
@@ -366,7 +407,7 @@ references them is in the document:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-3-0.svg" />
 </figure>
 </section>
 <section id="auto-size">
@@ -380,7 +421,7 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit()</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
 </figure>
 </section>
 <section id="other-libraries">
@@ -396,7 +437,7 @@ a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
 </figure>
 <p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>).</p>
 </section>
@@ -420,7 +461,7 @@ layer and sublayer by label, including those read from a file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
 </figure>
 <p>A layer is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every
 exporter treat it as a plain group.</p>
@@ -435,7 +476,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
 </figure>
 </section>
 <section id="parsing-and-writing">
@@ -446,7 +487,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -461,8 +502,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-8-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-9-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -488,7 +529,7 @@ can describe its own picture this way:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">add</span></code> also takes objects from other libraries: matplotlib figures (<code class="docutils literal notranslate"><span class="pre">savefig</span></code>), ziaplot plots, anything with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (parsed into elements), anything with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>),
@@ -539,8 +580,8 @@ box, dashed, which helps when something lands in the wrong place. The original i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-11-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-12-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -604,6 +645,7 @@ box, dashed, which helps when something lands in the wrong place. The original i
 <li><a class="reference internal" href="#">Documents</a><ul>
 <li><a class="reference internal" href="#building">Building</a></li>
 <li><a class="reference internal" href="#access">Access</a></li>
+<li><a class="reference internal" href="#drawing-order">Drawing order</a></li>
 <li><a class="reference internal" href="#definitions">Definitions</a></li>
 <li><a class="reference internal" href="#auto-size">Auto-size</a></li>
 <li><a class="reference internal" href="#other-libraries">Other libraries</a></li>
