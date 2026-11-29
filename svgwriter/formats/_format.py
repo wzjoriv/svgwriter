@@ -14,7 +14,7 @@ from .._internal._constants import SUGGESTIONS
 from .._internal._losses import reported
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
-from ._constants import DEFAULT_PAGE_OPTION, EXTENSION_DOT
+from ._constants import DEFAULT_PAGE_OPTION, DEFAULT_PRIORITY, EXTENSION_DOT, SNIFF_PREVIEW
 
 if TYPE_CHECKING:
     from ..document import Document
@@ -63,6 +63,10 @@ class Format:
         makes ``doc.save("a.tex")`` write a full LaTeX document. Defaults to {}.
     replace : bool, optional
         Replace a format already registered under the name, a built-in one included. Defaults to False.
+    priority : int, optional
+        Where :meth:`recognizes` comes in content detection: higher is asked first, so a specific signature
+        beats a loose heuristic. Built-in binary signatures use 100, markup 80, TeX 60, diagram languages 40,
+        D2 -10 and Markdown -100. Defaults to 0.
 
     Attributes
     ----------
@@ -76,6 +80,9 @@ class Format:
     Notes
     -----
     A class line without ``name=`` makes a base class for formats that share code, not a format.
+
+    A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
+    ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
 
     Examples
     --------
@@ -108,11 +115,12 @@ class Format:
     animated: ClassVar[bool] = False
     links: ClassVar[bool] = False
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
+    priority: ClassVar[int] = DEFAULT_PRIORITY
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
                           page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False,
-                          links: bool = False, replace: bool = False,
+                          links: bool = False, replace: bool = False, priority: int = DEFAULT_PRIORITY,
                           extension_options: dict[str, dict[str, Any]] | None = None, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
@@ -121,6 +129,7 @@ class Format:
         cls.interactive = interactive
         cls.animated = animated
         cls.links = links
+        cls.priority = priority
         if "write" in cls.__dict__:
             cls.write = reported(cls.__dict__["write"], cls.name, interactive, animated,  # type: ignore[method-assign]
                                  links)
@@ -171,6 +180,31 @@ class Format:
         """Whether the format defines :meth:`write`."""
         return type(self).write is not Format.write
 
+    def recognizes(self, data: bytes) -> bool:
+        """Whether *data* looks like this format, from its magic bytes or header; False unless overridden.
+
+        Override it in a readable format so detection finds the format from content (see
+        :meth:`FormatRegistry.detect`). Look only at the head, never parse the whole file, and stay
+        conservative: a false positive hides the right format.
+
+        Parameters
+        ----------
+        data : bytes
+            The file contents.
+
+        Returns
+        -------
+        bool
+            True when the content carries the format's signature.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get("pdf").recognizes(b"%PDF-1.7 ..."), svg.formats.get("pdf").recognizes(b"<svg/>")
+        (True, False)
+        """
+        return False
+
     def read(self, data: bytes, **options: Any) -> Document | list[Document]:
         """Parse file contents into a document (a list of them for a multi-page file with no page chosen).
 
@@ -220,6 +254,8 @@ class FormatRegistry(Registry[Format]):
     ('pdf', 'svg')
     >>> {"svg", "png", "pdf"} <= set(svg.formats.writers()), "image" in svg.formats.readers()
     (True, True)
+    >>> svg.formats.detect(b"\\x89PNG\\r\\n\\x1a\\n...").name
+    'image'
     """
 
     def writers(self) -> list[str]:
@@ -282,6 +318,78 @@ class FormatRegistry(Registry[Format]):
         """
         return self._match(key, "read", lambda found: found.readable,
                            lambda found: found.extensions + found.read_extensions)
+
+    def detect(self, data: bytes) -> Format | None:
+        """The readable format whose :meth:`~Format.recognizes` accepts *data*, highest priority first.
+
+        Parameters
+        ----------
+        data : bytes
+            The file contents.
+
+        Returns
+        -------
+        Format or None
+            The format, or None when no format recognizes the content.
+
+        See Also
+        --------
+        identify : The same, raising with suggestions instead of returning None.
+
+        Notes
+        -----
+        Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary
+        signature wins over a text heuristic. Plain text is never detected: read it with ``format="text"``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.detect(b"%PDF-1.7").name, svg.formats.detect(b"digraph { a -> b }").name
+        ('pdf', 'dot')
+        >>> svg.formats.detect(b"just words") is None
+        True
+        """
+        readable = [found for found in map(self.get, self.list()) if found.readable]
+        for found in sorted(readable, key=lambda found: -found.priority):
+            if found.recognizes(data):
+                return found
+        return None
+
+    def identify(self, data: bytes) -> Format:
+        """The readable format of *data*, like :meth:`detect`, but raising when nothing recognizes it.
+
+        Parameters
+        ----------
+        data : bytes
+            The file contents.
+
+        Returns
+        -------
+        Format
+            The detected format.
+
+        Raises
+        ------
+        UnknownNameError
+            If no format recognizes the content; the message quotes its start and lists the readers.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.identify(b"@startuml\\nA -> B\\n@enduml").name
+        'plantuml'
+        """
+        found = self.detect(data)
+        if found is not None:
+            return found
+        from ._sniff import text_head
+
+        if text_head(data) is None:
+            hint = "binary data no reader recognizes"
+        else:
+            hint = "text with no known signature; format='text' or format='markdown' reads it as lines"
+        raise UnknownNameError(f"cannot tell the format of data starting {data[:SNIFF_PREVIEW]!r} ({hint}); pass "
+                               f"format= with one of {', '.join(self.readers())}")
 
     def _match(self, key: str | os.PathLike[str], way: str, able: Callable[[Format], bool],
                extensions: Callable[[Format], tuple[str, ...]]) -> Format:

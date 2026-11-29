@@ -8,7 +8,9 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from .._constants import MARKDOWN_RE, PRIORITY_FALLBACK
 from .._format import Format
+from .._sniff import code_lines, text_head
 from ._constants import (
     BODY_SIZE,
     BULLET,
@@ -243,5 +245,11 @@ class TextFormat(Format, name="text", extensions=(".txt", ".text")):
     read = staticmethod(read_text)
 
 
-class MarkdownFormat(Format, name="markdown", extensions=(".md", ".markdown")):
+class MarkdownFormat(Format, name="markdown", extensions=(".md", ".markdown"), priority=PRIORITY_FALLBACK):
     read = staticmethod(read_markdown)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ``#`` heading as the first line; asked last, after every other format."""
+        text = text_head(data)
+        lines = code_lines(text) if text is not None else []
+        return bool(lines) and MARKDOWN_RE.match(lines[0]) is not None

@@ -6,7 +6,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._constants import EXCALIDRAW_RE, PRIORITY_MARKUP
 from ..._format import Format
+from ..._sniff import text_head
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -73,7 +75,12 @@ def read_excalidraw(data: bytes) -> Document:
 
 class ExcalidrawFormat(
     Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
-    links=True,
+    links=True, priority=PRIORITY_MARKUP,
 ):
     write = staticmethod(excalidraw)
     read = staticmethod(read_excalidraw)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A JSON object whose ``"type"`` is ``"excalidraw"``."""
+        text = text_head(data)
+        return text is not None and EXCALIDRAW_RE.match(text) is not None

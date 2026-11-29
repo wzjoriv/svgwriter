@@ -6,7 +6,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._constants import DXF_COMMENT_CODE, GCODE_RE, HPGL_RE, PRIORITY_DIAGRAM, PRIORITY_MARKUP
 from ..._format import Format
+from ..._sniff import code_lines, text_head
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -207,16 +209,38 @@ def read_gcode(data: bytes, **options: Any) -> Document:
     return read(data.decode("ascii", "replace"), **options)
 
 
-class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False):
+class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP):
     write = staticmethod(dxf)
     read = staticmethod(read_dxf)
 
+    def recognizes(self, data: bytes) -> bool:
+        """Group code ``0`` then ``SECTION``, after any ``999`` comments."""
+        text = text_head(data)
+        if text is None:
+            return False
+        lines = [line.strip() for line in text.splitlines()]
+        while len(lines) >= 2 and lines[0] == DXF_COMMENT_CODE:
+            lines = lines[2:]
+        return lines[:2] == ["0", "SECTION"]
 
-class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False):
+
+class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM):
     write = staticmethod(hpgl)
     read = staticmethod(read_hpgl)
 
+    def recognizes(self, data: bytes) -> bool:
+        """An ``IN;`` (or ``DF;``) start, or three two-letter commands in a row."""
+        text = text_head(data)
+        return text is not None and HPGL_RE.match(text.lstrip()) is not None
 
-class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False):
+
+class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False,
+                  priority=PRIORITY_DIAGRAM):
     write = staticmethod(gcode)
     read = staticmethod(read_gcode)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ``G`` or ``M`` word (``G21``, ``N10 G0``) opening the first line that is not a comment."""
+        text = text_head(data)
+        lines = code_lines(text, ("(", ";", "%")) if text is not None else []
+        return bool(lines) and GCODE_RE.match(lines[0]) is not None
