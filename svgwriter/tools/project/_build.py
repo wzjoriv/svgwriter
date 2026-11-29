@@ -249,13 +249,17 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
     folder = config.root / config.output
     folder.mkdir(parents=True, exist_ok=True)
     with theme if theme is not None else nullcontext():
-        pages = _pages(config, items, values or {})
+        return _write_formats(config, items, theme, formats, folder, _pages(config, items, values or {}))
+
+
+def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | None, formats: Sequence[str],
+                   folder: Path, pages: list[Document]) -> list[Path]:
+    """Write each format inside the project's theme: scenes draw their frames while they are written."""
     written: list[Path] = []
     for format in formats:
         if format in PROJECT_FORMATS:
             continue
-        with theme if theme is not None else nullcontext():
-            scenes = _scenes(items)
+        scenes = _scenes(items)
         options = config.options.get(format, {})
         extension = _extension(format)
         if pages:

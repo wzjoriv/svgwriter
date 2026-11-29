@@ -18,7 +18,15 @@ from typing import Annotated, Any
 import tomlkit
 import typer
 from devkit.config import section
-from devkit.notebooks import DEFAULT_KERNEL, DEFAULT_TIMEOUT, _dump, _execute, _sources, notebook_of
+from devkit.notebooks import (
+    DEFAULT_KERNEL,
+    DEFAULT_TIMEOUT,
+    _dump,
+    _execute,
+    _sources,
+    notebook_of,
+    output_hook,
+)
 from devkit.paths import shown
 
 __all__ = ["app", "controlled", "demo_names", "notebook_path", "notebook_text", "stale"]
@@ -195,12 +203,14 @@ def build(names: Annotated[list[str] | None, typer.Argument(help="Only these dem
           no_run: Annotated[bool, typer.Option("--no-run", help="Write the cells without running them.")] = False) -> None:
     """Write demos/<name>/<name>.ipynb for each demo, run in a quick copy of the demo so the outputs are saved."""
     chosen = [name for name in demo_names() if not names or name in names]
-    drop = (section("notebooks") or {}).get("drop", [])
+    config = section("notebooks") or {}
+    drop, hook = config.get("drop", []), output_hook(config.get("outputs"))
     for name in chosen:
         notebook = notebook_text(name)
         if not no_run:
             with tempfile.TemporaryDirectory(prefix="demo-nb-") as work:
-                notebook = _execute(notebook, _quick_copy(name, Path(work)), DEFAULT_TIMEOUT, DEFAULT_KERNEL, drop)
+                notebook = _execute(notebook, _quick_copy(name, Path(work)), DEFAULT_TIMEOUT, DEFAULT_KERNEL,
+                                    drop, hook)
             _without_widgets(notebook)
         target = notebook_path(name)
         target.write_text(_dump(notebook), encoding="utf-8", newline="\n")

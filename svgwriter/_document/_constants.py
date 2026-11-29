@@ -11,13 +11,18 @@ __all__ = [
     "BUILTIN_SIZES",
     "CLOSEPOLY",
     "CURVE4",
+    "EFFECT_DPI",
+    "EFFECT_PIXELS",
+    "GRADIENT_PIXELS",
     "HEADING_LEVELS",
     "IDENTIFIER_SEPARATORS",
     "INLINE_STYLE",
     "LANDSCAPE_SUFFIX",
     "LINETO",
+    "MATPLOTLIB_CAPS",
+    "MATPLOTLIB_JOINS",
     "MOVETO",
-    "POINTS_PER_UNIT",
+    "POINTS_PER_INCH",
     "PORTRAIT_SUFFIX",
     "RASTER_REPRS",
 ]
@@ -31,8 +36,17 @@ LINETO: Final = 2
 CURVE4: Final = 4
 CLOSEPOLY: Final = 79
 """matplotlib path codes."""
-POINTS_PER_UNIT: Final = 0.75
-"""matplotlib line widths are in points: 0.75 per user unit (CSS pixel)."""
+POINTS_PER_INCH: Final = 72.0
+"""matplotlib sizes (line widths, font sizes) are in points."""
+MATPLOTLIB_CAPS: Final = {"butt": "butt", "round": "round", "square": "projecting"}
+MATPLOTLIB_JOINS: Final = {"miter": "miter", "miter-clip": "miter", "arcs": "miter", "round": "round",
+                           "bevel": "bevel"}
+GRADIENT_PIXELS: Final = 256
+"""Longest side of the image a gradient fill becomes in matplotlib."""
+EFFECT_DPI: Final = 192.0
+"""Resolution of the pictures filters and masks become in matplotlib."""
+EFFECT_PIXELS: Final = 4096
+"""Most pixels across the page those pictures may take, whatever the resolution."""
 
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 

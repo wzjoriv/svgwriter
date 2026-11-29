@@ -269,6 +269,7 @@ args = [
 source = "examples"
 pattern = "*/*.py"
 drop = ["image/png", "text/html"]
+outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "examples.20_logo.logo:logo"

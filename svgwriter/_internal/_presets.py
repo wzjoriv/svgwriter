@@ -10,7 +10,7 @@ import builtins
 import functools
 import importlib
 import inspect
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, TypeAlias, TypeVar, overload
 
@@ -877,7 +877,8 @@ class Converter:
     Subclass it and override what the converter supports: :meth:`to` makes an object from a document
     (``doc.to(name, **options)``); :meth:`reads` says whether :meth:`read` takes an object, which
     ``doc.add(obj)``, ``group.add(obj)`` and ``svg.Document.from_object(obj)`` then turn into an element or
-    document. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in
+    document; :meth:`draws_on` says whether :meth:`draw_on` paints onto a target (a canvas, axes, ...),
+    which ``doc.draw_on(target, **options)`` then does. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in
     live objects such as images, canvases and figures.
 
     Attributes
@@ -922,6 +923,20 @@ class Converter:
         """Whether :meth:`read` takes *item*. Defaults to False (the converter only makes objects)."""
         return False
 
+    def draws_on(self, target: object) -> bool:
+        """Whether :meth:`draw_on` paints onto *target*. Defaults to False (the converter draws on nothing)."""
+        return False
+
+    def draw_on(self, document: Document, target: Any, **options: Any) -> Any:
+        """Paint *document* onto *target* (``doc.draw_on(target, **options)``) and return what was drawn.
+
+        Raises
+        ------
+        TypeError
+            If the converter draws on nothing.
+        """
+        raise TypeError(f"the {self.name!r} converter draws on nothing")
+
     def read(self, item: Any) -> Element | Document:
         """*item* as an element (added as is) or a document (added as a ``<g>`` holding its ``<svg>``)."""
         raise TypeError(f"the {self.name!r} converter does not read objects")
@@ -936,6 +951,11 @@ class Converter:
         """Whether the converter reads objects (overrides :meth:`read`)."""
         return type(self).read is not Converter.read
 
+    @property
+    def drawing(self) -> bool:
+        """Whether the converter draws onto targets (overrides :meth:`draw_on`)."""
+        return type(self).draw_on is not Converter.draw_on
+
     def __repr__(self) -> str:
         return f"<{self.name} converter>"
 
@@ -947,10 +967,12 @@ class ConverterPresets(Registry[Converter]):
     defaults to its ``name`` attribute, else the class name in lower case); the registry keeps one instance
     and the decorator returns the class. ``doc.to(name, **options)`` calls its
     :meth:`~svgwriter.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each
-    converter whether it :meth:`~svgwriter.Converter.reads` the object, yours first (newest first), then the
-    built-in ones in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA
-    array out, pixel arrays in), ``matplotlib`` (draws onto ``ax=``; figures in), ``pil`` (``PIL.Image``
-    out and in), ``skia`` (``skia.Picture`` out; ``skia.Picture`` and ``skia.Path`` in) and ``ipython``
+    converter whether it :meth:`~svgwriter.Converter.reads` the object, and ``doc.draw_on(target)`` whether
+    it :meth:`~svgwriter.Converter.draws_on` the target, yours first (newest first), then the built-in ones
+    in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA array out,
+    pixel arrays in), ``matplotlib`` (draws onto axes and figures as artists; figures in), ``pil``
+    (``PIL.Image`` out and in), ``skia`` (``skia.Picture`` out; draws onto a ``skia.Canvas``;
+    ``skia.Picture`` and ``skia.Path`` in) and ``ipython``
     (objects with ``_repr_svg_``, ``_repr_png_`` or ``_repr_jpeg_`` in). Packages add converters through
     the ``svgwriter.converter`` entry-point group.
 
@@ -997,16 +1019,27 @@ class ConverterPresets(Registry[Converter]):
         """The names of the converters that make objects (``doc.to(name)``)."""
         return [name for name in self.list() if self.get(name).writable]
 
-    def reader(self, item: object) -> Converter | None:
-        """The first converter that reads *item*: yours newest first, then the built-in ones in order."""
+    def drawers(self) -> builtins.list[str]:
+        """The names of the converters that draw onto targets (``doc.draw_on(target)``)."""
+        return [name for name in self.list() if self.get(name).drawing]
+
+    def _ordered(self) -> Iterator[Converter]:
+        """Every converter, yours newest first, then the built-in ones in order."""
         names = self._names(plugins=True)
         ordered = [*reversed([label for label in names if label not in self.builtins]),
                    *(label for label in names if label in self.builtins)]
         for label in ordered:
             converter = self.user.get(label, self.builtins.get(label))
-            if converter is not None and converter.readable and converter.reads(item):
-                return converter
-        return None
+            if converter is not None:
+                yield converter
+
+    def reader(self, item: object) -> Converter | None:
+        """The first converter that reads *item*: yours newest first, then the built-in ones in order."""
+        return next((c for c in self._ordered() if c.readable and c.reads(item)), None)
+
+    def drawer(self, target: object) -> Converter | None:
+        """The first converter that draws onto *target*: yours newest first, then the built-in ones in order."""
+        return next((c for c in self._ordered() if c.drawing and c.draws_on(target)), None)
 
 
 ANIMATIONS: Final = AnimationPresets("animation")
