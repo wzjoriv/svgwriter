@@ -98,8 +98,8 @@ def duotone(dark: Color | str | None = None, light: Color | str | None = None, *
 
     Notes
     -----
-    The colors are numbers in a color matrix, so theme defaults come from
-    :meth:`Theme.current <svgwriter.Theme.current>` when the filter is built.
+    Colors left to the theme are taken from :meth:`Theme.current <svgwriter.Theme.current>` when the filter
+    is built, and rebuilt from the document's theme when a document with another palette writes it.
 
     Examples
     --------

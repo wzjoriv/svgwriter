@@ -50,8 +50,9 @@ def theme(start: ColorLike | None = None, end: ColorLike | None = None, *, angle
 
     Notes
     -----
-    Stop colors are numbers, so theme defaults come from :meth:`Theme.current <svgwriter.Theme.current>`
-    when the gradient is built: build it inside ``with svg.themes.get("dark"):`` for the dark palette.
+    Colors left to the theme are taken from :meth:`Theme.current <svgwriter.Theme.current>` when the gradient
+    is built, and rebuilt from the document's theme when a document with another palette writes it, so the
+    same gradient is dark in a dark document and follows ``doc.theme`` when it changes.
 
     Examples
     --------

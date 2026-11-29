@@ -15,10 +15,11 @@ import tomlkit
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
-from ._constants import DEFAULT_THEME, FONT_TABLES
+from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, MOTION_DEFAULTS
 from ._resolve import resolve_value
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
-from ._toml_read import parse_document, read_value
+from ._specs import RolePaint, is_paint_spec, role_effect, role_paint
+from ._toml_read import parse_document, read_property
 from .fonts import Fonts, family_data
 
 if TYPE_CHECKING:
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
 __all__ = ["theme_to_toml"]
 
 _MISSING: Final = object()
-TomlValue = str | int | float | list[float]
+TomlValue = str | int | float | list[float] | dict[str, Any]
 
 
 def _color(color: Color) -> str | list[float]:
@@ -36,6 +37,10 @@ def _color(color: Color) -> str | list[float]:
 
 
 def _plain(value: object) -> TomlValue:
+    if isinstance(value, Mapping):
+        table = tomlkit.inline_table()
+        table.update({key: item if isinstance(item, bool) else _plain(item) for key, item in value.items()})
+        return table  # type: ignore[return-value]
     if isinstance(value, Color):
         return _color(value)
     if isinstance(value, bool):
@@ -79,7 +84,7 @@ class _Table:
         """Write *value* unless the file already holds *source* or leaving the key out gives *implicit*."""
         if self._table is not None and key in self._table:
             try:
-                current = read_value(key, self._table[key].unwrap())
+                current = read_property(key, key, self._table[key].unwrap())
             except ThemeError:
                 current = _MISSING
             if _same(current, source) or _same(current, value):
@@ -157,6 +162,15 @@ def _role_properties(theme: Theme, source: object) -> Style:
     return Style(source(theme) if callable(source) else source)  # type: ignore[arg-type]
 
 
+def _special(where: str, prop: str, raw: object) -> object:
+    """An effect or paint written as a file holds it: a name or an inline table (a paint element is an error)."""
+    if prop == EFFECT_KEY:
+        effect = role_effect(where, raw)
+        return "none" if effect is None else effect.data()
+    paint: RolePaint = role_paint(where, raw)
+    return paint.data()
+
+
 def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
     base_roles = base.roles if base is not None else STANDARD_ROLES
     for name, source in theme.roles.items():
@@ -166,8 +180,19 @@ def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
             continue
         base_properties = Style(base_source) if isinstance(base_source, Mapping) and not callable(source) else {}
         for prop, raw in _role_properties(theme, source).items():
-            value = resolve_value(theme, f"roles.{name}.{prop}", raw) if callable(raw) else raw
+            where = f"roles.{name}.{prop}"
+            if prop == EFFECT_KEY or is_paint_spec(raw):
+                value = _special(where, prop, raw)
+                table.put(prop, value, _plain(value), base_properties.get(prop, _MISSING))
+                continue
+            value = resolve_value(theme, where, raw) if callable(raw) else raw
             table.put(prop, raw, _plain(value), base_properties.get(prop, _MISSING))
+
+
+def _write_motion(theme: Theme, base: Theme | None, motion: _Table) -> None:
+    base_motion = base.motion if base is not None else MOTION_DEFAULTS
+    for key, value in theme.motion.items():
+        motion.put(key, value, value, base_motion.get(key, _MISSING))
 
 
 def theme_to_toml(theme: Theme) -> str:
@@ -189,5 +214,6 @@ def theme_to_toml(theme: Theme) -> str:
         root.put("extends", theme.extends, theme.extends, DEFAULT_THEME if loaded else _MISSING)
     _write_palette(theme, base, root.child("palette"))
     _write_fonts(theme, base, root.child("fonts", super_table=True))
+    _write_motion(theme, base, root.child("motion"))
     _write_roles(theme, base, root.child("roles", super_table=True))
     return tomlkit.dumps(document)

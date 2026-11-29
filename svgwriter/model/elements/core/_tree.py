@@ -16,7 +16,8 @@ from ._constants import FILTER_INPUTS
 if TYPE_CHECKING:
     from ._element import C, Child, Element
 
-__all__ = ["TreeEditing", "check_same_document", "document_of", "foreign_definition", "references_of", "refresh_shared", "share_definition"]
+__all__ = ["TreeEditing", "check_same_document", "define_references", "document_of", "foreign_definition",
+           "references_of", "refresh_from", "refresh_shared", "share_definition"]
 
 
 def references_of(element: Element) -> Iterator[Element]:
@@ -130,6 +131,16 @@ def _refresh(copy: Element, source: Element, root: Element) -> None:
         if isinstance(child, Element):
             child.parent = None
         copy.append(child)
+
+
+def refresh_from(copy: Element, source: Element, root: Element) -> None:
+    """Rewrite *copy*, a definition in *root*'s document, from *source*'s state, keeping the ids it has."""
+    _refresh(copy, source, root)
+
+
+def define_references(element: Element, root: Element) -> None:
+    """Number *element*'s generated id in *root*'s document and move the definitions it references into ``<defs>``."""
+    _localize(element, root)
 
 
 def _rename_copies(subtree: Element, root: Element) -> None:

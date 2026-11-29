@@ -292,11 +292,16 @@ class DefinitionPresets(Registry[Callable[..., "Element"]]):
 
         @functools.wraps(item)
         def wrapper(*args: Any, **kwargs: Any) -> Element:
-            result = item(*args, **kwargs)
+            from ..model.theme.theme import remember_definition, theme_probe
+
+            with theme_probe() as themed:
+                result = item(*args, **kwargs)
             expected = types()
             if not isinstance(result, expected):
                 names = " or ".join(cls.__name__ for cls in expected)
                 raise TypeError(f"{kind} {name!r} returned {type(result).__name__}, not {names}")
+            if themed[0]:
+                remember_definition(result, item, args, kwargs)
             return result
 
         return wrapper
@@ -315,6 +320,10 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
     Every filter preset (built in, from a plugin or registered later) is also an effect of the same name that
     sets it as the element's filter: ``el.effect.glow(4)`` is ``el.filter = svg.filters.glow(4)``. Filters are
     looked up when asked for, not copied, and an effect registered under a filter's name wins.
+
+    A preset that reads :meth:`Theme.current <svgwriter.Theme.current>` while it builds (a color left to the
+    theme) is rebuilt from the document's theme whenever a document with another palette writes it; values
+    changed on the element afterwards are kept.
 
     Examples
     --------
@@ -348,6 +357,13 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
         importlib.import_module(FILTER_LIBRARY)
         preset = self._filters.find(name, plugins=plugins)
         return None if preset is None else self._filter_effect(name, preset)
+
+    def filter_of(self, name: str) -> Callable[..., Element] | None:
+        """The filter preset *name* when the effect of that name is the filter applied as an effect, else None."""
+        if super().find(name) is not None or name.startswith("_"):
+            return None
+        importlib.import_module(FILTER_LIBRARY)
+        return self._filters.find(name)
 
     def _names(self, *, plugins: bool) -> list[str]:
         """The effects' names, then the names of the filter presets that are not also effects."""
@@ -399,9 +415,18 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
             else:
                 raise TypeError(f"effects apply to an element or a range of a text (text[a:b]), "
                                 f"not {type(target).__name__}")
-            item(element, *args, **kwargs)
-            if element.classes:
-                element.inline_style()
+            def apply(element: Element) -> None:
+                item(element, *args, **kwargs)
+                if element.classes:
+                    element.inline_style()
+
+            from ..model.theme.theme import remember_effect, theme_probe
+
+            before = dict(element.attributes)
+            with theme_probe() as themed:
+                apply(element)
+            if themed[0]:
+                remember_effect(element, apply, before)
             return element
 
         return effect

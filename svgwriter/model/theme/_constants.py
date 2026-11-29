@@ -20,6 +20,8 @@ __all__ = [
     "CONDITIONAL",
     "DEFAULT_THEME",
     "DOCUMENT_THEME_KEY",
+    "EFFECT_KEY",
+    "EFFECT_LIBRARY",
     "EXPONENT_RE",
     "EXTRA_ROLE_PROPERTIES",
     "EXPRESSION_MARK",
@@ -45,6 +47,7 @@ __all__ = [
     "MAX_MAGNITUDE",
     "MAX_REFERENCE_DEPTH",
     "MAX_ROUND_DIGITS",
+    "MOTION_DEFAULTS",
     "MOTION_PROPERTIES",
     "MONOSPACE_FAMILY",
     "MUTED_MIX",
@@ -52,7 +55,9 @@ __all__ = [
     "NUMBER_RE",
     "OPACITY_PROPERTIES",
     "OPERATORS",
+    "PAINT_KINDS",
     "PAINT_PROPERTIES",
+    "PAINT_SPEC_PROPERTIES",
     "PUNCTUATION",
     "QUOTES",
     "REFERENCE_RE",
@@ -61,6 +66,7 @@ __all__ = [
     "SHADOW_ALPHA",
     "ROLE_CLASS_PREFIX",
     "ROLE_NAME_RE",
+    "ROLE_STATES",
     "SHEET_THEME_NAME",
     "SCALE_KEYS",
     "STYLE_ID",
@@ -80,9 +86,20 @@ SHEET_THEME_NAME: Final = "document"
 ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
 """Role names: a lowercase word, then dotted segments that may be numbers (``heading.1``)."""
 REFERENCE_RE: Final = re.compile(r"\{([a-z_][a-z0-9_]*(?:\.[a-z0-9_]+)+)\}")
-FILE_KEYS: Final = frozenset({"name", "extends", "palette", "fonts", "roles"})
+FILE_KEYS: Final = frozenset({"name", "extends", "palette", "fonts", "roles", "motion"})
 FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
 FONT_TABLES: Final = ("sizes", "weights", "scale")
+ROLE_STATES: Final = ("hover", "active", "focus")
+"""Last segments that make a role a state of its parent: ``button.hover`` styles ``.role-button:hover``."""
+EFFECT_KEY: Final = "effect"
+"""The role key naming an effect applied to every element of the role when the document is written."""
+EFFECT_LIBRARY: Final = "svgwriter.library.effects"
+PAINT_KINDS: Final = {"gradient": "svgwriter.library.gradients", "pattern": "svgwriter.library.patterns"}
+"""Preset kinds a role paint can name (``fill = {gradient = "theme"}``), with the module defining the built-ins."""
+PAINT_SPEC_PROPERTIES: Final = frozenset({"fill", "stroke"})
+"""Role properties that take a gradient or pattern as well as a color."""
+MOTION_DEFAULTS: Final = {"duration": 1.0, "easing": "linear", "stagger": 0.2}
+"""``[motion]``: seconds an animation preset takes, its timing curve, and seconds between staggered starts."""
 ARRAY_CHANNELS: Final = (3, 4)
 ARRAY_INTEGER_MAX: Final = 255
 

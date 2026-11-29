@@ -7,7 +7,14 @@ from __future__ import annotations
 from ._container import Container, GraphicsContainer
 from ._element import AttrValue, Category, Child, ContentModel, Element
 from ._factory import ElementFactory
-from ._tree import foreign_definition, references_of, refresh_shared, share_definition
+from ._tree import (
+    define_references,
+    foreign_definition,
+    references_of,
+    refresh_from,
+    refresh_shared,
+    share_definition,
+)
 from ._unknown import UnknownElement
 
 __all__ = [
@@ -23,5 +30,7 @@ __all__ = [
     "foreign_definition",
     "references_of",
     "refresh_shared",
+    "refresh_from",
+    "define_references",
     "share_definition",
 ]

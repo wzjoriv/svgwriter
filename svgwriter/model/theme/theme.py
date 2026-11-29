@@ -13,9 +13,19 @@ from ..._internal._drawable import Drawable
 from ..._internal._registry import Catalogue, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
-from ._constants import DEFAULT_THEME, DOCUMENT_THEME_KEY, ROLE_ATTRIBUTES, ROLE_CLASS_PREFIX
+from ._constants import (
+    DEFAULT_THEME,
+    DOCUMENT_THEME_KEY,
+    EFFECT_KEY,
+    MOTION_DEFAULTS,
+    ROLE_ATTRIBUTES,
+    ROLE_CLASS_PREFIX,
+    ROLE_STATES,
+)
 from ._files import ThemeFiles
-from ._resolve import check_role_name, resolve_role
+from ._motion import check_motion, motion_defaults, motion_of
+from ._recipes import note_theme_read, remember_definition, remember_effect, theme_probe
+from ._resolve import PAINTS, check_role_name, resolve_role
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from ._validate import suggest
 from .fonts import Fonts
@@ -24,8 +34,10 @@ from .palette import Palette, PaletteSource
 if TYPE_CHECKING:
     from ...types import StyleLike
     from ..elements.core import Element
+    from ._specs import RoleEffect, RolePaint
 
-__all__ = ["THEMES", "themes", "RoleSource", "Theme", "check_roles", "set_document_theme"]
+__all__ = ["THEMES", "themes", "RoleSource", "Theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
+           "remember_effect", "role_state", "set_document_theme", "theme_probe"]
 
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 
@@ -35,6 +47,24 @@ themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
 """Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
+
+
+def role_state(role: str) -> tuple[str, str] | None:
+    """``(parent, state)`` for a state role such as ``"button.hover"``, else None."""
+    parent, _, state = role.rpartition(".")
+    return (parent, state) if parent and state in ROLE_STATES else None
+
+
+def _check_state(name: str, roles: Mapping[str, object], specials: dict[str, Any]) -> None:
+    state = role_state(name)
+    if state is None:
+        return
+    parent, kind = state
+    if parent not in roles:
+        raise ThemeError(f"roles.{name}: {kind!r} is a state of role {parent!r}, which the theme lacks"
+                         f"{suggest(parent, [r for r in roles if role_state(r) is None])}")
+    if specials.get(EFFECT_KEY) is not None:
+        raise ThemeError(f"roles.{name}.effect: a {kind} state cannot add an effect; set it on {parent!r}")
 
 
 def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, Any]) -> Callable[[Theme], Style]:
@@ -63,8 +93,14 @@ class Theme(ThemeFiles, Drawable):
         Extra or replaced role styles, merged over the standard roles. Each is a mapping of CSS
         properties (values may be literals, ``"{palette.name}"``/``"{fonts.sizes.name}"``
         references, expressions such as ``"={fonts.sizes.text} * 1.5"`` or functions of the theme) or a
-        function of the theme returning one.
-        Defaults to None.
+        function of the theme returning one. A role may also name an ``effect`` (``"drop_shadow"`` or
+        ``{"name": "drop_shadow", "blur": 4}``) applied to its elements when a document is written, and
+        paint ``fill`` or ``stroke`` with a gradient or pattern (``{"gradient": "theme", "angle": 90}`` or a
+        paint element). A role named ``<role>.hover``, ``.active`` or ``.focus`` styles ``<role>`` in that
+        state. Defaults to None.
+    motion : mapping, optional
+        Animation defaults: ``duration`` and ``stagger`` in seconds and an ``easing`` name, used by
+        ``element.animate`` presets when the caller gives none. Defaults to None (1 s, linear, 0.2 s).
 
     Raises
     ------
@@ -96,7 +132,8 @@ class Theme(ThemeFiles, Drawable):
     'brand'
     """
 
-    __slots__ = ("_class_rules", "_document", "_extends", "_fonts", "_name", "_palette", "_roles", "_styles")
+    __slots__ = ("_class_rules", "_document", "_effects", "_extends", "_fonts", "_motion", "_name", "_paints",
+                 "_palette", "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
         """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
@@ -105,14 +142,30 @@ class Theme(ThemeFiles, Drawable):
         return theme_picture(self)
 
     def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource], fonts: Fonts | None = None,
-                 roles: Mapping[str, RoleSource] | None = None) -> None:
+                 roles: Mapping[str, RoleSource] | None = None, motion: Mapping[str, Any] | None = None) -> None:
         sources = palette.sources if isinstance(palette, Palette) else palette
         object.__setattr__(self, "_name", str(name))
         object.__setattr__(self, "_palette", Palette({**DERIVED_PALETTE, **sources}))
         object.__setattr__(self, "_fonts", fonts if fonts is not None else Fonts())
+        object.__setattr__(self, "_motion", MappingProxyType({**MOTION_DEFAULTS, **check_motion(motion or {})}))
         merged = {check_role_name(k): v for k, v in {**STANDARD_ROLES, **(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
-        object.__setattr__(self, "_styles", {k: resolve_role(self, k, v) for k, v in merged.items()})
+        styles: dict[str, Style] = {}
+        effects: dict[str, RoleEffect] = {}
+        paints: dict[str, dict[str, RolePaint]] = {}
+        for role, source in merged.items():
+            specials: dict[str, Any] = {}
+            styles[role] = resolve_role(self, role, source, specials=specials)
+            _check_state(role, merged, specials)
+            if specials.get(EFFECT_KEY) is not None:
+                if "filter" in styles[role]:
+                    raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
+                effects[role] = specials[EFFECT_KEY]
+            if PAINTS in specials:
+                paints[role] = specials[PAINTS]
+        object.__setattr__(self, "_styles", styles)
+        object.__setattr__(self, "_effects", effects)
+        object.__setattr__(self, "_paints", paints)
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_document", None)
         object.__setattr__(self, "_class_rules", None)
@@ -158,6 +211,55 @@ class Theme(ThemeFiles, Drawable):
     def roles(self) -> Mapping[str, RoleSource]:
         """Every role's source, standard roles included, as given."""
         return self._roles
+
+    @property
+    def motion(self) -> Mapping[str, Any]:
+        """Animation defaults: ``duration`` and ``stagger`` (seconds) and ``easing`` (a name).
+
+        ``element.animate`` presets use them when the caller gives no ``dur`` or ``ease``, and
+        :meth:`Motion.stagger <svgwriter.Motion.stagger>` when it gives no step; the theme is the element's
+        document theme, else :meth:`current`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dict(svg.themes.get("light").motion)
+        {'duration': 1.0, 'easing': 'linear', 'stagger': 0.2}
+        >>> calm = svg.themes.get("light").replace(motion={"duration": 0.4, "easing": "ease-out"})
+        >>> doc = svg.Document(10, 10, theme=calm)
+        >>> doc.circle(5, 5, 2).animate.fade_in().element.children[0].get("dur")
+        '0.4s'
+        """
+        return self._motion
+
+    def effect(self, role: str) -> Mapping[str, object] | None:
+        """The effect *role* applies to its elements when a document is written, or None.
+
+        Parameters
+        ----------
+        role : str
+            The role name.
+
+        Returns
+        -------
+        mapping or None
+            ``name`` (a registered effect or filter) and its options.
+
+        Raises
+        ------
+        ThemeError
+            If the theme has no such role.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> soft = svg.themes.get("light").replace(roles={"box": {"effect": {"name": "drop_shadow", "blur": 3}}})
+        >>> dict(soft.effect("box")), soft.effect("line")
+        ({'name': 'drop_shadow', 'blur': 3}, None)
+        """
+        self.style(role)
+        found = self._effects.get(role)
+        return None if found is None else MappingProxyType({"name": found.name, **found.options})
 
     def style(self, role: str) -> Style:
         """The resolved style of *role* (a copy).
@@ -207,7 +309,36 @@ class Theme(ThemeFiles, Drawable):
         >>> svg.Theme.class_name("arrow.head")
         'role-arrow-head'
         """
-        return ROLE_CLASS_PREFIX + check_role_name(role).replace(".", "-")
+        state = role_state(check_role_name(role))
+        if state is not None:
+            raise ThemeError(f"{role!r} is the {state[1]} state of role {state[0]!r}: mark elements with "
+                             f"as_role({state[0]!r}) and the theme styles them in that state")
+        return ROLE_CLASS_PREFIX + role.replace(".", "-")
+
+    @staticmethod
+    def selector(role: str) -> str:
+        """The CSS selector of *role*'s rule: ``.role-box``, or ``.role-button:hover`` for a state role.
+
+        Parameters
+        ----------
+        role : str
+            The role name.
+
+        Returns
+        -------
+        str
+            The selector.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Theme.selector("box"), svg.Theme.selector("button.hover")
+        ('.role-box', '.role-button:hover')
+        """
+        state = role_state(check_role_name(role))
+        if state is None:
+            return "." + Theme.class_name(role)
+        return f".{Theme.class_name(state[0])}:{state[1]}"
 
     def css(self, roles: Iterable[str] | None = None) -> StyleSheet:
         """A style sheet with one ``.role-<name>`` rule per role.
@@ -238,7 +369,7 @@ class Theme(ThemeFiles, Drawable):
         if missing:
             hint = suggest(missing[0], self._styles) if len(missing) == 1 else ""
             raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}{hint}")
-        return StyleSheet((f".{self.class_name(k)}", {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
+        return StyleSheet((self.selector(k), {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
                           for k, v in self._styles.items() if k in wanted)
 
     def attributes(self, role: str) -> dict[str, str]:
@@ -268,7 +399,8 @@ class Theme(ThemeFiles, Drawable):
         return {name: value for name, value in self.style(role).items() if name in ROLE_ATTRIBUTES}
 
     def replace(self, *, name: str | None = None, palette: Mapping[str, PaletteSource] | None = None,
-                fonts: Fonts | Mapping[str, Any] | None = None, roles: Mapping[str, RoleSource] | None = None) -> Theme:
+                fonts: Fonts | Mapping[str, Any] | None = None, roles: Mapping[str, RoleSource] | None = None,
+                motion: Mapping[str, Any] | None = None) -> Theme:
         """A variant: palette entries, font values and role properties merge into this theme's.
 
         A variant of a registered theme extends it; a variant of anything else keeps what that
@@ -284,7 +416,10 @@ class Theme(ThemeFiles, Drawable):
             A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.
         roles : mapping, optional
             Role sources; a mapping merges property by property into the existing role (over what
-            a function role returns), a function replaces it. Defaults to None.
+            a function role returns), a function replaces it. ``"effect": "none"`` drops an effect.
+            Defaults to None.
+        motion : mapping, optional
+            ``duration``, ``easing`` or ``stagger`` entries to replace. Defaults to None.
 
         Returns
         -------
@@ -311,7 +446,7 @@ class Theme(ThemeFiles, Drawable):
         if isinstance(fonts, Mapping):
             fonts = self._fonts.replace(**fonts)
         variant = Theme(name if name is not None else self._name, self._palette.replace(**(palette or {})),
-                        fonts if fonts is not None else self._fonts, merged)
+                        fonts if fonts is not None else self._fonts, merged, {**self._motion, **(motion or {})})
         if THEMES.find(self._name, plugins=False) is self:
             return variant._from_file(self._name, None)
         return variant._from_file(self._extends, self._document)
@@ -334,6 +469,7 @@ class Theme(ThemeFiles, Drawable):
         ...     svg.Theme.current().name
         'dark'
         """
+        note_theme_read()
         active = _ACTIVE.get()
         return active if active is not None else themes.get(DEFAULT_THEME)
 
@@ -383,8 +519,10 @@ class Theme(ThemeFiles, Drawable):
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Theme):
             return NotImplemented
-        return (self._name, self._palette, self._fonts.to_dict(), self._style_texts()) == (
-            other._name, other._palette, other._fonts.to_dict(), other._style_texts())
+        return (self._name, self._palette, self._fonts.to_dict(), self._style_texts(), dict(self._motion),
+                self._effects, self._paints) == (other._name, other._palette, other._fonts.to_dict(),
+                                                 other._style_texts(), dict(other._motion), other._effects,
+                                                 other._paints)
 
     def _style_texts(self) -> dict[str, dict[str, str]]:
         return {role: {k: str(v) for k, v in style.items()} for role, style in self._styles.items()}

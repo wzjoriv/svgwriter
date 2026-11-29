@@ -5,19 +5,29 @@ Resolve role sources (mappings, functions, ``{section.name}`` references and exp
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Final
 
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color
-from ._constants import LENGTH_PROPERTIES, OPACITY_PROPERTIES, REFERENCE_RE, ROLE_NAME_RE
+from ._constants import (
+    EFFECT_KEY,
+    LENGTH_PROPERTIES,
+    OPACITY_PROPERTIES,
+    PAINT_SPEC_PROPERTIES,
+    REFERENCE_RE,
+    ROLE_NAME_RE,
+)
 from ._expression import evaluate, is_expression
+from ._specs import is_paint_spec, paint_id, resolved_options, role_effect, role_paint
 from ._validate import check_property, check_value
 
 if TYPE_CHECKING:
     from .theme import RoleSource, Theme
 
-__all__ = ["check_role_name", "resolve_role", "resolve_value"]
+__all__ = ["PAINTS", "check_role_name", "resolve_role", "resolve_value"]
+
+PAINTS: Final = "paints"
 
 
 def check_role_name(name: str) -> str:
@@ -61,14 +71,36 @@ def resolve_value(theme: Theme, where: str, value: object) -> object:
     return REFERENCE_RE.sub(lambda m: _text(_reference(theme, where, m.group(1))), value)
 
 
+def _special(theme: Theme, name: str, where: str, prop: str, raw: object, style: Style,
+             specials: dict[str, Any] | None) -> None:
+    """Check and collect a role's effect or gradient/pattern paint *raw*, given as *prop*."""
+    if specials is None:
+        kind = "an effect" if prop == EFFECT_KEY else "a gradient or pattern"
+        raise ThemeError(f"{where}.{prop}: {kind} belongs in a theme role, not here")
+    if prop == EFFECT_KEY:
+        effect = role_effect(f"{where}.{prop}", raw)
+        if effect is not None:
+            resolved_options(theme, f"{where}.{prop}", effect.options)
+        specials[EFFECT_KEY] = effect
+        return
+    paint = role_paint(f"{where}.{prop}", raw)
+    resolved_options(theme, f"{where}.{prop}", paint.options)
+    specials.setdefault(PAINTS, {})[prop] = paint
+    style[prop] = f"url(#{paint_id(name, prop)})"
+
+
 def _text(value: object) -> str:
     return value.svg_value() if isinstance(value, Color) else str(value)
 
 
-def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None = None) -> Style:
+def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None = None, *,
+                 specials: dict[str, Any] | None = None) -> Style:
     """Resolve one role's source against *theme* into a :class:`~svgwriter.model.attributes.Style`.
 
-    Errors start with *where*, by default ``roles.<name>``.
+    Errors start with *where*, by default ``roles.<name>``. With *specials*, the role's ``effect`` and its
+    gradient or pattern paints are checked and collected there (``"effect"``: a ``RoleEffect`` or None,
+    ``"paints"``: property to ``RolePaint``) and each paint property becomes ``url(#role-<name>-<property>)``;
+    without, they are errors (hover styles and parsed sheets take plain CSS only).
     """
     where = f"roles.{name}" if where is None else where
     if callable(source):
@@ -80,6 +112,9 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
         raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}")
     style = Style()
     for prop, raw in Style(source).items():
+        if prop == EFFECT_KEY or (prop in PAINT_SPEC_PROPERTIES and is_paint_spec(raw)):
+            _special(theme, name, where, prop, raw, style, specials)
+            continue
         check_property(f"{where}.{prop}", prop)
         value = resolve_value(theme, f"{where}.{prop}", raw)
         if isinstance(value, bool) or not isinstance(value, (str, int, float, Color)):

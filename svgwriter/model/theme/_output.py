@@ -1,0 +1,90 @@
+"""
+What a theme adds to a tree while it is written, beyond its style sheet: presets rebuilt with its colors, role
+gradients and patterns in ``<defs>``, and role effects on their elements. Everything is undone afterwards.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Generator
+from contextlib import contextmanager
+from typing import TYPE_CHECKING
+
+from ._recipes import Held, apply_held, defs_of, hold, quiet, retheme
+from ._specs import paint_id
+from .theme import Theme
+
+if TYPE_CHECKING:
+    from ..elements.core import Element
+    from ._specs import RoleEffect
+
+__all__ = ["theme_output"]
+
+
+@contextmanager
+def theme_output(theme: Theme, roles: list[str], root: Element) -> Generator[bool, None, None]:
+    """Hold, for the block, *theme*'s colors in themed presets and the paints and effects of the *roles* in use.
+
+    Yields whether the tree changed.
+    """
+    paints = [(role, prop, paint) for role in roles for prop, paint in theme._paints.get(role, {}).items()]
+    effects = {Theme.class_name(role): (role, theme._effects[role]) for role in roles if role in theme._effects}
+    held: Held = []
+    existing = defs_of(root)
+    before = {id(child) for child in existing.children} if existing is not None else set()
+    counts = dict(root.__dict__.get("_id_counts", {}))
+    try:
+        retheme(theme, root, held)
+        with quiet():
+            for role, prop, paint in paints:
+                _place_paint(root, paint.build(theme, f"roles.{role}.{prop}"), paint_id(role, prop), held)
+            if effects:
+                _apply_effects(theme, effects, root, held)
+        yield bool(held or paints)
+    finally:
+        apply_held(held)
+        now = defs_of(root)
+        if now is not None:
+            for child in [child for child in now.children if id(child) not in before]:
+                now.remove(child)
+            if existing is None and not now.children:
+                root.remove(now)
+        root.__dict__["_id_counts"] = counts
+
+
+def _place_paint(root: Element, paint: Element, name: str, held: Held) -> None:
+    """Put *paint* into ``<defs>`` as *name*; a definition of that id already there (a reopened file) steps aside."""
+    old = root.get_element_by_id(name)
+    if old is not None and old.parent is not None:
+        parent = old.parent
+        hold(parent, held)
+        parent.children = [child for child in parent.children if child is not old]
+        old.parent = None
+    paint.id = name
+    root.defs().append(paint)  # type: ignore[attr-defined]
+
+
+def _apply_effects(theme: Theme, effects: dict[str, tuple[str, RoleEffect]], root: Element, held: Held) -> None:
+    """Style each element carrying a role with an effect; filter effects share one filter per role."""
+    from ..elements.core import define_references as _localize
+
+    shared: dict[str, Element] = {}
+    targets = [element for element in root.iter() if element.attributes.get("class")]
+    for element in targets:
+        for name in str(element.attributes.get("class", "")).split():
+            if name not in effects:
+                continue
+            role, effect = effects[name]
+            where = f"roles.{role}.effect"
+            if effect.filter() is not None:
+                if "filter" in element.attributes or "filter" in element.style:  # type: ignore[attr-defined]
+                    continue  # the element's own filter wins, as over the role's
+                if role not in shared:
+                    shared[role] = effect.build_filter(theme, where)
+                hold(element, held)
+                element.attributes = dict(element.attributes)
+                element.filter = shared[role]  # type: ignore[attr-defined]
+            else:
+                hold(element, held)
+                element.attributes = dict(element.attributes)
+                effect.apply(element, theme, where)
+            _localize(element, root)

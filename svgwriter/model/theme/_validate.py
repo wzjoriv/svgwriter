@@ -36,7 +36,9 @@ def suggest(name: str, choices: Iterable[str]) -> str:
 def check_property(where: str, prop: str) -> None:
     """Raise ThemeError unless *prop* is a presentation property a role can set."""
     if prop in MOTION_PROPERTIES:
-        raise ThemeError(f"{where}: roles cannot set {prop!r} yet; motion is coming as a dedicated [motion] key")
+        raise ThemeError(f"{where}: roles cannot set {prop!r}; animate with element.animate presets, whose "
+                         "defaults come from the theme's [motion] table, and style states with roles such as "
+                         "'button.hover'")
     if prop not in ROLE_PROPERTIES:
         raise ThemeError(f"{where}: unknown property {prop!r}{suggest(prop, ROLE_PROPERTIES)}")
 
@@ -61,8 +63,8 @@ def check_value(where: str, prop: str, value: object) -> None:
         raise ThemeError(f"{where}: {value!r} is not a safe CSS value; braces, ';', '<', '>', '@', '\\', "
                          "comments and unbalanced quotes are not allowed")
     if prop == "filter" and not _valid_filter(value):
-        raise ThemeError(f"{where}: {value!r} is not a CSS filter list; role effects are coming as a dedicated "
-                         "'effect' key, use a filter function such as blur(2px) or url(#id) for now")
+        raise ThemeError(f"{where}: {value!r} is not a CSS filter list; use a filter function such as "
+                         "blur(2px) or url(#id), or name a filter preset with the role's 'effect' key")
     if prop in PAINT_PROPERTIES:
         from ..color import NAMED_COLORS
         from ..color.paint import parse_paint
