@@ -1,0 +1,195 @@
+"""
+The built-in converters of ``svg.registry.converter``: Python objects in and out of documents.
+
+Registered in the order ``doc.add`` tries them (after yours): graphs, numpy arrays, matplotlib figures, PIL
+images, skia pictures and paths, then objects with an IPython ``_repr_*_`` method.
+"""
+
+from __future__ import annotations
+
+import io
+import sys
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+
+from .._internal._platform import missing
+from .._internal._presets import CONVERTERS, Converter
+from ._constants import RASTER_REPRS
+
+if TYPE_CHECKING:
+    from ..document import Document
+    from ..model.elements.core import Element
+
+__all__ = [
+    "GraphConverter",
+    "IPythonConverter",
+    "MatplotlibConverter",
+    "NumpyConverter",
+    "PilConverter",
+    "SkiaConverter",
+]
+
+
+def _parsed(text: str) -> Element:
+    """The ``<svg>`` root of SVG *text*, added as a ``<g>`` holding it."""
+    from ..formats.io.parser import parse
+
+    return parse(text)
+
+
+def _picture(document: Document) -> Any:
+    import skia
+
+    width, height = _size(document)
+    recorder = skia.PictureRecorder()
+    document.draw_on(recorder.beginRecording(skia.Rect.MakeWH(width, height)))
+    return recorder.finishRecordingAsPicture()
+
+
+def _size(document: Document) -> tuple[float, float]:
+    from ..ops.render import document_size
+
+    return document_size(document)
+
+
+@CONVERTERS.register
+class GraphConverter(Converter):
+    """networkx, python-igraph and rustworkx graphs in, drawn by :func:`svgwriter.graphs.draw`."""
+
+    name = "graph"
+
+    def reads(self, item: object) -> bool:
+        from ..library.graphs import is_graph
+
+        return is_graph(item)
+
+    def read(self, item: Any) -> Element:
+        from ..library.graphs import draw
+
+        return draw(item)
+
+
+@CONVERTERS.register
+class NumpyConverter(Converter):
+    """RGBA arrays out (:meth:`Document.rasterize <svgwriter.Document.rasterize>` options), pixel arrays in."""
+
+    name = "numpy"
+
+    def to(self, document: Document, **options: Any) -> np.ndarray:
+        return document.rasterize(**options)
+
+    def reads(self, item: object) -> bool:
+        return isinstance(item, np.ndarray)
+
+    def read(self, item: Any) -> Element:
+        from ..model.elements.structure import Image
+
+        return Image(item)
+
+
+@CONVERTERS.register
+class MatplotlibConverter(Converter):
+    """Draws onto matplotlib axes (``ax=``, ``flip=True``) as editable artists; figures (``savefig``) in."""
+
+    name = "matplotlib"
+
+    def to(self, document: Document, *, ax: Any = None, flip: bool = True, **options: Any) -> list[Any]:
+        if options:
+            raise TypeError(f"the matplotlib converter takes ax= and flip=, not {', '.join(map(repr, options))}")
+        if ax is None:
+            raise TypeError("the matplotlib converter draws onto axes: doc.to('matplotlib', ax=ax)")
+        from ._matplotlib import draw_matplotlib
+
+        return draw_matplotlib(document, ax, flip=flip)
+
+    def reads(self, item: object) -> bool:
+        return hasattr(item, "savefig")
+
+    def read(self, item: Any) -> Element:
+        buffer = io.BytesIO()
+        item.savefig(buffer, format="svg")
+        return _parsed(buffer.getvalue().decode("utf-8"))
+
+
+@CONVERTERS.register
+class PilConverter(Converter):
+    """``PIL.Image`` out (RGBA, :meth:`Document.rasterize <svgwriter.Document.rasterize>` options) and in."""
+
+    name = "pil"
+
+    def to(self, document: Document, **options: Any) -> Any:
+        try:
+            from PIL import Image
+        except ImportError as error:
+            raise missing("pillow", "doc.to('pil')") from error
+        pixels = document.rasterize(**options)
+        return Image.fromarray(np.round(np.clip(pixels, 0, 1) * 255).astype(np.uint8), "RGBA")
+
+    def reads(self, item: object) -> bool:
+        module = sys.modules.get("PIL.Image")
+        return module is not None and isinstance(item, module.Image)
+
+    def read(self, item: Any) -> Element:
+        from ..model.elements.structure import Image, Pixels
+
+        buffer = io.BytesIO()
+        item.save(buffer, format="png")
+        return Image(Pixels.decode(buffer.getvalue()).rgba())
+
+
+@CONVERTERS.register
+class SkiaConverter(Converter):
+    """``skia.Picture`` out (the document recorded at its size); ``skia.Picture`` and ``skia.Path`` in."""
+
+    name = "skia"
+
+    def to(self, document: Document, **options: Any) -> Any:
+        if options:
+            raise TypeError(f"the skia converter takes no options, not {', '.join(map(repr, options))}")
+        return _picture(document)
+
+    def reads(self, item: object) -> bool:
+        import skia
+
+        return isinstance(item, (skia.Picture, skia.Path))
+
+    def read(self, item: Any) -> Element:
+        import skia
+
+        if isinstance(item, skia.Path):
+            from ..model.elements.shapes import Path
+            from ..ops import from_skia
+
+            return Path(from_skia(item))
+        stream = skia.DynamicMemoryWStream()
+        canvas = skia.SVGCanvas.Make(item.cullRect(), stream)
+        canvas.drawPicture(item)
+        del canvas
+        return _parsed(bytes(stream.detachAsData()).decode("utf-8"))
+
+
+@CONVERTERS.register
+class IPythonConverter(Converter):
+    """Objects with ``_repr_svg_`` (parsed into elements), or only ``_repr_png_`` or ``_repr_jpeg_`` (an image)."""
+
+    name = "ipython"
+
+    def reads(self, item: object) -> bool:
+        return any(hasattr(item, name) for name in ("_repr_svg_", *RASTER_REPRS))
+
+    def read(self, item: Any) -> Element:
+        if hasattr(item, "_repr_svg_"):
+            text = item._repr_svg_()
+            if text:
+                return _parsed(str(text))
+            if not any(hasattr(item, name) for name in RASTER_REPRS):
+                raise TypeError(f"{type(item).__name__}._repr_svg_() returned no SVG")
+        for name in RASTER_REPRS:
+            data = getattr(item, name)() if hasattr(item, name) else None
+            if data:
+                from ..model.elements.structure import Image, Pixels
+
+                pixels = Pixels.decode(data if isinstance(data, bytes) else bytes(data))
+                return Image(pixels.rgba())
+        raise TypeError(f"{type(item).__name__} offers no SVG, PNG or JPEG representation")

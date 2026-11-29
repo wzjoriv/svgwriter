@@ -90,9 +90,10 @@ stage.at(1.6)       # written; the badge complete
 
 ## Started by a click or hover
 
-`element.animate.on(event)` gives the same presets, started by a pointer event instead of the clock;
+`element.animate.on(event)` gives the same presets, started by an event instead of the clock;
 `begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"leave"`, `"press"`,
-`"release"`, `"focus"` and `"blur"`, and a second argument names another element to watch:
+`"release"`, `"focus"` and `"blur"`, any SVG 1.1 event name, or one you register; a second argument names
+another element to watch:
 
 ```python
 doc = svg.Document(width=200, height=60)
@@ -107,6 +108,19 @@ plays click, press and release starts as triggers on the clicked shape (and read
 click starts again); it has no hover trigger. Still images, PDF, video and other formats without events
 show the resting state.
 
+Events live in `svg.registry.event`. Register one of your own with the SVG 1.1 event it starts on in SVG
+and HTML; formats map the events they support, and one a format can't express (an event registered
+without `svg=`, a hover in PowerPoint) keeps the resting state and is listed in the export's loss warning:
+
+```python
+svg.registry.event("longpress", svg="mousedown")      # SVG and HTML start it on mousedown
+key.animate.on("longpress").fade_out(0.5, begin=0.6)
+print(key.children[-1].get("begin").event)           # longpress: your own format can map it
+svg.registry.event.unregister("longpress")
+```
+
+A misspelled name raises `svg.errors.UnknownNameError` with the closest names.
+
 For a style that holds only while the pointer is over an element, use `interact.hover` with presentation
 properties; it is written as a CSS `:hover` rule:
 
@@ -117,7 +131,7 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
 flashes it when pressed, and `el.interact.highlight(color=...)` outlines it on hover (`el.interact("button")`
 takes the name as data). Register your own
-with `@svg.registry.interaction`; `on()` also accepts any SVG 1.1 event name (`"mousemove"`, `"activate"`, ...):
+with `@svg.registry.interaction`:
 
 ```python
 @svg.registry.interaction

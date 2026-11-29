@@ -81,17 +81,21 @@ class Building:
     def add(self, element: E) -> E: ...
     @overload
     def add(self, element: SupportsSVG) -> Group: ...
-    def add(self, element: Element | SupportsSVG) -> Element:
+    @overload
+    def add(self, element: object) -> Element: ...
+    def add(self, element: object) -> Element:
         """Add *element* at the insertion point and return it.
 
-        Objects from other libraries that implement ``_repr_svg_`` (plots,
-        diagrams, formulas) are parsed and added as a ``<g>`` holding their
-        ``<svg>``, so they can be moved and scaled like any group.
+        Python objects go through ``svg.registry.converter``: matplotlib figures and objects with
+        ``_repr_svg_`` (plots, diagrams, formulas) are parsed and added as a ``<g>`` holding their
+        ``<svg>``, so they can be moved and scaled like any group; graphs are drawn; PIL images, numpy
+        arrays and ``_repr_png_`` objects become an ``<image>``; ``skia.Path`` becomes a ``<path>`` and
+        ``skia.Picture`` its drawing. A converter of your own adds more.
 
         Parameters
         ----------
-        element : Element or SupportsSVG
-            The element, or an object providing ``_repr_svg_``.
+        element : Element or object
+            The element, or an object a converter reads.
 
         Returns
         -------

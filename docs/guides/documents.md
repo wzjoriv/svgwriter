@@ -105,11 +105,54 @@ print(sketch.content_bounds())       # BBox(x=68.0, y=68.0, width=64.0, height=6
 sketch.fit(padding=10)
 ```
 
-## Other libraries
+## Python objects
 
-Anything with `_repr_svg_` (diagrams, formulas) or a matplotlib-style `savefig` can be added; it becomes
-a `<g>` holding its `<svg>`, so it can be moved and scaled. Objects with only `_repr_png_` or `_repr_jpeg_`
-(the IPython display protocol) become an `<image>`:
+Files and bytes are formats (`doc.save`, `doc.export`, `svg.Document.open`); live Python objects go
+through converters, in both directions.
+
+`doc.add(obj)` and `svg.Document.from_object(obj)` take objects from other libraries. Anything with
+`_repr_svg_` (diagrams, formulas) or a matplotlib-style `savefig` becomes a `<g>` holding its `<svg>`, so
+it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](#graphs)); PIL
+images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
+protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing.
+`from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
+
+```python
+import numpy as np
+
+pixels = np.zeros((20, 40, 4))
+pixels[..., 0] = pixels[..., 3] = 1               # a red strip
+strip = svg.Document.from_object(pixels)
+print(strip.root.width, strip.root.height)        # 40.0 20.0
+```
+
+`doc.to(name, **options)` goes the other way:
+
+| Call | Gives |
+| --- | --- |
+| `doc.to("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
+| `doc.to("pil")` | a `PIL.Image` in RGBA (needs pillow) |
+| `doc.to("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
+| `doc.to("matplotlib", ax=ax)` | draws onto matplotlib axes as editable `PathPatch` artists and returns them |
+
+`doc.draw_on(canvas)` draws straight onto a `skia.Canvas` you already have (a raster surface, a PDF page,
+a picture recorder), at the canvas's current matrix:
+
+```python
+import skia
+
+surface = skia.Surface(80, 40)
+canvas = surface.getCanvas()
+canvas.scale(2, 2)
+strip.draw_on(canvas)
+picture = strip.to("skia")                        # the same drawing, recorded
+```
+
+Add a converter of your own by decorating a `svg.Converter` subclass with `@svg.registry.converter` (see
+[Extending](extending.md)). For an element, `svg.Document.from_object(element).to("pil")` makes a picture
+of just that element.
+
+The `_repr_svg_` protocol in practice:
 
 ```python
 class Badge:
@@ -209,9 +252,10 @@ and numpy pixel arrays.
 
 ## Back into matplotlib
 
-`svgwriter.ops.to_matplotlib(element_or_document, ax)` draws onto matplotlib axes as `PathPatch`
-artists with their curves, colors, opacity and stroke widths, so svgwriter shapes can annotate plots
-and stay editable there. With `doc.add(fig)` in the other direction, figures and drawings move both ways.
+`doc.to("matplotlib", ax=ax)` draws onto matplotlib axes as `PathPatch` artists with their curves,
+colors, opacity and stroke widths, so svgwriter shapes can annotate plots and stay editable there
+(`flip=False` keeps matplotlib's y axis pointing up). With `doc.add(fig)` in the other direction, figures
+and drawings move both ways.
 
 ## Graphs
 
