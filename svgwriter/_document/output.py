@@ -293,17 +293,14 @@ class Output:
     def to(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
            padding: float = ..., background: ColorLike | None = ...) -> np.ndarray: ...
     @overload
-    def to(self, name: Literal["matplotlib"], *, ax: Any, flip: bool = ...) -> list[Any]: ...
-    @overload
     def to(self, name: str, **options: Any) -> Any: ...
     def to(self, name: str, **options: Any) -> Any:
         """Convert into a Python object with the converter *name* from ``svg.registry.converter``.
 
         Built in: ``"numpy"`` (a float32 RGBA array; :meth:`rasterize` options), ``"pil"`` (a ``PIL.Image``
         in RGBA; :meth:`rasterize` options; needs pillow), ``"skia"`` (a ``skia.Picture`` recorded at the
-        document's size, to replay onto any skia canvas) and ``"matplotlib"`` (draws onto ``ax=`` as
-        editable ``PathPatch`` artists and returns them; ``flip=False`` keeps matplotlib's y axis up).
-        Files and bytes are formats instead: :meth:`export` and :meth:`save`.
+        document's size, to replay onto any skia canvas). Live targets such as canvases and matplotlib
+        axes are drawn on with :meth:`draw_on`. Files and bytes are formats instead: :meth:`export` and :meth:`save`.
 
         Parameters
         ----------
@@ -324,11 +321,11 @@ class Output:
         TypeError
             If the converter only reads objects, or an option is unknown.
         ImportError
-            If the converter needs a library that is not installed (pillow, matplotlib).
+            If the converter needs a library that is not installed (pillow).
 
         See Also
         --------
-        draw_on : Draw onto an existing skia canvas.
+        draw_on : Draw onto a canvas, axes or figure you already have.
         from_object : The other direction: a document from a Python object.
 
         Examples
@@ -345,21 +342,64 @@ class Output:
 
         return CONVERTERS.get(name).to(cast("Document", self), **options)
 
-    def draw_on(self, canvas: Any) -> None:
-        """Draw onto an existing ``skia.Canvas`` (a raster surface, a PDF page, a picture recorder, ...).
+    def draw_on(self, target: Any, **options: Any) -> Any:
+        """Draw onto a live *target* you already have: a skia canvas, matplotlib axes or a figure, ...
 
-        The document is drawn at its size in user units from the canvas's current origin, with the canvas's
-        current matrix and clip, so ``canvas.translate`` or ``canvas.scale`` beforehand places it. Images,
-        text and filters draw as in :meth:`rasterize`.
+        The converter in ``svg.registry.converter`` that :meth:`~svgwriter.Converter.draws_on` the target
+        paints it (yours first, newest first, then the built-in ones), so a plugin adds a target by
+        registering a converter. Built in:
+
+        - ``skia.Canvas`` (a raster surface, a PDF page, a picture recorder, ...): the document is drawn at
+          its size in user units from the canvas's current origin, with the canvas's current matrix and
+          clip, so ``canvas.translate`` or ``canvas.scale`` beforehand places it. Images, text and filters
+          draw as in :meth:`rasterize`. No options; returns None.
+        - ``matplotlib.axes.Axes``: real matplotlib artists in data coordinates (``PathPatch`` for shapes,
+          ``Text`` for text, images for pictures), so saved PDF and SVG figures stay vector.
+          ``extent=(left, right, bottom, top)`` in data units places the page (top-left corner at
+          ``(left, top)``, as in ``imshow``) and defaults to the axes' current limits;
+          ``keep_aspect=True`` keeps the page's proportions on screen, centred in the extent;
+          ``zorder=3`` stacks the drawing among the plot's artists; ``fallback="image"`` draws elements with
+          filters or masks as a picture at ``dpi=192`` (pixels per inch as drawn), ``"drop"`` keeps them as
+          shapes without the effect. Returns the artists in paint order.
+        - ``matplotlib.figure.Figure`` (or a subfigure): the same over the whole figure, on a new
+          axes-free layer whose coordinates are figure fractions (``extent`` defaults to ``(0, 1, 0, 1)``).
 
         Parameters
         ----------
-        canvas : skia.Canvas
+        target : object
             Where to draw.
+        **options
+            The converter's options (see above).
+
+        Returns
+        -------
+        object
+            What the converter returns: None for a skia canvas, the list of artists for matplotlib.
+
+        Raises
+        ------
+        TypeError
+            If no converter draws onto *target* (the message lists the converters that draw), or an
+            option is unknown.
+
+        Warns
+        -----
+        svgwriter.errors.ExportLossWarning
+            When matplotlib cannot show something (see the Notes).
 
         See Also
         --------
         to : ``doc.to("skia")`` records a ``skia.Picture`` instead.
+        Converter.draw_on : Add a target of your own.
+
+        Notes
+        -----
+        matplotlib gets outlines with their curves, solid fill and stroke colors, opacity, stroke width,
+        dashes, caps and joins, transforms flattened, ``<use>`` and markers expanded, patterns as their
+        tiles and clip paths as artist clip paths. Gradient fills become a small image clipped to the
+        shape; filters and masks become a picture of the element. Text keeps its font family, size, weight,
+        style, color and anchor, but is drawn above the shapes and with matplotlib's own fonts; colour
+        emoji and gradient strokes (drawn in their average color) are approximations.
 
         Examples
         --------
@@ -373,14 +413,26 @@ class Output:
         >>> doc.draw_on(canvas)
         >>> surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[3, 7].tolist()
         [0, 0, 255, 255]
-        """
-        from .._internal._render._rendering import view_matrix
-        from ..ops.render import document_size, paint_tree
 
-        with self._prepared():  # type: ignore[attr-defined]
-            width, height = document_size(self)  # type: ignore[arg-type]
-            paint_tree(canvas, self.root, lambda text: text, width, height,  # type: ignore[attr-defined]
-                       view=view_matrix(self, width, height), viewport=True)  # type: ignore[arg-type]
+        Onto matplotlib axes, filling the box from 0 to 4 across and 0 to 2 up:
+
+        >>> import matplotlib
+        >>> matplotlib.use("Agg")
+        >>> import matplotlib.pyplot as plt
+        >>> fig, ax = plt.subplots()
+        >>> [patch] = doc.draw_on(ax, extent=(0, 4, 0, 2), keep_aspect=False)
+        >>> [float(v) for v in patch.get_path().get_extents().bounds]
+        [0.0, 0.0, 4.0, 2.0]
+        >>> plt.close(fig)
+        """
+        from .._internal._presets import CONVERTERS
+
+        converter = CONVERTERS.drawer(target)
+        if converter is None:
+            raise TypeError(f"no converter draws on {type(target).__module__}.{type(target).__qualname__}; "
+                            f"converters that draw: {', '.join(CONVERTERS.drawers())} "
+                            "(svg.registry.converter adds one)")
+        return converter.draw_on(cast("Document", self), target, **options)
 
     @classmethod
     def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
