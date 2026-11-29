@@ -36,18 +36,47 @@ badge(size=60, shape="dot")
 | `Slider(min, max, step=None, value=None)` | a number (`IntSlider` for whole numbers) | a slider with a readout |
 | `RangeSlider(min, max)` | a `(low, high)` pair | a slider with two handles |
 | `Number(value, min=, max=)` | a typed-in number | a number field |
-| `Toggle(value=False)`, `Checkbox` | `True` or `False` | a switch, a box |
-| `Dropdown(options)`, `Segmented(options)` | one option | a menu, a row of buttons |
+| `Toggle(value=None)`, `Checkbox` | `True` or `False` | a switch, a box |
+| `Segmented(options)` | one option | a row of buttons, every label visible (a menu past six) |
+| `Dropdown(options)` | one option | a menu showing only the chosen label |
+| `Swatches(colors)` | one of the colours, as given | colour chips, no text (labels as tooltips) |
 | `MultiSelect(options)` | a tuple of options | a list to pick from |
-| `ColorPicker(value)` | `"#rrggbb"` (`"#rrggbbaa"` when translucent) | a colour picker |
-| `Swatches(colors)` | one of the colours | colour chips |
-| `Text(value)` | a string | a text field |
+| `ColorPicker(value=None)` | a `svg.Color` | a colour picker |
+| `ThemeChoice()` | a `svg.Theme` from the project's `[themes]` | a row of buttons with the theme names |
+| `Text(value=None)` | a string | a text field |
 
 Options are a list, or a `{label: value}` mapping when the shown label differs from the value. Every
 control takes `label=`; numeric ones also take `units=` and `format=` for the readout. A length unit
 (`units="mm"`) makes the function receive a `svg.Length` in that unit. A control without a starting
-`value` starts at the function's default for that parameter, else at the middle of a slider or the first
-option.
+`value` starts at the function's default for that parameter, else at the middle of a slider, the first
+option, off, black or empty text.
+
+**Which picker for one choice:** `Segmented` for two to six short labels you want seen at once (`light /
+dark`, `S M L`); `Dropdown` for long lists (layouts, fonts, data sets) where buttons would wrap; `Swatches`
+for a fixed palette, where the colour itself is the label; `ColorPicker` for any colour at all.
+
+### Defaults live in the function
+
+The function's keyword defaults are the starting values, so a control only says how to edit the value:
+
+```python
+import svgwriter as svg
+
+@svg.widgets.controls(size=svg.widgets.Slider(10, 80), glow=svg.widgets.Toggle(label="outer glow"),
+                      ink=svg.widgets.ColorPicker())
+def ring(doc, size=40, glow=False, ink="#0ea5e9"):
+    doc.circle(50, 50, size, fill=ink)       # ink arrives as a svg.Color
+
+print({name: c.initial for name, c in svg.widgets.controls_of(ring).items()})
+```
+
+A control may still give `value=` (a parameter without a default needs one). If the parameter has a
+default as well, the two must agree; a mismatch raises a `ValueError` naming both when the function is
+decorated. Shorthands that are values themselves (`True`, `"#ff0000"`, `"Title"`) count as a given value.
+
+`ColorPicker` hands the function a `svg.Color`, so `ink.shade(0.2)` or `ink.readable()` work at once; the
+form, the readout and `.code()` show `#rrggbb`. `Swatches` passes its options exactly as given (give it
+`svg.Color` values to receive colours), and matches values by colour, so `"#f00"` selects a `"red"` swatch.
 
 Shorthands stand in for controls, as in the table below; `svg.widgets.control(spec)` shows what one
 becomes.

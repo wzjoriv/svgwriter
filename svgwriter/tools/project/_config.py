@@ -19,11 +19,13 @@ from ...model.color import parse_color
 from ...model.units.lengths import Length
 from ._constants import (
     ANIMATED_FORMATS,
+    ASSET_FOLDER,
     BACKGROUNDS,
     DEFAULT_ENTRY,
     DEFAULT_FORMATS,
     DEFAULT_OUTPUT,
     DEFAULT_PORT,
+    EXPECTED_LOSSES,
     FITS,
     FONT_FOLDER,
     LAYOUTS,
@@ -40,7 +42,7 @@ from ._constants import (
 )
 
 __all__ = ["PreviewConfig", "ProjectConfig", "check_formats", "check_preview", "check_size",
-           "find_manifest", "read_config"]
+           "check_themes", "find_manifest", "read_config"]
 
 SizeSpec = str | PageSize | tuple[Length, Length] | None
 
@@ -106,7 +108,14 @@ class ProjectConfig:
     size : str, PageSize, (Length, Length) or None
         A named size, a :class:`~svgwriter.PageSize` or a width and height for the documents handed to the entry.
     theme : str or None
-        A theme file (relative to `root`) or a registered theme name.
+        A theme file (relative to `root`) or a registered theme name. Defaults to None, the first of `themes`
+        when there are any.
+    themes : Mapping
+        Named themes the project offers (``[themes]``), name to theme file or registered theme name;
+        :attr:`Project.themes <svgwriter.Project.themes>` loads them and
+        :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control.
+    assets : str
+        Folder that :meth:`Project.asset <svgwriter.Project.asset>` resolves names against, relative to `root`.
     fonts : str
         Folder whose font files are registered before building.
     formats : tuple of str
@@ -132,6 +141,8 @@ class ProjectConfig:
     entry: str = DEFAULT_ENTRY
     size: SizeSpec = None
     theme: str | None = None
+    themes: Mapping[str, str] = field(default_factory=dict)
+    assets: str = ASSET_FOLDER
     fonts: str = FONT_FOLDER
     formats: tuple[str, ...] = DEFAULT_FORMATS
     options: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
@@ -257,6 +268,23 @@ def check_preview(source: Path, table: Mapping[str, Any]) -> PreviewConfig:
             f"{source}: preview.formats_on_build", _names(source, "formats_on_build", formats)))
 
 
+def check_themes(source: Path, table: object) -> dict[str, str]:
+    """The ``[themes]`` table as name to theme file or registered name; a bad entry raises :class:`ProjectError`."""
+    if not isinstance(table, Mapping):
+        raise ProjectError(f"{source}: themes is a table of name = \"theme file or name\", not {table!r}")
+    for name, value in table.items():
+        if not isinstance(value, str):
+            raise ProjectError(f"{source}: themes.{name} is a theme file such as \"theme-dark.toml\" or a theme "
+                               f"name, not {value!r}")
+    return dict(table)
+
+
+def _expected_losses(source: Path, format: str, value: object) -> None:
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ProjectError(f"{source}: outputs.{format}.{EXPECTED_LOSSES} is a list of losses such as "
+                           f"[\"animations\", \"links\"], not {value!r}")
+
+
 def read_config(start: Path) -> ProjectConfig:
     """Find and check the manifest for the project at or above *start*."""
     source, data = find_manifest(start)
@@ -273,10 +301,14 @@ def read_config(start: Path) -> ProjectConfig:
             continue
         if not isinstance(value, Mapping):
             raise ProjectError(f"{source}: outputs.{key} is a table of exporter options, not {value!r}")
+        if EXPECTED_LOSSES in value:
+            _expected_losses(source, key, value[EXPECTED_LOSSES])
         options[key] = dict(value)
     root = source.parent
+    themes = check_themes(source, data.get("themes", {}))
+    theme = project.get("theme", next(iter(themes.values()), None))
     return ProjectConfig(root=root, source=source, name=str(project.get("name", root.name)),
                          entry=str(project.get("entry", DEFAULT_ENTRY)), size=check_size(source, project.get("size")),
-                         theme=project.get("theme"), fonts=str(project.get("fonts", FONT_FOLDER)), formats=formats,
+                         theme=theme, themes=themes, assets=str(project.get("assets", ASSET_FOLDER)), fonts=str(project.get("fonts", FONT_FOLDER)), formats=formats,
                          options=options, output=str(outputs.get("directory", DEFAULT_OUTPUT)),
                          preview=check_preview(source, data.get("preview", {})))

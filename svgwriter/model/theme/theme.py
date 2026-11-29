@@ -139,7 +139,7 @@ class Theme(ThemeFiles, Drawable):
     'brand'
     """
 
-    __slots__ = ("_class_rules", "_dark", "_dark_source", "_document", "_effects", "_extends", "_fonts", "_motion", "_name", "_paints",
+    __slots__ = ("_class_rules", "_dark", "_dark_source", "_document", "_effects", "_extends", "_extends_theme", "_fonts", "_motion", "_name", "_paints",
                  "_palette", "_path_effects", "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
@@ -179,6 +179,7 @@ class Theme(ThemeFiles, Drawable):
         object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
         object.__setattr__(self, "_extends", None)
+        object.__setattr__(self, "_extends_theme", None)
         object.__setattr__(self, "_document", None)
         object.__setattr__(self, "_class_rules", None)
         object.__setattr__(self, "_dark_source", dark)
@@ -208,8 +209,9 @@ class Theme(ThemeFiles, Drawable):
             raise ThemeError(f"dark: theme {found.name!r} is paired with a dark theme of its own; pair a plain theme")
         return found
 
-    def _from_file(self, extends: str | None, document: str | None) -> Theme:
+    def _from_file(self, extends: str | None, document: str | None, base: Theme | None = None) -> Theme:
         object.__setattr__(self, "_extends", extends)
+        object.__setattr__(self, "_extends_theme", base)
         object.__setattr__(self, "_document", document)
         return self
 
@@ -233,7 +235,8 @@ class Theme(ThemeFiles, Drawable):
 
     @property
     def extends(self) -> str | None:
-        """The registered theme this one is a variant of, or None; files write it as ``extends``.
+        """The registered theme (or, for a theme read from a file, the theme file) this one is a variant of, or None;
+        files write it as ``extends``.
 
         Examples
         --------
@@ -546,7 +549,7 @@ class Theme(ThemeFiles, Drawable):
                         None if isinstance(dark, str) and dark == _NONE else dark)
         if THEMES.find(self._name, plugins=False) is self:
             return variant._from_file(self._name, None)
-        return variant._from_file(self._extends, self._document)
+        return variant._from_file(self._extends, self._document, self._extends_theme)
 
     @staticmethod
     def current() -> Theme:

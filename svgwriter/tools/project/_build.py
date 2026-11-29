@@ -19,6 +19,7 @@ from typing import Any, NamedTuple
 from ..._document.sizes import PageSize
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
+from ..._internal._losses import expecting
 from ...document import Document
 from ...formats import find as find_format
 from ...formats.export import save
@@ -30,6 +31,7 @@ from ._constants import (
     ANIMATED_FORMATS,
     BAKED_FORMATS,
     DEFAULT_GIF_FPS,
+    EXPECTED_LOSSES,
     KEEPS_ANIMATION,
     PROJECT_FORMATS,
     RASTER_SIZES_FORMATS,
@@ -38,7 +40,7 @@ from ._constants import (
 )
 from ._entry import Item, NamedPage
 
-__all__ = ["View", "control_arguments", "page_views", "scene_views", "write_outputs"]
+__all__ = ["View", "blank_page", "control_arguments", "draw_page", "page_views", "scene_views", "write_outputs"]
 
 
 class View(NamedTuple):
@@ -60,15 +62,24 @@ def control_arguments(function: Any, values: Mapping[str, Any]) -> dict[str, Any
             for name, control in controls.items()}
 
 
-def _page(config: ProjectConfig, function: Any, values: Mapping[str, Any]) -> Document:
+def blank_page(config: ProjectConfig) -> Document:
+    """An empty document of the project's size."""
     if isinstance(config.size, (str, PageSize)):
-        doc = Document(size=config.size)
-    elif config.size is not None:
-        doc = Document(*config.size)
-    else:
-        doc = Document()
-    result = function(doc, **control_arguments(function, values))
-    page = result if isinstance(result, Document) else doc
+        return Document(size=config.size)
+    if config.size is not None:
+        return Document(*config.size)
+    return Document()
+
+
+def draw_page(config: ProjectConfig, function: Any, arguments: Mapping[str, Any]) -> Document:
+    """Call page *function* on a blank project page with ready *arguments*; return what it drew."""
+    doc = blank_page(config)
+    result = function(doc, **arguments)
+    return result if isinstance(result, Document) else doc
+
+
+def _page(config: ProjectConfig, function: Any, values: Mapping[str, Any]) -> Document:
+    page = draw_page(config, function, control_arguments(function, values))
     if isinstance(function, NamedPage) and not page.root.get("id"):
         page.root.set("id", function.page_name)   # names the page's symbol in a sprite
     return page
@@ -259,23 +270,32 @@ def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | 
     for format in formats:
         if format in PROJECT_FORMATS:
             continue
-        scenes = _scenes(items)
-        options = config.options.get(format, {})
-        extension = _extension(format)
-        if pages:
-            exporter = find_format(format)
-            one_file = exporter is not None and exporter.multipage and format not in VIDEO_FORMATS
-            names = [f"{config.name}{extension}"] if one_file else _page_names(config.name, items, extension)
-            written += _write_pages(pages, [folder / name for name in names], format, options)
-        if scenes and options.get("deck") and _multipage(format):
-            written.append(_write_deck(scenes, folder / f"{config.name}{extension}", format, options))
-            continue
-        options = {key: value for key, value in options.items() if key != "deck"}
-        for scene in scenes:
-            stem = _scene_stem(config, scene, len(scenes), len(pages))
-            written.append(_write_scene(scene, folder / f"{stem}{extension}", format, options))
+        options = dict(config.options.get(format, {}))
+        with expecting(options.pop(EXPECTED_LOSSES, ())):
+            written += _write_format(config, items, format, folder, pages, options)
     if "webmanifest" in formats:
         written.append(_write_manifest(config, theme, written))
+    return written
+
+
+def _write_format(config: ProjectConfig, items: Sequence[Item], format: str, folder: Path, pages: list[Document],
+                  options: Mapping[str, Any]) -> list[Path]:
+    """Write one format's files: the pages, then each scene (or one deck of them)."""
+    written: list[Path] = []
+    scenes = _scenes(items)
+    extension = _extension(format)
+    if pages:
+        exporter = find_format(format)
+        one_file = exporter is not None and exporter.multipage and format not in VIDEO_FORMATS
+        names = [f"{config.name}{extension}"] if one_file else _page_names(config.name, items, extension)
+        written += _write_pages(pages, [folder / name for name in names], format, options)
+    if scenes and options.get("deck") and _multipage(format):
+        written.append(_write_deck(scenes, folder / f"{config.name}{extension}", format, options))
+        return written
+    options = {key: value for key, value in options.items() if key != "deck"}
+    for scene in scenes:
+        stem = _scene_stem(config, scene, len(scenes), len(pages))
+        written.append(_write_scene(scene, folder / f"{stem}{extension}", format, options))
     return written
 
 

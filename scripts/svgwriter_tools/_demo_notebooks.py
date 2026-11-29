@@ -1,8 +1,9 @@
 """Notebooks of the demo projects: each demo's ``main.py`` cells, run with pictures, saved as ``<name>.ipynb``.
 
 The cells come from the shared devkit notebooks tool. The project's own ``__main__`` cell is replaced by cells
-that apply the demo's theme up front, offer ``svg.explore`` on the demo's controls, show a few stills for
-other control values and show every output as SVG, built from a quick copy of the demo.
+that load the project, offer ``project.explore`` on the demo's controls, draw a few stills with
+``project.draw`` for other control values (``[tool.demo-notebooks] stills`` in the demo's ``svgwriter.toml``)
+and show every output as SVG with ``project.preview``, built from a quick copy of the demo.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import json
 import shutil
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -29,7 +31,7 @@ from devkit.notebooks import (
 )
 from devkit.paths import shown
 
-__all__ = ["app", "controlled", "demo_names", "notebook_path", "notebook_text", "stale"]
+__all__ = ["app", "controlled", "demo_names", "notebook_path", "notebook_text", "stale", "stills"]
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMOS = ROOT / "demos"
@@ -40,50 +42,23 @@ SKIPPED = ("output", "__pycache__", ".ipynb_checkpoints")
 CONTROLS_DECORATOR = "controls"
 WIDGET_MIME = "application/vnd.jupyter.widget-view+json"
 QUICK_SVG = {"solar-system-lesson": {"fps": 6}}
-STILLS: dict[str, tuple[dict[str, Any], ...]] = {
-    "hero-banner": ({"count": 3, "melt": 8}, {"count": 9, "melt": 24, "speed": 2.0}),
-    "keyboard-kit": ({"theme": "dark", "backlight": True, "highlight": "arrows", "accent": "#5b5bd6"},
-                     {"theme": "retro", "layout": "60%", "font": "mono", "profile": "low", "highlight": "modifiers"},
-                     {"layout": "numpad", "position": "center", "profile": "flat", "radius": 14, "gap": 4,
-                      "accent": "#0f9b8e"}),
-    "solar-system-lesson": ({"scene": "Quiz"}, {"scene": "700× wider"}),
-    "animal-card": ({"animal": "Owl", "accent": "#7c3aed"}, {"animal": "Turtle", "accent": "#0284c7", "radius": 4}),
-    "beach-cleanup-poster": ({"theme": "night"}, {"theme": "mint", "title": "Dune Planting", "date": "Sunday 5 April 2026"},
-               {"hue": 120, "time": "14:00 – 17:00"}),
-    "game-title-screen": ({"first": "ice", "second": "neon"},
-                              {"title": "Neon Ruins", "first": "glitch", "second": "neon", "buttons": "fire"}),
-}
-SETUP = """project = svg.Project.load()
-theme = svg.Theme.load(project.config.theme)"""
-SETUP_NOTE = "The project's theme applies to every drawing below, as it does when the project builds."
-IMPORTS = ("import functools", "from IPython import display as ipy", "import svgwriter as svg")
+STILLS_TABLE = ("tool", "demo-notebooks", "stills")
+"""Where a demo's ``svgwriter.toml`` lists the control values of its notebook stills."""
+SETUP = "project = svg.Project.load()"
+SETUP_NOTE = ("`project.draw` and `project.explore` draw on a page of the project's size in its theme, as "
+              "`svgwriter build` does.")
+IMPORTS = ("import svgwriter as svg",)
 IMPORT_STARTS = ("import ", "from ")
 IMPORT_GROUPS = 3
-IMPORT_GROUPS = 3
-HELPERS = """def in_project(function):
-    @functools.wraps(function)
-    def draw(doc, **values):
-        size = project.config.size
-        sheet = svg.Document(*size, theme=theme) if isinstance(size, tuple) else svg.Document(size=size, theme=theme)
-        with theme:
-            result = function(sheet, **values)
-        return sheet if result is None else result
-
-    return draw
-
-
-def show(function, **values):
-    ipy.display(in_project(function)(None, **values))"""
 INTERACT_NOTE = ("Every control of `{function}` becomes an input: in a running notebook (with the `widget` "
                  "extra) this panel redraws the drawing as you change them. A saved notebook cannot keep "
                  "live widgets, so the stills below show other values.")
-INTERACT = "svg.explore(in_project({function}))"
+INTERACT = "project.explore({function})"
 STILLS_NOTE = "The same function for other control values."
-STILL = "show({function}, **{values})"
-SHOW_NOTE = ("`project.build` writes the outputs listed in `svgwriter.toml` (here only the SVG, which keeps "
-             "animations as SMIL) and the notebook shows each one.")
-SHOW = """for path in project.build(["svg"]):
-    ipy.display(svg.Document.open(path))"""
+STILL = "project.draw({function}{arguments})"
+SHOW_NOTE = ("`project.preview` builds the outputs listed in `svgwriter.toml` (here only the SVG, which keeps "
+             "animations as SMIL) and shows each one.")
+SHOW = 'project.preview(["svg"])'
 HELP = {"help_option_names": ["-h", "--help"]}
 
 app = typer.Typer(name="demo-notebooks", help="Jupyter notebooks of the demos, written as demos/<name>/<name>.ipynb.",
@@ -98,6 +73,14 @@ def demo_names() -> list[str]:
 def notebook_path(name: str) -> Path:
     """Where the notebook of demo *name* is saved."""
     return DEMOS / name / f"{name}.ipynb"
+
+
+def stills(name: str) -> list[dict[str, Any]]:
+    """The control values of demo *name*'s notebook stills, from ``[tool.demo-notebooks] stills`` in its manifest."""
+    table: Any = tomlkit.parse((DEMOS / name / MANIFEST).read_text(encoding="utf-8")).unwrap()
+    for key in STILLS_TABLE:
+        table = table.get(key, {}) if isinstance(table, dict) else {}
+    return [dict(values) for values in table] if isinstance(table, list) else []
 
 
 def controlled(name: str) -> list[str]:
@@ -125,21 +108,16 @@ def notebook_text(name: str) -> dict[str, Any]:
     if functions:
         function = functions[0]
         cells += [_cell("markdown", INTERACT_NOTE.format(function=function)),
-                  _cell("code", f"{HELPERS}\n\n\n{INTERACT.format(function=function)}"),
+                  _cell("code", INTERACT.format(function=function)),
                   _cell("markdown", STILLS_NOTE)]
-        cells += [_cell("code", STILL.format(function=function, values=values)) for values in STILLS[name]]
+        cells += [_cell("code", STILL.format(function=function, arguments="".join(
+            f", {key}={value!r}" for key, value in values.items()))) for values in stills(name)]
     cells += [_cell("markdown", SHOW_NOTE), _cell("code", SHOW)]
     cells = _one_import_cell(cells, name)
     for index, cell in enumerate(cells):
         cell["id"] = f"cell-{index}"
     notebook["cells"] = cells
     return notebook
-
-
-def _import_rank(line: str, local: set[str]) -> int:
-    """0 for the standard library, 1 for installed packages, 2 for the demo's own packages."""
-    top = line.split()[1].split(".")[0]
-    return 0 if top in sys.stdlib_module_names else 2 if top in local else 1
 
 
 def _import_rank(line: str, local: set[str]) -> int:
@@ -206,7 +184,9 @@ def build(names: Annotated[list[str] | None, typer.Argument(help="Only these dem
     chosen = [name for name in demo_names() if not names or name in names]
     config = section("notebooks") or {}
     drop, hook = config.get("drop", []), output_hook(config.get("outputs"))
-    for name in chosen:
+    for number, name in enumerate(chosen, 1):
+        started = time.perf_counter()
+        typer.echo(f"[{number}/{len(chosen)}] {name}: {'writing cells' if no_run else 'running in a quick copy'} ...")
         notebook = notebook_text(name)
         if not no_run:
             with tempfile.TemporaryDirectory(prefix="demo-nb-") as work:
@@ -215,7 +195,7 @@ def build(names: Annotated[list[str] | None, typer.Argument(help="Only these dem
             _without_widgets(notebook)
         target = notebook_path(name)
         target.write_text(_dump(notebook), encoding="utf-8", newline="\n")
-        typer.echo(f"wrote {shown(target)}")
+        typer.echo(f"[{number}/{len(chosen)}] {name}: wrote {shown(target)} in {time.perf_counter() - started:.1f}s")
     typer.echo(f"{len(chosen)} notebook(s) built")
 
 

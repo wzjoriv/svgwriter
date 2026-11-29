@@ -312,8 +312,17 @@ class AttributeAccess(_Host):
         return None if raw is None else Style(raw)
 
     def _store(self, key: str, value: AttrValue) -> None:
-        """Write *value* where it takes effect: the inline style when it declares *key*, else the attribute."""
+        """Write *value* where it takes effect: the inline style when it declares *key*, when *key* is a CSS-only
+        property, or when the element has a theme role (whose rule would override the attribute), else the
+        attribute."""
         style = self._inline_style() if key in PRESENTATION_ATTRIBUTES or key in CSS_PROPERTIES else None
+        if key in ROLE_OVERRIDABLE and value is not None and (style is None or key not in style) and _has_role(
+                self.attributes.get("class")):
+            style = style if style is not None else Style()
+            style[key] = value
+            self.attributes.pop(key, None)
+            self.attributes["style"] = style
+            return
         if key in CSS_PROPERTIES and value is not None:
             style = style if style is not None else Style()
         elif style is None or key not in style:
@@ -443,3 +452,12 @@ def _is_typeface(value: object) -> bool:
     from ....ops.typeface import Typeface
 
     return isinstance(value, Typeface)
+
+
+ROLE_OVERRIDABLE = PRESENTATION_ATTRIBUTES - {"visibility", "display"}
+"""Properties an element's own value keeps over its role; showing and hiding (often animated) stay attributes."""
+
+
+def _has_role(classes: object) -> bool:
+    """Whether a ``class`` value marks a theme role (a ``role-`` class)."""
+    return isinstance(classes, str) and ("role-" in classes) and any(name.startswith("role-") for name in classes.split())

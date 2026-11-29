@@ -31,15 +31,30 @@ Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style shee
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
 `theme.replace(roles={"card": {"fill": "{surface}", "rx": "6"}})` rounds every card.
 
-Role rules override plain attributes, as CSS rules do. `as_role` moves the presentation attributes already
-on an element into its inline `style`, so values given when the element is made still win:
+### Element values beat roles
+
+An element's own `fill=`, `stroke=` and other presentation values always win over its role, whichever came
+first. Role rules would override plain attributes, as CSS rules do, so svgwriter keeps the element's
+values in its inline `style`: `as_role` moves the ones already set there, and ones set afterwards with
+`el.fill = ...`, `set` or `update` go there too.
 
 ```python
 import svgwriter as svg
 
 warn = svg.rect(0, 0, 40, 20, stroke="red").as_role("box")   # fill from the theme, stroke red
-print(warn.style["stroke"], warn.classes)
+warn.fill = "gold"                                           # set after the role: still wins
+print(warn.style["stroke"], warn.style["fill"], warn.classes)
 ```
+
+| Where the value comes from | Wins over the role? |
+| --- | --- |
+| `fill=` when the element is made, then `.as_role(...)` | yes |
+| `.as_role(...)`, then `el.fill = ...`, `set` or `update` | yes |
+| `style=` on the element | yes |
+| a fallback a library builder writes for viewers without the sheet (`svg.paths.outline` writes `stroke="black"`) | no: the role restyles it |
+| a plain attribute in a file read with `Document.open` | no: the file is kept as written |
+
+To let the theme decide again, remove the value: `el.fill = None`.
 
 Builder presets work the same way: `svg.paths.star(..., fill="gold")` keeps its gold fill and takes the
 rest of the `shape` role.
@@ -608,6 +623,21 @@ Values are text (colors, CSS, references or `=` expressions), numbers, or color 
 `[r, g, b, a]`, either all floats from 0 to 1 or all integers from 0 to 255 (a mix is an error). Font
 sizes and weights are numbers. `fonts.family` and `fonts.monospace` are a family name or a list of font
 files, relative to the theme file, loaded as an `svg.Typeface` (see [Typography](text.md#typography)).
+
+`extends` may also name another theme file: a value ending in `.toml` is a path relative to the file
+that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
+extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
+`svg.Theme.load` reads such files, since `from_toml` has no folder to resolve against.
+
+```toml
+# theme-dark.toml: everything else comes from theme.toml
+name = "kit-dark"
+extends = "theme.toml"
+
+[palette]
+background = "#111827"
+text = "#f9fafb"
+```
 
 `save` writes what differs from the theme it `extends`: a variant made with `replace` on a registered theme
 extends that theme, so `svg.themes.get("dark").replace(name="night").save(path)` writes two lines. References

@@ -8,8 +8,7 @@ import os
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ...errors import ThemeError
-from ._toml_read import theme_from_toml
+from ._toml_read import load_theme_file, theme_from_toml
 from ._toml_write import theme_to_toml
 
 if TYPE_CHECKING:
@@ -27,6 +26,10 @@ class ThemeFiles:
     @classmethod
     def load(cls, path: PathLike) -> Theme:
         """Read a TOML theme file (see :meth:`from_toml`).
+
+        ``extends`` may name another theme file instead of a registered theme: a value ending in ``.toml``
+        is a path relative to this file, so a variant (``theme-dark.toml``) holds only what differs from
+        ``theme.toml``. Files can chain; a cycle raises :class:`~svgwriter.errors.ThemeError`.
 
         Parameters
         ----------
@@ -51,12 +54,17 @@ class ThemeFiles:
         ...     svg.themes.get("dark").replace(name="night").save(path)
         ...     svg.Theme.load(path).name
         'night'
+
+        ``extends`` naming a sibling file:
+
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     svg.themes.get("dark").replace(name="night").save(pathlib.Path(folder) / "night.toml")
+        ...     _ = (pathlib.Path(folder) / "dim.toml").write_text('extends = "night.toml"\\n[palette]\\nprimary = "#336699"\\n')
+        ...     dim = svg.Theme.load(pathlib.Path(folder) / "dim.toml")
+        >>> dim.name, dim.palette["primary"].hex, dim.extends
+        ('night', '#336699', 'night.toml')
         """
-        path = Path(os.fspath(path))
-        try:
-            return theme_from_toml(path.read_text(encoding="utf-8"), path.parent)
-        except ThemeError as error:
-            raise ThemeError(f"{path}: {error}") from None
+        return load_theme_file(Path(os.fspath(path)))
 
     def save(self, path: PathLike) -> None:
         """Write the theme as TOML (see :meth:`to_toml`).

@@ -39,6 +39,7 @@ from ._constants import (
 )
 from ._entry import (
     Item,
+    activated,
     entry_parts,
     items_of,
     load_object,
@@ -118,6 +119,7 @@ class LiveProject:
         self._theme = load_theme(self.config)
         if self.notebook:
             return {}
+        self._scope.enter_context(activated(self.config))
         self._scope.enter_context(working_directory(self.root))
         self._scope.enter_context(project_scope(self.root))
         with self._theme if self._theme is not None else nullcontext():

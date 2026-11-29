@@ -25,4 +25,4 @@ def logo(doc: svg.Document) -> None:
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.load().build(), sep="\n")
+    print(*svg.Project.current().build(), sep="\n")

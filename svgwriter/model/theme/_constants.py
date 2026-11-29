@@ -279,3 +279,6 @@ BUILTIN_THEMES: Final = {
         "success": "#50a14f", "warning": "#c18401", "error": "#e45649",
     }},
 }
+
+#: ``extends`` values ending in this name a theme file (relative to the extending file) instead of a registered theme.
+THEME_FILE_SUFFIX = ".toml"

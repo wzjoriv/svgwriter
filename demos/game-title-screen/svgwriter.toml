@@ -7,4 +7,11 @@ theme = "theme.toml"
 
 [outputs]
 formats = ["svg", "gif"]
-gif = { fps = 12 }
+gif = { fps = 12, expected_losses = ["hover", "links"] }   # a GIF plays; hovers and links stay in the SVG
+
+# The stills the generated notebook shows below its live panel: control values, one table per picture.
+[tool.demo-notebooks]
+stills = [
+    {first = "ice", second = "neon"},
+    {title = "Neon Ruins", first = "glass", second = "neon", buttons = "fire"},
+]

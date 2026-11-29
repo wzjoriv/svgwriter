@@ -7,4 +7,13 @@ theme = "theme.toml"
 
 [outputs]
 formats = ["pdf", "png", "svg"]
-png = { dpi = 300 }
+png = { dpi = 300, expected_losses = ["hover", "links"] }   # a print has no hover or clicks
+pdf = { expected_losses = ["hover"] }
+
+# The stills the generated notebook shows below its live panel: control values, one table per picture.
+[tool.demo-notebooks]
+stills = [
+    {theme = "night"},
+    {theme = "mint", title = "Dune Planting", date = "Sunday 5 April 2026"},
+    {hue = 120, time = "14:00 – 17:00"},
+]

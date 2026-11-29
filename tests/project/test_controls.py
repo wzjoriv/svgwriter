@@ -48,7 +48,7 @@ def test_form_html() -> None:
                           chips=["#ff0000", "#00ff00"], many=svg.widgets.MultiSelect(["a", "b"], value=["b"]),
                           band=svg.widgets.RangeSlider(0, 4), count=svg.widgets.Number(1, min=0, max=5),
                           tick=svg.widgets.Checkbox())
-    def every(size=1, on=True, tone="#ff0000", note="x", pick="a", seg="b", chips="#ff0000", many=(), band=None,
+    def every(size=1, on=True, tone="#ff0000", note="x", pick="a", seg="b", chips="#ff0000", many=("b",), band=None,
               count=1, tick=False):
         return svg.Document()
 

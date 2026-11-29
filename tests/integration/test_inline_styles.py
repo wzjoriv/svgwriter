@@ -51,11 +51,11 @@ def test_the_change_shows_in_the_rendered_pixels(box):
     assert tuple(pixels[5, 5, :3].round(2)) == (0.0, 0.0, 1.0)
 
 
-def test_values_set_before_a_role_still_win_and_later_ones_follow_the_role():
+def test_values_set_before_or_after_a_role_both_win():
     box = svg.rect(0, 0, 10, 10, stroke="red").as_role("box")
     box.stroke = "blue"
     box.fill = "green"
-    assert box.style["stroke"] == "blue" and box.attributes["fill"] == "green"
+    assert box.style["stroke"] == "blue" and box.style["fill"] == "green" and not box.has("fill")
     doc = svg.Document(10, 10)
     doc += box
-    assert box.computed("stroke") == "blue"
+    assert box.computed("stroke") == "blue" and box.computed("fill") == "green"

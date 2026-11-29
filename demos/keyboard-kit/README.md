@@ -18,13 +18,15 @@ What it shows:
   `+` and `Enter` span two rows), each keycap is a one-cell `Grid` whose background is the cap's sides and
   whose child is the top face, a `VStack` of legends, so every cap stretches to its cell and keeps its
   shading. The case stacks the badge strip above the key well.
-- `@svg.widgets.controls` with `Segmented`, `Swatches`, `Slider`, `Toggle`, `ColorPicker` and `Text`.
-- Theme files (`theme.toml`, `theme-dark.toml`, `theme-retro.toml`) for the case and keycap colours, a glow
+- `@svg.widgets.controls` with `ThemeChoice`, `Segmented`, `Dropdown`, `Swatches`, `Slider`, `Toggle`,
+  `ColorPicker` and `Text`; the function's keyword defaults are the starting values, so no control repeats one.
+- Theme files listed under `[themes]` in `svgwriter.toml` (`theme.toml`, `theme-dark.toml`, and
+  `theme-retro.toml`, which extends `theme.toml`) for the case and keycap colours, a glow
   filter for the backlight, and a project animation preset (`animations/press.py`) that presses the keys
   of the typed word one after another in the SVG.
 
 The badge name lives in one place, `BRAND` in `main.py`. Every parameter of `keyboard_kit` is a control,
-so `svgwriter preview` and `svg.explore` offer them all; the notebook also shows stills of other themes
+so `svgwriter preview` and `project.explore` offer them all; the notebook also shows stills of other themes
 and layouts.
 
 Open the notebook, [keyboard-kit.ipynb](keyboard-kit.ipynb), to see the demo step by step with its

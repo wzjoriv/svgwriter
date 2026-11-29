@@ -9,6 +9,7 @@ from typing import Final
 
 __all__ = [
     "ANIMATED_FORMATS",
+    "ASSET_FOLDER",
     "BACKGROUNDS",
     "BAKED_FORMATS",
     "BUILD_IDLE_SECONDS",
@@ -22,6 +23,7 @@ __all__ = [
     "DEFAULT_PORT",
     "DISCONNECTS",
     "DOT_PREFIX",
+    "EXPECTED_LOSSES",
     "FITS",
     "FONT_FOLDER",
     "FONT_SUFFIXES",
@@ -72,8 +74,8 @@ THEME_FILE: Final = "theme.toml"
 PYPROJECT: Final = "pyproject.toml"
 PYPROJECT_TABLE: Final = ("tool", "svgwriter")
 
-TOP_KEYS: Final = frozenset({"project", "outputs", "preview"})
-PROJECT_KEYS: Final = frozenset({"name", "entry", "size", "theme", "fonts"})
+TOP_KEYS: Final = frozenset({"project", "outputs", "preview", "themes", "tool"})   # [tool.*]: other tools' settings
+PROJECT_KEYS: Final = frozenset({"name", "entry", "size", "theme", "fonts", "assets"})
 OUTPUT_KEYS: Final = frozenset({"formats", "directory"})
 PREVIEW_KEYS: Final = frozenset({"pages", "background", "layout", "fit", "port", "open", "debounce_ms", "build_on_save",
                                  "formats_on_build"})
@@ -83,6 +85,8 @@ DEFAULT_NOTEBOOK_OBJECT: Final = "build"
 DEFAULT_FORMATS: Final = ("svg", "png")
 DEFAULT_OUTPUT: Final = "output"
 FONT_FOLDER: Final = "assets/fonts"
+ASSET_FOLDER: Final = "assets"
+EXPECTED_LOSSES: Final = "expected_losses"   # a format option naming losses that build without a warning
 FONT_SUFFIXES: Final = frozenset({".ttf", ".otf", ".ttc"})
 NOTEBOOK_SUFFIX: Final = ".ipynb"
 NOTEBOOK_TIMEOUT: Final = 600

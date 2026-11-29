@@ -9,3 +9,10 @@ theme = "theme.toml"
 formats = ["svg", "png", "pdf", "gif"]
 png = { scale = 2 }
 gif = { fps = 12 }
+
+# The stills the generated notebook shows below its live panel: control values, one table per picture.
+[tool.demo-notebooks]
+stills = [
+    {animal = "Owl", accent = "#7c3aed"},
+    {animal = "Turtle", accent = "#0284c7", radius = 4},
+]

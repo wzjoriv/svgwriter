@@ -178,20 +178,48 @@ def controls(**specs: Any) -> Callable[[F], F]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> @svg.widgets.controls(radius=(0, 40), filled=False)
+    >>> @svg.widgets.controls(radius=(0, 40), filled=svg.widgets.Toggle(label="fill the badge"))
     ... def badge(doc, radius=12, filled=True):
     ...     doc.circle(50, 50, radius, fill="tomato" if filled else "none", stroke="black")
     >>> {name: c.initial for name, c in svg.widgets.controls_of(badge).items()}
-    {'radius': 12, 'filled': False}
+    {'radius': 12, 'filled': True}
+
+    Notes
+    -----
+    The function's keyword defaults are the starting values: a control given without ``value`` starts at the
+    default of its parameter, so the value lives in one place. A control may still give ``value`` (needed
+    when the parameter has no default); if the parameter has a default as well, the two must agree, and a
+    mismatch raises ``ValueError`` naming both. Shorthands that are values themselves (``True``, ``"#ff0000"``,
+    ``"Title"``) count as a given ``value``.
     """
     built = {name: control(spec) for name, spec in specs.items()}
 
     def attach(function: F) -> F:
         accepts(function, list(built))
+        _agree(function, built)
         setattr(function, CONTROLS_ATTRIBUTE, {**getattr(function, CONTROLS_ATTRIBUTE, {}), **built})
         return function
 
     return attach
+
+
+def _agree(function: Callable[..., Any], built: Mapping[str, Control]) -> None:
+    """Raise ValueError when a control's own starting value differs from its parameter's default."""
+    parameters = _parameters(function)
+    for name, item in built.items():
+        given = getattr(item, "value", None)
+        default = parameters[name].default if name in parameters else inspect.Parameter.empty
+        if given in (None, ()) or default in (inspect.Parameter.empty, None):
+            continue
+        try:
+            agrees = item.check(default) == item.check(given)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"{getattr(function, '__name__', function)}: the default {name}={default!r} does not fit "
+                             f"its control: {error}") from None
+        if not agrees:
+            raise ValueError(f"{getattr(function, '__name__', function)}: control {name!r} starts at {given!r} but the "
+                             f"parameter defaults to {default!r}; drop value= from the control, the default is "
+                             "the starting value")
 
 
 def controls_of(function: Callable[..., Any], *, infer: bool = True, **specs: Any) -> dict[str, Control]:

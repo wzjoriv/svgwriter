@@ -1,6 +1,7 @@
-# The kit's retro look: beige caps and brown-grey modifiers in a yellowed case, like a 1980s terminal.
+# The kit's retro look: beige caps and brown-grey modifiers in a yellowed case, like a 1980s terminal. It
+# extends the light look in `theme.toml`, so only the colours change; the font and roles come from there.
 name = "keyboard-kit-retro"
-extends = "light"
+extends = "theme.toml"
 
 [palette]
 case = "#d9cfb8"           # the case body
@@ -15,20 +16,3 @@ mod_legend = "#f2ead8"
 badge = "#5b5346"          # the brand plate
 badge_ink = "#efe7d3"
 
-[fonts]
-family = "'Segoe UI', Helvetica, Arial, sans-serif"
-
-[roles.case]
-fill = "{palette.case}"
-
-[roles.case_edge]
-fill = "{palette.case_edge}"
-
-[roles.plate]
-fill = "{palette.plate}"
-
-[roles.badge]
-fill = "{palette.badge}"
-
-[roles.badge_ink]
-fill = "{palette.badge_ink}"

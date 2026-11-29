@@ -99,7 +99,7 @@ def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Li
     """
     line = with_role(Line(x1, y1, x2, y2, **kwargs), "line", kwargs, {"stroke": FALLBACK_INK})
     if "stroke-dasharray" not in line.style:
-        line.update(stroke_dasharray=DASH_PATTERN)
+        line.attributes["stroke-dasharray"] = DASH_PATTERN   # a fallback the role may restyle
     return line
 
 

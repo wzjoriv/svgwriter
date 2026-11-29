@@ -39,7 +39,7 @@ def test_notebooks_match_their_scripts(tool) -> None:
 def test_every_demo_has_a_notebook_with_stills_for_its_controls(name: str, tool) -> None:
     assert tool.notebook_path(name).is_file()
     assert tool.controlled(name)
-    assert tool.STILLS[name]
+    assert tool.stills(name)
 
 
 @pytest.mark.parametrize("name", sorted(CONTROLLED))
