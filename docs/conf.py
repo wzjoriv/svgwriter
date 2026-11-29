@@ -29,6 +29,7 @@ extensions = [
     "myst_parser",
     "sphinx_copybutton",
     "snippet_images",
+    "gallery_svgs",
 ]
 
 autodoc_default_options = {
@@ -66,6 +67,7 @@ html_title = f"svgwriter {release}"
 html_static_path = ["_static"]
 html_logo = "_static/logo/logo.svg"
 html_favicon = "_static/logo/favicon.ico"
+html_extra_path = ["_gallery"]
 html_css_files = ["custom.css"]
 templates_path = ["_templates"]
 html_context = {

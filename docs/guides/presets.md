@@ -27,7 +27,9 @@ doc.rect(80, 10, 60, 60, fill=svg.patterns.dots(gap=5, color="crimson", backgrou
 doc.rect(150, 10, 60, 60, fill=svg.patterns.noise(seed=7, density=0.4))
 ```
 
-![Every built-in pattern](../_static/examples/pattern_catalogue.png)
+```{svg-figure} pattern_catalogue
+:alt: Every built-in pattern
+```
 
 Patterns are in user units, so stripes keep their spacing on any shape. Without `color=` the shapes take
 the theme role `pattern` (the palette's primary color) and follow the document theme; `role=` picks
@@ -45,7 +47,9 @@ for n, gradient in enumerate([sky, brand, heat]):
     bars.rect(10, 10 + 26 * n, 160, 22, rx=4, fill=gradient)
 ```
 
-![Every built-in gradient](../_static/examples/gradient_catalogue.png)
+```{svg-figure} gradient_catalogue
+:alt: Every built-in gradient
+```
 
 A blend between distant colors in sRGB, the space SVG interpolates in, turns grey in the middle. The
 gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
@@ -67,7 +71,9 @@ with doc.group(fill="teal") as blobs:
 blobs.filter = svg.filters.goo()                 # the circles melt together
 ```
 
-![Every built-in filter](../_static/examples/filter_catalogue.png)
+```{svg-figure} filter_catalogue
+:alt: Every built-in filter
+```
 
 The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
 less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
@@ -80,7 +86,9 @@ you pass a color, so they restyle with the document theme. `bevel`, `relief`, `p
 noise into the shape. The CSS color functions (`grayscale`, `sepia`, `hue_rotate`, ...), photo looks,
 distortions and the gallery of every filter on one sample are in the [Filters guide](filters.md#ready-made-filters).
 
-![Gooey blobs](../_static/examples/goo.gif)
+```{svg-figure} goo
+:alt: Gooey blobs
+```
 
 ## Markers
 
@@ -90,7 +98,9 @@ doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
          marker_start=svg.markers.dot(), marker_mid=svg.markers.diamond(), marker_end=svg.markers.arrow())
 ```
 
-![Every built-in marker](../_static/examples/marker_catalogue.png)
+```{svg-figure} marker_catalogue
+:alt: Every built-in marker
+```
 
 Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
 (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`.
@@ -106,7 +116,9 @@ svg.effects.fire(line[22:28])               # the same, by function
 doc.save("sparks.gif")
 ```
 
-![Smoke, metal, wind, fire and snow on one sentence](../_static/examples/effects.gif)
+```{svg-figure} effects
+:alt: Smoke, metal, wind, fire and snow on one sentence
+```
 
 `fire`, `ice`, `smoke`, `metal`, `wind`, `snow` and `neon` each set a gradient or color, a
 filter and a small SMIL animation (`animate=False` leaves it still), on any element: a shape, group, image
@@ -138,7 +150,9 @@ for column, look in enumerate(["glass", "embossed", "sticker", "retro_print", "s
     looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
 ```
 
-![Glass, embossed metal, sticker, retro print and spotlight](../_static/examples/effect_looks.gif)
+```{svg-figure} effect_looks
+:alt: Glass, embossed metal, sticker, retro print and spotlight
+```
 
 | Effect | Combines |
 | --- | --- |
