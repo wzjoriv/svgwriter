@@ -10,7 +10,9 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from ....types import Operator
+    from numpy.typing import ArrayLike
+
+    from ....types import AlphaLike, Operator
     from ._pixels import Pixels
 
 __all__ = ["PixelCompositing"]
@@ -20,6 +22,13 @@ class PixelCompositing:
     """Porter-Duff and blend operators between pixel grids, elements and documents."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        @classmethod
+        def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None) -> Pixels: ...
+        @property
+        def shape(self) -> tuple[int, int]: ...
+        def rgba(self) -> np.ndarray: ...
 
     def composite(self, backdrop: Pixels | np.ndarray, operator: Operator = "over", *, k: Sequence[float] = ()) -> Pixels:
         """Composite these pixels onto *backdrop*, pixel for pixel.

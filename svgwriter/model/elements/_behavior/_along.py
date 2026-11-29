@@ -4,7 +4,7 @@ Positions along an outline by fraction of its length, sub-paths, and corner roun
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 from ...._internal._page import to_page
 from ...transform.matrix import Point
@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from ...units.lengths import Length
     from .._accessors import PathEffects
     from ..shapes import Path
+    from ._geometry import PathOperand
 
 __all__ = ["AlongPath"]
 
@@ -170,8 +171,8 @@ class AlongPath:
         if by not in ("fraction", "length"):
             raise ValueError(f"by must be 'fraction' or 'length', got {by!r}")
         total = self.length  # type: ignore[attr-defined]
-        low = to_page(start, self) * (total if by == "fraction" else 1.0)
-        high = total if end is None else to_page(end, self) * (total if by == "fraction" else 1.0)
+        low = to_page(start, cast("PathOperand", self)) * (total if by == "fraction" else 1.0)
+        high = total if end is None else to_page(end, cast("PathOperand", self)) * (total if by == "fraction" else 1.0)
         return self._result(segment(self, low, high))  # type: ignore[arg-type, attr-defined, no-any-return]
 
     def corners(self) -> list[Corner]:

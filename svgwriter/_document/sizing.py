@@ -13,7 +13,9 @@ from ..model.elements.core import Element
 from ..model.pathdata.data import BBox
 
 if TYPE_CHECKING:
-    pass
+    from collections.abc import Iterator
+
+    from ..model.elements.structure import Svg
 
 
 E = TypeVar("E", bound=Element)
@@ -21,6 +23,11 @@ E = TypeVar("E", bound=Element)
 
 class Sizing:
     """Canvas sizing; mixed into :class:`~svgwriter.Document`."""
+
+    root: Svg
+
+    if TYPE_CHECKING:
+        def __iter__(self) -> Iterator[Element]: ...
 
     @property
     def auto_size(self) -> bool:
