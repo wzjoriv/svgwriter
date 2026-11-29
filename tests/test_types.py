@@ -33,7 +33,7 @@ ANY_ALLOWED = {
       for name in ("from_", "to", "by")),
     "Set.__init__(to)",
     # objects of other libraries, or of any kind, handed to converters and registries
-    "Converter.read(item)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
+    "Converter.read(item)", "Converter.draw_on(target)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
     "Document.from_object(item)", "FontPresets.register(item)", "InterpolatorPresets.register(item)",
     "PathEffectPresets.register(item)", "converter(item)", "interpolator(item)", "path_effect(item)",
     "draw(graph)", "from_skia(path)", "Face.__init__(typeface)", "Face.of(typeface)",
