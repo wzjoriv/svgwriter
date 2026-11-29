@@ -17,7 +17,8 @@ from typing import Any
 from ._constants import ANIMATION_TAGS, HOVER_STYLE
 from ._errors import ExportLossWarning
 
-__all__ = ["count_animations", "count_hovers", "count_links", "lost", "reported", "reporting", "unexpressed_events"]
+__all__ = ["count_animations", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
+           "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -43,6 +44,29 @@ class _Losses:
 
 
 _ACTIVE: ContextVar[_Losses | None] = ContextVar("svgwriter_export_losses", default=None)
+_EXPECTED: ContextVar[tuple[tuple[str, ...], ...]] = ContextVar("svgwriter_expected_losses", default=())
+
+
+@contextmanager
+def expecting(names: Iterable[str]) -> Generator[None, None, None]:
+    """Leave out of the warnings, while the block runs, the losses whose description starts with one of *names*.
+
+    Matching is by whole words, ignoring case: ``"animations"`` covers "animations dropped (...)" and
+    "animations started by an event ...", ``"hover"`` the hover interactions, ``"links"`` the links.
+    """
+    token = _EXPECTED.set((*_EXPECTED.get(), *(tuple(name.lower().split()) for name in names)))
+    try:
+        yield
+    finally:
+        _EXPECTED.reset(token)
+
+
+def _is_expected(*phrases: str) -> bool:
+    expected = _EXPECTED.get()
+    if not expected:
+        return False
+    words = [tuple(phrase.lower().split()) for phrase in phrases]
+    return any(phrase[:len(name)] == name for name in expected for phrase in words)
 
 
 def lost(singular: str, plural: str | None = None, count: int = 1, details: Iterable[str] = ()) -> None:
@@ -50,7 +74,7 @@ def lost(singular: str, plural: str | None = None, count: int = 1, details: Iter
 
     Inside :func:`reporting` it joins the export's single warning; elsewhere it warns on its own.
     """
-    if count <= 0:
+    if count <= 0 or _is_expected(singular, plural or singular):
         return
     losses = _ACTIVE.get()
     if losses is None:

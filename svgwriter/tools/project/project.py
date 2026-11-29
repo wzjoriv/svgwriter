@@ -4,23 +4,32 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+import functools
+import sys
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import nullcontext
+from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ...document import Document
+from ...errors import ProjectError
+from ...model.theme import Theme
 from ...motion.video import Scene
-from ..widgets import Control, controls_of
-from ._build import write_outputs
+from ..widgets import Control, Interactive, controls_of, explore
+from ._build import control_arguments, draw_page, write_outputs
 from ._config import ProjectConfig, check_formats, read_config
 from ._constants import NOTEBOOK_SUFFIX
 from ._entry import (
+    activated,
+    active_config,
     entry_parts,
     items_of,
     load_object,
     load_theme,
     project_scope,
     register_fonts,
+    resolve_theme,
     working_directory,
 )
 from ._gallery import Preview
@@ -31,6 +40,8 @@ if TYPE_CHECKING:
     from ...types import PathLike
 
 __all__ = ["Project"]
+
+_ACTIVE_PROJECTS: dict[int, Project] = {}
 
 
 class Project:
@@ -69,6 +80,187 @@ class Project:
 
     def __init__(self, config: ProjectConfig) -> None:
         self.config = config
+
+    @classmethod
+    def current(cls) -> Project:
+        """The project being built or previewed; outside a build, the one around the running script or the current folder.
+
+        Code in a project's modules can call it at import time, so ``components/`` reads its data files the
+        same way under ``svgwriter build``, ``svgwriter preview``, a notebook in the project folder and
+        ``python path/to/project/main.py`` run from anywhere.
+
+        Returns
+        -------
+        Project
+            The active project: the one :meth:`build`, :meth:`controls`, :meth:`preview` or ``svgwriter preview``
+            is running, else the nearest manifest above the ``__main__`` script, else above the current folder.
+
+        Raises
+        ------
+        ProjectError
+            If no project is active and no manifest is found.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile, os
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     project = svg.Project.new(f"{folder}/card")
+        ...     before = os.getcwd()
+        ...     os.chdir(project.root)
+        ...     try:
+        ...         print(svg.Project.current().name)
+        ...     finally:
+        ...         os.chdir(before)
+        card
+        """
+        config = active_config()
+        if config is not None:
+            cached = _ACTIVE_PROJECTS.get(id(config))
+            if cached is None or cached.config is not config:
+                _ACTIVE_PROJECTS.clear()
+                cached = _ACTIVE_PROJECTS[id(config)] = cls(config)
+            return cached
+        script = getattr(sys.modules.get("__main__"), "__file__", None)
+        if script:
+            try:
+                return cls.load(Path(script).resolve().parent)
+            except ProjectError:
+                pass
+        return cls.load()
+
+    def asset(self, *parts: str) -> Path:
+        """The path of a file in the project's assets folder (``assets/`` unless ``project.assets`` says otherwise).
+
+        The path is absolute, so it works whatever the current folder is.
+
+        Parameters
+        ----------
+        *parts : str
+            The file's path inside the assets folder, whole (``"data/60.csv"``) or in parts (``"data", "60.csv"``).
+
+        Returns
+        -------
+        pathlib.Path
+            The absolute path.
+
+        Raises
+        ------
+        ProjectError
+            If there is no such file or folder (the message lists what its folder holds).
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     project = svg.Project.new(f"{folder}/card")
+        ...     (project.root / "assets" / "data").mkdir(parents=True, exist_ok=True)
+        ...     _ = (project.root / "assets" / "data" / "rows.csv").write_text("a,b")
+        ...     print(project.asset("data/rows.csv").relative_to(project.root.resolve()).as_posix())
+        assets/data/rows.csv
+        """
+        folder = (self.root / self.config.assets).resolve()
+        path = folder.joinpath(*parts)
+        if not path.exists():
+            parent = path.parent
+            held = sorted(p.name for p in parent.iterdir()) if parent.is_dir() else []
+            listing = f"; it holds {', '.join(held)}" if held else ""
+            raise ProjectError(f"{self.name}: no asset {'/'.join(parts)!r} in {parent}{listing}")
+        return path
+
+    @cached_property
+    def themes(self) -> dict[str, Theme]:
+        """The themes of the manifest's ``[themes]`` table, loaded, by name.
+
+        ``[themes]`` with ``light = "theme.toml"`` and ``dark = "theme-dark.toml"`` names a light and a dark
+        look; :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control. Without a ``[themes]``
+        table it holds the project theme alone, under ``"project"``.
+
+        Returns
+        -------
+        dict of str to Theme
+            Name to theme, in manifest order.
+
+        Raises
+        ------
+        ProjectError
+            If a theme file is missing or invalid, or a name is not a registered theme.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     project = svg.Project.new(f"{folder}/card")
+        ...     print(list(project.themes))
+        ['project']
+        """
+        if not self.config.themes:
+            return {"project": self.theme}
+        return {name: resolve_theme(self.config, value, f"themes.{name}") for name, value in self.config.themes.items()}
+
+    @cached_property
+    def theme(self) -> Theme:
+        """The project theme (``project.theme`` in the manifest), loaded from the project folder and cached.
+
+        With a ``[themes]`` table it is the entry named by :attr:`theme_name` (the default variant);
+        ``project.themes["dark"]`` gives the others. Without any theme it is the theme active when first read.
+
+        Returns
+        -------
+        Theme
+            The theme the build applies to every page and scene.
+
+        Raises
+        ------
+        ProjectError
+            If the theme file is missing or invalid, or the name is not a registered theme.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     print(svg.Project.new(f"{folder}/talk", preset="slides").theme.name)
+        talk
+        """
+        if self.config.themes and self.config.theme in self.config.themes.values():
+            return self.themes[self.theme_name]
+        theme = load_theme(self.config)
+        return theme if theme is not None else Theme.current()
+
+    @property
+    def theme_name(self) -> str:
+        """The name in :attr:`themes` of the project theme (``project.theme``), else the first name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     print(svg.Project.new(f"{folder}/card").theme_name)
+        project
+        """
+        for name, value in self.config.themes.items():
+            if value == self.config.theme:
+                return name
+        return next(iter(self.config.themes), "project")
+
+    def __enter__(self) -> Project:
+        """Make this the project :meth:`current` returns inside a ``with`` block, as a build does.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     with svg.Project.new(f"{folder}/card") as project:
+        ...         print(svg.Project.current() is project)
+        True
+        """
+        scope = activated(self.config)
+        scope.__enter__()
+        self._scopes = [*getattr(self, "_scopes", []), scope]
+        _ACTIVE_PROJECTS[id(self.config)] = self
+        return self
+
+    def __exit__(self, *details: object) -> None:
+        self._scopes.pop().__exit__(None, None, None)
 
     def __repr__(self) -> str:
         return f"<Project {self.name!r} at {self.root}>"
@@ -208,9 +400,9 @@ class Project:
             value = kernel_object(attribute)
             if value is None:
                 return run_notebook(self.config, self.root / target, chosen)
-            with working_directory(self.root):
+            with activated(self.config), working_directory(self.root):
                 return write_outputs(self.config, items_of(self.config, value), theme, chosen, values)
-        with project_scope(self.root), working_directory(self.root):
+        with activated(self.config), project_scope(self.root), working_directory(self.root):
             with theme if theme is not None else nullcontext():
                 entry = load_object(self.config)
             return write_outputs(self.config, items_of(self.config, entry), theme, chosen, values)
@@ -241,11 +433,95 @@ class Project:
         if entry_parts(self.config)[0].endswith(NOTEBOOK_SUFFIX):
             return {}
         found: dict[str, Control] = {}
-        with project_scope(self.root), working_directory(self.root):
+        with activated(self.config), project_scope(self.root), working_directory(self.root):
             for item in items_of(self.config, load_object(self.config)):
                 if not isinstance(item, (Scene, type)):
                     found.update(controls_of(item, infer=False))
         return found
+
+    def draw(self, function: Callable[..., Any], **values: Any) -> Document:
+        """Draw page *function* as a build would: on a page of the project's size, in its theme, at *values*.
+
+        Values go through the function's controls as they do in ``svgwriter preview``: a
+        :class:`~svgwriter.tools.widgets.ThemeChoice` takes a theme name, and controls left out start where
+        they would in a build. In a notebook the returned document shows itself.
+
+        Parameters
+        ----------
+        function : callable
+            A page function taking a document, usually the project's entry or one of its pages.
+        **values : object
+            Values for the function's controls, by parameter name.
+
+        Returns
+        -------
+        Document
+            The drawn page.
+
+        Raises
+        ------
+        ValueError
+            If a value does not fit its control (not an option, out of range).
+
+        See Also
+        --------
+        explore : The same drawing beside a live panel of its controls.
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> @svg.widgets.controls(radius=(1, 20))
+        ... def dot(doc, radius=5):
+        ...     doc.circle(10, 10, radius).as_role("shape")
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     page = svg.Project.new(f"{folder}/card").draw(dot, radius=8)
+        >>> page.root.find("circle").r
+        8.0
+        """
+        with self, self.theme:
+            return draw_page(self.config, function, control_arguments(function, values))
+
+    def explore(self, function: Callable[..., Any], **controls: Any) -> Interactive:
+        """Show page *function* beside a panel of its controls (:func:`~svgwriter.explore`), drawn as :meth:`draw` does.
+
+        Parameters
+        ----------
+        function : callable
+            A page function taking a document.
+        **controls : object
+            Further controls or shorthands, as :func:`~svgwriter.explore` takes them; ``backend=`` and
+            ``delay=`` pass through too.
+
+        Returns
+        -------
+        Interactive
+            The live view: ``.values``, ``.document``, ``.save(path)`` and ``.code()``.
+
+        Raises
+        ------
+        ImportError
+            Without a backend when ipywidgets is not installed (``pip install pysvgwriter[widget]``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg, tempfile
+        >>> @svg.widgets.controls(radius=(1, 20))
+        ... def dot(doc, radius=5):
+        ...     doc.circle(10, 10, radius)
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     view = svg.Project.new(f"{folder}/card").explore(dot, backend=svg.widgets.Recorder())
+        ...     print(view.update(radius=12).document.root.find("circle").r)
+        12.0
+        """
+
+        @functools.wraps(function)
+        def page(doc: Document | None, **arguments: Any) -> Document:
+            with self, self.theme:
+                return draw_page(self.config, function, arguments)
+
+        with self:   # controls such as ThemeChoice resolve against this project
+            declared = {**controls_of(function, infer=False), **controls}
+            return explore(page, **declared)
 
     def preview(self, formats: Sequence[str] | None = None) -> Preview:
         """Build the outputs and show them: in a notebook each file appears inline, and animations play.

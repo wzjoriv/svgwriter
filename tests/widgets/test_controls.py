@@ -137,13 +137,13 @@ class TestValidation:
 
 class TestDeclaration:
     def test_decorator_and_defaults(self) -> None:
-        @controls(hue=(0, 360), glow=False)
+        @controls(hue=(0, 360), glow=Toggle())
         def card(doc, hue=200, glow=True, other=1):
             return doc
 
         found = controls_of(card)
         assert list(found) == ["hue", "glow"]
-        assert found["hue"].initial == 200 and found["glow"].initial is False
+        assert found["hue"].initial == 200 and found["glow"].initial is True
         assert found["hue"].label == "hue"
         assert list(controls_of(card, other=(0, 5))) == ["hue", "glow", "other"]
 
@@ -187,3 +187,45 @@ class TestOptionEdgeCases:
         assert len(Swatches([f"#{n:06x}" for n in range(200)]).chips) == 200
         assert not Segmented([str(n) for n in range(20)]).compact
         assert MultiSelect([str(n) for n in range(300)]).check(["299", "0"]) == ("0", "299")
+
+
+class TestDefaultsAreTheSource:
+    def test_controls_without_value_take_the_function_default(self) -> None:
+        @controls(on=Toggle(), note=Text(), tone=ColorPicker(), size=(0, 10))
+        def card(doc, on=True, note="hi", tone="#ff0000", size=4):
+            return doc
+
+        found = controls_of(card)
+        assert [found[name].initial for name in ("on", "note", "tone", "size")] == [True, "hi", "#ff0000", 4]
+
+    def test_agreeing_value_is_allowed_and_conflict_raises(self) -> None:
+        @controls(size=svg.widgets.Slider(0, 10, value=4))
+        def same(doc, size=4.0):
+            return doc
+
+        assert controls_of(same)["size"].initial == 4
+        with pytest.raises(ValueError, match=r"control 'size' starts at 3.0 but the parameter defaults to 4"):
+            @controls(size=svg.widgets.Slider(0, 10, value=3))
+            def other(doc, size=4):
+                return doc
+        with pytest.raises(ValueError, match="does not fit its control"):
+            @controls(pick=svg.widgets.Dropdown(["a", "b"], value="a"))
+            def bad(doc, pick="z"):
+                return doc
+
+    def test_unset_controls_keep_natural_defaults(self) -> None:
+        assert (Toggle().initial, Text().initial, ColorPicker().initial) == (False, "", "#000000")
+
+    def test_color_picker_passes_a_color(self) -> None:
+        picker = ColorPicker("tomato")
+        assert picker.initial == "#ff6347"
+        assert isinstance(picker.argument(picker.initial), svg.Color)
+        assert picker.code(picker.initial) == "'#ff6347'"
+
+
+def test_swatches_match_by_colour_and_pass_options_as_given() -> None:
+    chips = Swatches({"coral": svg.Color.parse("#f0603c"), "teal": "#0f9b8e"})
+    assert chips.index("#F0603C") == 0 and chips.check("#0f9b8e") == "#0f9b8e"
+    assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)
+    with pytest.raises(ValueError, match="is not one of"):
+        chips.index("#000000")

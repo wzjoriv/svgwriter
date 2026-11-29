@@ -21,8 +21,8 @@ from ...motion.video import Scene
 from ._config import ProjectConfig
 from ._constants import DEFAULT_NOTEBOOK_OBJECT, FONT_SUFFIXES, NOTEBOOK_SUFFIX
 
-__all__ = ["Item", "NamedPage", "entry_parts", "items_of", "load_object", "load_theme", "project_scope",
-           "register_fonts", "working_directory"]
+__all__ = ["Item", "NamedPage", "active_config", "activated", "entry_parts", "items_of", "load_object", "load_theme",
+           "project_scope", "register_fonts", "resolve_theme", "working_directory"]
 
 Item = type[Scene] | Scene | Callable[..., Any]
 
@@ -43,6 +43,22 @@ class NamedPage:
 
 
 _FONTS: set[tuple[tuple[Path, float], ...]] = set()
+_ACTIVE: list[ProjectConfig] = []
+
+
+@contextmanager
+def activated(config: ProjectConfig) -> Generator[None, None, None]:
+    """Make *config* the project :meth:`Project.current <svgwriter.Project.current>` returns while the block runs."""
+    _ACTIVE.append(config)
+    try:
+        yield
+    finally:
+        del _ACTIVE[max(i for i, item in enumerate(_ACTIVE) if item is config)]   # by identity: equal configs differ
+
+
+def active_config() -> ProjectConfig | None:
+    """The project being built or previewed, if any."""
+    return _ACTIVE[-1] if _ACTIVE else None
 
 
 def _local_names(root: Path) -> set[str]:
@@ -134,22 +150,25 @@ def items_of(config: ProjectConfig, value: object) -> list[Item]:
     return items
 
 
-def load_theme(config: ProjectConfig) -> Theme | None:
-    """The project's theme: a TOML file in the project, or a registered theme name."""
-    if config.theme is None:
-        return None
-    path = config.root / config.theme
+def resolve_theme(config: ProjectConfig, value: str, where: str) -> Theme:
+    """The theme *value* names: a TOML file in the project, or a registered theme name; *where* names the key."""
+    path = config.root / value
     if path.suffix == ".toml" or path.is_file():
         if not path.is_file():
-            raise ProjectError(f"{config.source}: project.theme: no file {config.theme!r} in {config.root}")
+            raise ProjectError(f"{config.source}: {where}: no file {value!r} in {config.root}")
         try:
             return Theme.load(path)
         except ValueError as error:
             raise ProjectError(f"{path}: {error}") from None
     try:
-        return themes.get(config.theme)
+        return themes.get(value)
     except KeyError as error:
-        raise ProjectError(f"{config.source}: project.theme: {error.args[0]}") from None
+        raise ProjectError(f"{config.source}: {where}: {error.args[0]}") from None
+
+
+def load_theme(config: ProjectConfig) -> Theme | None:
+    """The project's theme: a TOML file in the project, or a registered theme name."""
+    return None if config.theme is None else resolve_theme(config, config.theme, "project.theme")
 
 
 def register_fonts(config: ProjectConfig) -> list[str]:

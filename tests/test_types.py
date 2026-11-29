@@ -42,7 +42,7 @@ ANY_ALLOWED = {
     "control(spec)", "Recorder.set(raw)",
 }
 WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "Number", "RangeSlider", "Segmented", "Slider",
-           "Swatches", "Text", "Toggle")
+           "Swatches", "Text", "ThemeChoice", "Toggle")
 
 
 def _any_parameters() -> set[str]:

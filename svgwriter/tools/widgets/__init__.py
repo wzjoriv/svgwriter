@@ -20,7 +20,17 @@ Example
 
 from __future__ import annotations
 
-from ._choices import Checkbox, ColorPicker, Dropdown, MultiSelect, Segmented, Swatches, Text, Toggle
+from ._choices import (
+    Checkbox,
+    ColorPicker,
+    Dropdown,
+    MultiSelect,
+    Segmented,
+    Swatches,
+    Text,
+    ThemeChoice,
+    Toggle,
+)
 from ._control import Control
 from ._infer import control, controls, controls_of
 from ._interact import Backend, Interactive, explore
@@ -45,6 +55,7 @@ __all__ = [
     "Sweep",
     "Swatches",
     "Text",
+    "ThemeChoice",
     "Toggle",
     "control",
     "controls",
