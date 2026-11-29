@@ -110,11 +110,12 @@ numpy broadcasting edits the whole path at once:
 ```python
 import numpy as np
 
-wave = svg.path().move_to(0, 0)
+wave = svg.path(fill="none", stroke="black").move_to(0, 0)
 for x in range(10, 101, 10):
     wave.line_to(x, 0)
 wave.nodes = wave.nodes + np.column_stack([np.zeros(11), 5 * np.sin(np.arange(11))])
-poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), np.random.rand(50) * 10]))
+rng = np.random.default_rng(0)
+poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), rng.random(50) * 10]), fill="none", stroke="black")
 print(poly.points.shape)        # (50, 2), read-only
 ```
 
