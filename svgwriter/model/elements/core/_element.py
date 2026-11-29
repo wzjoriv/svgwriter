@@ -210,14 +210,15 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
         return Interactions(self)
 
-    def wireframe(self, *, color: str = "#0ea5e9", width: float | None = None, bounds: bool = False) -> Any:
+    def wireframe(self, *, stroke: str = "#0ea5e9", stroke_width: float | None = None,
+                  bounds: bool = False) -> Any:
         """A copy drawn as thin outlines, to see the geometry under the paint (for debugging).
 
         Parameters
         ----------
-        color : str, optional
+        stroke : str, optional
             Outline colour. Defaults to sky blue.
-        width : float, optional
+        stroke_width : float, optional
             Outline width in user units. Defaults to None: a hairline scaled to the drawing.
         bounds : bool, optional
             Also draw each shape's bounding box, dashed. Defaults to False.
@@ -239,7 +240,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         """
         from ....ops.wireframe import wireframe
 
-        return wireframe(self, color=color, width=width, bounds=bounds)
+        return wireframe(self, stroke=stroke, stroke_width=stroke_width, bounds=bounds)
 
     @property
     def home(self) -> Element:

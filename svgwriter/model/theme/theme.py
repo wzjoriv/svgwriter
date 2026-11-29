@@ -429,7 +429,7 @@ class Theme(ThemeFiles, Drawable):
             return "." + Theme.class_name(role)
         return f".{Theme.class_name(state[0])}:{state[1]}"
 
-    def css(self, roles: Iterable[str] | None = None) -> StyleSheet:
+    def to_css(self, roles: Iterable[str] | None = None) -> StyleSheet:
         """A style sheet with one ``.role-<name>`` rule per role.
 
         Parameters
@@ -450,7 +450,7 @@ class Theme(ThemeFiles, Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("mono").css(["dot"]).css()
+        >>> svg.themes.get("mono").to_css(["dot"]).to_css()
         '.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }'
         """
         wanted = set(self._styles) if roles is None else set(roles)
