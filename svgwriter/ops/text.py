@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
 from .._internal._typography._fonts import font_for, resolve_font
+from .._internal._typography._variations import Axes, font_axes
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Matrix
 from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
@@ -17,7 +18,7 @@ from ._skia import from_skia
 from ._text import GlyphBox, layout_glyphs
 
 if TYPE_CHECKING:
-    from ..types import Anchor, FontWeight
+    from ..types import Anchor, FontVariations, FontWeight, OpticalSizing
 
 __all__ = [
     "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
@@ -26,7 +27,7 @@ __all__ = [
 
 @lru_cache(maxsize=GLYPH_CACHE)
 def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "normal",
-                italic: bool = False, language: str | None = None) -> tuple[PathData, float]:
+                italic: bool = False, language: str | None = None, axes: Axes = ()) -> tuple[PathData, float]:
     """Outline (origin on the baseline) and advance width of one character; cached.
 
     Parameters
@@ -41,6 +42,10 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
         Font weight. Defaults to "normal".
     italic : bool, optional
         Use the italic style. Defaults to False.
+    language : str, optional
+        BCP 47 language hint for font fallback. Defaults to None.
+    axes : tuple of (str, float), optional
+        Variation axis values by tag, sorted; axes the font lacks are ignored. Defaults to none.
 
     Returns
     -------
@@ -58,7 +63,7 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
     >>> advance > 0
     True
     """
-    font = font_for(char, font_family, size, weight, italic, language)
+    font = font_for(char, font_family, size, weight, italic, language, axes)
     glyphs = font.textToGlyphs(char)
     if not len(glyphs):
         return PathData(), 0.0
@@ -76,6 +81,8 @@ def text_width(
     *,
     weight: FontWeight = "normal",
     italic: bool = False,
+    font_variation_settings: FontVariations | None = None,
+    font_optical_sizing: OpticalSizing = "auto",
 ) -> float:
     """Advance width of *text* set in the given font.
 
@@ -91,6 +98,10 @@ def text_width(
         Font weight. Defaults to "normal".
     italic : bool, optional
         Use the italic style. Defaults to False.
+    font_variation_settings : mapping of str to float or str, optional
+        Variable font axis values, as the CSS property: ``{"wght": 650, "GRAD": 50}``. Defaults to None.
+    font_optical_sizing : {"auto", "none"}, optional
+        ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
 
     Returns
     -------
@@ -108,17 +119,21 @@ def text_width(
     True
     """
     if text.isascii():
-        return float(resolve_font(font_family, size, weight, italic).measureText(text))
-    boxes = _laid_out(text, font_family, size, weight, italic)
+        axes = font_axes(font_variation_settings, font_optical_sizing, size)
+        return float(resolve_font(font_family, size, weight, italic, axes).measureText(text))
+    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
-def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool) -> list[Any]:
+def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool,
+              variations: FontVariations | None = None, optical_sizing: OpticalSizing = "auto") -> list[Any]:
     """Glyph boxes from the full text engine (per-character font fallback and shaping included)."""
     from ..model.elements.text import Text
 
     element = Text(text, x=0, y=0, font_family=font_family, font_size=size, xml_space="preserve",
-                   font_weight=None if weight == "normal" else weight, font_style="italic" if italic else None)
+                   font_weight=None if weight == "normal" else weight, font_style="italic" if italic else None,
+                   font_variation_settings=variations or None,
+                   font_optical_sizing=None if optical_sizing == "auto" else optical_sizing)
     return element.layout()
 
 
@@ -132,6 +147,8 @@ def text_outline(
     anchor: Anchor = "start",
     weight: FontWeight = "normal",
     italic: bool = False,
+    font_variation_settings: FontVariations | None = None,
+    font_optical_sizing: OpticalSizing = "auto",
 ) -> PathData:
     """Glyph outlines of *text* as path data, baseline at ``(x, y)``.
 
@@ -154,6 +171,10 @@ def text_outline(
         Font weight. Defaults to "normal".
     italic : bool, optional
         Use the italic style. Defaults to False.
+    font_variation_settings : mapping of str to float or str, optional
+        Variable font axis values, as the CSS property. Defaults to None.
+    font_optical_sizing : {"auto", "none"}, optional
+        ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
 
     Returns
     -------
@@ -173,7 +194,7 @@ def text_outline(
     >>> svg.Path(text_outline("Hi", size=24), fill="navy").tag
     'path'
     """
-    boxes = _laid_out(text, font_family, size, weight, italic)
+    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing)
     if not boxes:
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x

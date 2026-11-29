@@ -11,6 +11,7 @@ from ._constants import LENGTH_ATTRIBUTES, PLAIN_ATTRIBUTES, PREFIXES
 
 __all__ = [
     "CAMEL_CASE_ATTRIBUTES",
+    "CSS_PROPERTIES",
     "KNOWN_ATTRIBUTES",
     "EVENT_ATTRIBUTES",
     "LENGTH_ATTRIBUTES",
@@ -72,9 +73,12 @@ EVENT_ATTRIBUTES: Final = frozenset(
 )
 """Scripting hooks; svgwriter writes static graphics and rejects them."""
 
+CSS_PROPERTIES: Final = frozenset({"font-variation-settings", "font-optical-sizing"})
+"""CSS properties beyond SVG 1.1 that svgwriter honours; elements keep them in the inline ``style``."""
+
 UNSUPPORTED_ATTRIBUTES: Final = EVENT_ATTRIBUTES | {"cursor", "contentScriptType"}
-KNOWN_ATTRIBUTES: Final = CAMEL_CASE_ATTRIBUTES | PRESENTATION_ATTRIBUTES | PLAIN_ATTRIBUTES
-"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded)."""
+KNOWN_ATTRIBUTES: Final = CAMEL_CASE_ATTRIBUTES | PRESENTATION_ATTRIBUTES | PLAIN_ATTRIBUTES | CSS_PROPERTIES
+"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES`."""
 
 _CAMEL_LOOKUP: Final = {
     name.lower(): name for name in CAMEL_CASE_ATTRIBUTES

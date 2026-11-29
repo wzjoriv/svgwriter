@@ -185,7 +185,8 @@ OPACITY_PROPERTIES: Final = {"fill": "fill-opacity", "stroke": "stroke-opacity",
 PAINT_PROPERTIES: Final = frozenset({"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"})
 EXTRA_ROLE_PROPERTIES: Final = frozenset({"paint-order", "vector-effect", "mix-blend-mode", "isolation",
                                           "white-space", "font-kerning", "font-variant-ligatures",
-                                          "font-variant-numeric", "font-feature-settings", "text-transform",
+                                          "font-variant-numeric", "font-feature-settings", "font-variation-settings",
+                                          "font-optical-sizing", "text-transform",
                                           "cursor"})
 MOTION_PROPERTIES: Final = frozenset({"transition", "animation"}) | {
     f"{base}-{part}" for base in ("transition", "animation")

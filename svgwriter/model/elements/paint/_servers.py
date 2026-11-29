@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
     from ...._internal._typing import FillRule, LineCap, LineJoin
     from ....ops.typeface import Typeface
-    from ....types import ColorLike, PaintLike
+    from ....types import ColorLike, FontVariations, OpticalSizing, PaintLike
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
     from ..text import TextDecoration
@@ -108,6 +108,8 @@ class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category
         font_stretch: str | None = None,
         font_style: str | None = None,
         font_variant: str | None = None,
+        font_variation_settings: FontVariations | None = None,
+        font_optical_sizing: OpticalSizing | None = None,
         glyph_orientation_horizontal: float | str | None = None,
         glyph_orientation_vertical: float | str | None = None,
         image_rendering: str | None = None,
@@ -141,7 +143,7 @@ class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category
         ----------
         offset, stop_color, stop_opacity
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -154,10 +156,11 @@ class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category
             display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
             color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color,
-            flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant,
-            glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing,
-            lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events,
-            shape_rendering, None, None, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode
+            flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
+            font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering,
+            kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow,
+            pointer_events, shape_rendering, None, None, text_decoration, text_rendering, unicode_bidi,
+            word_spacing, writing_mode
         )
         # endregion
         super().__init__(**kwargs)
