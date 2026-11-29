@@ -18,6 +18,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
 permissions:
   contents: read
 
