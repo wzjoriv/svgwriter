@@ -38,6 +38,26 @@ def check_output(path: Path) -> None:
         assert len(pptx.Presentation(str(path)).slides) > 0
 
 
+GROWING_SCENE = """
+import svgwriter as svg
+
+
+class Grow(svg.Scene):
+    duration = 1.0
+
+    def build(self, doc):
+        self.box = doc.rect(0, 0, 10, 10)
+
+    def update(self, seconds):
+        self.box.x = 10 * seconds
+        if seconds > 0.5 and not hasattr(self, "extra"):
+            self.extra = self.box.parent.circle(5, 5, 2)
+
+
+outputs = [Grow]
+"""
+
+
 class TestPresets:
     @pytest.mark.parametrize(("preset", "names"), [
         ("blank", ["demo.svg", "demo.png"]),
@@ -106,6 +126,16 @@ class TestPresets:
         main.write_text(main.read_text(encoding="utf-8").replace("Edit main.py", "Changed text"), encoding="utf-8")
         second = project.build(["svg"])[0].read_text(encoding="utf-8")
         assert "Changed text" not in first and "Changed text" in second
+
+    def test_each_format_builds_its_scene_afresh(self, tmp_path: Path) -> None:
+        project = svg.Project.new(tmp_path / "fresh")
+        (project.root / "main.py").write_text(GROWING_SCENE, encoding="utf-8")
+        manifest = project.root / "svgwriter.toml"
+        manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"'), encoding="utf-8")
+        project = svg.Project.load(project.root)
+        alone = project.build(["svg"])[0].read_text(encoding="utf-8")
+        project.build(["gif", "svg"])
+        assert (project.root / "output" / "fresh.svg").read_text(encoding="utf-8") == alone
 
     def test_register_preset_extends(self, tmp_path: Path) -> None:
         folder = tmp_path / "badge-preset"

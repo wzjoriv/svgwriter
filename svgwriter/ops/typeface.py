@@ -233,7 +233,8 @@ class Typeface:
     def register(self) -> Typeface:
         """Register the family in :data:`svgwriter.preset.font` under its name (done on construction).
 
-        A family registered earlier under the same name is replaced. Installed
+        A family registered earlier under the same name is replaced; to register a family from several
+        files without replacing, give them all to one :data:`svgwriter.preset.font` call. Installed
         families need no registering, so this does nothing for them.
 
         Returns
