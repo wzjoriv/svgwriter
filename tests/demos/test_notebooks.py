@@ -12,7 +12,8 @@ from .test_demos import NAMES, _quick_copy
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 CONTROLLED = {
     "hero-banner": {"count", "melt", "speed"},
-    "calculator-kit": {"style", "shape", "layout", "accent"},
+    "keyboard-kit": {"theme", "layout", "iso", "profile", "accent", "highlight", "brand", "typed", "font", "weight", "legend",
+                     "position", "shifted", "unit", "gap", "radius", "padding", "case_radius", "backlight", "glow"},
     "playing-card": {"rank", "suit", "hue", "iridescence"},
     "beach-cleanup-poster": {"theme", "hue", "title"},
     "game-title-screen": {"title", "first", "second", "buttons"},

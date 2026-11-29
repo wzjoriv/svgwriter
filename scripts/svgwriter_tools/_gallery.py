@@ -94,9 +94,11 @@ DEMO_GALLERY = {
     "playing-card": DemoPicture("playing-card", "png", "playing-card.png", {"scale": 1}, (
         DemoVariant({"rank": "K", "suit": "♠", "hue": 210}, scale=0.8), DemoVariant(),
         DemoVariant({"rank": "A", "suit": "♦", "hue": 40}, scale=0.8))),
-    "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}, (
-        DemoVariant({"style": "flat"}, "theme-dark.toml", 0.8), DemoVariant(),
-        DemoVariant({"accent": "#0d9488", "shape": "circle"}, "theme-dark.toml", 0.8))),
+    "keyboard-kit": DemoPicture("keyboard-kit", "png", "keyboard-kit.png", {"scale": 1}, (
+        DemoVariant({"theme": "dark", "layout": "60%", "backlight": True, "highlight": "WASD", "accent": "#5b5bd6"},
+                    scale=0.8),
+        DemoVariant(),
+        DemoVariant({"theme": "retro", "layout": "numpad", "position": "center", "radius": 12}, scale=0.8))),
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
                                        {"fps": 8, "scale": 0.375}),

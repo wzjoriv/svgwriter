@@ -1,0 +1,10 @@
+# The keyboard kit: `svgwriter preview` shows every control beside the keyboard, `svgwriter build`
+# writes it at the starting values.
+[project]
+name = "keyboard-kit"
+entry = "main:keyboard_kit"
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "png"]
+png = { scale = 2 }

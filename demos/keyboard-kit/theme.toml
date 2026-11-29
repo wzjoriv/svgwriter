@@ -1,0 +1,35 @@
+# The kit's light look: white alphas, warm grey modifiers in a pale aluminium case. The accent keys take the
+# accent swatch; `theme-dark.toml` and `theme-retro.toml` restyle the same roles.
+name = "keyboard-kit"
+extends = "light"
+
+[palette]
+case = "#e4e5e8"           # the case body
+case_edge = "#c3c5cb"      # the case's lower rim
+plate = "#2d2f35"          # the well the keys sit in
+alpha = "#fbfbfa"          # letter and number keys: top face
+alpha_side = "#d6d6d2"     # ... and the sides
+mod = "#c9cbd1"            # modifier keys
+mod_side = "#a4a7af"
+legend = "#2a2b30"
+mod_legend = "#2a2b30"
+badge = "#2d2f35"          # the brand plate
+badge_ink = "#f4f4f5"
+
+[fonts]
+family = "'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.case]
+fill = "{palette.case}"
+
+[roles.case_edge]
+fill = "{palette.case_edge}"
+
+[roles.plate]
+fill = "{palette.plate}"
+
+[roles.badge]
+fill = "{palette.badge}"
+
+[roles.badge_ink]
+fill = "{palette.badge_ink}"
