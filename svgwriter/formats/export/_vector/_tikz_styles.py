@@ -107,6 +107,7 @@ class _Style:
     miter_limit: float = 10.0
     evenodd: bool = False
     dashes: tuple[float, ...] = field(default=())
+    dash_offset: float = 0.0
     shades: dict[str, RGB] = field(default_factory=dict)
     shading_angle: float = 0.0
 
@@ -131,7 +132,7 @@ class _Style:
                      stroke=(self.draw_color or self.color) if self.draw else None,
                      fill_opacity=self.fill_opacity, stroke_opacity=self.draw_opacity, evenodd=self.evenodd,
                      stroke_width=self.line_width, linecap=self.linecap, linejoin=self.linejoin,
-                     miter_limit=self.miter_limit, dashes=self.dashes)
+                     miter_limit=self.miter_limit, dashes=self.dashes, dash_offset=self.dash_offset)
 
 
 def _shading(shades: dict[str, RGB], angle: float) -> tuple[Any, RGB]:
@@ -183,6 +184,7 @@ OPTIONS: Final[dict[str, Callable[[_Style, str | None], None]]] = {
     "even odd rule": lambda s, v: setattr(s, "evenodd", True),
     "nonzero rule": lambda s, v: setattr(s, "evenodd", False),
     "dash pattern": lambda s, v: setattr(s, "dashes", _dash_pattern(v)),
+    "dash phase": lambda s, v: setattr(s, "dash_offset", _measure(v or "0pt")),
     **{f"{name} color": lambda s, v, n=name: s.shade(n, v) for name in ("top", "bottom", "middle", "inner", "outer")},
     "left color": lambda s, v: s.shade("top", v, SIDE_SHADING_ANGLE),
     "right color": lambda s, v: s.shade("bottom", v, SIDE_SHADING_ANGLE),
