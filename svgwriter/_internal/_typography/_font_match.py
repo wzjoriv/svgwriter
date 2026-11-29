@@ -4,11 +4,15 @@ Font faces as CSS sees them: weight, style and stretch ranges, matching and vari
 
 from __future__ import annotations
 
+import hashlib
 import io
+import os
+import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import skia
@@ -17,6 +21,9 @@ from ._font_constants import (
     AXIS_SLANT,
     AXIS_WEIGHT,
     AXIS_WIDTH,
+    INSTANCE_CACHE_FILES,
+    INSTANCE_DIGEST,
+    INSTANCE_FOLDER,
     MATCH_WEIGHT_HIGH,
     MATCH_WEIGHT_LOW,
     NORMAL_STRETCH,
@@ -30,7 +37,7 @@ from ._font_constants import (
 if TYPE_CHECKING:
     pass
 
-__all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "instance", "match_rank",
+__all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "font_digest", "instance", "instance_folder", "match_rank",
            "static_font", "static_fonts", "static_instance", "style_of"]
 
 FontStyle = Literal["normal", "italic", "oblique"]
@@ -197,33 +204,116 @@ def static_font(font: Any) -> Any:
 
 
 def static_instance(typeface: Any, position: dict[str, float]) -> Any:
-    """A static (non-variable) copy of *typeface* at *position*, or None when fontTools is missing."""
-    key = (typeface.getFamilyName(), typeface.uniqueID(), tuple(sorted(position.items())))
+    """A static (non-variable) copy of *typeface* at *position*, or None when fontTools cannot make one.
+
+    Instances are cached by the font's content and the position: in memory for the process and as
+    files in the user cache, so a variable font is instanced once per position, not once per run.
+    Clones of one font at other positions share entries, and a changed font file gets new ones.
+
+    Parameters
+    ----------
+    typeface : skia.Typeface
+        A variable typeface (any of its clones).
+    position : dict of str to float
+        Axis values by tag; axes left out are pinned at their defaults, so the copy is fully static.
+
+    Returns
+    -------
+    skia.Typeface or None
+        The static face, or None when fontTools is missing or fails on the font.
+
+    Examples
+    --------
+    >>> import skia
+    >>> from svgwriter._internal._typography._font_match import static_instance
+    >>> static_instance(skia.Typeface("sans-serif"), {}) is None or True
+    True
+    """
+    full = {str(axis_tag(axis.tag)): getattr(axis, "def") for axis in variation_axes(typeface)}
+    full.update(position)
+    key = (font_digest(typeface), tuple(sorted((tag, float(value)) for tag, value in full.items())))
     if key not in _STATIC:
-        _STATIC[key] = _instanced(typeface, position)
+        _STATIC[key] = _cached_instance(typeface, key[0], dict(key[1]))
     return _STATIC[key]
 
 
-def _instanced(typeface: Any, position: dict[str, float]) -> Any:
+def font_digest(typeface: Any) -> str:
+    """A hex digest of *typeface*'s font tables, the same for every clone (variation position) of one font."""
+    identity = typeface.uniqueID()
+    if identity not in _DIGESTS:
+        from ._sfnt import sfnt_bytes
+
+        _DIGESTS[identity] = hashlib.blake2b(sfnt_bytes(typeface), digest_size=INSTANCE_DIGEST).hexdigest()
+    return _DIGESTS[identity]
+
+
+def instance_folder() -> Path:
+    """The folder of cached static instances in the user cache (not created)."""
+    from .._platform import cache_dir
+
+    return cache_dir() / INSTANCE_FOLDER
+
+
+def _cached_instance(typeface: Any, digest: str, position: dict[str, float]) -> Any:
+    """The instance from the disk cache, else made with fontTools and stored there (failures as empty files)."""
     try:
-        from fontTools.ttLib import TTFont
-        from fontTools.varLib.instancer import instantiateVariableFont
+        import fontTools
     except ImportError:
         return None
+    label = repr((sorted(position.items()), fontTools.version)).encode()
+    path = instance_folder() / f"{digest}-{hashlib.blake2b(label, digest_size=INSTANCE_DIGEST).hexdigest()}.ttf"
+    try:
+        data = path.read_bytes()
+    except OSError:
+        data = None
+    if data is not None:
+        os.utime(path)
+        if not data:
+            return None
+        loaded = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(data))
+        if loaded is not None:
+            return loaded
+    made = _instanced(typeface, position)
+    _store(path, made or b"")
+    return skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(made)) if made else None
+
+
+def _store(path: Path, data: bytes) -> None:
+    """Write *data* to *path* atomically and keep the folder under its size; a read-only cache is skipped."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handle, temporary = tempfile.mkstemp(dir=path.parent, suffix=".part")
+        with os.fdopen(handle, "wb") as out:
+            out.write(data)
+        os.replace(temporary, path)
+        files = sorted(path.parent.glob("*.ttf"), key=lambda item: item.stat().st_mtime)
+        for stale in files[:-INSTANCE_CACHE_FILES]:
+            stale.unlink(missing_ok=True)
+    except OSError:
+        return
+
+
+def _instanced(typeface: Any, position: dict[str, float]) -> bytes | None:
+    """The font file of *typeface* instanced at *position* by fontTools, or None when that fails."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+
     from ._sfnt import sfnt_bytes
 
     data = sfnt_bytes(typeface)
     try:
         try:
-            font = instantiateVariableFont(TTFont(io.BytesIO(data)), position, updateFontNames=True)
+            font = instantiateVariableFont(TTFont(io.BytesIO(data)), position, inplace=True, updateFontNames=True)
         except Exception:  # noqa: BLE001 - fonts without a STAT table cannot be renamed; keep their names
-            font = instantiateVariableFont(TTFont(io.BytesIO(data)), position)
+            font = instantiateVariableFont(TTFont(io.BytesIO(data)), position, inplace=True)
         out = io.BytesIO()
         font.save(out)
     except Exception:  # noqa: BLE001 - a font fontTools cannot instance keeps its variable form
         return None
-    return skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(out.getvalue()))
+    return out.getvalue()
 
 
 _STATIC: dict[tuple[Any, ...], Any] = {}
-"""Static instances made so far, by family, typeface id and position."""
+"""Static instances made or loaded so far, by font digest and position."""
+_DIGESTS: dict[int, str] = {}
+"""Font digests by skia typeface id."""

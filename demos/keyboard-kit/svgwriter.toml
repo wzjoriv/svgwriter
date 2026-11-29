@@ -6,5 +6,5 @@ entry = "main:keyboard_kit"
 theme = "theme.toml"
 
 [outputs]
-formats = ["svg", "png"]
+formats = ["svg", "png", "pdf"]
 png = { scale = 2 }
