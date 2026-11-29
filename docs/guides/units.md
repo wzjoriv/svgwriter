@@ -31,7 +31,7 @@ convert when it is added; attribute text read from an SVG file keeps its SVG mea
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
 `svg.inch(1) == svg.mm(25.4)`.
 
-### Units in transforms and motion
+## Units in transforms and motion
 
 Moves follow the same rule. `translate`, `place`, `align` offsets, `position` and the edge setters
 (`left`, `top`, ...), `rotate`/`scale`/`skew` pivots given as points, and the motion presets
