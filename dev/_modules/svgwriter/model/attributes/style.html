@@ -489,7 +489,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes import StyleSheet</span>
 <span class="sd">    &gt;&gt;&gt; sheet = StyleSheet().rule(".accent", fill="tomato")</span>
-<span class="sd">    &gt;&gt;&gt; sheet.css()</span>
+<span class="sd">    &gt;&gt;&gt; sheet.to_css()</span>
 <span class="sd">    '.accent { fill:tomato }'</span>
 <span class="sd">    """</span>
 
@@ -518,7 +518,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.attributes import StyleSheet</span>
-<span class="sd">        &gt;&gt;&gt; StyleSheet().rule("rect", {"stroke": "blue"}).rule(".a", fill="red").css(" ")</span>
+<span class="sd">        &gt;&gt;&gt; StyleSheet().rule("rect", {"stroke": "blue"}).rule(".a", fill="red").to_css(" ")</span>
 <span class="sd">        'rect { stroke:blue } .a { fill:red }'</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">selector</span><span class="p">,</span> <span class="n">Style</span><span class="p">(</span><span class="n">declarations</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">)))</span>
@@ -531,9 +531,9 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_rules</span><span class="p">)</span>
 
-<div class="viewcode-block" id="StyleSheet.css">
-<a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.StyleSheet.css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="StyleSheet.to_css">
+<a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.StyleSheet.to_css">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Render the sheet as CSS text.</span>
 
 <span class="sd">        Parameters</span>
@@ -549,14 +549,14 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.attributes import StyleSheet</span>
-<span class="sd">        &gt;&gt;&gt; StyleSheet().rule(".a", fill="red").css()</span>
+<span class="sd">        &gt;&gt;&gt; StyleSheet().rule(".a", fill="red").to_css()</span>
 <span class="sd">        '.a { fill:red }'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">separator</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">selector</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2"> </span><span class="si">{</span><span class="n">style</span><span class="si">}</span><span class="s2"> </span><span class="se">}}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">selector</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rules</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">css</span><span class="p">()</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span></div>
 
 </pre></div>
         </article>

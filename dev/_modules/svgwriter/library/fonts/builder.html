@@ -643,9 +643,9 @@
         <span class="k">return</span> <span class="n">Typeface</span><span class="o">.</span><span class="n">from_files</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">family</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="FontBuilder.css">
-<a class="viewcode-back" href="../../../../reference/fonts.html#svgwriter.library.fonts.FontBuilder.css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_ICON_PREFIX</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="FontBuilder.to_css">
+<a class="viewcode-back" href="../../../../reference/fonts.html#svgwriter.library.fonts.FontBuilder.to_css">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">font</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_ICON_PREFIX</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""An icon stylesheet: ``@font-face`` for *font* and a ``.prefix-name::before`` class per icon.</span>
 
 <span class="sd">        Parameters</span>
@@ -665,7 +665,7 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; fb = svg.FontBuilder(family="Icons")</span>
 <span class="sd">        &gt;&gt;&gt; _ = fb.icon("rocket", svg.rect(0, 0, 24, 24))</span>
-<span class="sd">        &gt;&gt;&gt; '.icon-rocket::before { content: "\\\\e000"; }' in fb.css("Icons.woff2")</span>
+<span class="sd">        &gt;&gt;&gt; '.icon-rocket::before { content: "\\\\e000"; }' in fb.to_css("Icons.woff2")</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">icon_css</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">family</span><span class="p">,</span> <span class="n">font</span><span class="p">,</span> <span class="n">CSS_FORMATS</span><span class="p">[</span><span class="n">font_format</span><span class="p">(</span><span class="n">font</span><span class="p">)],</span> <span class="n">prefix</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">icons</span><span class="p">)</span></div>
@@ -674,7 +674,7 @@
 <div class="viewcode-block" id="FontBuilder.save_css">
 <a class="viewcode-back" href="../../../../reference/fonts.html#svgwriter.library.fonts.FontBuilder.save_css">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">save_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">font</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_ICON_PREFIX</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Write :meth:`css` to *path*.</span>
+<span class="w">        </span><span class="sd">"""Write :meth:`to_css` to *path*.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -697,7 +697,7 @@
 <span class="sd">        &gt;&gt;&gt; # fb.save("Icons.woff2"); fb.save_css("icons.css", font="Icons.woff2")</span>
 <span class="sd">        """</span>
         <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">font</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">font</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">target</span></div>
 
 

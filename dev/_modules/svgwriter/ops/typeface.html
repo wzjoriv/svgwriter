@@ -371,7 +371,7 @@
 <span class="sd">    fonts); text then gets the face that CSS font matching picks for its</span>
 <span class="sd">    ``font-weight`` and ``font-style``. Faces loaded from files are</span>
 <span class="sd">    registered for rendering at once, so nothing needs installing.</span>
-<span class="sd">    :meth:`css` and :meth:`Document.embed_fonts &lt;svgwriter.Document.embed_fonts&gt;`</span>
+<span class="sd">    :meth:`to_css` and :meth:`Document.embed_fonts &lt;svgwriter.Document.embed_fonts&gt;`</span>
 <span class="sd">    write ``@font-face`` rules so saved SVG files carry the fonts.</span>
 
 <span class="sd">    This is not :class:`~svgwriter.Font`, the SVG 1.1 ``&lt;font&gt;`` element that</span>
@@ -649,9 +649,9 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">style</span><span class="p">)</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Typeface.css">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Face</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="Typeface.to_css">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.to_css">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Face</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``@font-face`` rules, the font files embedded as data URIs or referenced.</span>
 
 <span class="sd">        Parameters</span>
@@ -672,10 +672,10 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; sans = svg.Typeface("sans-serif")</span>
-<span class="sd">        &gt;&gt;&gt; sans.css([sans.face()]).count("@font-face")</span>
+<span class="sd">        &gt;&gt;&gt; sans.to_css([sans.face()]).count("@font-face")</span>
 <span class="sd">        1</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Typeface.svg_value">

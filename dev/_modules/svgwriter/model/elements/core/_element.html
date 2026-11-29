@@ -529,14 +529,15 @@
 
 <div class="viewcode-block" id="Element.wireframe">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element.wireframe">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">wireframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wireframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stroke</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                  <span class="n">bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A copy drawn as thin outlines, to see the geometry under the paint (for debugging).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        color : str, optional</span>
+<span class="sd">        stroke : str, optional</span>
 <span class="sd">            Outline colour. Defaults to sky blue.</span>
-<span class="sd">        width : float, optional</span>
+<span class="sd">        stroke_width : float, optional</span>
 <span class="sd">            Outline width in user units. Defaults to None: a hairline scaled to the drawing.</span>
 <span class="sd">        bounds : bool, optional</span>
 <span class="sd">            Also draw each shape's bounding box, dashed. Defaults to False.</span>
@@ -558,7 +559,7 @@
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">....ops.wireframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">wireframe</span>
 
-        <span class="k">return</span> <span class="n">wireframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">wireframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">stroke</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">stroke_width</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>

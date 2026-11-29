@@ -361,7 +361,8 @@ take the same keywords as <code class="docutils literal notranslate"><span class
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-text-1-0.svg" />
 </figure>
-<p>The <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> element that screen readers announce is <code class="docutils literal notranslate"><span class="pre">doc.accessible_title(&quot;...&quot;)</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> element that screen readers announce is <code class="docutils literal notranslate"><span class="pre">doc.accessible_title(&quot;...&quot;)</span></code>; a longer
+<code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">doc.accessible_description(&quot;...&quot;)</span></code>.</p>
 </section>
 <section id="characters-as-handles">
 <h2>Characters as handles<a class="headerlink" href="#characters-as-handles" title="Link to this heading">¶</a></h2>
@@ -589,7 +590,7 @@ upright), then the nearest weight, looking heavier for weights above 500, lighte
 <p>An SVG file names its fonts; viewers without them substitute others. <code class="docutils literal notranslate"><span class="pre">doc.embed_fonts()</span></code> adds a
 <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> with an <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rule per face the text actually uses, the font file inside as a data URI,
 so browsers draw the file with its own fonts. <code class="docutils literal notranslate"><span class="pre">doc.used_faces()</span></code> lists those faces and
-<code class="docutils literal notranslate"><span class="pre">typeface.css()</span></code> gives the rules of a whole family; <code class="docutils literal notranslate"><span class="pre">typeface.css(embed=False)</span></code> refers to the fonts
+<code class="docutils literal notranslate"><span class="pre">typeface.to_css()</span></code> gives the rules of a whole family; <code class="docutils literal notranslate"><span class="pre">typeface.to_css(embed=False)</span></code> refers to the fonts
 instead (<code class="docutils literal notranslate"><span class="pre">local(...)</span></code> for installed faces, the file path for file faces), for SVG kept next to its fonts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">(</span><span class="n">sans</span><span class="p">)</span>
 </pre></div>
