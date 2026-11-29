@@ -3,8 +3,10 @@ name: Tests
 # quick: every pull request / push (lint, stubs generate, pyright on stubs and sources, the suite on one Python);
 # pull requests skip the tests marked slow (examples, notebook kernels, full demo and preset builds).
 # full: every supported CPython on Linux plus the oldest and newest on Windows / macOS, and coverage;
-# runs on pushes to main, when a maintainer adds the `full-tests` label to a pull request,
-# or when the workflow is started by hand. skia-python ships no wheels for PyPy,
+# runs when a maintainer adds the `full-tests` label to a pull request, when the workflow is started
+# by hand, and on pushes to main, except that a push is skipped (see the `decide` job) when it is a
+# merge commit of a pull request whose labelled full run already passed on a head that contained the
+# previous main commit, since that run tested the same tree. skia-python ships no wheels for PyPy,
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
 
 on:
@@ -31,6 +33,53 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # On a push to main: is the full matrix (and coverage) already covered by the merged pull request?
+  # Skips only when every condition holds, anything uncertain (squash merge, API error) runs full.
+  decide:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API: repos/${{ github.repository }}
+          SHA: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          reason=""
+          check() {
+            local pr head parents
+            pr=$(gh api "$API/commits/$SHA/pulls" --jq '[.[] | select(.merged_at != null)][0]') || { reason="no pull request lookup"; return; }
+            [ -n "$pr" ] && [ "$pr" != "null" ] || { reason="no merged pull request for this commit"; return; }
+            echo "$pr" | jq -e '[.labels[].name] | index("full-tests")' >/dev/null || { reason="pull request lacks the full-tests label"; return; }
+            head=$(echo "$pr" | jq -r '.head.sha')
+            parents=$(gh api "$API/commits/$SHA" --jq '[.parents[].sha] | join(" ")') || { reason="commit lookup failed"; return; }
+            [ "$parents" = "$BEFORE $head" ] || { reason="not a merge commit of the tested head (squash or rebase merge)"; return; }
+            case "$(gh api "$API/compare/$BEFORE...$head" --jq .status)" in
+              ahead|identical) ;;
+              *) reason="pull request branch was behind main"; return ;;
+            esac
+            local runs
+            runs=$(gh api --paginate "$API/commits/$head/check-runs?per_page=100"               --jq '.check_runs[] | select(.name | startswith("full (")) | .conclusion') || { reason="check-run lookup failed"; return; }
+            [ -n "$runs" ] || { reason="no full-matrix runs on the pull request head"; return; }
+            [ -z "$(echo "$runs" | grep -vx success)" ] || { reason="full-matrix runs on the pull request head did not all succeed"; return; }
+            reason="ok"
+          }
+          check || reason="unexpected error"
+          if [ "$reason" = "ok" ]; then
+            echo "full=false" >> "$GITHUB_OUTPUT"
+            echo "Full matrix and coverage skipped: the merged pull request already passed the full matrix on an up-to-date branch." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            echo "Full matrix and coverage run: $reason." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   quick:
     if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
@@ -70,10 +119,12 @@ jobs:
         run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 -m "$MARKERS"
 
   full:
+    needs: decide
     if: >-
-      github.event_name == 'push' ||
+      !cancelled() && (
+      (github.event_name == 'push' && needs.decide.outputs.full == 'true') ||
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-tests'))
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-tests')))
     name: full (${{ matrix.python }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -135,7 +186,11 @@ jobs:
         run: python -c "import svgwriter as svg; d = svg.Document(10, 10); d.rect(0, 0, 10, 10, fill='red'); assert d.rasterize().shape == (10, 10, 4)"
 
   coverage:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: decide
+    if: >-
+      !cancelled() && (
+      (github.event_name == 'push' && needs.decide.outputs.full == 'true') ||
+      github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
