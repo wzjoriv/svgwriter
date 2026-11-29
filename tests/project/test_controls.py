@@ -77,3 +77,32 @@ def test_segmented_becomes_a_select_past_the_wrap_limit() -> None:
     assert "class='segmented'" in controls_form({"few": few}, {})
     form = controls_form({"many": many}, {})
     assert "<select" in form and "segmented" not in form and 'data-kind="index"' in form
+
+
+class TestFormEdgeCases:
+    @pytest.mark.parametrize("count", [1, 2, 50, 200])
+    def test_swatches_one_checked(self, count: int) -> None:
+        colors = [f"#{n:06x}" for n in range(count)]
+        control = svg.widgets.Swatches(colors)
+        page = controls_form({"c": control}, {"c": colors[-1]})
+        assert page.count("type='radio'") == count and page.count('checked="True"') == 1
+        assert page.count('name="field-c"') == count  # one group: the browser keeps one checked, arrows move it
+        assert "role='radiogroup'" in page and page.count("aria-label=") == count
+
+    def test_long_labels_and_many_options(self) -> None:
+        long = "a rather long option label " * 4
+        page = controls_form({"s": svg.widgets.Segmented([long, "b"]),
+                              "d": svg.widgets.Dropdown([str(n) for n in range(150)]),
+                              "m": svg.widgets.MultiSelect([str(n) for n in range(100)]),
+                              "few": svg.widgets.MultiSelect(["x", "y"])}, {})
+        assert f'title="{long}"' in page and page.count("<option") == 252
+        assert '<select multiple size="8"' in page and '<select multiple size="2"' in page
+
+    def test_many_controls(self) -> None:
+        controls = {f"c{n}": svg.widgets.Swatches(["red", "blue"]) for n in range(40)}
+        assert controls_form(controls, {}).count("class='field'") == 40
+
+    def test_long_labels_clip_instead_of_spilling(self) -> None:
+        from svgwriter.tools.project._constants import PAGE_STYLE
+
+        assert "white-space:nowrap;overflow:hidden;text-overflow:ellipsis" in PAGE_STYLE
