@@ -168,7 +168,8 @@ def test_file_save_reimports_and_builds(root: Path) -> None:
         version = live.version
         (root / "main.py").write_text(MAIN.replace("size=(10, 80)", "size=(10, 40)").replace("#0ea5e9", "#f43f5e"),
                                       encoding="utf-8")
-        while live.version == version or not _outputs(root):
+        deadline = time.monotonic() + WAIT
+        while live.version == version or "knobs.svg" not in _outputs(root):
             assert time.monotonic() < deadline
             time.sleep(0.05)
         assert live.fields["size"].max == 40 and "#f43f5e" in live.views[0].svg

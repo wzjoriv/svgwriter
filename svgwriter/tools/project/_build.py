@@ -10,7 +10,10 @@ SVG files as web app icons.
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import struct
+import tempfile
 from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
@@ -265,17 +268,35 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
 
 def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | None, formats: Sequence[str],
                    folder: Path, pages: list[Document]) -> list[Path]:
-    """Write each format inside the project's theme: scenes draw their frames while they are written."""
-    written: list[Path] = []
-    for format in formats:
-        if format in PROJECT_FORMATS:
-            continue
-        options = dict(config.options.get(format, {}))
-        with expecting(options.pop(EXPECTED_LOSSES, ())):
-            written += _write_format(config, items, format, folder, pages, options)
-    if "webmanifest" in formats:
-        written.append(_write_manifest(config, theme, written))
-    return written
+    """Write each format inside the project's theme: scenes draw their frames while they are written.
+
+    Files are written into a hidden staging folder inside *folder* and then moved into place one by one, so a
+    reader (the preview, a watcher, a test) never sees a half-written output.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".building-", dir=folder))
+    try:
+        staged: list[Path] = []
+        for format in formats:
+            if format in PROJECT_FORMATS:
+                continue
+            options = dict(config.options.get(format, {}))
+            with expecting(options.pop(EXPECTED_LOSSES, ())):
+                staged += _write_format(config, items, format, stage, pages, options)
+        written = [_publish(path, stage, folder) for path in staged]
+        if "webmanifest" in formats:
+            written.append(_write_manifest(config, theme, written))
+        return written
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+
+
+def _publish(path: Path, stage: Path, folder: Path) -> Path:
+    """Move one staged file into *folder* atomically, keeping its path relative to the staging folder."""
+    target = folder / path.relative_to(stage)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(path, target)
+    return target
 
 
 def _write_format(config: ProjectConfig, items: Sequence[Item], format: str, folder: Path, pages: list[Document],
