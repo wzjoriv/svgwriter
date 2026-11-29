@@ -995,7 +995,9 @@
 <span class="sd">    file unless *name* is given; the call returns the family names. A registered family wins over an</span>
 <span class="sd">    installed one of the same name, and text picks among its faces with CSS font matching. Packages add</span>
 <span class="sd">    fonts through the ``svgwriter.font`` entry-point group, whose object is a source, a list of sources or</span>
-<span class="sd">    a function returning them, registered under the entry point's name. Every</span>
+<span class="sd">    a function returning them, registered under the entry point's name. Register all of a family's files in</span>
+<span class="sd">    one call, ``svg.preset.font("Brand-Regular.ttf", "Brand-Bold.ttf")``: a later call that names a family</span>
+<span class="sd">    already registered raises unless ``replace=True``. Every</span>
 <span class="sd">    :class:`~svgwriter.Typeface` made from files registers itself here.</span>
 
 <span class="sd">    Examples</span>
@@ -1034,7 +1036,8 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a name is taken and *replace* is False, or a source is not a font.</span>
+<span class="sd">            If a family name is taken and *replace* is False (register a family's files together in one</span>
+<span class="sd">            call), or a source is not a font.</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_families</span>
 
@@ -1042,7 +1045,9 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">replace</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">typeface</span> <span class="ow">in</span> <span class="n">families</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">typeface</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"font family </span><span class="si">{</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is already registered; register all of a family's files in "</span>
+                        <span class="sa">f</span><span class="s2">"one call, e.g. svg.preset.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">typeface</span> <span class="ow">in</span> <span class="n">families</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">typeface</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">typeface</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">typeface</span> <span class="ow">in</span> <span class="n">families</span><span class="p">]</span>

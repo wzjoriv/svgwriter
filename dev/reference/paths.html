@@ -734,7 +734,9 @@ file, or <code class="xref py py-class docutils literal notranslate"><span class
 file unless <em>name</em> is given; the call returns the family names. A registered family wins over an
 installed one of the same name, and text picks among its faces with CSS font matching. Packages add
 fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group, whose object is a source, a list of sources or
-a function returning them, registered under the entry point’s name. Every
+a function returning them, registered under the entry point’s name. Register all of a family’s files in
+one call, <code class="docutils literal notranslate"><span class="pre">svg.preset.font(&quot;Brand-Regular.ttf&quot;,</span> <span class="pre">&quot;Brand-Bold.ttf&quot;)</span></code>: a later call that names a family
+already registered raises unless <code class="docutils literal notranslate"><span class="pre">replace=True</span></code>. Every
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Typeface</span></code> made from files registers itself here.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
