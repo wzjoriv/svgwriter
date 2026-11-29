@@ -102,7 +102,7 @@ from .model.attributes import (
 from .model.color import Color, PaintKeyword, parse_color, parse_paint
 from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
-from .model.layout import Grid, HStack, Spacer, VStack
+from .model.layout import Grid, HStack, Overlay, Spacer, TextBlock, VStack
 from .model.pathdata import BBox, PathData
 from .model.theme import Theme
 from .model.theme.theme import themes
@@ -243,7 +243,9 @@ __all__ = [
     "layout",
     "Grid",
     "HStack",
+    "Overlay",
     "Spacer",
+    "TextBlock",
     "VStack",
     "markers",
     "ops",

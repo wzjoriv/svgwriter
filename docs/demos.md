@@ -26,16 +26,19 @@ animal drawn from flat shapes, with a menu of ten animals (one drawing module an
 slider (`@svg.widgets.controls`), a habitat badge, stat bars and a fun fact, and a sweep through the animals
 written as a GIF. Outputs: SVG, PNG, PDF and GIF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb).
 
-## Calculator kit
+## Keyboard kit
 
-```{svg-figure} calculator-kit
-:alt: A calculator UI
+```{svg-figure} keyboard-kit
+:alt: A mechanical keyboard; its keys type the badge's word
 ```
 
-
-[`demos/calculator-kit`](https://github.com/wzjoriv/svgwriter/tree/main/demos/calculator-kit): a calculator
-UI from `VStack`, `HStack` and `Grid`, with controls for the shell style, key shape, keypad layout, display
-font, size and alignment, history line, key font and weight, spacing and palette. Outputs: SVG, PNG and PDF. [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/calculator-kit/calculator-kit.ipynb).
+[`demos/keyboard-kit`](https://github.com/wzjoriv/svgwriter/tree/main/demos/keyboard-kit): a mechanical
+keyboard from `VStack`, `HStack` and `Grid`, with the key layouts (60%, 65%, 75%, TKL, full-size, numpad,
+ortholinear) read from CSV files in `assets/data/`, three theme files and controls for the theme, layout, ISO
+or ANSI, keycap profile, accent keys and colour,
+badge and typed word, legend font, weight, size and position, shifted legends, key size and gap, keycap and
+case radius, case padding and backlight. Outputs: SVG (the keys type the badge's word) and PNG.
+[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/keyboard-kit/keyboard-kit.ipynb).
 
 ## Game title screen
 

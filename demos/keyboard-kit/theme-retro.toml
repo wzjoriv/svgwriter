@@ -1,0 +1,34 @@
+# The kit's retro look: beige caps and brown-grey modifiers in a yellowed case, like a 1980s terminal.
+name = "keyboard-kit-retro"
+extends = "light"
+
+[palette]
+case = "#d9cfb8"           # the case body
+case_edge = "#b3a684"      # the case's lower rim
+plate = "#5b5346"          # the well the keys sit in
+alpha = "#efe7d3"          # letter and number keys: top face
+alpha_side = "#cfc3a5"     # ... and the sides
+mod = "#8f877a"            # modifier keys
+mod_side = "#6c655a"
+legend = "#3b342a"
+mod_legend = "#f2ead8"
+badge = "#5b5346"          # the brand plate
+badge_ink = "#efe7d3"
+
+[fonts]
+family = "'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.case]
+fill = "{palette.case}"
+
+[roles.case_edge]
+fill = "{palette.case_edge}"
+
+[roles.plate]
+fill = "{palette.plate}"
+
+[roles.badge]
+fill = "{palette.badge}"
+
+[roles.badge_ink]
+fill = "{palette.badge_ink}"

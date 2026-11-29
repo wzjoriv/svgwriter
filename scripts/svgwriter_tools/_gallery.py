@@ -80,7 +80,8 @@ class DemoPicture(NamedTuple):
 
     The options replace the demo's own for the tile, so animations come out small enough for the README. A PNG
     tile with ``variants`` is several builds of the demo (other control values or theme) side by side on one
-    wide picture, so the row of tiles keeps one landscape shape.
+    wide picture, so the row of tiles keeps one landscape shape. ``columns`` stacks the panels instead: how many
+    go in each column, top to bottom, so wide panels can share a column and keep the tile near 2:1.
     """
 
     demo: str
@@ -88,15 +89,19 @@ class DemoPicture(NamedTuple):
     file: str
     options: dict[str, float]
     variants: tuple[DemoVariant, ...] = ()
+    columns: tuple[int, ...] = ()
 
 
 DEMO_GALLERY = {
     "animal-card": DemoPicture("animal-card", "png", "animal-card.png", {"scale": 1}, (
         DemoVariant({"animal": "Owl", "accent": "#7c3aed"}, scale=0.72), DemoVariant(),
         DemoVariant({"animal": "Turtle", "accent": "#0284c7"}, scale=0.72))),
-    "calculator-kit": DemoPicture("calculator-kit", "png", "calculator-kit.png", {"scale": 1}, (
-        DemoVariant({"style": "flat"}, "theme-dark.toml", 0.8), DemoVariant(),
-        DemoVariant({"accent": "#0d9488", "shape": "circle"}, "theme-dark.toml", 0.8))),
+    "keyboard-kit": DemoPicture("keyboard-kit", "png", "keyboard-kit.png", {"scale": 1}, (
+        DemoVariant({"theme": "dark", "layout": "60%", "backlight": True, "highlight": "WASD", "accent": "#5b5bd6"},
+                    scale=16 / 15),
+        DemoVariant(),
+        DemoVariant({"theme": "retro", "layout": "numpad", "position": "center", "radius": 12}, scale=1.6)),
+        (2, 1)),
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif", {"fps": 8, "scale": 0.5}),
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
                                        {"fps": 8, "scale": 0.375}),
@@ -126,7 +131,7 @@ def build_demos(out: Path = DEMO_DIR) -> list[Path]:
             target = out / f"{name}{Path(picture.file).suffix}"
             if picture.variants:
                 panels = [_build_demo(work, picture, variant) for variant in picture.variants]
-                _compose(panels, [variant.scale for variant in picture.variants], target)
+                _compose(panels, [variant.scale for variant in picture.variants], target, columns=picture.columns)
             else:
                 shutil.copyfile(_build_demo(work, picture), target)
             written.append(target)
@@ -153,8 +158,13 @@ def _build_demo(work: str, picture: DemoPicture, variant: DemoVariant | None = N
     return built[picture.file]
 
 
-def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 20) -> None:
-    """Place the PNG *panels* side by side, each resized by its scale and centred vertically, on a transparent sheet."""
+def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 20,
+             columns: tuple[int, ...] = ()) -> None:
+    """Place the PNG *panels*, each resized by its scale, on a transparent sheet.
+
+    Without *columns* they stand side by side, centred vertically; with it, ``columns[i]`` panels stack in
+    column ``i``, centred horizontally, and the columns are centred vertically.
+    """
     from PIL import Image
 
     images = []
@@ -163,12 +173,22 @@ def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 2
         if scale != 1:
             image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
         images.append(image)
-    height = max(image.height for image in images)
-    sheet = Image.new("RGBA", (sum(image.width for image in images) + gap * (len(images) + 1), height + 2 * gap))
+    counts = columns or (1,) * len(images)
+    groups, start = [], 0
+    for count in counts:
+        groups.append(images[start:start + count])
+        start += count
+    sizes = [(max(image.width for image in group), sum(image.height for image in group) + gap * (len(group) - 1))
+             for group in groups]
+    height = max(size[1] for size in sizes)
+    sheet = Image.new("RGBA", (sum(size[0] for size in sizes) + gap * (len(sizes) + 1), height + 2 * gap))
     x = gap
-    for image in images:
-        sheet.paste(image, (x, gap + (height - image.height) // 2))
-        x += image.width + gap
+    for group, (width, tall) in zip(groups, sizes, strict=True):
+        y = gap + (height - tall) // 2
+        for image in group:
+            sheet.paste(image, (x + (width - image.width) // 2, y))
+            y += image.height + gap
+        x += width + gap
     sheet.save(target)
 
 

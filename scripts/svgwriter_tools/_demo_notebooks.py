@@ -42,9 +42,10 @@ WIDGET_MIME = "application/vnd.jupyter.widget-view+json"
 QUICK_SVG = {"solar-system-lesson": {"fps": 6}}
 STILLS: dict[str, tuple[dict[str, Any], ...]] = {
     "hero-banner": ({"count": 3, "melt": 8}, {"count": 9, "melt": 24, "speed": 2.0}),
-    "calculator-kit": ({"style": "glass", "accent": "#4f46e5", "shape": "pill"},
-                       {"style": "brutal", "layout": "scientific 5x6", "font": "mono", "accent": "#0d9488"},
-                       {"style": "soft", "layout": "compact 4x4", "shape": "circle", "accent": "#e11d48"}),
+    "keyboard-kit": ({"theme": "dark", "backlight": True, "highlight": "arrows", "accent": "#5b5bd6"},
+                     {"theme": "retro", "layout": "60%", "font": "mono", "profile": "low", "highlight": "modifiers"},
+                     {"layout": "numpad", "position": "center", "profile": "flat", "radius": 14, "gap": 4,
+                      "accent": "#0f9b8e"}),
     "solar-system-lesson": ({"scene": "Quiz"}, {"scene": "700× wider"}),
     "animal-card": ({"animal": "Owl", "accent": "#7c3aed"}, {"animal": "Turtle", "accent": "#0284c7", "radius": 4}),
     "beach-cleanup-poster": ({"theme": "night"}, {"theme": "mint", "title": "Dune Planting", "date": "Sunday 5 April 2026"},
