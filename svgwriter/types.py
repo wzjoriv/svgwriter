@@ -20,14 +20,21 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, BinaryIO, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, TypeAlias
 
 import numpy as np
 
+from ._internal._typing import AttributeType as _AttributeType
 from ._internal._typing import BlendModeName as _BlendModeName
+from ._internal._typing import FillRule as _FillRule
+from ._internal._typing import LengthAdjust as _LengthAdjust
+from ._internal._typing import P as _P
+from ._internal._typing import SpreadMethod as _SpreadMethod
+from ._internal._typing import Units as _Units
 from .model.attributes.style import Style
 from .model.attributes.viewbox import ViewBox
 from .model.color.color import Color
+from .model.color.paint import Paint
 from .model.elements.animation import Ease
 from .model.elements.core import Element
 from .model.elements.filters import BlendMode, CompositeOperator, Filter, FilterPrimitive, StandardInput
@@ -45,6 +52,7 @@ if TYPE_CHECKING:
     from ._internal._presets import Event
     from .document import Document
     from .model.elements import PathOperand
+    from .model.elements.text import Character, CharacterRange
     from .model.theme import Palette, Theme
     from .motion.video import RGBAArray
     from .ops import Corner
@@ -54,17 +62,21 @@ __all__ = [
     "Anchor",
     "AngleLike",
     "ArrayLike",
+    "AttributeType",
     "BlendModeName",
     "Cap",
     "Child",
     "Clock",
     "ColorLike",
+    "ColorSpaceName",
     "Coordinates",
     "CornerFilter",
     "EaseLike",
     "EaseName",
+    "EffectFunction",
     "EventLike",
     "EventName",
+    "FillRule",
     "Fillet",
     "FilterInput",
     "FilterLike",
@@ -72,15 +84,20 @@ __all__ = [
     "FontWeight",
     "FrameData",
     "Geometry",
+    "HueMethod",
+    "InterpolatorFunction",
     "Join",
     "LayoutLength",
     "LayoutMeasure",
+    "LengthAdjust",
     "LengthLike",
     "MarkerOrient",
     "Operator",
     "PaddingLike",
+    "PaintLike",
     "PaletteSource",
     "PathDataLike",
+    "PathLike",
     "Pivot",
     "PointLike",
     "PointsLike",
@@ -88,12 +105,15 @@ __all__ = [
     "RepeatCount",
     "RoleSource",
     "SortKey",
+    "SpreadMethod",
     "StampOrient",
     "StopSpec",
     "StyleLike",
+    "StylerFunction",
     "TrackLike",
     "TracksLike",
     "TransformLike",
+    "Units",
     "Update",
     "ViewBoxLike",
 ]
@@ -135,6 +155,21 @@ Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
 # paint and style
 ColorLike: TypeAlias = Color | str | Sequence[float]
 """A :class:`~svgwriter.Color`, a color string, or a 3/4-sequence of floats in ``0..1``."""
+PaintLike: TypeAlias = Paint | str | Element | Sequence[float] | None
+"""A ``fill`` or ``stroke``: a color (name, CSS text, 0-1 tuple or array), keyword, reference, paint server or None."""
+ColorSpaceName: TypeAlias = Literal[
+    "srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d65", "xyz-d50",
+    "hsl", "hwb", "lch", "oklch",
+]
+"""A colour space by its CSS ``color-mix()`` name (``-`` or ``_``), for ``Color.mix(space=)`` and ``to_css()``."""
+HueMethod: TypeAlias = Literal["shorter", "longer", "increasing", "decreasing"]
+"""A CSS hue interpolation method: which way a hue travels round the wheel when mixing in a polar space."""
+FillRule: TypeAlias = _FillRule
+"""How overlapping subpaths fill (``fill_rule=``, ``clip_rule=``)."""
+SpreadMethod: TypeAlias = _SpreadMethod
+"""What a gradient does past its ends (``spread_method=``): pad, reflect or repeat."""
+Units: TypeAlias = _Units
+"""The coordinate system of a paint server, clip, mask or filter (``gradient_units=``, ``clip_path_units=``, ...)."""
 StopSpec: TypeAlias = tuple[float, Color | str] | tuple[float, Color | str, float]
 """A gradient stop: ``(offset, color)`` or ``(offset, color, opacity)``."""
 StyleLike: TypeAlias = Style | Mapping[str, object] | str
@@ -154,13 +189,19 @@ PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 """A theme role: a style, or a function of the theme that returns one."""
 
+# files
+PathLike: TypeAlias = str | os.PathLike[str]
+"""A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""
+
 # text
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
-FontSource: TypeAlias = str | os.PathLike[str] | bytes | BinaryIO
+FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
+LengthAdjust: TypeAlias = _LengthAdjust
+"""How text stretches to its ``text_length``: spacing only, or spacing and glyphs."""
 
 # arrays and pixels
 ArrayLike: TypeAlias = "npt.ArrayLike"
@@ -189,6 +230,8 @@ Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
 """A frame renderer: draws a document at a time in seconds."""
 Update: TypeAlias = "Callable[[Document, float], object]"
 """A per-frame callback: changes the document before the frame at a time in seconds is drawn."""
+AttributeType: TypeAlias = _AttributeType
+"""Where an animated attribute lives (``attribute_type=``): a CSS property, an XML attribute, or ``"auto"``."""
 EventName: TypeAlias = Literal[
     "click", "hover", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
     "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",
@@ -209,6 +252,14 @@ TrackLike: TypeAlias = float | str | Length
 """One grid track: a size, ``"auto"``, a fraction such as ``"1fr"``, or a :class:`~svgwriter.Length`."""
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]
 """A track count, a track string, or a sequence of :data:`TrackLike`."""
+
+# registries
+StylerFunction: TypeAlias = Callable[Concatenate[Element, _P], object]
+"""What ``@svg.registry.effect`` decorates: a function that styles an element in place, with its own options."""
+EffectFunction: TypeAlias = Callable[Concatenate["Element | CharacterRange | Character", _P], Element]
+"""A registered effect: applies a :data:`StylerFunction` to an element, text range or character and returns it."""
+InterpolatorFunction: TypeAlias = Callable[[Any, Any, float], Any]
+"""An interpolator (``svg.registry.interpolator``): blends two values at a fraction from 0 to 1."""
 
 
 from ._internal._namespace import public_dir as _public_dir  # noqa: E402

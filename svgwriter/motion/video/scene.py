@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, ClassVar
 
 from ..._document.sizes import PageSize, resolve_size
 from ..._internal._animation._scenes import adopt
-from ..._internal._typing import AnyPath
 from ._constants import BAKE_DOCUMENTS, SCENE_FORMAT, SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH
 from ._scene_motion import SceneMotion
 from .animation import DEFAULT_FPS, animation_duration, iter_frames, render_animation
@@ -18,7 +17,7 @@ from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import ColorLike, Renderer
+    from ...types import ColorLike, PathLike, Renderer
 
 __all__ = ["Scene"]
 
@@ -299,7 +298,7 @@ class Scene(SceneMotion):
 
         return render_png(self.at(seconds), scale=scale, background=background)
 
-    def save(self, path: AnyPath | None = None, *, fps: float | None = None, duration: float | None = None,
+    def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
              renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
         """Render the scene and encode it with ffmpeg, or bake it into an animated SVG or PowerPoint deck.
 

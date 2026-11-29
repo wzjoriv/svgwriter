@@ -202,7 +202,7 @@ class TestHostileInput:
     ("lighten(3, 0.5)", "argument 1 must be a color, got number"),
     ("lighten('nope', 0.5)", "argument 1 must be a color, got text"),
     ("mix(red, blue, 0.5, 3)", "argument 4 must be text"),
-    ("mix(red, blue, 0.5, 'hsl')", "unknown mixing space"),
+    ("mix(red, blue, 0.5, 'linear')", "unknown colour space"),
     ("round(1.5, 0.5)", "whole number"),
     ("clamp(1, 3, 2)", "lower bound 3 is above the upper bound 2"),
     ("max(1, red)", "argument 2 must be a number, got color"),

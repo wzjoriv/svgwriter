@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, overload
 import numpy as np
 
 from .._internal._drawable import notebook_markup
-from .._internal._typing import AnyPath
 from ..model.elements.core import Element
 from ..motion.video.animation import DEFAULT_FPS
 from ._constants import INLINE_STYLE
@@ -19,7 +18,7 @@ from ._constants import INLINE_STYLE
 if TYPE_CHECKING:
     from ..document import Document
     from ..model.attributes.protocols import TextSink
-    from ..types import ColorLike, Renderer, Update
+    from ..types import ColorLike, PathLike, Renderer, Update
 
 
 E = TypeVar("E", bound=Element)
@@ -212,7 +211,7 @@ class Output:
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
 
-    def save(self, target: AnyPath | TextSink, *, format: str | None = None, **options: Any) -> None:
+    def save(self, target: PathLike | TextSink, *, format: str | None = None, **options: Any) -> None:
         """Write to a path or text stream; the format follows *format* or the file extension.
 
         ``.svg`` (and text streams) write SVG text with :class:`~svgwriter.formats.io.SerializeOptions`;
@@ -375,7 +374,7 @@ class Output:
                        view=view_matrix(self, width, height), viewport=True)  # type: ignore[arg-type]
 
     @classmethod
-    def open(cls, path: AnyPath, *, format: str | None = None, **options: Any) -> Document:
+    def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
         """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by extension.
 
         Parameters
@@ -421,7 +420,7 @@ class Output:
         return result
 
     @classmethod
-    def open_all(cls, path: AnyPath, *, format: str | None = None, **options: Any) -> list[Document]:
+    def open_all(cls, path: PathLike, *, format: str | None = None, **options: Any) -> list[Document]:
         """Read every page of a PDF, every slide of a PowerPoint deck, or the one drawing of other formats.
 
         Parameters
@@ -462,7 +461,7 @@ class Output:
         result = load(path, format, **options)
         return result if isinstance(result, list) else [result]
 
-    async def save_async(self, path: AnyPath, **options: Any) -> None:
+    async def save_async(self, path: PathLike, **options: Any) -> None:
         """Write the SVG text to *path* in a worker thread.
 
         Parameters
@@ -492,7 +491,7 @@ class Output:
 
     def render_animation(
         self,
-        path: AnyPath,
+        path: PathLike,
         *,
         fps: float = DEFAULT_FPS,
         duration: float | None = None,

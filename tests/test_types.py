@@ -17,12 +17,14 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "BlendModeName", "Cap", "Child", "Clock", "ColorLike",
-    "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EventLike", "EventName", "Fillet", "FilterInput",
-    "FilterLike", "FontSource", "FontWeight", "FrameData", "Geometry", "Join", "LayoutLength", "LayoutMeasure",
-    "LengthLike", "MarkerOrient", "Operator", "PaddingLike", "PaletteSource", "PathDataLike", "Pivot", "PointLike",
-    "PointsLike", "Renderer", "RepeatCount", "RoleSource", "SortKey", "StampOrient", "StopSpec", "StyleLike",
-    "TrackLike", "TracksLike", "TransformLike", "Update", "ViewBoxLike",
+    "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "Clock",
+    "ColorLike", "ColorSpaceName", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
+    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontSource", "FontWeight",
+    "FrameData", "Geometry", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
+    "LengthAdjust", "LengthLike", "MarkerOrient", "Operator", "PaddingLike", "PaintLike", "PaletteSource",
+    "PathDataLike", "PathLike", "Pivot", "PointLike", "PointsLike", "Renderer", "RepeatCount", "RoleSource",
+    "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
+    "TransformLike", "Units", "Update", "ViewBoxLike",
 }
 
 ANY_ALLOWED = {
@@ -167,6 +169,11 @@ key: svg.types.SortKey = "y"
 reveal_type(key)
 ease: svg.types.EaseName = "ease-in"
 reveal_type(ease)
+space: svg.types.ColorSpaceName = "oklch"
+reveal_type(space)
+reveal_type(svg.Color.parse("red").mix("blue", space="hsl", hue="longer"))
+paint: svg.types.PaintLike = "red"
+reveal_type(paint)
 """
 
 
@@ -189,7 +196,7 @@ def test_editors_see_each_form(tmp_path):
     )
     report = json.loads(result.stdout)
     revealed = [d["message"] for d in report["generalDiagnostics"] if "Type of" in d["message"]]
-    assert len(revealed) == 7, report["generalDiagnostics"]
+    assert len(revealed) == 10, report["generalDiagnostics"]
     assert '"bool"' in revealed[0]
     assert '"bool"' in revealed[1]
     assert "ndarray" in revealed[2]
@@ -197,5 +204,8 @@ def test_editors_see_each_form(tmp_path):
     assert "FeGaussianBlur" in revealed[4]
     assert '"str"' in revealed[5] or "Literal['y']" in revealed[5]
     assert "ease-in" in revealed[6]
+    assert "oklch" in revealed[7]
+    assert '"Color"' in revealed[8]
+    assert '"str"' in revealed[9] or "Literal['red']" in revealed[9]
     errors = [d["message"] for d in report["generalDiagnostics"] if d["severity"] == "error"]
     assert not errors, errors

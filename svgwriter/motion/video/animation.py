@@ -10,14 +10,13 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._registry import Catalogue, Registry
-from ..._internal._typing import AnyPath
 from ._constants import FRAME_PATTERN, FRAME_SUFFIX, TIME_SCALE, TIMECOUNT_RE
 from ._ffmpeg import encode, find_ffmpeg
 from .frames import Frame, frame_times, to_frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import FrameData, Renderer, Update
+    from ...types import FrameData, PathLike, Renderer, Update
 
 __all__ = [
     "DEFAULT_FPS",
@@ -221,7 +220,7 @@ def iter_frames(
 
 def render_animation(
     document: Document,
-    path: AnyPath,
+    path: PathLike,
     *,
     fps: float = DEFAULT_FPS,
     duration: float | None = None,

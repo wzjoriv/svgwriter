@@ -5,7 +5,7 @@ Behaviour shared by many element classes: attribute groups, transforms, geometry
 from __future__ import annotations
 
 from ._convert import Convertible
-from ._geometry import Operand, PathOperand, union_outline
+from ._geometry import PathOperand, union_outline
 from ._mixins import (
     ConditionalAttributes,
     CoreAttributes,
@@ -27,7 +27,6 @@ __all__ = [
     "ExternalResourcesAttribute",
     "FitToViewBox",
     "GraphicsElement",
-    "Operand",
     "PathOperand",
     "Positioned",
     "PresentationAttributes",

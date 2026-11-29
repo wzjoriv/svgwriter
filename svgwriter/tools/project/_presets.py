@@ -5,11 +5,10 @@ Project presets: starter folders that ``svgwriter new`` copies, kept in a regist
 from __future__ import annotations
 
 import json
-import os
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Final
+from typing import TYPE_CHECKING, Any, Final
 
 import tomlkit
 
@@ -28,6 +27,9 @@ from ._constants import (
     THEME_FILE,
 )
 from ._notebook import notebook_of
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 SizeChoice = str | Sequence[float | str]
 
@@ -155,7 +157,7 @@ def _chosen(files: dict[Path, bytes], size: SizeChoice | None, theme: str | None
     files[target] = tomlkit.dumps(document).encode("utf-8")
 
 
-def create(path: str | os.PathLike[str], preset: str = "blank", *, notebook: bool = False,
+def create(path: PathLike, preset: str = "blank", *, notebook: bool = False,
            name: str | None = None, theme: str | None = None, size: SizeChoice | None = None) -> Path:
     """Write a new project folder from *preset*; return the folder (see :meth:`svgwriter.Project.new`)."""
     folder = Path(path)

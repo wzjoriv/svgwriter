@@ -453,7 +453,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | --- | --- |
 | `lighten(c, amount)`, `darken(c, amount)` | `c` moved toward white or black in HSL; `amount` from 0 to 1 |
 | `tint(c, amount)`, `shade(c, amount)` | `c` mixed with white or black in OKLab, keeping its hue; `amount` from 0 to 1 |
-| `mix(a, b, weight?, space?)` | `a` blended toward `b` by `weight` (default 0.5) in `'srgb'` (default), `'linear'`, `'display-p3'`, `'lab'`, `'lch'`, `'oklab'`, `'oklch'` or `'xyz'` |
+| `mix(a, b, weight?, space?, hue?)` | `a` blended toward `b` by `weight` (default 0.5) in a CSS `color-mix()` space: `'srgb'` (default), `'srgb-linear'`, `'display-p3'`, `'a98-rgb'`, `'rec2020'`, `'lab'`, `'oklab'`, `'xyz'`, `'xyz-d50'`, `'hsl'`, `'hwb'`, `'lch'` or `'oklch'`; `hue` is `'shorter'` (default), `'longer'`, `'increasing'` or `'decreasing'` |
 | `alpha(c, a)` | `c` with opacity `a` |
 | `saturate(c, amount)`, `desaturate(c, amount)` | HSL saturation raised or lowered |
 | `hue_shift(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |

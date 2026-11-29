@@ -10,8 +10,8 @@ from ...pathdata.data import PathData
 
 if TYPE_CHECKING:
     from ....ops.boolean import BooleanOp
+    from ....types import Geometry
     from ..shapes import Path
-    from ._geometry import Operand
 
 __all__ = ["BooleanOps"]
 
@@ -27,12 +27,12 @@ class BooleanOps:
 
     __slots__ = ()
 
-    def _boolean(self, first: Operand, second: Operand, op: BooleanOp) -> Path:
+    def _boolean(self, first: Geometry, second: Geometry, op: BooleanOp) -> Path:
         from ....ops.boolean import combine
 
         return self._result(combine(first, second, op))  # type: ignore[arg-type]
 
-    def union(self, *others: Operand) -> Path:
+    def union(self, *others: Geometry) -> Path:
         """Area covered by this outline or any of *others*.
 
         Parameters
@@ -59,7 +59,7 @@ class BooleanOps:
 
         return self._result(union(self, *others))  # type: ignore[arg-type]
 
-    def intersection(self, other: Operand) -> Path:
+    def intersection(self, other: Geometry) -> Path:
         """Area covered by both this outline and *other*.
 
         Parameters
@@ -82,7 +82,7 @@ class BooleanOps:
 
         return self._boolean(self, other, BooleanOp.INTERSECTION)
 
-    def difference(self, other: Operand) -> Path:
+    def difference(self, other: Geometry) -> Path:
         """Area covered by this outline but not by *other*.
 
         Parameters
@@ -105,7 +105,7 @@ class BooleanOps:
 
         return self._boolean(self, other, BooleanOp.DIFFERENCE)
 
-    def xor(self, other: Operand) -> Path:
+    def xor(self, other: Geometry) -> Path:
         """Area covered by exactly one of this outline and *other*.
 
         Parameters
@@ -128,33 +128,33 @@ class BooleanOps:
 
         return self._boolean(self, other, BooleanOp.XOR)
 
-    def __or__(self, other: Operand) -> Path:
+    def __or__(self, other: Geometry) -> Path:
         return self.union(other) if _operand(other) else NotImplemented
 
-    def __ror__(self, other: Operand) -> Path:
+    def __ror__(self, other: Geometry) -> Path:
         return self.union(other) if _operand(other) else NotImplemented
 
-    def __and__(self, other: Operand) -> Path:
+    def __and__(self, other: Geometry) -> Path:
         return self.intersection(other) if _operand(other) else NotImplemented
 
-    def __rand__(self, other: Operand) -> Path:
+    def __rand__(self, other: Geometry) -> Path:
         return self.intersection(other) if _operand(other) else NotImplemented
 
-    def __sub__(self, other: Operand) -> Path:
+    def __sub__(self, other: Geometry) -> Path:
         """``a - b`` is the boolean difference; ``a - (dx, dy)`` translates a copy."""
         if not _operand(other):
             return super().__sub__(other)  # type: ignore[misc]
         return self.difference(other)
 
-    def __rsub__(self, other: Operand) -> Path:
+    def __rsub__(self, other: Geometry) -> Path:
         from ....ops.boolean import BooleanOp
 
         return self._boolean(other, self, BooleanOp.DIFFERENCE) if _operand(other) else NotImplemented
 
-    def __xor__(self, other: Operand) -> Path:
+    def __xor__(self, other: Geometry) -> Path:
         return self.xor(other) if _operand(other) else NotImplemented
 
-    def __rxor__(self, other: Operand) -> Path:
+    def __rxor__(self, other: Geometry) -> Path:
         return self.xor(other) if _operand(other) else NotImplemented
 
     def _take_place(self, result: Any) -> Any:
@@ -166,18 +166,18 @@ class BooleanOps:
         replace_in_parent(self, result)
         return result
 
-    def __ior__(self, other: Operand) -> Any:
+    def __ior__(self, other: Geometry) -> Any:
         """``a |= b``: the union replaces *a* in its parent (a shape becomes a ``<path>``)."""
         return self._take_place(self.__or__(other))
 
-    def __iand__(self, other: Operand) -> Any:
+    def __iand__(self, other: Geometry) -> Any:
         return self._take_place(self.__and__(other))
 
-    def __isub__(self, other: Operand) -> Any:
+    def __isub__(self, other: Geometry) -> Any:
         """``a -= b`` cuts *b* out in place; ``a -= (dx, dy)`` moves *a*."""
         if not _operand(other):
             return super().__isub__(other)  # type: ignore[misc]
         return self._take_place(self.__sub__(other))
 
-    def __ixor__(self, other: Operand) -> Any:
+    def __ixor__(self, other: Geometry) -> Any:
         return self._take_place(self.__xor__(other))

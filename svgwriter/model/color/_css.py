@@ -5,20 +5,19 @@ Color text: SVG 1.1 values, ICC specifications and CSS Color 4 in any space.
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import TYPE_CHECKING, Literal, TypeAlias
+from typing import TYPE_CHECKING
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 from ._channels import ColorChannels
 from ._constants import CSS_FUNCTIONS, DEGREES
+from ._spaces import color_space
 
 if TYPE_CHECKING:
+    from ...types import ColorSpaceName
     from .color import Color
 
-__all__ = ["ColorText", "CssSpace"]
-
-CssSpace: TypeAlias = Literal["srgb", "hsl", "hwb", "lab", "lch", "oklab", "oklch", "srgb-linear", "display-p3",
-                              "a98-rgb", "rec2020", "xyz-d65", "xyz-d50"]
+__all__ = ["ColorText"]
 
 
 class ColorText(ColorChannels):
@@ -48,16 +47,16 @@ class ColorText(ColorChannels):
         """
         return replace(self, icc=spec)  # type: ignore[type-var]
 
-    def to_css(self, space: CssSpace = "srgb", precision: int = DEFAULT_PRECISION) -> str:
+    def to_css(self, space: ColorSpaceName = "srgb", precision: int = DEFAULT_PRECISION) -> str:
         """Return CSS text for the color in a chosen space.
 
         Parameters
         ----------
         space : str, optional
-            ``"srgb"`` writes the name or hex when opaque and ``rgba(...)`` otherwise, clipped to the
+            A CSS ``color-mix()`` space name (``-`` or ``_``). ``"srgb"`` writes the name or hex when opaque and ``rgba(...)`` otherwise, clipped to the
             sRGB gamut. ``"hsl"`` and ``"hwb"`` write those sRGB functions. ``"lab"``, ``"lch"``,
             ``"oklab"`` and ``"oklch"`` write their own functions and ``"srgb-linear"``,
-            ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz-d65"`` and ``"xyz-d50"`` write
+            ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"``, ``"xyz-d65"`` and ``"xyz-d50"`` write
             ``color(<space> ...)``; these keep colours outside the sRGB gamut. Defaults to ``"srgb"``.
         precision : int, optional
             Decimals of each channel. Defaults to the library default precision.
@@ -90,22 +89,24 @@ class ColorText(ColorChannels):
         >>> Color.parse("blue").with_alpha(0.5).to_css("hsl")
         'hsl(240 100% 50% / 0.5)'
         """
-        if space == "srgb":
+        target = color_space(space)
+        name = space.replace("_", "-")
+        if target == "srgb":
             if self.a == 1.0:
                 return self.name or self.hex
             r, g, b, _ = self.uint8
             return f"rgba({r}, {g}, {b}, {format_number(self.a, precision)})"
         alpha = "" if self.a == 1.0 else f" / {format_number(self.a, precision)}"
-        if space in ("hsl", "hwb"):
+        if target in ("hsl", "hwb"):
             hue, saturation, lightness = self.hsl
-            second, third = (saturation, lightness) if space == "hsl" else (min(self.rgb), 1 - max(self.rgb))
+            second, third = (saturation, lightness) if target == "hsl" else (min(self.rgb), 1 - max(self.rgb))
             values = [format_number(hue % DEGREES, precision),
                       *(f"{format_number(c * 100, precision)}%" for c in (second, third))]
-            return f"{space}({' '.join(values)}{alpha})"
+            return f"{target}({' '.join(values)}{alpha})"
         channels = " ".join(format_number(c, precision) for c in self.coords(space))
-        if space in CSS_FUNCTIONS:
-            return f"{space}({channels}{alpha})"
-        return f"color({space} {channels}{alpha})"
+        if target in CSS_FUNCTIONS:
+            return f"{target}({channels}{alpha})"
+        return f"color({name} {channels}{alpha})"
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """Return SVG 1.1 color text.

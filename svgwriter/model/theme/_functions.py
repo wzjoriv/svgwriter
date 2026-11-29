@@ -71,6 +71,8 @@ def _mix(args: Sequence[Value]) -> Color:
         options["weight"] = _fraction(args, 2)
     if len(args) > 3:
         options["space"] = _text(args, 3)
+    if len(args) > 4:
+        options["hue"] = _text(args, 4)
     return _color(args, 0).mix(_color(args, 1), **options)  # type: ignore[arg-type]
 
 

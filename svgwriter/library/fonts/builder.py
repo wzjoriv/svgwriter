@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -32,6 +31,7 @@ from ._sheet import cheatsheet, icon_css
 if TYPE_CHECKING:
     from ...document import Document
     from ...ops.typeface import Typeface
+    from ...types import PathLike
 
 __all__ = ["FontBuilder"]
 
@@ -262,7 +262,7 @@ class FontBuilder:
         """
         return compile_font(self.info, self._records(), self._kerning, font_format(file_format))
 
-    def save(self, path: str | os.PathLike[str]) -> Path:
+    def save(self, path: PathLike) -> Path:
         """Write the font; the suffix (``.otf``, ``.ttf``, ``.woff``, ``.woff2``) picks the format.
 
         Parameters
@@ -330,7 +330,7 @@ class FontBuilder:
         """
         return icon_css(self.info.family, font, CSS_FORMATS[font_format(font)], prefix, self.icons)
 
-    def save_css(self, path: str | os.PathLike[str], font: str, *, prefix: str = DEFAULT_ICON_PREFIX) -> Path:
+    def save_css(self, path: PathLike, font: str, *, prefix: str = DEFAULT_ICON_PREFIX) -> Path:
         """Write :meth:`css` to *path*.
 
         Parameters
