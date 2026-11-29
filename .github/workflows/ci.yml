@@ -1,6 +1,7 @@
 name: Tests
 
-# quick: every pull request / push (lint, stubs generate, pyright on stubs and sources, the suite on one Python).
+# quick: every pull request / push (lint, stubs generate, pyright on stubs and sources, the suite on one Python);
+# pull requests skip the tests marked slow (examples, notebook kernels, full demo and preset builds).
 # full: every supported CPython on Linux plus the oldest and newest on Windows / macOS, and coverage;
 # runs on pushes to main, when a maintainer adds the `full-tests` label to a pull request,
 # or when the workflow is started by hand. skia-python ships no wheels for PyPy,
@@ -58,7 +59,9 @@ jobs:
       - name: Demo notebooks match their scripts
         run: python scripts/dev.py svgwriter demo-notebooks check
       - name: Quick tests
-        run: pytest -q -p no:cacheprovider --durations=15
+        env:
+          MARKERS: ${{ github.event_name == 'pull_request' && 'not slow' || '' }}
+        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 -m "$MARKERS"
 
   full:
     if: >-
@@ -97,9 +100,9 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
       - name: Install
-        run: pip install -e ".[test]"
+        run: pip install -e ".[test]" pytest-xdist
       - name: Full tests
-        run: pytest -q -p no:cacheprovider
+        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25
 
   core:
     if: github.event.action != 'labeled'
@@ -136,6 +139,6 @@ jobs:
       - name: System libraries for skia
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
       - name: Install
-        run: pip install -e ".[test]" pytest-cov
+        run: pip install -e ".[test]" pytest-cov pytest-xdist
       - name: Tests with coverage
-        run: pytest -q -p no:cacheprovider --cov=svgwriter --cov-report=term-missing
+        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 --cov=svgwriter --cov-report=term-missing

@@ -95,6 +95,7 @@ dev = [
     "stubpy>=1.2.0",
     "typer>=0.12",
     "pytest-cov",
+    "pytest-xdist",
     "ruff>=0.6",
     "pyright>=1.1.400",
     "tomli; python_version < '3.11'",
@@ -126,6 +127,9 @@ svgwriter = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "slow: runs the examples, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
+]
 
 [tool.pyright]
 # Checked by `python scripts/dev.py svgwriter typing sources|stubs` on a copy holding only the .py or only the .pyi files.
@@ -218,19 +222,42 @@ default = "quick"
 log_dir = "build/test-logs"
 
 [tool.devkit.tiers.quick]
-help = "The whole suite, quiet."
+help = "The whole suite, quiet, on every core."
 args = [
     "tests",
     "-q",
     "-p",
     "no:cacheprovider",
+    "-n",
+    "auto",
+    "--dist",
+    "loadfile",
 ]
 
-[tool.devkit.tiers.cov]
-help = "The whole suite with a coverage report."
+[tool.devkit.tiers.fast]
+help = "The suite without the slow tests (examples, notebook kernels, full builds), on every core."
 args = [
     "tests",
     "-q",
+    "-p",
+    "no:cacheprovider",
+    "-m",
+    "not slow",
+    "-n",
+    "auto",
+    "--dist",
+    "loadfile",
+]
+
+[tool.devkit.tiers.cov]
+help = "The whole suite with a coverage report, on every core."
+args = [
+    "tests",
+    "-q",
+    "-n",
+    "auto",
+    "--dist",
+    "loadfile",
     "--cov=svgwriter",
     "--cov-report=term-missing",
 ]
