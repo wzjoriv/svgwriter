@@ -1,0 +1,216 @@
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+
+ADDED = {
+    "grayscale": ["feColorMatrix"],
+    "sepia": ["feColorMatrix"],
+    "saturate": ["feColorMatrix"],
+    "hue_rotate": ["feColorMatrix"],
+    "brightness": ["feComponentTransfer"],
+    "contrast": ["feComponentTransfer"],
+    "invert": ["feComponentTransfer"],
+    "opacity": ["feComponentTransfer"],
+    "sharpen": ["feConvolveMatrix"],
+    "posterize": ["feComponentTransfer"],
+    "threshold": ["feColorMatrix"],
+    "solarize": ["feComponentTransfer"],
+    "mosaic": ["feFlood", "feComposite", "feTile", "feComposite", "feOffset", "feMorphology"],
+    "vignette": ["feGaussianBlur", "feColorMatrix", "feComposite"],
+    "noise": ["feTurbulence", "feColorMatrix", "feComposite", "feComposite"],
+    "wave": ["feTurbulence", "feDisplacementMap"],
+    "ripple": ["feTurbulence", "feDisplacementMap"],
+    "displace": ["feTurbulence", "feDisplacementMap"],
+    "dilate": ["feMorphology"],
+    "erode": ["feMorphology"],
+    "point_light": ["feDiffuseLighting", "feComposite", "feComposite"],
+    "spot_light": ["feDiffuseLighting", "feComposite", "feComposite"],
+    "faded": ["feColorMatrix", "feColorMatrix"],
+    "warm": ["feColorMatrix"],
+    "cool": ["feColorMatrix"],
+    "noir": ["feColorMatrix"],
+    "chromatic_aberration": ["feColorMatrix", "feOffset", "feColorMatrix", "feColorMatrix", "feOffset", "feBlend",
+                             "feBlend"],
+    "sketch": ["feColorMatrix", "feConvolveMatrix", "feColorMatrix"],
+    "frosted": ["feTurbulence", "feDisplacementMap", "feGaussianBlur", "feColorMatrix"],
+    "neon": ["feOffset", "feGaussianBlur", "feGaussianBlur", "feColorMatrix", "feMerge"],
+    "watercolor": ["feTurbulence", "feDisplacementMap", "feGaussianBlur", "feComposite", "feColorMatrix"],
+}
+
+
+def tile(look: svg.Filter | None, fill: str = "url(#ramp)") -> np.ndarray:
+    """A 60x40 horizontal red-to-blue ramp (or *fill*) under *look*, rasterized on white, as RGBA floats."""
+    doc = svg.Document(80, 60)
+    ramp = svg.gradients.blend("#d02020", "#2040e0")
+    doc.rect(10, 10, 60, 40, fill=ramp if fill == "url(#ramp)" else fill, filter=look)
+    return doc.rasterize(background="white")[12:48, 12:68, :3]
+
+
+@pytest.fixture(scope="module")
+def plain() -> np.ndarray:
+    return tile(None)
+
+
+@pytest.mark.parametrize("name", sorted(ADDED))
+class TestStructure:
+    def test_listed_and_callable_without_arguments(self, name: str) -> None:
+        made = getattr(svg.filters, name)()
+        assert name in svg.filters.__all__ and isinstance(made, svg.Filter)
+        assert [child.tag for child in made.primitives] == ADDED[name]
+
+    def test_keywords_reach_the_filter(self, name: str) -> None:
+        assert getattr(svg.filters, name)(id="look").get("id") == "look"
+
+    def test_renders_differently_from_the_plain_element(self, name: str) -> None:
+        def page(look: svg.Filter | None) -> np.ndarray:
+            doc = svg.Document(80, 60)
+            doc.rect(10, 10, 60, 40, fill=svg.gradients.blend("#d02020", "#2040e0"), filter=look)
+            return doc.rasterize(background="white")
+
+        assert np.abs(page(getattr(svg.filters, name)()) - page(None)).max() > 0.05
+
+
+def test_grayscale_makes_channels_equal(plain: np.ndarray) -> None:
+    grey = tile(svg.filters.grayscale())
+    assert np.allclose(grey[..., 0], grey[..., 1], atol=0.02) and np.allclose(grey[..., 1], grey[..., 2], atol=0.02)
+    assert np.abs(tile(svg.filters.grayscale(0)) - plain).max() < 0.02
+
+
+def test_sepia_is_warm() -> None:
+    toned = tile(svg.filters.sepia())
+    assert (toned[..., 0] >= toned[..., 1] - 0.01).all() and (toned[..., 1] >= toned[..., 2] - 0.01).all()
+
+
+def test_saturate_zero_is_grey_and_two_spreads_channels(plain: np.ndarray) -> None:
+    grey = tile(svg.filters.saturate(0))
+    assert np.allclose(grey[..., 0], grey[..., 2], atol=0.02)
+    spread = tile(svg.filters.saturate(2))
+    assert np.ptp(spread, axis=2).mean() > np.ptp(plain, axis=2).mean()
+
+
+def test_hue_rotate_half_turn_moves_red_toward_cyan(plain: np.ndarray) -> None:
+    turned = tile(svg.filters.hue_rotate("0.5turn"))
+    assert turned[:, :5, 0].mean() < plain[:, :5, 0].mean() - 0.2
+    assert np.allclose(tile(svg.filters.hue_rotate(svg.Angle(180))), turned, atol=0.01)
+
+
+def test_brightness_raises_and_lowers_the_mean(plain: np.ndarray) -> None:
+    assert tile(svg.filters.brightness(1.5)).mean() > plain.mean() + 0.05
+    assert tile(svg.filters.brightness(0.5)).mean() < plain.mean() - 0.05
+
+
+def test_contrast_spreads_away_from_grey(plain: np.ndarray) -> None:
+    assert np.abs(tile(svg.filters.contrast(2)) - 0.5).mean() > np.abs(plain - 0.5).mean()
+    assert np.allclose(tile(svg.filters.contrast(0)), 0.5, atol=0.02)
+
+
+def test_invert_flips_channels(plain: np.ndarray) -> None:
+    assert np.allclose(tile(svg.filters.invert()), 1 - plain, atol=0.02)
+    assert np.allclose(tile(svg.filters.invert(0.5)), 0.5, atol=0.02)
+
+
+def test_opacity_lets_the_white_page_through(plain: np.ndarray) -> None:
+    assert np.allclose(tile(svg.filters.opacity(0.5)), (plain + 1) / 2, atol=0.02)
+
+
+def test_posterize_leaves_few_levels() -> None:
+    banded = tile(svg.filters.posterize(2))
+    assert np.isin(np.round(banded, 1), (0.0, 1.0)).mean() > 0.95
+
+
+def test_threshold_is_black_and_white() -> None:
+    greys = svg.gradients.blend("black", "white")
+    cut = tile(svg.filters.threshold(0.3), fill=greys)
+    assert np.isin(np.round(cut, 1), (0.0, 1.0)).mean() > 0.97
+    assert cut.mean() > tile(svg.filters.threshold(0.7), fill=greys).mean() + 0.2
+
+
+def test_solarize_darkens_highlights() -> None:
+    assert tile(svg.filters.solarize(), fill="white").max() < 0.02
+
+
+def test_mosaic_makes_flat_cells(plain: np.ndarray) -> None:
+    cells = tile(svg.filters.mosaic(8))
+    row = cells[16, :, 0]
+    assert len(np.unique(np.round(row, 2))) < len(np.unique(np.round(plain[16, :, 0], 2))) / 2
+
+
+def test_vignette_darkens_the_edges_more_than_the_middle() -> None:
+    shaded = tile(svg.filters.vignette(), fill="#cccccc")
+    assert shaded[18, 28].mean() > shaded[0, 0].mean() + 0.1
+
+
+def test_sharpen_keeps_flat_color() -> None:
+    assert np.allclose(tile(svg.filters.sharpen(), fill="#336699")[10:-10, 10:-10], (0.2, 0.4, 0.6), atol=0.02)
+
+
+def test_noise_seed_is_repeatable() -> None:
+    assert np.allclose(tile(svg.filters.noise(seed=3)), tile(svg.filters.noise(seed=3)))
+    assert not np.allclose(tile(svg.filters.noise(seed=3)), tile(svg.filters.noise(seed=4)))
+
+
+def test_dilate_grows_and_erode_shrinks() -> None:
+    def coverage(look: svg.Filter | None) -> float:
+        doc = svg.Document(80, 60)
+        doc.rect(20, 20, 40, 20, fill="black", filter=look)
+        return float((doc.rasterize(background="white")[..., 0] < 0.5).sum())
+
+    assert coverage(svg.filters.dilate(3)) > coverage(None) > coverage(svg.filters.erode(3))
+
+
+def test_point_light_is_brightest_under_the_lamp() -> None:
+    lit = tile(svg.filters.point_light(), fill="#cccccc")
+    assert lit[6:12, 10:16].mean() > lit[-8:-2, -8:-2].mean() + 0.1
+
+
+def test_spot_light_lights_its_target_and_not_outside_its_cone() -> None:
+    lit = tile(svg.filters.spot_light(), fill="#cccccc")
+    middle, outside = lit[15:21, 25:31].mean(), lit[-6:, :6].mean()
+    assert middle > outside + 0.3 and outside == pytest.approx(0.8 * 0.25, abs=0.02)
+
+
+def test_light_position_is_an_attribute_not_a_depth() -> None:
+    light = svg.filters.point_light(0.5, 0.5, height=0.3).children[0].children[0]
+    assert (light.get("x"), light.get("y"), light.get("z")) == (0.5, 0.5, 0.3)
+
+
+def test_warm_and_cool_tint_in_opposite_directions() -> None:
+    warm, cool = tile(svg.filters.warm(1), fill="#808080"), tile(svg.filters.cool(1), fill="#808080")
+    assert warm[..., 0].mean() > warm[..., 2].mean() and cool[..., 2].mean() > cool[..., 0].mean()
+
+
+def test_noir_is_grey() -> None:
+    noir = tile(svg.filters.noir())
+    assert np.allclose(noir[..., 0], noir[..., 2], atol=0.02)
+
+
+def test_faded_lifts_blacks() -> None:
+    assert tile(svg.filters.faded(), fill="black").min() > 0.08
+
+
+def test_chromatic_aberration_splits_red_and_blue_at_the_edges() -> None:
+    doc = svg.Document(80, 60)
+    doc.rect(20, 10, 40, 40, fill="white", filter=svg.filters.chromatic_aberration(3))
+    doc.rect(0, 0, 80, 60, fill="black").to_back()
+    pixels = doc.rasterize()
+    left, right = pixels[30, 18], pixels[30, 61]
+    assert left[0] > 0.5 > left[2] and right[2] > 0.5 > right[0]
+
+
+def test_sketch_is_white_paper_with_dark_edges() -> None:
+    drawn = tile(svg.filters.sketch(), fill="#2244aa")
+    assert drawn[10:-10, 10:-10].min() > 0.95
+
+
+def test_css_amounts_are_clamped_like_css() -> None:
+    assert svg.filters.grayscale(5).children[0].get("values") == svg.filters.grayscale(1).children[0].get("values")
+    assert svg.filters.invert(-1).children[0].children[0].get("slope") == 1
+
+
+def test_component_tables_render_through_the_engine() -> None:
+    # A convolution sends the whole filter to svgwriter's own engine; the table transfer must still apply.
+    look = svg.filters.solarize() >> svg.filters.sharpen(0)
+    assert tile(look, fill="white").max() < 0.02

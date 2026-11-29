@@ -23,26 +23,62 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import FILTERS, catalogue
-from . import _edges, _shadows, _surface  # noqa: F401
+from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _surface  # noqa: F401
 
 if TYPE_CHECKING:
+    from ._css import brightness, contrast, grayscale, hue_rotate, invert, opacity, saturate, sepia
+    from ._distortions import dilate, displace, erode, ripple, wave
     from ._edges import emboss, goo, outline
+    from ._lights import point_light, spot_light
+    from ._looks import mosaic, noise, posterize, sharpen, solarize, threshold, vignette
+    from ._photo import chromatic_aberration, cool, faded, frosted, neon, noir, sketch, warm, watercolor
     from ._shadows import blur, drop_shadow, glow, inner_shadow, long_shadow
     from ._surface import bevel, duotone, grain, relief
 
 __all__ = [
     "bevel",
     "blur",
+    "brightness",
+    "chromatic_aberration",
+    "contrast",
+    "cool",
+    "dilate",
+    "displace",
     "drop_shadow",
     "duotone",
     "emboss",
+    "erode",
+    "faded",
+    "frosted",
     "glow",
     "goo",
     "grain",
+    "grayscale",
+    "hue_rotate",
     "inner_shadow",
+    "invert",
     "long_shadow",
+    "mosaic",
+    "neon",
+    "noir",
+    "noise",
+    "opacity",
     "outline",
+    "point_light",
+    "posterize",
     "relief",
+    "ripple",
+    "saturate",
+    "sepia",
+    "sharpen",
+    "sketch",
+    "solarize",
+    "spot_light",
+    "threshold",
+    "vignette",
+    "warm",
+    "watercolor",
+    "wave",
 ]
 
 FILTERS.seal()
