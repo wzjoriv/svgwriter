@@ -18,7 +18,7 @@ from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
     "AlphaLike", "AngleLike", "ArrayLike", "BlendModeName", "Clock", "ColorLike", "Coordinates", "EaseLike",
-    "EaseName", "EventLike", "EventName", "FilterLike", "LayoutLength", "LengthLike", "MarkerOrient",
+    "EaseName", "EventLike", "EventName", "FilterLike", "LayoutLength", "LayoutMeasure", "LengthLike", "MarkerOrient",
     "PaddingLike", "PathDataLike", "Pivot", "PointLike", "PointsLike", "RepeatCount", "SortKey", "StopSpec",
     "StyleLike", "TrackLike", "TracksLike", "TransformLike", "ViewBoxLike",
 }

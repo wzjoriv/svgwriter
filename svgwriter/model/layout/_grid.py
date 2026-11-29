@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..elements.core import Child, Element
 from ..pathdata.data import BBox
-from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH
+from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, VISUAL
 from ._frame import Frame
 from ._lengths import Edges, pair
 from ._measure import extent, move, release, resizable, resize
@@ -221,7 +221,7 @@ class Grid(Frame):
         for child in items:
             if not isinstance(child, Spacer):
                 release(child)
-                box = extent(child)
+                box = extent(child, self.measure == VISUAL)
                 if box is None:
                     continue
             else:

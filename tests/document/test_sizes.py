@@ -18,6 +18,14 @@ class TestDocumentSize:
         box = doc.root.get("viewBox")
         assert (box.width, box.height) == (210.0, 297.0)
 
+    @pytest.mark.parametrize("size", [("60mm", "40mm"), (svg.mm(60), "40mm"), (60 * svg.mm, 40 * svg.mm)])
+    def test_unit_strings_count_the_view_box_in_that_unit(self, size: tuple[typing.Any, typing.Any]) -> None:
+        doc = svg.Document(*size)
+        box = doc.root.get("viewBox")
+        assert (box.width, box.height) == (60.0, 40.0)
+        doc.rect(0, 0, 10, 10)
+        assert 'viewBox="0 0 60 40"' in doc.to_string()
+
     def test_inches_and_pixels(self) -> None:
         letter = svg.Document(size="letter").root.get("viewBox")
         assert (letter.width, letter.height) == (8.5, 11.0)

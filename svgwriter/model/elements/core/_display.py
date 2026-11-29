@@ -109,7 +109,7 @@ class Displayable:
 
     def _draws_something(self) -> bool:
         """Whether the element has any visible extent (a zero-radius circle has none)."""
-        box = getattr(self, "render_bounds", lambda: None)()
+        box = getattr(self, "visual_bbox", None)
         return box is not None and (box.width > 0 or box.height > 0)
 
     def _repr_png_(self) -> bytes | None:
