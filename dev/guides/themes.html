@@ -707,6 +707,27 @@ and exponents (<code class="docutils literal notranslate"><span class="pre">9e99
 <code class="docutils literal notranslate"><span class="pre">night.toml:</span> <span class="pre">palette.accent:</span> <span class="pre">lighten():</span> <span class="pre">argument</span> <span class="pre">2</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">between</span> <span class="pre">0</span> <span class="pre">and</span> <span class="pre">1,</span> <span class="pre">got</span> <span class="pre">5</span></code>.</p>
 </section>
 </section>
+<section id="errors-and-safety">
+<h2>Errors and safety<a class="headerlink" href="#errors-and-safety" title="Link to this heading">¶</a></h2>
+<p>Role values are checked once they resolve, so theme files are safe to take from untrusted sources:</p>
+<ul class="simple">
+<li><p>A value that could leave its CSS declaration (braces, <code class="docutils literal notranslate"><span class="pre">;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, <code class="docutils literal notranslate"><span class="pre">\</span></code>, comments or unbalanced
+quotes) is an error rather than text written into the <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet.</p></li>
+<li><p>Paints (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code>, <code class="docutils literal notranslate"><span class="pre">flood-color</span></code>, <code class="docutils literal notranslate"><span class="pre">lighting-color</span></code>, <code class="docutils literal notranslate"><span class="pre">color</span></code>) must parse as colors:
+names, hex, color functions, <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">currentColor</span></code> or <code class="docutils literal notranslate"><span class="pre">url(#id)</span></code>. References and expressions resolve
+first. <code class="docutils literal notranslate"><span class="pre">fill</span> <span class="pre">=</span> <span class="pre">&quot;#ff&quot;</span></code> fails with the role and property: <code class="docutils literal notranslate"><span class="pre">roles.box.fill:</span> <span class="pre">'#ff'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">color</span></code>.</p></li>
+<li><p>Property names must be presentation properties (or <code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>); a typo suggests the closest one,
+<code class="docutils literal notranslate"><span class="pre">roles.box.fil:</span> <span class="pre">unknown</span> <span class="pre">property</span> <span class="pre">'fil';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'fill'</span> <span class="pre">or</span> <span class="pre">'filter'?</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">filter</span></code> takes CSS filter functions (<code class="docutils literal notranslate"><span class="pre">blur(2px)</span></code>, <code class="docutils literal notranslate"><span class="pre">drop-shadow(...)</span></code>) or <code class="docutils literal notranslate"><span class="pre">url(#id)</span></code>; role effects and
+motion (<code class="docutils literal notranslate"><span class="pre">transition</span></code>, <code class="docutils literal notranslate"><span class="pre">animation</span></code>) are coming as dedicated keys and are rejected for now.</p></li>
+<li><p>Unknown names suggest close ones: <code class="docutils literal notranslate"><span class="pre">theme.style(&quot;boxx&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;drak&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">el.as_role(&quot;boxx&quot;)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">as_role</span></code> checks as soon as the theme is known (the element’s document, or a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block), else
+when the document is written, where the error names the element.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with</span></code> blocks must close innermost first; leaving an outer theme early is an error.</p></li>
+<li><p>Hover styles (<code class="docutils literal notranslate"><span class="pre">el.interact.hover(fill=&quot;{palette.accent}&quot;)</span></code>) resolve references against the document
+theme each time it is written.</p></li>
+</ul>
+</section>
 <section id="using-a-theme">
 <h2>Using a theme<a class="headerlink" href="#using-a-theme" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -842,6 +863,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
 <li><a class="reference internal" href="#safety">Safety</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#errors-and-safety">Errors and safety</a></li>
 <li><a class="reference internal" href="#using-a-theme">Using a theme</a></li>
 <li><a class="reference internal" href="#theme-files">Theme files</a></li>
 </ul>
