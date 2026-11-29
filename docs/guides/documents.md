@@ -312,7 +312,8 @@ networkx, igraph and rustworkx graphs draw themselves with `doc.add(G)`; see [Gr
 
 `doc.wireframe()` (and `el.wireframe()`) returns a copy drawn as thin outlines: no fills, filters,
 masks or opacity, images as their box, text at its real size. `bounds=True` adds each shape's bounding
-box, dashed, which helps when something lands in the wrong place. The original is not changed.
+box, dashed, which helps when something lands in the wrong place; `stroke=` and `stroke_width=` set the
+outline. The original is not changed.
 
 ```python
 doc = svg.Document(width=200, height=80)

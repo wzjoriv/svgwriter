@@ -298,7 +298,7 @@ def typeface_picture(typeface: Any) -> Any:
         from ..model.elements.structure import StyleElement
 
         try:
-            group.insert(0, StyleElement(typeface.css(faces)))
+            group.insert(0, StyleElement(typeface.to_css(faces)))
         except (OSError, TypeError, ValueError):
             pass
     for index, face in enumerate(faces):

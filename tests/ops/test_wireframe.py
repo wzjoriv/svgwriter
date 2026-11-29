@@ -11,7 +11,7 @@ def _doc():
 
 def test_shapes_become_outlines_and_the_original_is_kept():
     doc = _doc()
-    wire = doc.wireframe(color="#123456", width=2)
+    wire = doc.wireframe(stroke="#123456", stroke_width=2)
     rect = wire.root.find("rect")
     assert rect.style["fill"] == "none" and rect.style["stroke"] == "#123456" and rect.style["stroke-width"] == "2px"
     assert rect.get("filter") is None and rect.get("opacity") is None

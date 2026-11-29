@@ -23,7 +23,7 @@ class TestPresets:
             text = doc.to_string()
             theme = svg.themes.get(name)
             for role in ("outline", "line", "dot", "shape"):
-                assert str(theme.css([role])) in text
+                assert str(theme.to_css([role])) in text
 
     def test_duplicates_of_the_aliases_are_gone(self) -> None:
         for name in ("rect", "circle", "document", "linear_gradient"):

@@ -302,16 +302,18 @@ class Path(PathCommands, Shape, tag="path"):
             builder.close()
         return cls(builder, **kwargs)
 
-    def local_bbox(self) -> BBox:
-        """Geometric bounding box of the path data; empty paths give a zero box.
+    def local_bbox(self) -> BBox | None:
+        """Geometric bounding box of the path data; None for a path with no segments.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.Path("M0 0 L10 5").local_bbox()
         BBox(x=0.0, y=0.0, width=10.0, height=5.0)
+        >>> svg.Path().local_bbox() is None
+        True
         """
-        return self.d.bbox or BBox(0.0, 0.0, 0.0, 0.0)
+        return self.d.bbox
 
     def local_outline(self) -> PathData:
         return self.d

@@ -165,7 +165,7 @@ class Building:
 
         See Also
         --------
-        describe : Add a longer description.
+        accessible_description : Add a longer description.
         title : Add a visible title instead.
 
         Examples
@@ -277,7 +277,7 @@ class Building:
         """
         return self._role_text(text, "body", kwargs)
 
-    def describe(self, text: str) -> Desc:
+    def accessible_description(self, text: str) -> Desc:
         """Add a ``<desc>`` at the insertion point.
 
         Parameters
@@ -298,7 +298,7 @@ class Building:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(10, 10)
-        >>> doc.describe("A blue square").children
+        >>> doc.accessible_description("A blue square").children
         ['A blue square']
         """
         return self.add(Desc(text))

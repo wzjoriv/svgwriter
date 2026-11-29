@@ -131,7 +131,7 @@ def sheet_css(theme: Theme, roles: list[str]) -> str:
     """
     from ..attributes.style import StyleSheet
 
-    css = theme.css(roles).css()
+    css = theme.to_css(roles).to_css()
     dark = theme.dark
     if dark is None:
         return css
@@ -150,7 +150,7 @@ def sheet_css(theme: Theme, roles: list[str]) -> str:
         return StyleSheet(
             (", ".join(f"{host} {Theme.selector(role)}" for host in hosts) if hosts else Theme.selector(role),
              declarations(side, other, role))
-            for role in changed).css()
+            for role in changed).to_css()
 
     return "\n".join([css, f"{DARK_MEDIA} {{", rules(dark, theme, ()), "}", rules(dark, theme, DARK_HOSTS),
                       f"{DARK_MEDIA} {{", rules(theme, dark, LIGHT_HOSTS), "}"])
@@ -272,7 +272,7 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
     """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""
     from ..elements.structure import StyleElement, Title
 
-    css = page_lengths(sheet_css(theme, roles) if paired else theme.css(roles).css(), root)
+    css = page_lengths(sheet_css(theme, roles) if paired else theme.to_css(roles).to_css(), root)
     if isinstance(existing, StyleElement):
         saved = existing.css
         existing.css = css
@@ -366,7 +366,7 @@ def role_rules(theme: Theme) -> dict[str, list[Rule]]:
     cached: dict[str, list[Rule]] | None = theme._class_rules
     if cached is None:
         cached = {}
-        for rule in parse_css(theme.css().css()):
+        for rule in parse_css(theme.to_css().to_css()):
             cached.setdefault(rule.selector.removeprefix("."), []).append(rule)
         object.__setattr__(theme, "_class_rules", cached)
     return cached

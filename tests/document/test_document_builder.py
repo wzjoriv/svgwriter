@@ -33,11 +33,11 @@ class TestDocument:
             doc.add(svg.Text("go"))
         assert len(link) == 1
 
-    def test_define_title_describe(self) -> None:
+    def test_define_title_description(self) -> None:
         doc = svg.Document(10, 10)
         grad = doc.define(svg.RadialGradient())
         doc.accessible_title("T")
-        doc.describe("D")
+        doc.accessible_description("D")
         assert grad.id and grad.parent is doc.defs
         assert doc.root[0].tag == "title"
         assert doc.get_element_by_id(grad.id) is grad

@@ -149,7 +149,7 @@ class TestStyle:
     def test_style_sheet(self) -> None:
         sheet = StyleSheet().rule(".a", fill="red").rule("#b", {"stroke": "blue"}, stroke_width=2)
         assert len(sheet) == 2
-        assert sheet.css() == ".a { fill:red }\n#b { stroke:blue;stroke-width:2 }"
+        assert sheet.to_css() == ".a { fill:red }\n#b { stroke:blue;stroke-width:2 }"
 
 
 class TestReferences:
