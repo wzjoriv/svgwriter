@@ -423,12 +423,74 @@ rest of the <code class="docutils literal notranslate"><span class="pre">shape</
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
 <td><p>bold <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> text, for text on a <code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">foreground</span></code> text at the <a class="reference internal" href="#type-scale">type scale</a>’s <code class="docutils literal notranslate"><span class="pre">base</span></code> size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heading.1</span></code> … <code class="docutils literal notranslate"><span class="pre">heading.6</span></code></p></td>
+<td><p>bold <code class="docutils literal notranslate"><span class="pre">foreground</span></code> text, sized by the type scale (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code> largest)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
+<td><p>italic <code class="docutils literal notranslate"><span class="pre">muted</span></code> text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p>underlined text in the <code class="docutils literal notranslate"><span class="pre">link</span></code> palette color (<code class="docutils literal notranslate"><span class="pre">secondary</span></code> unless a theme sets it)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footnote</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">muted</span></code> text one scale step below <code class="docutils literal notranslate"><span class="pre">base</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
 <td><p>filled with the status colors</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="type-scale">
+<h2>Type scale<a class="headerlink" href="#type-scale" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">[fonts.scale]</span></code> sets the size of body text (<code class="docutils literal notranslate"><span class="pre">base</span></code>) and the factor between heading levels (<code class="docutils literal notranslate"><span class="pre">ratio</span></code>).
+<code class="docutils literal notranslate"><span class="pre">heading.5</span></code> and <code class="docutils literal notranslate"><span class="pre">body</span></code> are <code class="docutils literal notranslate"><span class="pre">base</span></code>, each level up multiplies by <code class="docutils literal notranslate"><span class="pre">ratio</span></code> (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code> is
+<code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">*</span> <span class="pre">ratio**4</span></code>), and <code class="docutils literal notranslate"><span class="pre">heading.6</span></code> and <code class="docutils literal notranslate"><span class="pre">footnote</span></code> are one step below. The default is base 14 and
+ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</span></code> and <code class="docutils literal notranslate"><span class="pre">print</span></code> use a gentler 1.2, <code class="docutils literal notranslate"><span class="pre">brutalist</span></code> a louder 1.333.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">157</span><span class="p">,</span> <span class="mi">175</span><span class="p">)):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Heading </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Body text at the base size"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A quote, muted and italic"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"quote"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A footnote"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">238</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"footnote"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-2-0.svg" />
+</figure>
+<p>Change the scale and every heading follows; a role entry still wins for one level:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">big</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">fonts</span><span class="o">=</span><span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"base"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}},</span>
+                                     <span class="n">roles</span><span class="o">=</span><span class="p">{</span><span class="s2">"heading.1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">}})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">big</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Bold claim"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Supporting point"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Details in body text."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">126</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-3-0.svg" />
+</figure>
+<p>In a theme file:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[fonts.scale]</span>
+<span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.333</span>
+
+<span class="k">[roles.heading.2]</span><span class="w">   </span><span class="c1"># one level of the scale, overridden</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.primary}"</span>
+</pre></div>
+</div>
+<p>Role names may have number segments (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code>); the CSS class is <code class="docutils literal notranslate"><span class="pre">role-heading-1</span></code>. The
+<a class="reference internal" href="export.html"><span class="std std-doc">Markdown and Word readers</span></a> mark headings, paragraphs, quotes, lists and links with these
+roles, so an imported document restyles with <code class="docutils literal notranslate"><span class="pre">doc.theme</span> <span class="pre">=</span> <span class="pre">...</span></code>.</p>
 </section>
 <section id="built-in-themes">
 <h2>Built-in themes<a class="headerlink" href="#built-in-themes" title="Link to this heading">¶</a></h2>
@@ -479,8 +541,8 @@ entry-point group (see <a class="reference internal" href="extending.html"><span
 <code class="docutils literal notranslate"><span class="pre">one-light</span></code> follow Atom’s One Dark and One Light themes (MIT licensed). Where an official comment grey is
 too faint for caption text, the theme uses a lighter grey from the same palette.</p>
 <p>Palette roles: <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">foreground</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code>, <code class="docutils literal notranslate"><span class="pre">muted</span></code>, <code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> (ink on
-<code class="docutils literal notranslate"><span class="pre">primary</span></code>), <code class="docutils literal notranslate"><span class="pre">secondary</span></code>, <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">shadow</span></code>. Unless a theme gives them, four
-are <a class="reference internal" href="#expressions">expressions</a> over the others:</p>
+<code class="docutils literal notranslate"><span class="pre">primary</span></code>), <code class="docutils literal notranslate"><span class="pre">secondary</span></code>, <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">shadow</span></code>. Unless a theme gives them, five
+are <a class="reference internal" href="#expressions">expressions</a> or references to the others:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -500,6 +562,9 @@ are <a class="reference internal" href="#expressions">expressions</a> over the o
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_primary</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">=readable({palette.primary},</span> <span class="pre">{palette.background},</span> <span class="pre">{palette.foreground})</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{palette.secondary}</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -528,7 +593,7 @@ follow their sources:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-4-0.svg" />
 </figure>
 <p>A role value may also be a reference, <code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;{fonts.sizes.title}&quot;</span></code>, alone or inside
 text (<code class="docutils literal notranslate"><span class="pre">&quot;1px</span> <span class="pre">solid</span> <span class="pre">{palette.border}&quot;</span></code>), or an expression starting with <code class="docutils literal notranslate"><span class="pre">=</span></code>. Unknown roles and references and reference cycles
@@ -562,7 +627,7 @@ Derived values follow their sources: replacing <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-5-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -747,7 +812,7 @@ so threads and async tasks each keep their own; outside any block the default is
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-6-0.svg" />
 </figure>
 </section>
 <section id="theme-files">
@@ -857,6 +922,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
 <li><a class="reference internal" href="#">Themes</a><ul>
 <li><a class="reference internal" href="#roles-in-the-output">Roles in the output</a></li>
 <li><a class="reference internal" href="#standard-roles">Standard roles</a></li>
+<li><a class="reference internal" href="#type-scale">Type scale</a></li>
 <li><a class="reference internal" href="#built-in-themes">Built-in themes</a></li>
 <li><a class="reference internal" href="#variants">Variants</a></li>
 <li><a class="reference internal" href="#expressions">Expressions</a><ul>

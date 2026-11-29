@@ -596,6 +596,39 @@ Objects panel) matches is returned.</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.accessible_title">
+<span class="sig-name descname"><span class="pre">accessible_title</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Title" title="svgwriter.model.elements.structure._descriptive.Title"><span class="pre">Title</span></a></span></span><a class="headerlink" href="#svgwriter.Document.accessible_title" title="Link to this definition">¶</a></dt>
+<dd><p>Add a <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> as the first child of the root: the name screen readers and tooltips use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The accessible name of the document.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Title</em> – The new element.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.describe" title="svgwriter.Document.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a></dt><dd><p>Add a longer description.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Document.title" title="svgwriter.Document.title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">title</span></code></a></dt><dd><p>Add a visible title instead.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">accessible_title</span><span class="p">(</span><span class="s2">"Chart"</span><span class="p">)</span><span class="o">.</span><span class="n">children</span>
+<span class="go">['Chart']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.add">
 <span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="headerlink" href="#svgwriter.Document.add" title="Link to this definition">¶</a></dt>
 <dd><p>Add <em>element</em> at the insertion point and return it.</p>
@@ -631,7 +664,7 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -670,7 +703,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -684,6 +717,37 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 <span class="go">(True, False)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.body">
+<span class="sig-name descname"><span class="pre">body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.text.Text" title="svgwriter.model.elements.text.Text"><span class="pre">Text</span></a></span></span><a class="headerlink" href="#svgwriter.Document.body" title="Link to this definition">¶</a></dt>
+<dd><p>Add body text, styled by the theme’s <code class="docutils literal notranslate"><span class="pre">body</span></code> role (<code class="docutils literal notranslate"><span class="pre">fonts.scale.base</span></code> size).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The text.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Text</em> – The new element, marked with the <code class="docutils literal notranslate"><span class="pre">body</span></code> role.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.Document.title" title="svgwriter.Document.title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">title</span></code></a>, <a class="reference internal" href="#svgwriter.Document.heading" title="svgwriter.Document.heading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">heading</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Sales rose."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">classes</span>
+<span class="go">['role-body']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -716,7 +780,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -735,7 +799,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -772,7 +836,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -789,7 +853,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -808,7 +872,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Document.title" title="svgwriter.Document.title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">title</span></code></a></dt><dd><p>Add a short name.</p>
+<dt><a class="reference internal" href="#svgwriter.Document.accessible_title" title="svgwriter.Document.accessible_title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accessible_title</span></code></a></dt><dd><p>Add a short name.</p>
 </dd>
 </dl>
 </div>
@@ -820,7 +884,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -857,7 +921,7 @@ text and filters draw as in <a class="reference internal" href="#svgwriter.Docum
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -896,7 +960,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -947,7 +1011,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-19-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -979,7 +1043,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1011,7 +1075,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1046,7 +1110,7 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1063,7 +1127,46 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-23-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.heading">
+<span class="sig-name descname"><span class="pre">heading</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.text.Text" title="svgwriter.model.elements.text.Text"><span class="pre">Text</span></a></span></span><a class="headerlink" href="#svgwriter.Document.heading" title="Link to this definition">¶</a></dt>
+<dd><p>Add a heading, styled by the theme’s <code class="docutils literal notranslate"><span class="pre">heading.&lt;level&gt;</span></code> role (sizes from the type scale).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The heading.</p></li>
+<li><p><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – 1 (largest) to 6 (smallest). Defaults to 1.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Text</em> – The new element, marked with the <code class="docutils literal notranslate"><span class="pre">heading.&lt;level&gt;</span></code> role.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>level</em> is not 1 to 6.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.Document.title" title="svgwriter.Document.title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">title</span></code></a>, <a class="reference internal" href="#svgwriter.Document.body" title="svgwriter.Document.body"><code class="xref py py-obj docutils literal notranslate"><span class="pre">body</span></code></a></p>
+<dl class="simple">
+<dt><a class="reference internal" href="theme.html#svgwriter.model.theme.Fonts" title="svgwriter.model.theme.Fonts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.theme.Fonts</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">scale</span></code> sets the heading sizes.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Results"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">classes</span>
+<span class="go">['role-heading-2']</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1101,7 +1204,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-25-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1119,7 +1222,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-26-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1152,7 +1255,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1269,7 +1372,7 @@ uses the document size times <cite>scale</cite>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1346,7 +1449,7 @@ Defaults to None, which raises; there is no default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1382,7 +1485,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1452,7 +1555,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1479,38 +1582,43 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" />
 </figure>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.title">
-<span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Title" title="svgwriter.model.elements.structure._descriptive.Title"><span class="pre">Title</span></a></span></span><a class="headerlink" href="#svgwriter.Document.title" title="Link to this definition">¶</a></dt>
-<dd><p>Add a <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> as the first child of the root.</p>
+<span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.text.Text" title="svgwriter.model.elements.text.Text"><span class="pre">Text</span></a></span></span><a class="headerlink" href="#svgwriter.Document.title" title="Link to this definition">¶</a></dt>
+<dd><p>Add visible title text, styled by the theme’s <code class="docutils literal notranslate"><span class="pre">title</span></code> role.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The accessible name of the document.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The title.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code> (<code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">anchor</span></code>, …).</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Title</em> – The new element.</p>
+<dd class="field-even"><p><em>Text</em> – The new element, marked with the <code class="docutils literal notranslate"><span class="pre">title</span></code> role.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Document.describe" title="svgwriter.Document.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a></dt><dd><p>Add a longer description.</p>
+<dt><a class="reference internal" href="#svgwriter.Document.heading" title="svgwriter.Document.heading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">heading</span></code></a></dt><dd><p>Section headings in six sizes.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Document.accessible_title" title="svgwriter.Document.accessible_title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accessible_title</span></code></a></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> element screen readers announce.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Chart"</span><span class="p">)</span><span class="o">.</span><span class="n">children</span>
-<span class="go">['Chart']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Report"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">classes</span>
+<span class="go">['role-title']</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1561,7 +1669,7 @@ Files and bytes are formats instead: <a class="reference internal" href="#svgwri
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-38-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1593,7 +1701,7 @@ Files and bytes are formats instead: <a class="reference internal" href="#svgwri
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-39-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1630,7 +1738,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-40-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1886,9 +1994,11 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document.__iadd__"><code class="docutils literal notranslate"><span class="pre">Document.__iadd__()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.__iter__"><code class="docutils literal notranslate"><span class="pre">Document.__iter__()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.__len__"><code class="docutils literal notranslate"><span class="pre">Document.__len__()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.accessible_title"><code class="docutils literal notranslate"><span class="pre">Document.accessible_title()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.add"><code class="docutils literal notranslate"><span class="pre">Document.add()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.at"><code class="docutils literal notranslate"><span class="pre">Document.at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.auto_size"><code class="docutils literal notranslate"><span class="pre">Document.auto_size</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.body"><code class="docutils literal notranslate"><span class="pre">Document.body()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.content_bounds"><code class="docutils literal notranslate"><span class="pre">Document.content_bounds()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.current"><code class="docutils literal notranslate"><span class="pre">Document.current</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.define"><code class="docutils literal notranslate"><span class="pre">Document.define()</span></code></a></li>
@@ -1902,6 +2012,7 @@ across) or <code class="docutils literal notranslate"><span class="pre">-portrai
 <li><a class="reference internal" href="#svgwriter.Document.get_element_by_id"><code class="docutils literal notranslate"><span class="pre">Document.get_element_by_id()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.guide"><code class="docutils literal notranslate"><span class="pre">Document.guide()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.guides"><code class="docutils literal notranslate"><span class="pre">Document.guides</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.heading"><code class="docutils literal notranslate"><span class="pre">Document.heading()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.layer"><code class="docutils literal notranslate"><span class="pre">Document.layer()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.layers"><code class="docutils literal notranslate"><span class="pre">Document.layers</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.nest"><code class="docutils literal notranslate"><span class="pre">Document.nest()</span></code></a></li>
