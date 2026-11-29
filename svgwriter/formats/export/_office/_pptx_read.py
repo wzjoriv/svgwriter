@@ -21,6 +21,8 @@ from ._constants import (
     LINE_HEIGHT,
     M_NS,
     P_NS,
+    PAGE_SIZE_NS,
+    PAGE_SIZE_URI,
     POINTS_PER_UNIT,
     PPTX_SIZE_SCALE,
     ROUND_RECT_ADJUST,
@@ -51,9 +53,12 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     if index is not None and not -len(slides) <= index < len(slides):
         raise IndexError(f"the deck has {len(slides)} slides, not slide {index}")
     docs = []
+    page = _page_size(deck)
     for slide in slides if index is None else [slides[index]]:
         size = (deck.slide_width / EMU_PER_UNIT, deck.slide_height / EMU_PER_UNIT)
-        doc = Document(*size)
+        doc = Document(*(page or size))
+        if page is not None:
+            doc.root.view_box = (0, 0, *size)
         drawn: dict[int, list[Any]] = {}
         for shape in slide.shapes:
             _read_shape(doc, shape, drawn)
@@ -66,6 +71,18 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
                 _clicked_effect(element, effect, sources[0])
         docs.append(doc)
     return docs if index is None else docs[0]
+
+
+def _page_size(deck: Any) -> tuple[float, float] | None:
+    """The page size an svgwriter deck was drawn from, if it recorded one; slides may be scaled from it."""
+    for extension in deck.part._element.iterfind(f"{{{P_NS}}}extLst/{{{P_NS}}}ext"):
+        page = extension.find(f"{{{PAGE_SIZE_NS}}}page")
+        if extension.get("uri") == PAGE_SIZE_URI and page is not None:
+            try:
+                return float(page.get("width")), float(page.get("height"))
+            except (TypeError, ValueError):
+                return None
+    return None
 
 
 def _clicked_effect(element: Any, effect: Any, source: Any) -> None:

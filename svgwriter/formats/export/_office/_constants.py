@@ -10,7 +10,7 @@ from typing import Final
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
-    "ACCEL_SCALE", "FALLBACK_DPI", "SCHEME_ALIASES", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "HORIZONTAL_ALIGNS", "VERTICAL_ANCHORS", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS",
+    "ACCEL_SCALE", "FALLBACK_DPI", "SCHEME_ALIASES", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "HORIZONTAL_ALIGNS", "VERTICAL_ANCHORS", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
     "GROUP_CHARS", "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN", "MATHML_NS",
@@ -67,6 +67,10 @@ HEX_COLOR_RE: Final = re.compile(r"[0-9A-Fa-f]{6}")
 TWIPS_PER_UNIT: Final = 15
 LIST_STYLE: Final = "List"
 P_NS: Final = "http://schemas.openxmlformats.org/presentationml/2006/main"
+PAGE_SIZE_NS: Final = "https://github.com/wzjoriv/svgwriter/pptx"
+"""Namespace of the extension recording the page size a deck was drawn from."""
+PAGE_SIZE_URI: Final = "{8F1D2B7C-5E0A-4C1F-9B6E-3D7A2C4E5F60}"
+"""Extension URI of that record; the slide may be scaled to fit PowerPoint's size limits."""
 ANIMATION_KEY: Final = "data-svgwriter-animation"
 """Attribute tying animated elements of an export copy to the shapes drawn from them."""
 TRIGGER_KEY: Final = "data-svgwriter-trigger"

@@ -55,3 +55,14 @@ def test_missing_library_explains_the_extra(monkeypatch):
     monkeypatch.setitem(sys.modules, "docx", None)
     with pytest.raises(ImportError, match=r"svgwriter\[office\]"):
         svg.export.export(_doc(), "docx")
+
+
+@pytest.mark.parametrize("size", [(136, 59), (200, 100), (6000, 4000)])
+def test_pptx_read_back_keeps_the_page_size(size):
+    doc = svg.Document(*size)
+    doc.rect(10, 10, 30, 20, fill="red")
+    data = svg.export.export(doc, "pptx")
+    back = svg.formats.reader("pptx").read(data)
+    assert (back.root.width, back.root.height) == pytest.approx(size)
+    path = next(e for e in back if e.tag == "path")
+    assert path.bbox.width / back.root.view_box.width * size[0] == pytest.approx(30, rel=0.01)
