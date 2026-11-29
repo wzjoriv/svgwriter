@@ -1,6 +1,6 @@
 """
-Role effects and role paints: the ``effect`` key and gradient or pattern fills, checked when a theme is made and
-built against a theme when a document is written.
+Role effects, path effects and paints: the ``effect`` and ``path-effect`` keys and gradient or pattern fills,
+checked when a theme is made and built against a theme when a document is written.
 """
 
 from __future__ import annotations
@@ -13,14 +13,15 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 from ...errors import ThemeError
-from ._constants import EFFECT_LIBRARY, PAINT_KINDS, ROLE_CLASS_PREFIX
+from ._constants import EFFECT_LIBRARY, PAINT_KINDS, PATH_EFFECT_LIBRARY, ROLE_CLASS_PREFIX
 from ._validate import suggest
 
 if TYPE_CHECKING:
     from ..elements.core import Element
     from .theme import Theme
 
-__all__ = ["RoleEffect", "RolePaint", "is_paint_spec", "resolved_options", "paint_id", "role_effect", "role_paint"]
+__all__ = ["RoleEffect", "RolePaint", "RolePathEffect", "is_paint_spec", "resolved_options", "paint_id", "role_effect",
+           "role_paint", "role_path_effect"]
 
 _NAME = "name"
 _NONE = "none"
@@ -95,6 +96,23 @@ class RoleEffect:
 
 
 @dataclass(frozen=True)
+class RolePathEffect:
+    """A path effect a role reshapes each of its shapes with: a registered path effect name and its options."""
+
+    name: str
+    options: Mapping[str, object] = field(default_factory=dict)
+
+    def data(self) -> str | dict[str, object]:
+        """The path effect as a theme file writes it: the name alone, or a table with ``name`` and the options."""
+        return {_NAME: self.name, **self.options} if self.options else self.name
+
+    def apply(self, element: Element, theme: Theme, where: str) -> Element:
+        """A new ``<path>``: *element* reshaped by the effect, as ``element.path_effect(name, **options)`` makes it."""
+        with theme:
+            return element.path_effect(self.name, **resolved_options(theme, where, self.options))  # type: ignore[attr-defined,no-any-return]
+
+
+@dataclass(frozen=True)
 class RolePaint:
     """A gradient or pattern a role paints with: a preset kind, name and options, or a paint element."""
 
@@ -132,15 +150,7 @@ def role_effect(where: str, value: object) -> RoleEffect | None:
     """
     from ..._internal._presets import EFFECTS
 
-    if isinstance(value, str):
-        name, options = value, {}
-    elif isinstance(value, Mapping):
-        options = dict(value)
-        name = options.pop(_NAME, None)
-        if not isinstance(name, str):
-            raise ThemeError(f"{where}: an effect table needs a name, like {{name = \"drop_shadow\", blur = 4}}")
-    else:
-        raise ThemeError(f"{where}: expected an effect name or a table with a name, got {value!r}")
+    name, options = _named(where, value, '{name = "drop_shadow", blur = 4}')
     if name == _NONE and not options:
         return None
     importlib.import_module(EFFECT_LIBRARY)
@@ -150,6 +160,38 @@ def role_effect(where: str, value: object) -> RoleEffect | None:
     options = {key: _option_value(f"{where}.{key}", item) for key, item in options.items()}
     _options(where, effect, f"effect {name!r}", options, 1)
     return RoleEffect(name, MappingProxyType(options))
+
+
+def _named(where: str, value: object, example: str) -> tuple[str, dict[str, object]]:
+    """The name and options of an effect value: ``"name"`` or a table ``{name = "...", option = ...}``."""
+    if isinstance(value, str):
+        return value, {}
+    if isinstance(value, Mapping):
+        options = dict(value)
+        name = options.pop(_NAME, None)
+        if isinstance(name, str):
+            return name, options
+        raise ThemeError(f"{where}: an effect table needs a name, like {example}")
+    raise ThemeError(f"{where}: expected an effect name or a table with a name, got {value!r}")
+
+
+def role_path_effect(where: str, value: object) -> RolePathEffect | None:
+    """The path effect a role's ``path-effect`` value names: ``"roughen"`` or ``{"name": "roughen", "deviation": 2}``.
+
+    ``"none"`` gives None (a variant that drops one). Unknown names and options suggest close ones.
+    """
+    from ..._internal._presets import PATH_EFFECTS
+
+    name, options = _named(where, value, '{name = "roughen", deviation = 2}')
+    if name == _NONE and not options:
+        return None
+    importlib.import_module(PATH_EFFECT_LIBRARY)
+    effect = PATH_EFFECTS.find(name)
+    if effect is None:
+        raise ThemeError(f"{where}: unknown path effect {name!r}{suggest(name, PATH_EFFECTS.list())}")
+    options = {key: _option_value(f"{where}.{key}", item) for key, item in options.items()}
+    _options(where, effect, f"path effect {name!r}", options, 1)
+    return RolePathEffect(name, MappingProxyType(options))
 
 
 def is_paint_spec(value: object) -> bool:

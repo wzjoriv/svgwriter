@@ -1,6 +1,6 @@
 """
 The built-in themes: light (the default), dark, paper, print, mono, noir, brutalist, dracula, alucard,
-one-dark and one-light.
+one-dark, one-light and sketch.
 """
 
 from __future__ import annotations

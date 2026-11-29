@@ -15,10 +15,10 @@ import tomlkit
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
-from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, MOTION_DEFAULTS
+from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, MOTION_DEFAULTS, PATH_EFFECT_KEY
 from ._resolve import resolve_value
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
-from ._specs import RolePaint, is_paint_spec, role_effect, role_paint
+from ._specs import RolePaint, is_paint_spec, role_effect, role_paint, role_path_effect
 from ._toml_read import parse_document, read_property
 from .fonts import Fonts, family_data
 
@@ -82,6 +82,8 @@ class _Table:
 
     def put(self, key: str, source: object, value: TomlValue, implicit: object = _MISSING) -> None:
         """Write *value* unless the file already holds *source* or leaving the key out gives *implicit*."""
+        if self._table is not None and key not in self._table and key.replace("-", "_") in self._table:
+            key = key.replace("-", "_")  # the file spells it path_effect
         if self._table is not None and key in self._table:
             try:
                 current = read_property(key, key, self._table[key].unwrap())
@@ -164,8 +166,8 @@ def _role_properties(theme: Theme, source: object) -> Style:
 
 def _special(where: str, prop: str, raw: object) -> object:
     """An effect or paint written as a file holds it: a name or an inline table (a paint element is an error)."""
-    if prop == EFFECT_KEY:
-        effect = role_effect(where, raw)
+    if prop in (EFFECT_KEY, PATH_EFFECT_KEY):
+        effect = (role_effect if prop == EFFECT_KEY else role_path_effect)(where, raw)
         return "none" if effect is None else effect.data()
     paint: RolePaint = role_paint(where, raw)
     return paint.data()
@@ -181,7 +183,7 @@ def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
         base_properties = Style(base_source) if isinstance(base_source, Mapping) and not callable(source) else {}
         for prop, raw in _role_properties(theme, source).items():
             where = f"roles.{name}.{prop}"
-            if prop == EFFECT_KEY or is_paint_spec(raw):
+            if prop in (EFFECT_KEY, PATH_EFFECT_KEY) or is_paint_spec(raw):
                 value = _special(where, prop, raw)
                 table.put(prop, value, _plain(value), base_properties.get(prop, _MISSING))
                 continue
@@ -216,4 +218,23 @@ def theme_to_toml(theme: Theme) -> str:
     _write_fonts(theme, base, root.child("fonts", super_table=True))
     _write_motion(theme, base, root.child("motion"))
     _write_roles(theme, base, root.child("roles", super_table=True))
+    _write_dark(theme, base, root)
     return tomlkit.dumps(document)
+
+
+def _write_dark(theme: Theme, base: Theme | None, root: _Table) -> None:
+    """``dark = "name"`` for a registered dark theme, else a ``[dark]`` table of what differs from the light side."""
+    from .theme import THEMES
+
+    dark = theme.dark
+    if dark is None or (base is not None and base.dark == dark and root.get("dark") is None):
+        return
+    if THEMES.find(dark.name, plugins=False) is dark:
+        root.put("dark", dark.name, dark.name)
+        return
+    light = theme.replace(dark="none")
+    table = root.child("dark", super_table=True)
+    _write_palette(dark, light, table.child("palette"))
+    _write_fonts(dark, light, table.child("fonts", super_table=True))
+    _write_motion(dark, light, table.child("motion"))
+    _write_roles(dark, light, table.child("roles", super_table=True))

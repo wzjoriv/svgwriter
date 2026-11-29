@@ -11,7 +11,7 @@ from .._internal._hover import hover_sheet
 from ..model.attributes.rules import set_class_rules
 from ..model.elements.core import refresh_shared
 from ..model.layout import settle
-from ..model.theme.sheet import applied, role_rules
+from ..model.theme.sheet import applied, check_color_scheme, role_rules
 from ..model.theme.theme import Theme, set_document_theme
 
 
@@ -40,10 +40,43 @@ class Theming:
         set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]
         set_document_theme(self.root, self._theme)  # type: ignore[attr-defined]
 
+    @property
+    def color_scheme(self) -> str:
+        """Which side of a paired theme (see :attr:`Theme.dark <svgwriter.Theme.dark>`) the output shows.
+
+        ``"auto"`` (the default) lets SVG and HTML follow the viewer's light or dark setting, while formats
+        with one look (PNG, PDF, Office, ...) show the light side; ``"light"`` or ``"dark"`` shows that side
+        everywhere. Themes without a pairing look the same either way.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(20, 20, theme=svg.themes.get("light").replace(dark="dark"))
+        >>> _ = doc.circle(10, 10, 5).as_role("shape")
+        >>> "prefers-color-scheme" in doc.to_string()
+        True
+        >>> doc.color_scheme = "dark"
+        >>> "prefers-color-scheme" in doc.to_string(), "#99f6e4" in doc.to_string()
+        (False, True)
+        """
+        return self.__dict__.get("_color_scheme", "auto")  # type: ignore[no-any-return]
+
+    @color_scheme.setter
+    def color_scheme(self, value: str) -> None:
+        self.__dict__["_color_scheme"] = check_color_scheme(value)
+
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
         refresh_shared(self.root)
-        with applied(self._theme, self.root), hover_sheet(self.root, self._theme):
-            settle(self.root)
-            with self._sized():
-                yield
+        scheme = self.color_scheme
+        shown = self._theme.dark if scheme == "dark" and self._theme.dark is not None else self._theme
+        if shown is not self._theme:
+            set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
+        try:
+            with applied(self._theme, self.root, scheme), hover_sheet(self.root, shown):
+                settle(self.root)
+                with self._sized():
+                    yield
+        finally:
+            if shown is not self._theme:
+                set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]

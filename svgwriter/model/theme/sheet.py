@@ -4,13 +4,24 @@ The theme ``<style>`` sheet of a tree: the roles it uses and the sheet written w
 
 from __future__ import annotations
 
+import re
 from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 from ...errors import ThemeError
 from ..color.color import Color
-from ._constants import ROLE_CLASS_PREFIX, SHEET_THEME_NAME, STYLE_ID
+from ._constants import (
+    DARK_HOSTS,
+    DARK_MEDIA,
+    LIGHT_HOSTS,
+    PAGE_UNIT_RE,
+    ROLE_ATTRIBUTES,
+    ROLE_CLASS_PREFIX,
+    SHEET_THEME_NAME,
+    STYLE_ID,
+    UNIT_DIGITS,
+)
 from ._expression import is_expression
 from ._resolve import resolve_role
 from ._validate import suggest
@@ -20,8 +31,8 @@ if TYPE_CHECKING:
     from ..attributes.rules import Rule
     from ..elements.core import Element
 
-__all__ = ["STYLE_ID", "applied", "role_rules", "sheet_theme", "themed_properties", "unknown_role_message",
-           "used_roles"]
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+           "unknown_role_message", "used_roles"]
 
 
 def used_roles(theme: Theme, root: Element) -> list[str]:
@@ -91,8 +102,95 @@ def unknown_role_message(theme: Theme, element: Element, name: str) -> str:
             f"{suggest(role, theme.roles)}")
 
 
+def check_color_scheme(value: str) -> str:
+    """Return *value* if it is a ``Document.color_scheme`` choice, else raise ValueError suggesting one."""
+    from ._constants import COLOR_SCHEMES
+
+    if value not in COLOR_SCHEMES:
+        raise ValueError(f"color_scheme must be one of {', '.join(map(repr, COLOR_SCHEMES))}, got {value!r}"
+                         f"{suggest(str(value), COLOR_SCHEMES)}")
+    return value
+
+
+def sheet_css(theme: Theme, roles: list[str]) -> str:
+    """The theme sheet text for *roles*: their rules, and for a paired theme the dark side's rules.
+
+    The dark rules come three ways: under ``@media (prefers-color-scheme: dark)``, for the viewer's
+    setting; behind the classes notebook pages carry in a dark theme (VS Code's ``body.vscode-dark``,
+    JupyterLab's ``data-jp-theme-light="false"``), which win whatever the system setting; and the light
+    rules again behind the light-theme classes inside the media block, so a light notebook stays light.
+    Only roles whose style differs between the two sides are repeated, with the properties that differ.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import sheet_css
+    >>> css = sheet_css(svg.themes.get("mono").replace(dark="dark"), ["dot"])
+    >>> css.splitlines()[:3]
+    ['.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }', '@media (prefers-color-scheme: dark) {', '.role-dot { fill:#b45309;stroke:#99f6e4 }']
+    """
+    from ..attributes.style import StyleSheet
+
+    css = theme.css(roles).css()
+    dark = theme.dark
+    if dark is None:
+        return css
+    changed = [role for role in roles if role in dark._styles
+               and dark._style_texts()[role] != theme._style_texts()[role]]
+    if not changed:
+        return css
+
+    def declarations(side: Theme, other: Theme, role: str) -> dict[str, object]:
+        mine, theirs = side._style_texts()[role], other._style_texts()[role]
+        keep = mine.keys() != theirs.keys()  # a property only one side sets cannot be undone: repeat them all
+        return {name: value for name, value in side._styles[role].items()
+                if name not in ROLE_ATTRIBUTES and (keep or mine[name] != theirs[name])}
+
+    def rules(side: Theme, other: Theme, hosts: tuple[str, ...]) -> str:
+        return StyleSheet(
+            (", ".join(f"{host} {Theme.selector(role)}" for host in hosts) if hosts else Theme.selector(role),
+             declarations(side, other, role))
+            for role in changed).css()
+
+    return "\n".join([css, f"{DARK_MEDIA} {{", rules(dark, theme, ()), "}", rules(dark, theme, DARK_HOSTS),
+                      f"{DARK_MEDIA} {{", rules(theme, dark, LIGHT_HOSTS), "}"])
+
+
+def page_lengths(text: str, root: Element) -> str:
+    """Role CSS *text* with lengths in absolute units (``1mm``, ``2pt``) as user units of the document *root*.
+
+    A physically sized document counts user units in its page unit, so ``1mm`` on an A4 page is ``1px``
+    there (one millimetre); elsewhere a length converts at 96 user units per inch. Quoted text, ``px`` and
+    relative units (``em``, ``%``) stay as written.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import page_lengths
+    >>> page_lengths("stroke-width:0.5mm", svg.Document(size="a4").root)
+    'stroke-width:0.5px'
+    >>> page_lengths("stroke-width:1in;font-family:'2mm Sans'", svg.Document(100, 100).root)
+    "stroke-width:96px;font-family:'2mm Sans'"
+    """
+    if not any(unit in text for unit in ("pt", "pc", "mm", "cm", "in", "Q")):
+        return text
+    from ..._internal._page import page_length, page_unit
+    from ..units.lengths import Length
+
+    unit = page_unit(root)
+
+    def convert(match: re.Match[str]) -> str:
+        if match.group(1) is None:
+            return match.group(0)
+        length = Length(float(match.group(1)), match.group(2))
+        value = page_length(length, unit) if unit is not None else length.to_user_units()
+        return f"{round(float(value), UNIT_DIGITS):g}px"  # type: ignore[arg-type]
+
+    return PAGE_UNIT_RE.sub(convert, text)
+
+
 @contextmanager
-def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
+def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generator[None, None, None]:
     """Hold the theme sheet in *root* for the duration of the block.
 
     The sheet is a ``<style id="svgwriter-theme">`` with rules for the roles in use. An existing one
@@ -107,6 +205,9 @@ def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
         The theme to apply.
     root : Element
         The root ``<svg>``.
+    color_scheme : {"auto", "light", "dark"}, optional
+        For a paired theme: ``"auto"`` writes both sides (see :func:`sheet_css`), ``"light"`` and ``"dark"``
+        one. Defaults to ``"auto"``.
 
     Yields
     ------
@@ -123,8 +224,12 @@ def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
     >>> len(root)
     1
     """
+    from ._font_check import check_families
     from ._output import theme_output
 
+    paired = theme.dark is not None and color_scheme == "auto"
+    if theme.dark is not None and color_scheme == "dark":
+        theme = theme.dark
     roles = used_roles(theme, root)
     existing = root.get_element_by_id(STYLE_ID)
     with theme_output(theme, roles, root) as changed:
@@ -133,7 +238,10 @@ def applied(theme: Theme, root: Element) -> Generator[None, None, None]:
         if not roles and existing is None:
             yield
             return
-        with _role_attributes(theme, roles, root), _sheet(theme, roles, root, existing):
+        check_families(theme, roles)
+        if paired:
+            check_families(theme.dark, [role for role in roles if role in theme.dark._styles])  # type: ignore[union-attr]
+        with _role_attributes(theme, roles, root), _sheet(theme, roles, root, existing, paired):
             yield
 
 
@@ -148,7 +256,8 @@ def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator
             for name in str(element.attributes.get("class", "")).split():
                 for key, value in by_class.get(name, {}).items():
                     if key not in element.attributes:
-                        element.attributes[key] = value
+                        converted = page_lengths(str(value), root)
+                        element.attributes[key] = converted.removesuffix("px") if converted != str(value) else value
                         added.append((element, key))
     try:
         yield
@@ -158,11 +267,12 @@ def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator
 
 
 @contextmanager
-def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | None) -> Generator[None, None, None]:
-    """Hold the role style sheet in *root* for the block."""
+def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | None,
+           paired: bool) -> Generator[None, None, None]:
+    """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""
     from ..elements.structure import StyleElement, Title
 
-    css = theme.css(roles).css()
+    css = page_lengths(sheet_css(theme, roles) if paired else theme.css(roles).css(), root)
     if isinstance(existing, StyleElement):
         saved = existing.css
         existing.css = css
@@ -219,7 +329,7 @@ def sheet_theme(root: Element) -> Theme | None:
             roles = used_roles(theme, root)
         except ThemeError:
             continue
-        if theme.css(roles).css() == css:
+        if sheet_css(theme, roles) == css:
             return theme
     prefix = "." + ROLE_CLASS_PREFIX
     roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):

@@ -11,7 +11,7 @@ from collections.abc import Callable
 
 from ...errors import ThemeError
 from ..color.color import Color
-from ._constants import COMPARISONS, CONDITIONAL, EXPRESSION_MARK
+from ._constants import ABSOLUTE_UNITS, COMPARISONS, CONDITIONAL, EXPRESSION_MARK, LENGTH_UNIT, UNIT_DIGITS
 from ._functions import FUNCTIONS, Value, kind
 from ._lexer import ExpressionError
 from ._parser import Binary, Call, Literal, Node, Reference, Unary, check_magnitude, parse
@@ -88,14 +88,47 @@ def _compare(operator: str, left: Value, right: Value) -> bool:
     return first >= second
 
 
-class _Evaluator:
-    __slots__ = ("_lookup",)
+def _units(node: Node) -> list[str]:
+    """The units written after numbers in *node*, in reading order."""
+    if isinstance(node, Literal):
+        return [node.unit] if node.unit else []
+    if isinstance(node, Unary):
+        return _units(node.operand)
+    if isinstance(node, Binary):
+        return _units(node.left) + _units(node.right)
+    if isinstance(node, Call):
+        return [unit for argument in node.arguments for unit in _units(argument)]
+    return []
 
-    def __init__(self, lookup: Lookup) -> None:
+
+def _target_unit(units: list[str]) -> str:
+    """The unit an expression computes in: its one relative unit, or the first absolute unit other than px.
+
+    Only px (or none) gives ``""``: plain numbers, as before units. Raises ExpressionError for a relative unit
+    mixed with another unit, which no conversion relates.
+    """
+    distinct = list(dict.fromkeys(units))
+    relative = [unit for unit in distinct if unit not in ABSOLUTE_UNITS]
+    if relative:
+        if len(distinct) > 1:
+            raise ExpressionError(f"cannot mix units {distinct[0]!r} and {distinct[1]!r}")
+        return relative[0]
+    return next((unit for unit in distinct if unit != LENGTH_UNIT), "")
+
+
+class _Evaluator:
+    __slots__ = ("_lookup", "_unit")
+
+    def __init__(self, lookup: Lookup, unit: str = "") -> None:
         self._lookup = lookup
+        self._unit = unit
 
     def run(self, node: Node) -> Value:
         if isinstance(node, Literal):
+            if node.unit and self._unit and node.unit != self._unit:
+                from ..units.lengths import Length
+
+                return Length(float(node.value), node.unit).to(self._unit).value  # type: ignore[arg-type]
             return node.value
         if isinstance(node, Reference):
             return self._reference(node.path)
@@ -155,7 +188,7 @@ def evaluate(text: str, lookup: Lookup, where: str) -> Value:
     Returns
     -------
     bool or int or float or str or Color
-        The value.
+        The value. A number computed with a unit comes back as CSS text: ``"=1mm * 2"`` gives ``"2mm"``.
 
     Raises
     ------
@@ -169,8 +202,13 @@ def evaluate(text: str, lookup: Lookup, where: str) -> Value:
     21.0
     """
     try:
-        return _Evaluator(lookup).run(parse(text.lstrip().removeprefix(EXPRESSION_MARK).strip()))
+        tree = parse(text.lstrip().removeprefix(EXPRESSION_MARK).strip())
+        unit = _target_unit(_units(tree))
+        result = _Evaluator(lookup, unit).run(tree)
     except ExpressionError as error:
         raise ThemeError(f"{where}: {error}") from None
     except RecursionError:
         raise ThemeError(f"{where}: nested too deeply") from None
+    if unit and kind(result) == "number":
+        return f"{round(result, UNIT_DIGITS):g}{unit}"  # type: ignore[arg-type]
+    return result

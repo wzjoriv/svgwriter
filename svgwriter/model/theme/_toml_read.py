@@ -17,8 +17,9 @@ from ..color.color import Color
 from ._constants import (
     ARRAY_CHANNELS,
     ARRAY_INTEGER_MAX,
+    DARK_KEYS,
     DEFAULT_THEME,
-    EFFECT_KEY,
+    EFFECT_TABLE_KEYS,
     FILE_FONT_KEYS,
     FILE_KEYS,
     FONT_TABLES,
@@ -82,8 +83,9 @@ def _option(where: str, value: object) -> object:
 
 
 def read_property(where: str, key: str, value: object) -> object:
-    """One role property from a file: a value, or for ``effect``, ``fill`` and ``stroke`` an inline table."""
-    if isinstance(value, Mapping) and (key == EFFECT_KEY or key in PAINT_SPEC_PROPERTIES):
+    """One role property from a file: a value, or for ``effect``, ``path-effect``, ``fill`` and ``stroke`` an inline
+    table."""
+    if isinstance(value, Mapping) and (key in EFFECT_TABLE_KEYS or key in PAINT_SPEC_PROPERTIES):
         return {name: _option(f"{where}.{name}", item) for name, item in value.items()}
     return read_value(where, value)
 
@@ -135,7 +137,7 @@ def read_roles(table: Mapping[str, Any], prefix: str = "") -> dict[str, dict[str
     roles: dict[str, dict[str, object]] = {}
     properties: dict[str, object] = {}
     for key, value in table.items():
-        if isinstance(value, Mapping) and key != EFFECT_KEY and key not in PAINT_SPEC_PROPERTIES:
+        if isinstance(value, Mapping) and key not in EFFECT_TABLE_KEYS and key not in PAINT_SPEC_PROPERTIES:
             roles.update(read_roles(value, f"{prefix}{key}."))
         else:
             properties[key] = read_property(f"roles.{prefix}{key}", key, value)
@@ -159,9 +161,33 @@ def theme_from_toml(text: str, folder: Path | None = None) -> Theme:
         base = themes.get(base_name)
     except KeyError:
         raise ThemeError(f"extends: unknown theme {base_name!r}{suggest(base_name, themes.list())}") from None
-    palette = {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()}
-    motion = {k: _option(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()}
-    theme = base.replace(name=_text("name", data.get("name", base.name)), palette=palette,
-                         fonts=_fonts(_table("fonts", data.get("fonts", {})), folder),
-                         roles=read_roles(_table("roles", data.get("roles", {}))), motion=motion)
+    changes = _changes(data, folder)
+    if "dark" in data:
+        changes["dark"] = _dark(data["dark"], folder)
+    theme = base.replace(name=_text("name", data.get("name", base.name)), **changes)
     return theme._from_file(base_name, text)
+
+
+def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> dict[str, Any]:
+    """The ``palette``, ``fonts``, ``roles`` and ``motion`` tables of *data* as ``Theme.replace`` keywords."""
+    try:
+        return {
+            "palette": {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()},
+            "fonts": _fonts(_table("fonts", data.get("fonts", {})), folder),
+            "roles": read_roles(_table("roles", data.get("roles", {}))),
+            "motion": {k: _option(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()},
+        }
+    except ThemeError as error:
+        raise ThemeError(f"{prefix}{error}") from None
+
+
+def _dark(value: object, folder: Path | None) -> object:
+    """The ``dark`` entry: a registered theme name, or a table of changes over the light theme."""
+    if isinstance(value, str):
+        return value
+    table = _table("dark", value)
+    unknown = sorted(set(table) - set(DARK_KEYS))
+    if unknown:
+        raise ThemeError(f"dark: unknown key {unknown[0]!r}{suggest(unknown[0], DARK_KEYS)}; a [dark] table holds "
+                         f"{', '.join(DARK_KEYS)}")
+    return {key: item for key, item in _changes(table, folder, "dark.").items() if item}

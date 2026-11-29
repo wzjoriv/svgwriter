@@ -14,10 +14,12 @@ from ..._internal._registry import Catalogue, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import (
+    DARK_KEYS,
     DEFAULT_THEME,
     DOCUMENT_THEME_KEY,
     EFFECT_KEY,
     MOTION_DEFAULTS,
+    PATH_EFFECT_KEY,
     ROLE_ATTRIBUTES,
     ROLE_CLASS_PREFIX,
     ROLE_STATES,
@@ -34,7 +36,7 @@ from .palette import Palette, PaletteSource
 if TYPE_CHECKING:
     from ...types import StyleLike
     from ..elements.core import Element
-    from ._specs import RoleEffect, RolePaint
+    from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "RoleSource", "Theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
            "remember_effect", "role_state", "set_document_theme", "theme_probe"]
@@ -45,6 +47,7 @@ THEMES: Final[Registry[Theme]] = Registry("theme")
 """The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
 themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
 """Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""
+_NONE: Final = "none"
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
 
@@ -63,8 +66,9 @@ def _check_state(name: str, roles: Mapping[str, object], specials: dict[str, Any
     if parent not in roles:
         raise ThemeError(f"roles.{name}: {kind!r} is a state of role {parent!r}, which the theme lacks"
                          f"{suggest(parent, [r for r in roles if role_state(r) is None])}")
-    if specials.get(EFFECT_KEY) is not None:
-        raise ThemeError(f"roles.{name}.effect: a {kind} state cannot add an effect; set it on {parent!r}")
+    for key in (EFFECT_KEY, PATH_EFFECT_KEY):
+        if specials.get(key) is not None:
+            raise ThemeError(f"roles.{name}.{key}: a {kind} state cannot add an effect; set it on {parent!r}")
 
 
 def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, Any]) -> Callable[[Theme], Style]:
@@ -94,13 +98,17 @@ class Theme(ThemeFiles, Drawable):
         properties (values may be literals, ``"{palette.name}"``/``"{fonts.sizes.name}"``
         references, expressions such as ``"={fonts.sizes.text} * 1.5"`` or functions of the theme) or a
         function of the theme returning one. A role may also name an ``effect`` (``"drop_shadow"`` or
-        ``{"name": "drop_shadow", "blur": 4}``) applied to its elements when a document is written, and
+        ``{"name": "drop_shadow", "blur": 4}``) applied to its elements when a document is written, a
+        ``path_effect`` (``"roughen"`` or ``{"name": "roughen", "deviation": 2}``) that redraws its shapes, and
         paint ``fill`` or ``stroke`` with a gradient or pattern (``{"gradient": "theme", "angle": 90}`` or a
         paint element). A role named ``<role>.hover``, ``.active`` or ``.focus`` styles ``<role>`` in that
         state. Defaults to None.
     motion : mapping, optional
         Animation defaults: ``duration`` and ``stagger`` in seconds and an ``easing`` name, used by
         ``element.animate`` presets when the caller gives none. Defaults to None (1 s, linear, 0.2 s).
+    dark : Theme or str or mapping, optional
+        A dark theme to pair with (see :attr:`dark`): a theme, a registered name, or changes
+        (``palette``, ``fonts``, ``roles``, ``motion``) over this theme. Defaults to None (no pairing).
 
     Raises
     ------
@@ -132,8 +140,8 @@ class Theme(ThemeFiles, Drawable):
     'brand'
     """
 
-    __slots__ = ("_class_rules", "_document", "_effects", "_extends", "_fonts", "_motion", "_name", "_paints",
-                 "_palette", "_roles", "_styles")
+    __slots__ = ("_class_rules", "_dark", "_dark_source", "_document", "_effects", "_extends", "_fonts", "_motion", "_name", "_paints",
+                 "_palette", "_path_effects", "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
         """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
@@ -142,7 +150,8 @@ class Theme(ThemeFiles, Drawable):
         return theme_picture(self)
 
     def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource], fonts: Fonts | None = None,
-                 roles: Mapping[str, RoleSource] | None = None, motion: Mapping[str, Any] | None = None) -> None:
+                 roles: Mapping[str, RoleSource] | None = None, motion: Mapping[str, Any] | None = None,
+                 dark: Theme | str | Mapping[str, Any] | None = None) -> None:
         sources = palette.sources if isinstance(palette, Palette) else palette
         object.__setattr__(self, "_name", str(name))
         object.__setattr__(self, "_palette", Palette({**DERIVED_PALETTE, **sources}))
@@ -152,6 +161,7 @@ class Theme(ThemeFiles, Drawable):
         object.__setattr__(self, "_roles", MappingProxyType(merged))
         styles: dict[str, Style] = {}
         effects: dict[str, RoleEffect] = {}
+        path_effects: dict[str, RolePathEffect] = {}
         paints: dict[str, dict[str, RolePaint]] = {}
         for role, source in merged.items():
             specials: dict[str, Any] = {}
@@ -161,14 +171,43 @@ class Theme(ThemeFiles, Drawable):
                 if "filter" in styles[role]:
                     raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
                 effects[role] = specials[EFFECT_KEY]
+            if specials.get(PATH_EFFECT_KEY) is not None:
+                path_effects[role] = specials[PATH_EFFECT_KEY]
             if PAINTS in specials:
                 paints[role] = specials[PAINTS]
         object.__setattr__(self, "_styles", styles)
         object.__setattr__(self, "_effects", effects)
+        object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_document", None)
         object.__setattr__(self, "_class_rules", None)
+        object.__setattr__(self, "_dark_source", dark)
+        object.__setattr__(self, "_dark", None)
+        object.__setattr__(self, "_dark", self._dark_variant(dark))
+
+    def _dark_variant(self, dark: Theme | str | Mapping[str, Any] | None) -> Theme | None:
+        """The dark theme *dark* names: a theme, a registered name, or changes over this theme."""
+        if dark is None:
+            return None
+        if isinstance(dark, str):
+            try:
+                found = themes.get(dark)
+            except KeyError:
+                raise ThemeError(f"dark: unknown theme {dark!r}{suggest(dark, themes.list())}") from None
+        elif isinstance(dark, Theme):
+            found = dark
+        elif isinstance(dark, Mapping):
+            unknown = sorted(set(dark) - set(DARK_KEYS))
+            if unknown:
+                raise ThemeError(f"dark: unknown key {unknown[0]!r}{suggest(unknown[0], DARK_KEYS)}; a dark table "
+                                 f"changes the {', '.join(DARK_KEYS)} of the light theme")
+            found = self.replace(dark=_NONE, **dark)
+        else:
+            raise ThemeError(f"dark: expected a theme, a theme name or a table of changes, got {dark!r}")
+        if found._dark is not None:
+            raise ThemeError(f"dark: theme {found.name!r} is paired with a dark theme of its own; pair a plain theme")
+        return found
 
     def _from_file(self, extends: str | None, document: str | None) -> Theme:
         object.__setattr__(self, "_extends", extends)
@@ -232,6 +271,27 @@ class Theme(ThemeFiles, Drawable):
         """
         return self._motion
 
+    @property
+    def dark(self) -> Theme | None:
+        """The dark theme this one is paired with, or None.
+
+        A paired theme writes the dark theme's role styles under ``@media (prefers-color-scheme: dark)`` in
+        SVG and HTML, so the drawing follows the viewer's setting (and the notebook's own theme in VS Code
+        and JupyterLab). Formats with one look (PNG, PDF, Office, ...) use the light side unless
+        :attr:`Document.color_scheme <svgwriter.Document.color_scheme>` picks ``"dark"``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> paired = svg.themes.get("light").replace(dark="dark")
+        >>> paired.dark.name, svg.themes.get("light").dark is None
+        ('dark', True)
+        >>> night = {"palette": {"background": "#2b2620", "foreground": "#f3ecdf"}}
+        >>> svg.themes.get("paper").replace(dark=night).dark.palette.background.hex
+        '#2b2620'
+        """
+        return self._dark
+
     def effect(self, role: str) -> Mapping[str, object] | None:
         """The effect *role* applies to its elements when a document is written, or None.
 
@@ -259,6 +319,36 @@ class Theme(ThemeFiles, Drawable):
         """
         self.style(role)
         found = self._effects.get(role)
+        return None if found is None else MappingProxyType({"name": found.name, **found.options})
+
+    def path_effect(self, role: str) -> Mapping[str, object] | None:
+        """The path effect that reshapes *role*'s shapes when a document is written, or None.
+
+        Parameters
+        ----------
+        role : str
+            The role name.
+
+        Returns
+        -------
+        mapping or None
+            ``name`` (a registered path effect, see ``svg.registry.path_effect``) and its options.
+
+        Raises
+        ------
+        ThemeError
+            If the theme has no such role.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dict(svg.themes.get("sketch").path_effect("box"))
+        {'name': 'roughen', 'segment': 8, 'deviation': 1.0}
+        >>> svg.themes.get("light").path_effect("box") is None
+        True
+        """
+        self.style(role)
+        found = self._path_effects.get(role)
         return None if found is None else MappingProxyType({"name": found.name, **found.options})
 
     def style(self, role: str) -> Style:
@@ -400,7 +490,7 @@ class Theme(ThemeFiles, Drawable):
 
     def replace(self, *, name: str | None = None, palette: Mapping[str, PaletteSource] | None = None,
                 fonts: Fonts | Mapping[str, Any] | None = None, roles: Mapping[str, RoleSource] | None = None,
-                motion: Mapping[str, Any] | None = None) -> Theme:
+                motion: Mapping[str, Any] | None = None, dark: Theme | str | Mapping[str, Any] | None = None) -> Theme:
         """A variant: palette entries, font values and role properties merge into this theme's.
 
         A variant of a registered theme extends it; a variant of anything else keeps what that
@@ -420,6 +510,11 @@ class Theme(ThemeFiles, Drawable):
             Defaults to None.
         motion : mapping, optional
             ``duration``, ``easing`` or ``stagger`` entries to replace. Defaults to None.
+        dark : Theme or str or mapping, optional
+            Pair the variant with a dark theme (see :attr:`dark`): a theme, a registered name, or changes
+            (``palette``, ``fonts``, ``roles``, ``motion``) over the variant itself. ``"none"`` drops the
+            pairing. Defaults to None, which keeps this theme's pairing; changes given as a mapping apply over the
+            variant, so they follow its new palette.
 
         Returns
         -------
@@ -445,8 +540,11 @@ class Theme(ThemeFiles, Drawable):
                 merged[role] = source
         if isinstance(fonts, Mapping):
             fonts = self._fonts.replace(**fonts)
+        if dark is None:
+            dark = self._dark_source
         variant = Theme(name if name is not None else self._name, self._palette.replace(**(palette or {})),
-                        fonts if fonts is not None else self._fonts, merged, {**self._motion, **(motion or {})})
+                        fonts if fonts is not None else self._fonts, merged, {**self._motion, **(motion or {})},
+                        None if isinstance(dark, str) and dark == _NONE else dark)
         if THEMES.find(self._name, plugins=False) is self:
             return variant._from_file(self._name, None)
         return variant._from_file(self._extends, self._document)
@@ -520,9 +618,9 @@ class Theme(ThemeFiles, Drawable):
         if not isinstance(other, Theme):
             return NotImplemented
         return (self._name, self._palette, self._fonts.to_dict(), self._style_texts(), dict(self._motion),
-                self._effects, self._paints) == (other._name, other._palette, other._fonts.to_dict(),
-                                                 other._style_texts(), dict(other._motion), other._effects,
-                                                 other._paints)
+                self._effects, self._path_effects, self._paints) == (
+            other._name, other._palette, other._fonts.to_dict(), other._style_texts(), dict(other._motion),
+            other._effects, other._path_effects, other._paints) and self._dark == other._dark
 
     def _style_texts(self) -> dict[str, dict[str, str]]:
         return {role: {k: str(v) for k, v in style.items()} for role, style in self._styles.items()}
