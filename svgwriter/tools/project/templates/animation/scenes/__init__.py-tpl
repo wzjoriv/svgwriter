@@ -1,0 +1,5 @@
+"""The animation's scenes, one `Scene` class each."""
+
+from .intro import Intro
+
+__all__ = ["Intro"]

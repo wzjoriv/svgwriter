@@ -1,0 +1,5 @@
+"""The diagram's pieces: functions that take options and return the elements they made."""
+
+from .boxes import Box, box, link
+
+__all__ = ["Box", "box", "link"]

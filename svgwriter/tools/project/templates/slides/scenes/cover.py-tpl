@@ -1,0 +1,20 @@
+"""The title slide."""
+
+from animations import rise
+from components import title_block
+
+import svgwriter as svg
+
+from .base import MARGIN, Slide
+
+
+class Cover(Slide):
+    """The deck's name, fading in, beside a rising star."""
+
+    def draw(self, doc: svg.Document) -> None:
+        heading = title_block("{{ project_name }}", "Made with svgwriter", x=MARGIN, y=self.height / 2 - 20, gap=56)
+        doc += heading.group
+        heading.group.animate.fade_in(1)
+        star = svg.paths.star(self.width - 220, self.height / 2, 110, 48).as_role("accent")
+        doc += star
+        star.animate.apply(rise, height=20)

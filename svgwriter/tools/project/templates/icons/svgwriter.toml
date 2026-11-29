@@ -1,0 +1,13 @@
+# The project: `svgwriter build` writes every output below into output/, `svgwriter preview` shows them live.
+[project]
+name = "{{ project_name }}"
+entry = "main:icons"      # a dict of page functions: one icon each, named by its key
+size = [24, 24]           # the icon grid
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "sprite", "png"]   # each icon, the sprite of all of them, and PNG previews
+png = { sizes = [96] }               # one PNG per icon, 96 pixels wide
+
+# `svgwriter preview` settings go in a [preview] table: see the projects guide,
+# https://wzjoriv.github.io/svgwriter/guides/projects.html

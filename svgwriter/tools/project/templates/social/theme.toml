@@ -1,0 +1,16 @@
+# The cards' look: palette, fonts and role styles. It extends a built-in theme, so only changes go here.
+name = "{{ project_name }}"
+extends = "light"
+
+[palette]
+background = "#fff7ed"
+primary = "#9a3412"
+accent = "#ea580c"
+on_primary = "=readable({palette.primary})"
+
+[fonts]
+family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.eyebrow]           # the small line above the headline
+fill = "{palette.accent}"
+font-weight = "bold"

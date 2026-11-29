@@ -1,0 +1,37 @@
+"""# {{ project_name }}
+
+Social media cards: one design drawn at each feed's size. The words come from `assets/data/post.toml`.
+"""
+
+# %%
+from components import card
+from content import read_post
+
+import svgwriter as svg
+
+# %% [markdown]
+# `cards` is the entry: a dict of page functions, so each card's files are named after its key
+# (`{{ project_name }}-link.png`, `{{ project_name }}-square.png`). The link card uses the project's size
+# (`og-image`, 1200 x 630); the square card returns a document of its own size. Both draw the same
+# `components/card.py`, which lays itself out from the page's size.
+
+# %%
+def link_card(doc: svg.Document) -> None:
+    """The link preview shown when the page is shared (Open Graph, 1200 x 630)."""
+    box = doc.root.get("viewBox")
+    doc += card(read_post(), width=box.width, height=box.height).group
+
+
+def square_card(doc: svg.Document) -> svg.Document:
+    """A square post (1080 x 1080)."""
+    square = svg.Document(size="instagram-post")
+    box = square.root.get("viewBox")
+    square += card(read_post(), width=box.width, height=box.height).group
+    return square
+
+
+cards = {"link": link_card, "square": square_card}
+
+# %%
+if __name__ == "__main__":
+    print(*svg.Project.load().build(), sep="\n")

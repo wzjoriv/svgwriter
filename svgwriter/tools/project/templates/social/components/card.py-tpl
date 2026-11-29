@@ -1,0 +1,35 @@
+"""A social card laid out from the page's own size, so one design fits every format."""
+
+from typing import NamedTuple
+
+from content import Post
+
+import svgwriter as svg
+
+INSET = 0.08      # margin, as a fraction of the shorter side
+BAND = 0.035      # accent band height, as a fraction of the height
+
+
+class Card(NamedTuple):
+    """The card's parts, so a page can move, animate or restyle one of them."""
+
+    group: svg.Group
+    headline: svg.Text
+    tagline: svg.Text
+    mark: svg.Circle
+
+
+def card(post: Post, *, width: float, height: float) -> Card:
+    """*post* on a *width* x *height* card: eyebrow, headline, tagline, an accent band and a round mark."""
+    group = svg.Group()
+    inset = min(width, height) * INSET
+    scale = min(width / 1000, height / 630)   # type sizes are set for a 1000 x 630 card
+    group.rect(0, 0, width, height).as_role("background")
+    group.rect(0, height * (1 - BAND), width, height * BAND).as_role("accent")
+    mark = group.circle(width - inset - 40 * scale, inset + 40 * scale, 40 * scale).as_role("shape")
+    group.text(post.eyebrow.upper(), x=inset, y=inset + 30 * scale, font_size=26 * scale,
+               letter_spacing=3 * scale).as_role("eyebrow")
+    headline = group.text(post.headline, x=inset, y=height / 2 + 20 * scale, font_size=96 * scale).as_role("title")
+    tagline = group.text(post.tagline, x=inset, y=height / 2 + 90 * scale, font_size=34 * scale).as_role("subtitle")
+    group.text(post.handle, x=inset, y=height * (1 - BAND) - inset / 2, font_size=26 * scale).as_role("caption")
+    return Card(group, headline, tagline, mark)

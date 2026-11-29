@@ -1,0 +1,5 @@
+"""The logo's pieces: functions that take options and return the elements they made."""
+
+from .mark import Mark, mark
+
+__all__ = ["Mark", "mark"]

@@ -1,0 +1,48 @@
+"""A line chart drawn from primitives: grid lines with value labels, an area, the line and its points."""
+
+import math
+from typing import NamedTuple
+
+import svgwriter as svg
+from data import Point
+
+LABEL_GAP = 12    # from the plot's edge to the axis labels
+
+
+class LineChart(NamedTuple):
+    """The chart and its parts, so a page can animate the line or mark a point."""
+
+    group: svg.Group
+    line: svg.Polyline
+    dots: list[svg.Circle]
+
+
+def nice_ticks(top: float, count: int = 5) -> list[float]:
+    """Round tick values from 0 up past *top*, about *count* of them (steps of 1, 2 or 5 times a power of ten)."""
+    raw = top / count
+    power = 10 ** math.floor(math.log10(raw))
+    step = next(power * factor for factor in (1, 2, 5, 10) if power * factor >= raw)
+    return [step * index for index in range(math.ceil(top / step) + 1)]
+
+
+def line_chart(points: list[Point], *, x: float, y: float, width: float, height: float) -> LineChart:
+    """*points* in the plot box at (x, y), the value axis from 0 to the tick above the largest value."""
+    group = svg.Group()
+    ticks = nice_ticks(max(point.value for point in points))
+    step = width / (len(points) - 1)
+
+    def place(index: int, value: float) -> tuple[float, float]:
+        return x + index * step, y + height - height * value / ticks[-1]
+
+    for tick in ticks:
+        level = place(0, tick)[1]
+        group.line(x, level, x + width, level).as_role("grid")
+        group.text(f"{tick:,.0f}", x=x - LABEL_GAP, y=level + 5, text_anchor="end").as_role("caption")
+    corners = [place(index, point.value) for index, point in enumerate(points)]
+    group.polygon([(x, y + height), *corners, (x + width, y + height)]).as_role("area")
+    line = group.polyline(corners).as_role("line")
+    dots = [group.circle(cx, cy, 4).as_role("dot") for cx, cy in corners]
+    for index, point in enumerate(points):
+        group.text(point.label, x=place(index, 0)[0], y=y + height + LABEL_GAP + 14,
+                   text_anchor="middle").as_role("caption")
+    return LineChart(group, line, dots)

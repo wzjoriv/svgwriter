@@ -1,0 +1,27 @@
+"""The mark: a rounded tile with a monogram and an orbiting dot, drawn in a square of any size."""
+
+from typing import NamedTuple
+
+import svgwriter as svg
+
+CORNER = 0.22     # tile corner radius, as a fraction of the side
+LETTER = 0.58     # monogram size, as a fraction of the side
+
+
+class Mark(NamedTuple):
+    """The mark and its parts, so the logo can recolour or reuse one of them."""
+
+    group: svg.Group
+    tile: svg.Rect
+    letter: svg.Text
+    dot: svg.Circle
+
+
+def mark(initial: str, *, size: float) -> Mark:
+    """*initial* on a rounded tile *size* units wide, with an accent dot at its top right."""
+    group = svg.Group()
+    tile = group.rect(0, 0, size, size, rx=size * CORNER).as_role("tile")
+    letter = group.text(initial, x=size / 2, y=size * 0.7, text_anchor="middle",
+                        font_size=size * LETTER).as_role("monogram")
+    dot = group.circle(size * 0.77, size * 0.23, size * 0.09).as_role("accent")
+    return Mark(group, tile, letter, dot)

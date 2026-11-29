@@ -1,0 +1,22 @@
+"""# {{ project_name }}
+
+An icon set: every icon is a function in `components/icons.py`, and the build writes each one as its own
+SVG plus one sprite holding them all.
+"""
+
+# %%
+from components import bell, heart, home, search
+
+import svgwriter as svg
+
+# %% [markdown]
+# `icons` is the entry: a dict of page functions on the project's 24 x 24 page. Each key names the icon's
+# file (`{{ project_name }}-home.svg`) and its `<symbol id="home">` in `{{ project_name }}.sprite.svg`, which
+# a web page shows with `<svg><use href="{{ project_name }}.sprite.svg#home"/></svg>`.
+
+# %%
+icons = {"home": home, "search": search, "heart": heart, "bell": bell}
+
+# %%
+if __name__ == "__main__":
+    print(*svg.Project.load().build(), sep="\n")
