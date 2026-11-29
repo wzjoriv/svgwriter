@@ -91,10 +91,16 @@ class NumpyConverter(Converter):
 
 @CONVERTERS.register
 class MatplotlibConverter(Converter):
-    """Draws onto matplotlib axes and figures as native artists (``extent=``, ``keep_aspect=``, ``zorder=``,
-    ``fallback=``, ``dpi=``); figures (``savefig``) in."""
+    """A new ``matplotlib.figure.Figure`` out (the drawing as vector artists), draws onto axes and figures as
+    native artists (``extent=``, ``keep_aspect=``, ``zorder=``, ``fallback=``, ``dpi=``); figures (``savefig``) in."""
 
     name = "matplotlib"
+
+    def to(self, document: Document, *, keep_aspect: bool = True, zorder: float = 3,
+           fallback: Literal["image", "drop"] = "image", dpi: float = EFFECT_DPI) -> Any:
+        from ._matplotlib import figure_of
+
+        return figure_of(document, keep_aspect=keep_aspect, zorder=zorder, fallback=fallback, dpi=dpi)
 
     def draws_on(self, target: object) -> bool:
         from ._matplotlib import is_target

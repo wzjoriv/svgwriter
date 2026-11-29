@@ -177,3 +177,33 @@ def test_matplotlib_option_errors(plt):
         _scene().draw_on(ax, fallback="blur")
     with pytest.raises(TypeError, match="flip"):
         _scene().draw_on(ax, flip=True)
+
+
+def test_to_matplotlib_makes_a_figure_sized_to_the_document(plt):
+    from matplotlib.figure import Figure
+
+    figure = _scene().to("matplotlib")
+    assert isinstance(figure, Figure)
+    assert tuple(figure.get_size_inches()) == pytest.approx((2.0, 1.0))
+    (ax,) = figure.axes
+    assert not ax.axison and ax.get_aspect() == 1.0
+    assert len(ax.patches) >= 2 and ax.texts
+
+    physical = svg.Document(210 * svg.mm, 297 * svg.mm).to("matplotlib")
+    assert tuple(physical.get_size_inches()) == pytest.approx((210 / 25.4, 297 / 25.4))
+
+
+def test_to_matplotlib_saves_vector_pdf(plt):
+    buffer = io.BytesIO()
+    _scene().to("matplotlib").savefig(buffer, format="pdf")
+    assert buffer.getvalue().startswith(b"%PDF") and b"/Subtype /Image" not in buffer.getvalue()
+
+
+def test_to_matplotlib_options_pass_through(plt):
+    doc = _scene()
+    doc.rect(0, 0, 10, 10, filter="blur")
+    figure = doc.to("matplotlib", fallback="drop", zorder=7)
+    assert all(a.get_zorder() == 7 for a in figure.axes[0].patches)
+    assert not figure.axes[0].images
+    with pytest.raises(TypeError):
+        doc.to("matplotlib", colour="red")

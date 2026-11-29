@@ -277,6 +277,35 @@ def _text(run: Any, to_data: Matrix, points: float, zorder: float, ax: Any) -> A
                 rotation_mode="anchor", zorder=zorder)
 
 
+def figure_of(document: Document, **options: Any) -> Any:
+    """A new figure sized to *document* with one borderless axes drawn by :func:`draw_matplotlib`.
+
+    A document with a physical size (``mm``, ``in``, ...) keeps it in inches; otherwise user units are 100 per inch.
+    """
+    try:
+        from matplotlib.figure import Figure
+    except ImportError as error:
+        raise missing("matplotlib", "doc.to('matplotlib')") from error
+
+    from ..model.units import Length, Unit
+    from ..ops.render import page_size
+
+    width, height = page_size(document)
+    root = document.root
+    units = [Length.parse(root.get(name)).unit if root.get(name) is not None else Unit.NONE
+             for name in ("width", "height")]
+    physical = all(unit not in (Unit.NONE, Unit.PX, Unit.PERCENT) for unit in units)
+    per_inch = 96.0 if physical else 100.0
+    figure = Figure(figsize=(width / per_inch, height / per_inch))
+    ax = figure.add_axes((0, 0, 1, 1))
+    ax.set_axis_off()
+    ax.set_aspect("equal")
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
+    draw_matplotlib(document, ax, **options)
+    return figure
+
+
 def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, float, float, float] | None = None,
                     keep_aspect: bool = True, zorder: float = 3, fallback: str = "image",
                     dpi: float = EFFECT_DPI) -> list[Any]:

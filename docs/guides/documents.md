@@ -135,6 +135,7 @@ print(strip.root.width, strip.root.height)        # 40.0 20.0
 | Call | Gives |
 | --- | --- |
 | `doc.to("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
+| `doc.to("matplotlib")` | a new `Figure` sized to the document, the drawing on it as vector artists (needs matplotlib) |
 | `doc.to("pil")` | a `PIL.Image` in RGBA (needs pillow) |
 | `doc.to("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
 | `doc.to("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
@@ -177,6 +178,15 @@ fig, ax = plt.subplots()
 ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
 artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
 fig.savefig("plot.pdf")                           # the badge stays vector
+```
+
+`doc.to("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
+`210 * svg.mm` stays in inches, plain user units count 100 per inch) and holds one axes that fills it, with
+the axis off and equal aspect. It takes `keep_aspect=`, `zorder=`, `fallback=` and `dpi=` like `draw_on`:
+
+```python
+fig = badge.to("matplotlib")
+fig.savefig("badge.pdf")                          # vector
 ```
 
 Gradient fills become a small image clipped to their shape, and elements with filters or masks become a
@@ -223,8 +233,8 @@ doc.add(Badge()).translate(150, 10).scale(0.5)
 
 ### matplotlib, both ways
 
-`doc.draw_on(ax)` draws onto matplotlib axes as artists (see [Drawing onto targets](#drawing-onto-targets)),
-so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
+`doc.to("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
+(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
 figures and drawings move both ways.
 
 ### Maps and geometry
