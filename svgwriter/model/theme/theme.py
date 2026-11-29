@@ -12,17 +12,19 @@ from typing import TYPE_CHECKING, Any, Final, TypeAlias
 from ..._internal._registry import Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
-from ._constants import DEFAULT_THEME, ROLE_ATTRIBUTES, ROLE_CLASS_PREFIX
+from ._constants import DEFAULT_THEME, DOCUMENT_THEME_KEY, ROLE_ATTRIBUTES, ROLE_CLASS_PREFIX
 from ._files import ThemeFiles
 from ._resolve import check_role_name, resolve_role
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
+from ._validate import suggest
 from .fonts import Fonts
 from .palette import Palette, PaletteSource
 
 if TYPE_CHECKING:
     from ...types import StyleLike
+    from ..elements.core import Element
 
-__all__ = ["themes", "RoleSource", "Theme"]
+__all__ = ["themes", "RoleSource", "Theme", "check_roles", "set_document_theme"]
 
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 
@@ -30,6 +32,16 @@ themes: Final[Registry[Theme]] = Registry("theme")
 """Every theme by name: ``svg.themes.register(theme)`` adds one, ``list()``, ``get(name)`` and ``unregister(name)``."""
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
+
+
+def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, Any]) -> Callable[[Theme], Style]:
+    """A function role: what *base* returns for the theme, with *properties* merged over it."""
+    extra = Style(properties)
+
+    def merged(theme: Theme) -> Style:
+        return Style({**Style(base(theme)), **extra})
+
+    return merged
 
 
 class Theme(ThemeFiles):
@@ -54,7 +66,8 @@ class Theme(ThemeFiles):
     Raises
     ------
     ThemeError
-        If a role name is invalid or anything cannot be resolved.
+        If a role name is invalid, anything cannot be resolved, or a role value is unsafe CSS, an
+        invalid color, an unknown property or a non-CSS filter.
 
     See Also
     --------
@@ -162,7 +175,7 @@ class Theme(ThemeFiles):
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
         if role not in self._styles:
-            raise ThemeError(f"theme {self._name!r} has no role {role!r}")
+            raise ThemeError(f"theme {self._name!r} has no role {role!r}{suggest(role, self._styles)}")
         return Style(self._styles[role])
 
     @staticmethod
@@ -214,7 +227,8 @@ class Theme(ThemeFiles):
         wanted = set(self._styles) if roles is None else set(roles)
         missing = sorted(wanted - set(self._styles))
         if missing:
-            raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}")
+            hint = suggest(missing[0], self._styles) if len(missing) == 1 else ""
+            raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}{hint}")
         return StyleSheet((f".{self.class_name(k)}", {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
                           for k, v in self._styles.items() if k in wanted)
 
@@ -260,8 +274,8 @@ class Theme(ThemeFiles):
         fonts : Fonts or mapping, optional
             A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.
         roles : mapping, optional
-            Role sources; a mapping merges property by property into the existing role, a
-            function replaces it. Defaults to None.
+            Role sources; a mapping merges property by property into the existing role (over what
+            a function role returns), a function replaces it. Defaults to None.
 
         Returns
         -------
@@ -281,6 +295,8 @@ class Theme(ThemeFiles):
             base = merged.get(role)
             if isinstance(source, Mapping) and isinstance(base, Mapping):
                 merged[role] = {**Style(base), **Style(source)}
+            elif isinstance(source, Mapping) and callable(base):
+                merged[role] = _merged_role(base, source)
             else:
                 merged[role] = source
         if isinstance(fonts, Mapping):
@@ -345,7 +361,13 @@ class Theme(ThemeFiles):
         return self
 
     def __exit__(self, kind: type[BaseException] | None, error: BaseException | None, trace: TracebackType | None) -> None:
-        *rest, token = _TOKENS.get()
+        tokens = _TOKENS.get()
+        if not tokens or _ACTIVE.get() is not self:
+            inner = _ACTIVE.get()
+            raise ThemeError(f"leaving theme {self._name!r} out of order: "
+                             + (f"the innermost active theme is {inner._name!r}; leave it first" if tokens and inner
+                                else "it is not active"))
+        *rest, token = tokens
         _TOKENS.set(tuple(rest))
         _ACTIVE.reset(token)
 
@@ -362,3 +384,25 @@ class Theme(ThemeFiles):
 
     def __repr__(self) -> str:
         return f"Theme({self._name!r})"
+
+
+def set_document_theme(root: Element, theme: Theme | None) -> None:
+    """Record *theme* as the chosen theme of the document whose root is *root*, so ``as_role`` can check early.
+
+    None records that no theme was chosen (the document fell back to the default), so checks wait.
+    """
+    object.__setattr__(root, DOCUMENT_THEME_KEY, theme)
+
+
+def check_roles(element: Element, roles: Iterable[str]) -> None:
+    """Raise ThemeError for a role the known theme lacks: *element*'s chosen document theme, else a ``with`` theme.
+
+    With neither known the check waits for output, where the document theme is.
+    """
+    theme = element.root().__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
+    if theme is None:
+        return
+    for role in roles:
+        if role not in theme.roles:
+            raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
+                             f"{suggest(role, theme.roles)}")

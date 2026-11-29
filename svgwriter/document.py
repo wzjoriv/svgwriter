@@ -21,7 +21,7 @@ from ._internal._typing import AnyPath, Stack
 from .model.elements.core import Element, ElementFactory
 from .model.elements.structure import Svg
 from .model.theme.sheet import sheet_theme
-from .model.theme.theme import Theme
+from .model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness
@@ -111,7 +111,10 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
             else:
                 root = Svg(width=width, height=height, **kwargs)
         self.root = root
-        self.theme = Theme.of(theme) if theme is not None else sheet_theme(root) or Theme.current()
+        chosen = Theme.of(theme) if theme is not None else sheet_theme(root)
+        self.theme = chosen or Theme.current()
+        if chosen is None:
+            set_document_theme(root, None)  # the fallback may still change, so as_role waits for output
         self._stack: Stack[Element] = Stack([root])
         attach_cursor(root, self._stack)
 

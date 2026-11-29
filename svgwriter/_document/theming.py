@@ -12,7 +12,7 @@ from ..model.attributes.rules import set_class_rules
 from ..model.elements.core import refresh_shared
 from ..model.layout import settle
 from ..model.theme.sheet import applied, role_rules
-from ..model.theme.theme import Theme
+from ..model.theme.theme import Theme, set_document_theme
 
 
 class Theming:
@@ -38,11 +38,12 @@ class Theming:
     def theme(self, value: Theme | str) -> None:
         self._theme = Theme.of(value)
         set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]
+        set_document_theme(self.root, self._theme)  # type: ignore[attr-defined]
 
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
         refresh_shared(self.root)
-        with applied(self._theme, self.root), hover_sheet(self.root):
+        with applied(self._theme, self.root), hover_sheet(self.root, self._theme):
             settle(self.root)
             with self._sized():
                 yield

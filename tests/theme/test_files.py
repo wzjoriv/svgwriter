@@ -168,3 +168,8 @@ def test_expressions_saved_as_written() -> None:
     saved = darker.to_toml()
     assert saved == text.replace("#fde68a", "#1e3a8a")
     assert svg.Theme.from_toml(saved).palette.label.hex == "#ffffff"
+
+
+def test_unknown_extends_suggests_a_theme():
+    with pytest.raises(ThemeError, match="extends: unknown theme 'drak'; did you mean 'dark'"):
+        svg.Theme.from_toml('extends = "drak"\n')

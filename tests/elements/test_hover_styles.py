@@ -32,3 +32,12 @@ def test_calls_add_to_the_hover_style_and_clones_keep_their_own():
 def test_geometry_cannot_change_on_hover():
     with pytest.raises(ValueError, match="not a presentation property"):
         svg.circle(0, 0, 5).interact.hover(r=8)
+
+
+def test_hover_theme_references_follow_the_document_theme():
+    doc = svg.Document(10, 10)
+    doc.circle(5, 5, 2, id="h").interact.hover(fill="{palette.accent}", stroke="={palette.primary}")
+    assert "#h:hover { fill:#fbbf24 !important;stroke:#0f766e !important }" in doc.to_string()
+    doc.theme = "dark"
+    text = doc.to_string()
+    assert "{palette" not in text and "fill:#fbbf24" not in text
