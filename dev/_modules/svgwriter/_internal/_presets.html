@@ -278,6 +278,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -336,8 +337,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Character</span><span class="p">,</span> <span class="n">CharacterRange</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typeface</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"ANIMATIONS"</span><span class="p">,</span>
@@ -764,7 +765,6 @@
     <span class="k">return</span> <span class="n">lookup</span><span class="p">,</span> <span class="n">names</span>
 
 
-
 <div class="viewcode-block" id="InteractionPresets">
 <a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.preset.InteractionPresets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InteractionPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]):</span>
@@ -808,7 +808,6 @@
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interaction </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be a function taking the element first"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">item</span></div>
 </div>
-
 
 
 

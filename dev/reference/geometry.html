@@ -279,6 +279,7 @@
 <li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -870,7 +871,7 @@ keyword and arguments and can be turned into a <cite>Matrix</cite>.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.transform.as_transform">
-<span class="sig-name descname"><span class="pre">as_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.transform.Transform" title="svgwriter.model.transform.transform.Transform"><span class="pre">Transform</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.TransformOp" title="svgwriter.model.transform.ops.TransformOp"><span class="pre">TransformOp</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Transform" title="svgwriter.model.transform.transform.Transform"><span class="pre">Transform</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/transform.html#as_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.as_transform" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">as_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.TransformLike" title="svgwriter.types.TransformLike"><span class="pre">TransformLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><span class="pre">Transform</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/transform.html#as_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.as_transform" title="Link to this definition">¶</a></dt>
 <dd><p>Coerce a transform-like value into a <cite>Transform</cite>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -3641,32 +3642,6 @@ control point written out.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.svg_value">
-<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.svg_value" title="Link to this definition">¶</a></dt>
-<dd><p>Serialize the path as text for the <code class="docutils literal notranslate"><span class="pre">d</span></code> attribute.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p></li>
-<li><p><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Drop repeated command letters and unneeded spaces. Defaults to False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>str</em> – The path data text.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0.5 L1.25 -0.5 L3 3"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
-<span class="go">'M0 0.5 L1.25 -0.5 L3 3'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">'M0 .5 1.25-.5 3 3'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.to_absolute">
 <span class="sig-name descname"><span class="pre">to_absolute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathData.to_absolute" title="Link to this definition">¶</a></dt>
 <dd><p>Return the path with every command in absolute form.</p>
@@ -3685,7 +3660,7 @@ control point written out.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.transformed">
-<span class="sig-name descname"><span class="pre">transformed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">TransformLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathData.transformed" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">transformed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.TransformLike" title="svgwriter.types.TransformLike"><span class="pre">TransformLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathData.transformed" title="Link to this definition">¶</a></dt>
 <dd><p>Bake a transform into the coordinates.</p>
 <p>The data is normalized first, so the result uses only absolute
 <code class="docutils literal notranslate"><span class="pre">M</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">Q</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">Z</span></code>; arcs stay exact arcs.</p>
@@ -3758,6 +3733,32 @@ node has both coordinates.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">with_nodes</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">nodes</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
 <span class="go">'M1 1 L11 1'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.svg_value">
+<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.svg_value" title="Link to this definition">¶</a></dt>
+<dd><p>Serialize the path as text for the <code class="docutils literal notranslate"><span class="pre">d</span></code> attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p></li>
+<li><p><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Drop repeated command letters and unneeded spaces. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – The path data text.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0.5 L1.25 -0.5 L3 3"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
+<span class="go">'M0 0.5 L1.25 -0.5 L3 3'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">'M0 .5 1.25-.5 3 3'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4095,11 +4096,11 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.normalized"><code class="docutils literal notranslate"><span class="pre">PathData.normalized()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.points"><code class="docutils literal notranslate"><span class="pre">PathData.points()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.subpaths"><code class="docutils literal notranslate"><span class="pre">PathData.subpaths()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.svg_value"><code class="docutils literal notranslate"><span class="pre">PathData.svg_value()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.to_absolute"><code class="docutils literal notranslate"><span class="pre">PathData.to_absolute()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.transformed"><code class="docutils literal notranslate"><span class="pre">PathData.transformed()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.walk"><code class="docutils literal notranslate"><span class="pre">PathData.walk()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.with_nodes"><code class="docutils literal notranslate"><span class="pre">PathData.with_nodes()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.svg_value"><code class="docutils literal notranslate"><span class="pre">PathData.svg_value()</span></code></a></li>
 </ul>
 </li>
 </ul>

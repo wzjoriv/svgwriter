@@ -279,6 +279,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -414,6 +415,7 @@
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.preset.KINDS</span></code> maps each preset kind to its registry.</p>
+<p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>

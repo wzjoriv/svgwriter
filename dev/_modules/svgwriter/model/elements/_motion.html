@@ -278,6 +278,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -337,9 +338,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triggered</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformPresets</span><span class="p">,</span> <span class="n">timing</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">AnimateMotion</span><span class="p">,</span> <span class="n">Ease</span><span class="p">,</span> <span class="n">EaseLike</span><span class="p">,</span> <span class="n">Set</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">AnimateMotion</span><span class="p">,</span> <span class="n">Ease</span><span class="p">,</span> <span class="n">Set</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Motion"</span><span class="p">]</span>

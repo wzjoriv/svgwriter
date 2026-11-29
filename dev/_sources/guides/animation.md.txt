@@ -138,7 +138,7 @@ default, and it returns the motion so calls chain:
 ```python
 @svg.preset.animation
 def bob(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
-        ease: svg.EaseLike | None = None) -> svg.Motion:
+        ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
     half = dur / 2
     return motion.move_by(0, -height, half, begin=begin, ease=ease).move_by(0, height, half, begin=begin + half,

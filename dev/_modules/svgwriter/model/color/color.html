@@ -278,6 +278,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/cli.html">Command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/types.html">Types</a></li>
 </ul>
 </li>
 </ul>
@@ -321,7 +322,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeAlias</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -346,7 +347,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triple</span><span class="p">,</span> <span class="n">convert</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tones</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorTones</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Color"</span><span class="p">,</span> <span class="s2">"ColorLike"</span><span class="p">,</span> <span class="s2">"as_color"</span><span class="p">,</span> <span class="s2">"clamp"</span><span class="p">,</span> <span class="s2">"parse_color"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Color"</span><span class="p">,</span> <span class="s2">"as_color"</span><span class="p">,</span> <span class="s2">"clamp"</span><span class="p">,</span> <span class="s2">"parse_color"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="clamp">
@@ -414,7 +418,7 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    Everything that takes a color also takes a :data:`ColorLike`: a name or</span>
+<span class="sd">    Everything that takes a color also takes a :data:`~svgwriter.types.ColorLike`: a name or</span>
 <span class="sd">    CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in</span>
 <span class="sd">    matplotlib). Use :meth:`from_uint8` for ``0..255`` values.</span>
 
@@ -605,14 +609,10 @@
 
 
 
-<span class="n">ColorLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
-<span class="sd">"""A ``Color``, a color string, or a 3/4-sequence of floats in ``0..1``."""</span>
-
-
 <div class="viewcode-block" id="as_color">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.as_color">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">as_color</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">ColorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Coerce a :data:`ColorLike` into a :class:`Color`.</span>
+<span class="w">    </span><span class="sd">"""Coerce a :data:`~svgwriter.types.ColorLike` into a :class:`Color`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
