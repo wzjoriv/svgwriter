@@ -320,9 +320,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">overload</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARITY</span><span class="p">,</span> <span class="n">FUNCTION_RE</span><span class="p">,</span> <span class="n">NUMBER_RE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._transform_builders</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformBuilders</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Point</span>
@@ -336,7 +337,7 @@
 
 <div class="viewcode-block" id="Transform">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Transform</span><span class="p">(</span><span class="n">TransformBuilders</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Transform</span><span class="p">(</span><span class="n">TransformBuilders</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An ordered list of transform operations.</span>
 
 <span class="sd">    Builder methods append and return ``self``; called on the class they</span>
@@ -365,6 +366,12 @@
 <span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_ops"</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A unit grid before and after the transform (``doc.add(transform)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">matrix_picture</span>
+
+        <span class="k">return</span> <span class="n">matrix_picture</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ops</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">TransformOp</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ops</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TransformOp</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span>

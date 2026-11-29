@@ -324,6 +324,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span><span class="p">,</span> <span class="n">TracebackType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">TypeAlias</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span><span class="p">,</span> <span class="n">StyleSheet</span>
@@ -361,7 +362,7 @@
 
 <div class="viewcode-block" id="Theme">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Theme</span><span class="p">(</span><span class="n">ThemeFiles</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Theme</span><span class="p">(</span><span class="n">ThemeFiles</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Colors, fonts and the styles of named roles, applied to documents as CSS classes.</span>
 
 <span class="sd">    Parameters</span>
@@ -411,6 +412,12 @@
 <span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_class_rules"</span><span class="p">,</span> <span class="s2">"_document"</span><span class="p">,</span> <span class="s2">"_extends"</span><span class="p">,</span> <span class="s2">"_fonts"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_palette"</span><span class="p">,</span> <span class="s2">"_roles"</span><span class="p">,</span> <span class="s2">"_styles"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">theme_picture</span>
+
+        <span class="k">return</span> <span class="n">theme_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Palette</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PaletteSource</span><span class="p">],</span> <span class="n">fonts</span><span class="p">:</span> <span class="n">Fonts</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">roles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RoleSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

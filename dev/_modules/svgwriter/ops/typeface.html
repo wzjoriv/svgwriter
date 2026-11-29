@@ -325,6 +325,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">NORMAL_WEIGHT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._font_constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FONT_FILE_SUFFIXES</span><span class="p">,</span>
@@ -360,7 +361,7 @@
 
 <div class="viewcode-block" id="Typeface">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.Typeface">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Typeface</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Typeface</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A font family: the faces (weights, styles, widths) that share one name.</span>
 
 <span class="sd">    Use it wherever a family name goes (``font_family=``, ``font=``, theme</span>
@@ -407,6 +408,12 @@
 <span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_faces"</span><span class="p">,</span> <span class="s2">"_installed"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A specimen: the family name and a sample line in each face (``doc.add(typeface)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">typeface_picture</span>
+
+        <span class="k">return</span> <span class="n">typeface_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">FontSource</span><span class="p">]</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">FontSource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
                  <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

@@ -333,6 +333,7 @@
     <span class="n">EASE_SAMPLES</span><span class="p">,</span>
     <span class="n">EPSILON</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span>
@@ -365,7 +366,7 @@
 
 <div class="viewcode-block" id="Ease">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.animation.Ease">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Ease</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Ease</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A timing curve: how an animation's progress runs over its duration.</span>
 
 <span class="sd">    Every animation element and every ``element.animate`` preset takes one as</span>
@@ -427,6 +428,12 @@
 <span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_function"</span><span class="p">,</span> <span class="s2">"_label"</span><span class="p">,</span> <span class="s2">"_spline"</span><span class="p">,</span> <span class="s2">"_steps"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The curve plotted over time with its name (``doc.add(ease)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">ease_picture</span>
+
+        <span class="k">return</span> <span class="n">ease_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">curve</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">=</span> <span class="s2">"linear"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_spline</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>

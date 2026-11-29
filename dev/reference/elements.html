@@ -3482,6 +3482,8 @@ and an unfilled copy for the stroke.</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-elements-107-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-107-0-1.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
@@ -7251,6 +7253,9 @@ Defaults to the library’s default precision.</p>
 <span class="go">(True, 2)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-236-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Gradient.transform_attribute">
 <span class="sig-name descname"><span class="pre">transform_attribute</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'gradientTransform'</span></span><a class="headerlink" href="#svgwriter.model.elements.paint.Gradient.transform_attribute" title="Link to this definition">¶</a></dt>
@@ -8866,6 +8871,9 @@ merge come along in dependency order.</p>
 <span class="go">['feGaussianBlur', 'feOffset', 'feMerge']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-288-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -8905,6 +8913,9 @@ elements. A remote URL is left to the viewer; PNG/PDF export draws it transparen
 <span class="go">'feBlend'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-289-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -9599,7 +9610,7 @@ is not written.</p></li>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.elements.animation.Ease">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ease</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">curve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.EaseLike" title="svgwriter.types.EaseLike"><span class="pre">EaseLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'linear'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/elements/animation/_easing.html#Ease"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.animation.Ease" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>A timing curve: how an animation’s progress runs over its duration.</p>
 <p>Every animation element and every <code class="docutils literal notranslate"><span class="pre">element.animate</span></code> preset takes one as
 <code class="docutils literal notranslate"><span class="pre">ease=</span></code>, in any of the forms below, and the curve applies to the whole

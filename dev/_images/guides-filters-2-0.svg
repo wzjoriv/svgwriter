@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60" version="1.1">
-  <style type="text/css">.se6a2af-filtered-1{filter:url(#se6a2af-filter1)}</style>
-  <defs>
-    <filter id="se6a2af-filter1">
-      <feGaussianBlur id="se6a2af-feGaussianBlur2" stdDeviation="1" result="feGaussianBlur2-out"/>
-      <feColorMatrix result="feGaussianBlur6-out-alpha" in="feGaussianBlur2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feGaussianBlur id="se6a2af-feGaussianBlur3" in="feGaussianBlur6-out-alpha" stdDeviation="3" result="feGaussianBlur3-out"/>
-      <feOffset id="se6a2af-feOffset1" in="feGaussianBlur3-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feMerge>
-        <feMergeNode in="feOffset1-out"/>
-        <feMergeNode in="feGaussianBlur2-out"/>
-      </feMerge>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 84 84" version="1.1">
+  <style type="text/css">.s497e54-filtered-1{filter:url(#s497e54-filter1)}.s497e54-filtered-2{filter:url(#s497e54-filter1)}</style>
+  <g>
+    <filter id="s497e54-filter1">
+      <feGaussianBlur stdDeviation="1"/>
     </filter>
-  </defs>
-  <rect x="10" y="10" width="50" height="30" fill="gold" class="se6a2af-filtered-1"/>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s497e54-filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s497e54-filtered-2">Aa</text>
+  </g>
 </svg>

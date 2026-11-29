@@ -320,8 +320,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIZES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BUILTIN_SIZES</span><span class="p">,</span> <span class="n">IDENTIFIER_SEPARATORS</span><span class="p">,</span> <span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span>
@@ -343,7 +344,7 @@
 <div class="viewcode-block" id="PageSize">
 <a class="viewcode-back" href="../../../reference/document.html#svgwriter.PageSize">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">PageSize</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PageSize</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A canvas size: a width and a height counted in one unit.</span>
 
 <span class="sd">    Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own</span>
@@ -377,6 +378,12 @@
     <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">units</span><span class="p">:</span> <span class="n">Unit</span> <span class="o">=</span> <span class="n">Unit</span><span class="o">.</span><span class="n">NONE</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The page to scale with its size (``doc.add(size)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">page_picture</span>
+
+        <span class="k">return</span> <span class="n">page_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="PageSize.of">
 <a class="viewcode-back" href="../../../reference/document.html#svgwriter.PageSize.of">[docs]</a>

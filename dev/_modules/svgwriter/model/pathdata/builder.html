@@ -321,6 +321,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">chainable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
@@ -344,7 +345,7 @@
 
 <div class="viewcode-block" id="PathBuilder">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.PathBuilder">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PathBuilder</span><span class="p">(</span><span class="n">CurveCommands</span><span class="p">,</span> <span class="n">ShapeCommands</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PathBuilder</span><span class="p">(</span><span class="n">CurveCommands</span><span class="p">,</span> <span class="n">ShapeCommands</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Accumulate path commands with chained method calls.</span>
 
 <span class="sd">    Every drawing method returns the builder and accepts ``relative=True`` to</span>
@@ -369,6 +370,12 @@
 <span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_commands"</span><span class="p">,</span> <span class="s2">"_current"</span><span class="p">,</span> <span class="s2">"_start"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The path built so far, outlined (``doc.add(builder)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">path_picture</span>
+
+        <span class="k">return</span> <span class="n">path_picture</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
