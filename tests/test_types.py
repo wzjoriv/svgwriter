@@ -199,3 +199,38 @@ def test_editors_see_each_form(tmp_path):
     assert "ease-in" in revealed[6]
     errors = [d["message"] for d in report["generalDiagnostics"] if d["severity"] == "error"]
     assert not errors, errors
+
+
+ACCESSORS = """
+import svgwriter as svg
+
+dot = svg.circle(0, 0, 5)
+reveal_type(dot.effect.glow)
+reveal_type(dot.effect("glow"))
+reveal_type(svg.path("M0 0 L5 5").path_effect.roughen)
+motion: svg.Motion = svg.Motion(dot)
+reveal_type(motion.fade_in)
+motion.fade_in(1, bogus=2)
+"""
+
+
+@pytest.mark.skipif(_pyright() is None, reason="pyright not installed")
+def test_stubs_type_preset_accessors(tmp_path):
+    check = tmp_path / "accessors.py"
+    check.write_text(textwrap.dedent(ACCESSORS), encoding="utf-8")
+    root = Path(svg.__file__).resolve().parent.parent
+    (tmp_path / "pyrightconfig.json").write_text(json.dumps({
+        "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
+    }), encoding="utf-8")
+    result = subprocess.run(
+        [_pyright(), "--outputjson", "--pythonpath", sys.executable, str(check)],
+        capture_output=True, text=True, cwd=tmp_path, timeout=300,
+    )
+    diagnostics = json.loads(result.stdout)["generalDiagnostics"]
+    revealed = [d["message"] for d in diagnostics if "Type of" in d["message"]]
+    assert len(revealed) == 4, diagnostics
+    assert "Circle" in revealed[0] and "Circle" in revealed[1]
+    assert "Path" in revealed[2]
+    assert "dur" in revealed[3] and "ease" in revealed[3]
+    errors = [d for d in diagnostics if d["severity"] == "error"]
+    assert len(errors) == 1 and errors[0]["range"]["start"]["line"] == 9 and "bogus" in errors[0]["message"], errors
