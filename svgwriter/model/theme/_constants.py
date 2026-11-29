@@ -9,6 +9,7 @@ from typing import Final
 
 __all__ = [
     "ROLE_ATTRIBUTES",
+    "ABSOLUTE_UNITS",
     "ARRAY_CHANNELS",
     "ARRAY_INTEGER_MAX",
     "BOOLEAN_WORDS",
@@ -17,15 +18,23 @@ __all__ = [
     "COLOR_FUNCTION_RE",
     "COMPARISONS",
     "CSS_FILTER_FUNCTIONS",
+    "COLOR_SCHEMES",
     "CONDITIONAL",
+    "DARK_HOSTS",
+    "DARK_KEYS",
+    "DARK_MEDIA",
     "DEFAULT_THEME",
     "DOCUMENT_THEME_KEY",
     "EFFECT_KEY",
     "EFFECT_LIBRARY",
+    "EFFECT_TABLE_KEYS",
+    "PATH_EFFECT_KEY",
+    "PATH_EFFECT_LIBRARY",
     "EXPONENT_RE",
     "EXTRA_ROLE_PROPERTIES",
     "EXPRESSION_MARK",
     "EXPRESSION_CACHE_SIZE",
+    "EXPRESSION_UNITS",
     "FILE_FONT_KEYS",
     "FILE_KEYS",
     "FONT_FAMILY",
@@ -35,10 +44,12 @@ __all__ = [
     "HEADING_LEVELS",
     "HEADING_TOP_STEPS",
     "GEOMETRIC_FAMILY",
+    "HANDWRITING_FAMILY",
     "HEX_RE",
     "LENGTH_PROPERTIES",
     "HEAVY_LINE_WIDTH",
     "LENGTH_UNIT",
+    "LIGHT_HOSTS",
     "LINE_WIDTH",
     "LOGIC_WORDS",
     "MAX_ARGUMENTS",
@@ -58,12 +69,15 @@ __all__ = [
     "PAINT_KINDS",
     "PAINT_PROPERTIES",
     "PAINT_SPEC_PROPERTIES",
+    "PAGE_UNIT_RE",
     "PUNCTUATION",
     "QUOTES",
     "REFERENCE_RE",
+    "RELATIVE_UNITS",
     "UNSUPPORTED_OPERATORS",
     "SERIF_FAMILY",
     "SHADOW_ALPHA",
+    "SKETCH_LINE",
     "ROLE_CLASS_PREFIX",
     "ROLE_NAME_RE",
     "ROLE_STATES",
@@ -72,6 +86,7 @@ __all__ = [
     "STYLE_ID",
     "THIN_LINE_WIDTH",
     "TYPE_SCALE",
+    "UNIT_DIGITS",
     "UNSAFE_VALUE_RE",
 ]
 
@@ -86,7 +101,15 @@ SHEET_THEME_NAME: Final = "document"
 ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
 """Role names: a lowercase word, then dotted segments that may be numbers (``heading.1``)."""
 REFERENCE_RE: Final = re.compile(r"\{([a-z_][a-z0-9_]*(?:\.[a-z0-9_]+)+)\}")
-FILE_KEYS: Final = frozenset({"name", "extends", "palette", "fonts", "roles", "motion"})
+FILE_KEYS: Final = frozenset({"name", "extends", "palette", "fonts", "roles", "motion", "dark"})
+DARK_KEYS: Final = ("palette", "fonts", "roles", "motion")
+"""What a ``dark`` table changes over the light theme it pairs with (the keywords of ``Theme.replace``)."""
+DARK_MEDIA: Final = "@media (prefers-color-scheme: dark)"
+DARK_HOSTS: Final = ("body.vscode-dark", 'body[data-jp-theme-light="false"]')
+"""Notebook pages in a dark theme (VS Code, JupyterLab), whose SVG outputs follow it whatever the system setting."""
+LIGHT_HOSTS: Final = ("body.vscode-light", 'body[data-jp-theme-light="true"]')
+COLOR_SCHEMES: Final = ("auto", "light", "dark")
+"""``Document.color_scheme``: follow the viewer where the format can (SVG, HTML), or always one side of a pair."""
 FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
 FONT_TABLES: Final = ("sizes", "weights", "scale")
 ROLE_STATES: Final = ("hover", "active", "focus")
@@ -94,6 +117,11 @@ ROLE_STATES: Final = ("hover", "active", "focus")
 EFFECT_KEY: Final = "effect"
 """The role key naming an effect applied to every element of the role when the document is written."""
 EFFECT_LIBRARY: Final = "svgwriter.library.effects"
+PATH_EFFECT_KEY: Final = "path-effect"
+"""The role key naming a path effect (``roughen``) that reshapes every shape of the role when the document is written."""
+PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
+EFFECT_TABLE_KEYS: Final = frozenset({EFFECT_KEY, PATH_EFFECT_KEY, "path_effect"})
+"""Role keys whose value may be an inline table of a name and options, not a nested role."""
 PAINT_KINDS: Final = {"gradient": "svgwriter.library.gradients", "pattern": "svgwriter.library.patterns"}
 """Preset kinds a role paint can name (``fill = {gradient = "theme"}``), with the module defining the built-ins."""
 PAINT_SPEC_PROPERTIES: Final = frozenset({"fill", "stroke"})
@@ -112,6 +140,13 @@ MAX_MAGNITUDE: Final = 1_000_000.0
 MAX_ROUND_DIGITS: Final = 6
 EXPRESSION_CACHE_SIZE: Final = 1024
 LENGTH_UNIT: Final = "px"
+ABSOLUTE_UNITS: Final = frozenset({"px", "pt", "pc", "mm", "cm", "in", "Q"})
+RELATIVE_UNITS: Final = frozenset({"em", "ex", "%"})
+EXPRESSION_UNITS: Final = ABSOLUTE_UNITS | RELATIVE_UNITS
+"""Length units theme expressions accept: ``=1mm + 2pt``. Absolute units convert into the first one used."""
+UNIT_DIGITS: Final = 4
+PAGE_UNIT_RE: Final = re.compile(r"""'[^']*'|"[^"]*"|(?<![\w.#-])(\d+(?:\.\d+)?|\.\d+)(pt|pc|mm|cm|in|Q)(?![\w%-])""")
+"""Lengths in absolute units outside quotes in role CSS, converted to user units at output."""
 CONDITIONAL: Final = "if"
 LOGIC_WORDS: Final = frozenset({"and", "or", "not"})
 BOOLEAN_WORDS: Final = {"true": True, "false": False}
@@ -131,6 +166,10 @@ FONT_FAMILY: Final = "Helvetica, Arial, sans-serif"
 MONOSPACE_FAMILY: Final = "Consolas, Menlo, monospace"
 SERIF_FAMILY: Final = "Georgia, 'Times New Roman', serif"
 GEOMETRIC_FAMILY: Final = "Inter, system-ui, sans-serif"
+HANDWRITING_FAMILY: Final = "'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive"
+SKETCH_LINE: Final = {"stroke-linecap": "round", "stroke-linejoin": "round",
+                      "path-effect": {"name": "roughen", "segment": 8, "deviation": 1.0}}
+"""Pencil strokes of the ``sketch`` theme: round ends, outlines redrawn with a gentle wobble."""
 FONT_SIZES: Final = {"text": 14.0, "title": 24.0, "subtitle": 18.0, "caption": 11.0}
 FONT_WEIGHTS: Final = {"regular": 400, "bold": 700}
 TYPE_SCALE: Final = {"base": 14.0, "ratio": 1.25}
@@ -215,6 +254,24 @@ BUILTIN_THEMES: Final = {
         "primary": "#61afef", "secondary": "#c678dd", "accent": "#56b6c2",
         "success": "#98c379", "warning": "#e5c07b", "error": "#e06c75",
     }},
+    "sketch": {"palette": {
+        "background": "#fdfaf2", "foreground": "#2e2b28", "surface": "#fff6d8", "border": "#2e2b28",
+        "muted": "#6b645b", "primary": "#2f5d9e", "on_primary": "#fdfaf2", "secondary": "#c2453a",
+        "accent": "#f6d65b", "success": "#4e8a3e", "warning": "#d68a1c", "error": "#c2453a", "shadow": "#2e2b2826",
+    }, "fonts": {"family": HANDWRITING_FAMILY, "scale": {"ratio": 1.2}},
+       "roles": {
+           "box": {"stroke-width": 1.5, **SKETCH_LINE},
+           "outline": {"stroke-width": 1.5, **SKETCH_LINE},
+           "shape": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
+           "accent": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
+           "dot": {"stroke": "{palette.foreground}", "stroke-width": 1.5},
+           "line": {"stroke": "{palette.foreground}", **SKETCH_LINE},
+           "arrow.line": SKETCH_LINE,
+           "grid": {"stroke": "{palette.muted}", "stroke-dasharray": "3 4", "stroke-opacity": 0.5},
+           "success": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
+           "warning": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
+           "error": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
+       }},
     "one-light": {"palette": {
         "background": "#fafafa", "foreground": "#383a42", "surface": "#ffffff", "border": "#dcdfe4",
         "primary": "#4078f2", "on_primary": "#000000", "secondary": "#a626a4", "accent": "#c18401",
