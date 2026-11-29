@@ -263,3 +263,14 @@ def test_frame_background_accepts_colours_and_paints():
     card.background = "text.muted"
     assert "role-text-muted" in card.background.to_string()
     assert len(card.children) == 2
+
+
+def test_layout_pass_arranges_a_group_whose_id_was_left_by_another():
+    from svgwriter.model.layout._frame import _layout_pass
+
+    stale = svg.VStack(svg.rect(0, 0, 5, 5))
+    stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10))
+    with _layout_pass() as done:
+        done[id(stack)] = stale
+        stack.arrange()
+    assert stack.bbox.height == 20

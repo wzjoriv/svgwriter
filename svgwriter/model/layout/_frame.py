@@ -26,17 +26,18 @@ __all__ = ["Frame", "settle", "settled"]
 
 C = TypeVar("C", bound="Child")
 
-_DONE: ContextVar[set[int] | None] = ContextVar("svgwriter_layout_pass", default=None)
+_DONE: ContextVar[dict[int, Element] | None] = ContextVar("svgwriter_layout_pass", default=None)
+"""The groups arranged in the open pass, by id; holding them keeps their ids from being reused."""
 
 
 @contextmanager
-def _layout_pass() -> Generator[set[int], None, None]:
+def _layout_pass() -> Generator[dict[int, Element], None, None]:
     """One pass in which each layout group arranges at most once (joins an open pass)."""
     done = _DONE.get()
     if done is not None:
         yield done
         return
-    token = _DONE.set(set())
+    token = _DONE.set({})
     try:
         with frozen_rules(), measuring():
             yield _DONE.get()  # type: ignore[misc]
@@ -404,7 +405,7 @@ class Frame(Group):
         self._slot_list()[:] = order
         done = _DONE.get()
         if done is not None:
-            done.discard(id(self))
+            done.pop(id(self), None)
         return self
 
     @property
@@ -449,7 +450,7 @@ class Frame(Group):
             self._stretched = value
             done = _DONE.get()
             if done is not None:
-                done.discard(id(self))
+                done.pop(id(self), None)
 
     def arrange(self) -> Frame:
         """Place the children now (it also happens on its own before any measuring or output).
@@ -478,14 +479,14 @@ class Frame(Group):
                     top.arrange()  # type: ignore[attr-defined]
                     return self.arrange()
         with _layout_pass() as done:
-            if id(self) in done:
+            if done.get(id(self)) is self:
                 return self
             self._arranging = True
             try:
                 self._arrange_now()
             finally:
                 self._arranging = False
-            done.add(id(self))
+            done[id(self)] = self
         return self
 
     def _arrange_now(self) -> None:

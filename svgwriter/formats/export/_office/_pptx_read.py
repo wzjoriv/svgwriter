@@ -8,6 +8,7 @@ import colorsys
 import io
 import math
 import warnings
+import weakref
 from typing import TYPE_CHECKING, Any
 
 from . import require
@@ -40,8 +41,8 @@ if TYPE_CHECKING:
     from ....document import Document
 
 
-_SCHEMES: dict[int, dict[str, str]] = {}
-"""Theme colour schemes read so far, by slide master part."""
+_SCHEMES: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
+"""Theme colour schemes read so far, by slide master part; dropped with the deck."""
 
 def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     """Read one slide, or every slide when *index* is None; see :func:`svgwriter.formats.export._office.read_pptx`."""
@@ -153,9 +154,9 @@ def _scheme(shape: Any) -> dict[str, str]:
         master = shape.part.slide.slide_layout.slide_master.part
     except AttributeError:
         return {}
-    cached = _SCHEMES.get(id(master))
+    cached = _SCHEMES.get(master)
     if cached is None:
-        cached = _SCHEMES[id(master)] = _read_scheme(master)
+        cached = _SCHEMES[master] = _read_scheme(master)
     return cached
 
 
