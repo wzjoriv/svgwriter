@@ -8,7 +8,6 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
-from ..model.elements.core._tree import define_references
 from ._constants import HOVER_SHEET_ID, HOVER_STYLE
 
 if TYPE_CHECKING:
@@ -66,6 +65,4 @@ def add_hover_style(element: Element, **properties: Any) -> None:
         style[key] = value.url if isinstance(value, Element) else value
     element.ensure_id()
     element.__dict__[HOVER_STYLE] = {**element.__dict__.get(HOVER_STYLE, {}), **style}
-    root = element.root
-    if root.tag == "svg":
-        define_references(element, root)  # a filter or gradient given as an element joins <defs> like any other paint
+    element._define_references(element)  # a filter or gradient given as an element joins <defs> like any other paint
