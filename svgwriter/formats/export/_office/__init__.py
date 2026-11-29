@@ -145,6 +145,7 @@ def _picture(document: Document) -> tuple[bytes, float, float]:
 
     width, height = page_size(document)
     png = document.export("png", scale=PICTURE_SCALE)
+    assert isinstance(png, bytes)
     return png, width / PX_PER_INCH, height / PX_PER_INCH
 
 
@@ -285,8 +286,14 @@ def read_docx(data: bytes) -> Document:
 
 class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
                  animated=True, links=True, priority=PRIORITY_BINARY):
-    write = staticmethod(pptx)
-    read = staticmethod(read_pptx)
+    def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+              **options: Any) -> bytes:
+        """A PowerPoint deck with one slide per drawing, as editable shapes."""
+        return pptx(document, fallback=fallback, dpi=dpi, **options)
+
+    def read(self, data: bytes, *, slide: int | None = 0, **options: Any) -> Document | list[Document]:
+        """The slides of a PowerPoint deck as native SVG elements."""
+        return read_pptx(data, slide=slide, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ZIP archive holding ``ppt/presentation.xml``."""
@@ -294,8 +301,14 @@ class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, pag
 
 
 class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
-    write = staticmethod(docx)
-    read = staticmethod(read_docx)
+    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+              **options: Any) -> bytes:
+        """A Word document holding the drawing as native, editable Word shapes at its natural size."""
+        return docx(document, fallback=fallback, dpi=dpi, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A Word document as live text laid out top to bottom, with its pictures and drawn shapes."""
+        return read_docx(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ZIP archive holding ``word/document.xml``."""
@@ -303,4 +316,6 @@ class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_B
 
 
 class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):
-    write = staticmethod(xlsx)
+    def write(self, document: Document, **options: Any) -> bytes:
+        """An Excel workbook with the drawing as a picture anchored at cell A1."""
+        return xlsx(document, **options)

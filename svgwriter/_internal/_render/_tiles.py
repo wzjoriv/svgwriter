@@ -65,7 +65,8 @@ def _rewrite(pattern: Element, tile: list[float], box: BBox | None) -> None:
 
 
 def _text(value: object) -> str:
-    return str(value.svg_value() if hasattr(value, "svg_value") else value)
+    svg_value = getattr(value, "svg_value", None)
+    return str(svg_value() if svg_value is not None else value)
 
 
 def user_space_patterns(root: Element) -> None:

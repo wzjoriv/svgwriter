@@ -4,7 +4,7 @@ Alternate constructors for ``<rect>``: squares, boxes, corners and centers.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import Self
 from ...pathdata.data import BBox
@@ -16,6 +16,10 @@ class RectConstructors:
     """``square``, ``from_bbox``, ``from_corners`` and ``from_center``; mixed into :class:`~svgwriter.model.elements.shapes.Rect`."""
 
     __slots__ = ()
+
+    if TYPE_CHECKING:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            """Declared for type checkers: the element class this mixes into takes the arguments."""
 
     @classmethod
     def square(cls, size: float, *, center: tuple[float, float] | None = None, **kwargs: Any) -> Self:

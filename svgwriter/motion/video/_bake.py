@@ -7,7 +7,7 @@ from __future__ import annotations
 import functools
 import math
 from collections.abc import Callable, Sequence
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 from ..._internal._constants import ANIMATED_DEFAULTS, EPSILON
 from ...model.attributes.cascade import INHERITED
@@ -18,6 +18,7 @@ from ._bake_series import Vector, colors, fill, number, numbers, parts, runs, si
 from ._constants import BAKE_DISCRETE, BAKE_HIDDEN, BAKE_INITIAL, BAKE_PARTS, BAKE_VISIBILITY, BAKE_VISIBLE
 
 if TYPE_CHECKING:
+    from ..._internal._typing import TransformKind
     from ...document import Document
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
@@ -34,7 +35,8 @@ def bake_times(fps: float, duration: float) -> list[float]:
 def _hex(rgb: Vector) -> str:
     from ...model.color.color import Color
 
-    return Color(*(min(max(channel, 0.0), 1.0) for channel in rgb)).hex
+    red, green, blue = (min(max(channel, 0.0), 1.0) for channel in rgb)
+    return Color(red, green, blue).hex
 
 
 def _seconds(value: float) -> str:
@@ -106,7 +108,7 @@ class _Baker:
                                f"{number(self.times[singular[0]])} s")
         attribute = type(element).transform_attribute  # type: ignore[attr-defined]
 
-        def make(kind: str, vectors: Sequence[Vector], additive: str | None = "sum") -> Element:
+        def make(kind: TransformKind, vectors: Sequence[Vector], additive: Literal["sum"] | None = "sum") -> Element:
             return AnimateTransform(kind, attribute_name=attribute, additive=additive, **self.keyframes(
                 0, len(vectors) - 1, vectors, lambda vector: " ".join(map(number, vector))))
 

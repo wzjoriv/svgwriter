@@ -4,7 +4,7 @@ TIFF out: RGBA, or CMYK through an ICC profile for print.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
@@ -109,8 +109,15 @@ def read_tiff(data: bytes) -> Document:
 
 
 class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY):
-    write = staticmethod(tiff)
-    read = staticmethod(read_tiff)
+    def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
+              padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
+              units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None, **options: Any) -> bytes:
+        """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile."""
+        return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi, units_per_inch=units_per_inch, icc=icc, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """A TIFF image as a document holding one embedded ``<image>`` at its pixel size."""
+        return read_tiff(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""

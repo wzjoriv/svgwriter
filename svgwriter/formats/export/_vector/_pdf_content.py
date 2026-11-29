@@ -220,8 +220,8 @@ def _show(painter: _Painter, text: str) -> None:
 
     if not text.strip():
         return
-    family, bold, italic = getattr(painter, "text_font", ("serif", False, False))
-    size = getattr(painter, "text_size", DEFAULT_TEXT_SIZE) or DEFAULT_TEXT_SIZE
+    family, bold, italic = painter.text_font
+    size = painter.text_size or DEFAULT_TEXT_SIZE
     style = (family, bold, italic, size, painter.state.fill, painter.state.fill_alpha * painter.state.group_alpha,
              id(painter.state.clip))
     if _continue_run(painter, text, style, size):
@@ -247,7 +247,7 @@ def _continue_run(painter: _Painter, text: str, style: tuple[Any, ...], size: fl
     """
     from ....ops.text import text_width
 
-    last = getattr(painter, "last_text", None)
+    last = painter.last_text
     if last is None or not painter.shapes or painter.shapes[-1] is not last[0] or last[2] != style:
         return False
     start = painter.state.ctm @ painter.text_matrix
@@ -279,7 +279,7 @@ def _string(painter: _Painter, value: Any) -> str:
     """A shown string as text: codes looked up in the font's ``/ToUnicode`` map, else read as Latin-1."""
     if not isinstance(value, bytes | bytearray):
         return str(value)
-    width, table = getattr(painter, "text_codes", (1, {}))
+    width, table = painter.text_codes
     if not table:
         return value.decode("latin-1")
     codes = [int.from_bytes(value[i:i + width], "big") for i in range(0, len(value) - width + 1, width)]

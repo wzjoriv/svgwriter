@@ -136,6 +136,7 @@ def paint_tree(
     >>> paint_tree(surface.getCanvas(), doc.root, lambda text: text, 4, 2, viewport=True)
     """
     from ...formats.io.writer import to_string
+    from ...model.elements import Image
     from ...model.elements.text import Text
     from .._filters import draw_filtered, needs_engine
     from ._native_text import draw_text
@@ -157,5 +158,5 @@ def paint_tree(
         elif isinstance(item, Text):
             draw_text(canvas, item, root, view, only_color=not (native_text and drawable(item)),
                       searchable=native_text)
-        elif item is not None:
+        elif isinstance(item, Image):
             draw_image(canvas, item, root, view)

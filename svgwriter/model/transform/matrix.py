@@ -17,6 +17,8 @@ from ._matrix_constructors import MatrixConstructors
 from ._matrix_text import MatrixText
 
 if TYPE_CHECKING:
+    from numpy.typing import DTypeLike
+
     from ...types import PointLike, PointsLike
 
 __all__ = ["IDENTITY", "Decomposition", "Matrix", "Point"]
@@ -129,7 +131,7 @@ class Point(NamedTuple):
     def __abs__(self) -> float:
         return math.hypot(self.x, self.y)
 
-    def __array__(self, dtype: object = None, copy: object = None) -> Any:
+    def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> Any:
         import numpy as np
 
         return np.array((self.x, self.y), dtype=dtype or float)
@@ -315,7 +317,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
             px, py = float(array[0]), float(array[1])
         return Point(self.a * px + self.c * py + self.e, self.b * px + self.d * py + self.f)
 
-    def __array__(self, dtype: object = None, copy: object = None) -> np.ndarray:
+    def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> np.ndarray:
         """The 3x3 homogeneous matrix."""
         return np.array([[self.a, self.c, self.e], [self.b, self.d, self.f], [0.0, 0.0, 1.0]], dtype=dtype)
 

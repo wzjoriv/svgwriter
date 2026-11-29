@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import tomlkit
+from tomlkit.exceptions import TOMLKitError
 
 from ..._document.sizes import PageSize, resolve_size
 from ...errors import ProjectError
@@ -149,7 +150,7 @@ def _table(document: Mapping[str, Any], path: tuple[str, ...]) -> Mapping[str, A
 def _read(path: Path) -> dict[str, Any]:
     try:
         return tomlkit.parse(path.read_text(encoding="utf-8")).unwrap()
-    except tomlkit.exceptions.TOMLKitError as error:
+    except TOMLKitError as error:
         raise ProjectError(f"{path}: {error}") from None
 
 
