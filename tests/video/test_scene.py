@@ -72,3 +72,9 @@ def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPat
         assert Orbit().save() == Path("Orbit.mp4") and (tmp_path / "Orbit.mp4").stat().st_size > 0
         assert Orbit().save("frames.png", renderer="skia").name == "frames_%04d.png"
         assert len(list(tmp_path.glob("frames_*.png"))) == 4
+
+
+def test_a_document_cannot_replace_a_scene_classes_build():
+    with pytest.raises(TypeError, match="defines build"):
+        Orbit(svg.Document(20, 10))
+    assert Scene(svg.Document(20, 10)).document.root.get("viewBox").width == 20

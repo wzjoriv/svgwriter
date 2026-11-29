@@ -441,8 +441,8 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """
         return item_markup_names(self) if self._columns is not None else []
 
-    def clone(self, linked: bool = False) -> Any:  # type: ignore[override]
-        """A deep copy that shares the read-only columns; see :meth:`Element.clone <svgwriter.model.elements.Element.clone>`.
+    def _duplicate(self) -> Any:
+        """The deep copy behind :meth:`clone`, sharing the read-only columns.
 
         Examples
         --------
@@ -452,7 +452,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         >>> dots.column("transform")[0, 4].item(), copy.column("transform")[0, 4].item()
         (0.0, 5.0)
         """
-        duplicate = super().clone(linked)
-        if not linked and self._columns is not None:
+        duplicate = super()._duplicate()
+        if self._columns is not None:
             duplicate.__dict__["_columns"] = dict(self._columns)
         return duplicate

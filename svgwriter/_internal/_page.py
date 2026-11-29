@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.units.lengths import Length, Unit
 
-__all__ = ["adopt_page_lengths", "page_length", "page_unit", "to_page"]
+__all__ = ["adopt_page_lengths", "page_length", "page_scale", "page_unit", "split_length", "to_page"]
 
 
 def page_unit(element: Element) -> tuple[Unit, float] | None:
@@ -119,6 +119,93 @@ def to_page(value: Any, element: Element) -> float:
     return resolved if isinstance(resolved, float) else resolved.to_user_units()
 
 
+def page_scale(unit: tuple[Unit, float]) -> float:
+    """User units per CSS pixel on a page counting in *unit*.
+
+    Parameters
+    ----------
+    unit : (Unit, float)
+        The page unit from :func:`page_unit`.
+
+    Returns
+    -------
+    float
+        The factor turning a CSS pixel amount into page user units.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._page import page_scale
+    >>> round(page_scale((svg.Unit.IN, 1.0)) * 96, 9)
+    1.0
+    """
+    from ..model.units.lengths import Length
+
+    return unit[1] / Length(1, unit[0]).to_user_units()
+
+
+def split_length(value: Any, element: Element) -> tuple[float, float]:
+    """A length for a move of *element*: its user units now, and the part waiting for a page.
+
+    A length with an absolute unit given before *element* is on a physically sized page counts in CSS
+    pixels for now; the second number repeats that amount so it can be rescaled when the element joins
+    a page (see :func:`adopt_page_lengths`). On a page, or for plain numbers, the second number is 0.
+
+    Parameters
+    ----------
+    value : float, str or Length
+        A number of user units or a length.
+    element : Element
+        The element being moved.
+
+    Returns
+    -------
+    (float, float)
+        The value in user units now, and its deferred CSS-pixel amount.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._page import split_length
+    >>> split_length(3, svg.group()), split_length(svg.inch(1), svg.group())
+    ((3.0, 0.0), (96.0, 96.0))
+    >>> split_length(svg.mm(5), svg.Document(size="a4").root)
+    (5.0, 0.0)
+    """
+    from ..model.units.lengths import Length, Unit
+
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value), 0.0
+    length = Length.parse(value)
+    unit = page_unit(element)
+    if unit is not None:
+        return to_page(length, element), 0.0
+    pixels = length.to_user_units()
+    deferred = length.unit is not Unit.NONE and length.absolute
+    return pixels, pixels if deferred else 0.0
+
+
+def _rescale_moves(element: Element, scale: float) -> None:
+    """Rescale the CSS-pixel parts of moves made before *element* joined a page."""
+    from ..model.transform.matrix import Matrix
+
+    state = element.__dict__
+    shift = state.pop("_page_late", None)
+    if shift is not None:
+        m = element.matrix  # type: ignore[attr-defined]
+        grow = scale - 1.0
+        element.matrix = Matrix(m.a, m.b, m.c, m.d, round(m.e + grow * shift[0], PAGE_LENGTH_DIGITS),  # type: ignore[attr-defined]
+                                round(m.f + grow * shift[1], PAGE_LENGTH_DIGITS))
+    values = state.pop("_page_values", None)
+    if values is not None:
+        from ._numbers import format_number
+
+        for key, rows in values.items():
+            element.attributes[key] = ";".join(
+                " ".join(format_number(round(now + (scale - 1.0) * late, PAGE_LENGTH_DIGITS) + 0.0) for now, late in row)
+                for row in rows)
+
+
 def _converted(key: str, value: object, unit: tuple[Unit, float]) -> object:
     from ..model.attributes.names import LENGTH_ATTRIBUTES
     from ..model.units.lengths import Length
@@ -132,7 +219,9 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
     """Turn the Python lengths in *subtree* into user units of a page counting in *unit*.
 
     Lengths held as `Length` objects (``svg.mm(20)``, ``"20mm"`` passed to an attribute) convert in
-    attributes and inline styles; attribute text read from a file keeps its SVG meaning.
+    attributes and inline styles; attribute text read from a file keeps its SVG meaning. Moves made
+    with such lengths before the element had a page (``translate(svg.mm(5))``, ``animate.slide_in``)
+    were counted in CSS pixels and are rescaled here.
 
     Parameters
     ----------
@@ -152,7 +241,10 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
         return
     from ..model.attributes.style import Style
 
+    scale = page_scale(unit)
     for element in subtree.iter():
+        if "_page_late" in element.__dict__ or "_page_values" in element.__dict__:
+            _rescale_moves(element, scale)
         for key, value in list(element.attributes.items()):
             if isinstance(value, Style):
                 for name, declared in list(value.items()):

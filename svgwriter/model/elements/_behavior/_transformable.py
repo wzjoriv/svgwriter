@@ -160,6 +160,7 @@ class Transformable(Placement, TransformMethods, Element):
     @matrix.setter
     def matrix(self, value: TransformLike | None) -> None:
         matrix = None if value is None else _as_matrix(value)
+        self.__dict__.pop("_page_late", None)
         if matrix is None or matrix.is_identity:
             self.attributes.pop(self.transform_attribute, None)
         else:

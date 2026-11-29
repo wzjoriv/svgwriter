@@ -8,7 +8,9 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._page import to_page
 from ..._internal._typing import Self
+from ..units.lengths import Length
 from ._columns import frozen
 from ._constants import IDENTITY_ROW
 
@@ -55,9 +57,17 @@ class ItemTransforms:
         current = self._matrix  # type: ignore[attr-defined]
         return current if current is not None else np.tile(IDENTITY_ROW, (len(self), 1))  # type: ignore[arg-type]
 
+    def _lengths(self, value: Any) -> np.ndarray:
+        """Per-item lengths in user units: ``svg.mm(5)`` counts in the page holding the batch now."""
+        if isinstance(value, (Length, str)):
+            value = to_page(value, self)  # type: ignore[arg-type]
+        elif isinstance(value, (list, tuple)) and any(isinstance(v, (Length, str)) for v in value):
+            value = [to_page(v, self) for v in value]  # type: ignore[arg-type]
+        return self._per_item(value)
+
     def _pivots(self, about: tuple[ArrayLike, ArrayLike] | None) -> np.ndarray:
         if about is not None:
-            return np.stack([self._per_item(about[0]), self._per_item(about[1])], axis=1)
+            return np.stack([self._lengths(about[0]), self._lengths(about[1])], axis=1)
         anchors = self._anchors()  # type: ignore[attr-defined]
         m = self._matrices()
         return np.stack([m[:, 0] * anchors[:, 0] + m[:, 2] * anchors[:, 1] + m[:, 4],
@@ -77,7 +87,9 @@ class ItemTransforms:
         Parameters
         ----------
         dx, dy : float or array_like
-            Offsets in user units, broadcast over the items. *dy* defaults to 0.
+            Offsets in user units, broadcast over the items. *dy* defaults to 0. Lengths such
+            as ``svg.mm(5)`` count in the unit of the page holding the batch when called, so
+            add the batch to its document first.
 
         Returns
         -------
@@ -96,7 +108,7 @@ class ItemTransforms:
         >>> dots.column("transform").tolist()
         [[1.0, 0.0, 0.0, 1.0, 5.0, 2.0], [1.0, 0.0, 0.0, 1.0, 0.0, 2.0]]
         """
-        offsets = self._per_item(dx), self._per_item(dy)
+        offsets = self._lengths(dx), self._lengths(dy)
         if not self.compact:  # type: ignore[attr-defined]
             return self._each("translate", *offsets)
         operation = np.tile(IDENTITY_ROW, (len(self), 1))  # type: ignore[arg-type]
