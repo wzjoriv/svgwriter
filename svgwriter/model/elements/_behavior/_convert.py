@@ -290,10 +290,10 @@ class Convertible(Transformable):
         settle_parent(self)
         geometry = self.local_bbox()
         if self.tag in CONTAINER_TAGS:
-            from ...layout._frame import _layout_pass
+            from ...layout import settled
 
             painted = geometry
-            with _layout_pass():    # each child settles its parent: arrange every layout group once, not per child
+            with settled(self):    # each child settles its parent: arrange every layout group once, not per child
                 for child in self.children:
                     part = getattr(child, "visual_bbox", None) if isinstance(child, Element) else None
                     if part is not None:
