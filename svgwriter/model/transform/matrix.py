@@ -17,7 +17,7 @@ from ._matrix_constructors import MatrixConstructors
 from ._matrix_text import MatrixText
 
 if TYPE_CHECKING:
-    from ...types import PointLike
+    from ...types import PointLike, PointsLike
 
 __all__ = ["IDENTITY", "Decomposition", "Matrix", "Point"]
 
@@ -166,7 +166,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
     Examples
     --------
     >>> from svgwriter.model.transform import Matrix
-    >>> (Matrix.translate(10, 0) @ Matrix.scale(2)).apply(1, 1)
+    >>> (Matrix.translate(10, 0) @ Matrix.scale(2)).map(1, 1)
     Point(x=12.0, y=2.0)
     >>> Matrix.scale(3) @ (1, 2)
     Point(x=3.0, y=6.0)
@@ -188,9 +188,9 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
     def __matmul__(self, other: Matrix | Point | tuple[float, float] | np.ndarray) -> Matrix | Point | np.ndarray:
         """Compose with a matrix, or map a point or an array of points."""
         if isinstance(other, np.ndarray):
-            return self.apply_points(other)
+            return self.map(other)
         if isinstance(other, tuple):
-            return self.apply(*other)
+            return self.map(*other)
         if not isinstance(other, Matrix):
             return NotImplemented
         return Matrix(
@@ -259,65 +259,61 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
             (self.b * self.e - self.a * self.f) / det,
         )
 
-    def apply(self, x: float, y: float) -> Point:
-        """Map a single point.
+    @overload
+    def map(self, x: float, y: float) -> Point: ...
+    @overload
+    def map(self, x: PointLike) -> Point: ...
+    @overload
+    def map(self, x: PointsLike) -> np.ndarray: ...
+    def map(self, x: float | PointLike | PointsLike, y: float | None = None) -> Point | np.ndarray:
+        """Map a point, or an array of points, through the matrix.
+
+        Mapping returns new coordinates; ``element.apply(transform)`` is the
+        verb that changes an element.
 
         Parameters
         ----------
-        x, y : float
-            Coordinates of the point.
+        x : float, (float, float), Point or array-like
+            The x coordinate with `y`, or a point, or an ``(..., 2)`` array of points.
+        y : float, optional
+            The y coordinate when `x` is a number. Defaults to None.
 
         Returns
         -------
-        Point
-            The transformed point.
-
-        See Also
-        --------
-        apply_points : Vectorized version.
-
-        Examples
-        --------
-        >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.translate(1, 2).apply(1, 1)
-        Point(x=2.0, y=3.0)
-        """
-        return Point(self.a * x + self.c * y + self.e, self.b * x + self.d * y + self.f)
-
-    def apply_points(self, points: np.ndarray) -> np.ndarray:
-        """Map an ``(..., 2)`` array of points in one vectorized step.
-
-        Parameters
-        ----------
-        points : numpy.ndarray
-            Array whose last axis holds ``x, y`` pairs.
-
-        Returns
-        -------
-        numpy.ndarray
-            Float array of the same shape with every point mapped.
+        Point or numpy.ndarray
+            The mapped point; a float array of the same shape for an array.
 
         Raises
         ------
         ValueError
-            If the last axis does not have length 2.
-
-        See Also
-        --------
-        apply : Map a single point.
+            If an array's last axis does not have length 2.
 
         Examples
         --------
         >>> import numpy as np
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.translate(1, 2) @ np.array([[0, 0], [1, 1]])
+        >>> Matrix.translate(1, 2).map(1, 1)
+        Point(x=2.0, y=3.0)
+        >>> Matrix.translate(1, 2).map((1, 1))
+        Point(x=2.0, y=3.0)
+        >>> Matrix.translate(1, 2).map(np.array([[0, 0], [1, 1]]))
         array([[1., 2.],
                [2., 3.]])
         """
-        array = np.asarray(points, dtype=float)
-        if array.shape[-1:] != (2,):
-            raise ValueError(f"points must have a last axis of length 2, got shape {array.shape}")
-        return array @ np.array([[self.a, self.b], [self.c, self.d]]) + np.array([self.e, self.f])
+        px: float
+        py: float
+        if y is not None:
+            px, py = x, y  # type: ignore[assignment]
+        elif isinstance(x, tuple) and len(x) == 2:
+            px, py = x  # type: ignore[assignment]
+        else:
+            array = np.asarray(x, dtype=float)
+            if array.shape[-1:] != (2,):
+                raise ValueError(f"points must have a last axis of length 2, got shape {array.shape}")
+            if array.ndim > 1:
+                return array @ np.array([[self.a, self.b], [self.c, self.d]]) + np.array([self.e, self.f])
+            px, py = float(array[0]), float(array[1])
+        return Point(self.a * px + self.c * py + self.e, self.b * px + self.d * py + self.f)
 
     def __array__(self, dtype: object = None, copy: object = None) -> np.ndarray:
         """The 3x3 homogeneous matrix."""
@@ -369,7 +365,7 @@ class Matrix(MatrixConstructors, MatrixText, Drawable):
         """
         return (self.a, self.b, self.c, self.d, self.e, self.f)
 
-    def isclose(self, other: Matrix | object, tolerance: float = 1e-9) -> bool:
+    def isclose(self, other: Matrix | object, *, tolerance: float = 1e-9) -> bool:
         """Return whether another transform is equal within a tolerance.
 
         Parameters

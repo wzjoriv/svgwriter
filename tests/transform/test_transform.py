@@ -42,14 +42,14 @@ def test_parse_rejects(bad: str) -> None:
 
 def test_matrix_composition_order() -> None:
     m = Matrix.translate(10, 0) @ Matrix.scale(2)
-    assert m.apply(1, 1) == Point(12.0, 2.0)
+    assert m.map(1, 1) == Point(12.0, 2.0)
     t = Transform().translate(10, 0).scale(2)
-    assert t.apply(1, 1) == Point(12.0, 2.0)
+    assert t.map(1, 1) == Point(12.0, 2.0)
 
 
 def test_rotate_about_center() -> None:
-    m = Matrix.rotate(90, 5, 5)
-    x, y = m.apply(10, 5)
+    m = Matrix.rotate(90, about=(5, 5))
+    x, y = m.map(10, 5)
     assert (x, y) == pytest.approx((5, 10))
 
 
@@ -85,7 +85,7 @@ def test_op_arguments_drop_defaults() -> None:
     assert str(Translate(5)) == "translate(5)"
     assert str(Scale(2, 3)) == "scale(2 3)"
     assert str(Rotate(10, 1, 2)) == "rotate(10 1 2)"
-    assert Rotate(90).to_matrix().apply(1, 0) == pytest.approx(Point(0, 1))
+    assert Rotate(90).to_matrix().map(1, 0) == pytest.approx(Point(0, 1))
     assert math.isclose(SkewX(0).to_matrix().c, 0)
 
 

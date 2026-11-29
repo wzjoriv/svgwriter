@@ -102,4 +102,4 @@ def test_document_fit_includes_the_shadow():
     doc = svg.Document()
     card = doc.add(svg.rect(0, 0, 40, 20))
     card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
-    assert doc.content_bounds() == svg.BBox(0, 0, 45, 24)
+    assert doc.content_bbox() == svg.BBox(0, 0, 45, 24)

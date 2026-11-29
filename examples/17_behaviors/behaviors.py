@@ -49,7 +49,7 @@ class Workshop(svg.Scene):
 
 
 workshop = Workshop()
-workshop.render(0.5)
+workshop.render_png(0.5)
 workshop
 
 # %% [markdown]

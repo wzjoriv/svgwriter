@@ -17,13 +17,13 @@ from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
 from ...attributes.descriptors import Attr, LengthAttr
 from ...attributes.style import Style
 from ...color.paint import PaintValue, parse_paint
-from ..core import Child, Element
+from ..core import Element
 from ._convert import Convertible
 from ._styling import PresentationMethods, StyleMethods
 from ._transformable import Transformable
 
 if TYPE_CHECKING:
-    from ....types import LengthLike, StyleLike
+    from ....types import Child, LengthLike, StyleLike
 
 __all__ = [
     "ConditionalAttributes",

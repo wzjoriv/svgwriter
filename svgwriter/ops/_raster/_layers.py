@@ -98,7 +98,7 @@ def referenced(element: Element, name: str) -> Element | None:
     value = element.get(name)
     target = getattr(value, "element", None)
     if target is None and value is not None and str(value).startswith("url(#"):
-        target = element.root().get_element_by_id(str(value)[5:].split(")")[0])
+        target = element.root.get_element_by_id(str(value)[5:].split(")")[0])
     return target
 
 

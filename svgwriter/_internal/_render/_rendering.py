@@ -306,4 +306,4 @@ def page_box(document: Document, element: Element) -> tuple[BBox | None, float]:
         return None, scale
     corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                (box.x + box.width, box.y + box.height)]
-    return BBox.from_points(matrix.apply(*corner) for corner in corners), scale
+    return BBox.from_points(matrix.map(*corner) for corner in corners), scale

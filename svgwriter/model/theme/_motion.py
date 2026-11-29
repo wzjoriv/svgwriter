@@ -61,7 +61,7 @@ def motion_of(element: Element) -> Mapping[str, Any]:
     """The ``[motion]`` defaults for *element*: its document theme's, else the current theme's."""
     from .theme import Theme
 
-    theme = element.root().__dict__.get(DOCUMENT_THEME_KEY) or Theme.current()
+    theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or Theme.current()
     return theme.motion
 
 

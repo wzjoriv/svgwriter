@@ -8,6 +8,7 @@ import math
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ...types import PointLike
     from .matrix import Matrix
 
 __all__ = ["MatrixConstructors"]
@@ -39,7 +40,7 @@ class MatrixConstructors:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.translate(3, 4).apply(1, 1)
+        >>> Matrix.translate(3, 4).map(1, 1)
         Point(x=4.0, y=5.0)
         """
         return cls(1.0, 0.0, 0.0, 1.0, float(tx), float(ty))
@@ -63,21 +64,21 @@ class MatrixConstructors:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.scale(2, 3).apply(1, 1)
+        >>> Matrix.scale(2, 3).map(1, 1)
         Point(x=2.0, y=3.0)
         """
         return cls(sx, 0.0, 0.0, sx if sy is None else sy, 0.0, 0.0)
 
     @classmethod
-    def rotate(cls, angle: float, cx: float = 0.0, cy: float = 0.0) -> Matrix:
-        """Return a rotation, optionally about a centre.
+    def rotate(cls, degrees: float, *, about: PointLike | None = None) -> Matrix:
+        """Return a rotation, optionally about a point.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Angle in degrees; positive is clockwise in SVG's y-down coordinates.
-        cx, cy : float, optional
-            Centre of rotation. Default to the origin.
+        about : (float, float) or Point, optional
+            Centre of rotation. Defaults to the origin.
 
         Returns
         -------
@@ -87,15 +88,17 @@ class MatrixConstructors:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> p = Matrix.rotate(90, 5, 5).apply(10, 5)
+        >>> p = Matrix.rotate(90, about=(5, 5)).map(10, 5)
         >>> round(p.x, 6), round(p.y, 6)
         (5.0, 10.0)
         """
-        rad = math.radians(angle)
+        rad = math.radians(degrees)
         cos, sin = math.cos(rad), math.sin(rad)
         rotation = cls(cos, sin, -sin, cos, 0.0, 0.0)
-        if cx or cy:
-            return cls.translate(cx, cy) @ rotation @ cls.translate(-cx, -cy)
+        if about is not None:
+            cx, cy = (float(value) for value in about)  # type: ignore[union-attr]
+            if cx or cy:
+                return cls.translate(cx, cy) @ rotation @ cls.translate(-cx, -cy)
         return rotation
 
     @classmethod
@@ -119,7 +122,7 @@ class MatrixConstructors:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.flip_x(5).apply(1, 1)
+        >>> Matrix.flip_x(5).map(1, 1)
         Point(x=9.0, y=1.0)
         """
         return cls(-1.0, 0.0, 0.0, 1.0, 2.0 * x, 0.0)
@@ -145,7 +148,7 @@ class MatrixConstructors:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.flip_y(5).apply(1, 1)
+        >>> Matrix.flip_y(5).map(1, 1)
         Point(x=1.0, y=9.0)
         """
         return cls(1.0, 0.0, 0.0, -1.0, 0.0, 2.0 * y)

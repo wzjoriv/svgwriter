@@ -12,12 +12,12 @@ import numpy as np
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
 from ...transform.transform import as_transform
-from ..core import Child, Element
+from ..core import Element
 from ._moves import TransformMethods, _as_matrix
 from ._placement import Placement
 
 if TYPE_CHECKING:
-    from ....types import Pivot, TransformLike
+    from ....types import Child, Pivot, TransformLike
 
 __all__ = ["Transformable", "children_bbox", "offset"]
 
@@ -149,7 +149,7 @@ class Transformable(Placement, TransformMethods, Element):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 1, 1).translate(2, 3).matrix.apply(0, 0)
+        >>> svg.rect(0, 0, 1, 1).translate(2, 3).matrix.map(0, 0)
         Point(x=2.0, y=3.0)
         """
         raw = self.attributes.get(self.transform_attribute)

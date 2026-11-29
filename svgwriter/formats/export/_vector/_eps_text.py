@@ -51,7 +51,7 @@ def _set_font(machine: _Machine, _: int) -> None:
 def _move_current(machine: _Machine, x: float, y: float) -> None:
     """Set the current point to user coordinates (*x*, *y*) without adding a path segment."""
     outline = machine.outline
-    point = tuple(machine.state.ctm.apply(x, y))
+    point = tuple(machine.state.ctm.map(x, y))
     if outline.ops and outline.ops[-1][0] == "M":
         outline.ops[-1] = ("M", point)
         outline.start = point
@@ -82,7 +82,7 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
             _clip(run, machine.state.clip)
         machine.shapes.append(run)
     width = text_width(text, family, size, weight="bold" if bold else "normal", italic=italic)
-    return tuple(unit.apply(width, 0.0))
+    return tuple(unit.map(width, 0.0))
 
 
 def _advance(machine: _Machine, dx: float, dy: float) -> None:

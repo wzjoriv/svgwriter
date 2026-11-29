@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import NORMAL_WEIGHT
 from .._internal._drawable import Drawable
@@ -17,9 +17,12 @@ from .._internal._typography._font_constants import (
 )
 from .._internal._typography._font_match import FontStyle, match_rank, style_of
 from ._constants import DEFAULT_FONT_SIZE
-from ._text import Face, FaceMetrics, FontSource, css_family, family_of, installed_faces, load, load_face
+from ._text import Face, FaceMetrics, css_family, family_of, installed_faces, load, load_face
 
-__all__ = ["Face", "FaceMetrics", "FontSource", "Typeface", "font_families", "known_typefaces"]
+if TYPE_CHECKING:
+    from ..types import FontSource
+
+__all__ = ["Face", "FaceMetrics", "Typeface", "font_families", "known_typefaces"]
 
 _KNOWN: dict[str, Typeface] = {}
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping
 from contextvars import ContextVar, Token
 from types import MappingProxyType, TracebackType
-from typing import TYPE_CHECKING, Any, Final, TypeAlias
+from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._drawable import Drawable
 from ..._internal._registry import Catalogue, Registry
@@ -31,17 +31,16 @@ from ._resolve import PAINTS, check_role_name, resolve_role
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from ._validate import suggest
 from .fonts import Fonts
-from .palette import Palette, PaletteSource
+from .palette import Palette
 
 if TYPE_CHECKING:
-    from ...types import StyleLike
+    from ...types import PaletteSource, RoleSource, StyleLike
     from ..elements.core import Element
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
-__all__ = ["THEMES", "themes", "RoleSource", "Theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
+__all__ = ["THEMES", "themes", "Theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
            "remember_effect", "role_state", "set_document_theme", "theme_probe"]
 
-RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 
 THEMES: Final[Registry[Theme]] = Registry("theme")
 """The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
@@ -644,7 +643,7 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
 
     With neither known the check waits for output, where the document theme is.
     """
-    theme = element.root().__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
+    theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
     if theme is None:
         return
     for role in roles:

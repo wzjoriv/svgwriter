@@ -8,17 +8,17 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
-from ..._document.sizes import PageSize, page_size
+from ..._document.sizes import PageSize, resolve_size
 from ..._internal._animation._scenes import adopt
 from ..._internal._typing import AnyPath
 from ._constants import BAKE_DOCUMENTS, SCENE_FORMAT, SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH
 from ._scene_motion import SceneMotion
-from .animation import DEFAULT_FPS, Renderer, animation_duration, iter_frames, render_animation
+from .animation import DEFAULT_FPS, animation_duration, iter_frames, render_animation
 from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import ColorLike
+    from ...types import ColorLike, Renderer
 
 __all__ = ["Scene"]
 
@@ -51,8 +51,8 @@ class Scene(SceneMotion):
     width, height : float
         Size of the document handed to :meth:`build`. Default 640 by 360.
     size : str, PageSize or None
-        A named size instead (``"video-1080p"``, ``svg.size.instagram_story``, ... see
-        :data:`~svgwriter.size`); it sets `width` and `height`. Default None.
+        A named size instead (``"video-1080p"``, ``svg.sizes.instagram_story``, ... see
+        :data:`~svgwriter.sizes`); it sets `width` and `height`. Default None.
     fps : float
         Frames per second. Default 30.0.
     duration : float or None
@@ -87,7 +87,7 @@ class Scene(SceneMotion):
     >>> scene = Grow()
     >>> [frame.index for frame in scene.frames()]
     [0, 1, 2, 3]
-    >>> scene.render(0.5)[:4]
+    >>> scene.render_png(0.5)[:4]
     b'\\x89PNG'
     >>> scene.save("grow.gif")  # doctest: +SKIP
     >>> class Story(svg.Scene):
@@ -106,7 +106,7 @@ class Scene(SceneMotion):
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
         if cls.__dict__.get("size") is not None:
-            cls.width, cls.height = (side.value for side in page_size(cls.size))  # type: ignore[arg-type]
+            cls.width, cls.height = (side.value for side in resolve_size(cls.size).lengths)  # type: ignore[arg-type]
         elif "width" in cls.__dict__ or "height" in cls.__dict__:
             cls.size = None
 
@@ -232,8 +232,8 @@ class Scene(SceneMotion):
         >>> [(f.width, f.height) for f in Blank().frames(fps=2)]
         [(8, 6), (8, 6)]
         """
-        return iter_frames(self.document, fps or self.fps, duration or self.duration,
-                           renderer or self.renderer, update=self._advance)
+        return iter_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
+                           renderer=renderer or self.renderer, update=self._advance)
 
     def at(self, seconds: float) -> Document:
         """The scene as it is at *seconds*: behaviors and :meth:`update` run, SMIL sampled.
@@ -268,7 +268,7 @@ class Scene(SceneMotion):
         self._advance(self.document, seconds)
         return self.document.at(seconds)
 
-    def render(self, seconds: float = 0.0, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
+    def render_png(self, seconds: float = 0.0, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
         """One frame at *seconds* as PNG bytes, with SMIL applied.
 
         Parameters
@@ -292,7 +292,7 @@ class Scene(SceneMotion):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Scene(svg.Document(4, 4)).render(scale=2)[:4]
+        >>> svg.Scene(svg.Document(4, 4)).render_png(scale=2)[:4]
         b'\\x89PNG'
         """
         from ...ops.render import render_png
@@ -350,8 +350,8 @@ class Scene(SceneMotion):
         if target.suffix.lower() in BAKE_DOCUMENTS:
             self.bake(fps, duration=duration).save(target)
             return target
-        return render_animation(self.document, target, fps or self.fps, duration or self.duration,
-                                renderer or self.renderer, update=self._advance, ffmpeg=ffmpeg)
+        return render_animation(self.document, target, fps=fps or self.fps, duration=duration or self.duration,
+                                renderer=renderer or self.renderer, update=self._advance, ffmpeg=ffmpeg)
 
     def _shown(self) -> Document:
         """What a notebook displays: the baked document when Python moves the drawing, else the drawing."""

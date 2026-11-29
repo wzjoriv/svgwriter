@@ -126,7 +126,7 @@ def _placement(marker: Element, x: float, y: float, angle: float, stroke_width: 
     matrix = Matrix.translate(x, y) @ Matrix.rotate(angle)
     if str(marker.get("markerUnits") or "strokeWidth") == "strokeWidth":
         matrix = matrix @ Matrix.scale(stroke_width)
-    ref_x, ref_y = _content_matrix(marker).apply(_number(marker, "refX", 0.0), _number(marker, "refY", 0.0))
+    ref_x, ref_y = _content_matrix(marker).map(_number(marker, "refX", 0.0), _number(marker, "refY", 0.0))
     return matrix @ Matrix.translate(-ref_x, -ref_y)
 
 

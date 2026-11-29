@@ -172,7 +172,7 @@ def collect(text: Element) -> list[Char]:
 
 
 def _viewport(element: Element) -> tuple[float, float]:
-    root = element.root()
+    root = element.root
     box = getattr(root, "view_box", None)
     return (box.width, box.height) if box else (0.0, 0.0)
 
@@ -229,7 +229,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     from ._textfit import fit_lengths
 
     if rules is None:
-        root = text.root()
+        root = text.root
         rules = rules_of(root) if root is not text else []
     chars = collect(text)
     lists = _Lists(*_viewport(text), rules)
@@ -365,7 +365,7 @@ def _guide(holder: Element) -> Any:
     href = holder.get("xlink:href") or holder.get("href")
     target = getattr(href, "element", None)
     if target is None and href is not None:
-        target = holder.root().get_element_by_id(str(href).lstrip("#"))
+        target = holder.root.get_element_by_id(str(href).lstrip("#"))
     outline = getattr(target, "outline", None)
     return outline() if outline is not None else None
 

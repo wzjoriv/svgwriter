@@ -47,7 +47,7 @@ def test_available_or_generic_families_are_quiet() -> None:
         warnings.simplefilter("error")
         _document("SvgwQuietBox").to_string()
         _document("Qqzzqqzzqq, serif").to_string()
-        svg.Document(10, 10, theme="sketch").text("x", x=0, y=9).as_role("text").root().tag  # noqa: B018
+        svg.Document(10, 10, theme="sketch").text("x", x=0, y=9).as_role("text").root.tag  # noqa: B018
 
 
 def test_registered_theme_font_is_used_in_pdf(tmp_path) -> None:

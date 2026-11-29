@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeAlias, TypeVar, Union, overload
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, ISOLATED_LAYERS
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -26,13 +26,13 @@ from ._tree import TreeEditing
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
+    from ....types import Child
     from .._accessors import Interactions
     from ..structure import Use
 
 __all__ = [
     "AttrValue",
     "Category",
-    "Child",
     "ContentModel",
     "Element",
 ]
@@ -43,7 +43,6 @@ C = TypeVar("C", "Element", str)
 
 AttrValue = Any
 _ABSENT: Any = object()
-Child: TypeAlias = Union["Element", str]
 
 
 @functools.cache
@@ -314,10 +313,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         return value.svg_value() if hasattr(value, "svg_value") and not isinstance(value, (int, float)) else value
 
     @overload
-    def clone(self: E, linked: Literal[False] = False) -> E: ...
+    def clone(self: E, *, linked: Literal[False] = False) -> E: ...
     @overload
-    def clone(self, linked: Literal[True]) -> Use: ...
-    def clone(self, linked: bool = False) -> Element:
+    def clone(self, *, linked: Literal[True]) -> Use: ...
+    def clone(self, *, linked: bool = False) -> Element:
         """A deep, detached copy; or with *linked*, a ``<use>`` that renders this element.
 
         Parameters

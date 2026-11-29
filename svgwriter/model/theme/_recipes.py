@@ -142,7 +142,7 @@ def renew(old: Element, fresh: Element, root: Element, held: Held) -> None:
             for key, value in list(after.attributes.items()):
                 new, placed = _target(value), _target(before.attributes.get(key))
                 if new is not None and placed is not None and new is not placed and new.parent is None \
-                        and new.tag == placed.tag and placed.root() is root:
+                        and new.tag == placed.tag and placed.root is root:
                     renew(placed, new, root, held)
                     after.attributes[key] = before.attributes[key]
     hold(old, held)
@@ -169,7 +169,7 @@ def _patch(current: object, new: object, root: Element, held: Held) -> object:
     """The value to write in place of *current*: *new*, or *current* with its definition renewed from *new*."""
     placed, fresh = _target(current), _target(new)
     if placed is not None and fresh is not None and fresh.parent is None and placed.tag == fresh.tag \
-            and placed.root() is root:
+            and placed.root is root:
         renew(placed, fresh, root, held)
         return current
     return new

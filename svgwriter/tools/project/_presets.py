@@ -137,7 +137,7 @@ def _unstyled(table: Any, key: str, value: object) -> None:
 
 
 def _chosen(files: dict[Path, bytes], size: SizeChoice | None, theme: str | None) -> None:
-    from ...model.theme import themes
+    from ...model.theme.theme import themes
 
     manifest, theme_file = Path(MANIFEST), Path(THEME_FILE)
     if size is not None:

@@ -4,7 +4,7 @@ Converting paths to and from skia.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, TypeAlias, Union
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -13,17 +13,13 @@ from ..model.pathdata.data import PathData
 from ._constants import CONIC_SUBDIVISION, EVENODD
 
 if TYPE_CHECKING:
-    from ..model.elements import PathOperand
+    from ..types import Geometry
 
 __all__ = [
-    "Geometry",
     "from_skia",
     "geometry_data",
     "to_skia",
 ]
-
-Geometry: TypeAlias = Union["PathOperand", PathData, str]
-"""Anything with an outline: a shape, text, path data or ``d`` text."""
 
 
 def geometry_data(item: Geometry) -> tuple[PathData, bool]:
@@ -93,7 +89,7 @@ def to_skia(data: PathData, *, evenodd: bool = False) -> Any:
     4
     """
     path = skia.Path()
-    for command in data.normalized():
+    for command in data.normalize():
         if isinstance(command, MoveTo):
             path.moveTo(command.x, command.y)
         elif isinstance(command, LineTo):

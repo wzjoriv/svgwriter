@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from ._builtin import register_builtins
 from .fonts import Fonts
-from .palette import Palette, PaletteSource
-from .theme import RoleSource, Theme, themes
+from .palette import Palette
+from .theme import Theme
 
-__all__ = ["themes", "Fonts", "Palette", "PaletteSource", "RoleSource", "Theme"]
+__all__ = ["Fonts", "Palette", "Theme"]
 
 register_builtins()
 

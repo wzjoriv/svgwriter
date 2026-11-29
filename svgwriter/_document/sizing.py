@@ -1,5 +1,5 @@
 """
-Document size: auto-size from content, ``content_bounds`` and ``fit``.
+Document size: auto-size from content, ``content_bbox`` and ``fit``.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class Sizing:
         root = self.root
         return root.get("width") is None and root.get("height") is None and root.view_box is None
 
-    def content_bounds(self, padding: float = 0.0) -> BBox | None:
+    def content_bbox(self, *, padding: float = 0.0) -> BBox | None:
         """Union of the top-level content's stroke-inclusive bounds, grown by *padding*.
 
         Parameters
@@ -58,10 +58,10 @@ class Sizing:
 
         >>> from svgwriter import Document, Rect
         >>> doc = Document()
-        >>> doc.content_bounds() is None
+        >>> doc.content_bbox() is None
         True
         >>> _ = doc.rect(10, 10, 20, 20)
-        >>> doc.content_bounds(padding=2)
+        >>> doc.content_bbox(padding=2)
         BBox(x=8.0, y=8.0, width=24.0, height=24.0)
         """
         box: BBox | None = None
@@ -73,7 +73,7 @@ class Sizing:
             return None
         return BBox(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
 
-    def fit(self, padding: float = 0.0) -> Self:
+    def fit(self, *, padding: float = 0.0) -> Self:
         """Set ``viewBox``, ``width`` and ``height`` to the content bounds (plus *padding*) and return ``self``.
 
         Parameters
@@ -88,7 +88,7 @@ class Sizing:
 
         See Also
         --------
-        content_bounds : The bounds that are applied.
+        content_bbox : The bounds that are applied.
 
         Examples
         --------
@@ -99,7 +99,7 @@ class Sizing:
         >>> doc.fit(padding=2).root.view_box
         ViewBox(min_x=8.0, min_y=8.0, width=24.0, height=24.0)
         """
-        box = self.content_bounds(padding)
+        box = self.content_bbox(padding=padding)
         if box is not None:
             self.root.view_box = (box.x, box.y, box.width, box.height)
             self.root.update(width=box.width, height=box.height)

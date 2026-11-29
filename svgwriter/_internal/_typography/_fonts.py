@@ -34,7 +34,7 @@ from .._presets import FONTS
 from ._font_match import FaceStyle, instance, match_rank, static_font
 
 if TYPE_CHECKING:
-    from ...ops.text import FontWeight
+    from ...types import FontWeight
 
 __all__ = ["cluster_font", "color_font", "font_for", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..elements import Group
-from ..elements.core import Child, Element
+from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import (
     ALIGN_SHARE,
@@ -29,7 +29,7 @@ from ._lengths import Edges, resolve
 from ._measure import extent, move, release, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength
+    from ...types import Child, LayoutLength
 
 __all__ = ["HStack", "Spacer", "Stack", "VStack", "check_choice"]
 

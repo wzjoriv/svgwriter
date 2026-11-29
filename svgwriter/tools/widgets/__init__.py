@@ -14,7 +14,7 @@ Example
 >>> view = svg.explore(dot, backend=svg.widgets.Recorder())  # a panel in a notebook
 >>> view.update(radius=25).code()
 "dot(radius=25, color='tomato')"
->>> svg.sweep(dot, radius=(5, 30), dur=1).values_at(0.5)
+>>> svg.sweep(dot, radius=(5, 30), duration=1).values_at(0.5)
 {'color': 'tomato', 'radius': 18}
 """
 

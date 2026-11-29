@@ -8,10 +8,10 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import LengthAdjust
-from ..core import Child, Element
+from ..core import Element
 
 if TYPE_CHECKING:
-    from ....types import Coordinates, LengthLike
+    from ....types import Child, Coordinates, LengthLike
     from ._text import TextDecoration
 
 __all__: list[str] = []

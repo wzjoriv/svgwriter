@@ -45,8 +45,8 @@ def resolve(element: Element, value: Any) -> Element | None:
     from ..model.elements.core import Element
 
     target = getattr(value, "element", None)
-    root = element.root()
-    if isinstance(target, Element) and target.root() is root:
+    root = element.root
+    if isinstance(target, Element) and target.root is root:
         return target
     if value is None:
         return None
@@ -236,7 +236,7 @@ def settle_parent(element: Element) -> None:
     >>> a, b = svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4)
     >>> _ = svg.HStack(a, b, gap=1)
     >>> settle_parent(b)
-    >>> b.matrix.apply(0, 0)
+    >>> b.matrix.map(0, 0)
     Point(x=5.0, y=0.0)
     """
     parent = element.parent

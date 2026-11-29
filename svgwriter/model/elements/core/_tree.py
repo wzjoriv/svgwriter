@@ -14,7 +14,8 @@ from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 
 if TYPE_CHECKING:
-    from ._element import C, Child, Element
+    from ....types import Child
+    from ._element import C, Element
 
 __all__ = ["TreeEditing", "check_same_document", "define_references", "document_of", "foreign_definition",
            "references_of", "refresh_from", "refresh_shared", "share_definition"]
@@ -50,7 +51,7 @@ def foreign_definition(target: Element, root: Element) -> bool:
 
     A definition with an explicit id that this document already defines keeps this document's own.
     """
-    owner = target.root()
+    owner = target.root
     if owner is root or owner.tag != "svg" or target.parent is None or target.parent.tag != "defs":
         return False
     source = root.__dict__.get("_clone_source")
@@ -95,7 +96,7 @@ def refresh_shared(root: Element) -> None:
         for key in pending:
             done.add(key)
             source, copy = copies[key]
-            if copy.root() is root:
+            if copy.root is root:
                 _refresh(copy, source, root)
 
 
@@ -202,7 +203,7 @@ def document_of(element: Element) -> Element | None:
     """The root ``<svg>`` of the document holding *element*, or None when it is in no document."""
     from ...._internal._tree import cursor_of
 
-    root = element.root()
+    root = element.root
     return root if root.tag == "svg" and cursor_of(root) is not None else None
 
 
@@ -293,7 +294,7 @@ class TreeEditing:
 
     def _define_references(self, subtree: Element) -> None:
         """Move unplaced elements referenced from *subtree* into the root's ``<defs>``."""
-        root = self.root()
+        root = self.root
         if root.tag != "svg":
             return
         _rename_copies(subtree, root)

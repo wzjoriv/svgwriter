@@ -53,7 +53,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from . import errors, ops, types
-from ._document.sizes import PageSize, page_size, size
+from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._presets import Converter
 from ._internal._registry import Catalogue, Registry
@@ -103,7 +103,8 @@ from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
 from .model.layout import Grid, HStack, Spacer, VStack
 from .model.pathdata import BBox, PathBuilder, PathData
-from .model.theme import Theme, themes
+from .model.theme import Theme
+from .model.theme.theme import themes
 from .model.transform import Matrix, Point, Transform
 from .model.units import (
     Angle,
@@ -126,10 +127,10 @@ from .model.units import (
 from .motion import video
 from .motion.video import Scene, renderers
 from .ops import (
-    Typeface,
     distribute,
     interpolate,
 )
+from .ops.typeface import Typeface
 from .tools import project, widgets
 from .tools.project import Project
 from .tools.widgets import explore, sweep
@@ -203,6 +204,7 @@ __all__ = [
     "Style",
     "StyleSheet",
     "themes",
+    "sizes",
     "Theme",
     "Transform",
     "Typeface",
@@ -224,7 +226,6 @@ __all__ = [
     "mm",
     "distribute",
     "interpolate",
-    "page_size",
     "latex",
     "parse",
     "parse_color",
@@ -246,6 +247,7 @@ __all__ = [
     "markers",
     "ops",
     "path_effects",
+    "paths",
     "patterns",
     "registry",
     "project",
@@ -259,10 +261,10 @@ __all__ = [
     "errors",
     "Converter",
     "Format",
-    "size",
     "theme",
     "to_string",
     "types",
+    "units",
     "video",
     "widgets",
     "explore",

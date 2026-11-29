@@ -17,7 +17,7 @@ from ...model.color import parse_color
 from ...model.elements.animation import Ease
 from ...model.pathdata import BBox
 from ...model.units import Length
-from ...motion.video import DEFAULT_FPS, Renderer, Scene, frame_times
+from ...motion.video import DEFAULT_FPS, Scene, frame_times
 from ...ops import interpolate
 from ._choices import ColorPicker, Dropdown, MultiSelect, Text, Toggle, hex_color
 from ._constants import BOUNDS_SAMPLES, GIF_SUFFIX, SWEEP_DURATION
@@ -27,7 +27,7 @@ from ._infer import accepts, controls_of, is_color
 from ._numbers import IntSlider, Number, RangeSlider, Slider
 
 if TYPE_CHECKING:
-    from ...types import EaseLike
+    from ...types import EaseLike, Renderer
 
 __all__ = ["Sweep", "sweep"]
 
@@ -155,10 +155,10 @@ class Sweep(Scene):
         return {**self.fixed, **{name: track(progress) for name, track in self.tracks.items()}}
 
     def _bounds(self, first: Any) -> BBox | None:
-        boxes = [first.content_bounds()]
+        boxes = [first.content_bbox()]
         for index in range(1, BOUNDS_SAMPLES):
             seconds = self.duration * index / (BOUNDS_SAMPLES - 1)  # type: ignore[operator]
-            boxes.append(draw(self.function, self.values_at(seconds)).content_bounds())
+            boxes.append(draw(self.function, self.values_at(seconds)).content_bbox())
         found = [box for box in boxes if box is not None]
         if not found:
             return None
@@ -184,7 +184,7 @@ class Sweep(Scene):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), dur=1)
+        >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), duration=1)
         >>> grow.update(1.0)
         >>> grow.document.root[0].get("r")
         20.0
@@ -222,7 +222,7 @@ class Sweep(Scene):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), dur=1, fps=4)
+        >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), duration=1, fps=4)
         >>> grow.save("grow.gif")  # doctest: +SKIP
         """
         target = Path(path) if path is not None else None
@@ -237,7 +237,7 @@ class Sweep(Scene):
         return target
 
 
-def sweep(function: Callable[..., Any], *, dur: float = SWEEP_DURATION, fps: float | None = None,
+def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps: float | None = None,
           ease: EaseLike | None = None, name: str | None = None, **params: Any) -> Sweep:
     """Step *function*'s parameters over time and return the animation as a scene.
 
@@ -251,7 +251,7 @@ def sweep(function: Callable[..., Any], *, dur: float = SWEEP_DURATION, fps: flo
     ----------
     function : callable
         Returns a :class:`~svgwriter.Document` or an element.
-    dur : float, optional
+    duration : float, optional
         Seconds from start to end. Defaults to 2.
     fps : float, optional
         Frames per second. Defaults to 30.
@@ -281,7 +281,7 @@ def sweep(function: Callable[..., Any], *, dur: float = SWEEP_DURATION, fps: flo
     >>> import svgwriter as svg
     >>> def bar(width=10, color="#0ea5e9"):
     ...     return svg.rect(0, 0, width, 10, fill=color)
-    >>> growing = svg.sweep(bar, width=(10, 90), dur=1, fps=4)
+    >>> growing = svg.sweep(bar, width=(10, 90), duration=1, fps=4)
     >>> [growing.values_at(t)["width"] for t in (0, 0.5, 1)]
     [10.0, 50.0, 90.0]
     >>> growing.save("bar.svg")  # doctest: +SKIP
@@ -298,5 +298,5 @@ def sweep(function: Callable[..., Any], *, dur: float = SWEEP_DURATION, fps: flo
             tracks[key] = track
         else:
             fixed[key] = value.argument(value.initial) if isinstance(value, Control) else value
-    return Sweep(function, tracks, fixed, duration=dur, fps=fps, ease=ease, name=name)
+    return Sweep(function, tracks, fixed, duration=duration, fps=fps, ease=ease, name=name)
 

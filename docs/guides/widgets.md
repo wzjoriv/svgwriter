@@ -140,7 +140,7 @@ values that still fit the edited controls. See {doc}`projects`.
 
 ## Sweeps
 
-`svg.sweep(fn, param=(start, end), dur=2)` calls the function with parameters that change over time. A
+`svg.sweep(fn, param=(start, end), duration=2)` calls the function with parameters that change over time. A
 pair of numbers, lengths or colours runs smoothly from one to the other, a list steps through its items,
 and a control runs through its range or options; anything else is passed unchanged. The result is a
 `svg.Scene`, so it saves like one:
@@ -148,7 +148,7 @@ and a control runs through its range or options; anything else is passed unchang
 ```python
 import svgwriter as svg
 
-grow = svg.sweep(badge, size=(10, 80), color=["#0ea5e9", "#f43f5e"], dur=2, fps=12, ease="ease-in-out")
+grow = svg.sweep(badge, size=(10, 80), color=["#0ea5e9", "#f43f5e"], duration=2, fps=12, ease="ease-in-out")
 print(grow.values_at(1.0))
 grow.at(1.0)              # the drawing half way through
 grow.save("badge.svg")    # baked SMIL: plays in a browser

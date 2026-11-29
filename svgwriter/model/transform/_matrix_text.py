@@ -50,7 +50,7 @@ class MatrixText:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix
-        >>> Matrix.rotate(90, 5, 5).svg_value()
+        >>> Matrix.rotate(90, about=(5, 5)).svg_value()
         'rotate(90 5 5)'
         >>> (Matrix.translate(10, 5) @ Matrix.scale(2, 3)).svg_value()
         'matrix(2 0 0 3 10 5)'
@@ -73,7 +73,7 @@ class MatrixText:
             cy = (rotation.b * tx + (1 - rotation.a) * ty) / denominator
             if anchor is not None and box is not None and not _inside(box, cx, cy):
                 px, py = float(anchor[0]), float(anchor[1])
-                moved = self.apply(px, py)
+                moved = self.map(px, py)
                 dx, dy = moved.x - px, moved.y - py
                 shift = "" if zero(dx) and zero(dy) else (
                     f"translate({num(dx)}) " if zero(dy) else f"translate({num(dx)} {num(dy)}) ")

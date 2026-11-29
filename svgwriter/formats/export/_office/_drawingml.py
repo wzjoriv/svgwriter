@@ -83,7 +83,7 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
         gy = (inverse.c * dx + inverse.d * dy) / length
 
         def param(x: float, y: float) -> float:
-            u, v = inverse.apply(x, y)
+            u, v = inverse.map(x, y)
             return ((u - x1) * dx + (v - y1) * dy) / length
 
         values = [param(x, y) for x, y in corners]
@@ -92,7 +92,7 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
         shape = f'<a:lin ang="{angle}" scaled="0"/>'
     else:
         cx, cy, radius = shading.coords[3:6]
-        centre_x, centre_y = matrix.apply(cx, cy)
+        centre_x, centre_y = matrix.map(cx, cy)
         reach = max(math.hypot(x - centre_x, y - centre_y) for x, y in corners) or 1.0
         placed = _reposition(stops, 0.0, reach / (radius * math.sqrt(abs(matrix.determinant)) or 1.0))
         left = round((centre_x - box.x) / (box.width or 1.0) * ALPHA_SCALE)

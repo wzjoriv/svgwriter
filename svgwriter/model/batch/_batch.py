@@ -332,7 +332,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for item, depth in zip(self.items, depths.tolist(), strict=True):
             item.z = depth
 
-    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, *, reverse: bool = False) -> Self:
         """Reorder the items by *key*, back to front, and return the batch.
 
         ``key="z"`` orders by :attr:`item_z` and keeps a compact batch compact, reordering its
@@ -369,7 +369,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         if key == "z" and self._columns is not None:
             return self._sort_columns(reverse)
         self.expand()
-        return super().sort(key, reverse)
+        return super().sort(key, reverse=reverse)
 
     def _sort_columns(self, reverse: bool) -> Self:
         """Reorder a compact batch's columns by :attr:`item_z`, stably."""

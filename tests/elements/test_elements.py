@@ -224,7 +224,7 @@ class TestElementApi:
         assert root.find(svg.Circle) is not None
         assert root.find("ellipse") is None
         b = root.get_element_by_id("b")
-        assert b is not None and b.root() is root
+        assert b is not None and b.root is root
 
     def test_text_property(self) -> None:
         t = svg.Text("Hello ", svg.TSpan("world"))

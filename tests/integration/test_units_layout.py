@@ -12,7 +12,7 @@ MEDIA_BOX = re.compile(rb"/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d
 
 
 def a4_stack() -> tuple[svg.Document, list[svg.Rect]]:
-    doc = svg.Document(size=svg.size.a4)
+    doc = svg.Document(size=svg.sizes.a4)
     boxes = [svg.rect(0, 0, 40, 20) for _ in range(3)]
     doc += svg.VStack(*boxes, gap=svg.mm(5), padding=svg.mm(10))
     return doc, boxes
@@ -90,7 +90,7 @@ def test_png_dpi_follows_the_physical_page():
 
 
 def test_grid_tracks_take_page_units():
-    doc = svg.Document(size=svg.size.a4)
+    doc = svg.Document(size=svg.sizes.a4)
     grid = svg.Grid(*[svg.rect(0, 0, 20, 20) for _ in range(4)], columns=2, gap=svg.mm(3), width=svg.mm(100))
     doc += grid
     assert (grid.bbox.width, grid.bbox.height) == (100, 43)

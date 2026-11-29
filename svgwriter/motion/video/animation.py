@@ -7,34 +7,27 @@ from __future__ import annotations
 import importlib
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import TYPE_CHECKING, Final, TypeAlias
+from typing import TYPE_CHECKING, Final
 
 from ..._internal._registry import Catalogue, Registry
 from ..._internal._typing import AnyPath
 from ._constants import FRAME_PATTERN, FRAME_SUFFIX, TIME_SCALE, TIMECOUNT_RE
 from ._ffmpeg import encode, find_ffmpeg
-from .frames import Frame, FrameData, frame_times, to_frame
+from .frames import Frame, frame_times, to_frame
 
 if TYPE_CHECKING:
     from ...document import Document
+    from ...types import FrameData, Renderer, Update
 
 __all__ = [
     "DEFAULT_FPS",
     "RENDERERS",
     "renderers",
-    "Renderer",
-    "Update",
     "animation_duration",
     "iter_frames",
     "render_animation",
-    "resolve_renderer",
 ]
 
-Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
-"""``renderer(document, seconds)`` returning PNG bytes or an RGBA array."""
-
-Update: TypeAlias = "Callable[[Document, float], object]"
-"""``update(document, seconds)`` changing the document before each frame."""
 
 DEFAULT_FPS: Final = 30.0
 
@@ -64,7 +57,7 @@ def _skia(document: Document, seconds: float) -> FrameData:
 RENDERERS.add_builtin("skia", _skia)
 
 
-def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
+def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     """Return a renderer from a callable, a registered name or ``"module:function"``.
 
     Parameters
@@ -93,10 +86,10 @@ def resolve_renderer(renderer: Renderer | str | None) -> Renderer:
 
     Examples
     --------
-    >>> from svgwriter.motion.video import resolve_renderer
-    >>> callable(resolve_renderer("skia"))
+    >>> from svgwriter.motion.video.animation import _resolve_renderer
+    >>> callable(_resolve_renderer("skia"))
     True
-    >>> resolve_renderer("nope")
+    >>> _resolve_renderer("nope")
     Traceback (most recent call last):
     ...
     svgwriter.errors.UnknownNameError: unknown renderer 'nope' (svg.registry.renderer adds one)
@@ -167,10 +160,10 @@ def animation_duration(document: Document) -> float | None:
 
 def iter_frames(
     document: Document,
+    *,
     fps: float = DEFAULT_FPS,
     duration: float | None = None,
     renderer: Renderer | str | None = None,
-    *,
     update: Update | None = None,
 ) -> Iterator[Frame]:
     """Render one frame per ``1/fps`` seconds without encoding them.
@@ -216,7 +209,7 @@ def iter_frames(
     >>> [(f.index, f.width, f.height) for f in iter_frames(doc, fps=2, duration=1, renderer="skia")]
     [(0, 8, 6), (1, 8, 6)]
     """
-    draw = resolve_renderer(renderer)
+    draw = _resolve_renderer(renderer)
     length = duration if duration is not None else animation_duration(document)
     if length is None:
         raise ValueError("pass duration=...; the document has no SMIL animation with a plain 'dur'")
@@ -229,10 +222,10 @@ def iter_frames(
 def render_animation(
     document: Document,
     path: AnyPath,
+    *,
     fps: float = DEFAULT_FPS,
     duration: float | None = None,
     renderer: Renderer | str | None = None,
-    *,
     update: Update | None = None,
     ffmpeg: str | None = None,
 ) -> Path:
@@ -300,6 +293,6 @@ def render_animation(
     target = Path(path)
     if target.suffix.lower() == FRAME_SUFFIX:
         target = target.with_name(FRAME_PATTERN.format(stem=target.stem, suffix=target.suffix))
-    frames = iter_frames(document, fps, duration, renderer, update=update)
+    frames = iter_frames(document, fps=fps, duration=duration, renderer=renderer, update=update)
     encode(frames, target, fps, executable=executable)
     return target

@@ -139,5 +139,5 @@ def test_emoji_images_sit_on_the_baseline() -> None:
     assert len(images) == 1
     pixels, matrix = images[0]
     rows, columns = pixels.rgba().shape[:2]
-    top, bottom = matrix.apply(0, 0).y, matrix.apply(columns, rows).y
+    top, bottom = matrix.map(0, 0).y, matrix.map(columns, rows).y
     assert top < 40 < bottom + 10

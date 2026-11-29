@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from itertools import accumulate
 from typing import TYPE_CHECKING, Any, TypeVar
 
-from ..elements.core import Child, Element
+from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, VISUAL
 from ._frame import Frame
@@ -18,7 +18,7 @@ from ._stack import Spacer, check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength, TracksLike
+    from ...types import Child, LayoutLength, TracksLike
 
 __all__ = ["Grid"]
 

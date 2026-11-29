@@ -5,17 +5,18 @@ Named canvas sizes: paper, slides, video, social images and icons (``Document(si
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Final
 
 from .._internal._drawable import Drawable
 from .._internal._presets import SIZES
+from .._internal._registry import Catalogue
 from ..model.units.lengths import Length, Unit
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
 
 if TYPE_CHECKING:
     from ..types import LengthLike
 
-__all__ = ["PageSize", "page_size", "size"]
+__all__ = ["PageSize", "resolve_size", "sizes"]
 
 
 def _length(value: LengthLike) -> Length:
@@ -30,7 +31,7 @@ def _identifier(name: str) -> str:
 class PageSize(Drawable):
     """A canvas size: a width and a height counted in one unit.
 
-    Look the built-in ones up as attributes of :data:`svgwriter.size` (``svg.size.a4``), add your own
+    Look the built-in ones up in :data:`svgwriter.sizes` (``svg.sizes.a4``), add your own
     with :data:`svgwriter.library.registry.size`, and pass either to ``Document(size=...)``, ``Scene.size`` or a
     project's ``size``.
 
@@ -43,13 +44,13 @@ class PageSize(Drawable):
 
     See Also
     --------
-    svgwriter.size : The built-in sizes by name.
+    svgwriter.sizes : The registered sizes by name.
     svgwriter.library.registry.size : Register a size under a name.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> a4 = svg.size.a4
+    >>> a4 = svg.sizes.a4
     >>> a4
     PageSize(width=210.0, height=297.0, units=<Unit.MM: 'mm'>)
     >>> str(a4.landscape), a4.landscape.portrait == a4
@@ -118,8 +119,23 @@ class PageSize(Drawable):
         return f"{width} x {height}"
 
 
-class _Sizes:
-    """The registered sizes as attributes: ``svg.size.a4``, ``svg.size.slide_16_9``, ``svg.size.<your own>``."""
+class _Sizes(Catalogue[PageSize]):
+    """The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.<your own>``.
+
+    A catalogue of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every
+    name is also an attribute, turned into an identifier (``"slide-16:9"`` is ``sizes.slide_16_9``), and
+    :meth:`get` and :meth:`find` take a ``-landscape`` or ``-portrait`` suffix.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.sizes.a4
+    PageSize(width=210.0, height=297.0, units=<Unit.MM: 'mm'>)
+    >>> str(svg.sizes.get("a4-landscape"))
+    '297mm x 210mm'
+    >>> "slide-16:9" in svg.sizes, svg.sizes.slide_16_9.width
+    (True, 1280.0)
+    """
 
     a0: PageSize
     a1: PageSize
@@ -145,72 +161,82 @@ class _Sizes:
     apple_touch_icon: PageSize
     icon: PageSize
 
+    def __init__(self) -> None:
+        super().__init__(SIZES)
+
+    def find(self, name: str) -> PageSize | None:
+        """The size named *name*, turned for a ``-landscape`` or ``-portrait`` suffix, or None."""
+        base, turn = name, None
+        for suffix in (LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX):
+            if name.endswith(suffix) and SIZES.find(name, plugins=False) is None:
+                base, turn = name.removesuffix(suffix), suffix
+        page = SIZES.find(base)
+        if page is None or turn is None:
+            return page
+        return page.landscape if turn == LANDSCAPE_SUFFIX else page.portrait
+
+    def get(self, name: str) -> PageSize:
+        """The size named *name*, turned for a ``-landscape`` or ``-portrait`` suffix.
+
+        Parameters
+        ----------
+        name : str
+            A name from ``svg.sizes.list()`` (``"a4"``, ``"letter"``, ``"slide-16:9"``,
+            ``"instagram-story"``, ...), optionally followed by ``-landscape`` (long side across) or
+            ``-portrait`` (long side down).
+
+        Returns
+        -------
+        PageSize
+            The size; :attr:`PageSize.lengths` gives ``(width, height)`` as lengths.
+
+        Raises
+        ------
+        UnknownNameError
+            If the name is unknown; the message suggests the closest names.
+
+        See Also
+        --------
+        svgwriter.library.registry.size : Add a size.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> [str(side) for side in svg.sizes.get("a4-landscape").lengths]
+        ['297mm', '210mm']
+        >>> svg.sizes.get("a44")
+        Traceback (most recent call last):
+        ...
+        svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)
+        """
+        page = self.find(name)
+        if page is None:
+            base = name
+            for suffix in (LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX):
+                if name.endswith(suffix) and SIZES.find(name, plugins=False) is None:
+                    base = name.removesuffix(suffix)
+            raise SIZES.missing(base)
+        return page
+
     def __getattr__(self, name: str) -> PageSize:
+        if name.startswith("_"):
+            raise AttributeError(name)
         for registered in SIZES:
             if _identifier(registered) == name:
                 return SIZES.get(registered)
-        raise AttributeError(f"no size {name!r}; svg.registry.size.list() lists every size")
+        raise AttributeError(f"no size {name!r}; svg.sizes.list() lists every size")
 
     def __dir__(self) -> list[str]:
-        return [_identifier(registered) for registered in SIZES]
-
-    def __repr__(self) -> str:
-        return f"size({', '.join(dir(self))})"
+        return sorted({*object.__dir__(self), *(_identifier(registered) for registered in SIZES)})
 
 
-size = _Sizes()
-"""The registered sizes as attributes, names turned into identifiers (``"slide-16:9"`` is ``size.slide_16_9``).
-
-Every attribute is a :class:`PageSize`; sizes added with :data:`svgwriter.library.registry.size` appear here too.
-"""
+sizes: Final[_Sizes] = _Sizes()
+"""The registered sizes, by name or as attributes (``svg.sizes.a4``, ``svg.sizes.get("letter-landscape")``)."""
 
 
-def page_size(size: str | PageSize) -> tuple[Length, Length]:
-    """The width and height of a size, turned for a ``-landscape`` or ``-portrait`` suffix.
-
-    Parameters
-    ----------
-    size : str or PageSize
-        A :class:`PageSize`, or a name from ``svg.registry.size.list()`` (``"a4"``, ``"letter"``,
-        ``"slide-16:9"``, ``"instagram-story"``, ...), optionally followed by ``-landscape`` (long side
-        across) or ``-portrait`` (long side down).
-
-    Returns
-    -------
-    tuple of Length
-        ``(width, height)``.
-
-    Raises
-    ------
-    UnknownNameError
-        If the name is unknown; the message suggests the closest names.
-
-    See Also
-    --------
-    svgwriter.library.registry.size : Add a size.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> [str(side) for side in svg.page_size("a4-landscape")]
-    ['297mm', '210mm']
-    >>> svg.page_size("a44")
-    Traceback (most recent call last):
-    ...
-    svgwriter.errors.UnknownNameError: unknown size 'a44'; did you mean 'a4'? (svg.registry.size adds one)
-    """
-    if isinstance(size, PageSize):
-        return size.lengths
-    base, turn = size, None
-    for suffix in (LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX):
-        if size.endswith(suffix) and SIZES.find(size, plugins=False) is None:
-            base, turn = size.removesuffix(suffix), suffix
-    page = SIZES.find(base)
-    if page is None:
-        raise SIZES.missing(size if turn is None else base)
-    if turn is not None:
-        page = page.landscape if turn == LANDSCAPE_SUFFIX else page.portrait
-    return page.lengths
+def resolve_size(size: str | PageSize) -> PageSize:
+    """*size* itself when it is a :class:`PageSize`, else the registered size of that name."""
+    return size if isinstance(size, PageSize) else sizes.get(size)
 
 
 for _name, (_width, _height) in BUILTIN_SIZES.items():

@@ -42,6 +42,6 @@ def face(doc: svg.Document, rank: str, suit: str, ink: svg.Color, accent: svg.Co
         centre = (MARGIN + width / 2, MARGIN + height / 2)
         for turn in (0, 180):
             index = corner_index(rank, suit, ink)
-            index.matrix = svg.Matrix.rotate(turn, *centre) @ svg.Matrix.translate(MARGIN + inner * 0.12, MARGIN + inner * 0.15)
+            index.matrix = svg.Matrix.rotate(turn, about=centre) @ svg.Matrix.translate(MARGIN + inner * 0.12, MARGIN + inner * 0.15)
             doc += index
     return group

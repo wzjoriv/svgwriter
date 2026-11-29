@@ -24,7 +24,8 @@ from ._specs import is_paint_spec, paint_id, resolved_options, role_effect, role
 from ._validate import check_property, check_value
 
 if TYPE_CHECKING:
-    from .theme import RoleSource, Theme
+    from ...types import RoleSource
+    from .theme import Theme
 
 __all__ = ["PAINTS", "check_role_name", "resolve_role", "resolve_value"]
 

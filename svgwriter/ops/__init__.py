@@ -15,16 +15,14 @@ False
 
 from __future__ import annotations
 
-from ._path_effects import StampOrient, dash, roughen, stamp, taper
-from ._skia import Geometry, from_skia, to_skia
+from ._path_effects import dash, roughen, stamp, taper
+from ._skia import from_skia, to_skia
 from .along import distribute, frames, sample
 from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
-from .composite import Operator, composite_rgba, resolve_operator
-from .corners import Corner, CornerFilter, Fillet, corners, round_corners
+from .composite import composite_rgba
+from .corners import Corner, corners, round_corners
 from .interpolate import interpolate
 from .measure import (
-    Cap,
-    Join,
     at,
     at_length,
     bbox_exact,
@@ -39,27 +37,16 @@ from .measure import (
 )
 from .parallel import rasterize_many
 from .render import encode, rasterize, render_frame, render_png, render_svg
-from .text import Anchor, FontWeight, text_outline, text_width
-from .typeface import Face, FaceMetrics, FontSource, Typeface
+from .text import text_outline, text_width
+from .typeface import Face, FaceMetrics
 from .wireframe import wireframe
 
 __all__ = [
     "wireframe",
-    "Anchor",
     "BooleanOp",
-    "Cap",
     "Face",
     "FaceMetrics",
-    "FontSource",
     "Corner",
-    "CornerFilter",
-    "Fillet",
-    "FontWeight",
-    "Geometry",
-    "Join",
-    "Operator",
-    "StampOrient",
-    "Typeface",
     "dash",
     "roughen",
     "stamp",
@@ -82,7 +69,6 @@ __all__ = [
     "rasterize_many",
     "render_png",
     "render_svg",
-    "resolve_operator",
     "round_corners",
     "sample",
     "segment",

@@ -99,7 +99,7 @@ class TestAttach:
     def test_by_name_in_a_scene(self, registered: str) -> None:
         scene = Stage()
         assert scene.box.animate.sway(angle=30).element is scene.box
-        scene.render(0.25)
+        scene.render_png(0.25)
         assert scene.box.matrix.decompose().angle == pytest.approx(30)
         assert "sway" in dir(scene.box.animate)
 
@@ -110,7 +110,7 @@ class TestAttach:
                 self.box.animate.bob(height=6)
 
         scene = Built()
-        scene.render(0.5)
+        scene.render_png(0.5)
         assert scene.box.matrix.f == pytest.approx(-6)
 
     def test_bound_signature_hides_the_element_and_time(self) -> None:
@@ -142,16 +142,16 @@ class TestBuiltins:
         scene.attach(scene.box, wiggle, angle=20, period=1)
         scene.attach(scene.box, breathe, amount=0.5, period=1)
         for seconds in (0.3, 0.7, 0.3):
-            scene.render(seconds)
+            scene.render_png(seconds)
         first = scene.box.matrix
-        scene.render(0.3)
+        scene.render_png(0.3)
         assert scene.box.matrix.isclose(first)
-        scene.render(0.0)
+        scene.render_png(0.0)
         assert scene.box.matrix.is_identity
 
     def test_turns_about_the_centre(self) -> None:
         scene = Stage()
         scene.attach(scene.box, wiggle, angle=90, period=4)
-        scene.render(1.0)
-        assert scene.box.matrix.apply(20, 20).x == pytest.approx(20)
+        scene.render_png(1.0)
+        assert scene.box.matrix.map(20, 20).x == pytest.approx(20)
         assert scene.box.matrix.decompose().angle == pytest.approx(90)

@@ -10,9 +10,10 @@ from ...._internal._typing import Self
 from ...pathdata.builder import PathBuilder
 from ...pathdata.data import PathData
 from .._behavior import CoreAttributes, PresentationAttributes
-from ..core import Category, Child, Container, ContentModel, Element
+from ..core import Category, Container, ContentModel, Element
 
 if TYPE_CHECKING:
+    from ....types import Child
     from ._glyphs import Glyph
 
 __all__ = ["FontGlyphs"]

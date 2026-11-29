@@ -94,7 +94,7 @@ class _Baker:
         Relative to the first transform when it is invertible (all additive), else replacing it.
         """
         base = matrices[0]
-        if all(matrix.isclose(base, self.tolerance) for matrix in matrices):
+        if all(matrix.isclose(base, tolerance=self.tolerance) for matrix in matrices):
             return []
         relative = abs(base.determinant) > EPSILON
         box = target.local_bbox()  # type: ignore[attr-defined]

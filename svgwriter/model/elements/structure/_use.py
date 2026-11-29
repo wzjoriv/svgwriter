@@ -90,7 +90,7 @@ class UseGeometry:
         target = getattr(self.attributes.get("xlink:href"), "element", None)
         if isinstance(target, Element):
             return target
-        return self.root().get_element_by_id(self.target) if self.target else None
+        return self.root.get_element_by_id(self.target) if self.target else None
 
     def local_bbox(self) -> BBox | None:
         """Box of the referenced element, moved by ``x``/``y``.

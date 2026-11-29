@@ -118,7 +118,7 @@ def _timing(animation: Element) -> dict[str, Any] | None:
 
 def _page(frame: Matrix, x: float, y: float) -> Pair:
     """An offset in the animated element's frame, in page units."""
-    origin, end = frame.apply(0.0, 0.0), frame.apply(x, y)
+    origin, end = frame.map(0.0, 0.0), frame.map(x, y)
     return end.x - origin.x, end.y - origin.y
 
 

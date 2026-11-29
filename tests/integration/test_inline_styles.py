@@ -45,7 +45,7 @@ def test_properties_without_a_declaration_stay_attributes(box):
 
 
 def test_the_change_shows_in_the_rendered_pixels(box):
-    doc = svg.Document(root=box.root())
+    doc = svg.Document(root=box.root)
     box.fill = "blue"
     pixels = doc.rasterize()
     assert tuple(pixels[5, 5, :3].round(2)) == (0.0, 0.0, 1.0)

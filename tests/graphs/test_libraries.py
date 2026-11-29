@@ -19,7 +19,7 @@ def test_igraph_names_attributes_direction_and_layouts():
     graph.es["weight"] = [1, 2, 3]
     graph.es["stroke"] = ["red", None, None]
     picture = svg.graphs.draw(graph, edge_labels=True)
-    assert picture.root().get_element_by_id("node-a").get("fill") == "gold"
+    assert picture.root.get_element_by_id("node-a").get("fill") == "gold"
     assert _texts(picture[1]) == ["a", "b", "c"] and _texts(picture[0]) == ["1", "2", "3"]
     assert len([e for e in picture[0] if e.tag == "polygon"]) == 3
     assert len([e for e in picture[0] if e.tag == "path"]) == 2
@@ -38,7 +38,7 @@ def test_igraph_without_names_is_keyed_by_index_and_documents_take_it():
     doc.add(graph)
     assert len(list(doc.root.iter("circle"))) == graph.vcount()
     fixed = svg.graphs.draw(ig.Graph([(0, 1)]), layout={0: (0, 0), 1: (1, 0)}, labels=False)
-    assert fixed.root().get_element_by_id("node-1") is not None and not graph.is_directed()
+    assert fixed.root.get_element_by_id("node-1") is not None and not graph.is_directed()
 
 
 def test_rustworkx_payloads_direction_and_layouts():
@@ -47,7 +47,7 @@ def test_rustworkx_payloads_direction_and_layouts():
     a, b, c = graph.add_node({"label": "start", "fill": "gold"}), graph.add_node("middle"), graph.add_node(None)
     graph.add_edges_from([(a, b, 4), (b, c, {"label": "go", "stroke": "red"}), (c, b, None)])
     picture = svg.graphs.draw(graph, edge_labels=True)
-    assert picture.root().get_element_by_id("node-0").get("fill") == "gold"
+    assert picture.root.get_element_by_id("node-0").get("fill") == "gold"
     assert _texts(picture[1]) == ["start", "middle", "2"] and _texts(picture[0]) == ["4", "go"]
     assert len([e for e in picture[0] if e.tag == "polygon"]) == 3
     for layout in ("circular", "spiral", "shell", "random", rx.spring_layout):

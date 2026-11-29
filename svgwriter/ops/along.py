@@ -12,11 +12,11 @@ import skia
 
 from ..model.transform.matrix import Point
 from ._constants import MEASURE_PRECISION
-from ._skia import Geometry
 from .measure import _lengths, _skia_path
 
 if TYPE_CHECKING:
     from ..model.elements import Transformable
+    from ..types import Geometry
 
 __all__ = ["distribute", "frames", "sample"]
 

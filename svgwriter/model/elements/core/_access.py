@@ -139,7 +139,7 @@ class AttributeAccess:
         'a'
         """
         if self.id is None:
-            root = self.root()
+            root = self.root
             if root.tag == "svg":
                 self.id = root._auto_id_for(self.tag or "el")
                 self._id_owner = root
@@ -421,7 +421,7 @@ class AttributeAccess:
 
 
 def _is_typeface(value: object) -> bool:
-    """Whether *value* is a :class:`~svgwriter.ops.Typeface`, which ``font=`` sets as the family."""
+    """Whether *value* is a :class:`~svgwriter.Typeface`, which ``font=`` sets as the family."""
     from ....ops.typeface import Typeface
 
     return isinstance(value, Typeface)

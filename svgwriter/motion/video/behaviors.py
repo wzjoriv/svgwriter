@@ -14,7 +14,7 @@ Example
 ...         self.bell = self.attach(doc.rect(10, 10, 20, 20), wiggle, angle=15)
 >>> scene = Alarm()
 >>> scene.update(0.0)
->>> scene.render(0.125)[:4]
+>>> scene.render_png(0.125)[:4]
 b'\\x89PNG'
 """
 

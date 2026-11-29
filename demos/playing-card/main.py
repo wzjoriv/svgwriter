@@ -51,7 +51,7 @@ def card(doc: svg.Document, *, rank: str = "Q", suit: str = "♥", hue: float = 
 # project builds it as a GIF and as an animated SVG next to the card.
 
 # %%
-sweep = svg.sweep(card, suit=list(SUITS), hue=(0, 360), iridescence=(0.1, 0.8), dur=4, fps=12,
+sweep = svg.sweep(card, suit=list(SUITS), hue=(0, 360), iridescence=(0.1, 0.8), duration=4, fps=12,
                   ease="ease-in-out", name="sweep")
 outputs = [card, sweep]
 

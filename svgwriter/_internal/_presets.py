@@ -168,7 +168,7 @@ class BehaviorPresets(Registry[Callable[..., None]]):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)
-    >>> Flag().render(0.5)[:4]
+    >>> Flag().render_png(0.5)[:4]
     b'\\x89PNG'
     >>> _ = svg.registry.behavior.unregister("sway")
     """
@@ -438,13 +438,13 @@ class SizePresets(Registry["PageSize"]):
     Register with a call, ``svg.registry.size(name, width, height, replace=False)``. Sizes with a physical unit
     (``"210mm"``, ``svg.inch(11)``) make documents whose ``viewBox`` counts in that unit; plain numbers are
     pixels. Every name also works with ``-landscape`` and ``-portrait`` appended, and appears as an attribute
-    of :data:`svgwriter.size` with the name turned into an identifier.
+    of :data:`svgwriter.sizes` with the name turned into an identifier.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> _ = svg.registry.size("poster-50x70", "50cm", "70cm")
-    >>> svg.size.poster_50x70.landscape.width
+    >>> svg.sizes.poster_50x70.landscape.width
     70.0
     >>> svg.Document(size="poster-50x70-landscape").root.get("viewBox").width
     70.0

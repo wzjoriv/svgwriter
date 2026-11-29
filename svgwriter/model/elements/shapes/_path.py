@@ -258,7 +258,7 @@ class Path(PathCommands, Shape, tag="path"):
         >>> str(p.d)
         'M1 2 L11 2 L11 12'
         """
-        return self.d.nodes()
+        return self.d.nodes
 
     @nodes.setter
     def nodes(self, value: object) -> None:

@@ -4,7 +4,7 @@ Exact measurement, hit testing and stroking of outlines.
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -12,11 +12,12 @@ from .._internal._constants import DEFAULT_MITER_LIMIT
 from ..model.pathdata.data import BBox, PathData
 from ..model.transform.matrix import Point
 from ._constants import CAPS, DEFAULT_STROKE_WIDTH, JOINS, MEASURE_PRECISION
-from ._skia import Geometry, from_skia, geometry_data, to_skia
+from ._skia import from_skia, geometry_data, to_skia
+
+if TYPE_CHECKING:
+    from ..types import Cap, Geometry, Join
 
 __all__ = [
-    "Cap",
-    "Join",
     "at",
     "at_length",
     "bbox_exact",
@@ -29,9 +30,6 @@ __all__ = [
     "tangent_at",
     "tangent_at_length",
 ]
-
-Cap = Literal["butt", "round", "square"]
-Join = Literal["miter", "round", "bevel"]
 
 
 def _skia_path(item: Geometry) -> Any:

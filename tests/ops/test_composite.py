@@ -3,7 +3,8 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.model.elements.structure import Pixels
-from svgwriter.ops import composite_rgba, resolve_operator
+from svgwriter.ops import composite_rgba
+from svgwriter.ops.composite import _resolve_operator
 
 RED = np.array([1.0, 0, 0, 0.5])
 BLUE = np.array([0, 0, 1.0, 1.0])
@@ -36,12 +37,12 @@ def test_arithmetic_needs_four_terms_and_adds():
 
 def test_unknown_operator_lists_choices():
     with pytest.raises(ValueError, match="multiply"):
-        resolve_operator("burn")
+        _resolve_operator("burn")
 
 
 def test_enum_members_are_accepted():
-    assert resolve_operator(svg.CompositeOperator.XOR) is svg.CompositeOperator.XOR
-    assert resolve_operator(svg.BlendMode.SCREEN) is svg.BlendMode.SCREEN
+    assert _resolve_operator(svg.CompositeOperator.XOR) is svg.CompositeOperator.XOR
+    assert _resolve_operator(svg.BlendMode.SCREEN) is svg.BlendMode.SCREEN
 
 
 def test_broadcast_color_onto_image_and_transparent_stays_zero():

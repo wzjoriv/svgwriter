@@ -14,7 +14,7 @@ from ._merge import FeMerge, FeMergeNode
 from ._offset import FeOffset, FeTile
 from ._shading import FeDiffuseLighting, FeSpecularLighting
 from ._turbulence import FeTurbulence
-from .base import FilterInput, FilterPrimitive, SingleInput, StandardInput, TwoInputs, resolve_input
+from .base import FilterPrimitive, SingleInput, StandardInput, TwoInputs
 from .lighting import FeDistantLight, FePointLight, FeSpotLight, LightSource
 from .transfer import FeFunc, TransferType
 
@@ -50,7 +50,6 @@ __all__ = [
     "FeTile",
     "FeTurbulence",
     "Filter",
-    "FilterInput",
     "FilterPrimitive",
     "LightSource",
     "MorphologyOperator",
@@ -59,5 +58,4 @@ __all__ = [
     "TransferType",
     "TurbulenceType",
     "TwoInputs",
-    "resolve_input",
 ]

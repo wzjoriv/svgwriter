@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter.motion.video import resolve_renderer
+from svgwriter.motion.video.animation import _resolve_renderer
 from svgwriter.motion.video.behaviors import breathe, wiggle
 
 PIXEL_TOLERANCE = 0.002
@@ -37,7 +37,7 @@ def baked_quietly(scene: svg.Scene, **options: object) -> svg.Document:
 
 def mismatch(scene: svg.Scene, baked: svg.Document, seconds: float) -> float:
     """Mean channel difference (0..1) between the Python-driven frame and the baked SVG's frame."""
-    draw = resolve_renderer("skia")
+    draw = _resolve_renderer("skia")
     scene._advance(scene.document, seconds)
     python = np.asarray(draw(scene.document, seconds), dtype=float)
     smil_frame = np.asarray(draw(baked, seconds), dtype=float)

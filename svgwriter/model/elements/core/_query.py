@@ -154,8 +154,9 @@ class Queryable:
         self.__dict__["_id_index"] = index
         return index.get(element_id)
 
+    @property
     def root(self) -> Element:
-        """Return the topmost ancestor, or this element if it has no parent.
+        """The topmost ancestor, or this element if it has no parent.
 
         Returns
         -------
@@ -167,7 +168,7 @@ class Queryable:
         >>> import svgwriter as svg
         >>> c = svg.circle(0, 0, 1)
         >>> g = svg.group(c)
-        >>> c.root() is g
+        >>> c.root is g
         True
         """
         node = self

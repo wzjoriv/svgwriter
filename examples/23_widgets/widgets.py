@@ -74,7 +74,7 @@ suits
 # It saves as an animated SVG or a GIF. Next: [24 Presets](../24_presets/presets.py).
 
 # %%
-sweep = svg.sweep(card, hue=(0, 360), radius=(0, 24), suit=list(SUITS), dur=4, fps=12, ease="ease-in-out")
+sweep = svg.sweep(card, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out")
 sweep.save("23_card_sweep.svg")
 sweep.save("23_card_sweep.gif")
 sweep

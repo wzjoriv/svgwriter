@@ -18,8 +18,9 @@ Examples
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, BinaryIO, Literal, TypeAlias
 
 import numpy as np
 
@@ -29,7 +30,7 @@ from .model.attributes.viewbox import ViewBox
 from .model.color.color import Color
 from .model.elements.animation import Ease
 from .model.elements.core import Element
-from .model.elements.filters import Filter, FilterPrimitive
+from .model.elements.filters import BlendMode, CompositeOperator, Filter, FilterPrimitive, StandardInput
 from .model.pathdata.commands import PathCommand
 from .model.pathdata.data import PathData
 from .model.transform.matrix import Matrix, Point
@@ -42,36 +43,58 @@ if TYPE_CHECKING:
     import numpy.typing as npt
 
     from ._internal._presets import Event
+    from .document import Document
+    from .model.elements import PathOperand
+    from .model.theme import Palette, Theme
+    from .motion.video import RGBAArray
+    from .ops import Corner
 
 __all__ = [
     "AlphaLike",
+    "Anchor",
     "AngleLike",
     "ArrayLike",
     "BlendModeName",
+    "Cap",
+    "Child",
     "Clock",
     "ColorLike",
     "Coordinates",
+    "CornerFilter",
     "EaseLike",
     "EaseName",
     "EventLike",
     "EventName",
+    "Fillet",
+    "FilterInput",
     "FilterLike",
+    "FontSource",
+    "FontWeight",
+    "FrameData",
+    "Geometry",
+    "Join",
     "LayoutLength",
     "LayoutMeasure",
     "LengthLike",
     "MarkerOrient",
+    "Operator",
     "PaddingLike",
+    "PaletteSource",
     "PathDataLike",
     "Pivot",
     "PointLike",
     "PointsLike",
+    "Renderer",
     "RepeatCount",
+    "RoleSource",
     "SortKey",
+    "StampOrient",
     "StopSpec",
     "StyleLike",
     "TrackLike",
     "TracksLike",
     "TransformLike",
+    "Update",
     "ViewBoxLike",
 ]
 
@@ -88,6 +111,18 @@ TransformLike: TypeAlias = Transform | TransformOp | Matrix | str
 """A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
 ViewBoxLike: TypeAlias = ViewBox | tuple[float, float, float, float] | str
 """A :class:`~svgwriter.ViewBox`, a ``(x, y, width, height)`` tuple, or a ``viewBox`` string."""
+Geometry: TypeAlias = "PathOperand | PathData | str"
+"""Anything with an outline, as ``svg.ops`` takes it: a shape, text, path data or ``d`` text."""
+Cap: TypeAlias = Literal["butt", "round", "square"]
+"""A stroke line cap (``stroked(cap=)``)."""
+Join: TypeAlias = Literal["miter", "round", "bevel"]
+"""A stroke line join (``stroked(join=)``)."""
+Fillet: TypeAlias = Literal["arc", "quad"]
+"""The curve that rounds a corner (``round_corners(fillet=)``): a circular arc or a quadratic curve."""
+CornerFilter: TypeAlias = "Callable[[Corner], bool] | Iterable[int] | None"
+"""Which corners to round: a test of each :class:`~svgwriter.ops.Corner`, corner indices, or None for all."""
+StampOrient: TypeAlias = Literal["rotate", "translate", "morph"]
+"""How a stamped shape follows the path (``stamp(orient=)``): turned, only moved, or bent along it."""
 
 # units
 LengthLike: TypeAlias = Length | float | int | str
@@ -110,6 +145,22 @@ FilterLike: TypeAlias = Filter | FilterPrimitive
 """A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.FeGaussianBlur(3)``)."""
 BlendModeName: TypeAlias = _BlendModeName
 """A CSS blend mode name (``"multiply"``, ``"screen"``, ...), for ``mix_blend_mode=`` and filter blends."""
+Operator: TypeAlias = CompositeOperator | BlendMode | str
+"""A compositing operator: a Porter-Duff operator or blend mode, as an enum member or its name."""
+FilterInput: TypeAlias = StandardInput | str | FilterPrimitive
+"""A filter primitive input: a standard input (``"SourceAlpha"``), a result name, or an earlier primitive."""
+PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
+"""A palette entry: a color, or a function of the palette that returns one."""
+RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
+"""A theme role: a style, or a function of the theme that returns one."""
+
+# text
+Anchor: TypeAlias = Literal["start", "middle", "end"]
+"""A text anchor: where the text sits against its ``x``."""
+FontWeight: TypeAlias = int | Literal["normal", "bold"]
+"""A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
+FontSource: TypeAlias = str | os.PathLike[str] | bytes | BinaryIO
+"""A font file: a path, its bytes, or an open binary file."""
 
 # arrays and pixels
 ArrayLike: TypeAlias = "npt.ArrayLike"
@@ -118,6 +169,8 @@ AlphaLike: TypeAlias = "float | npt.ArrayLike"
 """Image alpha: one opacity, or an array broadcastable to the image's ``(H, W)``."""
 
 # structure
+Child: TypeAlias = Element | str
+"""A child of an element: another element or a text node."""
 SortKey: TypeAlias = Callable[[Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
@@ -130,6 +183,12 @@ Clock: TypeAlias = str | float
 """An animation time: seconds as a number or an SVG clock string."""
 RepeatCount: TypeAlias = float | Literal["indefinite"]
 """A number of repeats or ``"indefinite"``."""
+FrameData: TypeAlias = "bytes | bytearray | memoryview | RGBAArray"
+"""One rendered frame: PNG bytes or an ``(H, W, 4)`` RGBA array."""
+Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
+"""A frame renderer: draws a document at a time in seconds."""
+Update: TypeAlias = "Callable[[Document, float], object]"
+"""A per-frame callback: changes the document before the frame at a time in seconds is drawn."""
 EventName: TypeAlias = Literal[
     "click", "hover", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
     "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",

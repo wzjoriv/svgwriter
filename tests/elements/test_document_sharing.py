@@ -89,7 +89,7 @@ def test_an_element_in_another_document_raises_with_the_clone_hint(move):
             second.root.insert(0, dot)
         else:
             second.add(svg.HStack()).add(dot)
-    assert dot.root() is first.root
+    assert dot.root is first.root
 
 
 def test_swapping_across_documents_raises():
@@ -97,7 +97,7 @@ def test_swapping_across_documents_raises():
     a, b = first.circle(5, 5, 2), second.rect(0, 0, 1, 1)
     with pytest.raises(svg.errors.OtherDocumentError):
         a.swap(b)
-    assert a.root() is first.root and b.root() is second.root
+    assert a.root is first.root and b.root is second.root
 
 
 def test_moves_within_one_document_and_from_detached_trees_are_fine():

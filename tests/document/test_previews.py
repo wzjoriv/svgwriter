@@ -10,10 +10,10 @@ import typing
 import pytest
 
 import svgwriter as svg
+from svgwriter import Typeface
 from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo, PathBuilder
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
-from svgwriter.ops import Typeface
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
@@ -131,7 +131,7 @@ def _objects() -> dict[str, object]:
         "path_command": CurveTo(10, -10, 20, 10, 30, 0),
         "move_to": MoveTo(5, 5),
         "center_arc": CenterArc(0, 0, 10, 5, 0, 0, 180),
-        "page_size": svg.size.a4,
+        "page_size": svg.sizes.a4,
         "view_box": svg.ViewBox(0, 0, 100, 50),
         "color": svg.parse_color("teal"),
         "matrix": svg.Matrix.rotate(30),

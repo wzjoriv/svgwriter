@@ -17,7 +17,7 @@ from .._skia import from_skia
 
 if TYPE_CHECKING:
     from ..._internal._typography._shaping import ColorGlyphs
-    from ..text import Anchor, FontWeight
+    from ...types import Anchor, FontWeight
 
 __all__ = ["GlyphBox", "layout_glyphs"]
 

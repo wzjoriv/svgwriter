@@ -97,9 +97,9 @@ class FaceMetrics:
 
 @dataclass(frozen=True)
 class Face(Drawable):
-    """One face of a :class:`~svgwriter.ops.Typeface`: a font file and the styles it covers.
+    """One face of a :class:`~svgwriter.Typeface`: a font file and the styles it covers.
 
-    Faces are made by :class:`~svgwriter.ops.Typeface`; read them from
+    Faces are made by :class:`~svgwriter.Typeface`; read them from
     :attr:`Typeface.faces` or pick one with :meth:`Typeface.face`. A
     variable face covers a weight (and stretch) range; :meth:`Typeface.face`
     returns it pinned to the requested weight.

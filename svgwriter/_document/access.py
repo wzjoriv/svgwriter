@@ -109,7 +109,7 @@ class Access:
             return self.root.get_element_by_id(item) is not None or by_label(self.root, item) is not None
         return isinstance(item, Element) and any(e is item for e in self.root.iter())
 
-    def sort(self, key: SortKey | None = None, reverse: bool = False) -> Self:
+    def sort(self, key: SortKey | None = None, *, reverse: bool = False) -> Self:
         """Reorder the top-level content by *key*, back to front, and return the document.
 
         Parameters
@@ -140,7 +140,7 @@ class Access:
         >>> [c.r for c in doc.sort(key="z")]
         [4.0, 2.0]
         """
-        self.root.sort(key, reverse)
+        self.root.sort(key, reverse=reverse)
         return self
 
     def get_element_by_id(self, element_id: str) -> Element | None:

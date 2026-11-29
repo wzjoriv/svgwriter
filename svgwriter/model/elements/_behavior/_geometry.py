@@ -46,7 +46,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
     --------
     >>> import svgwriter as svg
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)
-    >>> (a | b).bbox_exact.width, (a & b).bbox_exact.width
+    >>> (a | b).bbox_exact().width, (a & b).bbox_exact().width
     (15.0, 5.0)
     """
 
@@ -140,7 +140,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         --------
         >>> import svgwriter as svg
         >>> art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))
-        >>> art.flatten_clip().bbox_exact.width
+        >>> art.flatten_clip().bbox_exact().width
         5.0
         """
         return self.to_path()

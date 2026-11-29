@@ -8,11 +8,11 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._typing import Self
-from ..core import Child, Element
+from ..core import Element
 from ._easing import apply_ease
 
 if TYPE_CHECKING:
-    from ....types import Clock, EaseLike
+    from ....types import Child, Clock, EaseLike
     from ._keywords import Accumulate, Additive, CalcMode
 
 __all__ = ["FadeShortcut", "SpinShortcut"]

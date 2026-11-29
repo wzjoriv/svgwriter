@@ -208,7 +208,7 @@ class Rotate(TransformOp):
         return (self.angle, self.cx, self.cy)
 
     def to_matrix(self) -> Matrix:
-        return Matrix.rotate(self.angle, self.cx, self.cy)
+        return Matrix.rotate(self.angle, about=(self.cx, self.cy))
 
 
 @dataclass(frozen=True)

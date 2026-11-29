@@ -46,7 +46,7 @@ def test_colors_set_transform_and_motion():
     assert frame.matrix.decompose().angle == pytest.approx(45)
     doc2, ball2 = _ball()
     ball2.append(svg.AnimateMotion(path="M0 0 L80 0", dur=4))
-    assert doc2.at(2.0)[0].matrix.apply(0, 0).x == pytest.approx(40)
+    assert doc2.at(2.0)[0].matrix.map(0, 0).x == pytest.approx(40)
 
 
 def test_rendered_frames_play_smil_without_update():

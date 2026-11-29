@@ -34,7 +34,7 @@ def test_detached_use_resolves_its_target() -> None:
     dot = svg.circle(0, 0, 2)
     use = svg.Use(dot, x=10)
     assert use.referenced() is dot and use.bbox == (8, -2, 4, 4)
-    assert use.to_path().bbox_exact == (8, -2, 4, 4)
+    assert use.to_path().bbox_exact() == (8, -2, 4, 4)
 
 
 def test_rect_outline_has_no_redundant_closing_segment() -> None:

@@ -15,7 +15,9 @@ from .matrix import Matrix, Point
 from .ops import MatrixOp, Rotate, Scale, SkewX, SkewY, TransformOp, Translate
 
 if TYPE_CHECKING:
-    from ...types import PointLike, TransformLike
+    import numpy as np
+
+    from ...types import PointLike, PointsLike, TransformLike
 
 __all__ = ["Transform", "as_transform", "parse_transform"]
 
@@ -109,26 +111,40 @@ class Transform(TransformBuilders, Drawable):
             result = result @ op.to_matrix()
         return result
 
-    def apply(self, x: float, y: float) -> Point:
-        """Map a single point through the whole list.
+    @overload
+    def map(self, x: float, y: float) -> Point: ...
+    @overload
+    def map(self, x: PointLike) -> Point: ...
+    @overload
+    def map(self, x: PointsLike) -> np.ndarray: ...
+    def map(self, x: float | PointLike | PointsLike, y: float | None = None) -> Point | np.ndarray:
+        """Map a point, or an array of points, through the whole list.
 
         Parameters
         ----------
-        x, y : float
-            Coordinates of the point.
+        x : float, (float, float), Point or array-like
+            The x coordinate with `y`, or a point, or an ``(..., 2)`` array of points.
+        y : float, optional
+            The y coordinate when `x` is a number. Defaults to None.
 
         Returns
         -------
-        Point
-            The transformed point.
+        Point or numpy.ndarray
+            The mapped point; a float array of the same shape for an array.
+
+        See Also
+        --------
+        Matrix.map : The same on a single matrix.
 
         Examples
         --------
         >>> from svgwriter.model.transform import Transform
-        >>> Transform().translate(10, 0).scale(2).apply(1, 1)
+        >>> Transform().translate(10, 0).scale(2).map(1, 1)
         Point(x=12.0, y=2.0)
+        >>> Transform().translate(10, 0).map((1, 1))
+        Point(x=11.0, y=1.0)
         """
-        return self.to_matrix().apply(x, y)
+        return self.to_matrix().map(x, y)  # type: ignore[arg-type]
 
     def simplify(self) -> Transform:
         """Return an equivalent single ``matrix(...)`` transform.
@@ -152,7 +168,7 @@ class Transform(TransformBuilders, Drawable):
     def __matmul__(self, other: PointLike) -> Point: ...
     def __matmul__(self, other: Transform | TransformOp | Matrix | Point | tuple[float, float]) -> Transform | Point:
         if isinstance(other, tuple):
-            return self.apply(*other)
+            return self.map(*other)
         if isinstance(other, (Transform, TransformOp, Matrix)):
             return Transform([*self._ops, *as_transform(other)._ops])
         return NotImplemented

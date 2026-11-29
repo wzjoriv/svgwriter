@@ -16,7 +16,7 @@ def area(element) -> float:
 class TestGroupOutlines:
     def test_union_of_children_with_their_transforms(self) -> None:
         g = svg.Group(svg.Rect(0, 0, 10, 10), svg.Rect(0, 0, 10, 10).translate(5, 0))
-        assert g.bbox_exact == (0, 0, 15, 10)
+        assert g.bbox_exact() == (0, 0, 15, 10)
 
     def test_group_transform_applies(self) -> None:
         g = svg.Group(svg.Rect(0, 0, 10, 10)).translate(100, 0)
@@ -25,17 +25,17 @@ class TestGroupOutlines:
     def test_boolean_ops_on_groups(self) -> None:
         g = svg.Group(svg.Rect(0, 0, 10, 10), svg.Rect(20, 0, 10, 10))
         cut = g - svg.Rect(5, 0, 20, 10)
-        assert isinstance(cut, svg.Path) and cut.bbox_exact == (0, 0, 30, 10)
+        assert isinstance(cut, svg.Path) and cut.bbox_exact() == (0, 0, 30, 10)
         assert math.isclose(cut.to_path().length, 2 * (5 + 10) * 2)
 
     def test_text_in_group(self) -> None:
         g = svg.Group(svg.Text("Hi", x=0, y=20, font_size=20))
-        assert g.to_path().bbox_exact.width > 5
+        assert g.to_path().bbox_exact().width > 5
 
     def test_nested_and_empty(self) -> None:
         assert len(svg.Group().to_path().d) == 0
         g = svg.Group(svg.Group(svg.Circle(5, 5, 5)), svg.Title("t"), svg.Defs(svg.Rect(0, 0, 99, 99)))
-        assert g.bbox_exact == pytest.approx((0, 0, 10, 10))
+        assert g.bbox_exact() == pytest.approx((0, 0, 10, 10))
 
     def test_image_in_group_is_a_clear_error(self) -> None:
         with pytest.raises(TypeError, match="<image> has no vector outline"):
@@ -45,7 +45,7 @@ class TestGroupOutlines:
         doc = svg.Document(50, 50)
         r = doc.define(svg.Rect(0, 0, 4, 4, id="r"))
         u = doc.use(r, x=10)
-        assert u.bbox_exact == (10, 0, 4, 4)
+        assert u.bbox_exact() == (10, 0, 4, 4)
         with pytest.raises(TypeError, match="refers to nothing"):
             svg.Use().to_path()
 
@@ -90,22 +90,22 @@ class TestClip:
     def test_flatten_clip_intersects(self) -> None:
         r = svg.Rect(0, 0, 100, 100, fill="teal").clip(svg.Rect(50, 0, 100, 100))
         flat = r.flatten_clip()
-        assert flat.bbox_exact == (50, 0, 50, 100) and not flat.has("clip-path") and flat.get("fill") == "teal"
+        assert flat.bbox_exact() == (50, 0, 50, 100) and not flat.has("clip-path") and flat.get("fill") == "teal"
 
     def test_clip_moves_with_element(self) -> None:
         r = svg.Rect(0, 0, 10, 10).clip(svg.Rect(0, 0, 5, 10)).translate(100)
-        assert r.to_path().bbox_exact == (100, 0, 5, 10)
+        assert r.to_path().bbox_exact() == (100, 0, 5, 10)
 
     def test_object_bounding_box_units(self) -> None:
         r = svg.Rect(10, 10, 20, 20).clip(svg.Rect(0, 0, 0.5, 1), units="objectBoundingBox")
-        assert r.to_path().bbox_exact == (10, 10, 10, 20)
+        assert r.to_path().bbox_exact() == (10, 10, 10, 20)
 
     def test_clip_by_id_in_document(self) -> None:
         doc = svg.Document.from_string(
             '<svg xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c"><rect width="5" height="5"/></clipPath></defs>'
             '<rect width="10" height="10" clip-path="url(#c)"/></svg>'
         )
-        assert doc.root.find(svg.Rect).to_path().bbox_exact == (0, 0, 5, 5)
+        assert doc.root.find(svg.Rect).to_path().bbox_exact() == (0, 0, 5, 5)
 
     def test_clipped_group_rasterizes_smaller(self) -> None:
         full = svg.Rect(0, 0, 20, 20, fill="black")
@@ -165,7 +165,7 @@ class TestClone:
         doc += u
         assert isinstance(u, svg.Use) and u.target == r.id and r.parent is doc.root
         r.width = 6
-        assert u.bbox_exact == (10, 0, 6, 4)
+        assert u.bbox_exact() == (10, 0, 6, 4)
 
     def test_linked_clone_of_unplaced_element_goes_to_defs(self) -> None:
         doc = svg.Document(20, 20)
@@ -187,7 +187,7 @@ class TestUseAppearance:
         u = doc.use(r, x=5, stroke="blue", fill="green")
         p = u.to_path()
         assert str(p.get("fill")) == "red" and str(p.get("stroke")) == "blue"
-        assert p.bbox_exact == (5, 0, 2, 2) and not p.has("xlink:href") and not p.has("x")
+        assert p.bbox_exact() == (5, 0, 2, 2) and not p.has("xlink:href") and not p.has("x")
 
     def test_target_transform_applies_but_not_its_parents(self) -> None:
         doc = svg.Document(20, 20)
@@ -195,7 +195,7 @@ class TestUseAppearance:
         r = svg.Rect(0, 0, 2, 2, id="r").translate(1, 0)
         g += r
         u = doc.use(r)
-        assert u.bbox_exact == (1, 0, 2, 2)
+        assert u.bbox_exact() == (1, 0, 2, 2)
 
 
 def test_copy_is_clone() -> None:

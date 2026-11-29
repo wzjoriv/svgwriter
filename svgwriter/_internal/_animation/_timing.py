@@ -141,7 +141,7 @@ def _instants(animation: Element, name: str, depth: int) -> list[float]:
         match = SYNCBASE_RE.match(token)
         if match is None or depth >= SYNC_DEPTH:
             continue
-        base = animation.root().get_element_by_id(match.group(1))
+        base = animation.root.get_element_by_id(match.group(1))
         if base is None:
             continue
         offset = clock(match.group(4).replace(" ", "")) if match.group(4) else 0.0

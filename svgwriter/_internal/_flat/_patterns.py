@@ -64,7 +64,7 @@ def _cut_tiles(pattern: Any, box: Any, outline: PathData) -> list[Any]:
 
     tile = pattern.tile(box)
     inverse = pattern.matrix.inverse()
-    corners = [inverse.apply(x, y) for x in (box.x, box.x + box.width) for y in (box.y, box.y + box.height)]
+    corners = [inverse.map(x, y) for x in (box.x, box.x + box.width) for y in (box.y, box.y + box.height)]
     xs, ys = [c.x for c in corners], [c.y for c in corners]
     paths = []
     for row in range(math.floor((min(ys) - tile.y) / tile.height), math.ceil((max(ys) - tile.y) / tile.height)):

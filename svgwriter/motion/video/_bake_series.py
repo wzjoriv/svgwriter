@@ -110,7 +110,7 @@ def parts(matrices: Sequence[Matrix], pivot: tuple[float, float]) -> tuple[dict[
     translate, rotate, skew, scale, singular = [], [], [], [], []
     for index, matrix in enumerate(matrices):
         _, _, angle, shear, sx, sy = matrix.decompose()
-        moved = matrix.apply(*pivot)
+        moved = matrix.map(*pivot)
         tx, ty = moved.x - pivot[0], moved.y - pivot[1]
         if abs(sy) <= EPSILON and abs(math.cos(math.radians(angle)) * matrix.c
                                       + math.sin(math.radians(angle)) * matrix.d) > EPSILON:

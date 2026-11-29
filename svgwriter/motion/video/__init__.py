@@ -23,15 +23,12 @@ from . import behaviors
 from ._ffmpeg import find_ffmpeg
 from .animation import (
     DEFAULT_FPS,
-    Renderer,
-    Update,
     animation_duration,
     iter_frames,
     render_animation,
     renderers,
-    resolve_renderer,
 )
-from .frames import Frame, FrameData, RGBAArray, frame_times
+from .frames import Frame, RGBAArray, frame_times
 from .loader import load_scenes
 from .reader import Video
 from .scene import Scene
@@ -43,17 +40,13 @@ __all__ = [
     "DEFAULT_FPS",
     "renderers",
     "Frame",
-    "FrameData",
     "RGBAArray",
-    "Renderer",
-    "Update",
     "animation_duration",
     "find_ffmpeg",
     "frame_times",
     "iter_frames",
     "load_scenes",
     "render_animation",
-    "resolve_renderer",
 ]
 
 

@@ -40,7 +40,8 @@ class TestDocumentSize:
         ("instagram-portrait-landscape", (1350.0, 1080.0)),
     ])
     def test_orientation_suffixes(self, name: str, expected: tuple[float, float]) -> None:
-        assert tuple(side.value for side in svg.page_size(name)) == expected
+        page = svg.sizes.get(name)
+        assert isinstance(page, svg.PageSize) and tuple(side.value for side in page.lengths) == expected
 
     def test_size_with_width_is_an_error(self) -> None:
         with pytest.raises(TypeError, match="either size= or width"):
@@ -50,7 +51,7 @@ class TestDocumentSize:
         with pytest.raises(ValueError, match="did you mean 'a4'"):
             svg.Document(size="a44")
         with pytest.raises(ValueError, match="unknown size 'zzz'"):
-            svg.page_size("zzz")
+            svg.sizes.get("zzz")
 
     def test_rendered_size_follows_units(self) -> None:
         pixels = svg.Document(size="a6").rasterize()
@@ -63,7 +64,7 @@ class TestRegistry:
         try:
             assert "square-card" in svg.registry.size.list()
             assert svg.registry.size.get("square-card") == added == svg.PageSize(60.0, 60.0, svg.Unit.MM)
-            assert str(svg.page_size("square-card")[0]) == "60mm"
+            assert str(svg.sizes.get("square-card").lengths[0]) == "60mm" and "square-card" in svg.sizes
             with pytest.raises(ValueError, match="already registered"):
                 svg.registry.size("square-card", 1, 1)
             assert svg.registry.size("square-card", 1, 2, replace=True).height == 2.0
@@ -88,42 +89,48 @@ class TestRegistry:
 
 class TestPageSize:
     def test_orientation(self) -> None:
-        a4 = svg.size.a4
+        a4 = svg.sizes.a4
         assert (a4.width, a4.height, a4.units) == (210.0, 297.0, svg.Unit.MM)
         assert (a4.landscape.width, a4.landscape.height) == (297.0, 210.0)
         assert a4.landscape.landscape == a4.landscape and a4.landscape.portrait == a4
-        assert svg.size.slide_16_9.portrait.height == 1280.0
+        assert svg.sizes.slide_16_9.portrait.height == 1280.0
 
     def test_document_scene_and_project_take_a_page_size(self, tmp_path: Path) -> None:
-        box = svg.Document(size=svg.size.letter.landscape).root.get("viewBox")
+        box = svg.Document(size=svg.sizes.letter.landscape).root.get("viewBox")
         assert (box.width, box.height) == (11.0, 8.5)
 
         class Story(svg.Scene):
-            size = svg.size.instagram_story
+            size = svg.sizes.instagram_story
 
         assert (Story.width, Story.height) == (1080.0, 1920.0)
         (tmp_path / "svgwriter.toml").write_text('[project]\nname = "demo"\nsize = "icon"\n')
         config = svg.Project.load(tmp_path).config
         assert config.size == "icon"
-        assert dataclasses.replace(config, size=svg.size.icon).size.width == 512.0
+        assert dataclasses.replace(config, size=svg.sizes.icon).size.width == 512.0
+
+    def test_catalogue_lookup(self) -> None:
+        assert isinstance(svg.sizes, svg.Catalogue) and svg.sizes.find("a4-landscape") == svg.sizes.a4.landscape
+        assert svg.sizes.find("nope") is None and svg.sizes.get("letter") == svg.sizes.letter
+        assert not hasattr(svg, "page_size") and not hasattr(svg, "size")
 
     def test_namespace_names_are_identifiers(self) -> None:
-        assert svg.size.slide_16_9 == svg.registry.size.get("slide-16:9")
-        assert svg.size.business_card.units is svg.Unit.IN
+        assert svg.sizes.slide_16_9 == svg.registry.size.get("slide-16:9")
+        assert svg.sizes.business_card.units is svg.Unit.IN
         with pytest.raises(AttributeError, match="no size 'nope'"):
-            _ = svg.size.nope
+            _ = svg.sizes.nope
 
     def test_namespace_follows_registrations(self) -> None:
         svg.registry.size("poster-50x70", "50cm", "70cm")
         try:
-            assert svg.size.poster_50x70.portrait.height == 70.0
-            assert "poster_50x70" in dir(svg.size)
+            assert svg.sizes.poster_50x70.portrait.height == 70.0
+            assert "poster_50x70" in dir(svg.sizes)
         finally:
             svg.registry.size.unregister("poster-50x70")
-        assert "poster_50x70" not in dir(svg.size)
+        assert "poster_50x70" not in dir(svg.sizes)
 
     def test_static_attributes_cover_the_builtins(self) -> None:
-        declared = set(typing.get_type_hints(type(svg.size), localns={"PageSize": svg.PageSize}))
+        hints = typing.get_type_hints(type(svg.sizes), localns={"PageSize": svg.PageSize})
+        declared = {name for name, kind in hints.items() if kind is svg.PageSize}
         assert declared == {IDENTIFIER_SEPARATORS.sub("_", name).strip("_") for name in BUILTIN_SIZES}
 
 

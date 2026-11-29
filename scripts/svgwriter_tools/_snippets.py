@@ -60,7 +60,6 @@ def _picture(value: Any) -> str | None:
         return None
 
 
-
 def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
     """Several loose elements drawn in one shared frame (their joint bounds), so moves and sizes compare.
 
@@ -94,7 +93,7 @@ def _inside_shown(value: Any, drawn: list[tuple[Any, str]]) -> bool:
 
     if not isinstance(value, svg.Element):
         return False
-    root = value.root()
+    root = value.root
     for other, _ in drawn:
         holder = other.root if isinstance(other, svg.Document) else other
         if other is not value and holder is not value and (holder is root or value in holder.iter()):

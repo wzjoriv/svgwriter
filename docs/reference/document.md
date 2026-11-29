@@ -11,14 +11,13 @@ The document, its shortcuts and its export entry points.
 
 ## Named sizes
 
-`Document(size="a4")`, `Scene.size` and project files take a name or a `PageSize` from `svg.size`; `svgwriter sizes`
+`Document(size="a4")`, `Scene.size` and project files take a name or a `PageSize` from `svg.sizes`; `svgwriter sizes`
 lists the names. Paper and card sizes are in millimetres or inches, so the `viewBox` counts in those units;
 screen sizes are pixels. Append `-landscape` or `-portrait` to any name to turn it.
 
 ```{eval-rst}
 .. autoclass:: svgwriter.PageSize
    :members:
-.. autodata:: svgwriter.size
+.. autodata:: svgwriter.sizes
    :no-value:
-.. autofunction:: svgwriter.page_size
 ```
