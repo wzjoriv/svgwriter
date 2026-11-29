@@ -58,6 +58,7 @@ GALLERY = {
     "pattern_catalogue": Picture("24_presets", "24_patterns.svg"),
     "gradient_catalogue": Picture("24_presets", "24_gradients.svg"),
     "filter_catalogue": Picture("24_presets", "24_filters.svg"),
+    "filter_gallery": Picture("24_presets", "24_filter_gallery.svg"),
     "marker_catalogue": Picture("24_presets", "24_markers.svg", background="white"),
 }
 
