@@ -9,14 +9,21 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "EMBOSS_DEPTH",
+    "EMBOSS_DURATION",
+    "EMBOSS_EDGE",
+    "EMBOSS_GRAIN",
+    "EMBOSS_SWEEP",
     "FIRE_COLORS",
     "FIRE_DURATION",
     "FIRE_FREQUENCIES",
     "FIRE_GLOW",
     "FIRE_HEAT",
-    "GLITCH_COLORS",
-    "GLITCH_DURATION",
-    "GLITCH_SHIFTS",
+    "GLASS_DURATION",
+    "GLASS_RIM",
+    "GLASS_SHADOW",
+    "GLASS_TINT",
+    "GRAIN_FREQUENCY",
     "ICE_COLORS",
     "ICE_DURATION",
     "ICE_FROST",
@@ -29,15 +36,22 @@ __all__ = [
     "METAL_ROUNDING",
     "METAL_SHADOW",
     "METAL_SWEEP",
+    "NEON_BLUR",
     "NEON_DURATION",
     "NEON_FLICKER",
-    "NEON_GLOWS",
     "NEON_STROKE",
     "NEON_TUBE",
     "REFERENCE_HEIGHT",
     "REGION_EXTENT",
     "REGION_MARGIN",
     "REGION_PAD",
+    "RETRO_DOTS",
+    "RETRO_DURATION",
+    "RETRO_EDGE",
+    "RETRO_GRAIN",
+    "RETRO_LEVELS",
+    "RETRO_PAPER",
+    "RETRO_SEEDS",
     "SMOKE_COLOR",
     "SMOKE_DURATION",
     "SMOKE_FREQUENCIES",
@@ -51,6 +65,16 @@ __all__ = [
     "SNOW_FLAKES",
     "SNOW_GLOW",
     "SNOW_RIM",
+    "SPOTLIGHT_AMBIENT",
+    "SPOTLIGHT_BEAM",
+    "SPOTLIGHT_DURATION",
+    "SPOTLIGHT_SWEEP",
+    "SPOTLIGHT_TINT",
+    "STICKER_BORDER",
+    "STICKER_BORDER_WIDTH",
+    "STICKER_DURATION",
+    "STICKER_LIFT",
+    "STICKER_SHADOW",
     "WIND_COLORS",
     "WIND_DURATION",
     "WIND_GUSTS",
@@ -104,10 +128,34 @@ SNOW_DURATION: Final = 3.0
 
 NEON_TUBE: Final = 0.75
 NEON_STROKE: Final = 1.0
-NEON_GLOWS: Final = (2.0, 6.0, 12.0)
+NEON_BLUR: Final = 3.0
 NEON_FLICKER: Final = ("1", "1", "0.55", "1", "0.8", "1", "1")
 NEON_DURATION: Final = 2.5
 
-GLITCH_COLORS: Final = ("#ff004d", "#00e5ff")
-GLITCH_SHIFTS: Final = (2.0, -3.0, 4.0, 0.0, -2.0, 3.0, 1.0)
-GLITCH_DURATION: Final = 1.4
+EMBOSS_DEPTH: Final = 2.5
+EMBOSS_DURATION: Final = 6.0
+EMBOSS_EDGE: Final = (0.25, 0.6)
+EMBOSS_GRAIN: Final = 0.12
+EMBOSS_SWEEP: Final = (200.0, 250.0, 200.0)
+GLASS_DURATION: Final = 5.0
+GLASS_RIM: Final = (0.7, 1.2)
+GLASS_SHADOW: Final = (6.0, 10.0, 0.25)
+GLASS_TINT: Final = (0.12, 0.45)
+GRAIN_FREQUENCY: Final = 0.9
+RETRO_DOTS: Final = (3.2, 1.1)
+RETRO_DURATION: Final = 0.6
+RETRO_EDGE: Final = 0.8
+RETRO_GRAIN: Final = 0.3
+RETRO_LEVELS: Final = 4
+RETRO_PAPER: Final = "#f3e9d2"
+RETRO_SEEDS: Final = (0, 1, 2, 3)
+SPOTLIGHT_AMBIENT: Final = 0.2
+SPOTLIGHT_BEAM: Final = (-0.6, 1.2, 12.0, 28.0)
+SPOTLIGHT_DURATION: Final = 4.0
+SPOTLIGHT_SWEEP: Final = (-0.1, 0.5, 1.1)
+SPOTLIGHT_TINT: Final = 0.6
+STICKER_BORDER: Final = "white"
+STICKER_BORDER_WIDTH: Final = 4.0
+STICKER_DURATION: Final = 3.0
+STICKER_LIFT: Final = (2.0, 2.0, 4.0, 2.0, 2.0)
+STICKER_SHADOW: Final = (2.0, 2.5, 0.35)

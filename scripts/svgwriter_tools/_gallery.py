@@ -55,6 +55,7 @@ GALLERY = {
     "powerpoint": Picture("21_powerpoint", "21_powerpoint.svg"),
     "effects": Picture("25_effects", "25_sentence.gif"),
     "goo": Picture("25_effects", "25_goo.gif"),
+    "effect_looks": Picture("25_effects", "25_looks.gif"),
     "pattern_catalogue": Picture("24_presets", "24_patterns.svg"),
     "gradient_catalogue": Picture("24_presets", "24_gradients.svg"),
     "filter_catalogue": Picture("24_presets", "24_filters.svg"),

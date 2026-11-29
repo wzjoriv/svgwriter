@@ -22,6 +22,10 @@ __all__ = [
     "FILTER_EXTENT",
     "FILTER_MARGIN",
     "FROST_AMOUNT",
+    "GLITCH_COLORS",
+    "GLITCH_DURATION",
+    "GLITCH_SHIFT",
+    "GLITCH_STEPS",
     "GOO_BLUR",
     "GOO_CONTRAST",
     "GOO_CUTOFF",
@@ -140,4 +144,8 @@ FROST_AMOUNT: Final = 4.0
 NEON_BLUR: Final = 3.0
 WATERCOLOR_SCALE: Final = 8.0
 MOTION_LENGTH: Final = 6.0
+GLITCH_SHIFT: Final = 3.0
+GLITCH_STEPS: Final = (2 / 3, -1.0, 4 / 3, 0.0, -2 / 3, 1.0, 1 / 3)
+GLITCH_COLORS: Final = ("#ff004d", "#00e5ff")
+GLITCH_DURATION: Final = 1.4
 STEP_SAMPLES: Final = 32

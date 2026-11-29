@@ -1,7 +1,9 @@
 """Effects for any element: ``svg.effects.fire(shape)``, ``element.effect("neon")`` or ``text[4:9].effect("ice")``.
 
-Each effect sets paint, a filter and, unless ``animate=False``, a small SMIL loop, so the effect plays in
-browsers, GIFs and videos alike. Effects size themselves to the element: a text to the height of its glyphs,
+Effects are looks that may combine several things: each sets paint (a color, gradient or pattern), a filter
+and, unless ``animate=False``, a small SMIL loop, so the effect plays in browsers, GIFs and videos alike. Every
+filter preset is an effect too: ``svg.effects.glow(shape, 4)`` sets ``shape.filter = svg.filters.glow(4)``;
+where an effect and a filter share a name (``neon``), the effect builds on the filter and wins here. Effects size themselves to the element: a text to the height of its glyphs,
 anything else to the shorter side of its bounding box. Text stays text, selectable and searchable. On a range
 of a text, the characters move onto a copy of the text placed just above it (see
 :meth:`CharacterRange.isolate <svgwriter.CharacterRange.isolate>`), so filters reach exactly those characters;
@@ -26,13 +28,27 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import EFFECTS, catalogue
-from . import _elements, _materials  # noqa: F401
+from . import _elements, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:
     from ._elements import fire, ice, smoke, snow
-    from ._materials import glitch, metal, neon, wind
+    from ._looks import embossed, glass, retro_print, spotlight, sticker
+    from ._materials import metal, neon, wind
 
-__all__ = ["fire", "glitch", "ice", "metal", "neon", "smoke", "snow", "wind"]
+__all__ = [
+    "embossed",
+    "fire",
+    "glass",
+    "ice",
+    "metal",
+    "neon",
+    "retro_print",
+    "smoke",
+    "snow",
+    "spotlight",
+    "sticker",
+    "wind",
+]
 
 EFFECTS.seal()
 __getattr__, __dir__ = catalogue(EFFECTS, __name__)

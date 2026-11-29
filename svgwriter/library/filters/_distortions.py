@@ -1,34 +1,51 @@
 """
-Distortions: wave, ripple and displace push pixels around with noise; dilate and erode thicken and thin.
+Distortions: wave, ripple and displace push pixels around with noise; dilate and erode thicken and thin;
+glitch splits the outline into jumping colored copies.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...model.elements import (
+    Animate,
     Channel,
+    CompositeOperator,
+    FeComposite,
     FeDisplacementMap,
+    FeFlood,
+    FeMerge,
     FeMorphology,
+    FeOffset,
     FeTurbulence,
     Filter,
     MorphologyOperator,
     StandardInput,
     TurbulenceType,
 )
+from ...model.elements.core import Element
 from ..preset import filter
 from ._constants import (
     DISPLACE_FREQUENCY,
     DISPLACE_SCALE,
+    GLITCH_COLORS,
+    GLITCH_DURATION,
+    GLITCH_SHIFT,
+    GLITCH_STEPS,
     MORPHOLOGY_RADIUS,
     RIPPLE_AMPLITUDE,
     RIPPLE_FREQUENCY,
     WAVE_AMPLITUDE,
     WAVE_LENGTH,
+    WIDE_EXTENT,
+    WIDE_MARGIN,
 )
 from ._parts import region
 
-__all__ = ["dilate", "displace", "erode", "ripple", "wave"]
+if TYPE_CHECKING:
+    from ...types import ColorLike
+
+__all__ = ["dilate", "displace", "erode", "glitch", "ripple", "wave"]
 
 
 def _displaced(noise: FeTurbulence, scale: float, kwargs: dict[str, Any]) -> Filter:
@@ -189,3 +206,51 @@ def erode(radius: float = MORPHOLOGY_RADIUS, **kwargs: Any) -> Filter:
     'erode'
     """
     return region(FeMorphology(MorphologyOperator.ERODE, radius), **kwargs)
+
+
+@filter
+def glitch(shift: float = GLITCH_SHIFT, *, colors: tuple[ColorLike, ColorLike] = GLITCH_COLORS, animate: bool = True,
+           **kwargs: Any) -> Filter:
+    """A digital glitch: two colored copies of the outline jump apart and back behind the element.
+
+    Parameters
+    ----------
+    shift : float, optional
+        Largest sideways jump of a copy, in user units. Defaults to 3.
+    colors : tuple of two Color or str, optional
+        Colors of the copies, shifted right and left. Defaults to red and cyan.
+    animate : bool, optional
+        Jitter the copies (an SMIL loop inside the filter, so it plays in browsers, GIFs and videos). Defaults
+        to True.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The glitch filter.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> error = svg.text("Error", x=0, y=30, font_size=30, filter=svg.filters.glitch())
+    >>> sum(child.tag == "feOffset" for child in error.get("filter").element)
+    2
+    >>> svg.circle(10, 10, 8).effect.glitch(animate=False).get("filter").element.children[2].children
+    []
+    """
+    primitives: list[Element] = []
+    copies = []
+    for color, sign in zip(colors, (1, -1), strict=True):
+        fill = FeFlood(color)
+        copy = FeComposite(CompositeOperator.IN, in_=fill, in2=StandardInput.SOURCE_ALPHA)
+        moved = FeOffset(round(sign * shift * GLITCH_STEPS[0], 3), 0, in_=copy)
+        if animate:
+            values = ";".join(f"{round(sign * shift * step, 3) + 0.0:g}" for step in GLITCH_STEPS)
+            moved.append(Animate(attribute_name="dx", values=values, dur=GLITCH_DURATION, repeat_count="indefinite",
+                                 calc_mode="discrete"))
+        primitives += [fill, copy, moved]
+        copies.append(moved)
+    kwargs.setdefault("margin", WIDE_MARGIN)
+    kwargs.setdefault("extent", WIDE_EXTENT)
+    return region(*primitives, FeMerge(*copies, StandardInput.SOURCE_GRAPHIC), **kwargs)

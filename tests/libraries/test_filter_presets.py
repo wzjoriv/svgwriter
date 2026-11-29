@@ -214,3 +214,19 @@ def test_component_tables_render_through_the_engine() -> None:
     # A convolution sends the whole filter to svgwriter's own engine; the table transfer must still apply.
     look = svg.filters.solarize() >> svg.filters.sharpen(0)
     assert tile(look, fill="white").max() < 0.02
+
+
+class TestGlitch:
+    def test_is_a_filter_of_two_shifted_copies(self) -> None:
+        glitch = svg.filters.glitch(6, colors=("red", "blue"))
+        offsets = [child for child in glitch if child.tag == "feOffset"]
+        assert [offset.get("dx") for offset in offsets] == [4, -4]
+        assert [child.get("flood-color") for child in glitch if child.tag == "feFlood"] == ["red", "blue"]
+
+    def test_animates_unless_asked_not_to(self) -> None:
+        assert len(svg.filters.glitch().find_all(svg.Animate)) == 2
+        assert svg.filters.glitch(animate=False).find(svg.Animate) is None
+
+    def test_no_longer_a_separate_effect(self) -> None:
+        assert "glitch" not in svg.effects.__all__ and "glitch" in svg.filters.__all__
+        assert svg.rect(0, 0, 9, 9).effect.glitch().get("filter").element.find(svg.FeOffset) is not None
