@@ -235,6 +235,24 @@ class FePointLight(LightSource, tag="fePointLight"):
         self._assign(x=x, y=y, z=z)
 
     @property
+    def z(self) -> float:
+        """The light's ``z`` attribute: the SVG position, not the drawing depth other elements have.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> light = svg.FePointLight(1, 2, 3)
+        >>> light.z = 4
+        >>> light.z, str(light)
+        (4, '<fePointLight x="1" y="2" z="4"/>')
+        """
+        return self.get("z", 0)
+
+    @z.setter
+    def z(self, value: float | None) -> None:
+        self.set("z", value)
+
+    @property
     def directional(self) -> bool:
         """Always ``False``: the direction depends on the surface point.
 
