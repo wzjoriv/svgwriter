@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 import sys
 import types
 from importlib import metadata
@@ -47,7 +46,8 @@ def box():
 
 def test_built_in_converters_in_reading_order():
     assert CONVERTERS.list() == ["graph", "numpy", "matplotlib", "pil", "skia", "shapely", "ipython"]
-    assert CONVERTERS.writers() == ["numpy", "matplotlib", "pil", "skia", "shapely"]
+    assert CONVERTERS.writers() == ["numpy", "pil", "skia", "shapely"]
+    assert CONVERTERS.drawers() == ["matplotlib", "skia"]
     assert CONVERTERS.kind == "converter" and CONVERTERS.group == "svgwriter.converter"
     assert svg.registry.KINDS["converter"] is CONVERTERS
     assert repr(CONVERTERS.get("skia")) == "<skia converter>"
@@ -123,31 +123,13 @@ def test_draw_on_follows_the_view_box():
     assert pixels[3, 3, 3] == 255 and pixels[0, 0, 3] == 0
 
 
-def test_matplotlib_out_draws_editable_patches():
-    matplotlib = pytest.importorskip("matplotlib")
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    doc = svg.Document(120, 60)
-    doc.circle(90, 30, 20, fill=(0, 0.5, 0.5, 0.6), stroke="black", stroke_width=2)
-    doc.path(fill="none", stroke="red").move_to(0, 0).curve_to(10, 20, 30, 20, 40, 0)
-    fig, ax = plt.subplots()
-    artists = doc.to("matplotlib", ax=ax)
-    assert len(artists) == 2 and ax.yaxis_inverted()
-    circle, curve = artists
-    assert circle.get_facecolor()[3] == pytest.approx(0.6) and circle.get_linewidth() == pytest.approx(1.5)
-    assert curve.get_facecolor()[3] == 0 and 4 in curve.get_path().codes
-    plt.close(fig)
-
-
 def test_matplotlib_round_trip_for_an_element():
     matplotlib = pytest.importorskip("matplotlib")
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     fig, ax = plt.subplots()
-    svg.Document.from_object(svg.rect(0, 0, 10, 5, fill="teal")).to("matplotlib", ax=ax, flip=False)
-    assert not ax.yaxis_inverted()
+    svg.Document.from_object(svg.rect(0, 0, 10, 5, fill="teal")).draw_on(ax)
     doc = svg.Document(200, 200)
     assert doc.add(fig).tag == "g"
     assert any(e.tag == "path" for e in doc.root.iter())
@@ -156,23 +138,12 @@ def test_matplotlib_round_trip_for_an_element():
     plt.close(fig)
 
 
-def test_matplotlib_needs_axes():
-    with pytest.raises(TypeError, match=r"doc.to\('matplotlib', ax=ax\)"):
-        _red().to("matplotlib")
-    with pytest.raises(TypeError, match="takes ax= and flip="):
-        _red().to("matplotlib", ax=object(), scale=2)
-
-
-@pytest.mark.parametrize(("name", "module", "hint"), [("pil", "PIL", "pillow"),
-                                                       ("matplotlib", "matplotlib", "pysvgwriter[plot]")])
-def test_missing_optional_dependencies_say_what_to_install(monkeypatch, name, module, hint):
-    for loaded in [key for key in sys.modules if key == module or key.startswith(module + ".")]:
+def test_missing_pillow_says_what_to_install(monkeypatch):
+    for loaded in [key for key in sys.modules if key == "PIL" or key.startswith("PIL.")]:
         monkeypatch.delitem(sys.modules, loaded)
-    monkeypatch.setitem(sys.modules, module, None)
-    if module == "matplotlib":
-        monkeypatch.setitem(sys.modules, "matplotlib.patches", None)
-    with pytest.raises(ImportError, match=rf"needs {'pillow' if name == 'pil' else 'matplotlib'}.*{re.escape(hint)}"):
-        _red().to(name, **({"ax": object()} if name == "matplotlib" else {}))
+    monkeypatch.setitem(sys.modules, "PIL", None)
+    with pytest.raises(ImportError, match=r"needs pillow.*pillow"):
+        _red().to("pil")
 
 
 def test_graphs_and_repr_objects_still_go_through_add():
