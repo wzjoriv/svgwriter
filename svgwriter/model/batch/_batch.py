@@ -4,7 +4,7 @@ The ``Batch`` group: many similar items held as numpy columns until they are nee
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
@@ -14,7 +14,7 @@ from ..attributes.cascade import INHERITED
 from ..attributes.names import svg_name
 from ..elements.core import Element
 from ..elements.structure import Defs, Group
-from ._columns import Columns, broadcast
+from ._columns import Columns, broadcast, frozen
 from ._expand import build_items, item_markup_names
 from ._kinds import INSTANCES, Kind
 from ._markup import item_markup
@@ -73,6 +73,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     _points: np.ndarray | None
     _offsets: np.ndarray | None
     _content: np.ndarray | None
+    _item_z: np.ndarray | None = None
 
     @classmethod
     def _create(cls, kind: Kind, columns: Columns, *, points: np.ndarray | None = None,
@@ -163,8 +164,12 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """
         if self._columns is not None:
             items = build_items(self)
+            if self._item_z is not None:
+                for item, depth in zip(items, self._item_z.tolist(), strict=True):
+                    item.__dict__["_z"] = depth
             self.children.extend(items)
-            self.__dict__.update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None)
+            self.__dict__.update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
+                                 _item_z=None)
         return self
 
     def __len__(self) -> int:
@@ -284,6 +289,102 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for key, given in columns.shared.items():
             self._columns.pop(key, None)
             super().set(key, given)
+        return self
+
+    @property
+    def item_z(self) -> np.ndarray:
+        """Every item's :attr:`~svgwriter.model.elements.Element.z`, items without one giving 0.
+
+        Assign a number or one value per item; ``sort(key="z")`` then orders the items by it.
+        Like ``z`` itself, the values are never written to the SVG output.
+
+        Returns
+        -------
+        numpy.ndarray
+            One float per item.
+
+        Raises
+        ------
+        ValueError
+            If an assigned array does not broadcast to one value per item.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10, 20], 0, 2)
+        >>> dots.item_z.tolist()
+        [0.0, 0.0, 0.0]
+        >>> dots.item_z = [3, 1, 2]
+        >>> dots.item_z.tolist()
+        [3.0, 1.0, 2.0]
+        """
+        if self._columns is not None:
+            return self._item_z if self._item_z is not None else np.zeros(self._count)
+        return np.array([float(item.z) for item in self.items])
+
+    @item_z.setter
+    def item_z(self, values: Any) -> None:
+        depths = np.broadcast_to(np.asarray(values, dtype=float), (len(self),))
+        if self._columns is not None:
+            self.__dict__["_item_z"] = frozen(depths.copy())
+            return
+        for item, depth in zip(self.items, depths.tolist(), strict=True):
+            item.z = depth
+
+    def sort(self, key: Callable[[Element], Any] | str | None = None, reverse: bool = False) -> Self:
+        """Reorder the items by *key*, back to front, and return the batch.
+
+        ``key="z"`` orders by :attr:`item_z` and keeps a compact batch compact, reordering its
+        columns at once; any other key expands the batch first. The sort is stable.
+
+        Parameters
+        ----------
+        key : callable or str, optional
+            A function of an item, or the name of an attribute read from each one. Defaults to
+            None, which compares the items themselves.
+        reverse : bool, optional
+            Sort front to back instead. Defaults to False.
+
+        Returns
+        -------
+        Batch
+            This batch.
+
+        See Also
+        --------
+        item_z : The per-item depths.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10, 20], 0, [3, 1, 2]).sort(key="r")
+        >>> [dot.r for dot in dots]
+        [1.0, 2.0, 3.0]
+        >>> deep = svg.batch.circles([0, 10, 20], 0, 2)
+        >>> deep.item_z = [3, 1, 2]
+        >>> deep.sort(key="z").column("cx").tolist(), deep.compact
+        ([10.0, 20.0, 0.0], True)
+        """
+        if key == "z" and self._columns is not None:
+            return self._sort_columns(reverse)
+        self.expand()
+        return super().sort(key, reverse)
+
+    def _sort_columns(self, reverse: bool) -> Self:
+        """Reorder a compact batch's columns by :attr:`item_z`, stably."""
+        if self._item_z is None:
+            return self
+        order = np.argsort(-self._item_z if reverse else self._item_z, kind="stable")
+        self._columns = {name: frozen(column[order]) for name, column in self._columns.items()}
+        for name in ("_item_z", "_matrix", "_content"):
+            if self.__dict__.get(name) is not None:
+                self.__dict__[name] = frozen(self.__dict__[name][order])
+        if self._points is not None and self._offsets is not None:
+            bounds = self._offsets
+            pieces = [self._points[bounds[index]:bounds[index + 1]] for index in order.tolist()]
+            lengths = np.array([len(piece) for piece in pieces], dtype=bounds.dtype)
+            self.__dict__["_points"] = frozen(np.concatenate(pieces) if pieces else self._points)
+            self.__dict__["_offsets"] = frozen(np.concatenate(([0], np.cumsum(lengths))).astype(bounds.dtype))
         return self
 
     def _set_items(self, removed: list[str], columns: Columns) -> None:

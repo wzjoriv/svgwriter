@@ -88,6 +88,7 @@ class Planets(svg.Scene):
                 doc.text(planet.name, x=sun_x + radius, y=sun_y + 44 + index % 2 * 26,
                          text_anchor="middle").as_role("caption")
         orbits.animate.stagger("fade_in", step=0.15, dur=0.6, begin=0.4)
+        title.to_front()
         doc.circle(sun_x, sun_y, 9).as_role("shape").filter = svg.filters.glow(6, color="#ffd166")
         doc.text("Mercury to Mars", x=sun_x, y=sun_y - 70, text_anchor="middle").as_role("caption")
 

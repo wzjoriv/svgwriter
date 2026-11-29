@@ -20,6 +20,7 @@ from ._construct import Construction
 from ._display import Displayable
 from ._factory import _Shortcut
 from ._forward import forward_common
+from ._order import DrawingOrder
 from ._query import Queryable
 from ._tree import TreeEditing
 
@@ -49,7 +50,7 @@ def _shortcut(cls: type, name: str) -> bool:
     """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
     return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
 
-class Element(Construction, AttributeAccess, TreeEditing, Queryable, Displayable, Composable):
+class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable):
     """Base class for every SVG element.
 
     Attributes are kept in ``attributes`` under their SVG names; keyword

@@ -4,8 +4,8 @@ Document content access: ``+=``, iteration, ``len``, indexing by position or id,
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
-from typing import overload
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, overload
 
 from .._internal._constants import NON_CONTENT
 from .._internal._tree import element_list
@@ -105,6 +105,40 @@ class Access:
         if isinstance(item, str):
             return self.root.get_element_by_id(item) is not None or by_label(self.root, item) is not None
         return isinstance(item, Element) and any(e is item for e in self.root.iter())
+
+    def sort(self, key: Callable[[Element], Any] | str | None = None, reverse: bool = False) -> Self:
+        """Reorder the top-level content by *key*, back to front, and return the document.
+
+        Parameters
+        ----------
+        key : callable or str, optional
+            A function of an element, or the name of an attribute read from each one (``"z"``
+            for the depth). Defaults to None, which compares the elements themselves.
+        reverse : bool, optional
+            Sort front to back instead. Defaults to False.
+
+        Returns
+        -------
+        Document
+            This document.
+
+        See Also
+        --------
+        svgwriter.model.elements.Element.sort : The same for any group.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(10, 10)
+        >>> _ = doc.circle(5, 5, 4), doc.circle(5, 5, 2)
+        >>> [c.r for c in doc.sort(key="r")]
+        [2.0, 4.0]
+        >>> doc[0].z = 1
+        >>> [c.r for c in doc.sort(key="z")]
+        [4.0, 2.0]
+        """
+        self.root.sort(key, reverse)
+        return self
 
     def get_element_by_id(self, element_id: str) -> Element | None:
         """Find an element anywhere in the tree by its id.
