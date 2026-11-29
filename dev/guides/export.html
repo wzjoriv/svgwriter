@@ -556,6 +556,13 @@
 <p>Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats, which
 work from a flattened copy of the drawing; <a class="reference internal" href="diagrams-and-office.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Diagrams and Office files</span></a>
 says what each does with them (<code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>). Word, PowerPoint and Excel need the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra.</p>
+<p>Whatever a format cannot keep is reported once per export, as one <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code> that
+groups and counts it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pptx: 2 elements with filters or masks drawn as images (fallback='drop' keeps them as shapes); 1 text effect dropped (the text stays editable); 3 animations dropped (PowerPoint can't play them): animate d on &lt;path&gt;; 2 hover interactions dropped (resting state)
+</pre></div>
+</div>
+<p>Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
+<code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone.</p>
 <section id="what-each-format-keeps">
 <h2>What each format keeps<a class="headerlink" href="#what-each-format-keeps" title="Link to this heading">¶</a></h2>
 <p>Checked by exporting a drawing with each feature to every format and reading it back. “shapes” means

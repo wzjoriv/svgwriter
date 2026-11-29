@@ -364,6 +364,8 @@
 
 
 
+<div class="viewcode-block" id="write_many_async">
+<a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.write_many_async">[docs]</a>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write_many_async</span><span class="p">(</span><span class="n">targets</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">AnyPath</span><span class="p">,</span> <span class="n">Element</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Write several documents concurrently.</span>
 
@@ -394,9 +396,12 @@
 <span class="sd">    3</span>
 <span class="sd">    """</span>
     <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">write_async</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
-    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span></div>
 
 
+
+<div class="viewcode-block" id="aiter_chunks">
+<a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.aiter_chunks">[docs]</a>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">aiter_chunks</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Async generator of serialized chunks, yielding control periodically.</span>
 
@@ -429,7 +434,8 @@
     <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">Writer</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">iter_chunks</span><span class="p">(</span><span class="n">element</span><span class="p">)):</span>
         <span class="k">if</span> <span class="n">index</span> <span class="o">%</span> <span class="n">CHUNKS_PER_YIELD</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="k">yield</span> <span class="n">chunk</span>
+        <span class="k">yield</span> <span class="n">chunk</span></div>
+
 </pre></div>
         </article>
       </div>

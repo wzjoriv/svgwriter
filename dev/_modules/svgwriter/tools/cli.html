@@ -350,7 +350,7 @@
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"commands"</span><span class="p">,</span> <span class="s2">"app"</span><span class="p">,</span> <span class="s2">"main"</span><span class="p">]</span>
 
-<span class="n">commands</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">click</span><span class="o">.</span><span class="n">Command</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"command"</span><span class="p">)</span>
+<span class="n">commands</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">click</span><span class="o">.</span><span class="n">Command</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"command"</span><span class="p">,</span> <span class="n">adds</span><span class="o">=</span><span class="s2">"svg.tools.cli.commands.register"</span><span class="p">)</span>
 <span class="sd">"""Commands beside the built-in ones: ``commands.register(command)``, or the ``svgwriter.command`` entry points.</span>
 
 <span class="sd">Examples</span>

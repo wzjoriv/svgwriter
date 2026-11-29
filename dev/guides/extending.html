@@ -341,7 +341,7 @@
 <td><p>every name, built-in ones first</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registry.get(name)</span></code></p></td>
-<td><p>the entry; an unknown name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> suggesting the closest names</p></td>
+<td><p>the entry; an unknown name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> suggesting the closest names and what adds one</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">registry.unregister(name)</span></code></p></td>
 <td><p>removes an entry you added; a built-in you replaced comes back</p></td>
@@ -350,7 +350,10 @@
 </table>
 </div>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function or module that owns it, built-ins included;
-<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is both a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and an
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and every lookup raises it with one message, whether by call or attribute:
+<code class="docutils literal notranslate"><span class="pre">el.effect.neonn</span></code> and <code class="docutils literal notranslate"><span class="pre">el.effect(&quot;neonn&quot;)</span></code> both say
+<code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'neonn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'neon'?</span> <span class="pre">(svg.preset.effect</span> <span class="pre">adds</span> <span class="pre">one)</span></code>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>

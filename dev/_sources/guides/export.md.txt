@@ -57,6 +57,16 @@ Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and t
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
 says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
 
+Whatever a format cannot keep is reported once per export, as one `svg.errors.ExportLossWarning` that
+groups and counts it:
+
+```text
+pptx: 2 elements with filters or masks drawn as images (fallback='drop' keeps them as shapes); 1 text effect dropped (the text stays editable); 3 animations dropped (PowerPoint can't play them): animate d on <path>; 2 hover interactions dropped (resting state)
+```
+
+Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
+`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
+
 
 ## What each format keeps
 
