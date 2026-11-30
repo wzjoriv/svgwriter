@@ -34,6 +34,7 @@ class _Pen:
         from ...._internal._pathbuilder import PathBuilder
 
         self.builder = PathBuilder()
+        self.parts: list[Any] = []
         self.left, self.top, self.width, self.height = box
         self.sx = self.sy = 1.0
         self.at = (0.0, 0.0)
@@ -83,6 +84,14 @@ class _Pen:
 
     def close(self) -> _Pen:
         self.builder.close()
+        return self
+
+    def separate(self) -> _Pen:
+        """Finish the current outline as its own part and start the next, drawn on top of it."""
+        from ...._internal._pathbuilder import PathBuilder
+
+        self.parts.append(self.builder)
+        self.builder = PathBuilder()
         return self
 
 
@@ -167,12 +176,15 @@ def _document(pen: _Pen, a: Adjust) -> _Pen:
 
 
 def _multidocument(pen: _Pen, a: Adjust) -> _Pen:
+    """Three pages, back (top right) to front (bottom left), each its own part so a page hides the outlines behind it."""
     pen.ref(21600, 21600)
-    pen.move(0, 3675).line(18595, 3675).line(18595, 18022).cubic(10800, 17322, 10800, 23922, 0, 20172).close()
+    pen.move(2972, 1815).line(2972, 0).line(21600, 0).line(21600, 14392).cubic(
+        20800, 14392, 20000, 14467, 20000, 14467).close()
+    pen.separate()
     pen.move(1532, 3675).line(1532, 1815).line(20000, 1815).line(20000, 16252).cubic(
         19298, 16252, 18595, 16352, 18595, 16352).close()
-    return pen.move(2972, 1815).line(2972, 0).line(21600, 0).line(21600, 14392).cubic(
-        20800, 14392, 20000, 14467, 20000, 14467).close()
+    pen.separate()
+    return pen.move(0, 3675).line(18595, 3675).line(18595, 18022).cubic(10800, 17322, 10800, 23922, 0, 20172).close()
 
 
 def _terminator(pen: _Pen, a: Adjust) -> _Pen:
@@ -247,7 +259,9 @@ _CURVED: dict[str, Callable[[_Pen, Adjust], _Pen]] = {
 def preset_data(name: str, left: float, top: float, width: float, height: float, adjust: Adjust | None = None) -> Any:
     """Path data of a cloud, callout or flowchart preset in a box, or None when *name* is not one of them.
 
-    *adjust* holds the shape's adjust-handle values as fractions (the callout tip is ``adj1``, ``adj2``).
+    A shape of several overlapping pieces (``flowChartMultidocument``) gives a list of path data, back to
+    front, so each piece can be filled and stroked on its own. *adjust* holds the shape's adjust-handle
+    values as fractions (the callout tip is ``adj1``, ``adj2``).
 
     Examples
     --------
@@ -255,8 +269,13 @@ def preset_data(name: str, left: float, top: float, width: float, height: float,
     True
     >>> preset_data("star7", 0, 0, 10, 4) is None
     True
+    >>> len(preset_data("flowChartMultidocument", 0, 0, 10, 4))
+    3
     """
     build = _CURVED.get(name)
     if build is None:
         return None
-    return build(_Pen((left, top, width, height)), adjust or {}).builder.build()
+    pen = build(_Pen((left, top, width, height)), adjust or {})
+    if not pen.parts:
+        return pen.builder.build()
+    return [part.build() for part in (*pen.parts, pen.builder)]

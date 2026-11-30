@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 import numpy as np
 
+from ...._internal._boxes import cached_box
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
 from ...transform.transform import as_transform
@@ -185,18 +186,25 @@ class Transformable(Placement, TransformMethods, Element):
     def transform(self, value: TransformLike | None) -> None:
         self.matrix = value
 
+    @property
     def local_bbox(self) -> BBox | None:
         """Bounding box in local coordinates (before :attr:`t`), if known.
+
+        Kept until anything changes, so repeated reads cost nothing.
 
         Returns
         -------
         BBox or None
-            The box, or None when the element has no known extent. Subclasses override this.
+            The box, or None when the element has no known extent.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(1, 2, 3, 4).local_bbox()
+        >>> svg.rect(1, 2, 3, 4).local_bbox
         BBox(x=1.0, y=2.0, width=3.0, height=4.0)
         """
+        return cached_box(self, "local", self._local_bbox)
+
+    def _local_bbox(self) -> BBox | None:
+        """Compute :attr:`local_bbox`; subclasses with an extent override this."""
         return None

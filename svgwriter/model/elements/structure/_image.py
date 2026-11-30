@@ -422,7 +422,7 @@ class Image(
         """
         return self._require().encode(format, quality=quality)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box from the ``x``, ``y``, ``width`` and ``height`` attributes.
 
         Returns
@@ -433,9 +433,9 @@ class Image(
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Image(width=4, height=3).local_bbox()
+        >>> svg.Image(width=4, height=3).local_bbox
         BBox(x=0.0, y=0.0, width=4.0, height=3.0)
-        >>> svg.Image().local_bbox() is None
+        >>> svg.Image().local_bbox is None
         True
         """
         return positioned_bbox(self)

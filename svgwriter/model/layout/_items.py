@@ -13,10 +13,10 @@ from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGNMENTS, POINTS, TOLERANCE
 from ._lengths import relative, resolve
-from ._measure import extent, release, resizable, resize
+from ._measure import _child_bbox, release, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength
+    from ...types import LayoutLength, LayoutMeasure
 
 __all__ = ["Item", "clamp", "constrain", "item", "limits", "options", "pin_point", "prepare", "wraps"]
 
@@ -333,7 +333,7 @@ def prepare(child: Element, reference: tuple[float | None, float | None]) -> Non
 
 
 def constrain(child: Element, box: BBox, reference: tuple[float | None, float | None], scale: float,
-              visual: bool, fit: tuple[float | None, float | None] = (None, None)) -> BBox:
+              measure: LayoutMeasure, fit: tuple[float | None, float | None] = (None, None)) -> BBox:
     """Apply *child*'s sizes and limits, and fit wrapping children into *fit*, returning its new box.
 
     Parameters
@@ -346,8 +346,8 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
         The parent's inner width and height, for percentages.
     scale : float
         User units per CSS pixel.
-    visual : bool
-        Measure the visual box again after resizing.
+    measure : {"visual", "geometry"}
+        The box to measure again after resizing.
     fit : (float or None, float or None), optional
         Room a wrapping child (:func:`wraps`) narrows to when it is wider. Defaults to
         ``(None, None)``.
@@ -362,7 +362,7 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._items import constrain
     >>> r = svg.layout.item(svg.rect(0, 0, 10, 10), width="50%", max_height=4)
-    >>> constrain(r, r.bbox, (60.0, 20.0), 1.0, False)
+    >>> constrain(r, r.bbox, (60.0, 20.0), 1.0, "geometry")
     BBox(x=0.0, y=0.0, width=30.0, height=4.0)
     """
     found = options(child)
@@ -387,7 +387,7 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
     if targets == [None, None]:
         return box
     resize(child, box, targets[0], targets[1])
-    measured = extent(child, visual)
+    measured = _child_bbox(child, measure)
     if measured is None or not wraps(child):
         return BBox(box.x, box.y, final[0], final[1])
     return measured

@@ -124,9 +124,9 @@ def union(first: Geometry, *others: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bbox_exact, union
+    >>> from svgwriter.ops import exact_bbox, union
     >>> merged = union(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> (bbox_exact(merged).width, bbox_exact(merged).height)
+    >>> (exact_bbox(merged).width, exact_bbox(merged).height)
     (15.0, 10.0)
     """
     if not others:
@@ -163,9 +163,9 @@ def intersection(first: Geometry, second: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bbox_exact, intersection
+    >>> from svgwriter.ops import exact_bbox, intersection
     >>> overlap = intersection(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> bbox_exact(overlap).width
+    >>> exact_bbox(overlap).width
     5.0
     """
     return combine(first, second, BooleanOp.INTERSECTION)
@@ -191,9 +191,9 @@ def difference(first: Geometry, second: Geometry) -> PathData:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import bbox_exact, difference
+    >>> from svgwriter.ops import exact_bbox, difference
     >>> rest = difference(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))
-    >>> bbox_exact(rest).width
+    >>> exact_bbox(rest).width
     5.0
     """
     return combine(first, second, BooleanOp.DIFFERENCE)

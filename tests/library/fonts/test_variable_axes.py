@@ -79,7 +79,7 @@ def _forget_fonts() -> None:
 
 
 def _width(family: str, **style: object) -> float:
-    return svg.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox().width
+    return svg.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox.width
 
 
 # --- font-variation-settings values ----------------------------------------------------------------------
@@ -127,7 +127,7 @@ def test_axes_reach_advances_tspans_and_text_width(flex):
     text[1:].wrap(font_variation_settings={"GRAD": 100})
     boxes = text.layout()
     assert boxes[1].x == _near((BAR + 100) / 10)
-    assert text.local_bbox().width == _near((BAR + 100 + BAR + 300) / 10)
+    assert text.local_bbox.width == _near((BAR + 100 + BAR + 300) / 10)
     wide = svg.ops.text_width("A", flex, 100, font_variation_settings={"GRAD": 100})
     assert wide == _near((BAR + 400) / 10)
 
@@ -136,7 +136,7 @@ def test_css_rules_set_axes(flex):
     doc = svg.Document(200, 100)
     doc.root.append(svg.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
     text = doc.text("A", x=0, y=50, font_family=flex, font_size=100, class_="heavy")
-    assert text.local_bbox().width == _near((BAR + 300) / 10)
+    assert text.local_bbox.width == _near((BAR + 300) / 10)
 
 
 def test_typeface_faces_take_axes(flex):
@@ -231,7 +231,7 @@ def test_glyph_cache_keys_hold_everything_that_changes_geometry(flex):
 
 def test_spacing_and_axes_do_not_share_measurements(flex):
     def measured(**style: object) -> float:
-        return svg.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox().width
+        return svg.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox.width
 
     base = measured()
     assert measured(letter_spacing=10) == _near(base + 10)
@@ -243,12 +243,12 @@ def test_spacing_and_axes_do_not_share_measurements(flex):
 def test_settled_text_measures_once_and_forgets_after(flex):
     text = svg.Text("A", x=0, y=50, font_family=flex, font_size=100)
     with settled_text():
-        first = text.local_bbox()
-        assert text.local_bbox() is first
+        first = text.local_bbox
+        assert text.local_bbox is first
     text.set("font_variation_settings", {"GRAD": 100})
-    assert text.local_bbox().width == _near((BAR + 300) / 10)
+    assert text.local_bbox.width == _near((BAR + 300) / 10)
 
 
 def test_glyph_boxes_match_the_placed_outlines(flex):
     text = svg.Text("AA", x=3, y=50, font_family=flex, font_size=100, rotate=[0, 30])
-    assert text.local_bbox() == _near(sum((box.placed() for box in text.layout()), svg.PathData()).bbox)
+    assert text.local_bbox == _near(sum((box.placed() for box in text.layout()), svg.PathData()).bbox)

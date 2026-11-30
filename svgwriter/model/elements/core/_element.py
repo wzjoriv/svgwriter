@@ -9,6 +9,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
 from ...._internal import _generation
+from ...._internal._boxes import BOXES
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ...._internal._generation import _CURRENT, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -404,6 +405,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         object.__setattr__(duplicate, "_id_owner", None)
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
+        duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
         duplicate.parent = None
         duplicate.children = []
         for child in self.children:

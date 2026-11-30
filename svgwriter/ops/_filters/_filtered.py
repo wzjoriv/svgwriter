@@ -117,9 +117,8 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     if effects is None:
         return
     matrix = view @ ancestry(element, root)[0]
-    measure = getattr(element, "local_bbox", None)
     try:
-        box = measure() if measure is not None else None
+        box = getattr(element, "local_bbox", None)
     except (TypeError, ValueError):
         box = None
     viewport = viewport_extent(element)

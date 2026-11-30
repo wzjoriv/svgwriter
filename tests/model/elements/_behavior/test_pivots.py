@@ -46,7 +46,7 @@ class TestNamedAnchor:
 
     def test_text_default_is_box_centre(self) -> None:
         t = svg.Text("Hi", x=10, y=50, font_size=20)
-        assert t.anchor == t.local_bbox().center
+        assert t.anchor == t.local_bbox.center
 
 
 class TestNamedAbout:

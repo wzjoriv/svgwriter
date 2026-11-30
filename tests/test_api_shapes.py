@@ -21,7 +21,7 @@ def test_catalogue_modules_are_exported() -> None:
     (svg.ops, "Typeface"), (svg.ops, "resolve_operator"), (svg.video, "resolve_renderer"),
     (svg.theme, "themes"), (svg.Text, "run_style"), (svg.Text, "visible_bbox"),
     (svg.Document, "content_bounds"), (svg.Scene, "render"), (svg.Matrix, "apply"), (svg.Matrix, "apply_points"),
-    (svg.Transform, "apply"), (PathData, "normalized"),
+    (svg.Transform, "apply"), (PathData, "normalized"), (svg.Circle, "bbox_exact"),
 ])
 def test_old_names_are_gone(owner: object, name: str) -> None:
     assert not hasattr(owner, name)
@@ -34,9 +34,10 @@ def test_root_is_a_property() -> None:
     assert isinstance(inspect.getattr_static(svg.Element, "root"), property)
 
 
-def test_bbox_exact_is_a_method() -> None:
-    assert svg.circle(5, 5, 5).bbox_exact() == svg.BBox(0, 0, 10, 10)
-    assert not isinstance(inspect.getattr_static(svg.Circle, "bbox_exact"), property)
+@pytest.mark.parametrize("name", ["bbox", "local_bbox", "visual_bbox", "exact_bbox"])
+def test_boxes_are_properties(name: str) -> None:
+    assert isinstance(inspect.getattr_static(svg.Circle, name), property)
+    assert svg.circle(5, 5, 5).exact_bbox == svg.BBox(0, 0, 10, 10)
 
 
 def test_nodes_is_a_property_on_both() -> None:
@@ -54,7 +55,7 @@ def test_normalize_returns_new_data() -> None:
 def test_local_visible_bbox() -> None:
     line = svg.Document(200, 40).text("Hello world", x=0, y=30)
     layer = line[6:11].isolate()
-    assert layer.local_visible_bbox().x > line.local_bbox().x
+    assert layer.local_visible_bbox().x > line.local_bbox.x
 
 
 def test_content_bbox() -> None:

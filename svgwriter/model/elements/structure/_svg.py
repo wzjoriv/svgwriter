@@ -275,6 +275,11 @@ class Svg(
         >>> svg.group(svg.Svg(x=5, y=5, width=20, height=10))[0].bbox
         BBox(x=5.0, y=5.0, width=20.0, height=10.0)
         """
+        from ...._internal._boxes import cached_box
+
+        return cached_box(self, "bbox", self._bbox)
+
+    def _bbox(self) -> BBox | None:
         from .._behavior import children_bbox, positioned_bbox
 
         if self.parent is not None:

@@ -1,5 +1,5 @@
 """
-Transform animation presets: rotate, scale, skew, move, spin, grow, shrink, pulse, slide, shake and bounce.
+Transform animation presets: rotate, scale, skew, move, spin, grow, shrink, pulse, slide, shake, bounce and press.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from ..._internal._constants import (
     BOUNCE_VALUES,
     FOREVER,
     FULL_TURN,
+    PRESS_DEPTH,
     PULSE_SCALE,
     SHAKE_DISTANCE,
     SHAKE_STEPS,
@@ -89,7 +90,7 @@ class TransformPresets:
         """The pivot in the element's own coordinates, and its part waiting for a page."""
         element: Any = self.element
         if not hasattr(element, "_pivot_split"):
-            box = element.local_bbox() if hasattr(element, "local_bbox") else None
+            box = element.local_bbox if hasattr(element, "local_bbox") else None
             return ((box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)), (0.0, 0.0)
         point, late = element._pivot_split(about, True)
         if about is not None and not isinstance(about, str) and not local:
@@ -397,3 +398,22 @@ class TransformPresets:
         return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=values,
                                                     key_times=times, additive="sum",
                                                     **timing(dur, begin, repeat, False, ease)), {"values": rows}))
+
+    def press(self, dur: float | None = None, *, begin: float = 0.0, depth: float = PRESS_DEPTH,
+              repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
+        """Dip down by *depth* and spring back, like a key being pressed (a quarter of the default duration).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> key = svg.rect(0, 0, 20, 20)
+        >>> _ = key.animate.press(depth=2, begin=1)
+        >>> key.children[-1].get("values")
+        '0 0;0 2;0 0'
+        """
+        dur, ease = motion_defaults(self.element, dur, ease, scale=0.25)
+        far, late = split_length(depth, self.element)
+        rows = [[(0.0, 0.0), (0.0, 0.0)], [(0.0, 0.0), (far, late)], [(0.0, 0.0), (0.0, 0.0)]]
+        return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=f"0 0;0 {far:g};0 0",
+                                                    additive="sum", **timing(dur, begin, repeat, False, ease)),
+                                   {"values": rows}))

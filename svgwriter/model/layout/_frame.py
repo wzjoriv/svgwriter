@@ -7,19 +7,19 @@ from __future__ import annotations
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast
 
-from ..._internal._generation import generation
+from ..._internal._generation import LAYOUT_PASS, generation
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
 from ..transform.matrix import Matrix
-from ._constants import MEASURES, TOLERANCE, VISUAL
+from ._constants import GEOMETRY, MEASURES, TOLERANCE, VISUAL
 from ._items import clamp, constrain, options, pin_point, prepare
 from ._lengths import Edges, edges, relative, resolve, user_scale
-from ._measure import extent, measuring, move, resizable, resize
+from ._measure import _child_bbox, measuring, move, resizable, resize
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike
@@ -50,7 +50,7 @@ class _Pass(dict[int, Element]):
         self.last = generation()
 
 
-_DONE: ContextVar[_Pass | None] = ContextVar("svgwriter_layout_pass", default=None)
+_DONE = cast("ContextVar[_Pass | None]", LAYOUT_PASS)
 """The open pass."""
 
 
@@ -806,13 +806,13 @@ class Frame(Group):
     def _place_pinned(self, pinned: list[Element], pad: Edges, scale: float) -> None:
         width, height = self._size
         inner = (max(width - pad.horizontal, 0.0), max(height - pad.vertical, 0.0))
-        visual = self.measure == VISUAL
+        measure = self.measure
         for child in pinned:
             prepare(child, (inner[0], inner[1]))
-            box = extent(child, visual)
+            box = _child_bbox(child, measure)
             if box is None:
                 continue
-            box = constrain(child, box, (inner[0], inner[1]), scale, visual)
+            box = constrain(child, box, (inner[0], inner[1]), scale, measure)
             points = pin_point(child)
             if points is None:
                 continue
@@ -854,6 +854,9 @@ class Frame(Group):
         >>> card.visual_bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """
+        return super().visual_bbox
+
+    def _visual_bbox(self) -> BBox | None:
         with self._held():
             return self._painted_box((False, False))
 
@@ -873,10 +876,10 @@ class Frame(Group):
     def _painted_box(self, held: tuple[bool, bool]) -> BBox | None:
         if not any(held) and not self._clip and not self._line_boxes and not any(
                 isinstance(child, Element) and pin_point(child) is not None for child in self.children):
-            return super().visual_bbox
+            return super()._visual_bbox()
         from ..._internal._visual import filter_box
 
-        geometry = self.local_bbox()
+        geometry = self._local_bbox()
         painted = geometry
         if not self._clip:
             for child in self.children:
@@ -918,18 +921,18 @@ class Frame(Group):
     def _fit_background(self, background: Element) -> None:
         width, height = self._size
         if resizable(background):
-            box = extent(background, visual=False)
+            box = _child_bbox(background, GEOMETRY)
             if box is not None:
                 resize(background, box, width, height)
                 move(background, BBox(box.x, box.y, width, height), 0.0, 0.0)
             return
-        local = background.local_bbox() if hasattr(background, "local_bbox") else None
+        local = background.local_bbox if hasattr(background, "local_bbox") else None
         if local is None or local.width < TOLERANCE or local.height < TOLERANCE:
             return
         sx, sy = width / local.width, height / local.height
         background.matrix = Matrix(sx, 0.0, 0.0, sy, -local.x * sx, -local.y * sy)  # type: ignore[attr-defined]
 
-    def local_bbox(self) -> BBox:
+    def _local_bbox(self) -> BBox:
         """The frame's box: its local origin to its outer size.
 
         Returns
@@ -940,7 +943,7 @@ class Frame(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.HStack(svg.rect(0, 0, 10, 4), svg.rect(0, 0, 6, 8), padding=1).local_bbox()
+        >>> svg.HStack(svg.rect(0, 0, 10, 4), svg.rect(0, 0, 6, 8), padding=1).local_bbox
         BBox(x=0.0, y=0.0, width=18.0, height=10.0)
         """
         self.arrange()

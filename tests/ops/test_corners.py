@@ -23,7 +23,7 @@ class TestRounding:
         assert str(round_corners("M0 0 H10 V10", 2)) == "M0 0 L8 0 A2 2 0 0 1 10 2 L10 10"
         square = svg.rect(0, 0, 10, 10).round_corners(2)
         assert square.tag == "path" and square.corners() == []
-        assert square.bbox_exact().width == pytest.approx(10)
+        assert square.exact_bbox.width == pytest.approx(10)
 
     def test_selection_by_predicate_indices_and_single_corner(self):
         square = svg.rect(0, 0, 10, 10, fill="red")

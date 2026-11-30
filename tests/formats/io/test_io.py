@@ -73,6 +73,52 @@ def test_precision_and_compact_paths() -> None:
     assert svg.parse(text).to_string(precision=1, compact_paths=True, pretty=False) == text
 
 
+FOREIGN_FILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:acme="urn:acme" width="40" height="20">
+  <sodipodi:namedview inkscape:document-units="mm"><sodipodi:guide position="1,1"/></sodipodi:namedview>
+  <acme:note acme:kind="x"><acme:body/></acme:note>
+  <g inkscape:groupmode="layer" inkscape:label="Shapes" sodipodi:insensitive="true" acme:tag="y" id="layer">
+    <use xlink:href="#a" xml:space="preserve" data-x="1"/><rect id="a" width="5" height="5"/>
+  </g>
+</svg>"""
+
+
+def test_plain_output_has_no_inkscape_or_sodipodi_data() -> None:
+    doc = svg.Document(50, 20)
+    with doc.layer("Shapes") as layer:
+        doc.rect(0, 0, 5, 5)
+    layer.set("sodipodi:insensitive", "true")
+    doc.circle(5, 5, 2, inkscape_label="dot")
+    default = doc.to_string()
+    assert 'inkscape:groupmode="layer"' in default and "sodipodi:insensitive" in default
+    plain = doc.to_string(plain=True)
+    assert "inkscape" not in plain and "sodipodi" not in plain
+    reread = svg.parse(plain)
+    assert len(reread.find_all(svg.Rect)) == 1 and len(reread.find_all(svg.Circle)) == 1
+    assert doc.to_string(plain=False) == default
+
+
+def test_plain_drops_every_foreign_namespace_and_keeps_the_standard_ones() -> None:
+    parsed = svg.parse(FOREIGN_FILE)
+    kept = parsed.to_string(plain=True)
+    for word in ("inkscape", "sodipodi", "acme", "namedview", "note", "xmlns:"):
+        assert word not in kept.replace("xmlns:xlink", "")
+    assert 'xlink:href="#a"' in kept and 'xml:space="preserve"' in kept and 'data-x="1"' in kept
+    assert 'id="layer"' in kept
+    assert svg.parse(kept).to_string() == kept
+    assert "inkscape" in parsed.to_string() and "acme:note" in parsed.to_string()
+
+
+def test_plain_saves_to_a_file(tmp_path: Path) -> None:
+    doc = svg.Document(10, 10)
+    doc.layer("Layer")
+    path = tmp_path / "plain.svg"
+    doc.save(path, plain=True)
+    assert path.read_text(encoding="utf-8") == doc.to_string(plain=True)
+    assert "inkscape" not in path.read_text(encoding="utf-8")
+
+
 def test_doctype_and_declaration() -> None:
     text = svg.Svg().to_string(doctype=True, encoding="utf-8")
     assert "<!DOCTYPE svg PUBLIC" in text

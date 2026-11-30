@@ -229,7 +229,7 @@ class TextBlock(Frame):
     def _narrowest(self, axis: int) -> float:
         """The least outer size along *axis* the block can wrap to (its longest word across, its height down)."""
         if axis == 1:
-            return self.local_bbox().height
+            return self._local_bbox().height
         text = self._text()
         if text is None:
             return 0.0

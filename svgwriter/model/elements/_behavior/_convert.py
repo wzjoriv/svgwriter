@@ -284,11 +284,17 @@ class Convertible(Transformable):
         >>> card.bbox, card.visual_bbox
         (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))
         """
+        from ...._internal._boxes import cached_box
+
+        return cached_box(self, "visual", self._visual_bbox)
+
+    def _visual_bbox(self) -> BBox | None:
+        """Compute :attr:`visual_bbox`; layout frames override this."""
         from ...._internal._tree import settle_parent
         from ...._internal._visual import CONTAINER_TAGS, filter_box, painted_box
 
         settle_parent(self)
-        geometry = self.local_bbox()
+        geometry = self.local_bbox
         if self.tag in CONTAINER_TAGS:
             from ...layout import settled
 

@@ -28,7 +28,15 @@ from ...model.pathdata.data import PathData
 from ...model.transform.matrix import Matrix
 from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, NAMESPACE_DECLARATION
 from ._inkscape import transform_center
-from ._markup import default_namespaces, inline_content, open_text, ordered, used_namespaces
+from ._markup import (
+    default_namespaces,
+    inline_content,
+    is_foreign_attribute,
+    is_foreign_element,
+    open_text,
+    ordered,
+    used_namespaces,
+)
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -64,6 +72,11 @@ class SerializeOptions:
         Namespace declarations put on a root ``<svg>``. Defaults to the SVG and
         XLink namespaces. Other prefixes in use (``inkscape:``, ``sodipodi:``,
         prefixes declared by a parsed file) are declared once on the root too.
+    plain : bool, optional
+        Write plain SVG: every element and attribute outside the standard SVG, XLink and XML namespaces is
+        left out, with the namespace declarations. That removes ``inkscape:`` and ``sodipodi:`` data (layers
+        stay as ``<g>`` groups, ``<sodipodi:namedview>`` goes) and any other foreign namespace, such as
+        metadata svgwriter may add. Defaults to False.
 
     See Also
     --------
@@ -86,6 +99,7 @@ class SerializeOptions:
     encoding: str = DEFAULT_ENCODING
     compact_paths: bool = False
     namespaces: dict[str, str] = field(default_factory=default_namespaces)
+    plain: bool = False
     newline: str = field(init=False, default="\n")
 
     def __post_init__(self, pretty: bool) -> None:
@@ -130,18 +144,20 @@ class Writer:
         if not isinstance(value, Matrix) or not hasattr(element, "anchor"):
             return self._value("transform", value)
         return value.svg_value(self.options.precision, anchor=element.anchor,
-                               box=element.local_bbox())  # type: ignore[attr-defined]
+                               box=element.local_bbox)  # type: ignore[attr-defined]
 
     def _open_tag(self, element: Element, extra: dict[str, str], names: dict[str, str], tag: str) -> str:
         attributes = dict(extra)
         for key, value in ordered(element.attributes):
+            if self.options.plain and is_foreign_attribute(key):
+                continue
             if key.startswith("{"):
                 namespace, _, local = key[1:].partition("}")
                 key = f"{names[namespace]}:{local}"
             elif key in attributes:
                 continue
             attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
-        if INKSCAPE_NS in names:
+        if INKSCAPE_NS in names and not self.options.plain:
             attributes.update({key: self._value(key, value) for key, value in transform_center(element).items()})
         parts = [tag] + [f'{k}="{escape_attribute(v)}"' for k, v in attributes.items()]
         return "<" + " ".join(parts)
@@ -179,6 +195,9 @@ class Writer:
                 continue
             declared[f"xmlns:{prefix}"] = uri
             names[uri] = prefix
+        if self.options.plain:
+            declared = {key: uri for key, uri in declared.items() if not is_foreign_attribute(key)}
+            names = {uri: prefix for uri, prefix in names.items() if f"xmlns:{prefix}" in declared}
         return declared, names
 
     def _element(self, element: Element, depth: int, extra: dict[str, str], inline: bool,
@@ -198,6 +217,8 @@ class Writer:
         for child in element.children:
             if isinstance(child, str):
                 yield escape_text(child)
+                continue
+            if opts.plain and is_foreign_element(child):
                 continue
             child_ns = getattr(child, "namespace", None)
             declare = {"xmlns": child_ns} if child_ns and child_ns != default and child_ns not in names else {}

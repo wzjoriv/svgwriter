@@ -187,7 +187,7 @@ class RadialGradient(Gradient, tag="radialGradient"):
         super().__init__(*stops, **kwargs)
         self._assign(cx=cx, cy=cy, r=r, fx=fx, fy=fy)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box of the gradient's outer circle.
 
         Returns
@@ -197,7 +197,7 @@ class RadialGradient(Gradient, tag="radialGradient"):
 
         Examples
         --------
-        >>> RadialGradient(cx=5, cy=5, r=2, gradient_units="userSpaceOnUse").local_bbox().width
+        >>> RadialGradient(cx=5, cy=5, r=2, gradient_units="userSpaceOnUse").local_bbox.width
         4.0
         """
         box = self._units_bbox("gradientUnits")
