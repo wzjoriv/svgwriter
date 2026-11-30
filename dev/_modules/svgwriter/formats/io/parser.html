@@ -331,15 +331,17 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">enum</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_NS</span><span class="p">,</span> <span class="n">XLINK_NS</span><span class="p">,</span> <span class="n">XML_NS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyPath</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVGParseError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Layer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Strictness"</span><span class="p">,</span> <span class="s2">"parse"</span><span class="p">,</span> <span class="s2">"parse_file"</span><span class="p">]</span>
 
@@ -520,7 +522,7 @@
 
 <div class="viewcode-block" id="parse_file">
 <a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.parse_file">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">AnyPath</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse an SVG file.</span>
 
 <span class="sd">    Reads the file as bytes, so the encoding declared in the XML prolog is honored.</span>

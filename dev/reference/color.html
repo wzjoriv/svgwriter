@@ -1163,7 +1163,8 @@ wheel, or always up or down in degrees. Defaults to <code class="docutils litera
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Color</em> – The blended color; alpha is blended linearly. When either color carries a
+<dd class="field-even"><p><em>Color</em> – The blended color; alpha is blended linearly and the other channels are weighted by it (premultiplied,
+as CSS does), so a transparent color adds no tint. When either color carries a
 <a class="reference internal" href="#svgwriter.model.color.Color.source" title="svgwriter.model.color.Color.source"><code class="xref py py-attr docutils literal notranslate"><span class="pre">source</span></code></a> (a wide-gamut or non-sRGB color), both are mixed from their exact values
 and the result keeps the mixed values in <cite>space</cite>, so nothing is clipped until output.</p>
 </dd>
@@ -1173,7 +1174,9 @@ and the result keeps the mixed values in <cite>space</cite>, so nothing is clipp
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>Hues follow CSS Color 4: a grey has no hue to travel from, so it takes the other color’s
+<p>Colors are interpolated premultiplied by alpha, as CSS Color 4 section 12.3 specifies: a half-transparent
+red mixed with opaque blue leans towards the blue, since the red carries half the weight. Opaque colors
+are unaffected. Hues follow CSS Color 4: a grey has no hue to travel from, so it takes the other color’s
 hue and only lightness and chroma change.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>

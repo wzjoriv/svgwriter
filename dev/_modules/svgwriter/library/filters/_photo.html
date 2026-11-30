@@ -328,9 +328,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BlendMode</span><span class="p">,</span>
     <span class="n">Channel</span><span class="p">,</span>
@@ -366,6 +365,9 @@
     <span class="n">WIDE_MARGIN</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">flood</span><span class="p">,</span> <span class="n">region</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"chromatic_aberration"</span><span class="p">,</span> <span class="s2">"cool"</span><span class="p">,</span> <span class="s2">"faded"</span><span class="p">,</span> <span class="s2">"frosted"</span><span class="p">,</span> <span class="s2">"neon"</span><span class="p">,</span> <span class="s2">"noir"</span><span class="p">,</span> <span class="s2">"sketch"</span><span class="p">,</span> <span class="s2">"warm"</span><span class="p">,</span> <span class="s2">"watercolor"</span><span class="p">]</span>
 
@@ -618,7 +620,7 @@
 <div class="viewcode-block" id="neon">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.neon">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">neon</span><span class="p">(</span><span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">NEON_BLUR</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">neon</span><span class="p">(</span><span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">NEON_BLUR</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A neon tube: a bright, pale core inside a wide glow of *color*.</span>
 
 <span class="sd">    Parameters</span>

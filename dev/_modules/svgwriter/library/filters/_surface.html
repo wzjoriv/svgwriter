@@ -328,9 +328,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">as_color</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ColorMatrixType</span><span class="p">,</span>
     <span class="n">CompositeOperator</span><span class="p">,</span>
@@ -359,6 +359,9 @@
     <span class="n">SURFACE_SCALE</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">region</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bevel"</span><span class="p">,</span> <span class="s2">"duotone"</span><span class="p">,</span> <span class="s2">"grain"</span><span class="p">,</span> <span class="s2">"relief"</span><span class="p">]</span>
 
@@ -408,7 +411,7 @@
 <div class="viewcode-block" id="duotone">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.duotone">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">duotone</span><span class="p">(</span><span class="n">dark</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">light</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">duotone</span><span class="p">(</span><span class="n">dark</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">light</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Recolor by brightness: shadows take *dark*, highlights *light*, the rest a blend of the two.</span>
 
 <span class="sd">    Parameters</span>
@@ -460,7 +463,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.bevel">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bevel</span><span class="p">(</span><span class="n">depth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SURFACE_SCALE</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AZIMUTH</span><span class="p">,</span> <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_ELEVATION</span><span class="p">,</span>
-          <span class="n">shine</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPECULAR_EXPONENT</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+          <span class="n">shine</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPECULAR_EXPONENT</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A glossy raised edge: a specular highlight on the rounded rim of the shape.</span>
 
 <span class="sd">    Parameters</span>
@@ -504,7 +507,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.relief">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">relief</span><span class="p">(</span><span class="n">depth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SURFACE_SCALE</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AZIMUTH</span><span class="p">,</span> <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_ELEVATION</span><span class="p">,</span>
-           <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+           <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Matte shading of a raised shape lit from one side.</span>
 
 <span class="sd">    Parameters</span>
