@@ -290,9 +290,9 @@ class TestStructure:
         assert str(svg.Desc("a < b")) == "<desc>a &lt; b</desc>"
         assert str(svg.Title()) == "<title/>"
 
-    def test_style_element_accepts_style_sheet(self) -> None:
+    def test_style_tag_accepts_style_sheet(self) -> None:
         sheet = svg.StyleSheet().rule("rect", fill="red")
-        el = svg.StyleElement(sheet)
+        el = svg.StyleTag(sheet)
         assert el.css == "rect { fill:red }"
         el.css = "circle { fill: blue }"
         assert str(el) == '<style type="text/css">circle { fill: blue }</style>'

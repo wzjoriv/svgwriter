@@ -38,7 +38,7 @@ SHORTCUTS_DEFINED = {
 
 
 def _snake(name: str) -> str:
-    special = {"TSpan": "tspan", "TRef": "tref", "MPath": "mpath", "HKern": "hkern", "VKern": "vkern", "Svg": "svg", "StyleElement": "style_element"}
+    special = {"TSpan": "tspan", "TRef": "tref", "MPath": "mpath", "HKern": "hkern", "VKern": "vkern", "Svg": "svg", "StyleTag": "style_tag"}
     return special.get(name) or re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
 
 

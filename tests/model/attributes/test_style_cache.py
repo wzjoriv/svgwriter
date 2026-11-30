@@ -7,7 +7,7 @@ from svgwriter.model.attributes.rules import parse_css, rule_set, set_class_rule
 
 def styled(css: str) -> tuple[svg.Svg, svg.Group, svg.Rect]:
     root = svg.Svg()
-    root.append(svg.StyleElement(css))
+    root.append(svg.StyleTag(css))
     group = root.append(svg.Group(class_="box"))
     rect = group.append(svg.Rect(0, 0, 1, 1, class_="a"))
     return root, group, rect
@@ -37,7 +37,7 @@ class TestInvalidation:
         sheet = next(root.iter("style"))
         sheet.children[:] = [".a { fill: green }"]
         assert rect.computed("fill") == "green"
-        root.append(svg.StyleElement(".a { fill: navy }"))
+        root.append(svg.StyleTag(".a { fill: navy }"))
         assert rect.computed("fill") == "navy"
 
     def test_inline_style_change(self) -> None:

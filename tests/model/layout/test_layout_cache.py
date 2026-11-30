@@ -84,11 +84,11 @@ def edit_inline_style(grid, keys, doc):
 
 
 def edit_css_rule(grid, keys, doc):
-    doc.root.add(svg.StyleElement(css="text { font-size: 40px }"))
+    doc.root.add(svg.StyleTag(css="text { font-size: 40px }"))
 
 
 def edit_css_text(grid, keys, doc):
-    doc.root.add(svg.StyleElement(css="text { font-size: 30px }"))
+    doc.root.add(svg.StyleTag(css="text { font-size: 30px }"))
     _ = [key.bbox for key in keys]
     style = next(element for element in doc.root.iter() if element.tag == "style")
     style.css = "text { font-size: 50px }"

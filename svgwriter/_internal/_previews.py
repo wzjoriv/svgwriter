@@ -295,10 +295,10 @@ def typeface_picture(typeface: Any) -> Any:
     group.text(typeface.name, x=0, y=0, font_family=typeface.svg_value(), font_size=HEADING_SIZE * 1.5, fill=OUTLINE)
     faces = list(typeface.faces)[:SPECIMEN_FACES]
     if any(face.source is not None for face in faces):
-        from ..model.elements.structure import StyleElement
+        from ..model.elements.structure import StyleTag
 
         try:
-            group.insert(0, StyleElement(typeface.to_css(faces)))
+            group.insert(0, StyleTag(typeface.to_css(faces)))
         except (OSError, TypeError, ValueError):
             pass
     for index, face in enumerate(faces):
