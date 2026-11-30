@@ -24,7 +24,7 @@ def hover_sheet(root: Element, theme: Theme | None = None) -> Generator[None, No
     Values with ``{palette.name}`` references or ``=`` expressions resolve against *theme*.
     """
     from ..model.attributes.values import format_value
-    from ..model.elements.structure import StyleElement, Title
+    from ..model.elements.structure import StyleTag, Title
     from ..model.theme.sheet import themed_properties
 
     rules = []
@@ -40,7 +40,7 @@ def hover_sheet(root: Element, theme: Theme | None = None) -> Generator[None, No
         yield
         return
     first = next(iter(root.children), None)
-    sheet = root.insert(1 if isinstance(first, Title) else 0, StyleElement(" ".join(rules), id=HOVER_SHEET_ID))
+    sheet = root.insert(1 if isinstance(first, Title) else 0, StyleTag(" ".join(rules), id=HOVER_SHEET_ID))
     try:
         yield
     finally:

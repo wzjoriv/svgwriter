@@ -270,10 +270,10 @@ def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator
 def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | None,
            paired: bool) -> Generator[None, None, None]:
     """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""
-    from ..elements.structure import StyleElement, Title
+    from ..elements.structure import StyleTag, Title
 
     css = page_lengths(sheet_css(theme, roles) if paired else theme.to_css(roles).to_css(), root)
-    if isinstance(existing, StyleElement):
+    if isinstance(existing, StyleTag):
         saved = existing.css
         existing.css = css
         try:
@@ -282,7 +282,7 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
             existing.css = saved
         return
     first = next(iter(root.children), None)
-    sheet = root.insert(1 if isinstance(first, Title) else 0, StyleElement(css, id=STYLE_ID))
+    sheet = root.insert(1 if isinstance(first, Title) else 0, StyleTag(css, id=STYLE_ID))
     try:
         yield
     finally:
@@ -317,10 +317,10 @@ def sheet_theme(root: Element) -> Theme | None:
     True
     """
     from ..attributes.rules import parse_css
-    from ..elements.structure import StyleElement
+    from ..elements.structure import StyleTag
 
     sheet = root.get_element_by_id(STYLE_ID)
-    if not isinstance(sheet, StyleElement):
+    if not isinstance(sheet, StyleTag):
         return None
     css = sheet.css
     for name in themes.list():

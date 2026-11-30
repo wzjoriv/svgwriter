@@ -12,7 +12,7 @@ from ..model.attributes.rules import rules_of
 from ..model.elements.core import Category
 
 if TYPE_CHECKING:
-    from ..model.elements.structure import StyleElement
+    from ..model.elements.structure import StyleTag
     from ..ops.typeface import Face, Typeface
 
 __all__ = ["Typography"]
@@ -72,7 +72,7 @@ class Typography:
                         break
         return list(faces.values())
 
-    def embed_fonts(self, *typefaces: Typeface) -> StyleElement | None:
+    def embed_fonts(self, *typefaces: Typeface) -> StyleTag | None:
         """Add ``@font-face`` rules carrying the used fonts, so the SVG file shows them anywhere.
 
         Only the faces the text actually uses are written, each once, as base64
@@ -87,7 +87,7 @@ class Typography:
 
         Returns
         -------
-        StyleElement or None
+        StyleTag or None
             The new ``<style>``, or None when no text uses the typefaces.
 
         See Also

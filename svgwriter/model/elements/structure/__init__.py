@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ._containers import Defs, Group, Layer
 from ._descriptive import Desc, Metadata, Title
-from ._external import ColorProfile, StyleElement, View
+from ._external import ColorProfile, StyleTag, View
 from ._image import Image
 from ._link import A, Use
 from ._pixels import Pixels
@@ -21,7 +21,7 @@ __all__ = [
     "Image",
     "Pixels",
     "Metadata",
-    "StyleElement",
+    "StyleTag",
     "Svg",
     "Switch",
     "Symbol",
