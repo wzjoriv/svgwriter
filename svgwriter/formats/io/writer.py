@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from collections.abc import Iterator
 from dataclasses import InitVar, dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import (
     DEFAULT_INDENT,
@@ -19,7 +19,6 @@ from ..._internal._constants import (
 )
 from ..._internal._escape import escape_attribute, escape_text
 from ..._internal._sentinels import MISSING, MissingType
-from ..._internal._typing import AnyPath
 from ...model.attributes.protocols import TextSink
 from ...model.attributes.rules import frozen_rules
 from ...model.attributes.values import format_value
@@ -30,6 +29,9 @@ from ...model.transform.matrix import Matrix
 from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, NAMESPACE_DECLARATION
 from ._inkscape import transform_center
 from ._markup import default_namespaces, inline_content, open_text, ordered, used_namespaces
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["SerializeOptions", "Writer", "iter_chunks", "to_string", "write"]
 
@@ -278,7 +280,7 @@ class Writer:
         with frozen_rules():
             return "".join(self.iter_chunks(element, **kwargs))
 
-    def write(self, element: Element, target: AnyPath | TextSink, **kwargs: Any) -> None:
+    def write(self, element: Element, target: PathLike | TextSink, **kwargs: Any) -> None:
         """Write to a filesystem path or any object with ``write(str)``.
 
         Parameters
@@ -316,7 +318,7 @@ class Writer:
         else:
             raise TypeError(f"cannot write to {type(target).__name__}")
 
-    def _write_path(self, element: Element, path: AnyPath, **kwargs: Any) -> None:
+    def _write_path(self, element: Element, path: PathLike, **kwargs: Any) -> None:
         with open_text(path, self.options.encoding) as stream:
             self._write_stream(element, stream, **kwargs)
 
@@ -392,7 +394,7 @@ def to_string(element: Element, *, options: SerializeOptions | None = None, **kw
     return Writer(options, **kwargs).to_string(element)
 
 
-def write(element: Element, target: AnyPath | TextSink, **kwargs: Any) -> None:
+def write(element: Element, target: PathLike | TextSink, **kwargs: Any) -> None:
     """Write *element* to a path or text stream.
 
     Keywords are the same as in :func:`to_string`.

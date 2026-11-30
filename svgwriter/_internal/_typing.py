@@ -4,7 +4,6 @@ Shared type aliases, type variables and version shims.
 
 from __future__ import annotations
 
-import os
 import sys
 from collections.abc import Iterable
 from typing import (
@@ -43,10 +42,11 @@ Matrix6: TypeAlias = tuple[float, float, float, float, float, float]
 __all__ = [
     "Align",
     "AttributeType",
-    "AnyPath",
     "BlendModeName",
+    "Cap",
     "ElementId",
     "FillRule",
+    "Join",
     "LengthAdjust",
     "LineCap",
     "LineJoin",
@@ -83,13 +83,14 @@ P = ParamSpec("P")
 N = TypeVar("N", int, float)
 
 Number: TypeAlias = int | float
-AnyPath: TypeAlias = "str | os.PathLike[str]"
 Points: TypeAlias = Iterable[tuple[float, float]]
 Opacity = Annotated[float, ValueRange(0.0, 1.0)]
 ElementId = NewType("ElementId", str)
 
-LineCap = Literal["butt", "round", "square", "inherit"]
-LineJoin = Literal["miter", "round", "bevel", "inherit"]
+Cap = Literal["butt", "round", "square"]
+Join = Literal["miter", "round", "bevel"]
+LineCap = Literal[Cap, "inherit"]
+LineJoin = Literal[Join, "inherit"]
 FillRule = Literal["nonzero", "evenodd", "inherit"]
 Units = Literal["userSpaceOnUse", "objectBoundingBox"]
 TransformKind = Literal["translate", "scale", "rotate", "skewX", "skewY"]

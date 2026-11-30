@@ -28,8 +28,7 @@ from ._constants import (
 from ._skia import from_skia, geometry_data, to_skia
 
 if TYPE_CHECKING:
-    from ..model.units.lengths import Length
-    from ..types import Geometry, StampOrient
+    from ..types import Geometry, LengthLike, StampOrient
 
 __all__ = ["dash", "roughen", "stamp", "taper"]
 
@@ -43,7 +42,7 @@ def _apply(item: Geometry, effect: Any) -> PathData:
     return from_skia(result)
 
 
-def roughen(item: Geometry, segment: Length | float | None = None, deviation: Length | float | None = None, *,
+def roughen(item: Geometry, segment: LengthLike | None = None, deviation: LengthLike | None = None, *,
             seed: int = 0) -> PathData:
     """The outline of *item* broken into *segment*-long pieces, each end moved up to *deviation* at random.
 
@@ -51,9 +50,9 @@ def roughen(item: Geometry, segment: Length | float | None = None, deviation: Le
     ----------
     item : Element or PathData
         The outline.
-    segment : float or Length, optional
+    segment : float, str or Length, optional
         Length of the pieces. Defaults to None, 4 CSS pixels.
-    deviation : float or Length, optional
+    deviation : float, str or Length, optional
         Largest move of a piece's end. Defaults to None, 1.5 CSS pixels.
     seed : int, optional
         Random seed; the same seed gives the same wobble. Defaults to 0.
@@ -82,17 +81,17 @@ def roughen(item: Geometry, segment: Length | float | None = None, deviation: Le
     return _apply(item, skia.DiscretePathEffect.Make(pieces, wobble, int(seed)))
 
 
-def dash(item: Geometry, *intervals: Length | float, offset: Length | float = 0.0) -> PathData:
+def dash(item: Geometry, *intervals: LengthLike, offset: LengthLike = 0.0) -> PathData:
     """The outline of *item* cut into dashes: the on pieces as open paths, ready to stroke.
 
     Parameters
     ----------
     item : Element or PathData
         The outline.
-    *intervals : float or Length
+    *intervals : float, str or Length
         Dash and gap lengths, alternating, as in ``stroke-dasharray`` (an odd count is repeated). None given
         means 6 and 4 CSS pixels.
-    offset : float or Length, optional
+    offset : float, str or Length, optional
         Distance into the pattern where the outline starts. Defaults to 0.
 
     Returns
@@ -122,7 +121,7 @@ def dash(item: Geometry, *intervals: Length | float, offset: Length | float = 0.
     return _apply(item, skia.DashPathEffect.Make(lengths, effect_length(offset, item)))
 
 
-def stamp(item: Geometry, shape: Geometry, spacing: Length | float | None = None, *, offset: Length | float = 0.0,
+def stamp(item: Geometry, shape: Geometry, spacing: LengthLike | None = None, *, offset: LengthLike = 0.0,
           orient: StampOrient = "rotate") -> PathData:
     """Copies of *shape* placed every *spacing* along the outline of *item*.
 
@@ -132,9 +131,9 @@ def stamp(item: Geometry, shape: Geometry, spacing: Length | float | None = None
         The path to follow.
     shape : Element or PathData
         What to stamp, drawn around its own origin (the origin lands on the path).
-    spacing : float or Length, optional
+    spacing : float, str or Length, optional
         Distance between copies. Defaults to None, 10 CSS pixels.
-    offset : float or Length, optional
+    offset : float, str or Length, optional
         Distance along the path of the first copy. Defaults to 0.
     orient : {"rotate", "translate", "morph"}, optional
         Turn each copy with the path, keep it upright, or bend it along the path. Defaults to "rotate".
@@ -177,7 +176,7 @@ def _width_at(widths: Callable[[float], float] | Sequence[float], t: float) -> f
     return widths[index] + (widths[index + 1] - widths[index]) * (position - index)
 
 
-def taper(item: Geometry, *widths: Length | float | Callable[[float], float],
+def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
           samples: int = TAPER_SAMPLES) -> PathData:
     """The outline of a stroke along *item* whose width changes from start to end, as a shape to fill.
 
@@ -185,7 +184,7 @@ def taper(item: Geometry, *widths: Length | float | Callable[[float], float],
     ----------
     item : Element or PathData
         The centre line.
-    *widths : float, Length or callable
+    *widths : float, str, Length or callable
         Widths spread evenly along the line: ``1, 8, 1`` swells in the middle, ``6, 0`` thins to a point, one
         width gives an even stroke. A single function of the position ``0..1`` along the line gives the width
         in user units. None given means 1, 6 and 1 CSS pixels.

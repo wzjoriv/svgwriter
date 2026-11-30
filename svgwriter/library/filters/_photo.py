@@ -4,9 +4,8 @@ Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch,
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color
 from ...model.elements import (
     BlendMode,
     Channel,
@@ -42,6 +41,9 @@ from ._constants import (
     WIDE_MARGIN,
 )
 from ._parts import flood, region
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["chromatic_aberration", "cool", "faded", "frosted", "neon", "noir", "sketch", "warm", "watercolor"]
 
@@ -271,7 +273,7 @@ def frosted(amount: float = FROST_AMOUNT, *, seed: int = 0, **kwargs: Any) -> Fi
 
 
 @filter
-def neon(color: Color | str | None = None, *, blur: float = NEON_BLUR, **kwargs: Any) -> Filter:
+def neon(color: ColorLike | None = None, *, blur: float = NEON_BLUR, **kwargs: Any) -> Filter:
     """A neon tube: a bright, pale core inside a wide glow of *color*.
 
     Parameters

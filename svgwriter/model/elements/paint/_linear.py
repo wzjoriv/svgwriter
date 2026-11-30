@@ -7,7 +7,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import Opacity, Self, SpreadMethod, Units
-from ...color.color import Color
 from ...pathdata.data import BBox
 from .._behavior import (
     user_units,
@@ -205,7 +204,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         return BBox.from_points([(x1, y1), (x2, y2)])
 
     @classmethod
-    def horizontal(cls, *colors: Color | str, **kwargs: Any) -> Self:
+    def horizontal(cls, *colors: ColorLike, **kwargs: Any) -> Self:
         """Create an evenly spaced left-to-right gradient.
 
         Parameters
@@ -228,7 +227,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         return cls.from_colors(colors, x1=0, y1=0, x2=1, y2=0, **kwargs)
 
     @classmethod
-    def vertical(cls, *colors: Color | str, **kwargs: Any) -> Self:
+    def vertical(cls, *colors: ColorLike, **kwargs: Any) -> Self:
         """Create an evenly spaced top-to-bottom gradient.
 
         Parameters

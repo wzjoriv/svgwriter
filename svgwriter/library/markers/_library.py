@@ -4,21 +4,23 @@ The built-in markers: arrow, open_arrow, dot, bar, diamond and square.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._roles import with_role
-from ...model.color.color import Color
 from ...model.elements import Circle, Marker, Polygon, Rect
 from ...model.elements.core import Element
 from ..registry import marker
 from ._constants import BAR_WIDTH, BOX, CHEVRON_WIDTH, FALLBACK_INK, MARKER_SIZE, ROLE
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["arrow", "bar", "diamond", "dot", "open_arrow", "square"]
 
 MIDDLE = BOX / 2
 
 
-def _marker(shape: Element, size: float, color: Color | str | None, role: str | None, tip: float,
+def _marker(shape: Element, size: float, color: ColorLike | None, role: str | None, tip: float,
             kwargs: dict[str, Any]) -> Marker:
     """A marker drawing *shape* (in a ``BOX`` square) *size* stroke widths wide, anchored at ``(tip, middle)``."""
     if color is not None or role is None:
@@ -31,7 +33,7 @@ def _marker(shape: Element, size: float, color: Color | str | None, role: str | 
 
 
 @marker
-def arrow(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
           **kwargs: Any) -> Marker:
     """A filled triangular arrowhead whose tip sits on the line's end.
 
@@ -66,7 +68,7 @@ def arrow(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: 
 
 
 @marker
-def open_arrow(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
                **kwargs: Any) -> Marker:
     """An open chevron arrowhead (``>``) whose point sits on the line's end.
 
@@ -92,7 +94,7 @@ def open_arrow(size: float = MARKER_SIZE, *, color: Color | str | None = None, r
 
 
 @marker
-def dot(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
         **kwargs: Any) -> Marker:
     """A filled circle centred on the vertex.
 
@@ -116,7 +118,7 @@ def dot(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: st
 
 
 @marker
-def bar(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
         **kwargs: Any) -> Marker:
     """A short bar across the line at the vertex, as on a dimension line.
 
@@ -140,7 +142,7 @@ def bar(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: st
 
 
 @marker
-def diamond(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
             **kwargs: Any) -> Marker:
     """A filled diamond centred on the vertex.
 
@@ -165,7 +167,7 @@ def diamond(size: float = MARKER_SIZE, *, color: Color | str | None = None, role
 
 
 @marker
-def square(size: float = MARKER_SIZE, *, color: Color | str | None = None, role: str | None = ROLE,
+def square(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
            **kwargs: Any) -> Marker:
     """A filled square centred on the vertex.
 

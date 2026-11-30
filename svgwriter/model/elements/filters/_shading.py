@@ -6,7 +6,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...color.color import Color
 from .base import SingleInput
 from .lighting import LightSource
 
@@ -35,7 +34,7 @@ class _Lighting(SingleInput):
         *light: Child,
         surface_scale: float | None = None,
         kernel_unit_length: float | tuple[float, float] | None = None,
-        lighting_color: Color | str | None = None,
+        lighting_color: ColorLike | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*light, **kwargs)
@@ -84,7 +83,7 @@ class FeDiffuseLighting(_Lighting, tag="feDiffuseLighting"):
         diffuse_constant: float | None = None,
         surface_scale: float | None = None,
         kernel_unit_length: float | tuple[float, float] | None = None,
-        lighting_color: Color | str | None = None,
+        lighting_color: ColorLike | None = None,
         in_: FilterInput | None = None,
         result: str | None = None,
         x: LengthLike | None = None,
@@ -249,7 +248,7 @@ class FeSpecularLighting(_Lighting, tag="feSpecularLighting"):
         specular_exponent: float | None = None,
         surface_scale: float | None = None,
         kernel_unit_length: float | tuple[float, float] | None = None,
-        lighting_color: Color | str | None = None,
+        lighting_color: ColorLike | None = None,
         in_: FilterInput | None = None,
         result: str | None = None,
         x: LengthLike | None = None,

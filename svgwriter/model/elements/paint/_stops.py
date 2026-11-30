@@ -8,11 +8,10 @@ from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._typing import Opacity, Self
-from ...color.color import Color
 from ...pathdata.data import BBox
 
 if TYPE_CHECKING:
-    from ....types import StopSpec
+    from ....types import ColorLike, StopSpec
     from ._servers import Stop
 
 __all__ = ["GradientStops"]
@@ -36,7 +35,7 @@ class GradientStops(_Host):
             return BBox(0.0, 0.0, 1.0, 1.0)
         return None
 
-    def add_stop(self, offset: float, color: Color | str, opacity: Opacity | None = None, **kwargs: Any) -> Stop:
+    def add_stop(self, offset: float, color: ColorLike, opacity: Opacity | None = None, **kwargs: Any) -> Stop:
         """Append a color stop and return it.
 
         Parameters
@@ -68,7 +67,7 @@ class GradientStops(_Host):
         return self.add(Stop(offset, color, opacity, **kwargs))
 
     @classmethod
-    def from_colors(cls, colors: Sequence[Color | str], **kwargs: Any) -> Self:
+    def from_colors(cls, colors: Sequence[ColorLike], **kwargs: Any) -> Self:
         """Create a gradient with evenly spaced stops.
 
         Parameters

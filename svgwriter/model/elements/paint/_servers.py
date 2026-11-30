@@ -7,7 +7,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...._internal._typing import Opacity, SpreadMethod, Units
-from ...color.color import Color
 from .._behavior import (
     CoreAttributes,
     ExternalResourcesAttribute,
@@ -65,7 +64,7 @@ class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category
     def __init__(
         self,
         offset: float | str = 0,
-        stop_color: Color | str | None = None,
+        stop_color: ColorLike | None = None,
         stop_opacity: Opacity | None = None,
         *,
         fill: PaintLike = None,

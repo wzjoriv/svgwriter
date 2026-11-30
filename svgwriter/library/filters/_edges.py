@@ -4,10 +4,9 @@ Edge filters: outline, emboss and goo.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._typing import Opacity
-from ...model.color.color import Color
 from ...model.elements import (
     ColorMatrixType,
     CompositeOperator,
@@ -35,11 +34,14 @@ from ._constants import (
 )
 from ._parts import flood, region
 
+if TYPE_CHECKING:
+    from ...types import ColorLike
+
 __all__ = ["emboss", "goo", "outline"]
 
 
 @filter
-def outline(width: float = OUTLINE_WIDTH, *, color: Color | str | None = None, opacity: Opacity = 1.0,
+def outline(width: float = OUTLINE_WIDTH, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
             role: str | None = INK_ROLE, **kwargs: Any) -> Filter:
     """A solid ring *width* units wide around the shape, grown from its alpha; text stays text.
 

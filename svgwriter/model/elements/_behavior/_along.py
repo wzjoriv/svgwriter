@@ -13,8 +13,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ....ops.corners import Corner
-    from ....types import CornerFilter, Fillet, StampOrient
-    from ...units.lengths import Length
+    from ....types import CornerFilter, Fillet, LengthLike, StampOrient
     from .._accessors import PathEffects
     from ..shapes import Path
     from ._geometry import PathOperand
@@ -136,13 +135,13 @@ class AlongPath:
 
         return sample(self, count)  # type: ignore[arg-type]
 
-    def between(self, start: Length | float = 0.0, end: Length | float | None = None, *,
+    def between(self, start: LengthLike = 0.0, end: LengthLike | None = None, *,
                 by: Literal["fraction", "length"] = "fraction") -> Path:
         """The part of the outline from *start* to *end*, as a new ``<path>``.
 
         Parameters
         ----------
-        start, end : float or Length, optional
+        start, end : float, str or Length, optional
             Where the piece begins and ends: fractions of the total length, or
             distances from the start with ``by="length"``. Default to the
             start and the end of the outline.
@@ -197,12 +196,12 @@ class AlongPath:
 
         return corners(self)  # type: ignore[arg-type]
 
-    def round_corners(self, radius: Length | float, *, where: CornerFilter = None, fillet: Fillet = "arc") -> Path:
+    def round_corners(self, radius: LengthLike, *, where: CornerFilter = None, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with sharp corners replaced by fillets of *radius*.
 
         Parameters
         ----------
-        radius : float or Length
+        radius : float, str or Length
             Fillet radius; fillets shrink where the sides are too short.
         where : callable, iterable of int or None, optional
             Which corners: all (None), those a predicate on `Corner` accepts,
@@ -231,15 +230,15 @@ class AlongPath:
 
         return self._result(round_corners(self, to_page(radius, self), where=where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
 
-    def roughen(self, segment: Length | float | None = None, deviation: Length | float | None = None, *,
+    def roughen(self, segment: LengthLike | None = None, deviation: LengthLike | None = None, *,
                 seed: int = 0) -> Path:
         """A hand-drawn version: the outline broken into short pieces whose ends wobble at random.
 
         Parameters
         ----------
-        segment : float or Length, optional
+        segment : float, str or Length, optional
             Length of the pieces. Defaults to None, 4 CSS pixels.
-        deviation : float or Length, optional
+        deviation : float, str or Length, optional
             Largest wobble. Defaults to None, 1.5 CSS pixels.
         seed : int, optional
             Random seed; the same seed draws the same wobble. Defaults to 0.
@@ -268,14 +267,14 @@ class AlongPath:
 
         return self.path_effect.apply(roughen, segment, deviation, seed=seed)  # type: ignore[no-any-return]
 
-    def dash(self, *intervals: Length | float, offset: Length | float = 0.0) -> Path:
+    def dash(self, *intervals: LengthLike, offset: LengthLike = 0.0) -> Path:
         """The outline cut into dashes as real geometry, so formats without dash support draw them too.
 
         Parameters
         ----------
-        *intervals : float or Length
+        *intervals : float, str or Length
             Dash and gap lengths, alternating, as in ``stroke-dasharray``. None given means 6 and 4 CSS pixels.
-        offset : float or Length, optional
+        offset : float, str or Length, optional
             Distance into the pattern where the outline starts. Defaults to 0.
 
         Returns
@@ -302,7 +301,7 @@ class AlongPath:
 
         return self.path_effect.apply(dash, *intervals, offset=offset)  # type: ignore[no-any-return]
 
-    def stamp(self, shape: Any, spacing: Length | float | None = None, *, offset: Length | float = 0.0,
+    def stamp(self, shape: Any, spacing: LengthLike | None = None, *, offset: LengthLike = 0.0,
               orient: StampOrient = "rotate") -> Path:
         """Copies of *shape* repeated along this outline, as one ``<path>``: dots, arrows, ticks, chains.
 
@@ -310,9 +309,9 @@ class AlongPath:
         ----------
         shape : Element or PathData
             What to repeat, drawn around its own origin (the origin lands on the path).
-        spacing : float or Length, optional
+        spacing : float, str or Length, optional
             Distance between copies. Defaults to None, 10 CSS pixels.
-        offset : float or Length, optional
+        offset : float, str or Length, optional
             Distance along the outline of the first copy. Defaults to 0.
         orient : {"rotate", "translate", "morph"}, optional
             Turn each copy with the path, keep it upright, or bend it along the path. Defaults to "rotate".
@@ -372,12 +371,12 @@ class AlongPath:
 
         return PathEffects(self)
 
-    def taper(self, *widths: Length | float | Callable[[float], float], samples: int = 64) -> Path:
+    def taper(self, *widths: LengthLike | Callable[[float], float], samples: int = 64) -> Path:
         """A brush stroke along this line: its width changes from start to end, drawn as a filled outline.
 
         Parameters
         ----------
-        *widths : float, Length or callable
+        *widths : float, str, Length or callable
             Widths spread evenly along the line: ``taper(0, 8, 0)`` swells in the middle, ``taper(6, 0)``
             thins to a point, one width gives an even stroke; or one function of the position ``0..1``. None
             given means 1, 6 and 1 CSS pixels.
@@ -403,14 +402,14 @@ class AlongPath:
 
         return self.path_effect.apply(taper, *widths, samples=samples)  # type: ignore[no-any-return]
 
-    def round_corner(self, index: int, radius: Length | float, *, fillet: Fillet = "arc") -> Path:
+    def round_corner(self, index: int, radius: LengthLike, *, fillet: Fillet = "arc") -> Path:
         """A ``<path>`` with the corner at vertex *index* rounded.
 
         Parameters
         ----------
         index : int
             The vertex number, as :meth:`corners` reports it.
-        radius : float or Length
+        radius : float, str or Length
             Fillet radius.
         fillet : {"arc", "quad"}, optional
             A circular arc or a quadratic curve. Defaults to "arc".

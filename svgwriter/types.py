@@ -26,7 +26,9 @@ import numpy as np
 
 from ._internal._typing import AttributeType as _AttributeType
 from ._internal._typing import BlendModeName as _BlendModeName
+from ._internal._typing import Cap as _Cap
 from ._internal._typing import FillRule as _FillRule
+from ._internal._typing import Join as _Join
 from ._internal._typing import LengthAdjust as _LengthAdjust
 from ._internal._typing import P as _P
 from ._internal._typing import SpreadMethod as _SpreadMethod
@@ -136,9 +138,9 @@ ViewBoxLike: TypeAlias = ViewBox | tuple[float, float, float, float] | str
 """A :class:`~svgwriter.ViewBox`, a ``(x, y, width, height)`` tuple, or a ``viewBox`` string."""
 Geometry: TypeAlias = "PathOperand | PathData | str"
 """Anything with an outline, as ``svg.ops`` takes it: a shape, text, path data or ``d`` text."""
-Cap: TypeAlias = Literal["butt", "round", "square"]
+Cap: TypeAlias = _Cap
 """A stroke line cap (``stroked(cap=)``)."""
-Join: TypeAlias = Literal["miter", "round", "bevel"]
+Join: TypeAlias = _Join
 """A stroke line join (``stroked(join=)``)."""
 Fillet: TypeAlias = Literal["arc", "quad"]
 """The curve that rounds a corner (``round_corners(fillet=)``): a circular arc or a quadratic curve."""
@@ -251,14 +253,15 @@ EventLike: TypeAlias = "EventName | Event | str"
 """What starts an animation (``el.animate.on(...)``): a built-in event name, a registered one, or an ``Event``."""
 
 # layout
-LayoutLength: TypeAlias = float | str | Length
-"""A layout size: user units, a CSS length string, or a :class:`~svgwriter.Length`."""
+LayoutLength: TypeAlias = LengthLike
+"""A layout size: the same as :data:`LengthLike` (user units, a CSS length string or a :class:`~svgwriter.Length`),
+named for what layouts take it for."""
 LayoutMeasure: TypeAlias = Literal["visual", "geometry"]
 """What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""
 PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
 """One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""
-TrackLike: TypeAlias = float | str | Length
-"""One grid track: a size, ``"auto"``, a fraction such as ``"1fr"``, or a :class:`~svgwriter.Length`."""
+TrackLike: TypeAlias = LengthLike
+"""One grid track: a :data:`LengthLike` size, which also covers ``"auto"`` and fractions such as ``"1fr"``."""
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]
 """A track count, a track string, or a sequence of :data:`TrackLike`."""
 

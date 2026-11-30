@@ -6,17 +6,19 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator, Mapping
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ..._internal._typing import AnyPath
 from ...model.elements.core import Element
 from ._constants import CHUNKS_PER_YIELD
 from .writer import Writer, write
 
+if TYPE_CHECKING:
+    from ...types import PathLike
+
 __all__ = ["aiter_chunks", "write_async", "write_many_async"]
 
 
-async def write_async(element: Element, path: AnyPath, **kwargs: Any) -> None:
+async def write_async(element: Element, path: PathLike, **kwargs: Any) -> None:
     """Write *element* to *path* in a worker thread.
 
     Parameters
@@ -46,7 +48,7 @@ async def write_async(element: Element, path: AnyPath, **kwargs: Any) -> None:
     await asyncio.to_thread(write, element, path, **kwargs)
 
 
-async def write_many_async(targets: Mapping[AnyPath, Element], **kwargs: Any) -> int:
+async def write_many_async(targets: Mapping[PathLike, Element], **kwargs: Any) -> int:
     """Write several documents concurrently.
 
     Parameters

@@ -4,9 +4,9 @@ Surface filters: grain, duotone and lighting (bevel, relief).
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color, as_color
+from ...model.color.color import as_color
 from ...model.elements import (
     ColorMatrixType,
     CompositeOperator,
@@ -35,6 +35,9 @@ from ._constants import (
     SURFACE_SCALE,
 )
 from ._parts import region
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["bevel", "duotone", "grain", "relief"]
 
@@ -79,7 +82,7 @@ def grain(amount: float = GRAIN_AMOUNT, *, frequency: float = GRAIN_FREQUENCY, s
 
 
 @filter
-def duotone(dark: Color | str | None = None, light: Color | str | None = None, **kwargs: Any) -> Filter:
+def duotone(dark: ColorLike | None = None, light: ColorLike | None = None, **kwargs: Any) -> Filter:
     """Recolor by brightness: shadows take *dark*, highlights *light*, the rest a blend of the two.
 
     Parameters
@@ -128,7 +131,7 @@ def _lit(rim: FeGaussianBlur, light: FeDiffuseLighting | FeSpecularLighting, kwa
 
 @filter
 def bevel(depth: float = SURFACE_SCALE, *, azimuth: float = LIGHT_AZIMUTH, elevation: float = LIGHT_ELEVATION,
-          shine: float = SPECULAR_EXPONENT, color: Color | str = "white", **kwargs: Any) -> Filter:
+          shine: float = SPECULAR_EXPONENT, color: ColorLike = "white", **kwargs: Any) -> Filter:
     """A glossy raised edge: a specular highlight on the rounded rim of the shape.
 
     Parameters
@@ -169,7 +172,7 @@ def bevel(depth: float = SURFACE_SCALE, *, azimuth: float = LIGHT_AZIMUTH, eleva
 
 @filter
 def relief(depth: float = SURFACE_SCALE, *, azimuth: float = LIGHT_AZIMUTH, elevation: float = LIGHT_ELEVATION,
-           color: Color | str = "white", **kwargs: Any) -> Filter:
+           color: ColorLike = "white", **kwargs: Any) -> Filter:
     """Matte shading of a raised shape lit from one side.
 
     Parameters

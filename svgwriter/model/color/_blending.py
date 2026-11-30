@@ -61,6 +61,20 @@ def _lerp(start: Sequence[float], end: Sequence[float], weight: float) -> Triple
     return (a, b, c)
 
 
+def _premultiplied(coords: Sequence[float], alpha: float, hue_at: int | None) -> Triple:
+    """*coords* scaled by *alpha*, except the hue (CSS Color 4 section 12.3)."""
+    a, b, c = (v if i == hue_at or alpha == 1.0 else v * alpha for i, v in enumerate(coords))
+    return (a, b, c)
+
+
+def _unpremultiplied(coords: Sequence[float], alpha: float, hue_at: int | None) -> Triple:
+    """The inverse of :func:`_premultiplied`; unchanged when *alpha* is 0 (nothing to divide by)."""
+    if alpha in (0.0, 1.0):
+        return (coords[0], coords[1], coords[2])
+    a, b, c = (v if i == hue_at else v / alpha for i, v in enumerate(coords))
+    return (a, b, c)
+
+
 class ColorBlending(ColorChannels):
     """Adjustments and operators shared by :class:`~svgwriter.model.color.Color`."""
 
@@ -167,7 +181,8 @@ class ColorBlending(ColorChannels):
         Returns
         -------
         Color
-            The blended color; alpha is blended linearly. When either color carries a
+            The blended color; alpha is blended linearly and the other channels are weighted by it (premultiplied,
+            as CSS does), so a transparent color adds no tint. When either color carries a
             :attr:`source` (a wide-gamut or non-sRGB color), both are mixed from their exact values
             and the result keeps the mixed values in `space`, so nothing is clipped until output.
 
@@ -179,7 +194,9 @@ class ColorBlending(ColorChannels):
 
         Notes
         -----
-        Hues follow CSS Color 4: a grey has no hue to travel from, so it takes the other color's
+        Colors are interpolated premultiplied by alpha, as CSS Color 4 section 12.3 specifies: a half-transparent
+        red mixed with opaque blue leans towards the blue, since the red carries half the weight. Opaque colors
+        are unaffected. Hues follow CSS Color 4: a grey has no hue to travel from, so it takes the other color's
         hue and only lightness and chroma change.
 
         Examples
@@ -206,7 +223,9 @@ class ColorBlending(ColorChannels):
             raise ValueError(f"hue={hue!r} needs a space with a hue (hsl, hwb, lch or oklch), not {space!r}")
         alpha = self.a + (other.a - self.a) * weight
         start, end = self.coords(space), other.coords(space)
-        mixed = _lerp(start, end, weight)
+        hue_at = HUE_CHANNEL.get(target)
+        start, end = _premultiplied(start, self.a, hue_at), _premultiplied(end, other.a, hue_at)
+        mixed = _unpremultiplied(_lerp(start, end, weight), alpha, hue_at)
         if target in HUE_CHANNEL:
             index = HUE_CHANNEL[target]
             first, second = start[index], end[index]
