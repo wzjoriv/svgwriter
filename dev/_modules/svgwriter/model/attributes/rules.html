@@ -335,6 +335,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AT_BLOCK_RE</span><span class="p">,</span>
     <span class="n">CLASS_KEY</span><span class="p">,</span>
@@ -674,7 +675,8 @@
 <span class="sd">    &gt;&gt;&gt; computed(root[0], "fill")</span>
 <span class="sd">    'red'</span>
 <span class="sd">    """</span>
-    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">ROOT_RULES</span><span class="p">,</span> <span class="n">rules</span><span class="p">)</span></div>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">ROOT_RULES</span><span class="p">,</span> <span class="n">rules</span><span class="p">)</span>
+    <span class="n">bump</span><span class="p">()</span></div>
 
 </pre></div>
         </article>

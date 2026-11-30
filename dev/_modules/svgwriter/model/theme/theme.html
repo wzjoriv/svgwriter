@@ -334,6 +334,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span><span class="p">,</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span><span class="p">,</span> <span class="n">StyleSheet</span>
@@ -362,7 +363,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._specs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleEffect</span><span class="p">,</span> <span class="n">RolePaint</span><span class="p">,</span> <span class="n">RolePathEffect</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"active_theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
            <span class="s2">"remember_effect"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"theme_probe"</span><span class="p">]</span>
 
 
@@ -373,6 +374,25 @@
 <span class="n">_NONE</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"none"</span>
 <span class="n">_ACTIVE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="n">_TOKENS</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Token</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme_tokens"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">active_theme</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme a ``with theme:`` block made active here, or None outside any.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Theme or None</span>
+<span class="sd">        The innermost active theme.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.theme import active_theme</span>
+<span class="sd">    &gt;&gt;&gt; with svg.themes.dark as dark:</span>
+<span class="sd">    ...     active_theme() is dark</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -996,6 +1016,7 @@
 <span class="sd">    None records that no theme was chosen (the document fell back to the default), so checks wait.</span>
 <span class="sd">    """</span>
     <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">DOCUMENT_THEME_KEY</span><span class="p">,</span> <span class="n">theme</span><span class="p">)</span>
+    <span class="n">bump</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">check_roles</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

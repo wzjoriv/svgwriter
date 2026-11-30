@@ -333,6 +333,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
@@ -357,23 +358,64 @@
 
 <span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Child"</span><span class="p">)</span>
 
-<span class="n">_DONE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_layout_pass"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="sd">"""The groups arranged in the open pass, by id; holding them keeps their ids from being reused."""</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Pass</span><span class="p">(</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Element</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""The groups arranged in one pass, by id (holding them keeps their ids from being reused).</span>
+
+<span class="sd">    It also watches the generation: the pass is clean while the generation moves only inside</span>
+<span class="sd">    arranging, so once it ends with nothing else changed, its groups are stamped as current.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"clean"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clean</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">depth</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
+
+
+<span class="n">_DONE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">_Pass</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_layout_pass"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="sd">"""The open pass."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_environment</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The context outside the tree that layout reads: the active theme and the static-fonts switch."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">STATIC_FONTS</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">active_theme</span>
+
+    <span class="k">return</span> <span class="n">active_theme</span><span class="p">(),</span> <span class="n">STATIC_FONTS</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_current</span><span class="p">(</span><span class="n">stamp</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether an arrangement stamped *stamp* still holds: nothing changed and the context is the same."""</span>
+    <span class="k">if</span> <span class="n">stamp</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">stamp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">generation</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">old</span> <span class="ow">is</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stamp</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">_environment</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
 
 <span class="nd">@contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_layout_pass</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Element</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""One pass in which each layout group arranges at most once (joins an open pass)."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_layout_pass</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">_Pass</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""One pass in which each layout group arranges at most once (joins an open pass).</span>
+
+<span class="sd">    When the outermost pass ends and nothing but arranging changed the tree during it, every group</span>
+<span class="sd">    it arranged is stamped with the generation, so later reads reuse the arrangement until the</span>
+<span class="sd">    next change.</span>
+<span class="sd">    """</span>
     <span class="n">done</span> <span class="o">=</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">done</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">yield</span> <span class="n">done</span>
         <span class="k">return</span>
-    <span class="n">token</span> <span class="o">=</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">set</span><span class="p">({})</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="n">_Pass</span><span class="p">()</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">done</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">frozen_rules</span><span class="p">(),</span> <span class="n">measuring</span><span class="p">():</span>
-            <span class="k">yield</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>  <span class="c1"># type: ignore[misc]</span>
+            <span class="k">yield</span> <span class="n">done</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="n">_DONE</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">done</span><span class="o">.</span><span class="n">clean</span> <span class="ow">and</span> <span class="n">done</span><span class="o">.</span><span class="n">last</span> <span class="ow">is</span> <span class="n">generation</span><span class="p">():</span>
+        <span class="n">stamp</span> <span class="o">=</span> <span class="p">(</span><span class="n">done</span><span class="o">.</span><span class="n">last</span><span class="p">,</span> <span class="n">_environment</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">done</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="s2">"_stamp"</span><span class="p">,</span> <span class="n">stamp</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="settle">
@@ -512,6 +554,8 @@
     <span class="n">made</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">_size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
     <span class="n">_arranging</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_stamp</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""The generation and context of the last clean arrangement; it holds while both are unchanged."""</span>
     <span class="n">_background_child</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_stretched</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">_referred</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -1002,7 +1046,7 @@
 <span class="sd">        &gt;&gt;&gt; b.matrix.map(0, 0)</span>
 <span class="sd">        Point(x=12.0, y=0.0)</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arranging</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arranging</span> <span class="ow">or</span> <span class="n">_current</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stamp</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span>
         <span class="k">if</span> <span class="n">_DONE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">top</span><span class="p">:</span> <span class="n">Element</span> <span class="o">=</span> <span class="bp">self</span>
@@ -1015,11 +1059,17 @@
         <span class="k">with</span> <span class="n">_layout_pass</span><span class="p">()</span> <span class="k">as</span> <span class="n">done</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">done</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
                 <span class="k">return</span> <span class="bp">self</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_arranging</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">done</span><span class="o">.</span><span class="n">depth</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">done</span><span class="o">.</span><span class="n">last</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">generation</span><span class="p">():</span>
+                <span class="n">done</span><span class="o">.</span><span class="n">clean</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># something besides arranging changed the tree inside the pass</span>
+            <span class="n">done</span><span class="o">.</span><span class="n">depth</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_arranging"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_arrange_now</span><span class="p">()</span>
             <span class="k">finally</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_arranging</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_arranging"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+                <span class="n">done</span><span class="o">.</span><span class="n">depth</span> <span class="o">-=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">done</span><span class="o">.</span><span class="n">depth</span><span class="p">:</span>
+                    <span class="n">done</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
             <span class="n">done</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
