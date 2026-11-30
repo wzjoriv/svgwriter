@@ -22,7 +22,7 @@ What it shows:
   `ColorPicker` and `Text`; the function's keyword defaults are the starting values, so no control repeats one.
 - Theme files listed under `[themes]` in `svgwriter.toml` (`theme.toml`, `theme-dark.toml`, and
   `theme-retro.toml`, which extends `theme.toml`) for the case and keycap colours, a glow
-  filter for the backlight, and a project animation preset (`animations/press.py`) that presses the keys
+  filter for the backlight, and the built-in `press` animation preset, which presses the keys
   of the typed word one after another in the SVG.
 
 The badge name lives in one place, `BRAND` in `main.py`. Every parameter of `keyboard_kit` is a control,

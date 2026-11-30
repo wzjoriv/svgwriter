@@ -1,5 +1,1 @@
-"""This project's animation presets; importing the package registers them for ``element.animate.<name>()``."""
-
-from .press import press
-
-__all__ = ["press"]
+"""This demo adds no animation presets of its own: it uses the built-in ``press``."""
