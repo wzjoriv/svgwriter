@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import svgwriter as svg
 from svgwriter.formats.export._vector._eps import to_eps
 from svgwriter.formats.export._vector._tikz import to_tikz
@@ -54,11 +56,12 @@ def test_pptx_keeps_text_as_editable_boxes() -> None:
     turned = doc.text("turned", x=150, y=90, font_size=18, font_style="italic")
     turned.rotate(-20, about=(150, 90))
     back = formats.reader("pptx").read(export(doc, "pptx"))
-    texts = [element for element in back.root.iter() if element.tag == "text"]
-    assert [text.text_content for text in texts] == ["Hello slide", "turned"]
-    assert float(texts[0].get("y")) == 40
-    assert texts[0].get("font-weight") == "bold"
-    assert texts[1].get("font-style") == "italic"
+    blocks = [element for element in back.root.iter() if isinstance(element, svg.TextBlock)]
+    assert [block.lines for block in blocks] == [["Hello slide"], ["turned"]]
+    first = next(span for span in blocks[0].iter() if span.tag == "tspan")
+    assert blocks[0].matrix.map(0, float(first.get("y"))).y == pytest.approx(40, abs=1)
+    assert first.get("font-weight") == "bold"
+    assert next(span for span in blocks[1].iter() if span.tag == "tspan").get("font-style") == "italic"
     assert "path" not in back.to_string()
 
 

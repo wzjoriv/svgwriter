@@ -45,10 +45,11 @@ def test_shape_text_follows_its_alignment_and_anchor(tmp_path):
         box.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     doc = svg.Document.open(_deck(tmp_path, build))
-    text = next(e for e in doc.root.iter() if e.tag == "text")
-    assert text.get("text-anchor") == "middle"
+    block = next(e for e in doc.root.iter() if isinstance(e, svg.TextBlock))
+    box = next(e for e in block.iter() if e.tag == "text").bbox
     centre_x, centre_y = (1 + 2) * 96, (1 + 1) * 96
-    assert abs(float(text.get("x")) - centre_x) < 2 and abs(float(text.get("y")) - centre_y) < 20
+    middle = block.matrix.map(box.x + box.width / 2, box.y + box.height / 2)
+    assert abs(middle.x - centre_x) < 2 and abs(middle.y - centre_y) < 6
 
 
 def test_theme_colours_follow_their_brightness(tmp_path):
