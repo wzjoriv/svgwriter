@@ -55,7 +55,7 @@ def test_normalize_returns_new_data() -> None:
 def test_local_visible_bbox() -> None:
     line = svg.Document(200, 40).text("Hello world", x=0, y=30)
     layer = line[6:11].isolate()
-    assert layer.local_visible_bbox().x > line.local_bbox.x
+    assert layer.local_visible_bbox.x > line.local_bbox.x
 
 
 def test_content_bbox() -> None:
