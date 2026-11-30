@@ -13,11 +13,11 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
-from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, VISUAL
+from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH
 from ._frame import Frame
 from ._items import clamp, constrain, limits, options, prepare
 from ._lengths import Edges, pair
-from ._measure import extent, move, resizable, resize
+from ._measure import _child_bbox, move, resizable, resize
 from ._stack import Spacer, check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
@@ -279,10 +279,10 @@ class Grid(Frame):
         for child in items:
             if not isinstance(child, Spacer):
                 prepare(child, (width, height))
-                box = extent(child, self.measure == VISUAL)
+                box = _child_bbox(child, self.measure)
                 if box is None:
                     continue
-                box = constrain(child, box, (width, height), scale, self.measure == VISUAL)
+                box = constrain(child, box, (width, height), scale, self.measure)
             else:
                 box = None
             placed.append((child, box, child.__dict__.get(SPAN, (1, 1))))

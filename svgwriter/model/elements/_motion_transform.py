@@ -90,7 +90,7 @@ class TransformPresets:
         """The pivot in the element's own coordinates, and its part waiting for a page."""
         element: Any = self.element
         if not hasattr(element, "_pivot_split"):
-            box = element.local_bbox() if hasattr(element, "local_bbox") else None
+            box = element.local_bbox if hasattr(element, "local_bbox") else None
             return ((box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)), (0.0, 0.0)
         point, late = element._pivot_split(about, True)
         if about is not None and not isinstance(about, str) and not local:

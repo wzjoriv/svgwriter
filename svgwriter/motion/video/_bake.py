@@ -99,7 +99,7 @@ class _Baker:
         if all(matrix.isclose(base, tolerance=self.tolerance) for matrix in matrices):
             return []
         relative = abs(base.determinant) > EPSILON
-        box = target.local_bbox()  # type: ignore[attr-defined]
+        box = target.local_bbox  # type: ignore[attr-defined]
         pivot = (box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)
         series, singular = parts([base.inverse() @ matrix for matrix in matrices] if relative else matrices,
                                  pivot)

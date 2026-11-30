@@ -337,7 +337,7 @@ class A(PathOperand, GraphicsElement, XLinkAttributes, GraphicsContainer, tag="a
         super().__init__(*children, href=href, **kwargs)
         self._assign(target=target)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box around the link's children.
 
         Returns
@@ -348,7 +348,7 @@ class A(PathOperand, GraphicsElement, XLinkAttributes, GraphicsContainer, tag="a
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.A(svg.rect(0, 0, 5, 5), href="#x").local_bbox()
+        >>> svg.A(svg.rect(0, 0, 5, 5), href="#x").local_bbox
         BBox(x=0.0, y=0.0, width=5.0, height=5.0)
         """
         return children_bbox(self)

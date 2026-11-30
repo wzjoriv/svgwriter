@@ -97,7 +97,7 @@ class TextAccess(_Host):
         """
         return layout(self)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Tight box of the glyph outlines in local coordinates.
 
         Returns
@@ -108,7 +108,7 @@ class TextAccess(_Host):
         Examples
         --------
         >>> from svgwriter.model.elements.text import Text
-        >>> Text("Hi", x=0, y=20).local_bbox() is not None
+        >>> Text("Hi", x=0, y=20).local_bbox is not None
         True
         """
         return settled_value(self, "bbox", self._glyph_bbox)
@@ -211,7 +211,7 @@ class TextAccess(_Host):
         >>> doc = svg.Document(200, 40)
         >>> line = doc.text("Hello world", x=0, y=30)
         >>> layer = line[6:11].isolate()
-        >>> layer.local_visible_bbox().x > line.local_bbox().x
+        >>> layer.local_visible_bbox().x > line.local_bbox.x
         True
         """
         from ._isolate import visible_bbox

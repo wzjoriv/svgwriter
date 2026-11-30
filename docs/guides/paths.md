@@ -173,7 +173,7 @@ ring = svg.circle(50, 50, 40) - svg.circle(50, 50, 20)
 print(ring.length)
 print(ring.at_length(10))
 print(ring.contains(50, 50), ring.contains(15, 50))
-print(ring.bbox_exact())
+print(ring.exact_bbox)
 marked = svg.Document(100, 100)               # the ring with the point 10 units along it marked
 marked += [ring.update(fill="steelblue"), svg.circle(*ring.at_length(10), 3, fill="tomato")]
 ```

@@ -228,13 +228,13 @@ class Circle(Shape, tag="circle"):
         """
         return math.pi * user_units(self.r) ** 2
 
-    def local_bbox(self) -> BBox:
+    def _local_bbox(self) -> BBox:
         """Geometric bounding box in user units.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Circle(0, 0, 2).local_bbox()
+        >>> svg.Circle(0, 0, 2).local_bbox
         BBox(x=-2.0, y=-2.0, width=4.0, height=4.0)
         """
         cx, cy, r = user_units(self.cx), user_units(self.cy), user_units(self.r)

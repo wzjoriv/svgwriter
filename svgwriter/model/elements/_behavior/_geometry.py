@@ -44,7 +44,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
     --------
     >>> import svgwriter as svg
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)
-    >>> (a | b).bbox_exact().width, (a & b).bbox_exact().width
+    >>> (a | b).exact_bbox.width, (a & b).exact_bbox.width
     (15.0, 5.0)
     """
 
@@ -138,7 +138,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         --------
         >>> import svgwriter as svg
         >>> art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))
-        >>> art.flatten_clip().bbox_exact().width
+        >>> art.flatten_clip().exact_bbox.width
         5.0
         """
         return self.to_path()
@@ -179,7 +179,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         pattern = getattr(self.attributes.get("fill"), "element", None)
         if not isinstance(pattern, Pattern):
             raise ValueError(f"<{self.tag}> is not filled with a <pattern>")
-        box = self.local_bbox()
+        box = self.local_bbox
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size")
         tiles = Group(pattern.tiles(box, target=box)).clip(Path(self.local_outline()))

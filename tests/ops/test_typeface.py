@@ -85,7 +85,7 @@ def test_weights_between_400_and_500_look_up_to_500_first(tmp_path):
 
 def test_text_renders_with_the_face_for_its_weight_and_style(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwRender")
-    widths = [svg.text("A", x=0, y=100, font_size=100, font_family=typeface, **style).to_path().bbox_exact().width
+    widths = [svg.text("A", x=0, y=100, font_size=100, font_family=typeface, **style).to_path().exact_bbox.width
               for style in ({}, {"font_weight": "bold"}, {"font_style": "italic"}, {"font_weight": 600})]
     assert widths == pytest.approx([40, 60, 50, 60], abs=0.5)
 
