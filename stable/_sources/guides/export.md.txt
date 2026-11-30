@@ -37,9 +37,9 @@ print(svg.formats.writers(), svg.formats.readers())
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc` output intent; `units_per_inch` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
-| DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one layer per colour; import reads lines, polylines, circles, arcs, ellipses |
-| HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per colour |
-| G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance` |
+| DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per colour); import reads lines, polylines, circles, arcs, ellipses and layers |
+| HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per colour), `pens` |
+| G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
@@ -112,7 +112,7 @@ design: a D2 file that opens with a `#` comment also looks like Markdown, and D2
 ## What each format keeps
 
 Checked by exporting a small drawing for each feature to every format that also reads, reading it back
-and comparing (`tests/formats/test_roundtrips.py`). "shapes" means the effect is drawn into plain
+and comparing (`tests/formats/test_kept_features.py`). "shapes" means the effect is drawn into plain
 outlines, which look the same but are no longer the effect itself; "reported" means the export says so
 in its `ExportLossWarning`.
 
@@ -156,6 +156,43 @@ group opacity is multiplied into each shape's own transparency. A radial gradien
 PowerPoint path gradient centred on the gradient's centre, which matches circles and differs on
 ellipses. Excalidraw writes every outline as a `line` element, with Excalidraw's own dash pattern;
 its elements have no holes, so the inside of a ring or of a letter such as "o" comes out filled.
+
+## CAD, plotters and machines
+
+DXF, HPGL and G-code write every outline as a polyline in millimetres (96 user units per inch, `unit_mm`
+to change it), with curves cut into segments no more than `tolerance` mm off. Group the drawing into
+`svg.Layer`s and each format keeps them:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document("200mm", "100mm")
+cut = doc.add(svg.Layer(name="Cut"))
+cut.rect(10, 10, 300, 200, fill="none", stroke="red")
+engrave = doc.add(svg.Layer(name="Engrave"))
+engrave.text("Hello", x=40, y=120, font_size=48)
+doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), name="Guides", visible=False))
+
+doc.save("panel.dxf")
+doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})
+doc.save("panel.hpgl", pens={"Engrave": 2})
+```
+
+**DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colours.
+Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
+layer go on layer `0`. A layer inside a layer is named `Outer$Inner`, since DXF does not allow `/` in a
+layer name. Reading a DXF file gives each layer back as an `svg.Layer` (nested again for `Outer$Inner`)
+with its visibility and lock; layer `0` and layers named by a hex colour stay plain paths. A document
+without layers writes one DXF layer per colour, named by its hex code, as before.
+
+**HPGL and G-code.** Each layer is one pass, in the order the layers are first drawn, and hidden layers
+are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
+layer, pen 2 for the second and so on; `pens={"name": number}` picks the pen of a layer. G-code opens each
+pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, with `mode="laser"`,
+`powers={"name": power}` per layer; other layers use `feed` and `power`. These options name layers as
+`"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading the G-code back
+puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per colour and G-code one pass
+over everything.
 
 ## Text stays text
 

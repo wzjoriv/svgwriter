@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API reference" href="reference/index.html"><link rel="prev" title="Conformance" href="explanation/conformance.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Developer tools" href="development/tools.html"><link rel="prev" title="Development" href="development/index.html">
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Contributing - svgwriter 2.24.0</title>
+        <title>Contributing - svgwriter 2.25.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">svgwriter 2.24.0</div></a>
+      <a href="index.html"><div class="brand">svgwriter 2.25.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.24.0</span>
+  <span class="sidebar-versions-label">2.25.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -247,14 +247,23 @@
 <li class="toctree-l1"><a class="reference internal" href="guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul class="current">
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="explanation/design.html">Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="explanation/conformance.html">Conformance</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="development/index.html">Development</a><input aria-label="Toggle navigation of Development" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development/tools.html">Developer tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development/api-policy.html">API policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development/architecture.html">Architecture</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/geometry.html">Geometry</a></li>
@@ -344,7 +353,12 @@
 inside their own package. Public names are re-exported with an explicit <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p></li>
 <li><p>NumPy-style docstrings with type hints, and runnable examples for public functions.</p></li>
 <li><p>Named constants live in <code class="docutils literal notranslate"><span class="pre">_constants.py</span></code> modules.</p></li>
-<li><p>Each change has tests next to the code it touches (<code class="docutils literal notranslate"><span class="pre">tests/</span></code> mirrors the package).</p></li>
+<li><p>Each change has tests next to the code it touches. <code class="docutils literal notranslate"><span class="pre">tests/</span></code> mirrors the package tree: the tests of
+<code class="docutils literal notranslate"><span class="pre">svgwriter/&lt;sub&gt;/&lt;subsub&gt;/_mod.py</span></code> live in <code class="docutils literal notranslate"><span class="pre">tests/&lt;sub&gt;/&lt;subsub&gt;/test_mod.py</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">tests/model/elements/text/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/formats/export/_office/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/_internal/_color/</span></code>), and a file
+that checks several modules sits in the folder where most of it belongs. Folders that test no single
+package are <code class="docutils literal notranslate"><span class="pre">tests/integration/</span></code> (features working together), <code class="docutils literal notranslate"><span class="pre">tests/demos/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/docs/</span></code>, and the
+<code class="docutils literal notranslate"><span class="pre">tests/test_*.py</span></code> files for the top-level modules. Shared helpers go in the nearest <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>.</p></li>
 <li><p>Element classes get a generated <code class="docutils literal notranslate"><span class="pre">__init__</span></code> that lists every attribute they take, between
 <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">region</span> <span class="pre">generated</span></code> and <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">endregion</span></code> markers. Change an attribute group’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">PresentationKeywords</span></code>), then run <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">signatures</span> <span class="pre">write</span></code>; a class’s own construction code goes
@@ -359,23 +373,23 @@ after the <code class="docutils literal notranslate"><span class="pre">#</span> 
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="reference/index.html">
+          <a class="next-page" href="development/tools.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">API reference</div>
+                <div class="title">Developer tools</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="explanation/conformance.html">
+          <a class="prev-page" href="development/index.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Conformance</div>
+                <div class="title">Development</div>
                 
               </div>
             </a>
@@ -422,7 +436,7 @@ after the <code class="docutils literal notranslate"><span class="pre">#</span> 
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=85f42f18"></script>
+</div><script src="_static/documentation_options.js?v=e13bff5c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

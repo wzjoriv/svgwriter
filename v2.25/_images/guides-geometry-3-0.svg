@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="60" viewBox="0 0 340 60" version="1.1">
+  <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(31 31)"/>
+  <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(85 30)"/>
+  <circle cx="0" cy="0" r="8" fill="steelblue" transform="matrix(2 0 0 2 140 30)"/>
+  <rect x="0" y="0" width="24" height="6" fill="tomato" transform="translate(183 27) rotate(45 12 3)"/>
+  <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(250 30)"/>
+  <path d="M-8 0 A8 8 0 0 1 8 0 A8 8 0 0 1 -8 0 Z M12 0 A8 8 0 0 1 28 0 A8 8 0 0 1 12 0 Z" fill="steelblue" transform="translate(295 30)"/>
+</svg>

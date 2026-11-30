@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.24.0</title>
+        <title>Export and import - svgwriter 2.25.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.24.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.24.0</span>
+  <span class="sidebar-versions-label">2.25.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -250,11 +250,20 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/design.html">Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/conformance.html">Conformance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -461,19 +470,19 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>CAD polylines in mm, one layer per colour; import reads lines, polylines, circles, arcs, ellipses</p></td>
+<td><p>CAD polylines in mm, one DXF layer per <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (else per colour); import reads lines, polylines, circles, arcs, ellipses and layers</p></td>
 </tr>
 <tr class="row-even"><td><p>HPGL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.hpgl</span></code> <code class="docutils literal notranslate"><span class="pre">.plt</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>pen plotters and cutters, one pen per colour</p></td>
+<td><p>pen plotters and cutters, one pen per layer (else per colour), <code class="docutils literal notranslate"><span class="pre">pens</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>G-code</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.gcode</span></code> <code class="docutils literal notranslate"><span class="pre">.nc</span></code> <code class="docutils literal notranslate"><span class="pre">.ngc</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mode=&quot;mill&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;laser&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">feed</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_z</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode=&quot;mill&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;laser&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">feed</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_z</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>; one pass per layer, <code class="docutils literal notranslate"><span class="pre">feeds</span></code>, <code class="docutils literal notranslate"><span class="pre">powers</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Excalidraw</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.excalidraw</span></code></p></td>
@@ -626,7 +635,7 @@ design: a D2 file that opens with a <code class="docutils literal notranslate"><
 <section id="what-each-format-keeps">
 <h2>What each format keeps<a class="headerlink" href="#what-each-format-keeps" title="Link to this heading">¶</a></h2>
 <p>Checked by exporting a small drawing for each feature to every format that also reads, reading it back
-and comparing (<code class="docutils literal notranslate"><span class="pre">tests/formats/test_roundtrips.py</span></code>). “shapes” means the effect is drawn into plain
+and comparing (<code class="docutils literal notranslate"><span class="pre">tests/formats/test_kept_features.py</span></code>). “shapes” means the effect is drawn into plain
 outlines, which look the same but are no longer the effect itself; “reported” means the export says so
 in its <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -893,6 +902,43 @@ PowerPoint path gradient centred on the gradient’s centre, which matches circl
 ellipses. Excalidraw writes every outline as a <code class="docutils literal notranslate"><span class="pre">line</span></code> element, with Excalidraw’s own dash pattern;
 its elements have no holes, so the inside of a ring or of a letter such as “o” comes out filled.</p>
 </section>
+<section id="cad-plotters-and-machines">
+<h2>CAD, plotters and machines<a class="headerlink" href="#cad-plotters-and-machines" title="Link to this heading">¶</a></h2>
+<p>DXF, HPGL and G-code write every outline as a polyline in millimetres (96 user units per inch, <code class="docutils literal notranslate"><span class="pre">unit_mm</span></code>
+to change it), with curves cut into segments no more than <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> mm off. Group the drawing into
+<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s and each format keeps them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="s2">"200mm"</span><span class="p">,</span> <span class="s2">"100mm"</span><span class="p">)</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Cut"</span><span class="p">))</span>
+<span class="n">cut</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="n">engrave</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Engrave"</span><span class="p">))</span>
+<span class="n">engrave</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">48</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">755</span><span class="p">,</span> <span class="mi">377</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Guides"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.dxf"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.gcode"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"laser"</span><span class="p">,</span> <span class="n">powers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Engrave"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"Cut"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.hpgl"</span><span class="p">,</span> <span class="n">pens</span><span class="o">=</span><span class="p">{</span><span class="s2">"Engrave"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
+</figure>
+<p><strong>DXF.</strong> Each layer becomes a DXF layer of the same name with its shapes on it, in their own colours.
+Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
+layer go on layer <code class="docutils literal notranslate"><span class="pre">0</span></code>. A layer inside a layer is named <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>, since DXF does not allow <code class="docutils literal notranslate"><span class="pre">/</span></code> in a
+layer name. Reading a DXF file gives each layer back as an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (nested again for <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>)
+with its visibility and lock; layer <code class="docutils literal notranslate"><span class="pre">0</span></code> and layers named by a hex colour stay plain paths. A document
+without layers writes one DXF layer per colour, named by its hex code, as before.</p>
+<p><strong>HPGL and G-code.</strong> Each layer is one pass, in the order the layers are first drawn, and hidden layers
+are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
+layer, pen 2 for the second and so on; <code class="docutils literal notranslate"><span class="pre">pens={&quot;name&quot;:</span> <span class="pre">number}</span></code> picks the pen of a layer. G-code opens each
+pass with a <code class="docutils literal notranslate"><span class="pre">(layer</span> <span class="pre">name)</span></code> comment and takes <code class="docutils literal notranslate"><span class="pre">feeds={&quot;name&quot;:</span> <span class="pre">mm_per_min}</span></code> and, with <code class="docutils literal notranslate"><span class="pre">mode=&quot;laser&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">powers={&quot;name&quot;:</span> <span class="pre">power}</span></code> per layer; other layers use <code class="docutils literal notranslate"><span class="pre">feed</span></code> and <code class="docutils literal notranslate"><span class="pre">power</span></code>. These options name layers as
+<code class="docutils literal notranslate"><span class="pre">&quot;Outer/Inner&quot;</span></code> for a layer in a layer and <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> for shapes outside every layer. Reading the G-code back
+puts each pass in an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> again. Without layers HPGL takes one pen per colour and G-code one pass
+over everything.</p>
+</section>
 <section id="text-stays-text">
 <h2>Text stays text<a class="headerlink" href="#text-stays-text" title="Link to this heading">¶</a></h2>
 <p>Every format that can hold text keeps it as text, so it can be selected, searched and edited. Where
@@ -945,7 +991,7 @@ reader of the file may lack the fonts:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
 </figure>
 <p>PDF, EPS and TikZ read back as filled and stroked <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements with solid colours or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
@@ -980,8 +1026,8 @@ not change the picture.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-3-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -1007,10 +1053,10 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-4-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-4-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-4-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
@@ -1061,9 +1107,9 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
-<a class="reference internal image-reference" href="../_images/guides-export-5-2.svg"><img alt="What the code above draws" src="../_images/guides-export-5-2.svg" style="width: 160px;" />
+<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-6-2.svg"><img alt="What the code above draws" src="../_images/guides-export-6-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1103,9 +1149,9 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-6-0.svg"><img alt="What the code above draws" src="../_images/guides-export-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-7-0.svg"><img alt="What the code above draws" src="../_images/guides-export-7-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-export-6-1.svg"><img alt="What the code above draws" src="../_images/guides-export-6-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-7-1.svg"><img alt="What the code above draws" src="../_images/guides-export-7-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1189,6 +1235,7 @@ interaction is attached by the page, by element id:</p>
 <li><a class="reference internal" href="#">Export and import</a><ul>
 <li><a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files: how the format is chosen</a></li>
 <li><a class="reference internal" href="#what-each-format-keeps">What each format keeps</a></li>
+<li><a class="reference internal" href="#cad-plotters-and-machines">CAD, plotters and machines</a></li>
 <li><a class="reference internal" href="#text-stays-text">Text stays text</a></li>
 <li><a class="reference internal" href="#page-sizes">Page sizes</a></li>
 <li><a class="reference internal" href="#pages-and-slides">Pages and slides</a></li>
@@ -1205,7 +1252,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=85f42f18"></script>
+</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

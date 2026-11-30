@@ -49,7 +49,8 @@ Optional extras:
   Controls, sweeps and the controls of `svgwriter preview` work without it.
 
 Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
-`SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`):
+`SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
+(Program Files, `/Applications`, flatpak or snap) and Graphviz in Program Files when they are not on `PATH`:
 
 - **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it, `render_animation` raises
   `FFmpegNotFoundError` before doing any work.

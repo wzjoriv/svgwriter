@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter._internal._platform._capabilities - svgwriter 2.24.0</title>
+        <title>svgwriter._internal._platform._capabilities - svgwriter 2.25.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.24.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.25.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.24.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.24.0</span>
+  <span class="sidebar-versions-label">2.25.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -249,11 +249,20 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../explanation/design.html">Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../explanation/conformance.html">Conformance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development/tools.html">Developer tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development/api-policy.html">API policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development/architecture.html">Architecture</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/geometry.html">Geometry</a></li>
@@ -323,10 +332,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENV_PREFIX</span><span class="p">,</span> <span class="n">PYTHON_CAPABILITIES</span><span class="p">,</span> <span class="n">TOOL_CAPABILITIES</span><span class="p">,</span> <span class="n">VERSION_END</span><span class="p">,</span> <span class="n">VERSION_TIMEOUT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ENV_PREFIX</span><span class="p">,</span>
+    <span class="n">INSTALL_DIRS</span><span class="p">,</span>
+    <span class="n">PYTHON_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">TOOL_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">VERSION_END</span><span class="p">,</span>
+    <span class="n">VERSION_TIMEOUT</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._hints</span><span class="w"> </span><span class="kn">import</span> <span class="n">install_hint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._system</span><span class="w"> </span><span class="kn">import</span> <span class="n">system</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Capabilities"</span><span class="p">,</span> <span class="s2">"Capability"</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">,</span> <span class="s2">"capabilities"</span><span class="p">,</span> <span class="s2">"capability_of"</span><span class="p">,</span> <span class="s2">"find_executable"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">]</span>
 
@@ -475,7 +493,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">find_executable</span><span class="p">(</span><span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The path of a program, from ``SVGWRITER_&lt;NAME&gt;`` or ``PATH``; looked up afresh each call.</span>
+<span class="w">    </span><span class="sd">"""The path of a program, from ``SVGWRITER_&lt;NAME&gt;``, ``PATH`` or a standard install folder; looked up afresh.</span>
+
+<span class="sd">    Programs whose installers skip ``PATH`` (Inkscape in Program Files, ``/Applications`` or flatpak,</span>
+<span class="sd">    Graphviz on Windows) are also looked for where those installers put them.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -494,7 +515,15 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">override</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ENV_PREFIX</span><span class="si">}{</span><span class="n">executable</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">override</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">override</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_installed</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_installed</span><span class="p">(</span><span class="n">executable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">INSTALL_DIRS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">executable</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">system</span><span class="p">()</span><span class="o">.</span><span class="n">os</span><span class="p">,</span> <span class="p">()):</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expandvars</span><span class="p">(</span><span class="n">entry</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">available</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -659,7 +688,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=85f42f18"></script>
+</div><script src="../../../../_static/documentation_options.js?v=e13bff5c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

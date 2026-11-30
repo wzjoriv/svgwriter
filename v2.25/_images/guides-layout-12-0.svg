@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78.88" height="30.88" viewBox="-5.44 -5.44 78.88 30.88" version="1.1">
+  <g>
+    <rect x="0" y="0" width="20" height="20" fill="gold"/>
+    <rect x="0" y="0" width="20" height="20" fill="teal" transform="translate(24)"/>
+    <rect x="0" y="0" width="20" height="20" fill="tomato" transform="translate(48)"/>
+  </g>
+</svg>
