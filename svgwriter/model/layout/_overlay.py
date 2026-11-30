@@ -7,11 +7,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..elements.core import Element
-from ._constants import OVERLAY_ALIGN, POINTS, VISUAL
+from ._constants import OVERLAY_ALIGN, POINTS
 from ._frame import Frame
 from ._items import constrain, options, prepare
 from ._lengths import Edges, is_percent
-from ._measure import extent, move
+from ._measure import _child_bbox, move
 from ._stack import Spacer, check_choice
 
 if TYPE_CHECKING:
@@ -88,15 +88,15 @@ class Overlay(Frame):
 
     def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                         scale: float) -> tuple[float, float]:
-        visual = self.measure == VISUAL
+        measure = self.measure
         placed = []
         for child in items:
             if isinstance(child, Spacer):
                 continue
             prepare(child, (width, height))
-            box = extent(child, visual)
+            box = _child_bbox(child, measure)
             if box is not None:
-                placed.append((child, constrain(child, box, (width, height), scale, visual, (width, height))))
+                placed.append((child, constrain(child, box, (width, height), scale, measure, (width, height))))
         relative = [_relative(child) for child, _ in placed]
         sized = [box for (_, box), shares in zip(placed, relative, strict=True) if shares != (True, True)] or             [box for _, box in placed]
         across = width if width is not None else max((box.width for box in sized), default=0.0)
@@ -105,9 +105,9 @@ class Overlay(Frame):
         for index, ((child, _), shares) in enumerate(zip(placed, relative, strict=True)):
             if (width is None and shares[0]) or (height is None and shares[1]):
                 prepare(child, reference)
-                measured = extent(child, visual)
+                measured = _child_bbox(child, measure)
                 if measured is not None:
-                    placed[index] = (child, constrain(child, measured, reference, scale, visual, reference))
+                    placed[index] = (child, constrain(child, measured, reference, scale, measure, reference))
         for child, box in placed:
             own = options(child).align
             fx, fy = POINTS[self._align if own is None else check_choice(own, tuple(POINTS), "align")]

@@ -35,7 +35,7 @@ def settled_text() -> Generator[None, None, None]:
     >>> from svgwriter._internal._typography._settled import settled_text
     >>> label = svg.text("7", font_size=20)
     >>> with settled_text():
-    ...     label.local_bbox() is label.local_bbox()
+    ...     label.local_bbox is label.local_bbox
     True
     """
     if _SETTLED.get() is not None:

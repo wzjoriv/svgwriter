@@ -68,7 +68,7 @@ def wireframe(target: Document | Element, *, stroke: str = WIREFRAME_COLOR, stro
     width = stroke_width
     if width is None:
         view = root.get("viewBox") if root.tag == "svg" else None
-        box = view if hasattr(view, "width") else (root.local_bbox() if hasattr(root, "local_bbox") else None)
+        box = view if hasattr(view, "width") else (root.local_bbox if hasattr(root, "local_bbox") else None)
         sides = [float(box.width), float(box.height)] if box is not None else []
         width = max(sides) / WIREFRAME_WIDTH_SHARE if sides and max(sides) > 0 else WIREFRAME_WIDTH
     for element in list(root.iter()):

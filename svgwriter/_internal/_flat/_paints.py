@@ -104,7 +104,7 @@ def _shading(element: Element, to_page: Matrix, rules: list) -> Shading | None:
         return None
     matrix = to_page
     if str(server.get("gradientUnits", "objectBoundingBox")) != "userSpaceOnUse":
-        box = element.local_bbox()  # type: ignore[attr-defined]
+        box = element.local_bbox  # type: ignore[attr-defined]
         if box is None or not box.width or not box.height:
             return None
         matrix = matrix @ Matrix(box.width, 0, 0, box.height, box.x, box.y)

@@ -325,13 +325,13 @@ class Polyline(Shape, tag="polyline"):
         angles = np.radians(np.arange(sides) * step)
         return cls(np.column_stack((cx + radius * np.sin(angles), cy - radius * np.cos(angles))), **kwargs)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Geometric bounding box of the vertices; None when there are no points.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Polyline([(0, 0), (4, 3)]).local_bbox()
+        >>> svg.Polyline([(0, 0), (4, 3)]).local_bbox
         BBox(x=0.0, y=0.0, width=4.0, height=3.0)
         """
         pts = self.points

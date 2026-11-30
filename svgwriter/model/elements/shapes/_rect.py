@@ -191,13 +191,13 @@ class Rect(RectConstructors, Shape, tag="rect"):
         require_sizes("rect", width=width, height=height)
         self._assign(x=x, y=y, width=width, height=height, rx=rx, ry=ry)
 
-    def local_bbox(self) -> BBox:
+    def _local_bbox(self) -> BBox:
         """Geometric bounding box in user units.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Rect(1, 2, 3, 4).local_bbox()
+        >>> svg.Rect(1, 2, 3, 4).local_bbox
         BBox(x=1.0, y=2.0, width=3.0, height=4.0)
         """
         return BBox(user_units(self.x), user_units(self.y), user_units(self.width), user_units(self.height))
@@ -223,11 +223,11 @@ class Rect(RectConstructors, Shape, tag="rect"):
         ry = None if self.ry is None else user_units(self.ry)
         rx = ry if rx is None else rx
         ry = rx if ry is None else ry
-        box = self.local_bbox()
+        box = self._local_bbox()
         return min(rx or 0.0, box.width / 2), min(ry or 0.0, box.height / 2)
 
     def local_outline(self) -> PathData:
-        x, y, w, h = self.local_bbox()
+        x, y, w, h = self._local_bbox()
         rx, ry = self.corner_radii()
         builder = PathBuilder().move_to(x + rx, y).horizontal_to(x + w - rx)
         if rx and ry:

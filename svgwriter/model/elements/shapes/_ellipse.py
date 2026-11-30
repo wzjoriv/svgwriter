@@ -206,13 +206,13 @@ class Ellipse(Shape, tag="ellipse"):
         center = box.center
         return cls(center.x, center.y, box.width / 2.0, box.height / 2.0, **kwargs)
 
-    def local_bbox(self) -> BBox:
+    def _local_bbox(self) -> BBox:
         """Geometric bounding box in user units.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Ellipse(5, 5, 3, 2).local_bbox()
+        >>> svg.Ellipse(5, 5, 3, 2).local_bbox
         BBox(x=2.0, y=3.0, width=6.0, height=4.0)
         """
         cx, cy, rx, ry = (user_units(v) for v in (self.cx, self.cy, self.rx, self.ry))

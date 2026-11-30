@@ -74,7 +74,7 @@ class Pattern(
     --------
     >>> import svgwriter as svg
     >>> p = Pattern(svg.Circle(2, 2, 2), width=4, height=4, pattern_units="userSpaceOnUse")
-    >>> p.local_bbox().width
+    >>> p.local_bbox.width
     4.0
     """
 
@@ -223,7 +223,7 @@ class Pattern(
 
     transform_attribute: ClassVar[str] = "patternTransform"
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box of one tile from its ``x``, ``y``, ``width`` and ``height``.
 
         Returns
@@ -233,7 +233,7 @@ class Pattern(
 
         Examples
         --------
-        >>> Pattern(width=10, height=10, pattern_units="userSpaceOnUse").local_bbox().height
+        >>> Pattern(width=10, height=10, pattern_units="userSpaceOnUse").local_bbox.height
         10.0
         """
         return positioned_bbox(self)

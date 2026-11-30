@@ -130,7 +130,7 @@ class Writer:
         if not isinstance(value, Matrix) or not hasattr(element, "anchor"):
             return self._value("transform", value)
         return value.svg_value(self.options.precision, anchor=element.anchor,
-                               box=element.local_bbox())  # type: ignore[attr-defined]
+                               box=element.local_bbox)  # type: ignore[attr-defined]
 
     def _open_tag(self, element: Element, extra: dict[str, str], names: dict[str, str], tag: str) -> str:
         attributes = dict(extra)

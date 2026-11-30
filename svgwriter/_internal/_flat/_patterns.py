@@ -39,7 +39,7 @@ def _expand_patterns(root: Element) -> None:
         pattern = getattr(leaf.attributes.get("fill"), "element", None)
         if not isinstance(pattern, Pattern) or not isinstance(leaf, PathOperand):
             continue
-        box = leaf.local_bbox()
+        box = leaf.local_bbox
         if box is None:
             continue
         try:

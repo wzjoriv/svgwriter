@@ -102,9 +102,8 @@ def user_space_patterns(root: Element) -> None:
             pattern = resolve(element, element.attributes.get(name))
             if pattern is None or pattern.tag != "pattern" or id(pattern) in rewritten:
                 continue
-            measure = getattr(element, "local_bbox", None)
             try:
-                box = measure() if measure is not None else None
+                box = getattr(element, "local_bbox", None)
             except (TypeError, ValueError):
                 box = None
             tile = _tile(pattern, box, viewport_extent(pattern))

@@ -46,7 +46,7 @@ class Measurement(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 4, 4).simplify().bbox_exact().width
+        >>> svg.rect(0, 0, 4, 4).simplify().exact_bbox.width
         4.0
         """
         from ....ops.boolean import simplify
@@ -86,7 +86,7 @@ class Measurement(_Host):
         --------
         >>> import svgwriter as svg
         >>> outline = svg.line(0, 0, 10, 0, stroke="red").stroked(2)
-        >>> outline.bbox_exact().height, outline.get("fill")
+        >>> outline.exact_bbox.height, outline.get("fill")
         (2.0, 'red')
         """
         from ...._internal._constants import DEFAULT_MITER_LIMIT
@@ -107,11 +107,13 @@ class Measurement(_Host):
             path.discard(name)
         return path
 
-    def bbox_exact(self) -> BBox:
+    @property
+    def exact_bbox(self) -> BBox:
         """Tight bounding box of the transformed outline, computed from the curves (skia).
 
         :attr:`bbox` encloses the local box; this one hugs the curves, so it is
-        smaller for rotated or curved outlines.
+        smaller for rotated or curved outlines. Kept until anything changes, so repeated reads
+        cost nothing.
 
         Returns
         -------
@@ -121,12 +123,13 @@ class Measurement(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.circle(5, 5, 5).bbox_exact()
+        >>> svg.circle(5, 5, 5).exact_bbox
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
         """
-        from ....ops.measure import bbox_exact
+        from ...._internal._boxes import cached_box
+        from ....ops.measure import exact_bbox
 
-        return bbox_exact(cast("PathOperand", self))
+        return cached_box(cast("_Host", self), "exact", lambda: exact_bbox(cast("PathOperand", self)))
 
     @overload
     def contains(self, x: float, y: float) -> bool: ...

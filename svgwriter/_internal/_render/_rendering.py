@@ -300,7 +300,7 @@ def page_box(document: Document, element: Element) -> tuple[BBox | None, float]:
     with document._prepared():
         width, height = page_size(document)
         matrix = view_matrix(document, width, height) @ ancestry(element, document.root)[0]
-    box = element.local_bbox()  # type: ignore[attr-defined]
+    box = element.local_bbox  # type: ignore[attr-defined]
     scale = math.sqrt(abs(matrix.determinant))
     if box is None:
         return None, scale

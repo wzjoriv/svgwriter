@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._boxes import cached_box
 from ...._internal._page import split_length
 from ...._internal._tree import settle_parent
 from ...pathdata.data import BBox
@@ -50,6 +51,7 @@ class Placement(_Host):
     if TYPE_CHECKING:
         @property
         def matrix(self) -> Matrix: ...
+        @property
         def local_bbox(self) -> BBox | None: ...
 
     @property
@@ -84,7 +86,7 @@ class Placement(_Host):
             return self._local_point(self._anchor)
         if self._anchor is not None:
             return Point(*self._anchor)
-        box = self.local_bbox()
+        box = self.local_bbox
         return box.center if box is not None else Point(0.0, 0.0)
 
     @anchor.setter
@@ -115,7 +117,7 @@ class Placement(_Host):
             return Point(0.0, 0.0)
         if name == BASELINE:
             return self._baseline_point()  # type: ignore[return-value]
-        box = self.local_bbox()
+        box = self.local_bbox
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
         return box.point(name)
@@ -309,8 +311,12 @@ class Placement(_Host):
         >>> svg.rect(0, 0, 2, 2).translate(5, 5).bbox
         BBox(x=5.0, y=5.0, width=2.0, height=2.0)
         """
+        return cached_box(self, "bbox", self._bbox)  # type: ignore[arg-type]
+
+    def _bbox(self) -> BBox | None:
+        """Compute :attr:`bbox`; elements measured differently override this."""
         settle_parent(self)  # type: ignore[arg-type]
-        box = self.local_bbox()
+        box = self.local_bbox
         if box is None:
             return None
         m = self.matrix

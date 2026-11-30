@@ -390,7 +390,7 @@ class Motion(TransformPresets):
         dur, ease = motion_defaults(self.element, dur, ease)
         from .shapes import Rect
 
-        box = self.element.local_bbox()  # type: ignore[attr-defined]
+        box = self.element.local_bbox  # type: ignore[attr-defined]
         if box is None:
             raise TypeError(f"<{self.element.tag}> has no size to wipe")
         horizontal = side in ("left", "right")
