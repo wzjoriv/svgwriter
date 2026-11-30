@@ -24,7 +24,7 @@ __all__ = ["button", "highlight", "hover"]
 @INTERACTIONS
 def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike | None = None,
           stroke_width: LengthLike | None = None, opacity: float | None = None, fill_opacity: float | None = None,
-          stroke_opacity: float | None = None, filter: str | None = None, **properties: Any) -> None:
+          stroke_opacity: float | None = None, filter: str | Element | None = None, **properties: Any) -> None:
     """Style the element while the pointer is over it: ``el.interact.hover(fill="tomato", stroke_width=2)``.
 
     Written as a CSS ``:hover`` rule (``!important``, so theme roles and inline styles do not hide it); still
@@ -36,13 +36,15 @@ def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike 
     element : Element
         The element.
     fill, stroke : ColorLike, optional
-        Paint under the pointer (a color, or a ``url(#id)`` reference to paint already in the document).
+        Paint under the pointer: a color, a ``url(#id)`` reference to paint already in the document, or a gradient or
+        pattern element, which joins ``<defs>``.
     stroke_width : LengthLike, optional
         Stroke width under the pointer.
     opacity, fill_opacity, stroke_opacity : float, optional
         Opacities under the pointer, from 0 to 1.
-    filter : str, optional
-        A CSS filter value, such as ``"url(#glow)"`` or ``"none"``.
+    filter : str or Element, optional
+        A CSS filter value, such as ``"url(#glow)"`` or ``"none"``, or a filter element (``svg.filters.glow()``),
+        which joins ``<defs>`` like any other reference.
     **properties
         Any other presentation property by Python name (``stroke_dasharray``, ``visibility``, ``color``, ...).
 
