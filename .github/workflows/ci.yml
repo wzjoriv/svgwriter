@@ -157,7 +157,7 @@ jobs:
           cache-dependency-glob: pyproject.toml
       - name: System libraries for skia
         if: runner.os == 'Linux'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji ffmpeg
       - name: Install
         run: uv pip install -e ".[test]" pytest-xdist
       - name: Full tests
@@ -204,8 +204,10 @@ jobs:
           enable-cache: true
           cache-dependency-glob: pyproject.toml
       - name: System libraries for skia
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji ffmpeg
       - name: Install
-        run: uv pip install -e ".[test]" pytest-cov pytest-xdist
+        run: uv pip install -e ".[test]" pytest-cov pytest-xdist playwright
+      - name: Browser for the preview end-to-end test
+        run: playwright install chromium --with-deps
       - name: Tests with coverage
         run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 --cov=svgwriter --cov-report=term-missing
