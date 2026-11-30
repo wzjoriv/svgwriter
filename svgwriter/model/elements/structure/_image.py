@@ -51,6 +51,11 @@ class Image(
         Display size; defaults to the pixel size for embedded images.
     alpha : array or float, optional
         Separate alpha, broadcastable to ``(H, W)``. Defaults to None.
+    format : {"png", "jpeg"}, optional
+        How embedded pixels are written. ``"jpeg"`` is far smaller for photos but lossy, and an
+        image with transparency stays PNG. Defaults to ``"png"``.
+    quality : int, optional
+        JPEG quality, 1 to 100, used when `format` is ``"jpeg"``. Defaults to 90.
     preserve_aspect_ratio : PreserveAspectRatio or str, optional
         How the pixels fit the box. Defaults to None.
     **kwargs
@@ -68,7 +73,10 @@ class Image(
     ``float32`` array that broadcasts against the pixels, kept in the shape
     given (a row, column or full grid), so ``color * alpha`` always
     broadcasts. Edit them in
-    place or assign new arrays. Pixels are written as a PNG ``data:`` URI.
+    place or assign new arrays. Pixels are written as a PNG ``data:`` URI,
+    or as a JPEG with ``format="jpeg"``. An image from :meth:`Image.open` on a
+    JPEG file keeps the file's bytes while its pixels are unedited, so a photo
+    stays its original size; any edit switches it back to PNG.
 
     Examples
     --------
@@ -92,6 +100,8 @@ class Image(
         height: LengthLike | None = None,
         *,
         alpha: AlphaLike | None = None,
+        format: Literal["png", "jpeg"] = "png",
+        quality: int = 90,
         preserve_aspect_ratio: PreserveAspectRatio | str | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
@@ -180,7 +190,7 @@ class Image(
 
         Parameters
         ----------
-        source, x, y, width, height, alpha, preserve_aspect_ratio
+        source, x, y, width, height, alpha, format, quality, preserve_aspect_ratio
             See the class docstring.
         transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.Transformable`, :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.XLinkAttributes`, :class:`~svgwriter.ConditionalAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
@@ -209,18 +219,25 @@ class Image(
             super().__init__(href=href, x=x, y=y, width=width, height=height, **kwargs)
         else:
             super().__init__(x=x, y=y, width=width, height=height, **kwargs)
-            self.attributes[HREF] = Pixels.from_array(source, alpha)
+            self.attributes[HREF] = Pixels.from_array(source, alpha).embed_as(format, quality=quality)
             self._default_size()
         self._assign(preserve_aspect_ratio=preserve_aspect_ratio)
 
     @classmethod
-    def open(cls, path: PathLike, **kwargs: Any) -> Image:
+    def open(cls, path: PathLike, format: Literal["png", "jpeg"] | None = None, quality: int = 90,
+             **kwargs: Any) -> Image:
         """Decode an image file into an embedded ``<image>``.
 
         Parameters
         ----------
         path : str or os.PathLike
             A PNG, JPEG, WebP, GIF or BMP file.
+        format : {"png", "jpeg"}, optional
+            How the pixels are written. Defaults to None: a JPEG file is embedded as its own
+            bytes while the pixels stay unedited (any edit falls back to PNG), anything else
+            as PNG. ``"jpeg"`` re-encodes at `quality`.
+        quality : int, optional
+            JPEG quality, 1 to 100, used with ``format="jpeg"``. Defaults to 90.
         **kwargs
             Attributes for the image, as in the constructor.
 
@@ -247,7 +264,12 @@ class Image(
         (2, 3)
         """
         with open(path, "rb") as handle:
-            pixels = Pixels.decode(handle.read())
+            data = handle.read()
+        pixels = Pixels.decode(data)
+        if format is None:
+            pixels.keep_source(data)
+        else:
+            pixels.embed_as(format, quality=quality)
         image = cls(**kwargs)
         image.attributes[HREF] = pixels
         image._default_size()
@@ -287,6 +309,11 @@ class Image(
             raise TypeError(f"<image> links to {self.get(HREF)!r} and has no embedded pixels; use Image.open()")
         return pixels
 
+    def _rebuilt(self, pixels: Pixels) -> Pixels:
+        """Carry an explicit JPEG choice over to replacement pixels."""
+        embed = self._require()._embed
+        return pixels if embed is None else pixels.embed_as("jpeg", quality=embed)
+
     @property
     def color(self) -> np.ndarray:
         """Color channels, ``float32`` ``(H, W, 1|3)`` in ``0..1``; editable in place.
@@ -306,7 +333,7 @@ class Image(
 
     @color.setter
     def color(self, value: np.ndarray) -> None:
-        self.attributes[HREF] = Pixels.from_array(value, self._require().alpha)
+        self.attributes[HREF] = self._rebuilt(Pixels.from_array(value, self._require().alpha))
 
     @property
     def alpha(self) -> np.ndarray | float:
@@ -329,7 +356,7 @@ class Image(
 
     @alpha.setter
     def alpha(self, value: np.ndarray | float) -> None:
-        self.attributes[HREF] = Pixels.from_array(self._require().color, value)
+        self.attributes[HREF] = self._rebuilt(Pixels.from_array(self._require().color, value))
 
     @property
     def shape(self) -> tuple[int, int]:

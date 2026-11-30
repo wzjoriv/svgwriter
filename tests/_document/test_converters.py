@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
 import types
 from importlib import metadata
@@ -273,3 +274,20 @@ def test_old_ops_name_is_gone():
     assert callable(svg.ops.to_skia) and callable(svg.ops.from_skia)
     data = svg.ops.from_skia(svg.ops.to_skia(svg.PathData("M0 0 H10 V10 Z")))
     assert str(data).startswith("M0 0")
+
+
+def test_built_ins_stay_built_in_when_converters_are_imported_first():
+    """Importing the converters module before the registry loads them must not turn them into user entries."""
+    script = (
+        "import svgwriter._document.converters\n"
+        "from svgwriter._internal._presets import CONVERTERS\n"
+        "import svgwriter as svg\n"
+        "assert not CONVERTERS.user, list(CONVERTERS.user)\n"
+        "assert svg.registry.converter.list() == ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']\n"
+        "class Shape:\n"
+        "    __geo_interface__ = {'type': 'Point', 'coordinates': (1, 2)}\n"
+        "    def _repr_svg_(self): return '<svg xmlns=\"http://www.w3.org/2000/svg\"/>'\n"
+        "assert CONVERTERS.reader(Shape()).name == 'shapely'\n"
+    )
+    result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stderr

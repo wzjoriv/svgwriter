@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import re
 
 import numpy as np
@@ -203,11 +204,57 @@ class TestImageRendering:
         assert px[1, 0, 3] == pytest.approx(1) and px[1, 3, 3] == 0
 
 
-@pytest.mark.xfail(strict=True, reason="embedded pixels are always written as PNG, so a JPEG photo grows several "
-                   "times larger inside an SVG; there is no way yet to keep the JPEG bytes or embed as JPEG")
-def test_opened_jpeg_embeds_near_its_file_size(tmp_path) -> None:
+def _photo(tmp_path, quality=80):
     y, x = np.mgrid[0:240, 0:320] / 240
     photo = np.dstack([np.sin(9 * x) ** 2, np.cos(7 * y) ** 2, (x * y) % 1])
     path = tmp_path / "photo.jpg"
-    path.write_bytes(svg.Image(photo).encode("jpeg", quality=80))
-    assert len(svg.Image.open(path).pixels.svg_value()) < 1.5 * path.stat().st_size
+    path.write_bytes(svg.Image(photo).encode("jpeg", quality=quality))
+    return path
+
+
+def test_opened_jpeg_embeds_near_its_file_size(tmp_path) -> None:
+    path = _photo(tmp_path)
+    uri = svg.Image.open(path).pixels.svg_value()
+    assert uri.startswith("data:image/jpeg;base64,") and len(uri) < 1.5 * path.stat().st_size
+    assert base64.b64decode(uri.partition(",")[2]) == path.read_bytes()
+
+
+def test_edited_jpeg_falls_back_to_png(tmp_path) -> None:
+    path = _photo(tmp_path)
+    inplace = svg.Image.open(path)
+    inplace.color[0, 0, 0] = 1.0
+    assert inplace.pixels.svg_value().startswith("data:image/png;base64,")
+    faded = svg.Image.open(path)
+    faded.alpha = 0.5
+    assert faded.pixels.svg_value().startswith("data:image/png;base64,")
+    assert svg.Image.open(path).pixels.clone().svg_value().startswith("data:image/jpeg;base64,")
+
+
+def test_jpeg_format_option(tmp_path) -> None:
+    pixels = svg.Image.open(_photo(tmp_path)).rgba()[..., :3]
+    png = len(svg.Image(pixels).pixels.svg_value())
+    low = svg.Image(pixels, format="jpeg", quality=40)
+    high = svg.Image(pixels, format="jpeg", quality=95)
+    assert low.pixels.svg_value().startswith("data:image/jpeg;base64,")
+    assert len(low.pixels.svg_value()) < len(high.pixels.svg_value()) < png
+    low.color = pixels * 0.5
+    assert low.pixels.svg_value().startswith("data:image/jpeg;base64,")
+    assert svg.Image(pixels, alpha=0.5, format="jpeg").pixels.svg_value().startswith("data:image/png;base64,")
+    with pytest.raises(ValueError):
+        svg.Image(pixels, format="tiff")
+    with pytest.raises(ValueError):
+        svg.Image(pixels, format="jpeg", quality=0)
+
+
+def test_open_with_format_reencodes(tmp_path) -> None:
+    path = _photo(tmp_path, quality=95)
+    assert len(svg.Image.open(path, format="jpeg", quality=30).pixels.svg_value()) < path.stat().st_size
+
+
+def test_rotated_jpeg_is_reencoded(tmp_path) -> None:
+    data = _photo(tmp_path).read_bytes()
+    exif = bytes.fromhex("457869660000" "4d4d002a00000008" "0001" "011200030000000100060000" "00000000")
+    rotated = data[:2] + bytes.fromhex("ffe1") + (len(exif) + 2).to_bytes(2, "big") + exif + data[2:]
+    path = tmp_path / "rotated.jpg"
+    path.write_bytes(rotated)
+    assert svg.Image.open(path).pixels.svg_value().startswith("data:image/png;base64,")
