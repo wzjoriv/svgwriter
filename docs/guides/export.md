@@ -127,8 +127,8 @@ in its `ExportLossWarning`.
 | fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | no |
 | group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | no |
 | clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes |
-| masks | yes | yes | yes (pixels) | skipped | skipped | picture | picture | picture | skipped | skipped |
-| filters | yes | yes | yes (pixels) | skipped | skipped | picture | picture | picture | skipped | skipped |
+| masks | yes | yes | yes (pixels) | picture | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
+| filters | yes | yes | yes (pixels) | picture | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
 | text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text | outlines |
 | images | yes | yes | yes | yes | skipped | pictures | pictures | picture | yes | skipped (reported) |
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied |

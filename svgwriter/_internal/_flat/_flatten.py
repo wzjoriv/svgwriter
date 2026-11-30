@@ -147,6 +147,9 @@ class Scene:
         the matrix from its pixel grid to the page, in paint order.
     layers : list of LayerRef
         Every :class:`~svgwriter.Layer` in the document, empty and hidden ones included, in document order.
+    fallbacks : frozenset of int
+        ``id`` of each image in :attr:`images` that stands in for an element with a filter or mask
+        (flattening with ``effect_scale``).
 
     See Also
     --------
@@ -168,6 +171,7 @@ class Scene:
     texts: list[Any] = field(default_factory=list)
     images: list[tuple[int, Any, Any]] = field(default_factory=list)
     layers: list[LayerRef] = field(default_factory=list)
+    fallbacks: frozenset[int] = frozenset()
 
     def painted(self) -> Iterator[Item | tuple[Any, Any]]:
         """Items and ``(image, matrix)`` pairs in paint order."""
@@ -292,10 +296,10 @@ def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int
     return list(dropped.items()), link
 
 
-def _effects_as_images(root: Element, scale: float) -> None:
-    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks."""
+def _effects_as_images(root: Element, scale: float) -> frozenset[int]:
+    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids."""
     effects = [attribute for attributes in DROPPED_EFFECTS.values() for attribute in attributes]
-    replaced = 0
+    pictures: set[int] = set()
     for element in list(root.iter()):
         if element is root or element.parent is None or not any(element.get(name) for name in effects):
             continue
@@ -308,9 +312,10 @@ def _effects_as_images(root: Element, scale: float) -> None:
         parent = element.parent
         parent.insert(parent.children.index(element), picture)
         parent.remove(element)
-        replaced += 1
+        pictures.add(id(picture))
     lost("element with filters or masks drawn as an image (fallback='drop' keeps it as shapes)",
-         "elements with filters or masks drawn as images (fallback='drop' keeps them as shapes)", replaced)
+         "elements with filters or masks drawn as images (fallback='drop' keeps them as shapes)", len(pictures))
+    return frozenset(pictures)
 
 
 def _effect_texts(root: Element) -> int:
@@ -395,8 +400,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 if element.parent is not None:
                     element.parent.remove(element)
         root = renderable_copy(source)
-        if effect_scale and "image" in handled:
-            _effects_as_images(root, effect_scale)
+        fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
         _expand_patterns(root)
     rules = rules_of(root)
     items: list[Item] = []
@@ -455,13 +459,16 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
-    return Scene(width, height, items, skipped, texts, images, list(refs.values()))
+    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks)
 
 
 def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:
     """Note what flattening left out: effects by the elements that had them, skipped elements by tag."""
-    for name, owners in effect_owners.items():
-        lost(f"{name} dropped", f"{name}s dropped", len(owners))
+    why = "" if "image" in handled else " (this format cannot hold pictures to draw them)"
+    names = list(effect_owners)
+    for name in names:
+        note = why if name == names[-1] else ""
+        lost(f"{name} dropped{note}", f"{name}s dropped{note}", len(effect_owners[name]))
     counts: dict[str, int] = {}
     for entry in skipped:
         if entry not in effect_owners and entry.strip("<>") not in handled:

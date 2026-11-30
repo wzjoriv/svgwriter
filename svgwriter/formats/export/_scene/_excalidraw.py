@@ -10,6 +10,7 @@ import math
 import random
 from typing import TYPE_CHECKING, Any
 
+from .._fallback import FALLBACK_DPI, Fallback, effect_scale
 from ._constants import (
     ANCHORS,
     ARROW_LENGTH,
@@ -228,7 +229,7 @@ def _text(run: Any, rng: random.Random, number: int) -> dict[str, Any]:
             "fillStyle": "solid", "strokeWidth": 1, "strokeStyle": "solid", "opacity": round(OPACITY_SCALE * run.opacity)}
 
 
-def to_excalidraw(document: Document, *, seed: int = 0) -> str:
+def to_excalidraw(document: Document, *, seed: int = 0, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> str:
     """An Excalidraw scene: outlines as ``line`` elements (one per subpath), images and text.
 
     Parameters
@@ -237,6 +238,11 @@ def to_excalidraw(document: Document, *, seed: int = 0) -> str:
         The document to convert.
     seed : int, optional
         Seed for the random ids and seeds Excalidraw stores, so output is reproducible. Defaults to 0.
+    fallback : {"image", "drop"}, optional
+        What happens to elements with filters or masks, which Excalidraw cannot draw: ``"image"`` embeds a picture
+        of the element as it looks, ``"drop"`` keeps it as shapes without the effect. Defaults to "image".
+    dpi : float, optional
+        Resolution of those pictures. Defaults to 192.
 
     Returns
     -------
@@ -262,7 +268,7 @@ def to_excalidraw(document: Document, *, seed: int = 0) -> str:
     rng = random.Random(seed)
     files: dict[str, Any] = {}
     elements: list[dict[str, Any]] = []
-    scene = flatten(document, handled=frozenset({"image"}), text=True)
+    scene = flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale(fallback, dpi))
     shaded = 0
     for item in scene.painted():
         if isinstance(item, tuple):
