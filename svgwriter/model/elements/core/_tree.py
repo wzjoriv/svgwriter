@@ -9,7 +9,7 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
-from ...._internal._constants import FOLLOWERS
+from ...._internal._constants import FOLLOWERS, HOVER_STYLE
 from ...._internal._generation import _COUNTER, _CURRENT, _ON
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
@@ -31,6 +31,10 @@ def references_of(element: Element) -> Iterator[Element]:
             target = getattr(item, "element", None)
             if target is not None:
                 yield target
+    for value in (element.__dict__.get(HOVER_STYLE) or {}).values():  # paints and filters of ``interact.hover``
+        target = getattr(value, "element", None)
+        if target is not None:
+            yield target
 
 
 def _rename_result(element: Element, old: Any, new: Any) -> None:

@@ -85,6 +85,7 @@ __all__ = [
     "JOIN_TOLERANCE",
     "KNOWN_NAMESPACES",
     "LATEX",
+    "LAYER_SEPARATOR",
     "LATEX_SIZE",
     "LATEX_SOURCE",
     "LATEX_TEMPLATE",
@@ -411,6 +412,7 @@ EASE_SAMPLES: Final = (24, 60)
 EASE_BEND_SAMPLES: Final = 6.0
 
 MAX_SEGMENTS: Final = 512
+LAYER_SEPARATOR: Final = "/"
 
 DOT: Final = "dot"
 MERMAID: Final = "mmdc"

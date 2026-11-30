@@ -233,10 +233,7 @@ class IPythonConverter(Converter):
     name = "ipython"
 
     def reads(self, item: object) -> bool:
-        from ..library.geo import is_geometry
-
-        # geometries display through _repr_svg_ too, but draw as shapes (the shapely converter)
-        return any(hasattr(item, name) for name in ("_repr_svg_", *RASTER_REPRS)) and not is_geometry(item)
+        return any(hasattr(item, name) for name in ("_repr_svg_", *RASTER_REPRS))
 
     def read(self, item: Any) -> Element:
         if hasattr(item, "_repr_svg_"):
@@ -253,3 +250,8 @@ class IPythonConverter(Converter):
                 pixels = Pixels.decode(data if isinstance(data, bytes) else bytes(data))
                 return Image(pixels.rgba())
         raise TypeError(f"{type(item).__name__} offers no SVG, PNG or JPEG representation")
+
+
+# Built-ins however this module is first imported: without this, importing it before the registry loads its
+# built-ins would leave them registered as yours (tried newest first, ahead of the rest).
+CONVERTERS.seal()

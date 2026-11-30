@@ -10,10 +10,16 @@ from typing import TYPE_CHECKING
 
 from ._constants import (
     ARC_STEP_DEGREES,
+    DXF_DEFPOINTS,
+    DXF_FROZEN,
+    DXF_LAYER_SEPARATOR,
+    DXF_LOCKED,
     DXF_POINT_FIELDS,
+    DXF_TRUE_COLOR,
     DXF_VARIABLE,
     DXF_X,
     DXF_Y,
+    GCODE_LAYER_RE,
     GCODE_PAGE_RE,
     GCODE_WORD_RE,
     HEX_RE,
@@ -22,39 +28,97 @@ from ._constants import (
     HPGL_UNITS_PER_MM,
     MAX_PAGE_MM,
     MM_PER_USER_UNIT,
+    OUTSIDE_LAYERS,
 )
 
 if TYPE_CHECKING:
     from ....document import Document
+    from ....model.elements.core import Element
 
 __all__ = ["read_dxf", "read_gcode", "read_hpgl"]
 
 Point = tuple[float, float]
-Stroke = tuple[str, list[Point], bool]
+Stroke = tuple[str, list[Point], bool, str | None]
+LayerStates = dict[str, tuple[bool, bool]]
 
 
-def _document(strokes: list[Stroke], unit_mm: float, page: tuple[float, float] | None = None) -> Document:
-    """Paths in user units with y pointing down.
+def _layer(doc: Document, layers: dict[str, Element], states: LayerStates, name: str, separator: str) -> Element:
+    """The :class:`~svgwriter.Layer` called *name* (``"Outer/Inner"`` nested, with *separator* ``"/"``),
+    added with its parents if new."""
+    from ....model.elements.structure import Layer
+
+    if name not in layers:
+        outer, _, own = name.rpartition(separator)
+        parent = _layer(doc, layers, states, outer, separator) if outer else doc.root
+        visible, locked = states.get(name, (True, False))
+        layers[name] = parent.add(Layer(name=own, visible=visible, locked=locked))
+    return layers[name]
+
+
+def _document(strokes: list[Stroke], unit_mm: float, page: tuple[float, float] | None = None,
+              states: LayerStates | None = None, separator: str = "/") -> Document:
+    """Paths in user units with y pointing down, each in its :class:`~svgwriter.Layer` when it has one.
 
     With the *page* size (mm) the file recorded, y flips about the page and the document
     takes its size, so svgwriter's own output reads back in place; otherwise y flips about
-    the drawing's top and the document fits the drawing.
+    the drawing's top and the document fits the drawing. *states* gives each layer's
+    visibility and lock; layers are added as first drawn, empty ones after, and layers
+    met only on strokes are visible and unlocked. *separator* splits a nested layer's name.
     """
     from ....document import Document
     from ....model.elements.shapes import Path
 
-    drawn = [(color, points, closed) for color, points, closed in strokes if len(points) >= 2]
-    top = page[1] if page else max((y for _, points, _ in drawn for _, y in points), default=0.0)
+    drawn = [stroke for stroke in strokes if len(stroke[1]) >= 2]
+    top = page[1] if page else max((y for _, points, _, _ in drawn for _, y in points), default=0.0)
     doc = Document(page[0] / unit_mm, page[1] / unit_mm) if page else Document()
-    for color, points, closed in drawn:
+    states = states or {}
+    layers: dict[str, Element] = {}
+    for color, points, closed, layer in drawn:
         path = Path(fill="none", stroke=color, stroke_width=0.5)
         path.move_to(points[0][0] / unit_mm, (top - points[0][1]) / unit_mm)
         for x, y in points[1:]:
             path.line_to(x / unit_mm, (top - y) / unit_mm)
         if closed:
             path.close()
-        doc.add(path)
+        (_layer(doc, layers, states, layer, separator) if layer is not None else doc.root).add(path)
+    for name in states:
+        _layer(doc, layers, states, name, separator)
     return doc if page else doc.fit()
+
+
+def _named(layer: str) -> bool:
+    """Whether a DXF layer becomes a :class:`~svgwriter.Layer`: any but ``"0"``, AutoCAD's ``Defpoints``
+    and hex colour names."""
+    return layer != OUTSIDE_LAYERS and layer.lower() != DXF_DEFPOINTS and not HEX_RE.match(layer)
+
+
+def _dxf_layer_table(pairs: list[tuple[int, str]]) -> LayerStates:
+    """Each named layer in the ``LAYER`` table with whether it is on and thawed, and whether it is locked."""
+    states: LayerStates = {}
+    entry: dict[int, str] | None = None
+    inside = False
+
+    def close() -> None:
+        if entry is not None and _named(entry.get(2, OUTSIDE_LAYERS)):
+            flags = int(float(entry.get(70, "0")))
+            off = entry.get(62, "7").lstrip().startswith("-")
+            states[entry[2]] = (not off and not flags & DXF_FROZEN, bool(flags & DXF_LOCKED))
+
+    for code, value in pairs:
+        if code == 0:
+            close()
+            entry = None
+            if value in ("TABLE", "ENDTAB", "ENDSEC"):
+                inside = False
+            elif value == "LAYER":
+                entry = {}
+        elif code == 2 and entry is None and value == "LAYER":
+            inside = True
+        elif entry is not None and inside:
+            entry.setdefault(code, value)
+        if code == 2 and value == "ENTITIES":
+            break
+    return states
 
 
 def _dxf_page(pairs: list[tuple[int, str]]) -> tuple[float, float] | None:
@@ -130,7 +194,10 @@ def _color(layer: str) -> str:
 def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read DXF ``LINE``, ``POLYLINE``, ``LWPOLYLINE`` (with bulges), ``CIRCLE``, ``ARC`` and ``ELLIPSE`` entities.
 
-    Each entity becomes a stroked path, coloured from its layer name when that is a hex colour.
+    Each entity becomes a stroked path, coloured by its true colour (group 420) or else by its layer name
+    when that is a hex colour. Each other layer but ``"0"`` becomes a :class:`~svgwriter.Layer` holding its
+    entities, hidden when the layer is off or frozen and locked when it is locked; a name with ``"$"``
+    (``"Outer$Inner"``, as svgwriter writes nested layers) becomes a layer inside a layer.
 
     Parameters
     ----------
@@ -159,7 +226,7 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     1
     """
     strokes: list[Stroke] = []
-    polyline: tuple[str, list[Point], bool] | None = None
+    polyline: Stroke | None = None
     pairs = _pairs(text)
     for kind, fields in _entities(pairs):
         values: dict[int, list[str]] = {}
@@ -169,13 +236,16 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
         def num(code: int, default: float = 0.0, values: dict[int, list[str]] = values) -> float:
             return float(values[code][0]) if code in values else default
 
-        layer = _color(values.get(8, ["0"])[0])
+        name = values.get(8, [OUTSIDE_LAYERS])[0]
+        layer = (f"#{int(float(values[DXF_TRUE_COLOR][0])) & 0xFFFFFF:06x}" if DXF_TRUE_COLOR in values
+                 else _color(name))
+        tag = name if _named(name) else None
         if kind == "LINE":
-            strokes.append((layer, [(num(10), num(20)), (num(11), num(21))], False))
+            strokes.append((layer, [(num(10), num(20)), (num(11), num(21))], False, tag))
         elif kind == "CIRCLE":
-            strokes.append((layer, _arc(num(10), num(20), num(40), 0.0, 360.0), True))
+            strokes.append((layer, _arc(num(10), num(20), num(40), 0.0, 360.0), True, tag))
         elif kind == "ARC":
-            strokes.append((layer, _arc(num(10), num(20), num(40), num(50), num(51)), False))
+            strokes.append((layer, _arc(num(10), num(20), num(40), num(50), num(51)), False, tag))
         elif kind == "ELLIPSE":
             cx, cy, mx, my, ratio = num(10), num(20), num(11), num(21), num(40, 1.0)
             start, end = num(41, 0.0), num(42, 2 * math.pi)
@@ -185,7 +255,7 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
                 t = start + (end - start) * i / steps
                 points.append((cx + mx * math.cos(t) - my * ratio * math.sin(t),
                                cy + my * math.cos(t) + mx * ratio * math.sin(t)))
-            strokes.append((layer, points, math.isclose(end - start, 2 * math.pi)))
+            strokes.append((layer, points, math.isclose(end - start, 2 * math.pi), tag))
         elif kind == "LWPOLYLINE":
             xs, ys = [float(v) for v in values.get(10, [])], [float(v) for v in values.get(20, [])]
             bulges = {}
@@ -201,15 +271,16 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
             ring = vertices + vertices[:1] if closed else vertices
             for i in range(len(ring) - 1):
                 points += _bulge(ring[i], ring[i + 1], bulges.get(i, 0.0))
-            strokes.append((layer, points, closed))
+            strokes.append((layer, points, closed, tag))
         elif kind == "POLYLINE":
-            polyline = (layer, [], int(num(70)) & 1 == 1)
+            polyline = (layer, [], int(num(70)) & 1 == 1, tag)
         elif kind == "VERTEX" and polyline is not None:
             polyline[1].append((num(10), num(20)))
         elif kind == "SEQEND" and polyline is not None:
             strokes.append(polyline)
             polyline = None
-    return _document(strokes, unit_mm, _dxf_page(pairs))
+    return _document(strokes, unit_mm, _dxf_page(pairs), _dxf_layer_table(pairs),
+                     DXF_LAYER_SEPARATOR)
 
 
 def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
@@ -249,7 +320,7 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     def flush() -> None:
         nonlocal current
         if len(current) > 1:
-            strokes.append((HPGL_PENS.get(pen, "black"), current, False))
+            strokes.append((HPGL_PENS.get(pen, "black"), current, False, None))
         current = []
 
     for command, args in HPGL_RE.findall(text.upper()):
@@ -289,7 +360,8 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
 def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read G-code cutting moves (``G1``/``G2``/``G3`` while Z <= 0 or the laser is on) as paths.
 
-    Inch programs (``G20``) are converted to millimetres.
+    Inch programs (``G20``) are converted to millimetres. A ``(layer <name>)`` comment, as svgwriter writes
+    before each layer's pass, puts the moves after it in a :class:`~svgwriter.Layer` of that name.
 
     Parameters
     ----------
@@ -325,6 +397,7 @@ def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     absolute = True
     motion = 0
     current: list[Point] = []
+    layer: str | None = None
 
     def cutting() -> bool:
         return laser if laser is not None else z <= 0
@@ -332,10 +405,15 @@ def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     def flush() -> None:
         nonlocal current
         if len(current) > 1:
-            strokes.append(("black", current, False))
+            strokes.append(("black", current, False, layer))
         current = []
 
     for raw in text.splitlines():
+        named = GCODE_LAYER_RE.match(raw.strip())
+        if named:
+            flush()
+            layer = named[1] if named[1] != OUTSIDE_LAYERS else None
+            continue
         line = re.sub(r"\(.*?\)|;.*", "", raw).upper()
         words = GCODE_WORD_RE.findall(line)
         if not words:

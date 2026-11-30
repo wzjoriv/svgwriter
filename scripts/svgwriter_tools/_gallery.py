@@ -29,7 +29,8 @@ SCENE_HOLD = 1.0
 class Picture(NamedTuple):
     """One gallery picture: the example that makes it, the file it saves and how to render it.
 
-    A picture with ``scenes`` is a GIF of those scene classes of the example played one after another.
+    A picture with ``scenes`` is a GIF of those scene classes of the example played one after another. An
+    ``optional`` picture names what it needs (``"LaTeX"``); when its example fails, it is skipped with a note.
     """
 
     example: str
@@ -37,6 +38,7 @@ class Picture(NamedTuple):
     background: str | None = None
     padding: float = 0.0
     scenes: tuple[str, ...] = ()
+    optional: str = ""
 
 
 GALLERY = {
@@ -50,7 +52,7 @@ GALLERY = {
     "widgets": Picture("23_widgets", "23_hand_sweep.gif"),
     "paths_and_markers": Picture("04_paths", "04_trail.svg"),
     "animation": Picture("15_animation", "15_animation.gif"),
-    "math": Picture("13_math_and_diagrams", "13_math.svg"),
+    "math": Picture("13_math_and_diagrams", "13_math.svg", optional="LaTeX"),
     "paint": Picture("08_paint", "08_paint.svg"),
     "scenes": Picture("16_scenes", scenes=("Title", "Bars")),
     "themes": Picture("18_themes", "18_themes.svg"),
@@ -197,6 +199,19 @@ def example_script(name: str) -> Path:
     return ROOT / "examples" / name / f"{name.split('_', 1)[1]}.py"
 
 
+def _run_example(picture: Picture, folder: Path, env: dict[str, str]) -> bool:
+    """Run *picture*'s example in a copy of its folder; False (after a note) when an optional one cannot run."""
+    script = example_script(picture.example)
+    shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
+    done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
+    if not done.returncode:
+        return True
+    if picture.optional:
+        print(f"skipped {picture.example}: needs {picture.optional}, which is not available", file=sys.stderr)
+        return False
+    raise RuntimeError(f"example {picture.example} failed: {done.stderr[-2000:]}")
+
+
 def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
     """Run each gallery example in a temporary copy of its folder and write its picture to *out*.
 
@@ -224,13 +239,9 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
                 written.append(_scenes_gif(picture, out / f"{name}.gif"))
                 continue
             folder = Path(work) / picture.example
-            if picture.example not in ran:
-                script = example_script(picture.example)
-                shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-                done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
-                if done.returncode:
-                    raise RuntimeError(f"example {picture.example} failed: {done.stderr[-2000:]}")
-                ran.add(picture.example)
+            if picture.example not in ran and not _run_example(picture, folder, env):
+                continue
+            ran.add(picture.example)
             source = folder / picture.file
             if source.suffix == ".gif":
                 target = out / f"{name}.gif"
@@ -271,13 +282,9 @@ def build_site(out: Path) -> list[Path]:
             if picture.scenes:
                 continue
             folder = Path(work) / picture.example
-            if picture.example not in ran:
-                script = example_script(picture.example)
-                shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-                done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
-                if done.returncode:
-                    raise RuntimeError(f"example {picture.example} failed: {done.stderr[-2000:]}")
-                ran.add(picture.example)
+            if picture.example not in ran and not _run_example(picture, folder, env):
+                continue
+            ran.add(picture.example)
             source = folder / Path(picture.file).with_suffix(".svg")
             if source.exists():
                 written.append(Path(shutil.copyfile(source, out / f"{name}.svg")))
