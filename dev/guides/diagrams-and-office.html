@@ -399,7 +399,16 @@ are approximate), and the flowchart shapes (process, alternate process, decision
 multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
 delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
 punched tape). Any other preset warns and keeps its box. Theme colours (<code class="docutils literal notranslate"><span class="pre">schemeClr</span></code> with <code class="docutils literal notranslate"><span class="pre">lumMod</span></code>,
-<code class="docutils literal notranslate"><span class="pre">lumOff</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code> and <code class="docutils literal notranslate"><span class="pre">shade</span></code>) resolve through the deck’s theme.</p></li>
+<code class="docutils literal notranslate"><span class="pre">lumOff</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code> and <code class="docutils literal notranslate"><span class="pre">shade</span></code>) resolve through the deck’s theme.
+Text boxes read as wrapping text blocks the size of the box: lines wrap at the box width minus its
+insets (unless the box is set not to wrap), sit at its top, middle or bottom, and keep each
+paragraph’s alignment, line spacing, space before and after, indent level and bullets or numbers.
+Runs keep their own font, size, colour, bold and italics. A box set to shrink text on overflow uses
+the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
+resize to its text grows to fit it.
+On the way out, an <code class="docutils literal notranslate"><span class="pre">svg.TextBlock</span></code> (and a text box read from a deck) becomes one editable PowerPoint
+text box with the same wrap, insets, anchor, autofit and paragraphs, so a deck read and written again
+keeps text you can edit and reflow in PowerPoint.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.docx</span></code> out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
 with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
 headings (<code class="docutils literal notranslate"><span class="pre">Title</span></code>, <code class="docutils literal notranslate"><span class="pre">Heading</span> <span class="pre">1</span></code>-<code class="docutils literal notranslate"><span class="pre">6</span></code>), bulleted and numbered lists and line breaks laid out top to
@@ -411,6 +420,16 @@ A file svgwriter wrote comes back as the drawing in place, as tall as the drawin
 rightmost shape (Word records no width for it). Links are dropped, and reported.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> out: the drawing as a picture at its natural size.</p></li>
 </ul>
+<p>A text block becomes one wrapping PowerPoint text box:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Reef fish gather where the current brings plankton past the coral heads."</span><span class="p">,</span>
+                      <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"pptx"</span><span class="p">)</span>   <span class="c1"># one wrapping text box, 8 px insets</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+</figure>
 <p>Formulas made with <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> remember their source (the group’s <code class="docutils literal notranslate"><span class="pre">data-latex</span></code> attribute), so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
 The LaTeX goes through MathML (<code class="docutils literal notranslate"><span class="pre">latex2mathml</span></code>) to Office Math: fractions, scripts, roots, sums and
@@ -427,7 +446,7 @@ characters as plain text, without its layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
 </figure>
 <p>Without the extra these formats raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command.</p>
 </section>
@@ -500,7 +519,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-3-0.svg" />
 </figure>
 </section>
 </section>

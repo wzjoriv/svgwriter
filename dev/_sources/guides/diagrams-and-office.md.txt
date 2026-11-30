@@ -68,6 +68,16 @@ returning them. `seed=` makes random layouts reproducible.
   delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
   punched tape). Any other preset warns and keeps its box. Theme colours (`schemeClr` with `lumMod`,
   `lumOff`, `tint` and `shade`) resolve through the deck's theme.
+  Text boxes read as wrapping text blocks the size of the box: lines wrap at the box width minus its
+  insets (unless the box is set not to wrap), sit at its top, middle or bottom, and keep each
+  paragraph's alignment, line spacing, space before and after, indent level and bullets or numbers.
+  Runs keep their own font, size, colour, bold and italics. A box set to shrink text on overflow uses
+  the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
+  resize to its text grows to fit it.
+  On the way out, an `svg.TextBlock` (and a text box read from a deck) becomes one editable PowerPoint
+  text box with the same wrap, insets, anchor, autofit and paragraphs, so a deck read and written again
+  keeps text you can edit and reflow in PowerPoint.
+
 - `.docx` out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
   with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
   headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
@@ -78,6 +88,15 @@ returning them. `seed=` makes random layouts reproducible.
   A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
   rightmost shape (Word records no width for it). Links are dropped, and reported.
 - `.xlsx` out: the drawing as a picture at its natural size.
+
+A text block becomes one wrapping PowerPoint text box:
+
+```python
+doc = svg.Document(480, 270)
+doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
+                      width=200, padding=8, font_size=16)).translate(20, 20)
+svg.export.export(doc, "pptx")   # one wrapping text box, 8 px insets
+```
 
 Formulas made with `svg.latex` remember their source (the group's `data-latex` attribute), so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.

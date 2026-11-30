@@ -420,6 +420,8 @@
 <span class="w">    </span><span class="sd">"""Layouts may narrow a text block to fit; it wraps its lines."""</span>
     <span class="n">_drawn</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_line_boxes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_line_width</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">_width</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Advance width of a line in a style key (shared with exporters laying out text the same way)."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
