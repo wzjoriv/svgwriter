@@ -189,7 +189,7 @@ def _text_box(document: Document, block: Any) -> TextBox | None:
     from ....ops.render import page_size
     from ._pptx_text import PptxText, scaled
 
-    local = block.local_bbox()
+    local = block.local_bbox
     width, height = page_size(document)
     matrix = view_matrix(document, width, height) @ ancestry(block, document.root)[0]
     stretch = math.sqrt(abs(matrix.determinant))

@@ -336,7 +336,7 @@ class PptxText(TextBlock):
 
     def _narrowest(self, axis: int) -> float:
         if axis == 1:
-            return self.local_bbox().height
+            return self._local_bbox().height
         longest = max((TextBlock._line_width(_style(run, 1.0), word) for p in self.paragraphs for run in p.runs
                        for word in run.text.split()), default=0.0)
         left, _, right, _ = self.settings.insets
