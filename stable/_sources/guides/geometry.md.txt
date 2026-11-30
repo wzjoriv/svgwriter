@@ -99,10 +99,10 @@ Things to keep in mind:
 ```python
 doc = svg.Document(100, 100)
 box = doc.rect(30, 30, 40, 40, fill="lightsteelblue").rotate(45)
-print(box.local_bbox())     # before the transform
+print(box.local_bbox)     # before the transform
 print(box.bbox)             # after it, in parent coordinates
-print(box.bbox_exact())       # tight box of the transformed outline
-for found, color in ((box.local_bbox(), "tomato"), (box.bbox, "seagreen"), (box.bbox_exact(), "purple")):
+print(box.exact_bbox)       # tight box of the transformed outline
+for found, color in ((box.local_bbox, "tomato"), (box.bbox, "seagreen"), (box.exact_bbox, "purple")):
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
 ```
 

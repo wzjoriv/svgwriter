@@ -60,15 +60,43 @@ returning them. `seed=` makes random layouts reproducible.
   as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
   boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
   presets, with the same paints and links.
+  Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
+  lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
+  plus, clouds, the rectangle, rounded rectangle, ellipse and cloud callouts (the cloud callout's bubbles
+  are approximate), and the flowchart shapes (process, alternate process, decision, terminator, document,
+  multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
+  delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
+  punched tape). Any other preset warns and keeps its box. Theme colours (`schemeClr` with `lumMod`,
+  `lumOff`, `tint` and `shade`) resolve through the deck's theme.
+  Text boxes read as wrapping text blocks the size of the box: lines wrap at the box width minus its
+  insets (unless the box is set not to wrap), sit at its top, middle or bottom, and keep each
+  paragraph's alignment, line spacing, space before and after, indent level and bullets or numbers.
+  Runs keep their own font, size, colour, bold and italics. A box set to shrink text on overflow uses
+  the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
+  resize to its text grows to fit it.
+  On the way out, an `svg.TextBlock` (and a text box read from a deck) becomes one editable PowerPoint
+  text box with the same wrap, insets, anchor, autofit and paragraphs, so a deck read and written again
+  keeps text you can edit and reflow in PowerPoint.
+
 - `.docx` out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
   with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
   headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
   bottom like Markdown, with each run's bold, italics, underline, strike-through, size, colour and
   font as a styled `<tspan>`. Inline pictures and shapes take their place in the flow; floating ones
-  keep their position, and their text boxes come back as text. Table cells are read as paragraphs.
+  keep their position, and their text boxes come back as text. Shape and text colours taken from the
+  document's theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
   A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
   rightmost shape (Word records no width for it). Links are dropped, and reported.
 - `.xlsx` out: the drawing as a picture at its natural size.
+
+A text block becomes one wrapping PowerPoint text box:
+
+```python
+doc = svg.Document(480, 270)
+doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
+                      width=200, padding=8, font_size=16)).translate(20, 20)
+svg.export.export(doc, "pptx")   # one wrapping text box, 8 px insets
+```
 
 Formulas made with `svg.latex` remember their source (the group's `data-latex` attribute), so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
@@ -115,10 +143,20 @@ dropped, and listed in the export's one report (see below).
 
 TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks;
-everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes without the
-effect instead, and `dpi=` sets the pictures' resolution (192 by default). Text stays editable text boxes,
-so a filter on text (a neon glow) is dropped. The other flattened formats skip masks and filters;
+filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+picture of how it looks, placed over the element's painted area (a drop shadow's picture is larger than
+its shape); everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes
+without the effect instead, exactly as before, and `dpi=` sets the pictures' resolution (192 by default).
+Text stays editable text, so a filter on text (a neon glow) is dropped.
+
+- **Excalidraw** embeds each picture as an image element with its file.
+- **EPS** writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
+  under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.
+- **TikZ**, **DXF**, **HPGL** and **G-code** cannot hold pictures, so they keep the shapes without the
+  effect and the report says so: `dxf: 1 filter dropped; 1 mask dropped (this format cannot hold
+  pictures to draw them)`.
+- **PDF** draws filters and masks itself, as pixels where needed, so it needs no fallback.
+
 `el.to_image(scale=...)` turns any element into a picture by hand.
 
 Each export says what it changed in one `svg.errors.ExportLossWarning`, grouped and counted: pictures,

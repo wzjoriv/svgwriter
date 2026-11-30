@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="385" height="339.4486" viewBox="7.5 7.5 385 339.4486" version="1.1">
+  <g class="graph">
+    <g class="edges" fill="none" stroke="#555555" stroke-width="1.5">
+      <line x1="42" y1="324.4486" x2="358" y2="324.4486"/>
+      <polygon points="349.8432,328.2522 358,324.4486 349.8432,320.6451" fill="#555555" stroke="none"/>
+      <text x="200" y="324.4486" class="edge-label" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">1</text>
+      <line x1="364" y1="314.0563" x2="206" y2="40.3923"/>
+      <polygon points="213.3724,45.5545 206,40.3923 206.7844,49.3581" fill="#555555" stroke="none"/>
+      <text x="285" y="177.2243" class="edge-label" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">2</text>
+      <line x1="194" y1="40.3923" x2="36" y2="314.0563"/>
+      <polygon points="36.7844,305.0906 36,314.0563 43.3724,308.8941" fill="#555555" stroke="none"/>
+      <text x="115" y="177.2243" class="edge-label" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">3</text>
+    </g>
+    <g class="nodes" stroke="#1e1e1e">
+      <circle id="s40aa5f-node-a" cx="30" cy="324.4486" r="12" fill="#4c9be8"/>
+      <text x="30" y="328.2986" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">a</text>
+      <circle id="s40aa5f-node-b" cx="370" cy="324.4486" r="12" fill="#4c9be8"/>
+      <text x="370" y="328.2986" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">b</text>
+      <circle id="s40aa5f-node-c" cx="200" cy="30" r="12" fill="#4c9be8"/>
+      <text x="200" y="33.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">c</text>
+    </g>
+  </g>
+</svg>

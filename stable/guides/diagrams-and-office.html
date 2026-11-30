@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Diagrams and Office files - svgwriter 2.25.0</title>
+        <title>Diagrams and Office files - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -387,17 +387,45 @@ returning them. <code class="docutils literal notranslate"><span class="pre">see
 (curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
 as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
 boxes and effects of a slide (<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;deck.pptx&quot;,</span> <span class="pre">slide=2)</span></code>) as native SVG elements and
-presets, with the same paints and links.</p></li>
+presets, with the same paints and links.
+Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
+lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
+plus, clouds, the rectangle, rounded rectangle, ellipse and cloud callouts (the cloud callout’s bubbles
+are approximate), and the flowchart shapes (process, alternate process, decision, terminator, document,
+multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
+delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
+punched tape). Any other preset warns and keeps its box. Theme colours (<code class="docutils literal notranslate"><span class="pre">schemeClr</span></code> with <code class="docutils literal notranslate"><span class="pre">lumMod</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lumOff</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code> and <code class="docutils literal notranslate"><span class="pre">shade</span></code>) resolve through the deck’s theme.
+Text boxes read as wrapping text blocks the size of the box: lines wrap at the box width minus its
+insets (unless the box is set not to wrap), sit at its top, middle or bottom, and keep each
+paragraph’s alignment, line spacing, space before and after, indent level and bullets or numbers.
+Runs keep their own font, size, colour, bold and italics. A box set to shrink text on overflow uses
+the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
+resize to its text grows to fit it.
+On the way out, an <code class="docutils literal notranslate"><span class="pre">svg.TextBlock</span></code> (and a text box read from a deck) becomes one editable PowerPoint
+text box with the same wrap, insets, anchor, autofit and paragraphs, so a deck read and written again
+keeps text you can edit and reflow in PowerPoint.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.docx</span></code> out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
 with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
 headings (<code class="docutils literal notranslate"><span class="pre">Title</span></code>, <code class="docutils literal notranslate"><span class="pre">Heading</span> <span class="pre">1</span></code>-<code class="docutils literal notranslate"><span class="pre">6</span></code>), bulleted and numbered lists and line breaks laid out top to
 bottom like Markdown, with each run’s bold, italics, underline, strike-through, size, colour and
 font as a styled <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>. Inline pictures and shapes take their place in the flow; floating ones
-keep their position, and their text boxes come back as text. Table cells are read as paragraphs.
+keep their position, and their text boxes come back as text. Shape and text colours taken from the
+document’s theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
 A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
 rightmost shape (Word records no width for it). Links are dropped, and reported.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> out: the drawing as a picture at its natural size.</p></li>
 </ul>
+<p>A text block becomes one wrapping PowerPoint text box:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Reef fish gather where the current brings plankton past the coral heads."</span><span class="p">,</span>
+                      <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"pptx"</span><span class="p">)</span>   <span class="c1"># one wrapping text box, 8 px insets</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+</figure>
 <p>Formulas made with <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> remember their source (the group’s <code class="docutils literal notranslate"><span class="pre">data-latex</span></code> attribute), so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
 The LaTeX goes through MathML (<code class="docutils literal notranslate"><span class="pre">latex2mathml</span></code>) to Office Math: fractions, scripts, roots, sums and
@@ -414,7 +442,7 @@ characters as plain text, without its layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
 </figure>
 <p>Without the extra these formats raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command.</p>
 </section>
@@ -463,11 +491,20 @@ dropped, and listed in the export’s one report (see below).</p>
 <h2>Pictures where an effect has no shape<a class="headerlink" href="#pictures-where-an-effect-has-no-shape" title="Link to this heading">¶</a></h2>
 <p>TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks;
-everything else stays editable. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">fallback=&quot;drop&quot;)</span></code> keeps those elements as shapes without the
-effect instead, and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the pictures’ resolution (192 by default). Text stays editable text boxes,
-so a filter on text (a neon glow) is dropped. The other flattened formats skip masks and filters;
-<code class="docutils literal notranslate"><span class="pre">el.to_image(scale=...)</span></code> turns any element into a picture by hand.</p>
+filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+picture of how it looks, placed over the element’s painted area (a drop shadow’s picture is larger than
+its shape); everything else stays editable. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">fallback=&quot;drop&quot;)</span></code> keeps those elements as shapes
+without the effect instead, exactly as before, and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the pictures’ resolution (192 by default).
+Text stays editable text, so a filter on text (a neon glow) is dropped.</p>
+<ul class="simple">
+<li><p><strong>Excalidraw</strong> embeds each picture as an image element with its file.</p></li>
+<li><p><strong>EPS</strong> writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
+under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.</p></li>
+<li><p><strong>TikZ</strong>, <strong>DXF</strong>, <strong>HPGL</strong> and <strong>G-code</strong> cannot hold pictures, so they keep the shapes without the
+effect and the report says so: <code class="docutils literal notranslate"><span class="pre">dxf:</span> <span class="pre">1</span> <span class="pre">filter</span> <span class="pre">dropped;</span> <span class="pre">1</span> <span class="pre">mask</span> <span class="pre">dropped</span> <span class="pre">(this</span> <span class="pre">format</span> <span class="pre">cannot</span> <span class="pre">hold</span> <span class="pre">pictures</span> <span class="pre">to</span> <span class="pre">draw</span> <span class="pre">them)</span></code>.</p></li>
+<li><p><strong>PDF</strong> draws filters and masks itself, as pixels where needed, so it needs no fallback.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">el.to_image(scale=...)</span></code> turns any element into a picture by hand.</p>
 <p>Each export says what it changed in one <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code>, grouped and counted: pictures,
 dropped text effects, animations PowerPoint can’t play and hover interactions (shown in their resting
 state), for example <code class="docutils literal notranslate"><span class="pre">pptx:</span> <span class="pre">1</span> <span class="pre">element</span> <span class="pre">with</span> <span class="pre">filters</span> <span class="pre">or</span> <span class="pre">masks</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">image</span> <span class="pre">(fallback='drop'</span> <span class="pre">keeps</span> <span class="pre">it</span> <span class="pre">as</span> <span class="pre">shapes);</span> <span class="pre">2</span> <span class="pre">hover</span> <span class="pre">interactions</span> <span class="pre">dropped</span> <span class="pre">(resting</span> <span class="pre">state)</span></code>.</p>
@@ -478,7 +515,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-3-0.svg" />
 </figure>
 </section>
 </section>
@@ -555,7 +592,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

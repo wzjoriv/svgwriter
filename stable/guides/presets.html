@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Presets - svgwriter 2.25.0</title>
+        <title>Presets - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -523,9 +523,8 @@ warning naming them.</p>
 </section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
-<p>Each kind has a registry, and its decorator adds your function to the registry and to the matching catalogue under its name (or <code class="docutils literal notranslate"><span class="pre">name=</span></code>); a taken
-name raises an error naming its owner, and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose, a built-in included.
-The wrapper checks the return type, so a mistake fails where it is made.</p>
+<p>Add your own with the kind’s registry decorator; it joins the catalogue under its name. The rules (names, <code class="docutils literal notranslate"><span class="pre">replace=True</span></code>,
+<code class="docutils literal notranslate"><span class="pre">unregister</span></code>, entry points) are in <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bricks</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"firebrick"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">:</span>
     <span class="n">mortar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
@@ -554,8 +553,7 @@ event-started animations, and answer as <code class="docutils literal notranslat
 receives the element (for a range, the copy holding the range’s characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
 elements raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for the others. <code class="docutils literal notranslate"><span class="pre">svg.registry.filter.list()</span></code> lists the filter names and <code class="docutils literal notranslate"><span class="pre">svg.registry.marker.get(&quot;arrow&quot;)</span></code> looks one up
-by name. The functions are documented in the <a class="reference internal" href="../reference/presets.html"><span class="std std-doc">preset reference</span></a>; packages can ship presets
-through entry points (see <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
+by name. The functions are documented in the <a class="reference internal" href="../reference/presets.html"><span class="std std-doc">preset reference</span></a>.</p>
 </section>
 </section>
 
@@ -636,7 +634,7 @@ through entry points (see <a class="reference internal" href="extending.html"><s
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

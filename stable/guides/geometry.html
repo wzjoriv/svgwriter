@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry and transforms - svgwriter 2.25.0</title>
+        <title>Geometry and transforms - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -460,10 +460,10 @@ element, numbers and offsets transform, so <code class="docutils literal notrans
 <h2>Bounds<a class="headerlink" href="#bounds" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightsteelblue"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">())</span>     <span class="c1"># before the transform</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">)</span>     <span class="c1"># before the transform</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>             <span class="c1"># after it, in parent coordinates</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox_exact</span><span class="p">())</span>       <span class="c1"># tight box of the transformed outline</span>
-<span class="k">for</span> <span class="n">found</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">(),</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="s2">"seagreen"</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox_exact</span><span class="p">(),</span> <span class="s2">"purple"</span><span class="p">)):</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">exact_bbox</span><span class="p">)</span>       <span class="c1"># tight box of the transformed outline</span>
+<span class="k">for</span> <span class="n">found</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="s2">"seagreen"</span><span class="p">),</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">exact_bbox</span><span class="p">,</span> <span class="s2">"purple"</span><span class="p">)):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="o">*</span><span class="n">found</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>      <span class="c1"># the three boxes drawn on the shape</span>
 </pre></div>
 </div>
@@ -630,7 +630,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

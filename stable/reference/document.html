@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Document - svgwriter 2.25.0</title>
+        <title>Document - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1019,7 +1019,7 @@ emoji and gradient strokes (drawn in their average color) are approximations.</p
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.embed_fonts">
-<span class="sig-name descname"><span class="pre">embed_fonts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">typefaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleElement" title="svgwriter.model.elements.structure.StyleElement"><span class="pre">StyleElement</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.embed_fonts" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">embed_fonts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">typefaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleTag" title="svgwriter.model.elements.structure.StyleTag"><span class="pre">StyleTag</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.embed_fonts" title="Link to this definition">¶</a></dt>
 <dd><p>Add <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rules carrying the used fonts, so the SVG file shows them anywhere.</p>
 <p>Only the faces the text actually uses are written, each once, as base64
 data URIs in a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> at the top of the document. Call it once,
@@ -1030,7 +1030,7 @@ after the text is in place.</p>
 made in this session.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>StyleElement or None</em> – The new <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, or None when no text uses the typefaces.</p>
+<dd class="field-even"><p><em>StyleTag or None</em> – The new <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, or None when no text uses the typefaces.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1666,17 +1666,17 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.style">
-<span class="sig-name descname"><span class="pre">style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">css</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="attributes.html#svgwriter.model.attributes.StyleSheet" title="svgwriter.model.attributes.StyleSheet"><span class="pre">StyleSheet</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleElement" title="svgwriter.model.elements.structure.StyleElement"><span class="pre">StyleElement</span></a></span></span><a class="headerlink" href="#svgwriter.Document.style" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">css</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="attributes.html#svgwriter.model.attributes.StyleSheet" title="svgwriter.model.attributes.StyleSheet"><span class="pre">StyleSheet</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleTag" title="svgwriter.model.elements.structure.StyleTag"><span class="pre">StyleTag</span></a></span></span><a class="headerlink" href="#svgwriter.Document.style" title="Link to this definition">¶</a></dt>
 <dd><p>Add a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet near the top of the document.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>css</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="attributes.html#svgwriter.model.attributes.StyleSheet" title="svgwriter.model.attributes.StyleSheet"><em>StyleSheet</em></a><em>, </em><em>optional</em>) – The stylesheet. Defaults to an empty string.</p></li>
-<li><p><strong>**kwargs</strong> – Forwarded to <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleElement" title="svgwriter.model.elements.structure.StyleElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">StyleElement</span></code></a>.</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleTag" title="svgwriter.model.elements.structure.StyleTag"><code class="xref py py-class docutils literal notranslate"><span class="pre">StyleTag</span></code></a>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>StyleElement</em> – The new element, placed after the <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> when there is one.</p>
+<dd class="field-even"><p><em>StyleTag</em> – The new element, placed after the <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> when there is one.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -2143,7 +2143,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

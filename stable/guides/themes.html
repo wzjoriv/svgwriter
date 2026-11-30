@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Themes - svgwriter 2.25.0</title>
+        <title>Themes - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1162,6 +1162,11 @@ files, relative to the theme file, loaded as an <code class="docutils literal no
 that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
 extend a file that extends <code class="docutils literal notranslate"><span class="pre">paper</span></code>), and a cycle is an error naming every file in it. Only
 <code class="docutils literal notranslate"><span class="pre">svg.Theme.load</span></code> reads such files, since <code class="docutils literal notranslate"><span class="pre">from_toml</span></code> has no folder to resolve against.</p>
+<p><code class="docutils literal notranslate"><span class="pre">extends</span></code> also takes a list, applied in order with later entries winning: <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">[&quot;dark&quot;,</span> <span class="pre">&quot;roles.toml&quot;]</span></code>
+starts from <code class="docutils literal notranslate"><span class="pre">dark</span></code>, then lays <code class="docutils literal notranslate"><span class="pre">roles.toml</span></code> (a built-in theme name or a <code class="docutils literal notranslate"><span class="pre">.toml</span></code> path relative to the file)
+over it. A listed file contributes only what it sets (and what it extends itself), so a file holding just
+<code class="docutils literal notranslate"><span class="pre">[roles]</span></code> adds roles without resetting the palette. Chains and cycle errors work as above, and <code class="docutils literal notranslate"><span class="pre">save</span></code> writes
+only what differs from the combined base.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="c1"># theme-dark.toml: everything else comes from theme.toml</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"kit-dark"</span>
 <span class="n">extends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme.toml"</span>
@@ -1283,7 +1288,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

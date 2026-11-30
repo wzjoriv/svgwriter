@@ -1,0 +1,326 @@
+# Layout
+
+Stacks and grids place their children by size, so cards, panels, toolbars and keypads keep their spacing
+when the content or a parameter changes. `svg.VStack` lays children out top to bottom, `svg.HStack` left
+to right and `svg.Grid` in rows and columns. Each is a `<g>`: it moves its children with transforms (and
+resizes the ones it stretches), so the output is plain SVG that every exporter keeps.
+
+```python
+import svgwriter as svg
+
+card = svg.VStack(
+    svg.text("Storage", font_size=16).as_role("title"),
+    svg.text("42 GB of 64 GB used", font_size=12).as_role("caption"),
+    svg.rect(width=0, height=8, rx=4).as_role("accent"),
+    gap=8, padding=16, align="stretch", background=svg.rect(0, 0, 1, 1, rx=12).as_role("surface"),
+)
+doc = svg.Document(theme="light")
+doc += card
+print(card.bbox)
+```
+
+The card is one call: the background is sized to the stack, `align="stretch"` widens the bar to the
+widest line, and the document sizes itself around the card.
+
+## Stacks
+
+A stack's main axis runs along its children; the cross axis runs across them.
+
+| Argument | Values | Meaning |
+| --- | --- | --- |
+| `gap` | length | space between neighbours |
+| `padding` | length, `(vertical, horizontal)` or `(top, right, bottom, left)` | space inside the edges, as in CSS |
+| `align` | `"start"`, `"center"`, `"end"`, `"stretch"` | placement across the axis (CSS `align-items`) |
+| `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`) |
+| `width`, `height` | length or None | fixed outer size; None fits the content |
+| `background` | shape or role name | drawn behind the children, sized to the stack |
+
+`"stretch"` resizes rects, images and nested layouts to the stack's cross size; other shapes keep their
+size and sit at the start. A stretched child goes back to its own size when the stack shrinks.
+
+`svg.Spacer()` takes the free space along the axis, so a toolbar pushes its last buttons to the right
+edge. Spacers share the space by their `grow` weight:
+
+```python
+import svgwriter as svg
+
+button = lambda label: svg.HStack(svg.text(label, font_size=12), padding=(4, 10), background="box")
+bar = svg.HStack(button("Back"), svg.Spacer(), button("Save"), button("Share"),
+                 width=300, gap=6, align="center")
+print([round(child.bbox.x) for child in bar if not isinstance(child, svg.Spacer)])
+```
+
+## Grids
+
+`columns` is a count of equal columns or one size per column, written like CSS grid tracks:
+
+- `"auto"` fits the widest child in the column;
+- a number or a length (`40`, `"12mm"`) is fixed;
+- `"1fr"`, `"2fr"` share the free width, but never less than their content.
+
+A list (`["auto", "1fr", 40]`) and a space-separated string (`"auto 1fr 40"`) are the same. Rows are
+written the same way with `rows`; rows past the listed ones, or all of them by default, are `"1fr"`, so
+they come out equal. Without a fixed size, `"1fr"` tracks take the size of the largest content, which
+makes a keypad's keys equal.
+
+```python
+import svgwriter as svg
+
+keys = [svg.VStack(svg.text(k, font_size=16), padding=10, align="center", background="box")
+        for k in "789456123"]
+zero = svg.VStack(svg.text("0", font_size=16), padding=10, align="center", background="box")
+pad = svg.Grid(*keys, zero, columns=3, gap=(6, 6))
+pad.span(zero, columns=3)
+print(pad.bbox)
+```
+
+`gap` is one length or `(column gap, row gap)`. In a cell, `justify` places a child horizontally and `align`
+vertically (CSS `justify-items` and `align-items`); both default to `"stretch"`, which sizes resizable
+children to the cell. `grid.span(child, columns=, rows=)` lets a child cover several cells; children fill
+the grid row by row, skipping cells already taken.
+
+`span` also fixes a child's cell with `column=` and `row=` (counted from 0). Fixed children are placed
+first and the rest fill the cells left free, so a short row needs no `Spacer` padding. Spans and positions
+may be fractions of a cell, for layouts in key units: a `columns=2.25` key is as wide as 2.25 cells plus
+1.25 gaps, so it lines up with the 1u keys around it.
+
+```python
+import svgwriter as svg
+
+key = lambda label: svg.VStack(svg.text(label, font_size=10), padding=4, align="center", background="box")
+tab, q, w, caps, a, enter = (key(label) for label in ("Tab", "Q", "W", "Caps", "A", "Enter"))
+board = svg.Grid(tab, q, w, caps, a, enter, columns=[24] * 4, rows=[24, 24], gap=2)
+board.span(tab, columns=1.5)
+board.span(caps, columns=1.75, row=1)
+board.span(enter, columns=1.25, column=2.75, row=1)
+print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.0 and 71.5: on the key-unit lattice
+```
+
+## Sizing children
+
+Each child fits its content unless told otherwise. `svg.layout.item(child, ...)` sets how layouts size and
+place one child and returns it, so it works inline. The options stay with the child, before or after it
+joins a layout; each call replaces the earlier options.
+
+| Option | Meaning |
+| --- | --- |
+| `grow` | share of a stack's free space along its axis, shared with spacers by weight |
+| `width`, `height` | the size the layout gives the child; `"50%"` is half the parent's inner box |
+| `min_width`, `max_width`, `min_height`, `max_height` | limits when the child grows, stretches or starts outside them |
+| `align` | the child's own alignment, in place of the parent's (`justify` too, in a grid) |
+| `pin`, `offset` | float the child over its parent; see [Overlays and pins](#overlays-and-pins) |
+
+```python
+import svgwriter as svg
+
+item = svg.layout.item
+search = item(svg.rect(0, 0, 10, 24, rx=4).as_role("box"), grow=1, max_width=240)
+bar = svg.HStack(svg.text("Find", font_size=14), search, item(svg.circle(0, 0, 6), align="center"),
+                 width=320, gap=8, padding=8)
+print(search.bbox.width)                      # the field takes the free width, up to 240
+```
+
+Growing stretches rects, images, text blocks and nested layouts; a shape that cannot stretch keeps its size
+and the space goes to its slot. A growing child capped by its `max_width` hands the rest to the other
+growing children and spacers.
+
+Layout groups take the same limits as arguments: `min_width`, `max_width`, `min_height` and `max_height`
+bound the outer size, whether it fits the content, is fixed, grows or is stretched by the parent.
+`aspect_ratio` (width divided by height) gives a frame its other side from one known side, or grows the
+short side of a frame that fits its content.
+
+A percentage (`width="50%"`, `max_width="25%"`) refers to the parent layout's inner box: its size minus
+padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
+
+```python
+import svgwriter as svg
+
+half = svg.VStack(svg.text("Left", font_size=12), width="50%", padding=8, background="box")
+tile = svg.VStack(svg.text("Square", font_size=12), aspect_ratio=1, padding=8, background="surface")
+page = svg.HStack(half, tile, width=400, gap=10)
+print(half.bbox.width, tile.bbox.width == tile.bbox.height)
+```
+
+## Wrapped text
+
+`svg.TextBlock` is text that breaks into lines to fit the width it is given: its own `width`, its
+`max_width`, or the width a stack gives it. It stays real SVG text, one `<text>` with a `<tspan>` per line,
+measured with the same font measurement the layout uses for every label. Font settings go on the block and
+the text inherits them.
+
+```python
+import svgwriter as svg
+
+caption = svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
+                        font_size=12, max_lines=2)
+card = svg.VStack(svg.rect(0, 0, 160, 90).as_role("accent"), caption, width=160, gap=6)
+print(caption.lines)                          # two lines, the second ending in an ellipsis
+```
+
+| Argument | Meaning |
+| --- | --- |
+| `max_lines` | most lines to show; the last one ends in `ellipsis` when words are left over |
+| `ellipsis` | the mark, `"…"` by default; `""` cuts without one |
+| `line_height` | baseline distance as a multiple of the font size (1.2) |
+| `align` | `"start"`, `"center"` or `"end"` for each line |
+
+In a `VStack` with a width the block wraps to that width; in a `VStack` sized by its content it wraps to
+the widest other child, so a caption never widens its card. In an `HStack` that is too narrow, text blocks
+narrow down to their longest word before the row overflows, and `item(block, grow=1)` lets a block take
+the free width. Newlines always break; a word longer than the width stays whole on its own line.
+
+## Overlays and pins
+
+`svg.Overlay` puts its children on top of each other, later ones painted over earlier ones, each aligned
+within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, `"center"` (the default),
+`"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The overlay is as large as its largest child.
+
+A pinned child floats over its parent instead of being laid out, so it does not change the parent's size or
+take room from neighbours. `pin="top_right"` puts the child's top-right corner on the parent's; a pair names
+the child's point and the parent's point, so `pin=("center", "top_right")` centres a badge on the corner.
+`offset` shifts it. Pins work in every layout group.
+
+`clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
+
+```python
+import svgwriter as svg
+
+item = svg.layout.item
+photo = svg.rect(0, 0, 160, 100).as_role("accent")
+badge = item(svg.circle(0, 0, 10).as_role("title"), pin=("center", "top_right"), offset=(-6, 6))
+card = svg.Overlay(photo, svg.text("Lagoon", font_size=14), badge, align="bottom_left", padding=8,
+                   clip=True, background=svg.rect(0, 0, 1, 1, rx=10).as_role("surface"))
+print(card.bbox)
+```
+
+## Changes re-lay the group out
+
+Layout is lazy. Nothing is computed while you build or edit: a group arranges itself when it or one of its
+children is measured (`bbox`, `place(...)`, `align(...)`) and before any output. Setting `gap`,
+`padding`, `width`, `align_items`, `justify_content`, the columns, or changing a child (its text, its size,
+a new child) all show on the next read.
+
+```python
+import svgwriter as svg
+
+label = svg.text("OK", font_size=14)
+button = svg.HStack(label, padding=(6, 12), background="box")
+print(button.bbox.width)
+label.text_content = "Continue"
+print(button.bbox.width)
+```
+
+Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
+everything inside it, each group once.
+
+Since nothing is remembered between reads, each read lays the tree out again. Reading many children in a
+loop (`[key.bbox for key in keys]`) therefore costs one layout per child; wrap the loop in
+`svg.layout.settled(...)` to lay out once and reuse it while you read (don't change the tree inside it).
+A group's own `bbox`, `visual_bbox` and outline already do this for their children.
+
+```python
+import svgwriter as svg
+
+grid = svg.Grid(*(svg.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2)
+with svg.layout.settled(grid):
+    corners = [(key.bbox.x, key.bbox.y) for key in grid]
+print(corners[21])                             # (12.0, 12.0)
+```
+
+## Shadows, glows and strokes take room
+
+Children are measured by their `visual_bbox`: the geometric `bbox` grown by half the stroke width,
+markers and filter effects such as drop shadows, glows and blurs (clipped to the filter region). A card
+with a shadow therefore keeps its shadow clear of the next card. Pass `measure="geometry"` to lay out
+by the bare geometry instead, letting effects overlap neighbours.
+
+```python
+import svgwriter as svg
+
+card = svg.rect(0, 0, 60, 30, rx=4, fill="white")
+card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+row = svg.HStack(card, svg.rect(0, 0, 60, 30, rx=4, fill="white"), gap=8)
+print(card.bbox, card.visual_bbox)
+print(row[1].bbox.x)                                     # 73: after the shadow, not at 68
+tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometry")
+```
+
+### Effects and layout size
+
+Because effects take room, an effect on a child grows the group around it: a glow on a key's legend makes
+the key taller and wider by the glow's reach. Two rules keep sized things at their size:
+
+- A group with a `background`, or a fixed `width` or `height` (on that axis), counts as its own box in its
+  parent. Its children's glows and shadows paint outside it without moving its neighbours, so a row of
+  keycaps stays evenly spaced however much the legends glow.
+- Inside a group, `measure="geometry"` lays the children out by their geometry, so the effect paints over
+  the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.
+
+A content-sized group without a background still grows by its children's effects, as before.
+
+```python
+import svgwriter as svg
+
+def key(label, measure="visual"):
+    legend = svg.text(label, font_size=12)
+    legend.filter = svg.filters.glow(radius=3)
+    return svg.VStack(legend, padding=6, align="center", background="box", measure=measure)
+
+print(round(key("A").bbox.height, 1))                       # 37.4: grown by the glow
+print(round(key("A", measure="geometry").bbox.height, 1))   # 25.4: the text and padding only
+
+def cap(**size):
+    face = svg.rect(0, 0, 20, 20, fill="white")
+    face.filter = svg.filters.glow(radius=3)
+    return svg.VStack(face, measure="geometry", **size)
+
+print(svg.HStack(cap(), cap(), gap=2).bbox.width)                   # 66: room for both glows
+print(svg.HStack(cap(width=20), cap(width=20), gap=2).bbox.width)   # 42: the glows paint over the gap
+```
+
+## Layout order and drawing order
+
+A frame keeps the layout order of its children (its `slots`) apart from their drawing order.
+`to_front()`, `to_back()`, `bring_forward()`, `send_backward()`, `swap()` and `sort()` change only which
+child paints over which; nothing moves. `move(child, index)` changes the place in the layout and leaves
+the drawing order alone. It works for stacks and grids.
+
+```python
+import svgwriter as svg
+
+a, b, c = (svg.rect(0, 0, 20, 20, fill=color) for color in ("tomato", "gold", "teal"))
+row = svg.HStack(a, b, c, gap=4)
+a.to_front()              # a now paints over b and c, still first in the row
+row.move(c, 0)            # c goes first in the row, still painted between b and a
+print([round(child.bbox.x) for child in row.slots])
+```
+
+## Text sizes
+
+Text is measured by its line box: the advance width of its characters, shaped like the renderer shapes
+them, and the font's ascent and descent. Labels of one font size have one height whatever their letters,
+so a row of `"7"` and `"-"` keys lines up.
+
+## Units
+
+Lengths are numbers of user units or lengths with units: `"2mm"`, `svg.mm(2)`, `"0.5in"`. In a document
+whose `viewBox` counts in a physical unit, as `svg.Document(size="a4")` does in millimetres, lengths with
+units convert to that unit, so `gap=svg.mm(2)` is two millimetres on paper, as it is for attributes
+and path tools.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(size="a6-landscape")
+panel = doc.add(svg.VStack(doc.rect(0, 0, 40, 10), doc.rect(0, 0, 40, 10), gap=svg.mm(3), padding="5mm"))
+print(panel.bbox)
+```
+
+## Output and export
+
+A layout writes `<g transform="...">` groups and sized rects: no CSS layout and no `foreignObject`. Read
+back with `svg.parse` or `Document.open`, the groups are plain groups. PDF, PowerPoint, PNG and every
+other format draw the same positions as the SVG.
+
+`group.arrange()` places the children at once, for code that reads a child's `matrix` directly. A clone of a
+layout is a live layout too: changing its gap re-lays out the copy only.

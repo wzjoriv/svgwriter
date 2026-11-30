@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.ops._path_effects - svgwriter 2.25.0</title>
+        <title>svgwriter.ops._path_effects - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -348,8 +348,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">StampOrient</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">StampOrient</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"dash"</span><span class="p">,</span> <span class="s2">"roughen"</span><span class="p">,</span> <span class="s2">"stamp"</span><span class="p">,</span> <span class="s2">"taper"</span><span class="p">]</span>
 
@@ -365,7 +364,7 @@
 
 <div class="viewcode-block" id="roughen">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.roughen">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">roughen</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">deviation</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">roughen</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">segment</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">deviation</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
             <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The outline of *item* broken into *segment*-long pieces, each end moved up to *deviation* at random.</span>
 
@@ -373,9 +372,9 @@
 <span class="sd">    ----------</span>
 <span class="sd">    item : Element or PathData</span>
 <span class="sd">        The outline.</span>
-<span class="sd">    segment : float or Length, optional</span>
+<span class="sd">    segment : float, str or Length, optional</span>
 <span class="sd">        Length of the pieces. Defaults to None, 4 CSS pixels.</span>
-<span class="sd">    deviation : float or Length, optional</span>
+<span class="sd">    deviation : float, str or Length, optional</span>
 <span class="sd">        Largest move of a piece's end. Defaults to None, 1.5 CSS pixels.</span>
 <span class="sd">    seed : int, optional</span>
 <span class="sd">        Random seed; the same seed gives the same wobble. Defaults to 0.</span>
@@ -407,17 +406,17 @@
 
 <div class="viewcode-block" id="dash">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.dash">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">dash</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="o">*</span><span class="n">intervals</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dash</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="o">*</span><span class="n">intervals</span><span class="p">:</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The outline of *item* cut into dashes: the on pieces as open paths, ready to stroke.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    item : Element or PathData</span>
 <span class="sd">        The outline.</span>
-<span class="sd">    *intervals : float or Length</span>
+<span class="sd">    *intervals : float, str or Length</span>
 <span class="sd">        Dash and gap lengths, alternating, as in ``stroke-dasharray`` (an odd count is repeated). None given</span>
 <span class="sd">        means 6 and 4 CSS pixels.</span>
-<span class="sd">    offset : float or Length, optional</span>
+<span class="sd">    offset : float, str or Length, optional</span>
 <span class="sd">        Distance into the pattern where the outline starts. Defaults to 0.</span>
 
 <span class="sd">    Returns</span>
@@ -450,7 +449,7 @@
 
 <div class="viewcode-block" id="stamp">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.stamp">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">stamp</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">spacing</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">stamp</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">spacing</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
           <span class="n">orient</span><span class="p">:</span> <span class="n">StampOrient</span> <span class="o">=</span> <span class="s2">"rotate"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Copies of *shape* placed every *spacing* along the outline of *item*.</span>
 
@@ -460,9 +459,9 @@
 <span class="sd">        The path to follow.</span>
 <span class="sd">    shape : Element or PathData</span>
 <span class="sd">        What to stamp, drawn around its own origin (the origin lands on the path).</span>
-<span class="sd">    spacing : float or Length, optional</span>
+<span class="sd">    spacing : float, str or Length, optional</span>
 <span class="sd">        Distance between copies. Defaults to None, 10 CSS pixels.</span>
-<span class="sd">    offset : float or Length, optional</span>
+<span class="sd">    offset : float, str or Length, optional</span>
 <span class="sd">        Distance along the path of the first copy. Defaults to 0.</span>
 <span class="sd">    orient : {"rotate", "translate", "morph"}, optional</span>
 <span class="sd">        Turn each copy with the path, keep it upright, or bend it along the path. Defaults to "rotate".</span>
@@ -508,7 +507,7 @@
 
 <div class="viewcode-block" id="taper">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.taper">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">taper</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="o">*</span><span class="n">widths</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">taper</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="o">*</span><span class="n">widths</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
           <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">TAPER_SAMPLES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The outline of a stroke along *item* whose width changes from start to end, as a shape to fill.</span>
 
@@ -516,7 +515,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    item : Element or PathData</span>
 <span class="sd">        The centre line.</span>
-<span class="sd">    *widths : float, Length or callable</span>
+<span class="sd">    *widths : float, str, Length or callable</span>
 <span class="sd">        Widths spread evenly along the line: ``1, 8, 1`` swells in the middle, ``6, 0`` thins to a point, one</span>
 <span class="sd">        width gives an even stroke. A single function of the position ``0..1`` along the line gives the width</span>
 <span class="sd">        in user units. None given means 1, 6 and 1 CSS pixels.</span>
@@ -614,7 +613,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../../../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

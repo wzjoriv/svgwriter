@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.filters._lights - svgwriter 2.25.0</title>
+        <title>svgwriter.library.filters._lights - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -327,9 +327,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CompositeOperator</span><span class="p">,</span>
     <span class="n">FeComposite</span><span class="p">,</span>
@@ -343,10 +342,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">LIGHT_AMBIENT</span><span class="p">,</span> <span class="n">LIGHT_HEIGHT</span><span class="p">,</span> <span class="n">SPOT_CONE</span><span class="p">,</span> <span class="n">SPOT_FOCUS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">region</span>
 
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"point_light"</span><span class="p">,</span> <span class="s2">"spot_light"</span><span class="p">]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_shaded</span><span class="p">(</span><span class="n">light</span><span class="p">:</span> <span class="n">FePointLight</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_shaded</span><span class="p">(</span><span class="n">light</span><span class="p">:</span> <span class="n">FePointLight</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The element's colors times *light* falling on its flat surface, plus *ambient* of the colors unlit."""</span>
     <span class="n">lit</span> <span class="o">=</span> <span class="n">FeDiffuseLighting</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">,</span> <span class="n">surface_scale</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">diffuse_constant</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                             <span class="n">lighting_color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
@@ -360,7 +362,7 @@
 <div class="viewcode-block" id="point_light">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.point_light">[docs]</a>
 <span class="nd">@filter</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">point_light</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_HEIGHT</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">point_light</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_HEIGHT</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span>
                 <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AMBIENT</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A bare bulb above the element: brightest under the light, falling off with distance.</span>
 
@@ -402,7 +404,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.spot_light">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spot_light</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_HEIGHT</span><span class="p">,</span> <span class="n">focus</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPOT_FOCUS</span><span class="p">,</span>
-               <span class="n">cone</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPOT_CONE</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AMBIENT</span><span class="p">,</span>
+               <span class="n">cone</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPOT_CONE</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AMBIENT</span><span class="p">,</span>
                <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A stage spot: a cone of light from (*x*, *y*) aimed at the middle of the element.</span>
 
@@ -471,7 +473,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

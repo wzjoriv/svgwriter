@@ -8,11 +8,16 @@ on arrival.
 - **Words.** Full English words; abbreviations only where they are the established spelling (`bbox`, `rgb`,
   `id`, `svg`, `pptx`, `dpi`, `url`, `iri`). `snake_case` for functions, methods, properties and modules,
   `PascalCase` for classes, `UPPER_CASE` for constants. Common spellings stay short (`svg.mm`, `el.t`).
-- **Property or method.** A property for a cheap, side-effect-free value with no arguments (`length`, `bbox`,
-  `position`); a method for anything that takes arguments, does real work or may fail (`local_bbox()`,
-  `rasterize()`).
+- **Property or method.** A property for a side-effect-free value with no arguments (`length`, `bbox`,
+  `position`); a method for anything that takes arguments or may fail (`rasterize()`, `stroked()`). A
+  property may do real work when it is cached and invalidated on change (`exact_bbox`).
 - **Coordinates.** Properties and probes work in parent coordinates (`bbox`, `position`, `at`); the `local_`
   prefix means the element's own coordinates. Geometry attributes (`cx`, `width`) are always local.
+- **Boxes.** Every box is named `[space_][kind_]bbox`. Space: none is the parent's coordinates, `local_` the
+  element's own coordinates before its transform. Kind: none is the geometry, `visual_` what is painted
+  (stroke, markers, filter effects), `exact_` the tight outline from the curves. All four (`bbox`,
+  `local_bbox`, `visual_bbox`, `exact_bbox`) are properties, kept per element until anything changes;
+  `svg.ops.exact_bbox(item)` is the function form. Text adds `local_visible_bbox` (own coordinates, only characters not hidden), cached the same way.
 - **Collections.** Plural module names for catalogues (`svg.paths`, `svg.gradients`, `svg.themes`); inside
   them, don't repeat the module name (`svg.graphs.draw`, not `draw_graph`).
 - **Preset names** name the look, so adjectives are fine (`"dashed"`, `"rounded"`).
@@ -35,7 +40,11 @@ Methods that return a new element are named as follows:
 
 - **The plain verb**: `roughen`, `taper`, `round_corners`, `simplify`, `dash`, `stamp`, `union`, `clone`.
 - **The past participle only where the plain verb is already an attribute name**: `stroked` (`stroke` is the
-  paint attribute), `transformed` (`transform` is the attribute).
+  paint attribute), `transformed` (`transform` is the attribute). A value type's method may mirror such an
+  element or ops name when it means the same thing (`PathData.transformed`).
+- **`with_<field>()`** is the copy-with-change spelling for immutable values.
+- **Adjectives are not verb results.** Names such as `faded`, `frosted`, `embossed`, `computed`, `specified`
+  and `registered` describe a state, so the verb rule does not apply to them.
 - **`to_<type>()`** converts to another type (`to_path`, `to_image`, `to_matrix`).
 - **`as_<type>(value)`** is a module-level coercion that returns the value unchanged when it already has the
   type (`as_color`, `as_transform`), like `np.asarray`. `el.as_role` is the one method with the prefix.

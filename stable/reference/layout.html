@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Layout - svgwriter 2.25.0</title>
+        <title>Layout - svgwriter 2.26.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.25.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.25.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.25.0</span>
+  <span class="sidebar-versions-label">2.26.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -788,23 +788,6 @@ the frame without changing its size, so its parent leaves no room for them.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.layout.Frame.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/layout/_frame.html#Frame.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Frame.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>The frame’s box: its local origin to its outer size.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox</em> – <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> after arranging.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=18.0, height=10.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Frame.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/layout/_frame.html#Frame.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.layout.Frame.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Union of the arranged children’s outlines.</p>
@@ -858,7 +841,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-20-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Grid.columns">
@@ -873,7 +856,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -889,7 +872,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -906,7 +889,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-23-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -928,7 +911,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -944,7 +927,7 @@ or fixed to a cell.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-25-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -990,7 +973,7 @@ the span; rows past the grid’s <cite>rows</cite> are added as needed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-26-0-0.svg" />
 </figure>
 <p>Key units: a 1.5u key next to 1u keys, and a key placed in the second row.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tab</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
@@ -1002,7 +985,7 @@ the span; rows past the grid’s <cite>rows</cite> are added as needed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-27-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-26-1-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1021,7 +1004,7 @@ the span; rows past the grid’s <cite>rows</cite> are added as needed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-27-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.HStack.axis">
@@ -1069,7 +1052,7 @@ the box; in an overlay sized by its content, percentages refer to the largest of
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-28-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Overlay.align_items">
@@ -1085,7 +1068,7 @@ the box; in an overlay sized by its content, percentages refer to the largest of
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-29-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1113,7 +1096,7 @@ distribute. In the output a spacer is an empty <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-30-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Spacer.grow">
@@ -1158,7 +1141,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-32-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Stack.axis">
@@ -1179,7 +1162,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-34-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1196,7 +1179,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-34-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1218,7 +1201,7 @@ like CSS <code class="docutils literal notranslate"><span class="pre">justify-co
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-36-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1262,9 +1245,9 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-37-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-36-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-37-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-37-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-36-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-36-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1287,7 +1270,7 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-38-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-37-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1303,7 +1286,7 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-39-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-38-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1331,7 +1314,7 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-41-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-40-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1348,7 +1331,7 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-42-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-41-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1385,7 +1368,7 @@ text block narrows down to its longest word before the row overflows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-44-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-43-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.layout.VStack.axis">
@@ -1465,9 +1448,9 @@ the next measure.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-45-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-45-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-44-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-44-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-45-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-45-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-44-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-44-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1495,7 +1478,7 @@ children’s transforms (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-46-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-45-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1530,7 +1513,7 @@ Joins an enclosing block.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-47-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-46-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1612,7 +1595,6 @@ Joins an enclosing block.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.background"><code class="docutils literal notranslate"><span class="pre">Frame.background</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.arrange"><code class="docutils literal notranslate"><span class="pre">Frame.arrange()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.visual_bbox"><code class="docutils literal notranslate"><span class="pre">Frame.visual_bbox</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_bbox"><code class="docutils literal notranslate"><span class="pre">Frame.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Frame.local_outline"><code class="docutils literal notranslate"><span class="pre">Frame.local_outline()</span></code></a></li>
 </ul>
 </li>
@@ -1672,7 +1654,7 @@ Joins an enclosing block.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=e13bff5c"></script>
+</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

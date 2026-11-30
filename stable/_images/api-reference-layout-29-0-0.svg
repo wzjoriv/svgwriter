@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="106.25" viewBox="-2 -2 64 34" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 24 24" version="1.1">
   <g>
-    <rect x="0" y="0" width="60" height="30" rx="6"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(25 10)"/>
-    <text font-size="12" transform="translate(17.5 19.1602)">Sale</text>
+    <rect x="0" y="0" width="20" height="20"/>
+    <rect x="0" y="0" width="4" height="4" transform="translate(16 16)"/>
   </g>
 </svg>
