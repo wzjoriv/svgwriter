@@ -10,12 +10,13 @@ from typing import IO, TYPE_CHECKING, Any
 
 from ..._internal._constants import SVG_NS, XLINK_NS
 from ...model.elements.core import Category, Element
-from ._constants import NAMESPACE_DECLARATION, RANK
+from ._constants import NAMESPACE_DECLARATION, RANK, STANDARD_NAMESPACES, STANDARD_PREFIXES
 
 if TYPE_CHECKING:
     from ...types import PathLike
 
-__all__ = ["default_namespaces", "inline_content", "open_text", "ordered", "used_namespaces"]
+__all__ = ["default_namespaces", "inline_content", "is_foreign_attribute", "is_foreign_element", "open_text", "ordered",
+           "used_namespaces"]
 
 
 def ordered(attributes: dict[str, Any]) -> list[tuple[str, Any]]:
@@ -27,6 +28,23 @@ def ordered(attributes: dict[str, Any]) -> list[tuple[str, Any]]:
 def default_namespaces() -> dict[str, str]:
     """The ``xmlns`` and ``xmlns:xlink`` declarations written on a root."""
     return {"xmlns": SVG_NS, "xmlns:xlink": XLINK_NS}
+
+
+def is_foreign_element(element: Element) -> bool:
+    """Whether *element* is in a namespace other than SVG (``<sodipodi:namedview>``, a future metadata tag)."""
+    namespace = getattr(element, "namespace", None)
+    return bool(namespace) and namespace != SVG_NS
+
+
+def is_foreign_attribute(key: str) -> bool:
+    """Whether attribute *key* (``{uri}name``, ``prefix:name`` or an ``xmlns:prefix`` declaration) is outside the
+    standard SVG, XLink and XML namespaces. Plain SVG output drops exactly these."""
+    if key.startswith("{"):
+        return key[1:].partition("}")[0] not in STANDARD_NAMESPACES
+    prefix, colon, local = key.partition(":")
+    if not colon:
+        return False
+    return (local if prefix == NAMESPACE_DECLARATION else prefix) not in STANDARD_PREFIXES
 
 
 def inline_content(element: Element) -> bool:
