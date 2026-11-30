@@ -34,6 +34,7 @@ from ._constants import (
 )
 from ._drawingml import read_gradient, read_line_style
 from ._pptx import _a
+from ._pptx_curved import preset_data
 from ._pptx_presets import preset_points
 from ._pptx_timing_read import read_timing, read_triggers
 
@@ -169,11 +170,12 @@ def _scheme(shape: Any) -> dict[str, str]:
         return {}
     cached = _SCHEMES.get(master)
     if cached is None:
-        cached = _SCHEMES[master] = _read_scheme(master)
+        cached = _SCHEMES[master] = read_scheme(master)
     return cached
 
 
-def _read_scheme(master: Any) -> dict[str, str]:
+def read_scheme(master: Any) -> dict[str, str]:
+    """The colour scheme of the theme related to a slide master or document part, by slot, as ``#rrggbb``."""
     from lxml import etree  # type: ignore[attr-defined]
 
     try:
@@ -360,6 +362,9 @@ def _preset_path(name: str | None, left: float, top: float, width: float, height
         return Line(left, top, left + width, top + height).local_outline()
     points = preset_points(str(name), left, top, width, height, adjust)
     if points is None:
+        curved = preset_data(str(name), left, top, width, height, adjust)
+        if curved is not None:
+            return curved
         warnings.warn(f"PowerPoint shape {name!r} is not supported yet; drawn as its box", stacklevel=6)
         return Rect(left, top, width, height).local_outline()
     return Polygon(points).local_outline()

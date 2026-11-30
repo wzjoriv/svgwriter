@@ -60,12 +60,21 @@ returning them. `seed=` makes random layouts reproducible.
   as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
   boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
   presets, with the same paints and links.
+  Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
+  lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
+  plus, clouds, the rectangle, rounded rectangle, ellipse and cloud callouts (the cloud callout's bubbles
+  are approximate), and the flowchart shapes (process, alternate process, decision, terminator, document,
+  multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
+  delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
+  punched tape). Any other preset warns and keeps its box. Theme colours (`schemeClr` with `lumMod`,
+  `lumOff`, `tint` and `shade`) resolve through the deck's theme.
 - `.docx` out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
   with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
   headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
   bottom like Markdown, with each run's bold, italics, underline, strike-through, size, colour and
   font as a styled `<tspan>`. Inline pictures and shapes take their place in the flow; floating ones
-  keep their position, and their text boxes come back as text. Table cells are read as paragraphs.
+  keep their position, and their text boxes come back as text. Shape and text colours taken from the
+  document's theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
   A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
   rightmost shape (Word records no width for it). Links are dropped, and reported.
 - `.xlsx` out: the drawing as a picture at its natural size.

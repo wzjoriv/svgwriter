@@ -1,5 +1,5 @@
 """
-Outlines of common PowerPoint preset shapes (``<a:prstGeom prst=...>``) at their default proportions.
+Outlines of common straight-edged PowerPoint preset shapes (``<a:prstGeom prst=...>``), flowchart ones included.
 """
 
 from __future__ import annotations
@@ -80,6 +80,16 @@ _PRESETS: dict[str, Callable[[float, float, float, Adjust], Points]] = {
     "downArrow": lambda w, h, m, a: _vertical_arrow(w, h, m, a, "down"),
     "star5": lambda w, h, m, a: _star(w, h, a),
     "plus": _plus,
+    "flowChartDecision": lambda w, h, m, a: [(w / 2, 0), (w, h / 2), (w / 2, h), (0, h / 2)],
+    "flowChartMerge": lambda w, h, m, a: [(0, 0), (w, 0), (w / 2, h)],
+    "flowChartExtract": lambda w, h, m, a: [(w / 2, 0), (w, h), (0, h)],
+    "flowChartCollate": lambda w, h, m, a: [(0, 0), (w, 0), (0, h), (w, h)],
+    "flowChartInputOutput": lambda w, h, m, a: [(w / 5, 0), (w, 0), (w * 4 / 5, h), (0, h)],
+    "flowChartManualInput": lambda w, h, m, a: [(0, h / 5), (w, 0), (w, h), (0, h)],
+    "flowChartPreparation": lambda w, h, m, a: [(0, h / 2), (w / 5, 0), (w * 4 / 5, 0), (w, h / 2),
+                                                (w * 4 / 5, h), (w / 5, h)],
+    "flowChartOffpageConnector": lambda w, h, m, a: [(0, 0), (w, 0), (w, h * 0.8), (w / 2, h), (0, h * 0.8)],
+    "flowChartPunchedCard": lambda w, h, m, a: [(w / 5, 0), (w, 0), (w, h), (0, h), (0, h / 5)],
 }
 
 
