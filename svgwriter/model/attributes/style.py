@@ -8,6 +8,7 @@ from collections.abc import Iterable, Iterator, MutableMapping
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._generation import bump
 from .names import PRESENTATION_ATTRIBUTES, svg_name
 
 if TYPE_CHECKING:
@@ -104,9 +105,11 @@ class Style(MutableMapping[str, object]):
             self._data.pop(_css_name(key), None)
         else:
             self._data[_css_name(key)] = value
+        bump()
 
     def __delitem__(self, key: str) -> None:
         del self._data[_css_name(key)]
+        bump()
 
     def __iter__(self) -> Iterator[str]:
         return iter(self._data)

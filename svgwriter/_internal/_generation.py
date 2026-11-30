@@ -1,0 +1,230 @@
+"""
+The tree generation: a marker that moves on every change to any element, so a cached result can tell it is stale.
+
+Layout groups stamp their arrangement with the generation it was made at and arrange again only once the
+generation has moved. Every write bumps it: attribute and child edits (through the tracked ``attributes``
+and ``children`` containers), instance fields set on an element, inline style edits and the side tables
+the cascade and layouts read (class rules, document themes, layout options, registered typefaces).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from typing import Any, SupportsIndex, TypeVar
+
+__all__ = ["Attributes", "Children", "bump", "generation", "tracked_attributes", "tracked_children"]
+
+T = TypeVar("T")
+
+_CURRENT: list[object | None] = [None]
+"""The current generation, a fresh object made on demand; every change resets it to None.
+
+A write is a single store, and two reads with no change between them get the same object.
+"""
+
+
+def bump() -> None:
+    """Move the generation on; call it after a change that can affect measuring, layout or output.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import bump, generation
+    >>> before = generation()
+    >>> bump()
+    >>> generation() is before
+    False
+    """
+    _CURRENT[0] = None
+
+
+def generation() -> object:
+    """The current generation; the same object means nothing changed in between.
+
+    Returns
+    -------
+    object
+        A marker compared by identity.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._generation import generation
+    >>> el = svg.rect(0, 0, 1, 1)
+    >>> before = generation()
+    >>> generation() is before
+    True
+    >>> el.attributes["width"] = 2
+    >>> generation() is before
+    False
+    """
+    current = _CURRENT[0]
+    if current is None:
+        current = _CURRENT[0] = object()
+    return current
+
+
+class Attributes(dict[str, Any]):
+    """An element's attribute dict that bumps the generation on every write.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import Attributes, generation
+    >>> attributes = Attributes(width=1)
+    >>> before = generation()
+    >>> attributes["width"] = 2
+    >>> generation() is not before
+    True
+    """
+
+    __slots__ = ()
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        dict.__setitem__(self, key, value)
+        _CURRENT[0] = None
+
+    def __delitem__(self, key: str) -> None:
+        dict.__delitem__(self, key)
+        _CURRENT[0] = None
+
+    def __ior__(self, other: Any) -> Attributes:  # type: ignore[override,misc]
+        dict.update(self, other)
+        _CURRENT[0] = None
+        return self
+
+    def pop(self, *args: Any) -> Any:  # type: ignore[override]
+        try:
+            return dict.pop(self, *args)
+        finally:
+            _CURRENT[0] = None
+
+    def popitem(self) -> tuple[str, Any]:
+        try:
+            return dict.popitem(self)
+        finally:
+            _CURRENT[0] = None
+
+    def clear(self) -> None:
+        dict.clear(self)
+        _CURRENT[0] = None
+
+    def update(self, *args: Any, **kwargs: Any) -> None:
+        dict.update(self, *args, **kwargs)
+        _CURRENT[0] = None
+
+    def setdefault(self, key: str, default: Any = None) -> Any:
+        try:
+            return dict.setdefault(self, key, default)
+        finally:
+            _CURRENT[0] = None
+
+
+class Children(list[T]):
+    """An element's child list that bumps the generation on every edit.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import Children, generation
+    >>> children = Children()
+    >>> before = generation()
+    >>> children.append("text")
+    >>> generation() is not before
+    True
+    """
+
+    __slots__ = ()
+
+    def __setitem__(self, index: Any, value: Any) -> None:
+        list.__setitem__(self, index, value)
+        _CURRENT[0] = None
+
+    def __delitem__(self, index: SupportsIndex | slice) -> None:
+        list.__delitem__(self, index)
+        _CURRENT[0] = None
+
+    def __iadd__(self, other: Iterable[T]) -> Children[T]:  # type: ignore[override,misc]
+        list.extend(self, other)
+        _CURRENT[0] = None
+        return self
+
+    def __imul__(self, times: SupportsIndex) -> Children[T]:  # type: ignore[override,misc]
+        list.__imul__(self, times)
+        _CURRENT[0] = None
+        return self
+
+    def append(self, value: T) -> None:
+        list.append(self, value)
+        _CURRENT[0] = None
+
+    def extend(self, values: Iterable[T]) -> None:
+        list.extend(self, values)
+        _CURRENT[0] = None
+
+    def insert(self, index: SupportsIndex, value: T) -> None:
+        list.insert(self, index, value)
+        _CURRENT[0] = None
+
+    def remove(self, value: T) -> None:
+        list.remove(self, value)
+        _CURRENT[0] = None
+
+    def pop(self, index: SupportsIndex = -1) -> T:
+        try:
+            return list.pop(self, index)
+        finally:
+            _CURRENT[0] = None
+
+    def clear(self) -> None:
+        list.clear(self)
+        _CURRENT[0] = None
+
+    def sort(self, *args: Any, **kwargs: Any) -> None:
+        list.sort(self, *args, **kwargs)
+        _CURRENT[0] = None
+
+    def reverse(self) -> None:
+        list.reverse(self)
+        _CURRENT[0] = None
+
+
+def tracked_attributes(value: Any) -> Attributes:
+    """*value* as a tracked attribute dict: itself when it already is one, else a tracked copy.
+
+    Parameters
+    ----------
+    value : mapping
+        The attributes.
+
+    Returns
+    -------
+    Attributes
+        The tracked dict.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import tracked_attributes
+    >>> type(tracked_attributes({"x": 1})).__name__
+    'Attributes'
+    """
+    return value if type(value) is Attributes else Attributes(value)
+
+
+def tracked_children(value: Any) -> Children[Any]:
+    """*value* as a tracked child list: itself when it already is one, else a tracked copy.
+
+    Parameters
+    ----------
+    value : iterable
+        The children.
+
+    Returns
+    -------
+    Children
+        The tracked list.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import tracked_children
+    >>> type(tracked_children(["a"])).__name__
+    'Children'
+    """
+    return value if type(value) is Children else Children(value)
