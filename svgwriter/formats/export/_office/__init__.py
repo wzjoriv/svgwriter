@@ -7,7 +7,7 @@ from __future__ import annotations
 import importlib
 import io
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_INCH
 from ...._internal._platform import missing
@@ -15,16 +15,13 @@ from ....errors import OfficeExtraError
 from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY
 from ..._format import Format
 from ..._sniff import zip_names
-from ._constants import FALLBACK_DPI, PICTURE_SCALE
+from .._fallback import FALLBACK_DPI, Fallback, effect_scale
+from ._constants import PICTURE_SCALE
 
 if TYPE_CHECKING:
     from ....document import Document
 
 __all__: list[str] = []
-
-Fallback = Literal["image", "drop"]
-"""What an office export does with filters and masks: draw a picture of the element, or drop the effect."""
-
 
 
 def require(module: str) -> Any:
@@ -92,8 +89,8 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     """
     from ._pptx import write_pptx
 
-    scale = dpi / PX_PER_INCH if fallback == "image" else None
-    return write_pptx(list(document) if isinstance(document, Sequence) else [document], effect_scale=scale)
+    return write_pptx(list(document) if isinstance(document, Sequence) else [document],
+                      effect_scale=effect_scale(fallback, dpi))
 
 
 def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document]:
@@ -198,7 +195,7 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     """
     from ._docx import write_docx
 
-    return write_docx(document, effect_scale=dpi / PX_PER_INCH if fallback == "image" else None)
+    return write_docx(document, effect_scale=effect_scale(fallback, dpi))
 
 
 def xlsx(document: Document) -> bytes:

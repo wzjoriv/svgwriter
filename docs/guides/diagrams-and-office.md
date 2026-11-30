@@ -115,10 +115,20 @@ dropped, and listed in the export's one report (see below).
 
 TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks;
-everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes without the
-effect instead, and `dpi=` sets the pictures' resolution (192 by default). Text stays editable text boxes,
-so a filter on text (a neon glow) is dropped. The other flattened formats skip masks and filters;
+filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+picture of how it looks, placed over the element's painted area (a drop shadow's picture is larger than
+its shape); everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes
+without the effect instead, exactly as before, and `dpi=` sets the pictures' resolution (192 by default).
+Text stays editable text, so a filter on text (a neon glow) is dropped.
+
+- **Excalidraw** embeds each picture as an image element with its file.
+- **EPS** writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
+  under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.
+- **TikZ**, **DXF**, **HPGL** and **G-code** cannot hold pictures, so they keep the shapes without the
+  effect and the report says so: `dxf: 1 filter dropped; 1 mask dropped (this format cannot hold
+  pictures to draw them)`.
+- **PDF** draws filters and masks itself, as pixels where needed, so it needs no fallback.
+
 `el.to_image(scale=...)` turns any element into a picture by hand.
 
 Each export says what it changed in one `svg.errors.ExportLossWarning`, grouped and counted: pictures,
