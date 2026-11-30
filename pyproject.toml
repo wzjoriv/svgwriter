@@ -99,6 +99,7 @@ dev = [
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
+    "playwright",
     "ruff>=0.6",
     "pyright>=1.1.400",
     "tomli; python_version < '3.11'",
