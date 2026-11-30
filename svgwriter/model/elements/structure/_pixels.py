@@ -5,6 +5,8 @@ Numpy pixel storage for ``<image>``: color channels plus a separate alpha plane.
 from __future__ import annotations
 
 import base64
+import hashlib
+import struct
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -12,7 +14,7 @@ import skia
 
 from ...._internal._constants import DEFAULT_PRECISION
 from ...._internal._drawable import Drawable, pixels_picture
-from ._constants import CHANNEL_MAX, DATA_URI_PREFIX
+from ._constants import CHANNEL_MAX, DATA_URI_PREFIX, JPEG_MAGIC
 from ._pixel_compositing import PixelCompositing
 
 if TYPE_CHECKING:
@@ -43,7 +45,9 @@ class Pixels(PixelCompositing, Drawable):
     to it. Both are in ``0..1``. A fully opaque image keeps ``alpha`` as the
     scalar ``1.0`` and a uniform one as a float; otherwise alpha is a
     ``float32`` array kept in the shape given (a row, column or full grid),
-    so it stays small. Written as a PNG ``data:`` URI.
+    so it stays small. Written as a PNG ``data:`` URI, except pixels decoded
+    from an unedited JPEG file (see :meth:`keep_source`) and pixels given an
+    explicit JPEG embedding (see :meth:`embed_as`).
 
     Parameters
     ----------
@@ -67,12 +71,15 @@ class Pixels(PixelCompositing, Drawable):
     Pixels(2x3, channels=3, opaque=True)
     """
 
-    __slots__ = ("_alpha", "_color", "_source")
+    __slots__ = ("_alpha", "_color", "_digest", "_embed", "_original", "_source")
 
     def __init__(self, color: np.ndarray | None, alpha: np.ndarray | float = 1.0, source: str | None = None) -> None:
         self._color = color
         self._alpha = alpha
         self._source = source
+        self._original: bytes | None = None
+        self._digest: bytes | None = None
+        self._embed: int | None = None
 
     @classmethod
     def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None) -> Pixels:
@@ -174,6 +181,83 @@ class Pixels(PixelCompositing, Drawable):
             return cls.from_array(decode_tiff(data))
         return cls.from_array(_profiled_rgba(data, profile, intent))
 
+    def keep_source(self, data: bytes) -> Pixels:
+        """Remember the JPEG file these pixels were decoded from, to embed it unchanged.
+
+        While the pixels stay exactly as decoded (and opaque), :meth:`svg_value` writes the
+        original JPEG bytes instead of re-encoding, so a photo keeps its file size. Any edit to
+        the color or alpha falls back to PNG. Ignored for other formats and for JPEGs whose
+        EXIF orientation would make viewers rotate them.
+
+        Parameters
+        ----------
+        data : bytes
+            The file contents the pixels were decoded from.
+
+        Returns
+        -------
+        Pixels
+            This object.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from svgwriter.model.elements.structure import Pixels
+        >>> jpeg = Pixels.from_array(np.zeros((8, 8, 3))).encode("jpeg")
+        >>> px = Pixels.decode(jpeg).keep_source(jpeg)
+        >>> px.svg_value().startswith("data:image/jpeg;base64,")
+        True
+        >>> px.color[0, 0, 0] = 1.0
+        >>> px.svg_value().startswith("data:image/png;base64,")
+        True
+        """
+        if data[:3] == JPEG_MAGIC and _jpeg_orientation(data) == 1:
+            self._original = bytes(data)
+            self._digest = self._fingerprint()
+        return self
+
+    def embed_as(self, format: str = "png", *, quality: int = 90) -> Pixels:
+        """Choose how :meth:`svg_value` writes the pixels.
+
+        Parameters
+        ----------
+        format : {"png", "jpeg"}, optional
+            ``"jpeg"`` embeds a lossy JPEG at `quality`, much smaller for photos; pixels with
+            transparency stay PNG because JPEG has no alpha. Defaults to ``"png"``.
+        quality : int, optional
+            JPEG quality, 1 to 100. Defaults to 90.
+
+        Returns
+        -------
+        Pixels
+            This object.
+
+        Raises
+        ------
+        ValueError
+            If `format` is not ``"png"`` or ``"jpeg"``, or `quality` is outside 1 to 100.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from svgwriter.model.elements.structure import Pixels
+        >>> Pixels.from_array(np.zeros((8, 8, 3))).embed_as("jpeg", quality=80).svg_value()[:23]
+        'data:image/jpeg;base64,'
+        """
+        name = {"jpg": "jpeg"}.get(format.lower(), format.lower())
+        if name not in ("png", "jpeg"):
+            raise ValueError(f"embedded images can be 'png' or 'jpeg', got {format!r}")
+        if not 1 <= quality <= 100:
+            raise ValueError(f"quality must be 1 to 100, got {quality}")
+        self._embed = None if name == "png" else int(quality)
+        return self
+
+    def _fingerprint(self) -> bytes:
+        return hashlib.blake2b(np.ascontiguousarray(self.color).data, digest_size=16).digest()
+
+    def _opaque(self) -> bool:
+        return bool(np.isscalar(self.alpha) and self.alpha == 1.0)
+
     def _load(self) -> None:
         if self._color is None:
             assert self._source is not None
@@ -270,7 +354,9 @@ class Pixels(PixelCompositing, Drawable):
         if self._color is None:
             return Pixels(None, source=self._source)
         alpha = self._alpha if np.isscalar(self._alpha) else np.array(self._alpha)
-        return Pixels(np.array(self._color), alpha)
+        copy = Pixels(np.array(self._color), alpha)
+        copy._original, copy._digest, copy._embed = self._original, self._digest, self._embed
+        return copy
 
     def encode(self, format: str = "png", *, quality: int = 90) -> bytes:
         """Encode the pixels as an image file.
@@ -341,7 +427,9 @@ class Pixels(PixelCompositing, Drawable):
         Returns
         -------
         str
-            A base64 PNG ``data:`` URI, or the original URI if never decoded.
+            A base64 ``data:`` URI: the original if never decoded, the original JPEG
+            bytes for unedited JPEG pixels, a JPEG if requested with :meth:`embed_as`
+            (opaque pixels only), else a PNG.
 
         Examples
         --------
@@ -352,11 +440,45 @@ class Pixels(PixelCompositing, Drawable):
         """
         if self._color is None and self._source is not None:
             return self._source
-        return f"{DATA_URI_PREFIX}image/png;base64," + base64.b64encode(self.encode("png")).decode("ascii")
+        if self._embed is not None and self._opaque():
+            return _data_uri("image/jpeg", self.encode("jpeg", quality=self._embed))
+        if self._original is not None and self._opaque() and self._fingerprint() == self._digest:
+            return _data_uri("image/jpeg", self._original)
+        return _data_uri("image/png", self.encode("png"))
 
     def __repr__(self) -> str:
         rows, columns = self.shape
         return f"Pixels({rows}x{columns}, channels={self.color.shape[2]}, opaque={np.isscalar(self.alpha) and self.alpha == 1.0})"
+
+
+def _data_uri(mime: str, data: bytes) -> str:
+    return f"{DATA_URI_PREFIX}{mime};base64," + base64.b64encode(data).decode("ascii")
+
+
+def _jpeg_orientation(data: bytes) -> int:
+    """EXIF orientation of a JPEG (1 when absent or unreadable): viewers rotate other values, decoded pixels are not."""
+    position = 2
+    while position + 4 <= len(data) and data[position] == 0xFF:
+        marker = data[position + 1]
+        if marker == 0xDA:
+            break
+        length = struct.unpack(">H", data[position + 2:position + 4])[0]
+        segment = data[position + 4:position + 2 + length]
+        if marker == 0xE1 and segment[:6] == b"Exif\0\0":
+            tiff = segment[6:]
+            order = "<" if tiff[:2] == b"II" else ">"
+            try:
+                entries = struct.unpack(order + "I", tiff[4:8])[0]
+                count = struct.unpack(order + "H", tiff[entries:entries + 2])[0]
+                for index in range(count):
+                    start = entries + 2 + 12 * index
+                    tag, _, _, value = struct.unpack(order + "HHIH2x", tiff[start:start + 12])
+                    if tag == 0x0112:
+                        return value
+            except struct.error:
+                return 1
+        position += 2 + length
+    return 1
 
 
 def _skia_rgba(data: bytes, *, managed: bool) -> np.ndarray:
