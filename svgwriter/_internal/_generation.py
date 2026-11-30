@@ -20,6 +20,19 @@ T = TypeVar("T")
 _COUNTER = count(1)
 _CURRENT = [0]
 """The latest generation; ``next`` on the counter is atomic, so each bump stores a value never seen before."""
+_ON = [False]
+"""Whether anything reads the generation yet; off until the first layout group, so plain drawing pays almost nothing."""
+
+
+def enable() -> None:
+    """Start counting (called when the first layout group is made; nothing before it can hold a stamp).
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import enable
+    >>> enable()
+    """
+    _ON[0] = True
 
 
 def bump() -> None:
@@ -27,13 +40,15 @@ def bump() -> None:
 
     Examples
     --------
-    >>> from svgwriter._internal._generation import bump, generation
+    >>> from svgwriter._internal._generation import bump, enable, generation
+    >>> enable()
     >>> before = generation()
     >>> bump()
     >>> generation() != before
     True
     """
-    _CURRENT[0] = next(_COUNTER)
+    if _ON[0]:
+        _CURRENT[0] = next(_COUNTER)
 
 
 def generation() -> int:
@@ -47,7 +62,8 @@ def generation() -> int:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter._internal._generation import generation
+    >>> from svgwriter._internal._generation import enable, generation
+    >>> enable()
     >>> el = svg.rect(0, 0, 1, 1)
     >>> before = generation()
     >>> el.attributes["width"] = 2
@@ -62,7 +78,8 @@ class Attributes(dict[str, Any]):
 
     Examples
     --------
-    >>> from svgwriter._internal._generation import Attributes, generation
+    >>> from svgwriter._internal._generation import Attributes, enable, generation
+    >>> enable()
     >>> attributes = Attributes(width=1)
     >>> before = generation()
     >>> attributes["width"] = 2
@@ -74,42 +91,50 @@ class Attributes(dict[str, Any]):
 
     def __setitem__(self, key: str, value: Any) -> None:
         dict.__setitem__(self, key, value)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def __delitem__(self, key: str) -> None:
         dict.__delitem__(self, key)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def __ior__(self, other: Any) -> Attributes:  # type: ignore[override,misc]
         dict.update(self, other)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
         return self
 
     def pop(self, *args: Any) -> Any:  # type: ignore[override]
         try:
             return dict.pop(self, *args)
         finally:
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
 
     def popitem(self) -> tuple[str, Any]:
         try:
             return dict.popitem(self)
         finally:
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
 
     def clear(self) -> None:
         dict.clear(self)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def update(self, *args: Any, **kwargs: Any) -> None:
         dict.update(self, *args, **kwargs)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def setdefault(self, key: str, default: Any = None) -> Any:
         try:
             return dict.setdefault(self, key, default)
         finally:
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
 
 
 class Children(list[T]):
@@ -117,7 +142,8 @@ class Children(list[T]):
 
     Examples
     --------
-    >>> from svgwriter._internal._generation import Children, generation
+    >>> from svgwriter._internal._generation import Children, enable, generation
+    >>> enable()
     >>> children = Children()
     >>> before = generation()
     >>> children.append("text")
@@ -129,55 +155,67 @@ class Children(list[T]):
 
     def __setitem__(self, index: Any, value: Any) -> None:
         list.__setitem__(self, index, value)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def __delitem__(self, index: SupportsIndex | slice) -> None:
         list.__delitem__(self, index)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def __iadd__(self, other: Iterable[T]) -> Children[T]:  # type: ignore[override,misc]
         list.extend(self, other)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
         return self
 
     def __imul__(self, times: SupportsIndex) -> Children[T]:  # type: ignore[override,misc]
         list.__imul__(self, times)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
         return self
 
     def append(self, value: T) -> None:
         list.append(self, value)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def extend(self, values: Iterable[T]) -> None:
         list.extend(self, values)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def insert(self, index: SupportsIndex, value: T) -> None:
         list.insert(self, index, value)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def remove(self, value: T) -> None:
         list.remove(self, value)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def pop(self, index: SupportsIndex = -1) -> T:
         try:
             return list.pop(self, index)
         finally:
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
 
     def clear(self) -> None:
         list.clear(self)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def sort(self, *args: Any, **kwargs: Any) -> None:
         list.sort(self, *args, **kwargs)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
     def reverse(self) -> None:
         list.reverse(self)
-        bump()
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
 
 
 def tracked_attributes(value: Any) -> Attributes:

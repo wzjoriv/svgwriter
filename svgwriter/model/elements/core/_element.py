@@ -8,8 +8,9 @@ import functools
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
+from ...._internal import _generation
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, ISOLATED_LAYERS
-from ...._internal._generation import bump, tracked_attributes, tracked_children
+from ...._internal._generation import _COUNTER, _CURRENT, _ON, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -123,9 +124,13 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         attrs: Mapping[str, AttrValue] | None = None,
         **extra: AttrValue,
     ) -> None:
-        self.attributes: dict[str, AttrValue] = {}
-        self.children: list[Child] = []
-        self.parent: Element | None = None
+        fields = self.__dict__
+        fields["attributes"] = Attributes()
+        fields["children"] = Children()
+        fields["parent"] = None
+        self.attributes: dict[str, AttrValue]
+        self.children: list[Child]
+        self.parent: Element | None
         if id is not None:
             self.id = id
         for name, value in (attrs or {}).items():
@@ -158,16 +163,19 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     def __setattr__(self, name: str, value: AttrValue) -> None:
         if name in INSTANCE_FIELDS or name.startswith("_") and not name.endswith("_"):
             if name == "attributes":
-                value = tracked_attributes(value)
-            elif name == "children":
-                value = tracked_children(value)
+                if type(value) is not Attributes:
+                    value = Attributes(value)
+            elif name == "children" and type(value) is not Children:
+                value = Children(value)
             object.__setattr__(self, name, value)
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
             return
         key = svg_name(name)
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
-            bump()
+            if _ON[0]:
+                _CURRENT[0] = next(_COUNTER)
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             raise UnknownAttributeError(type(self).__name__, name)
@@ -176,7 +184,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     def __delattr__(self, name: str) -> None:
         if name in self.__dict__ or hasattr(type(self), name):
             object.__delattr__(self, name)
-            bump()
+            _generation.bump()
         else:
             self.attributes.pop(svg_name(name), None)
 

@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ..._internal._generation import generation
+from ..._internal._generation import enable, generation
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
@@ -251,6 +251,8 @@ class Frame(Group):
         measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
+        if not Frame.made:
+            enable()
         Frame.made = True
         self.measure = measure
         super().__init__(*children, **kwargs)

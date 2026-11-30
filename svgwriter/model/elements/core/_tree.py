@@ -10,8 +10,11 @@ from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS
+from ...._internal._generation import _COUNTER, _CURRENT, _ON
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
+
+_append = list.append
 
 if TYPE_CHECKING:
     from ....types import Child
@@ -292,7 +295,9 @@ class TreeEditing(_Host):
             adopt_page_lengths(child, page_unit(cast("Element", self)))
         else:
             raise TypeError(f"cannot append {type(child).__name__}")
-        self.children.append(child)
+        _append(self.children, child)  # the tracked list's append, without its extra call
+        if _ON[0]:
+            _CURRENT[0] = next(_COUNTER)
         if isinstance(child, Element):
             self._define_references(child)
             for follower in child.__dict__.pop(FOLLOWERS, ()):  # layers isolated before the child had a parent
