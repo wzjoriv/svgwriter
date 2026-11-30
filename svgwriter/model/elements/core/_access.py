@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
-from ...._internal._generation import _COUNTER, _CURRENT, _ON
+from ...._internal._generation import _CURRENT
 from ...._internal._ids import next_id
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
@@ -331,8 +331,7 @@ class AttributeAccess(_Host):
         elif style is None or key not in style:
             if value is not None:
                 _set_item(self.attributes, key, value)  # the tracked dict's write, without its extra call
-                if _ON[0]:
-                    _CURRENT[0] = next(_COUNTER)
+                _CURRENT[0] = None
             return
         style[key] = value
         if style:

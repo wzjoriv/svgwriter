@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ..._internal._generation import enable, generation
+from ..._internal._generation import generation
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
@@ -62,9 +62,9 @@ def _environment() -> tuple[object, ...]:
     return active_theme(), STATIC_FONTS.get()
 
 
-def _current(stamp: tuple[int, tuple[object, ...]] | None) -> bool:
+def _current(stamp: tuple[object, tuple[object, ...]] | None) -> bool:
     """Whether an arrangement stamped *stamp* still holds: nothing changed and the context is the same."""
-    if stamp is None or stamp[0] != generation():
+    if stamp is None or stamp[0] is not generation():
         return False
     return all(old is new for old, new in zip(stamp[1], _environment(), strict=True))
 
@@ -88,7 +88,7 @@ def _layout_pass() -> Generator[_Pass, None, None]:
             yield done
     finally:
         _DONE.reset(token)
-    if done.clean and done.last == generation():
+    if done.clean and done.last is generation():
         stamp = (done.last, _environment())
         for group in done.values():
             object.__setattr__(group, "_stamp", stamp)
@@ -222,7 +222,7 @@ class Frame(Group):
     made: ClassVar[bool] = False
     _size: tuple[float, float] = (0.0, 0.0)
     _arranging: bool = False
-    _stamp: tuple[int, tuple[object, ...]] | None = None
+    _stamp: tuple[object, tuple[object, ...]] | None = None
     """The generation and context of the last clean arrangement; it holds while both are unchanged."""
     _background_child: Element | None = None
     _stretched: tuple[float | None, float | None] = (None, None)
@@ -251,8 +251,6 @@ class Frame(Group):
         measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
-        if not Frame.made:
-            enable()
         Frame.made = True
         self.measure = measure
         super().__init__(*children, **kwargs)
@@ -718,7 +716,7 @@ class Frame(Group):
         with _layout_pass() as done:
             if done.get(id(self)) is self:
                 return self
-            if done.depth == 0 and done.last != generation():
+            if done.depth == 0 and done.last is not generation():
                 done.clean = False  # something besides arranging changed the tree inside the pass
             done.depth += 1
             object.__setattr__(self, "_arranging", True)

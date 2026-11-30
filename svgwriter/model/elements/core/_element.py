@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
 from ...._internal import _generation
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
-from ...._internal._generation import _COUNTER, _CURRENT, _ON, Attributes, Children
+from ...._internal._generation import _CURRENT, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -169,14 +169,12 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             elif name == "children" and type(value) is not Children:
                 value = Children(value)
             object.__setattr__(self, name, value)
-            if _ON[0]:
-                _CURRENT[0] = next(_COUNTER)
+            _CURRENT[0] = None
             return
         key = svg_name(name)
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
-            if _ON[0]:
-                _CURRENT[0] = next(_COUNTER)
+            _CURRENT[0] = None
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             raise UnknownAttributeError(type(self).__name__, name)
