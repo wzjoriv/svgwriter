@@ -391,13 +391,22 @@ returning them. <code class="docutils literal notranslate"><span class="pre">see
 (curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
 as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
 boxes and effects of a slide (<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;deck.pptx&quot;,</span> <span class="pre">slide=2)</span></code>) as native SVG elements and
-presets, with the same paints and links.</p></li>
+presets, with the same paints and links.
+Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
+lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
+plus, clouds, the rectangle, rounded rectangle, ellipse and cloud callouts (the cloud callout’s bubbles
+are approximate), and the flowchart shapes (process, alternate process, decision, terminator, document,
+multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
+delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
+punched tape). Any other preset warns and keeps its box. Theme colours (<code class="docutils literal notranslate"><span class="pre">schemeClr</span></code> with <code class="docutils literal notranslate"><span class="pre">lumMod</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lumOff</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code> and <code class="docutils literal notranslate"><span class="pre">shade</span></code>) resolve through the deck’s theme.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.docx</span></code> out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
 with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
 headings (<code class="docutils literal notranslate"><span class="pre">Title</span></code>, <code class="docutils literal notranslate"><span class="pre">Heading</span> <span class="pre">1</span></code>-<code class="docutils literal notranslate"><span class="pre">6</span></code>), bulleted and numbered lists and line breaks laid out top to
 bottom like Markdown, with each run’s bold, italics, underline, strike-through, size, colour and
 font as a styled <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>. Inline pictures and shapes take their place in the flow; floating ones
-keep their position, and their text boxes come back as text. Table cells are read as paragraphs.
+keep their position, and their text boxes come back as text. Shape and text colours taken from the
+document’s theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
 A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
 rightmost shape (Word records no width for it). Links are dropped, and reported.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> out: the drawing as a picture at its natural size.</p></li>
