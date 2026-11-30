@@ -10,6 +10,7 @@ from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._drawable import Drawable
+from ..._internal._generation import bump
 from ..._internal._registry import Catalogue, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
@@ -38,7 +39,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
-__all__ = ["THEMES", "themes", "Theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
+__all__ = ["THEMES", "themes", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
            "remember_effect", "role_state", "set_document_theme", "theme_probe"]
 
 
@@ -49,6 +50,25 @@ themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
 _NONE: Final = "none"
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
 _TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
+
+
+def active_theme() -> Theme | None:
+    """The theme a ``with theme:`` block made active here, or None outside any.
+
+    Returns
+    -------
+    Theme or None
+        The innermost active theme.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import active_theme
+    >>> with svg.themes.dark as dark:
+    ...     active_theme() is dark
+    True
+    """
+    return _ACTIVE.get()
 
 
 def role_state(role: str) -> tuple[str, str] | None:
@@ -639,6 +659,7 @@ def set_document_theme(root: Element, theme: Theme | None) -> None:
     None records that no theme was chosen (the document fell back to the default), so checks wait.
     """
     object.__setattr__(root, DOCUMENT_THEME_KEY, theme)
+    bump()
 
 
 def check_roles(element: Element, roles: Iterable[str]) -> None:

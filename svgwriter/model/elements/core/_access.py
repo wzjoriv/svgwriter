@@ -9,6 +9,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
+from ...._internal._generation import _CURRENT
 from ...._internal._ids import next_id
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
@@ -27,6 +28,8 @@ from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
 from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, XML_NAME_RE
+
+_set_item = dict.__setitem__
 
 if TYPE_CHECKING:
     from ._element import AttrValue, Element, T
@@ -327,7 +330,8 @@ class AttributeAccess(_Host):
             style = style if style is not None else Style()
         elif style is None or key not in style:
             if value is not None:
-                self.attributes[key] = value
+                _set_item(self.attributes, key, value)  # the tracked dict's write, without its extra call
+                _CURRENT[0] = None
             return
         style[key] = value
         if style:

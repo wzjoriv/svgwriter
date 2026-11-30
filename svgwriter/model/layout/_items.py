@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, TypeVar
 
+from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGNMENTS, POINTS, TOLERANCE
@@ -190,6 +191,7 @@ def item(
         child.__dict__.pop(ITEM, None)
     else:
         object.__setattr__(child, ITEM, options)
+    bump()
     return child
 
 

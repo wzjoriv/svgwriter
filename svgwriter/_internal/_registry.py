@@ -14,6 +14,7 @@ from typing import Any, Concatenate, Generic, TypeVar, overload
 from ._constants import ENTRY_POINT_PREFIX, SUGGESTIONS
 from ._drawable import Drawable
 from ._errors import UnknownNameError
+from ._generation import bump
 from ._typing import P
 
 __all__ = ["Catalogue", "Registry", "chainable", "owner_of"]
@@ -134,6 +135,7 @@ class Registry(Generic[T], Drawable):
             raise ValueError(f"{self.kind} {name!r} is already registered by {owner_of(current)}{built_in}; "
                              "pass replace=True to replace it")
         self.user[name] = item
+        bump()
         return item
 
     def add_builtin(self, name: str, item: T) -> T:
@@ -169,7 +171,10 @@ class Registry(Generic[T], Drawable):
             if name in self.builtins:
                 raise UnknownNameError(f"{self.kind} {name!r} is built in; replace it with replace=True instead")
             raise self.missing(name)
-        return self.user.pop(name)
+        try:
+            return self.user.pop(name)
+        finally:
+            bump()
 
     def get(self, name: str) -> T:
         """The entry registered as *name*: the user's if one replaced it, else the built-in.
@@ -249,6 +254,7 @@ class Registry(Generic[T], Drawable):
 
     def restore(self, state: dict[str, T]) -> None:
         self.user = dict(state)
+        bump()
 
     def _builtins(self) -> None:
         load, self._load_builtins = self._load_builtins, None
