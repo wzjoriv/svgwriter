@@ -909,6 +909,10 @@ class Frame(Group):
                    (box.x + box.width, box.y + box.height)]
         return BBox.from_points(m.map(*p) for p in corners)
 
+    def _edges(self) -> Edges:
+        """The padding in user units (for exporters that write it as their own insets)."""
+        return edges(self._padding, user_scale(self))
+
     def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
                scale: float) -> tuple[float, float]:
         """Place *items* in the content box and return its size; subclasses implement the layout."""
