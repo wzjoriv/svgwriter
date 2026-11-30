@@ -79,8 +79,12 @@ the script; open it in a browser or image viewer. In a project, `svgwriter previ
 
 - The [examples](https://github.com/wzjoriv/svgwriter/tree/main/examples): a 28-step learning path, from a
   first drawing to animation, PowerPoint and fonts, each a script with a notebook of pictures.
-- {doc}`../guides/geometry` to move, rotate and align, {doc}`../guides/text` for type,
-  {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move, and
-  {doc}`../guides/export` for every file format.
+- {doc}`../guides/rendering` and {doc}`../guides/widgets`: pictures in notebooks, `svg.explore` sliders and the live preview.
+- {doc}`../guides/layout` to place things in rows, grids and pages; {doc}`../guides/geometry` to move, rotate and align.
+- {doc}`../guides/text` for type, {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move.
+- {doc}`../guides/presets` for the built-in patterns, filters and effects, and {doc}`../guides/extending` to register your own.
+- {doc}`../guides/export` for every file format (`save`, `Document.open`, `export`); {doc}`../guides/documents` for
+  `doc.add`, `Document.from_object`, `doc.to` and `doc.draw_on` with matplotlib, PIL and other objects.
+- {doc}`../guides/projects` for `svgwriter new`, `preview` and `build`.
 - `svg.types` names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, ...), for
   annotating your own helpers; see {doc}`../guides/geometry`.
