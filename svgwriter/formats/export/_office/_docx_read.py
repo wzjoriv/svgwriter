@@ -27,11 +27,12 @@ from ._constants import (
     TITLE_STYLE,
     TWIPS_PER_UNIT,
     W_NS,
+    WORD_THEME_COLORS,
     WP,
     WPS,
 )
 from ._pptx import _a
-from ._pptx_read import outline
+from ._pptx_read import outline, read_scheme
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -54,7 +55,7 @@ def read_docx(data: bytes) -> Document:
     from ....document import Document
 
     source = word.Document(io.BytesIO(data))
-    reader = _Reader(source.part.related_parts)
+    reader = _Reader(source.part.related_parts, read_scheme(source.part))
     flow: list[Line | Figure] = []
     for node in source.element.body:
         if node.tag == _w("p"):
@@ -97,8 +98,9 @@ def _canvas_height(body: Any) -> float | None:
 class _Reader:
     """Turns Word paragraphs into lines and figures, collecting anchored items on the side."""
 
-    def __init__(self, parts: Any) -> None:
+    def __init__(self, parts: Any, scheme: dict[str, str]) -> None:
         self.parts = parts
+        self.scheme = scheme
         self.floating: list[Element] = []
         self.counters: dict[int, int] = {}
 
@@ -172,7 +174,7 @@ class _Reader:
         """One ``<w:r>`` as styled text pieces (``link``-role runs inside a hyperlink), breaks and figures."""
         from ....model.elements.text import TSpan
 
-        style, size = _run_style(run.find(_w("rPr")))
+        style, size = _run_style(run.find(_w("rPr")), self.scheme)
         pieces: list[tuple[Any, float | None]] = []
         for child in run:
             text = {_w("t"): child.text or "", _w("tab"): " ", _w("noBreakHyphen"): "-"}.get(child.tag)
@@ -194,10 +196,10 @@ class _Reader:
             width, height = _extent(holder)
             if holder.tag == _wp("anchor"):
                 x, y = (_offset(holder, axis) for axis in ("positionH", "positionV"))
-                self.floating.extend(_items(holder, self.parts, x, y, width, height))
-            elif holder.tag == _wp("inline") and _items(holder, self.parts, 0.0, 0.0, width, height):
+                self.floating.extend(_items(holder, self, x, y, width, height))
+            elif holder.tag == _wp("inline") and _items(holder, self, 0.0, 0.0, width, height):
                 figures.append(Figure(height, lambda top, h=holder, w=width, t=height: _group(
-                    _items(h, self.parts, 0.0, top, w, t))))
+                    _items(h, self, 0.0, top, w, t))))
         return figures
 
 
@@ -244,7 +246,7 @@ def _on(properties: Any, tag: str) -> bool:
     return found is not None and found.get(_w("val"), "1") not in OFF_VALUES
 
 
-def _run_style(properties: Any) -> tuple[dict[str, Any], float | None]:
+def _run_style(properties: Any, scheme: dict[str, str] | None = None) -> tuple[dict[str, Any], float | None]:
     """A run's bold, italic, underline, strike, size, colour and font as tspan attributes, plus its size."""
     if properties is None:
         return {}, None
@@ -260,9 +262,9 @@ def _run_style(properties: Any) -> tuple[dict[str, Any], float | None]:
     size = int(half_points) / HALF_POINTS_PER_UNIT if half_points else None
     if size is not None:
         style["font_size"] = size
-    color = _value(properties, "color")
-    if color and HEX_COLOR_RE.fullmatch(color):
-        style["fill"] = f"#{color.lower()}"
+    color = _colour(properties.find(_w("color")), scheme or {})
+    if color:
+        style["fill"] = color
     fonts = properties.find(_w("rFonts"))
     family = fonts.get(_w("ascii")) if fonts is not None else None
     if family:
@@ -283,12 +285,13 @@ def _offset(anchor: Any, axis: str) -> float:
     return int(offset.text) / EMU_PER_UNIT if offset is not None and offset.text else 0.0
 
 
-def _items(holder: Any, parts: Any, x: float, y: float, width: float, height: float) -> list[Element]:
+def _items(holder: Any, reader: _Reader, x: float, y: float, width: float, height: float) -> list[Element]:
     """The picture, shape and text-box text of one drawing at the given box."""
-    found = [_picture(holder, parts, x, y, width, height) or _shape(holder, x, y, width, height)]
+    found = [_picture(holder, reader.parts, x, y, width, height)
+             or _shape(holder, reader.scheme, x, y, width, height)]
     content = next(holder.iter(_w("txbxContent")), None)
     if content is not None:
-        reader = _Reader(parts)
+        reader = _Reader(reader.parts, reader.scheme)
         lines = [block for node in content.iter(_w("p")) for block in reader.paragraph(node)]
         text = stack(lines)
         if len(text):
@@ -312,7 +315,31 @@ def _picture(holder: Any, parts: Any, x: float, y: float, width: float, height: 
     return Image(pixels.rgba(), x, y, width, height, preserve_aspect_ratio="none")
 
 
-def _shape(holder: Any, x: float, y: float, width: float, height: float) -> Any:
-    """A ``<path>`` for a Word shape (preset or custom geometry) with its fill and outline, or None."""
+def _shape(holder: Any, scheme: dict[str, str], x: float, y: float, width: float, height: float) -> Any:
+    """A ``<path>`` for a Word shape (preset or custom geometry) with its fill and outline, or None.
+
+    Theme colours come from *scheme*, for the shape's own fills and for its ``<wps:style>`` references.
+    """
     properties = next(holder.iter(f"{{{WPS}}}spPr"), None)
-    return outline(properties, x, y, width, height) if properties is not None else None
+    if properties is None:
+        return None
+    return outline(properties, x, y, width, height, scheme=scheme, style=next(holder.iter(f"{{{WPS}}}style"), None))
+
+
+def _colour(node: Any, scheme: dict[str, str]) -> str | None:
+    """A run's ``<w:color>`` as ``#rrggbb``: its theme colour (with ``themeTint`` and ``themeShade``) or its value."""
+    if node is None:
+        return None
+    slot = node.get(_w("themeColor"))
+    code = scheme.get(WORD_THEME_COLORS.get(slot or "", slot or ""))
+    if code is None:
+        value = node.get(_w("val"), "")
+        return f"#{value.lower()}" if HEX_COLOR_RE.fullmatch(value) else None
+    channels = [int(code[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+    shade, tint = node.get(_w("themeShade")), node.get(_w("themeTint"))
+    if shade:
+        channels = [channel * int(shade, 16) / 255 for channel in channels]
+    if tint:
+        share = int(tint, 16) / 255
+        channels = [channel * share + (1 - share) for channel in channels]
+    return "#" + "".join(f"{round(channel * 255):02x}" for channel in channels)

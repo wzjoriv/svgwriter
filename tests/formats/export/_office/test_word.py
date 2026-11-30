@@ -138,3 +138,87 @@ def test_rotated_text_turns_its_box():
     doc.text("turn", x=50, y=50, font_size=12).rotate(90, about=(50, 50))
     body = etree.fromstring(zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "docx"))).read("word/document.xml"))
     assert body.find(".//{*}xfrm").get("rot") == str(90 * 60000)
+
+
+_THEME = """<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Test"><a:themeElements>
+<a:clrScheme name="Test"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1>
+<a:dk2><a:srgbClr val="102030"/></a:dk2><a:lt2><a:srgbClr val="EEEEEE"/></a:lt2>
+<a:accent1><a:srgbClr val="FF8000"/></a:accent1><a:accent2><a:srgbClr val="0000FF"/></a:accent2>
+<a:accent3><a:srgbClr val="00AA00"/></a:accent3><a:accent4><a:srgbClr val="AA00AA"/></a:accent4>
+<a:accent5><a:srgbClr val="AAAA00"/></a:accent5><a:accent6><a:srgbClr val="00AAAA"/></a:accent6>
+<a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink></a:clrScheme>
+<a:fontScheme name="t"><a:majorFont><a:latin typeface="Arial"/></a:majorFont><a:minorFont><a:latin typeface="Arial"/></a:minorFont></a:fontScheme>
+<a:fmtScheme name="t"><a:fillStyleLst/><a:lnStyleLst/><a:effectStyleLst/><a:bgFillStyleLst/></a:fmtScheme>
+</a:themeElements></a:theme>"""
+
+_SHAPE = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+ xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+ xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+ xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><w:drawing>
+<wp:inline><wp:extent cx="952500" cy="476250"/><wp:docPr id="1" name="s"/>
+<a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp>
+<wps:spPr><a:prstGeom prst="rect"/>{fill}{line}</wps:spPr>{style}</wps:wsp></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"""
+
+
+def _themed(fill="", line="", style="", color=None):
+    word = docx.Document()
+    paragraph = word.add_paragraph()
+    paragraph._p.append(etree.fromstring(_SHAPE.format(fill=fill, line=line, style=style)))
+    if color:
+        run = paragraph.add_run("themed")
+        colour = etree.SubElement(run._r.get_or_add_rPr(), f"{{{docx.oxml.ns.nsmap['w']}}}color")
+        for name, value in color.items():
+            colour.set(f"{{{docx.oxml.ns.nsmap['w']}}}{name}", value)
+    for rel in word.part.rels.values():
+        if rel.reltype.endswith("/theme"):
+            rel.target_part._blob = _THEME.encode()
+            break
+    else:
+        pytest.skip("no theme part in the default template")
+    return READ(_saved(word))
+
+
+def _fill(doc):
+    path = next(e for e in doc.root.iter() if e.tag == "path")
+    return path.get("fill"), path.get("stroke")
+
+
+def test_shape_theme_colours_resolve_from_the_theme():
+    fill, stroke = _fill(_themed(
+        fill='<a:solidFill><a:schemeClr val="accent2"/></a:solidFill>',
+        line='<a:ln w="12700"><a:solidFill><a:schemeClr val="tx2"/></a:solidFill></a:ln>'))
+    assert str(fill) == "#0000ff" and str(stroke) == "#102030"
+
+
+def test_shape_theme_colours_follow_luminance_tint_and_shade():
+    def fill_of(change):
+        return svg.Color.parse(str(_fill(_themed(
+            fill=f'<a:solidFill><a:schemeClr val="accent1">{change}</a:schemeClr></a:solidFill>'))[0]))
+
+    plain = fill_of("")
+    lighter = fill_of('<a:lumMod val="40000"/><a:lumOff val="60000"/>')
+    darker = fill_of('<a:lumMod val="50000"/>')
+    tinted = fill_of('<a:tint val="50000"/>')
+    shaded = fill_of('<a:shade val="50000"/>')
+    assert (plain.r, plain.g, plain.b) == pytest.approx((1.0, 128 / 255, 0.0), abs=0.01)
+    assert lighter.g > plain.g and lighter.b > 0.5 and darker.r < plain.r
+    assert tinted.b == pytest.approx(0.5, abs=0.01) and shaded.r == pytest.approx(0.5, abs=0.01)
+
+
+def test_shape_style_references_use_the_theme():
+    style = ('<wps:style><a:lnRef idx="1"><a:schemeClr val="accent3"/></a:lnRef>'
+             '<a:fillRef idx="1"><a:schemeClr val="accent4"/></a:fillRef></wps:style>')
+    fill, stroke = _fill(_themed(style=style))
+    assert str(fill) == "#aa00aa" and str(stroke) == "#00aa00"
+
+
+def test_run_theme_colours_resolve_with_tint_and_shade():
+    def fill_of(**attributes):
+        doc = _themed(color=attributes)
+        return next(e for e in doc.root.iter() if e.tag == "tspan").get("fill")
+
+    assert str(fill_of(val="auto", themeColor="accent2")) == "#0000ff"
+    assert str(fill_of(val="auto", themeColor="text2")) == "#102030"
+    assert str(fill_of(val="auto", themeColor="accent2", themeShade="80")) == "#000080"
+    assert str(fill_of(val="auto", themeColor="accent2", themeTint="80")) == "#7f7fff"
+    assert str(fill_of(val="FF0000")) == "#ff0000"
