@@ -467,11 +467,20 @@ dropped, and listed in the export’s one report (see below).</p>
 <h2>Pictures where an effect has no shape<a class="headerlink" href="#pictures-where-an-effect-has-no-shape" title="Link to this heading">¶</a></h2>
 <p>TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint and Word draw an element with a filter or mask as a picture of how it looks;
-everything else stays editable. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">fallback=&quot;drop&quot;)</span></code> keeps those elements as shapes without the
-effect instead, and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the pictures’ resolution (192 by default). Text stays editable text boxes,
-so a filter on text (a neon glow) is dropped. The other flattened formats skip masks and filters;
-<code class="docutils literal notranslate"><span class="pre">el.to_image(scale=...)</span></code> turns any element into a picture by hand.</p>
+filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+picture of how it looks, placed over the element’s painted area (a drop shadow’s picture is larger than
+its shape); everything else stays editable. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">fallback=&quot;drop&quot;)</span></code> keeps those elements as shapes
+without the effect instead, exactly as before, and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the pictures’ resolution (192 by default).
+Text stays editable text, so a filter on text (a neon glow) is dropped.</p>
+<ul class="simple">
+<li><p><strong>Excalidraw</strong> embeds each picture as an image element with its file.</p></li>
+<li><p><strong>EPS</strong> writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
+under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.</p></li>
+<li><p><strong>TikZ</strong>, <strong>DXF</strong>, <strong>HPGL</strong> and <strong>G-code</strong> cannot hold pictures, so they keep the shapes without the
+effect and the report says so: <code class="docutils literal notranslate"><span class="pre">dxf:</span> <span class="pre">1</span> <span class="pre">filter</span> <span class="pre">dropped;</span> <span class="pre">1</span> <span class="pre">mask</span> <span class="pre">dropped</span> <span class="pre">(this</span> <span class="pre">format</span> <span class="pre">cannot</span> <span class="pre">hold</span> <span class="pre">pictures</span> <span class="pre">to</span> <span class="pre">draw</span> <span class="pre">them)</span></code>.</p></li>
+<li><p><strong>PDF</strong> draws filters and masks itself, as pixels where needed, so it needs no fallback.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">el.to_image(scale=...)</span></code> turns any element into a picture by hand.</p>
 <p>Each export says what it changed in one <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code>, grouped and counted: pictures,
 dropped text effects, animations PowerPoint can’t play and hover interactions (shown in their resting
 state), for example <code class="docutils literal notranslate"><span class="pre">pptx:</span> <span class="pre">1</span> <span class="pre">element</span> <span class="pre">with</span> <span class="pre">filters</span> <span class="pre">or</span> <span class="pre">masks</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">image</span> <span class="pre">(fallback='drop'</span> <span class="pre">keeps</span> <span class="pre">it</span> <span class="pre">as</span> <span class="pre">shapes);</span> <span class="pre">2</span> <span class="pre">hover</span> <span class="pre">interactions</span> <span class="pre">dropped</span> <span class="pre">(resting</span> <span class="pre">state)</span></code>.</p>
