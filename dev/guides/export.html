@@ -372,7 +372,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.svg</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>the native format; ids, links, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, animation and <a class="reference internal" href="inkscape.html"><span class="std std-doc">Inkscape data</span></a> kept; <code class="docutils literal notranslate"><span class="pre">pretty</span></code>, <code class="docutils literal notranslate"><span class="pre">precision</span></code>, <code class="docutils literal notranslate"><span class="pre">compact_paths</span></code></p></td>
+<td><p>the native format; ids, links, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, animation and <a class="reference internal" href="inkscape.html"><span class="std std-doc">Inkscape data</span></a> kept; <code class="docutils literal notranslate"><span class="pre">pretty</span></code>, <code class="docutils literal notranslate"><span class="pre">precision</span></code>, <code class="docutils literal notranslate"><span class="pre">compact_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">plain</span></code> (see below)</p></td>
 </tr>
 <tr class="row-odd"><td><p>SVGZ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.svgz</span></code></p></td>
@@ -595,6 +595,27 @@ links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw t
 (<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped. A format class
 declares what it keeps with <code class="docutils literal notranslate"><span class="pre">interactive=</span></code>, <code class="docutils literal notranslate"><span class="pre">animated=</span></code> and <code class="docutils literal notranslate"><span class="pre">links=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone.</p>
+<section id="plain-svg">
+<h2>Plain SVG<a class="headerlink" href="#plain-svg" title="Link to this heading">¶</a></h2>
+<p>An SVG written by svgwriter keeps <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data (layers, labels, guides) so Inkscape
+reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
+pass <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> to <code class="docutils literal notranslate"><span class="pre">save</span></code>, <code class="docutils literal notranslate"><span class="pre">to_string</span></code> or <code class="docutils literal notranslate"><span class="pre">export(&quot;svg&quot;)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Shapes"</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>                  <span class="c1"># &lt;g inkscape:groupmode="layer" inkscape:label="Shapes"&gt;</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure-plain.svg"</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># &lt;g&gt;, with no inkscape or sodipodi namespace</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-export-1-0.svg"><img alt="What the code above draws" src="../_images/guides-export-1-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
+together with their <code class="docutils literal notranslate"><span class="pre">xmlns:</span></code> declarations: Inkscape and Sodipodi data, and any other namespace a parsed file
+or a later svgwriter version adds. <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">data-*</span></code>, <code class="docutils literal notranslate"><span class="pre">xlink:href</span></code> and <code class="docutils literal notranslate"><span class="pre">xml:space</span></code> stay. Layers
+remain ordinary groups, so the drawing looks the same.</p>
+</section>
 <section id="opening-files-how-the-format-is-chosen">
 <h2>Opening files: how the format is chosen<a class="headerlink" href="#opening-files-how-the-format-is-chosen" title="Link to this heading">¶</a></h2>
 <p>Every readable format recognizes its own data from the first bytes: magic numbers for binary files (PNG,
@@ -609,11 +630,9 @@ requirement:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-1-0.svg"><img alt="What the code above draws" src="../_images/guides-export-1-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-2-0.svg"><img alt="What the code above draws" src="../_images/guides-export-2-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-export-1-1.svg"><img alt="What the code above draws" src="../_images/guides-export-1-1.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-export-1-2.svg"><img alt="What the code above draws" src="../_images/guides-export-1-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-2-1.svg"><img alt="What the code above draws" src="../_images/guides-export-2-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -926,7 +945,7 @@ to change it), with curves cut into segments no more than <code class="docutils 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
 </figure>
 <p><strong>DXF.</strong> Each layer becomes a DXF layer of the same name with its shapes on it, in their own colours.
 Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
@@ -995,7 +1014,7 @@ reader of the file may lack the fonts:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-4-0.svg" />
 </figure>
 <p>PDF, EPS and TikZ read back as filled and stroked <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements with solid colours or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
@@ -1030,8 +1049,8 @@ not change the picture.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-4-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -1057,10 +1076,10 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-5-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-5-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-5-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
@@ -1111,9 +1130,9 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-6-1.svg" />
-<a class="reference internal image-reference" href="../_images/guides-export-6-2.svg"><img alt="What the code above draws" src="../_images/guides-export-6-2.svg" style="width: 160px;" />
+<img alt="What the code above draws" src="../_images/guides-export-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-7-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-export-7-2.svg"><img alt="What the code above draws" src="../_images/guides-export-7-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1153,9 +1172,9 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-7-0.svg"><img alt="What the code above draws" src="../_images/guides-export-7-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-8-0.svg"><img alt="What the code above draws" src="../_images/guides-export-8-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-export-7-1.svg"><img alt="What the code above draws" src="../_images/guides-export-7-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-8-1.svg"><img alt="What the code above draws" src="../_images/guides-export-8-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1237,6 +1256,7 @@ interaction is attached by the page, by element id:</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Export and import</a><ul>
+<li><a class="reference internal" href="#plain-svg">Plain SVG</a></li>
 <li><a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files: how the format is chosen</a></li>
 <li><a class="reference internal" href="#what-each-format-keeps">What each format keeps</a></li>
 <li><a class="reference internal" href="#cad-plotters-and-machines">CAD, plotters and machines</a></li>

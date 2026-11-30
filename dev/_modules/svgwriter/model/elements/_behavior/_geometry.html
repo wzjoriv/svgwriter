@@ -370,7 +370,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(5, 0, 10, 10)</span>
-<span class="sd">    &gt;&gt;&gt; (a | b).bbox_exact().width, (a &amp; b).bbox_exact().width</span>
+<span class="sd">    &gt;&gt;&gt; (a | b).exact_bbox.width, (a &amp; b).exact_bbox.width</span>
 <span class="sd">    (15.0, 5.0)</span>
 <span class="sd">    """</span>
 
@@ -475,7 +475,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; art = svg.rect(0, 0, 10, 10).clip(svg.rect(0, 0, 5, 5))</span>
-<span class="sd">        &gt;&gt;&gt; art.flatten_clip().bbox_exact().width</span>
+<span class="sd">        &gt;&gt;&gt; art.flatten_clip().exact_bbox.width</span>
 <span class="sd">        5.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span></div>
@@ -519,7 +519,7 @@
         <span class="n">pattern</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">),</span> <span class="s2">"element"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">Pattern</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not filled with a &lt;pattern&gt;"</span><span class="p">)</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no known size"</span><span class="p">)</span>
         <span class="n">tiles</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">tiles</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">box</span><span class="p">))</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">local_outline</span><span class="p">()))</span>

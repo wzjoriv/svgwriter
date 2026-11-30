@@ -435,10 +435,8 @@
             <span class="n">replace_in_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">joined</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">joined</span>
 
-<div class="viewcode-block" id="Shape.local_bbox">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Shape.local_bbox">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Geometric bounding box in user units, ignoring stroke and transform.</span>
 
 <span class="sd">        Returns</span>
@@ -450,10 +448,9 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Circle(5, 5, 3).local_bbox()</span>
+<span class="sd">        &gt;&gt;&gt; svg.Circle(5, 5, 3).local_bbox</span>
 <span class="sd">        BBox(x=2.0, y=2.0, width=6.0, height=6.0)</span>
 <span class="sd">        """</span></div>
-</div>
 
 </pre></div>
         </article>

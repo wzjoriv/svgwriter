@@ -517,19 +517,16 @@
         <span class="n">require_sizes</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_assign</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">rx</span><span class="p">,</span> <span class="n">ry</span><span class="o">=</span><span class="n">ry</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Rect.local_bbox">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Rect.local_bbox">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Geometric bounding box in user units.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Rect(1, 2, 3, 4).local_bbox()</span>
+<span class="sd">        &gt;&gt;&gt; svg.Rect(1, 2, 3, 4).local_bbox</span>
 <span class="sd">        BBox(x=1.0, y=2.0, width=3.0, height=4.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span></div>
-
+        <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Rect.corner_radii">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Rect.corner_radii">[docs]</a>
@@ -554,14 +551,14 @@
         <span class="n">ry</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ry</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">user_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ry</span><span class="p">)</span>
         <span class="n">rx</span> <span class="o">=</span> <span class="n">ry</span> <span class="k">if</span> <span class="n">rx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rx</span>
         <span class="n">ry</span> <span class="o">=</span> <span class="n">rx</span> <span class="k">if</span> <span class="n">ry</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ry</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">()</span>
         <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">rx</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">ry</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Rect.local_outline">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Rect.local_outline">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">local_outline</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
-        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">()</span>
         <span class="n">rx</span><span class="p">,</span> <span class="n">ry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">corner_radii</span><span class="p">()</span>
         <span class="n">builder</span> <span class="o">=</span> <span class="n">PathBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">rx</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">horizontal_to</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">-</span> <span class="n">rx</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rx</span> <span class="ow">and</span> <span class="n">ry</span><span class="p">:</span>

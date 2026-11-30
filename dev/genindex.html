@@ -689,8 +689,6 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.bbox">(Transformable property)</a>
 </li>
         </ul></li>
-        <li><a href="reference/ops.html#svgwriter.ops.bbox_exact">bbox_exact() (in module svgwriter.ops)</a>
-</li>
         <li><a href="reference/paths.html#svgwriter.library.registry.BehaviorPresets">BehaviorPresets (class in svgwriter.library.registry)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.filters.bevel">bevel() (in module svgwriter.library.filters)</a>
@@ -701,10 +699,10 @@
 </li>
         <li><a href="reference/types.html#svgwriter.types.BlendModeName">BlendModeName (in module svgwriter.types)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.BLINK">BLINK (TextDecoration attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.Motion.blink">blink() (Motion method)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.Face.blob">blob (Face attribute)</a>
@@ -1552,6 +1550,8 @@
         <li><a href="reference/paths.html#svgwriter.library.registry.EventPresets">EventPresets (class in svgwriter.library.registry)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.EX">EX (Unit attribute)</a>, <a href="reference/units.html#svgwriter.model.units.lengths.Unit.EX">[1]</a>
+</li>
+        <li><a href="reference/ops.html#svgwriter.ops.exact_bbox">exact_bbox() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.EXCLUSION">EXCLUSION (BlendMode attribute)</a>
 </li>
@@ -2423,6 +2423,8 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.LightSource">LightSource (class in svgwriter.model.elements.filters)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line">Line (class in svgwriter.model.elements.shapes)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock.line_height">line_height (TextBlock property)</a>
@@ -2439,8 +2441,6 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.paint.LinearGradient">LinearGradient (class in svgwriter.model.elements.paint)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock.lines">lines (TextBlock property)</a>
 </li>
         <li><a href="reference/batch.html#svgwriter.model.batch.lines">lines() (in module svgwriter.model.batch)</a>
@@ -2463,42 +2463,8 @@
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.local">local() (IRI class method)</a>
 </li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.structure.A.local_bbox">local_bbox() (A method)</a>
-
-        <ul>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Circle.local_bbox">(Circle method)</a>
+        <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.local_bbox">local_bbox (Transformable property)</a>
 </li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.paint.ClipPath.local_bbox">(ClipPath method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Ellipse.local_bbox">(Ellipse method)</a>
-</li>
-          <li><a href="reference/layout.html#svgwriter.model.layout.Frame.local_bbox">(Frame method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Group.local_bbox">(Group method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.local_bbox">(Image method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line.local_bbox">(Line method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.paint.LinearGradient.local_bbox">(LinearGradient method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Path.local_bbox">(Path method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.paint.Pattern.local_bbox">(Pattern method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Polyline.local_bbox">(Polyline method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.paint.RadialGradient.local_bbox">(RadialGradient method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Rect.local_bbox">(Rect method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Shape.local_bbox">(Shape method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Switch.local_bbox">(Switch method)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.local_bbox">(Transformable method)</a>
-</li>
-        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.A.local_outline">local_outline() (A method)</a>
 
         <ul>
@@ -3088,9 +3054,11 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.pixels">pixels (Image property)</a>
 </li>
+        <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.place">place() (Transformable method)</a>
+</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.place">place() (Transformable method)</a>
+        <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.plain">plain (SerializeOptions attribute)</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.Frame.png">png (Frame attribute)</a>
 </li>

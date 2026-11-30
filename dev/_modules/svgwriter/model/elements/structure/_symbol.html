@@ -636,9 +636,7 @@
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="c1"># endregion</span>
 
-<div class="viewcode-block" id="Switch.local_bbox">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Switch.local_bbox">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Box around the switch's children.</span>
 
 <span class="sd">        Returns</span>
@@ -649,11 +647,10 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Switch(svg.rect(0, 0, 5, 5)).local_bbox()</span>
+<span class="sd">        &gt;&gt;&gt; svg.Switch(svg.rect(0, 0, 5, 5)).local_bbox</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=5.0, height=5.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">children_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
-
+        <span class="k">return</span> <span class="n">children_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Switch.local_outline">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Switch.local_outline">[docs]</a>

@@ -456,9 +456,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, union</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import exact_bbox, union</span>
 <span class="sd">    &gt;&gt;&gt; merged = union(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; (bbox_exact(merged).width, bbox_exact(merged).height)</span>
+<span class="sd">    &gt;&gt;&gt; (exact_bbox(merged).width, exact_bbox(merged).height)</span>
 <span class="sd">    (15.0, 10.0)</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">others</span><span class="p">:</span>
@@ -498,9 +498,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, intersection</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import exact_bbox, intersection</span>
 <span class="sd">    &gt;&gt;&gt; overlap = intersection(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; bbox_exact(overlap).width</span>
+<span class="sd">    &gt;&gt;&gt; exact_bbox(overlap).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">INTERSECTION</span><span class="p">)</span></div>
@@ -529,9 +529,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact, difference</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import exact_bbox, difference</span>
 <span class="sd">    &gt;&gt;&gt; rest = difference(svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10))</span>
-<span class="sd">    &gt;&gt;&gt; bbox_exact(rest).width</span>
+<span class="sd">    &gt;&gt;&gt; exact_bbox(rest).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">DIFFERENCE</span><span class="p">)</span></div>

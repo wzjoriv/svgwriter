@@ -2906,6 +2906,22 @@ layout order is kept apart: only the drawing order changes (<code class="docutil
 <dd><p>Top-right corner of <a class="reference internal" href="#svgwriter.model.elements.Transformable.bbox" title="svgwriter.model.elements.Transformable.bbox"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code></a>; assign to move it there.</p>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.transform">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transform</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.transform" title="Link to this definition">¶</a></dt>
+<dd><p>Same as <code class="xref py py-attr docutils literal notranslate"><span class="pre">t</span></code>, under the SVG attribute’s name.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">transform</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">matrix</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-86-0-0.svg" />
+</figure>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.translate">
 <span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.translate" title="Link to this definition">¶</a></dt>
@@ -2971,7 +2987,7 @@ of the parent’s. Defaults to False.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-87-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-88-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3013,7 +3029,7 @@ None resets it to 0.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-89-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-90-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3033,33 +3049,18 @@ None resets it to 0.</p>
 <dd></dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.transform">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transform</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.transform" title="Link to this definition">¶</a></dt>
-<dd><p>Same as <code class="xref py py-attr docutils literal notranslate"><span class="pre">t</span></code>, under the SVG attribute’s name.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">transform</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">matrix</span>
-<span class="go">True</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-90-0-0.svg" />
-</figure>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/_behavior/_transformable.html#Transformable.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.Transformable.local_bbox" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.local_bbox" title="Link to this definition">¶</a></dt>
 <dd><p>Bounding box in local coordinates (before <code class="xref py py-attr docutils literal notranslate"><span class="pre">t</span></code>), if known.</p>
+<p>Kept until anything changes, so repeated reads cost nothing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The box, or None when the element has no known extent. Subclasses override this.</p>
+<dd class="field-odd"><p><em>BBox or None</em> – The box, or None when the element has no known extent.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span>
 <span class="go">BBox(x=1.0, y=2.0, width=3.0, height=4.0)</span>
 </pre></div>
 </div>
@@ -3388,7 +3389,7 @@ left operand’s presentation attributes.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">bbox_exact</span><span class="p">()</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">bbox_exact</span><span class="p">()</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">exact_bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">exact_bbox</span><span class="o">.</span><span class="n">width</span>
 <span class="go">(15.0, 5.0)</span>
 </pre></div>
 </div>
@@ -3475,7 +3476,7 @@ left operand’s presentation attributes.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">art</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">art</span><span class="o">.</span><span class="n">flatten_clip</span><span class="p">()</span><span class="o">.</span><span class="n">bbox_exact</span><span class="p">()</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">art</span><span class="o">.</span><span class="n">flatten_clip</span><span class="p">()</span><span class="o">.</span><span class="n">exact_bbox</span><span class="o">.</span><span class="n">width</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
@@ -3709,18 +3710,6 @@ length are returned unchanged.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Circle.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_circle.html#Circle.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Circle.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box in user units.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=-2.0, y=-2.0, width=4.0, height=4.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Circle.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_circle.html#Circle.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Circle.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Outline in the element’s own coordinates (<code class="docutils literal notranslate"><span class="pre">t</span></code> and clipping ignored).</p>
@@ -3915,18 +3904,6 @@ length are returned unchanged.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Ellipse.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_ellipse.html#Ellipse.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Ellipse.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box in user units.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Ellipse</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=2.0, y=3.0, width=6.0, height=4.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Ellipse.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_ellipse.html#Ellipse.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Ellipse.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Outline in the element’s own coordinates (<code class="docutils literal notranslate"><span class="pre">t</span></code> and clipping ignored).</p>
@@ -4093,18 +4070,6 @@ length are returned unchanged.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Line.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_line.html#Line.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Line.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box in user units.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=3.0, height=4.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Line.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_line.html#Line.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Line.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Outline in the element’s own coordinates (<code class="docutils literal notranslate"><span class="pre">t</span></code> and clipping ignored).</p>
@@ -4181,7 +4146,7 @@ item. Typed methods come first; any other shape registered with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-132-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-129-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.geometry_attributes">
@@ -4237,7 +4202,7 @@ line between their centres), or None to detach it.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-134-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-134-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-131-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-131-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4255,7 +4220,7 @@ line between their centres), or None to detach it.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-135-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-132-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4274,7 +4239,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-136-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-133-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4307,20 +4272,6 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Path</span><span class="o">.</span><span class="n">from_points</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)],</span> <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="go">'&lt;path d="M0 0 L5 0 L5 5 Z"/&gt;'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_path.html#Path.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Path.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box of the path data; None for a path with no segments.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0 L10 5"</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=10.0, height=5.0)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4468,7 +4419,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-144-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-140-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4495,18 +4446,6 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Polygon</span><span class="o">.</span><span class="n">regular</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="go">'&lt;polygon points="0,-10 10,0 0,10 -10,0"/&gt;'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Polyline.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_poly.html#Polyline.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Polyline.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box of the vertices; None when there are no points.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Polyline</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=4.0, height=3.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4739,18 +4678,6 @@ length are returned unchanged.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Rect.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_rect.html#Rect.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Rect.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box in user units.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=1.0, y=2.0, width=3.0, height=4.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Rect.corner_radii">
 <span class="sig-name descname"><span class="pre">corner_radii</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_rect.html#Rect.corner_radii"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Rect.corner_radii" title="Link to this definition">¶</a></dt>
 <dd><p>Return the effective corner radii.</p>
@@ -4826,24 +4753,6 @@ still moves, and <code class="docutils literal notranslate"><span class="pre">sh
 <span class="go">'&lt;path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/&gt;'</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Shape.local_bbox">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_base.html#Shape.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Shape.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Geometric bounding box in user units, ignoring stroke and transform.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The box, or None when there is no geometry to measure (a path
-with no segments, a polyline with no points).</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=2.0, y=2.0, width=6.0, height=6.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Shape.category">
 <span class="sig-name descname"><span class="pre">category</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Shape.category" title="Link to this definition">¶</a></dt>
@@ -4876,23 +4785,6 @@ with no segments, a polyline with no points).</p>
 <span class="go">'&lt;a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://example.com"&gt;&lt;rect x="0" y="0" width="5" height="5"/&gt;&lt;/a&gt;'</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.structure.A.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_link.html#A.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.A.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box around the link’s children.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The union of the children’s bounding boxes, or None when empty.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"#x"</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=5.0, height=5.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.A.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_link.html#A.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.A.local_outline" title="Link to this definition">¶</a></dt>
@@ -5054,23 +4946,6 @@ with no segments, a polyline with no points).</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.structure.Group.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_containers.html#Group.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Group.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box around the group’s children.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The union of the children’s bounding boxes, or None when empty.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=15.0, height=15.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Group.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_containers.html#Group.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Group.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Union of the group’s children’s outlines.</p>
@@ -5135,7 +5010,7 @@ layer inside a plain group is allowed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-169-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-160-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Layer.name">
@@ -5234,7 +5109,7 @@ stays its original size; any edit switches it back to PNG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-173-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-164-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.open">
@@ -5300,7 +5175,7 @@ as PNG. <code class="docutils literal notranslate"><span class="pre">&quot;jpeg&
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-176-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-167-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5321,7 +5196,7 @@ a trailing axis. Assign a scalar, an array broadcastable to
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-177-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-168-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5405,25 +5280,6 @@ a trailing axis. Assign a scalar, an array broadcastable to
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.tag">
 <span class="sig-name descname"><span class="pre">tag</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'image'</span></span><a class="headerlink" href="#svgwriter.model.elements.structure.Image.tag" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_image.html#Image.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Image.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box from the <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> attributes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The image rectangle, or None when it has no size.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=4.0, height=3.0)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">()</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="go">True</span>
-</pre></div>
-</div>
-</dd></dl>
 
 </dd></dl>
 
@@ -5909,7 +5765,7 @@ painted bounds (strokes and effects included) and <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-199-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-199-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-189-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-189-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5934,7 +5790,7 @@ painted bounds (strokes and effects included) and <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-200-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-190-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5969,23 +5825,6 @@ painted bounds (strokes and effects included) and <code class="docutils literal 
 <span class="go">'&lt;switch&gt;&lt;rect x="0" y="0" width="5" height="5" requiredExtensions="x"/&gt;&lt;/switch&gt;'</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.structure.Switch.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_symbol.html#Switch.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Switch.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box around the switch’s children.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The union of the children’s bounding boxes, or None when empty.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Switch</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
-<span class="go">BBox(x=0.0, y=0.0, width=5.0, height=5.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Switch.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_symbol.html#Switch.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Switch.local_outline" title="Link to this definition">¶</a></dt>
@@ -6120,7 +5959,7 @@ an id if it has none. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-206-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-195-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Use.geometry_attributes">
@@ -6328,7 +6167,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-211-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-200-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.Character.index">
@@ -6379,7 +6218,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-215-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-204-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6409,7 +6248,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-216-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-205-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6435,7 +6274,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-217-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-206-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.fill">
@@ -6533,7 +6372,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-218-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-207-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6561,7 +6400,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-219-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-208-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6620,7 +6459,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-221-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-210-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7417,23 +7256,6 @@ Defaults to the library’s default precision.</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.paint.ClipPath.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_clip.html#ClipPath.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.ClipPath.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box around the clipping shapes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – <code class="docutils literal notranslate"><span class="pre">None</span></code> when the clip path is empty.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ClipPath</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span><span class="o">.</span><span class="n">height</span>
-<span class="go">20.0</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.ClipPath.local_outline">
 <span class="sig-name descname"><span class="pre">local_outline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_clip.html#ClipPath.local_outline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.ClipPath.local_outline" title="Link to this definition">¶</a></dt>
 <dd><p>Union of the children’s outlines.</p>
@@ -7495,7 +7317,7 @@ Defaults to the library’s default precision.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-243-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-231-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Gradient.transform_attribute">
@@ -7541,23 +7363,6 @@ in Python spelling.</p></li>
 <span class="go">'&lt;linearGradient x2="1"&gt;&lt;stop offset="0" stop-color="red"/&gt;&lt;/linearGradient&gt;'</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.paint.LinearGradient.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_linear.html#LinearGradient.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.LinearGradient.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box spanned by the gradient vector.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The unit box for <code class="docutils literal notranslate"><span class="pre">objectBoundingBox</span></code> units, otherwise the box
-around the vector’s end points.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">gradient_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span><span class="o">.</span><span class="n">width</span>
-<span class="go">10.0</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.LinearGradient.horizontal">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">horizontal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">colors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_linear.html#LinearGradient.horizontal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.LinearGradient.horizontal" title="Link to this definition">¶</a></dt>
@@ -7714,7 +7519,7 @@ presentation, core and SVG attributes in Python spelling.</p></li>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Pattern</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">pattern_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">local_bbox</span><span class="o">.</span><span class="n">width</span>
 <span class="go">4.0</span>
 </pre></div>
 </div>
@@ -7722,22 +7527,6 @@ presentation, core and SVG attributes in Python spelling.</p></li>
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Pattern.transform_attribute">
 <span class="sig-name descname"><span class="pre">transform_attribute</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'patternTransform'</span></span><a class="headerlink" href="#svgwriter.model.elements.paint.Pattern.transform_attribute" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.paint.Pattern.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_pattern.html#Pattern.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.Pattern.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box of one tile from its <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The tile rectangle.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Pattern</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">pattern_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span><span class="o">.</span><span class="n">height</span>
-<span class="go">10.0</span>
-</pre></div>
-</div>
-</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Pattern.category">
@@ -7783,22 +7572,6 @@ presentation, core and SVG attributes in Python spelling.</p></li>
 <span class="go">'&lt;radialGradient cx="0.5" cy="0.5" r="0.5"/&gt;'</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.elements.paint.RadialGradient.local_bbox">
-<span class="sig-name descname"><span class="pre">local_bbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/paint/_radial.html#RadialGradient.local_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.paint.RadialGradient.local_bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Box of the gradient’s outer circle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The unit box for <code class="docutils literal notranslate"><span class="pre">objectBoundingBox</span></code> units, otherwise the circle’s box.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">cx</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">cy</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gradient_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span><span class="o">.</span><span class="n">width</span>
-<span class="go">4.0</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.RadialGradient.tag">
 <span class="sig-name descname"><span class="pre">tag</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'radialGradient'</span></span><a class="headerlink" href="#svgwriter.model.elements.paint.RadialGradient.tag" title="Link to this definition">¶</a></dt>
@@ -9113,7 +8886,7 @@ merge come along in dependency order.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-295-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-280-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9155,7 +8928,7 @@ elements. A remote URL is left to the viewer; PNG/PDF export draws it transparen
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-296-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-281-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10127,7 +9900,7 @@ one instant, so they take only the moment. Presets added with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-326-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-311-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.Motion.element">
@@ -10206,7 +9979,7 @@ function need not be registered; <code class="xref py py-data docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-328-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-313-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10523,6 +10296,7 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.top_center"><code class="docutils literal notranslate"><span class="pre">Transformable.top_center</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.top_left"><code class="docutils literal notranslate"><span class="pre">Transformable.top_left</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.top_right"><code class="docutils literal notranslate"><span class="pre">Transformable.top_right</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.transform"><code class="docutils literal notranslate"><span class="pre">Transformable.transform</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.translate"><code class="docutils literal notranslate"><span class="pre">Transformable.translate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.update"><code class="docutils literal notranslate"><span class="pre">Transformable.update()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.url"><code class="docutils literal notranslate"><span class="pre">Transformable.url</span></code></a></li>
@@ -10530,8 +10304,7 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.attributes"><code class="docutils literal notranslate"><span class="pre">Transformable.attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.children"><code class="docutils literal notranslate"><span class="pre">Transformable.children</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.parent"><code class="docutils literal notranslate"><span class="pre">Transformable.parent</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.transform"><code class="docutils literal notranslate"><span class="pre">Transformable.transform</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.local_bbox"><code class="docutils literal notranslate"><span class="pre">Transformable.local_bbox()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.local_bbox"><code class="docutils literal notranslate"><span class="pre">Transformable.local_bbox</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements._behavior.Convertible"><code class="docutils literal notranslate"><span class="pre">Convertible</span></code></a><ul>
@@ -10567,7 +10340,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.r"><code class="docutils literal notranslate"><span class="pre">Circle.r</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.from_bbox"><code class="docutils literal notranslate"><span class="pre">Circle.from_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.area"><code class="docutils literal notranslate"><span class="pre">Circle.area</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.local_bbox"><code class="docutils literal notranslate"><span class="pre">Circle.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.local_outline"><code class="docutils literal notranslate"><span class="pre">Circle.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.tag"><code class="docutils literal notranslate"><span class="pre">Circle.tag</span></code></a></li>
 </ul>
@@ -10579,7 +10351,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.rx"><code class="docutils literal notranslate"><span class="pre">Ellipse.rx</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.ry"><code class="docutils literal notranslate"><span class="pre">Ellipse.ry</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.from_bbox"><code class="docutils literal notranslate"><span class="pre">Ellipse.from_bbox()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.local_bbox"><code class="docutils literal notranslate"><span class="pre">Ellipse.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.local_outline"><code class="docutils literal notranslate"><span class="pre">Ellipse.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.tag"><code class="docutils literal notranslate"><span class="pre">Ellipse.tag</span></code></a></li>
 </ul>
@@ -10590,7 +10361,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.y1"><code class="docutils literal notranslate"><span class="pre">Line.y1</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.x2"><code class="docutils literal notranslate"><span class="pre">Line.x2</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.y2"><code class="docutils literal notranslate"><span class="pre">Line.y2</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.local_bbox"><code class="docutils literal notranslate"><span class="pre">Line.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.local_outline"><code class="docutils literal notranslate"><span class="pre">Line.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Line.tag"><code class="docutils literal notranslate"><span class="pre">Line.tag</span></code></a></li>
 </ul>
@@ -10602,7 +10372,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.d"><code class="docutils literal notranslate"><span class="pre">Path.d</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.nodes"><code class="docutils literal notranslate"><span class="pre">Path.nodes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.from_points"><code class="docutils literal notranslate"><span class="pre">Path.from_points()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.local_bbox"><code class="docutils literal notranslate"><span class="pre">Path.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.local_outline"><code class="docutils literal notranslate"><span class="pre">Path.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.tag"><code class="docutils literal notranslate"><span class="pre">Path.tag</span></code></a></li>
 </ul>
@@ -10617,7 +10386,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.geometry_attributes"><code class="docutils literal notranslate"><span class="pre">Polyline.geometry_attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.points"><code class="docutils literal notranslate"><span class="pre">Polyline.points</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.regular"><code class="docutils literal notranslate"><span class="pre">Polyline.regular()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.local_bbox"><code class="docutils literal notranslate"><span class="pre">Polyline.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.tag"><code class="docutils literal notranslate"><span class="pre">Polyline.tag</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Polyline.local_outline"><code class="docutils literal notranslate"><span class="pre">Polyline.local_outline()</span></code></a></li>
 </ul>
@@ -10630,14 +10398,12 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.height"><code class="docutils literal notranslate"><span class="pre">Rect.height</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.rx"><code class="docutils literal notranslate"><span class="pre">Rect.rx</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.ry"><code class="docutils literal notranslate"><span class="pre">Rect.ry</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.local_bbox"><code class="docutils literal notranslate"><span class="pre">Rect.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.corner_radii"><code class="docutils literal notranslate"><span class="pre">Rect.corner_radii()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.local_outline"><code class="docutils literal notranslate"><span class="pre">Rect.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Rect.tag"><code class="docutils literal notranslate"><span class="pre">Rect.tag</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Shape"><code class="docutils literal notranslate"><span class="pre">Shape</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Shape.local_bbox"><code class="docutils literal notranslate"><span class="pre">Shape.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Shape.category"><code class="docutils literal notranslate"><span class="pre">Shape.category</span></code></a></li>
 </ul>
 </li>
@@ -10645,7 +10411,6 @@ rewritten to the matched start shape, which looks the same.</p>
 </li>
 <li><a class="reference internal" href="#module-svgwriter.model.elements.structure">Structure and images</a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.A"><code class="docutils literal notranslate"><span class="pre">A</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.structure.A.local_bbox"><code class="docutils literal notranslate"><span class="pre">A.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.A.local_outline"><code class="docutils literal notranslate"><span class="pre">A.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.A.category"><code class="docutils literal notranslate"><span class="pre">A.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.A.tag"><code class="docutils literal notranslate"><span class="pre">A.tag</span></code></a></li>
@@ -10666,7 +10431,6 @@ rewritten to the matched start shape, which looks the same.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Group"><code class="docutils literal notranslate"><span class="pre">Group</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.structure.Group.local_bbox"><code class="docutils literal notranslate"><span class="pre">Group.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Group.local_outline"><code class="docutils literal notranslate"><span class="pre">Group.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Group.category"><code class="docutils literal notranslate"><span class="pre">Group.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Group.tag"><code class="docutils literal notranslate"><span class="pre">Group.tag</span></code></a></li>
@@ -10689,7 +10453,6 @@ rewritten to the matched start shape, which looks the same.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Image.content"><code class="docutils literal notranslate"><span class="pre">Image.content</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Image.encode"><code class="docutils literal notranslate"><span class="pre">Image.encode()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Image.tag"><code class="docutils literal notranslate"><span class="pre">Image.tag</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.structure.Image.local_bbox"><code class="docutils literal notranslate"><span class="pre">Image.local_bbox()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Pixels"><code class="docutils literal notranslate"><span class="pre">Pixels</span></code></a><ul>
@@ -10727,7 +10490,6 @@ rewritten to the matched start shape, which looks the same.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.structure.Switch.local_bbox"><code class="docutils literal notranslate"><span class="pre">Switch.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Switch.local_outline"><code class="docutils literal notranslate"><span class="pre">Switch.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Switch.category"><code class="docutils literal notranslate"><span class="pre">Switch.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.structure.Switch.tag"><code class="docutils literal notranslate"><span class="pre">Switch.tag</span></code></a></li>
@@ -10895,7 +10657,6 @@ rewritten to the matched start shape, which looks the same.</p>
 </li>
 <li><a class="reference internal" href="#module-svgwriter.model.elements.paint">Paint servers, clipping and markers</a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.ClipPath"><code class="docutils literal notranslate"><span class="pre">ClipPath</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.paint.ClipPath.local_bbox"><code class="docutils literal notranslate"><span class="pre">ClipPath.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.ClipPath.local_outline"><code class="docutils literal notranslate"><span class="pre">ClipPath.local_outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.ClipPath.category"><code class="docutils literal notranslate"><span class="pre">ClipPath.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.ClipPath.tag"><code class="docutils literal notranslate"><span class="pre">ClipPath.tag</span></code></a></li>
@@ -10907,7 +10668,6 @@ rewritten to the matched start shape, which looks the same.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.LinearGradient"><code class="docutils literal notranslate"><span class="pre">LinearGradient</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.paint.LinearGradient.local_bbox"><code class="docutils literal notranslate"><span class="pre">LinearGradient.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.LinearGradient.horizontal"><code class="docutils literal notranslate"><span class="pre">LinearGradient.horizontal()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.LinearGradient.vertical"><code class="docutils literal notranslate"><span class="pre">LinearGradient.vertical()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.LinearGradient.tag"><code class="docutils literal notranslate"><span class="pre">LinearGradient.tag</span></code></a></li>
@@ -10925,13 +10685,11 @@ rewritten to the matched start shape, which looks the same.</p>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.Pattern"><code class="docutils literal notranslate"><span class="pre">Pattern</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.Pattern.transform_attribute"><code class="docutils literal notranslate"><span class="pre">Pattern.transform_attribute</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.paint.Pattern.local_bbox"><code class="docutils literal notranslate"><span class="pre">Pattern.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.Pattern.category"><code class="docutils literal notranslate"><span class="pre">Pattern.category</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.Pattern.tag"><code class="docutils literal notranslate"><span class="pre">Pattern.tag</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.RadialGradient"><code class="docutils literal notranslate"><span class="pre">RadialGradient</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.elements.paint.RadialGradient.local_bbox"><code class="docutils literal notranslate"><span class="pre">RadialGradient.local_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.paint.RadialGradient.tag"><code class="docutils literal notranslate"><span class="pre">RadialGradient.tag</span></code></a></li>
 </ul>
 </li>

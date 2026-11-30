@@ -331,19 +331,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">cast</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">generation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">LAYOUT_PASS</span><span class="p">,</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">VISUAL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">GEOMETRY</span><span class="p">,</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">VISUAL</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._items</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span><span class="p">,</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">pin_point</span><span class="p">,</span> <span class="n">prepare</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">relative</span><span class="p">,</span> <span class="n">resolve</span><span class="p">,</span> <span class="n">user_scale</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">extent</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span>
@@ -374,7 +374,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
 
 
-<span class="n">_DONE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">_Pass</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_layout_pass"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">_DONE</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"ContextVar[_Pass | None]"</span><span class="p">,</span> <span class="n">LAYOUT_PASS</span><span class="p">)</span>
 <span class="sd">"""The open pass."""</span>
 
 
@@ -1150,13 +1150,13 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_place_pinned</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pinned</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">],</span> <span class="n">pad</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
         <span class="n">inner</span> <span class="o">=</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="n">pad</span><span class="o">.</span><span class="n">horizontal</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">height</span> <span class="o">-</span> <span class="n">pad</span><span class="o">.</span><span class="n">vertical</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
-        <span class="n">visual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span> <span class="o">==</span> <span class="n">VISUAL</span>
+        <span class="n">measure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span>
         <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">pinned</span><span class="p">:</span>
             <span class="n">prepare</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="p">(</span><span class="n">inner</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inner</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">extent</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">visual</span><span class="p">)</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">measure</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">constrain</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="p">(</span><span class="n">inner</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inner</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">scale</span><span class="p">,</span> <span class="n">visual</span><span class="p">)</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">constrain</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="p">(</span><span class="n">inner</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inner</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">scale</span><span class="p">,</span> <span class="n">measure</span><span class="p">)</span>
             <span class="n">points</span> <span class="o">=</span> <span class="n">pin_point</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
@@ -1198,6 +1198,9 @@
 <span class="sd">        &gt;&gt;&gt; card.visual_bbox</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=40.0, height=20.0)</span>
 <span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">visual_bbox</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_visual_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_held</span><span class="p">():</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_painted_box</span><span class="p">((</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
 
@@ -1217,10 +1220,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_painted_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">held</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">held</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_line_boxes</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span>
                 <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">pin_point</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">):</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">visual_bbox</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_visual_bbox</span><span class="p">()</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._visual</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_box</span>
 
-        <span class="n">geometry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">()</span>
         <span class="n">painted</span> <span class="o">=</span> <span class="n">geometry</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
@@ -1258,20 +1261,18 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_fit_background</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
         <span class="k">if</span> <span class="n">resizable</span><span class="p">(</span><span class="n">background</span><span class="p">):</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">extent</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">visual</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">GEOMETRY</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">resize</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
                 <span class="n">move</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
             <span class="k">return</span>
-        <span class="n">local</span> <span class="o">=</span> <span class="n">background</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">local</span> <span class="o">=</span> <span class="n">background</span><span class="o">.</span><span class="n">local_bbox</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">local</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">local</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;</span> <span class="n">TOLERANCE</span> <span class="ow">or</span> <span class="n">local</span><span class="o">.</span><span class="n">height</span> <span class="o">&lt;</span> <span class="n">TOLERANCE</span><span class="p">:</span>
             <span class="k">return</span>
         <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span> <span class="o">=</span> <span class="n">width</span> <span class="o">/</span> <span class="n">local</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">/</span> <span class="n">local</span><span class="o">.</span><span class="n">height</span>
         <span class="n">background</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="o">-</span><span class="n">local</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">sx</span><span class="p">,</span> <span class="o">-</span><span class="n">local</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">sy</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
 
-<div class="viewcode-block" id="Frame.local_bbox">
-<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.local_bbox">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The frame's box: its local origin to its outer size.</span>
 
 <span class="sd">        Returns</span>
@@ -1282,12 +1283,11 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.HStack(svg.rect(0, 0, 10, 4), svg.rect(0, 0, 6, 8), padding=1).local_bbox()</span>
+<span class="sd">        &gt;&gt;&gt; svg.HStack(svg.rect(0, 0, 10, 4), svg.rect(0, 0, 6, 8), padding=1).local_bbox</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=18.0, height=10.0)</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">arrange</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span></div>
-
+        <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Frame.local_outline">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.local_outline">[docs]</a>

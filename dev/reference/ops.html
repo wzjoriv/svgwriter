@@ -918,27 +918,6 @@ in user units. None given means 1, 6 and 1 CSS pixels.</p></li>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.ops.bbox_exact">
-<span class="sig-name descname"><span class="pre">bbox_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#bbox_exact"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.bbox_exact" title="Link to this definition">¶</a></dt>
-<dd><p>Tight bounding box computed from the curves, not from samples.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">bbox_exact</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
-<span class="go">(10.0, 20.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.combine">
 <span class="sig-name descname"><span class="pre">combine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">second</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.ops.BooleanOp" title="svgwriter.ops.BooleanOp"><span class="pre">BooleanOp</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/boolean.html#combine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.combine" title="Link to this definition">¶</a></dt>
 <dd><p>Combine two outlines with a boolean operation.</p>
@@ -1174,9 +1153,9 @@ steps that do not repeat the start; an open one includes both ends.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">difference</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">exact_bbox</span><span class="p">,</span> <span class="n">difference</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rest</span> <span class="o">=</span> <span class="n">difference</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">rest</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exact_bbox</span><span class="p">(</span><span class="n">rest</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
@@ -1297,9 +1276,9 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">intersection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">exact_bbox</span><span class="p">,</span> <span class="n">intersection</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">overlap</span> <span class="o">=</span> <span class="n">intersection</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exact_bbox</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
@@ -1403,6 +1382,27 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">encode</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">==</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s2">"89504e47"</span><span class="p">)</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.ops.exact_bbox">
+<span class="sig-name descname"><span class="pre">exact_bbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#exact_bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.exact_bbox" title="Link to this definition">¶</a></dt>
+<dd><p>Tight bounding box computed from the curves, not from samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">exact_bbox</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">exact_bbox</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="go">(10.0, 20.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1762,7 +1762,7 @@ decoding.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.ops.bbox_exact" title="svgwriter.ops.bbox_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bbox_exact</span></code></a></dt><dd><p>Measure the resulting outline.</p>
+<dt><a class="reference internal" href="#svgwriter.ops.exact_bbox" title="svgwriter.ops.exact_bbox"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exact_bbox</span></code></a></dt><dd><p>Measure the resulting outline.</p>
 </dd>
 </dl>
 </div>
@@ -2073,9 +2073,9 @@ converts.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">bbox_exact</span><span class="p">,</span> <span class="n">union</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">exact_bbox</span><span class="p">,</span> <span class="n">union</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">merged</span> <span class="o">=</span> <span class="n">union</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">bbox_exact</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bbox_exact</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">exact_bbox</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">exact_bbox</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(15.0, 10.0)</span>
 </pre></div>
 </div>
@@ -2486,7 +2486,6 @@ next to its fonts stays small.</p></li>
 <li><a class="reference internal" href="#svgwriter.ops.roughen"><code class="docutils literal notranslate"><span class="pre">roughen()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.stamp"><code class="docutils literal notranslate"><span class="pre">stamp()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.taper"><code class="docutils literal notranslate"><span class="pre">taper()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.ops.bbox_exact"><code class="docutils literal notranslate"><span class="pre">bbox_exact()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.combine"><code class="docutils literal notranslate"><span class="pre">combine()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.composite_rgba"><code class="docutils literal notranslate"><span class="pre">composite_rgba()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.contains"><code class="docutils literal notranslate"><span class="pre">contains()</span></code></a></li>
@@ -2500,6 +2499,7 @@ next to its fonts stays small.</p></li>
 <li><a class="reference internal" href="#svgwriter.ops.at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.at_length"><code class="docutils literal notranslate"><span class="pre">at_length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.exact_bbox"><code class="docutils literal notranslate"><span class="pre">exact_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize"><code class="docutils literal notranslate"><span class="pre">rasterize()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize_many"><code class="docutils literal notranslate"><span class="pre">rasterize_many()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.render_png"><code class="docutils literal notranslate"><span class="pre">render_png()</span></code></a></li>

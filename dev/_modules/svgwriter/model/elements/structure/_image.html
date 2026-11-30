@@ -757,9 +757,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="n">quality</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Image.local_bbox">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.local_bbox">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Box from the ``x``, ``y``, ``width`` and ``height`` attributes.</span>
 
 <span class="sd">        Returns</span>
@@ -770,13 +768,12 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Image(width=4, height=3).local_bbox()</span>
+<span class="sd">        &gt;&gt;&gt; svg.Image(width=4, height=3).local_bbox</span>
 <span class="sd">        BBox(x=0.0, y=0.0, width=4.0, height=3.0)</span>
-<span class="sd">        &gt;&gt;&gt; svg.Image().local_bbox() is None</span>
+<span class="sd">        &gt;&gt;&gt; svg.Image().local_bbox is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">positioned_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
-</div>
 
 </pre></div>
         </article>

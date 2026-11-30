@@ -344,8 +344,8 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"at"</span><span class="p">,</span>
     <span class="s2">"at_length"</span><span class="p">,</span>
-    <span class="s2">"bbox_exact"</span><span class="p">,</span>
     <span class="s2">"contains"</span><span class="p">,</span>
+    <span class="s2">"exact_bbox"</span><span class="p">,</span>
     <span class="s2">"length"</span><span class="p">,</span>
     <span class="s2">"normal_at"</span><span class="p">,</span>
     <span class="s2">"normal_at_length"</span><span class="p">,</span>
@@ -361,9 +361,9 @@
     <span class="k">return</span> <span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="bbox_exact">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.bbox_exact">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">bbox_exact</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+<div class="viewcode-block" id="exact_bbox">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.exact_bbox">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">exact_bbox</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Tight bounding box computed from the curves, not from samples.</span>
 
 <span class="sd">    Parameters</span>
@@ -378,8 +378,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import bbox_exact</span>
-<span class="sd">    &gt;&gt;&gt; box = bbox_exact("M0 0 L10 20")</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import exact_bbox</span>
+<span class="sd">    &gt;&gt;&gt; box = exact_bbox("M0 0 L10 20")</span>
 <span class="sd">    &gt;&gt;&gt; (box.width, box.height)</span>
 <span class="sd">    (10.0, 20.0)</span>
 <span class="sd">    """</span>
@@ -788,7 +788,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    bbox_exact : Measure the resulting outline.</span>
+<span class="sd">    exact_bbox : Measure the resulting outline.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
