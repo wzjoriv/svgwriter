@@ -21,6 +21,7 @@ from ..._constants import (
 )
 from ..._format import Format
 from ..._sniff import text_head
+from .._fallback import FALLBACK_DPI, Fallback
 from ._constants import PDF_LINK_KEY
 
 if TYPE_CHECKING:
@@ -166,8 +167,9 @@ def tikz(document: Document, *, standalone: bool = False, text: bool = True, uni
     return to_tikz(document, standalone=standalone, text=text, units_per_inch=units_per_inch)
 
 
-def eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH) -> bytes:
-    """Encapsulated PostScript of the flattened vector content (solid paints; images skipped).
+def eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH, fallback: Fallback = "image",
+        dpi: float = FALLBACK_DPI) -> bytes:
+    """Encapsulated PostScript of the flattened vector content (solid paints, embedded images).
 
     Parameters
     ----------
@@ -178,6 +180,11 @@ def eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER
     units_per_inch : float, optional
         User units per inch of a document sized in pixels; 72 draws one unit as one point. Sizes
         in ``mm``, ``cm``, ``in``, ``pt`` or ``pc`` are kept. Defaults to 96.
+    fallback : {"image", "drop"}, optional
+        What happens to elements with filters or masks, which PostScript cannot draw: ``"image"`` embeds a picture
+        of the element as it looks, ``"drop"`` keeps it as shapes without the effect. Defaults to "image".
+    dpi : float, optional
+        Resolution of those pictures. Defaults to 192.
 
     Returns
     -------
@@ -196,7 +203,7 @@ def eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER
     """
     from ._eps import to_eps
 
-    return to_eps(document, text=text, units_per_inch=units_per_inch).encode("ascii")
+    return to_eps(document, text=text, units_per_inch=units_per_inch, fallback=fallback, dpi=dpi).encode("ascii")
 
 
 def read_pdf(data: bytes, *, page: int | None = 0) -> Document | list[Document]:
@@ -372,9 +379,9 @@ class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False
 
 class EpsFormat(Format, name="eps", extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
     def write(self, document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH,
-              **options: Any) -> bytes:
-        """Encapsulated PostScript of the flattened vector content (solid paints; images skipped)."""
-        return eps(document, text=text, units_per_inch=units_per_inch, **options)
+              fallback: Fallback = "image", dpi: float = FALLBACK_DPI, **options: Any) -> bytes:
+        """Encapsulated PostScript of the flattened vector content (solid paints, embedded images)."""
+        return eps(document, text=text, units_per_inch=units_per_inch, fallback=fallback, dpi=dpi, **options)
 
     def read(self, data: bytes, **options: Any) -> Document:
         """EPS and PostScript drawings as paths, run by a small PostScript interpreter."""

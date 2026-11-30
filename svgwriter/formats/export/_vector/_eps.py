@@ -9,13 +9,14 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ...._internal._constants import PX_PER_INCH, PX_PER_PT
+from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading
 from ...._internal._losses import lost
 from ...._internal._numbers import format_number
 from ...._internal._typography._emoji import color_glyph_images
 from ....model.transform.matrix import Matrix
+from .._fallback import FALLBACK_DPI, Fallback, effect_scale
 from .._units import unit_scale
 from ._constants import (
     AXIAL,
@@ -73,7 +74,7 @@ def _image(image: Any, matrix: Matrix, height: float) -> str:
 
 
 def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
-    """Pixels with transparency (an emoji) as a level 3 masked ``image``: alpha below one half is left unpainted."""
+    """Pixels with transparency (an emoji or a fallback picture) as a level 3 masked ``image``: alpha below one half is left unpainted."""
     rgba = image.rgba()
     rows, columns = rgba.shape[:2]
     color = np.clip(np.rint(rgba[..., :3] * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes().hex()
@@ -154,7 +155,8 @@ def _text(run: TextRun, height: float) -> str:
     return "\n".join([_path(item, height), paint, "fill"])
 
 
-def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH) -> str:
+def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH, fallback: Fallback = "image",
+           dpi: float = FALLBACK_DPI) -> str:
     """EPS (PostScript level 2) at the document's physical size, 96 user units per inch (3/4 point each).
 
     The document is flattened first, so gradients become solid colours. Images are embedded, and
@@ -169,6 +171,11 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
     units_per_inch : float, optional
         User units per inch of a document sized in pixels; 72 draws one unit as one point.
         Sizes in ``mm``, ``cm``, ``in``, ``pt`` or ``pc`` are kept. Defaults to 96.
+    fallback : {"image", "drop"}, optional
+        What happens to elements with filters or masks, which PostScript cannot draw: ``"image"`` embeds a picture
+        of the element as it looks, ``"drop"`` keeps it as shapes without the effect. Defaults to "image".
+    dpi : float, optional
+        Resolution of those pictures. Defaults to 192.
 
     Returns
     -------
@@ -192,9 +199,10 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
     >>> to_eps(doc).splitlines()[:2]
     ['%!PS-Adobe-3.0 EPSF-3.0', '%%BoundingBox: 0 0 8 8']
     """
-    scene = flatten(document, handled=frozenset({"image"}), text=text, color_glyphs=False)
-    level = BASE_LEVEL
     points = PX_PER_PT / unit_scale(document, units_per_inch)
+    scene = flatten(document, handled=frozenset({"image"}), text=text, color_glyphs=False,
+                    effect_scale=effect_scale(fallback, dpi, points * PT_PER_INCH))
+    level = BASE_LEVEL
     width, height = scene.width / points, scene.height / points
     lines = [
         "%!PS-Adobe-3.0 EPSF-3.0",
@@ -209,7 +217,11 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
     translucent = 0
     for item in scene.painted():
         if isinstance(item, tuple):
-            lines.append(_image(*item, scene.height))
+            if id(item[0]) in scene.fallbacks:
+                level = SHADING_LEVEL
+                lines.append(_masked_image(*item, scene.height))
+            else:
+                lines.append(_image(*item, scene.height))
             continue
         if not len(item.data):
             continue
