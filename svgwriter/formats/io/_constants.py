@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from typing import Final
 
+from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
+
 __all__ = [
     "CENTER_TOLERANCE",
     "CENTER_X",
@@ -16,6 +18,8 @@ __all__ = [
     "LEADING_ATTRIBUTES",
     "NAMESPACE_DECLARATION",
     "RANK",
+    "STANDARD_NAMESPACES",
+    "STANDARD_PREFIXES",
 ]
 
 CHUNKS_PER_YIELD: Final = 64
@@ -32,3 +36,7 @@ CENTER_X: Final = "inkscape:transform-center-x"
 CENTER_Y: Final = "inkscape:transform-center-y"
 CENTER_TOLERANCE: Final = 1e-9
 NAMESPACE_DECLARATION: Final = "xmlns"
+STANDARD_NAMESPACES: Final = (SVG_NS, XLINK_NS, XML_NS)
+"""The namespaces a plain SVG keeps; everything else (Inkscape, Sodipodi, any other) is foreign."""
+STANDARD_PREFIXES: Final = ("xlink", "xml")
+"""The prefixes of the standard namespaces other than SVG itself."""

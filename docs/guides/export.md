@@ -20,7 +20,7 @@ print(svg.formats.writers(), svg.formats.readers())
 
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
-| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths` |
+| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
@@ -73,6 +73,25 @@ links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw t
 (`seconds=` picks a frame instead) and report the animations and links they dropped. A format class
 declares what it keeps with `interactive=`, `animated=` and `links=`.
 `warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
+
+### Plain SVG
+
+An SVG written by svgwriter keeps `inkscape:` and `sodipodi:` data (layers, labels, guides) so Inkscape
+reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
+pass `plain=True` to `save`, `to_string` or `export("svg")`:
+
+```python
+doc = svg.Document(100, 50)
+with doc.layer("Shapes"):
+    doc.rect(10, 10, 30, 20)
+doc.save("figure.svg")                  # <g inkscape:groupmode="layer" inkscape:label="Shapes">
+doc.save("figure-plain.svg", plain=True)  # <g>, with no inkscape or sodipodi namespace
+```
+
+Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
+together with their `xmlns:` declarations: Inkscape and Sodipodi data, and any other namespace a parsed file
+or a later svgwriter version adds. `id`, `class`, `data-*`, `xlink:href` and `xml:space` stay. Layers
+remain ordinary groups, so the drawing looks the same.
 
 ## Opening files: how the format is chosen
 

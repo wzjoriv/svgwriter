@@ -6,7 +6,6 @@ strip above the key well. Every control re-lays out or restyles the whole keyboa
 """
 
 # %%
-from animations import press
 from components import ALWAYS_ACCENT, HIGHLIGHTS, LAYOUTS, PROFILES, Style, badge, case, keyboard, keycap
 
 import svgwriter as svg
@@ -90,7 +89,7 @@ def keyboard_kit(doc: svg.Document, *, theme: svg.Theme | None = None, layout: s
 
     presses = [found[letter][0] for letter in typed.upper() if letter in found]
     for step, cap in enumerate(presses):
-        cap.animate.apply(press, depth=unit * 0.06, begin=TYPE_START + step * TYPE_STEP)
+        cap.animate.press(depth=unit * 0.06, begin=TYPE_START + step * TYPE_STEP)
     return doc
 
 

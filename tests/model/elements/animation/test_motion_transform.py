@@ -81,6 +81,7 @@ def test_transform_presets_play_in_gif_frames(tmp_path):
     lambda a, u: a.slide_in("top", distance=5 * u),
     lambda a, u: a.shake(distance=2 * u),
     lambda a, u: a.bounce(height=3 * u),
+    lambda a, u: a.press(depth=2 * u),
     lambda a, u: a.move_by(4 * u, 1 * u),
     lambda a, u: a.move_to(10 * u, 5 * u),
     lambda a, u: a.rotate(30, about=(2 * u, 1 * u)),
@@ -97,3 +98,12 @@ def test_lengths_in_motion_count_in_page_units(preset, before):
         return re.sub(r"(?<![\d.])-0(?![\d.])", "0", doc.to_string())  # "-0" and "0" read alike
 
     assert drawn(svg.mm, svg.mm) == drawn(1.0, svg.mm)
+
+
+def test_press_dips_down_and_back_in_a_quarter_of_the_default_duration():
+    key = svg.rect(0, 0, 20, 20)
+    key.animate.press(depth=2, begin=1)
+    dip, = key.children
+    assert dip.get("values") == "0 0;0 2;0 0"
+    assert (dip.get("dur"), dip.get("begin")) == ("0.25s", "1s")
+    assert dip.get("fill") is None
