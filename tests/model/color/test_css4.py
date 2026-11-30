@@ -85,6 +85,22 @@ class TestMix:
         mixed = svg.Color.parse("peru").mix("palegoldenrod", 0.6, space="lch")
         assert svg.Color.from_space("lch", (79.7256, 40.448, 84.771)).delta(mixed) < 1e-3
 
+    def test_mix_premultiplies_alpha_like_css_color_5(self) -> None:
+        # color-mix(in srgb, rgb(255 0 0 / .5), blue) is rgb(85 0 170 / .75): the half-transparent red weighs half
+        mixed = svg.Color.parse("rgb(255 0 0 / 0.5)").mix("blue")
+        assert mixed.a == pytest.approx(0.75)
+        assert tuple(round(c * 255) for c in mixed.rgb) == (85, 0, 170)
+        # color-mix(in hsl, hsl(0 100% 50% / .5), hsl(240 100% 50%)) is hsl(300 100% 50% / .75)
+        hsl = svg.Color.parse("hsl(0 100% 50% / 0.5)").mix("hsl(240 100% 50%)", space="hsl")
+        assert (hsl.hex, round(hsl.a, 2)) == ("#ff00ffbf", 0.75)
+        # a fully transparent color adds alpha but no tint
+        clear = svg.Color(0, 1, 0, 0).mix("red")
+        assert (clear.hex, clear.a) == ("#ff000080", 0.5)
+        assert svg.Color(0, 1, 0, 0).mix(svg.Color(0, 0, 1, 0)).a == 0
+
+    def test_opaque_mix_is_unchanged_by_premultiplying(self) -> None:
+        assert svg.Color.parse("red").mix("blue", space="oklab").hex == "#8c53a2"
+
     def test_grey_takes_the_other_hue(self) -> None:
         tint = svg.Color.parse("oklch(0.6 0.2 30)").mix("white", 0.5, space="oklch")
         assert tint.coords("oklch")[2] == pytest.approx(30)
