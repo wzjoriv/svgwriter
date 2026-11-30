@@ -17,7 +17,7 @@ on arrival.
   element's own coordinates before its transform. Kind: none is the geometry, `visual_` what is painted
   (stroke, markers, filter effects), `exact_` the tight outline from the curves. All four (`bbox`,
   `local_bbox`, `visual_bbox`, `exact_bbox`) are properties, kept per element until anything changes;
-  `svg.ops.exact_bbox(item)` is the function form.
+  `svg.ops.exact_bbox(item)` is the function form. Text adds `local_visible_bbox` (own coordinates, only characters not hidden), cached the same way.
 - **Collections.** Plural module names for catalogues (`svg.paths`, `svg.gradients`, `svg.themes`); inside
   them, don't repeat the module name (`svg.graphs.draw`, not `draw_graph`).
 - **Preset names** name the look, so adjectives are fine (`"dashed"`, `"rounded"`).
