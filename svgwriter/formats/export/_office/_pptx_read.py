@@ -212,8 +212,9 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
 
     Returns
     -------
-    Path or None
-        None when the geometry is unknown or nothing is painted.
+    Path, Group or None
+        A group of paths, back to front, for a shape of overlapping pieces (the multiple documents of a
+        flowchart); None when the geometry is unknown or nothing is painted.
 
     Examples
     --------
@@ -235,7 +236,8 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
         return None
     if data is None:
         return None
-    path = Path(data)
+    parts = data if isinstance(data, list) else [data]
+    path = Path(parts[0])
     fill, stroke = _solid(properties.find(_a("solidFill")), scheme), None
     shade = properties.find(_a("gradFill"))
     if fill is None and shade is not None:
@@ -258,7 +260,16 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
     path.set("fill", fill if fill is not None else "none")
     if stroke is not None:
         path.set("stroke", stroke)
-    return path
+    if len(parts) == 1:
+        return path
+    from ....model.elements.structure import Group
+
+    group = Group(path)
+    for part in parts[1:]:
+        piece = path.clone()
+        piece.d = part
+        group.add(piece)
+    return group
 
 
 def _solid(fill: Any, scheme: dict[str, str] | None = None) -> Any:
