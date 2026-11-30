@@ -7,15 +7,17 @@ from __future__ import annotations
 import enum
 import warnings
 import xml.etree.ElementTree as ET
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
-from ..._internal._typing import AnyPath
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.structure import Group, Layer
 from ._inkscape import read_transform_centers
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["Strictness", "parse", "parse_file"]
 
@@ -188,7 +190,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT) -
     return element
 
 
-def parse_file(path: AnyPath, *, strictness: Strictness = Strictness.LENIENT) -> Element:
+def parse_file(path: PathLike, *, strictness: Strictness = Strictness.LENIENT) -> Element:
     """Parse an SVG file.
 
     Reads the file as bytes, so the encoding declared in the XML prolog is honored.

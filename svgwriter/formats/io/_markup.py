@@ -6,12 +6,14 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
-from typing import IO, Any
+from typing import IO, TYPE_CHECKING, Any
 
 from ..._internal._constants import SVG_NS, XLINK_NS
-from ..._internal._typing import AnyPath
 from ...model.elements.core import Category, Element
 from ._constants import NAMESPACE_DECLARATION, RANK
+
+if TYPE_CHECKING:
+    from ...types import PathLike
 
 __all__ = ["default_namespaces", "inline_content", "open_text", "ordered", "used_namespaces"]
 
@@ -52,7 +54,7 @@ def used_namespaces(element: Element) -> tuple[set[str], set[str], set[str]]:
 
 
 @contextmanager
-def open_text(path: AnyPath, encoding: str) -> Generator[IO[str], None, None]:
+def open_text(path: PathLike, encoding: str) -> Generator[IO[str], None, None]:
     """Open *path* for writing text with LF line endings."""
     with open(path, "w", encoding=encoding, newline="\n") as handle:
         yield handle
