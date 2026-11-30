@@ -629,6 +629,12 @@ that holds it, so a dark variant repeats nothing it shares with the main theme. 
 extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
 `svg.Theme.load` reads such files, since `from_toml` has no folder to resolve against.
 
+`extends` also takes a list, applied in order with later entries winning: `extends = ["dark", "roles.toml"]`
+starts from `dark`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)
+over it. A listed file contributes only what it sets (and what it extends itself), so a file holding just
+`[roles]` adds roles without resetting the palette. Chains and cycle errors work as above, and `save` writes
+only what differs from the combined base.
+
 ```toml
 # theme-dark.toml: everything else comes from theme.toml
 name = "kit-dark"

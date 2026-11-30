@@ -149,8 +149,9 @@ def read_roles(table: Mapping[str, Any], prefix: str = "") -> dict[str, dict[str
     return roles
 
 
-def load_theme_file(path: Path, chain: tuple[Path, ...] = ()) -> Theme:
-    """Read the theme file at *path*; *chain* holds the files that extend it, to catch cycles."""
+def load_theme_file(path: Path, chain: tuple[Path, ...] = (), current: Theme | None = None) -> Theme:
+    """Read the theme file at *path*; *chain* holds the files that extend it, to catch cycles. With *current*
+    (an ``extends`` list in progress) the file layers over it: only what the file says (and what it extends) applies."""
     resolved = path.resolve()
     if resolved in chain:
         cycle = " -> ".join(str(p) for p in (*chain[chain.index(resolved):], resolved))
@@ -160,42 +161,68 @@ def load_theme_file(path: Path, chain: tuple[Path, ...] = ()) -> Theme:
     except OSError as error:
         raise ThemeError(f"{path}: {error.strerror or error}") from None
     try:
-        return theme_from_toml(text, path.parent, (*chain, resolved))
+        return theme_from_toml(text, path.parent, (*chain, resolved), current)
     except ThemeError as error:
         message = str(error)
         raise ThemeError(message if message.startswith(("extends: cycle", f"{path}")) else f"{path}: {message}") from None
 
 
-def _base(name: str, folder: Path | None, chain: tuple[Path, ...]) -> Theme:
-    """The theme ``extends = name`` names: a registered theme, or a ``.toml`` file relative to *folder*."""
+def _entry(name: str, folder: Path | None, chain: tuple[Path, ...], current: Theme | None) -> Theme:
+    """Layer the ``extends`` entry *name* (a registered theme, or a ``.toml`` file relative to *folder*) over *current*."""
     from .theme import themes
 
     if name.lower().endswith(THEME_FILE_SUFFIX):
         if folder is None:
             raise ThemeError(f"extends: {name!r} is a file; read the theme with Theme.load so it resolves against "
                              "the theme file's folder")
-        return load_theme_file(folder / name, chain)
+        return load_theme_file(folder / name, chain, current)
     try:
-        return themes.get(name)
+        found = themes.get(name)
     except KeyError:
         raise ThemeError(f"extends: unknown theme {name!r}{suggest(name, themes.list())}") from None
+    if current is None:
+        return found
+    return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles,
+                           motion=found.motion, dark=found.dark)
 
 
-def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ...] = ()) -> Theme:
+def _extends(data: Mapping[str, Any]) -> tuple[str, ...] | None:
+    """The ``extends`` entry as names: None when absent, one name or a list of them."""
+    if "extends" not in data:
+        return None
+    value = data["extends"]
+    if isinstance(value, (list, tuple)):
+        if not value:
+            raise ThemeError("extends: expected a theme name or a non-empty list of them")
+        return tuple(_text("extends", item) for item in value)
+    return (_text("extends", value),)
+
+
+def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ...] = (),
+                    current: Theme | None = None) -> Theme:
     """Build a theme from TOML text; see :meth:`Theme.from_toml`. Font files and ``extends`` files resolve against
-    *folder*."""
+    *folder*. *current* is the theme an ``extends`` list has built so far; the text layers over it."""
     data = parse_document(text).unwrap()
     unknown = sorted(set(data) - FILE_KEYS)
     if unknown:
         raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}")
-    base_name = _text("extends", data.get("extends", DEFAULT_THEME))
-    base = _base(base_name, folder, chain)
-    is_file = base_name.lower().endswith(THEME_FILE_SUFFIX)
+    names: tuple[str, ...] = _extends(data) or ()
+    listed = isinstance(data.get("extends"), (list, tuple))
+    if "extends" not in data and current is None:
+        names = (DEFAULT_THEME,)
+    base = current
+    for name in names:
+        base = _entry(name, folder, chain, base)
+    assert base is not None
     changes = _changes(data, folder)
     if "dark" in data:
         changes["dark"] = _dark(data["dark"], folder)
     theme = base.replace(name=_text("name", data.get("name", base.name)), **changes)
-    return theme._from_file(base_name, text, base if is_file else None)
+    if current is not None:
+        return theme
+    is_file = any(n.lower().endswith(THEME_FILE_SUFFIX) for n in names)
+    shown: str | tuple[str, ...] = names if listed or len(names) != 1 else names[0]
+    return theme._from_file(shown, text, base if is_file or listed else None)
 
 
 def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> dict[str, Any]:

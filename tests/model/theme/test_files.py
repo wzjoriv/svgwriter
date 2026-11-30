@@ -226,3 +226,32 @@ def test_extends_file_cycle_and_missing_file(tmp_path: Path) -> None:
         svg.Theme.load(tmp_path / "c.toml")
     with pytest.raises(ThemeError, match="Theme.load"):
         svg.Theme.from_toml('extends = "a.toml"\n')
+
+
+def test_extends_list_applies_in_order_later_wins(tmp_path: Path) -> None:
+    (tmp_path / "roles.toml").write_text('[roles.badge]\nfill = "{palette.primary}"\n[palette]\nprimary = "#123456"\n',
+                                         encoding="utf-8")
+    (tmp_path / "top.toml").write_text('name = "mix"\nextends = ["dark", "roles.toml"]\n[palette]\naccent = "#00ff00"\n',
+                                       encoding="utf-8")
+    theme = svg.Theme.load(tmp_path / "top.toml")
+    dark = svg.themes.get("dark")
+    assert theme.extends == ("dark", "roles.toml")
+    assert theme.palette["background"] == dark.palette["background"]
+    assert theme.palette["primary"].hex == "#123456" and theme.palette["accent"].hex == "#00ff00"
+    assert theme.style("badge")["fill"].hex == "#123456"
+    (tmp_path / "rev.toml").write_text('extends = ["roles.toml", "paper"]\n', encoding="utf-8")
+    assert svg.Theme.load(tmp_path / "rev.toml").palette["primary"] == svg.themes.get("paper").palette["primary"]
+    edited = theme.replace(palette={"accent": "#ff0000"})
+    text = edited.to_toml()
+    assert 'extends = ["dark", "roles.toml"]' in text and "#ff0000" in text and "badge" not in text
+    edited.save(tmp_path / "top.toml")
+    assert svg.Theme.load(tmp_path / "top.toml") == edited
+
+
+def test_extends_list_cycle_and_empty(tmp_path: Path) -> None:
+    (tmp_path / "a.toml").write_text('extends = ["dark", "b.toml"]\n', encoding="utf-8")
+    (tmp_path / "b.toml").write_text('extends = ["a.toml"]\n', encoding="utf-8")
+    with pytest.raises(ThemeError, match=r"extends: cycle .*a\.toml -> .*b\.toml -> .*a\.toml"):
+        svg.Theme.load(tmp_path / "a.toml")
+    with pytest.raises(ThemeError, match="non-empty list"):
+        svg.Theme.from_toml("extends = []\n")

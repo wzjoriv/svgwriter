@@ -17,7 +17,7 @@ from .ingest import SupportsSVG, to_element
 if TYPE_CHECKING:
     from .._internal._typing import Stack
     from ..model.attributes.style import StyleSheet
-    from ..model.elements.structure import Defs, Group, StyleElement, Svg
+    from ..model.elements.structure import Defs, Group, StyleTag, Svg
     from ..model.elements.text import Text
 
 __all__ = ["Building"]
@@ -303,7 +303,7 @@ class Building:
         """
         return self.add(Desc(text))
 
-    def style(self, css: str | StyleSheet = "", **kwargs: Any) -> StyleElement:
+    def style(self, css: str | StyleSheet = "", **kwargs: Any) -> StyleTag:
         """Add a ``<style>`` sheet near the top of the document.
 
         Parameters
@@ -311,11 +311,11 @@ class Building:
         css : str or StyleSheet, optional
             The stylesheet. Defaults to an empty string.
         **kwargs
-            Forwarded to :class:`~svgwriter.model.elements.structure.StyleElement`.
+            Forwarded to :class:`~svgwriter.model.elements.structure.StyleTag`.
 
         Returns
         -------
-        StyleElement
+        StyleTag
             The new element, placed after the ``<title>`` when there is one.
 
         Examples
@@ -325,9 +325,9 @@ class Building:
         >>> doc.style(".a { fill: red }").tag
         'style'
         """
-        from ..model.elements.structure import StyleElement
+        from ..model.elements.structure import StyleTag
 
-        return self.root.insert(1 if self.root.children and isinstance(self.root.children[0], Title) else 0, StyleElement(css, **kwargs))
+        return self.root.insert(1 if self.root.children and isinstance(self.root.children[0], Title) else 0, StyleTag(css, **kwargs))
 
     @contextmanager
     def nest(self, element: E) -> Generator[E, None, None]:

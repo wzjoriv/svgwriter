@@ -23,10 +23,10 @@ if TYPE_CHECKING:
     from ..core import AttrValue
 # endregion
 
-__all__ = ["ColorProfile", "StyleElement", "View"]
+__all__ = ["ColorProfile", "StyleTag", "View"]
 
 
-class StyleElement(CoreAttributes, tag="style", content=ContentModel.TEXT):
+class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
     """``<style>``: an embedded style sheet.
 
     Parameters
@@ -46,7 +46,7 @@ class StyleElement(CoreAttributes, tag="style", content=ContentModel.TEXT):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.StyleElement("circle { fill: red }"))
+    >>> str(svg.StyleTag("circle { fill: red }"))
     '<style type="text/css">circle { fill: red }</style>'
     """
 
@@ -92,7 +92,7 @@ class StyleElement(CoreAttributes, tag="style", content=ContentModel.TEXT):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> style = svg.StyleElement()
+        >>> style = svg.StyleTag()
         >>> style.css = "rect { fill: blue }"
         >>> style.css
         'rect { fill: blue }'

@@ -155,7 +155,7 @@ def _sanitizer_safe(markup: str, prefix: str) -> str:
     """*markup* rewritten to degrade well in viewers that strip sheets, filter primitives and ``from``/``to``."""
     from ..formats.io.parser import parse
     from ..model.attributes.cascade import resolve_styles, rules_of
-    from ..model.elements.structure import StyleElement
+    from ..model.elements.structure import StyleTag
 
     try:
         root = parse(markup)
@@ -188,7 +188,7 @@ def _sanitizer_safe(markup: str, prefix: str) -> str:
         if element.tag == "animate" and "from" in attributes and "to" in attributes and "values" not in attributes:
             attributes["values"] = f"{attributes.pop('from')};{attributes.pop('to')}"
     if sheet:
-        root.insert(0, StyleElement("".join(sheet)))
+        root.insert(0, StyleTag("".join(sheet)))
     return root.to_string(xml_declaration=False)
 
 

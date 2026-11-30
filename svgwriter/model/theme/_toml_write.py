@@ -203,7 +203,7 @@ def theme_to_toml(theme: Theme) -> str:
     loaded = theme._document is not None
     document = parse_document(theme._document) if loaded else tomlkit.document()
     base = theme._extends_theme
-    if base is None and theme.extends is not None:
+    if base is None and isinstance(theme.extends, str):
         try:
             from .theme import themes
 
@@ -212,7 +212,10 @@ def theme_to_toml(theme: Theme) -> str:
             raise ThemeError(f"extends: unknown theme {theme.extends!r}") from None
     root = _Table(document, lambda: document)
     root.put("name", theme.name, theme.name, base.name if loaded and base is not None else _MISSING)
-    if theme.extends is not None:
+    if isinstance(theme.extends, tuple):
+        if not (loaded and "extends" in document and document["extends"].unwrap() == list(theme.extends)):
+            document["extends"] = list(theme.extends)
+    elif theme.extends is not None:
         root.put("extends", theme.extends, theme.extends, DEFAULT_THEME if loaded else _MISSING)
     _write_palette(theme, base, root.child("palette"))
     _write_fonts(theme, base, root.child("fonts", super_table=True))

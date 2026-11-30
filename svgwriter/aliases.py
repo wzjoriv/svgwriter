@@ -88,7 +88,7 @@ from .model.elements import (
     Rect,
     Set,
     Stop,
-    StyleElement,
+    StyleTag,
     Svg,
     Switch,
     Symbol,
@@ -166,7 +166,7 @@ __all__ = [
     "radial_gradient",
     "rect",
     "stop",
-    "style_element",
+    "style_tag",
     "svg",
     "switch",
     "symbol",
@@ -245,7 +245,7 @@ radial_gradient = RadialGradient
 rect = Rect
 set = Set
 stop = Stop
-style_element = StyleElement
+style_tag = StyleTag
 svg = Svg
 switch = Switch
 symbol = Symbol

@@ -229,7 +229,7 @@ class Theme(ThemeFiles, Drawable):
             raise ThemeError(f"dark: theme {found.name!r} is paired with a dark theme of its own; pair a plain theme")
         return found
 
-    def _from_file(self, extends: str | None, document: str | None, base: Theme | None = None) -> Theme:
+    def _from_file(self, extends: str | tuple[str, ...] | None, document: str | None, base: Theme | None = None) -> Theme:
         object.__setattr__(self, "_extends", extends)
         object.__setattr__(self, "_extends_theme", base)
         object.__setattr__(self, "_document", document)
@@ -254,9 +254,9 @@ class Theme(ThemeFiles, Drawable):
         return self._fonts
 
     @property
-    def extends(self) -> str | None:
+    def extends(self) -> str | tuple[str, ...] | None:
         """The registered theme (or, for a theme read from a file, the theme file) this one is a variant of, or None;
-        files write it as ``extends``.
+        files write it as ``extends``. A file that lists several gives a tuple, in the order they apply.
 
         Examples
         --------

@@ -46,7 +46,7 @@ class TestComputed:
 
     def test_precedence_inline_over_css_over_attribute(self) -> None:
         root, _, r = tree()
-        root.append(svg.StyleElement("rect { fill: green } #r { stroke: red } .a { stroke: lime }"))
+        root.append(svg.StyleTag("rect { fill: green } #r { stroke: red } .a { stroke: lime }"))
         assert r.computed("fill") == "green" and r.computed("stroke") == "red"
         r.set("fill", "orange")
         assert r.computed("fill") == "green"
@@ -55,7 +55,7 @@ class TestComputed:
 
     def test_important_wins_over_specificity(self) -> None:
         root, _, r = tree()
-        root.append(svg.StyleElement(".a { fill: red !important } #r { fill: green }"))
+        root.append(svg.StyleTag(".a { fill: red !important } #r { fill: green }"))
         assert r.computed("fill") == "red"
 
     def test_inherit_keyword_for_non_inherited_property(self) -> None:
@@ -70,7 +70,7 @@ class TestComputed:
 
 def test_resolve_styles_bakes_css_into_attributes() -> None:
     root, _, r = tree()
-    root.append(svg.StyleElement("rect { fill: green; stroke-width: 3 }"))
+    root.append(svg.StyleTag("rect { fill: green; stroke-width: 3 }"))
     r.style = {"stroke": "red"}
     resolve_styles(root)
     assert r.get("fill") == "green" and r.get("stroke") == "red" and not r.has("style")
@@ -88,17 +88,17 @@ def test_sibling_combinators_and_backtracking(selector, expected):
 
 
 def test_resolved_sheets_are_removed_so_inline_values_keep_winning():
-    root = svg.Svg(svg.StyleElement(".a { fill: blue }"), svg.Rect(0, 0, 1, 1, class_="a", style="fill:red"))
+    root = svg.Svg(svg.StyleTag(".a { fill: blue }"), svg.Rect(0, 0, 1, 1, class_="a", style="fill:red"))
     resolve_styles(root)
     rect = root.find(svg.Rect)
-    assert rect.get("fill") == "red" and root.find(svg.StyleElement) is None
+    assert rect.get("fill") == "red" and root.find(svg.StyleTag) is None
     assert computed(rect, "fill") == "red"
 
 
 def test_resolve_styles_can_keep_the_css_next_to_the_attributes():
-    root = svg.Svg(svg.StyleElement(".a { fill: blue; stroke: green }"),
+    root = svg.Svg(svg.StyleTag(".a { fill: blue; stroke: green }"),
                    svg.Rect(0, 0, 1, 1, class_="a", style="fill:red", stroke="black"))
     resolve_styles(root, keep_css=True)
     rect = root.find(svg.Rect)
     assert rect.get("fill") == "red" and rect.get("stroke") == "green" and rect.has("style")
-    assert root.find(svg.StyleElement) is not None and computed(rect, "fill") == "red"
+    assert root.find(svg.StyleTag) is not None and computed(rect, "fill") == "red"

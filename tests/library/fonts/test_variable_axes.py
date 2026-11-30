@@ -134,7 +134,7 @@ def test_axes_reach_advances_tspans_and_text_width(flex):
 
 def test_css_rules_set_axes(flex):
     doc = svg.Document(200, 100)
-    doc.root.append(svg.StyleElement(".heavy { font-variation-settings: 'wght' 900 }"))
+    doc.root.append(svg.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
     text = doc.text("A", x=0, y=50, font_family=flex, font_size=100, class_="heavy")
     assert text.local_bbox.width == _near((BAR + 300) / 10)
 
