@@ -6,13 +6,15 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color
 from ...model.elements import Animate, CompositeOperator, FeComposite, FeFlood, Filter, StandardInput, Text
 from ...model.elements.core import Element
 from ...model.elements.filters.base import FilterPrimitive
 from ._constants import REFERENCE_HEIGHT, REGION_EXTENT, REGION_MARGIN, REGION_PAD
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["Fit", "fit", "loop", "tinted"]
 
@@ -74,7 +76,7 @@ def loop(element: Element, attribute: str, values: Sequence[str], dur: float, *,
     return element
 
 
-def tinted(color: Color | str, alpha: FilterPrimitive | StandardInput, opacity: float = 1.0) -> tuple[FeFlood, FeComposite]:
+def tinted(color: ColorLike, alpha: FilterPrimitive | StandardInput, opacity: float = 1.0) -> tuple[FeFlood, FeComposite]:
     """A flood of *color* and its composite inside *alpha*: the element's shape painted one color."""
     flood = FeFlood(color, opacity)
     return flood, FeComposite(CompositeOperator.IN, in_=flood, in2=alpha)

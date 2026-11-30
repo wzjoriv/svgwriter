@@ -4,14 +4,16 @@ Shared filter parts: the enlarged filter region and a flood in a color or a them
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._roles import with_role
 from ..._internal._typing import Opacity
-from ...model.color.color import Color
 from ...model.elements import FeFlood, Filter
 from ...model.elements.core import Element
 from ._constants import FILTER_EXTENT, FILTER_MARGIN, SRGB
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["flood", "region"]
 
@@ -26,7 +28,7 @@ def region(*primitives: Element, margin: str = FILTER_MARGIN, extent: str = FILT
     return Filter(*primitives, **kwargs)
 
 
-def flood(color: Color | str | None, opacity: Opacity, role: str | None, fallback: str) -> FeFlood:
+def flood(color: ColorLike | None, opacity: Opacity, role: str | None, fallback: str) -> FeFlood:
     """A flood of *color*, or of the theme *role*'s ``flood-color`` (*fallback* without a theme) when it is None."""
     if color is not None or role is None:
         return FeFlood(color if color is not None else fallback, opacity)

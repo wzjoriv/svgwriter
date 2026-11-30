@@ -7,9 +7,8 @@ preset lights any element the same way; heights are in the same fractions, scale
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color
 from ...model.elements import (
     CompositeOperator,
     FeComposite,
@@ -23,10 +22,13 @@ from ..registry import filter
 from ._constants import LIGHT_AMBIENT, LIGHT_HEIGHT, SPOT_CONE, SPOT_FOCUS
 from ._parts import region
 
+if TYPE_CHECKING:
+    from ...types import ColorLike
+
 __all__ = ["point_light", "spot_light"]
 
 
-def _shaded(light: FePointLight, color: Color | str, ambient: float, kwargs: dict[str, Any]) -> Filter:
+def _shaded(light: FePointLight, color: ColorLike, ambient: float, kwargs: dict[str, Any]) -> Filter:
     """The element's colors times *light* falling on its flat surface, plus *ambient* of the colors unlit."""
     lit = FeDiffuseLighting(light, in_=StandardInput.SOURCE_ALPHA, surface_scale=0, diffuse_constant=1,
                             lighting_color=color)
@@ -38,7 +40,7 @@ def _shaded(light: FePointLight, color: Color | str, ambient: float, kwargs: dic
 
 
 @filter
-def point_light(x: float = 0.25, y: float = 0.25, *, height: float = LIGHT_HEIGHT, color: Color | str = "white",
+def point_light(x: float = 0.25, y: float = 0.25, *, height: float = LIGHT_HEIGHT, color: ColorLike = "white",
                 ambient: float = LIGHT_AMBIENT, **kwargs: Any) -> Filter:
     """A bare bulb above the element: brightest under the light, falling off with distance.
 
@@ -77,7 +79,7 @@ def point_light(x: float = 0.25, y: float = 0.25, *, height: float = LIGHT_HEIGH
 
 @filter
 def spot_light(x: float = 0.1, y: float = 0.1, *, height: float = LIGHT_HEIGHT, focus: float = SPOT_FOCUS,
-               cone: float = SPOT_CONE, color: Color | str = "white", ambient: float = LIGHT_AMBIENT,
+               cone: float = SPOT_CONE, color: ColorLike = "white", ambient: float = LIGHT_AMBIENT,
                **kwargs: Any) -> Filter:
     """A stage spot: a cone of light from (*x*, *y*) aimed at the middle of the element.
 

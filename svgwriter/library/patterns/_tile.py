@@ -5,20 +5,22 @@ Pattern tiles: the ``<pattern>`` around a tile's shapes, and the themed ink of t
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..._internal._roles import with_role
-from ...model.color.color import Color
 from ...model.elements import Pattern, Rect
 from ...model.elements.core import Element
 from ._constants import FALLBACK_INK
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["ink", "tile"]
 
 E = TypeVar("E", bound=Element)
 
 
-def ink(shape: E, color: Color | str | None, role: str | None) -> E:
+def ink(shape: E, color: ColorLike | None, role: str | None) -> E:
     """Fill *shape* with *color*, or with the theme *role* (black without a theme) when *color* is None."""
     if color is not None:
         shape.fill = color
@@ -30,7 +32,7 @@ def ink(shape: E, color: Color | str | None, role: str | None) -> E:
 
 
 def tile(width: float, height: float, shapes: Iterable[Element], *, angle: float = 0.0,
-         background: Color | str | None = None, **kwargs: Any) -> Pattern:
+         background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """A user-space ``<pattern>`` repeating a *width* by *height* tile of *shapes*, turned by *angle* degrees."""
     kwargs.setdefault("pattern_units", "userSpaceOnUse")
     if angle:

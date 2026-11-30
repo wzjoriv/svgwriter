@@ -5,10 +5,9 @@ Blurs, glows and shadows.
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._typing import Opacity
-from ...model.color.color import Color
 from ...model.elements import (
     CompositeOperator,
     FeComposite,
@@ -31,6 +30,9 @@ from ._constants import (
     WIDE_MARGIN,
 )
 from ._parts import flood, region
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["blur", "drop_shadow", "glow", "inner_shadow", "long_shadow"]
 
@@ -61,7 +63,7 @@ def blur(radius: float | tuple[float, float] = DEFAULT_BLUR, **kwargs: Any) -> F
 
 
 @filter
-def glow(radius: float = DEFAULT_BLUR, *, color: Color | str | None = None, opacity: Opacity = 1.0,
+def glow(radius: float = DEFAULT_BLUR, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
          **kwargs: Any) -> Filter:
     """A soft halo under the element, in its own colors or in *color*.
 
@@ -106,7 +108,7 @@ def glow(radius: float = DEFAULT_BLUR, *, color: Color | str | None = None, opac
 
 @filter
 def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
-                color: Color | str | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
+                color: ColorLike | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
                 **kwargs: Any) -> Filter:
     """A blurred, offset, tinted copy of the element's shape, under the element.
 
@@ -152,7 +154,7 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur:
 
 @filter
 def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
-                 color: Color | str | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
+                 color: ColorLike | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
                  **kwargs: Any) -> Filter:
     """A shadow cast inside the shape, as if it were pressed in.
 
@@ -181,7 +183,7 @@ def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur
 
 
 @filter
-def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, *, color: Color | str | None = None,
+def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, *, color: ColorLike | None = None,
                 opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
     """A hard shadow stretched *length* units along *angle*, the flat-design long shadow.
 

@@ -4,20 +4,22 @@ Straight-edged patterns: stripes, hatch, crosshatch, grid, checker and dots.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ...model.color.color import Color
 from ...model.elements import Circle, Pattern, Rect
 from ..registry import pattern
 from ._constants import DEFAULT_ANGLE, DEFAULT_GAP, DOT_RADIUS, LINE_WIDTH, ROLE
 from ._tile import ink, tile
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
 
 __all__ = ["checker", "crosshatch", "dots", "grid", "hatch", "stripes"]
 
 
 @pattern
 def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float | None = None,
-            color: Color | str | None = None, role: str | None = ROLE, background: Color | str | None = None,
+            color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
             **kwargs: Any) -> Pattern:
     """Parallel bands, *width* thick and *gap* apart, turned by *angle* degrees.
 
@@ -63,7 +65,7 @@ def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: fl
 
 @pattern
 def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float = LINE_WIDTH,
-          color: Color | str | None = None, role: str | None = ROLE, background: Color | str | None = None,
+          color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
           **kwargs: Any) -> Pattern:
     """Thin parallel lines, as in a technical drawing's section fill.
 
@@ -96,8 +98,8 @@ def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: floa
     return stripes(angle=angle, gap=gap, width=width, color=color, role=role, background=background, **kwargs)
 
 
-def _lattice(angle: float, gap: float, width: float, color: Color | str | None, role: str | None,
-             background: Color | str | None, kwargs: dict[str, Any]) -> Pattern:
+def _lattice(angle: float, gap: float, width: float, color: ColorLike | None, role: str | None,
+             background: ColorLike | None, kwargs: dict[str, Any]) -> Pattern:
     period = gap + width
     lines = [ink(Rect(0, 0, width, period), color, role), ink(Rect(0, 0, period, width), color, role)]
     return tile(period, period, lines, angle=angle, background=background, **kwargs)
@@ -105,7 +107,7 @@ def _lattice(angle: float, gap: float, width: float, color: Color | str | None, 
 
 @pattern
 def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float = LINE_WIDTH,
-               color: Color | str | None = None, role: str | None = ROLE, background: Color | str | None = None,
+               color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
                **kwargs: Any) -> Pattern:
     """Thin lines in two perpendicular directions, turned by *angle* degrees.
 
@@ -140,7 +142,7 @@ def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width:
 
 @pattern
 def grid(*, gap: float = 2 * DEFAULT_GAP, width: float = LINE_WIDTH, angle: float = 0.0,
-         color: Color | str | None = None, role: str | None = ROLE, background: Color | str | None = None,
+         color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
          **kwargs: Any) -> Pattern:
     """Graph paper: horizontal and vertical lines *gap* apart.
 
@@ -170,8 +172,8 @@ def grid(*, gap: float = 2 * DEFAULT_GAP, width: float = LINE_WIDTH, angle: floa
 
 
 @pattern
-def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: Color | str | None = None,
-            role: str | None = ROLE, background: Color | str | None = None, **kwargs: Any) -> Pattern:
+def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike | None = None,
+            role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """A checkerboard of *size* squares.
 
     Parameters
@@ -200,7 +202,7 @@ def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: Color |
 
 @pattern
 def dots(*, gap: float = DEFAULT_GAP, radius: float = DOT_RADIUS, stagger: bool = True, angle: float = 0.0,
-         color: Color | str | None = None, role: str | None = ROLE, background: Color | str | None = None,
+         color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
          **kwargs: Any) -> Pattern:
     """Polka dots of *radius*, *gap* apart, in a staggered or square arrangement.
 
