@@ -74,7 +74,7 @@ links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw t
 declares what it keeps with `interactive=`, `animated=` and `links=`.
 `warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
 
-### Plain SVG
+## Plain SVG
 
 An SVG written by svgwriter keeps `inkscape:` and `sodipodi:` data (layers, labels, guides) so Inkscape
 reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
