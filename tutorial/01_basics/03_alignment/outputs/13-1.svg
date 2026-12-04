@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" version="1.1">
+  <rect x="0" y="0" width="320" height="120" fill="#f1f5f9"/>
+  <circle cx="80" cy="46" r="26" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <circle cx="0" cy="0" r="10" fill="#f59e0b" transform="translate(80 46)"/>
+  <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(65.7642 90.0215)">Bulb</text>
+  <rect x="0" y="0" width="80" height="28" rx="14" fill="#0369a1" transform="translate(200 32)"/>
+  <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" transform="translate(232.1353 50.7134)">$4</text>
+  <line x1="106" y1="46" x2="200" y2="46" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

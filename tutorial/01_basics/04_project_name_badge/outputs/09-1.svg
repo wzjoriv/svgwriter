@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="330" viewBox="0 0 240 330" version="1.1">
+  <rect x="4" y="4" width="232" height="322" rx="16" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="232" height="110" rx="16" fill="#0f766e"/>
+  <rect x="4" y="74" width="232" height="40" fill="#0f766e"/>
+  <rect x="0" y="0" width="60" height="10" rx="5" fill="white" transform="translate(90 19)"/>
+  <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" transform="translate(74.3477 54.1406)">PyCon 2026</text>
+  <circle cx="0" cy="0" r="44" fill="#ccfbf1" stroke="white" stroke-width="6" transform="translate(120 114)"/>
+  <text fill="#0f766e" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="bold" transform="translate(99.1562 125.4531)">AL</text>
+  <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" transform="translate(49.5195 187.748)">Ada Lovelace</text>
+  <text letter-spacing="3" fill="#0f766e" font-family="Arial, Helvetica, sans-serif" font-size="13" transform="translate(80.0837 203.4702)">SPEAKER</text>
+</svg>

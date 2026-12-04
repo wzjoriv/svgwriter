@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" version="1.1">
+  <rect x="0" y="0" width="320" height="180" fill="#f1f5f9"/>
+  <rect x="50" y="45" width="220" height="100" rx="12" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <rect x="0" y="0" width="70" height="22" rx="11" fill="#0369a1" transform="translate(125 29)"/>
+  <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" transform="translate(145.5625 44.2949)">NEW</text>
+</svg>
