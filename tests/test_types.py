@@ -244,3 +244,21 @@ def test_stubs_type_preset_accessors(tmp_path):
     assert "dur" in revealed[3] and "ease" in revealed[3]
     errors = [d for d in diagnostics if d["severity"] == "error"]
     assert len(errors) == 1 and errors[0]["range"]["start"]["line"] == 9 and "bogus" in errors[0]["message"], errors
+
+
+def test_point_attributes_are_typed_properties():
+    """Named points and edges are real annotated properties, so editors and stubs see them."""
+    import typing
+
+    from svgwriter.model.elements._behavior._placement import Placement
+    from svgwriter.model.pathdata.data import BBox
+    from svgwriter.model.transform.matrix import Point
+
+    for name in ("center", "top_left", "top_center", "top_right", "center_left",
+                 "center_right", "bottom_left", "bottom_center", "bottom_right"):
+        prop = getattr(Placement, name)
+        assert isinstance(prop, property) and prop.fset is not None and prop.__doc__
+        assert typing.get_type_hints(prop.fget)["return"] is Point
+        assert typing.get_type_hints(getattr(BBox, name).fget)["return"] is Point
+    for name in ("left", "right", "top", "bottom"):
+        assert typing.get_type_hints(getattr(Placement, name).fget)["return"] is float
