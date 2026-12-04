@@ -1,7 +1,7 @@
 name: Tests
 
 # quick: every pull request / push (lint, stubs generate, pyright on stubs and sources, the suite on one Python);
-# pull requests skip the tests marked slow (examples, notebook kernels, full demo and preset builds).
+# pull requests skip the tests marked slow (tutorial steps, notebook kernels, full demo and preset builds).
 # full: every supported CPython on Linux plus the oldest and newest on Windows / macOS, and coverage;
 # runs when a maintainer adds the `full-tests` label to a pull request, when the workflow is started
 # by hand, and on pushes to main, except that a push is skipped (see the `decide` job) when it is a

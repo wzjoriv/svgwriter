@@ -132,7 +132,7 @@ svgwriter = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "slow: runs the examples, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
+    "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
 ]
 
 [tool.pyright]
@@ -148,7 +148,7 @@ include = [
     "svgwriter/**/*.py",
     "tests/**/*.py",
     "scripts/**/*.py",
-    "examples/**/*.py",
+    "tutorial/**/*.py",
     "demos/**/*.py",
 ]
 extend-exclude = [
@@ -180,7 +180,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/**/*.py" = ["B008", "ANN"]
-"examples/**/*.py" = ["B018"]  # a bare `doc` ends a notebook cell and shows the picture
+"tutorial/**/*.py" = ["B018"]  # a bare `doc` ends a notebook cell and shows the picture
 "tests/**/*.py" = [
     "ANN",
     "UP006",
@@ -216,7 +216,7 @@ lint = [
     "svgwriter",
     "scripts",
     "tests",
-    "examples",
+    "tutorial",
 ]
 tests = ["-q", "-p", "no:cacheprovider"]
 docs = "docs"
@@ -239,7 +239,7 @@ args = [
 ]
 
 [tool.devkit.tiers.fast]
-help = "The suite without the slow tests (examples, notebook kernels, full builds), on every core."
+help = "The suite without the slow tests (tutorial steps, notebook kernels, full builds), on every core."
 args = [
     "tests",
     "-q",
@@ -267,12 +267,12 @@ args = [
 ]
 
 [tool.devkit.notebooks]
-source = "examples"
+source = "tutorial"
 pattern = "*/*.py"
 drop = ["image/png", "text/html"]
 outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
-source = "examples.20_logo.logo:logo"
+source = "tutorial.20_logo.logo:logo"
 variants = { dark = { theme = "dark" }, mono = { theme = "mono" } }
 output = "docs/_static/logo"

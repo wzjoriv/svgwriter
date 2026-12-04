@@ -25,7 +25,7 @@ $ python scripts/dev.py --help
 | Tier | Runs |
 |---|---|
 | `quick` (default) | The whole suite on every core. |
-| `fast` | Everything except tests marked `slow` (examples, notebook kernels, full builds). |
+| `fast` | Everything except tests marked `slow` (tutorial steps, notebook kernels, full builds). |
 | `cov` | The whole suite with a coverage report. |
 
 Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/model -k transform`.
@@ -35,10 +35,10 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
 
 | Command | What it does |
 |---|---|
-| `dev.py notebooks build` / `check` | Builds the example notebooks from the `# %%` cell scripts in `examples/`, run so outputs are saved; `check` fails when a notebook's cells differ from its script. |
+| `dev.py notebooks build` / `check` | Builds the tutorial notebooks from the `# %%` cell scripts in `tutorial/`, run so outputs are saved; `check` fails when a notebook's cells differ from its script. |
 | `dev.py svgwriter demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
 | `dev.py svgwriter demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
-| `dev.py svgwriter gallery` | Renders each example's picture and each demo's tile as a PNG (animations as GIF). |
+| `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
 | `dev.py svgwriter snippets` | Pictures of what the docs' code snippets draw. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |
 
