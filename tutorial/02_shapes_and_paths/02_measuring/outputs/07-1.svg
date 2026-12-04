@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" version="1.1">
+  <rect x="0" y="0" width="360" height="240" rx="16" fill="#ecfccb"/>
+  <ellipse cx="250" cy="70" rx="80" ry="42" fill="#7dd3fc"/>
+  <path d="M30 200 C90 220 110 130 170 150 S250 230 330 180" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="85.7156" cy="187.0231" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="85.7156" y="191.0231" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">1</text>
+  <circle cx="133.5426" cy="151.161" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="133.5426" y="155.161" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">2</text>
+  <circle cx="190.7499" cy="159.0443" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="190.7499" y="163.0443" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">3</text>
+  <circle cx="241.6167" cy="190.8032" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="241.6167" y="194.8032" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">4</text>
+  <circle cx="299.6595" cy="194.9416" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="299.6595" y="198.9416" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">5</text>
+</svg>
