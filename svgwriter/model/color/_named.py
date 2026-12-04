@@ -1,5 +1,5 @@
 """
-The 147 SVG 1.1 color keywords.
+The CSS color keywords: the 147 of SVG 1.1 and ``rebeccapurple``.
 """
 
 from __future__ import annotations
