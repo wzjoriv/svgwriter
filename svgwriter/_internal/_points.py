@@ -9,7 +9,7 @@ from collections.abc import Callable, Sequence
 from numbers import Real
 from typing import Any, TypeVar
 
-__all__ = ["centered", "center_call", "ended", "end_call", "flatten_coordinates", "is_point", "is_zero", "line_ends", "split_point",
+__all__ = ["centered", "center_call", "ended", "end_call", "flatten_coordinates", "is_point", "line_ends", "split_point",
            "take_position"]
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -125,18 +125,6 @@ def take_position(args: tuple[Any, ...]) -> tuple[tuple[Any, ...], tuple[Any, An
     if len(args) > 2 and all(numbers):
         return args[:-2], (args[-2], args[-1])
     return args, None
-
-
-def is_zero(value: object) -> bool:
-    """Whether *value* is a number equal to 0 (a default or an explicit zero), as opposed to a string length.
-
-    Examples
-    --------
-    >>> from svgwriter._internal._points import is_zero
-    >>> is_zero(0), is_zero(0.0), is_zero(5), is_zero("0"), is_zero(None)
-    (True, True, False, False, False)
-    """
-    return isinstance(value, Real) and value == 0
 
 
 def center_call(args: tuple[Any, ...], kwargs: dict[str, Any], sizes: Sequence[str]) -> tuple[Any, ...]:

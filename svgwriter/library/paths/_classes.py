@@ -10,7 +10,7 @@ import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
-from ..._internal._points import center_call
+from ..._internal._points import center_call, end_call
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path, Polygon
 from ._constants import DEFAULT_HEAD_SIZE, DEFAULT_TEETH
@@ -253,10 +253,23 @@ class Arrow(_Parametric, Path, smart="arrow"):
     y2 = _parameter("y2", "Tip y.")
     head = _parameter("head", "Length of the head.")
 
-    def __init__(self, x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE,
-                 **kwargs: Any) -> None:
+    @overload
+    def __init__(self, x1: float, y1: float, x2: float, y2: float, head: float = ..., **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, p1: PointLike, p2: PointLike, head: float = ..., /, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, p1: PointLike, x2: float, y2: float, head: float = ..., /, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, x1: float, y1: float, p2: PointLike, head: float = ..., /, **kwargs: Any) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*end_call(args), **kwargs)
+
+    def _construct(self, x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE,
+                   **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "head": head})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
 class Heart(_Parametric, Path, smart="heart"):

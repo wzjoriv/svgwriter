@@ -15,7 +15,17 @@ from ..core import Category
 if TYPE_CHECKING:
     from ._path import Path
 
-__all__ = ["Shape", "parse_points", "require_sizes", "user_units"]
+__all__ = ["UNSET", "Shape", "parse_points", "require_sizes", "user_units"]
+
+
+class _Unset(int):
+    """The default of a position that was not passed: equal to 0, so ``rect(5, 0)`` and ``rect(5)`` differ."""
+
+    def __repr__(self) -> str:
+        return "0"
+
+
+UNSET = _Unset(0)
 
 
 def require_sizes(tag: str, forms: str = "", **sizes: object) -> None:

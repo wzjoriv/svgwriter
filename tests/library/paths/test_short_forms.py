@@ -81,6 +81,10 @@ class TestShapes:
 
 
 class TestParametricClasses:
+    def test_arrow_takes_point_ends(self):
+        assert paths.Arrow((0, 0), (10, 5)).to_params() == paths.Arrow(0, 0, 10, 5).to_params()
+        assert paths.Arrow(0, 0, (10, 5), 8).to_params() == paths.Arrow(0, 0, 10, 5, 8).to_params()
+
     def test_short_forms(self):
         assert paths.Star(10).to_params() == paths.Star(0, 0, 10).to_params()
         assert paths.Star((5, 5), 10, 4, 6).to_params() == paths.Star(5, 5, 10, 4, 6).to_params()

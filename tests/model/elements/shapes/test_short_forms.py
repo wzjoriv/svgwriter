@@ -13,6 +13,11 @@ class TestRect:
     def test_one_number_is_a_square_at_the_origin(self):
         assert attrs(svg.Rect(10)) == {"x": 0, "y": 0, "width": 10, "height": 10}
 
+    def test_explicit_zeros_are_honoured(self):
+        assert attrs(svg.Rect(5, 0)) == {"x": 0, "y": 0, "width": 5, "height": 0}
+        assert attrs(svg.Rect(0)) == {"x": 0, "y": 0, "width": 0, "height": 0}
+        assert attrs(svg.Rect(0, 5))["width"] == 0
+
     def test_two_numbers_are_width_and_height(self):
         assert str(svg.Rect(40, 20)) == str(svg.Rect(0, 0, 40, 20))
 
@@ -55,7 +60,10 @@ class TestCircle:
         assert attrs(svg.Circle(r=4)) == {"cx": 0, "cy": 0, "r": 4}
         assert attrs(svg.Circle(1, 2, r=3)) == {"cx": 1, "cy": 2, "r": 3}
 
-    @pytest.mark.parametrize("call", [lambda: svg.Circle(), lambda: svg.Circle(1, 2)])
+    def test_a_zero_radius_is_a_radius(self):
+        assert attrs(svg.Circle(0)) == {"cx": 0, "cy": 0, "r": 0}
+
+    @pytest.mark.parametrize("call", [lambda: svg.Circle(), lambda: svg.Circle(1, 2), lambda: svg.Circle(5, 0)])
     def test_wrong_counts_list_the_accepted_forms(self, call):
         with pytest.raises(TypeError, match=r"circle needs r.*circle\(r\), circle\(cx, cy, r\) or circle\(point, r\)"):
             call()
@@ -75,6 +83,9 @@ class TestEllipse:
         assert str(svg.Ellipse((1, 2), 3, 4)) == str(svg.Ellipse(1, 2, 3, 4))
         assert attrs(svg.Ellipse(rx=3, ry=2)) == {"cx": 0, "cy": 0, "rx": 3, "ry": 2}
         assert attrs(svg.Ellipse(1, 1, rx=3, ry=2))["cx"] == 1
+
+    def test_zero_radii_are_radii(self):
+        assert attrs(svg.Ellipse(5, 0)) == {"cx": 0, "cy": 0, "rx": 5, "ry": 0}
 
     @pytest.mark.parametrize("call", [lambda: svg.Ellipse(), lambda: svg.Ellipse(5), lambda: svg.Ellipse(1, 2, 3)])
     def test_wrong_counts_list_the_accepted_forms(self, call):
