@@ -249,6 +249,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -499,6 +500,30 @@ drawn element lives in one place.</p>
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.SmartObjectWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SmartObjectWarning</span></span><a class="headerlink" href="#svgwriter.errors.SmartObjectWarning" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
+<p>A smart object that could not be saved or opened as itself, so plain SVG was used instead.</p>
+<p>The drawing is never lost: the plain elements show exactly what was saved. The message says which class
+it was and what brings it back (usually importing the module that defines it).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1"&gt;'</span>
+<span class="gp">... </span>        <span class="s1">'&lt;g svgwriter:smart="missing.Badge" svgwriter:params="</span><span class="si">{}</span><span class="s1">"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">('Group', 'SmartObjectWarning')</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-errors-7-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.ThemeError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ThemeError</span></span><a class="headerlink" href="#svgwriter.errors.ThemeError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
@@ -654,6 +679,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.ProjectError"><code class="docutils literal notranslate"><span class="pre">ProjectError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SVGParseError"><code class="docutils literal notranslate"><span class="pre">SVGParseError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SceneError"><code class="docutils literal notranslate"><span class="pre">SceneError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.SmartObjectWarning"><code class="docutils literal notranslate"><span class="pre">SmartObjectWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ThemeError"><code class="docutils literal notranslate"><span class="pre">ThemeError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownAttributeError"><code class="docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownKeywordError"><code class="docutils literal notranslate"><span class="pre">UnknownKeywordError</span></code></a></li>

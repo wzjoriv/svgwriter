@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -370,7 +371,7 @@
                      <span class="o">*</span><span class="p">,</span> <span class="n">flatsided</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">corner_radius</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"corner_radius= does not apply to parametric stars; set Star.rounded instead"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="n">flatsided</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="n">flatsided</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
 <span class="nd">@overload</span>
@@ -427,8 +428,8 @@
 <span class="sd">        Radius of the circular fillet at every tip and notch; it shrinks where the star is too small</span>
 <span class="sd">        for it. Defaults to 0 (sharp).</span>
 <span class="sd">    parametric : bool, optional</span>
-<span class="sd">        Build a path that keeps its star parameters, editable afterwards through</span>
-<span class="sd">        :class:`Star` (and with Inkscape's star tool). Defaults to False.</span>
+<span class="sd">        Return a :class:`Star`, which keeps its parameters: assigning one redraws it, Inkscape's star</span>
+<span class="sd">        tool edits it, and a saved file opens as a ``Star`` again. Defaults to False.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`</span>
 <span class="sd">        (:class:`~svgwriter.model.elements.Path` when rounded or `parametric`).</span>
@@ -639,8 +640,7 @@
 <span class="sd">    corner_radius : float, optional</span>
 <span class="sd">        Radius of the circular fillet at every corner. Defaults to 0 (sharp).</span>
 <span class="sd">    parametric : bool, optional</span>
-<span class="sd">        Build a path that keeps its polygon parameters (a flat-sided :class:`Star`),</span>
-<span class="sd">        editable afterwards through :class:`Star` (and with Inkscape's star tool).</span>
+<span class="sd">        Return a flat-sided :class:`Star`, which keeps its parameters (see :func:`star`).</span>
 <span class="sd">        Defaults to False.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`</span>

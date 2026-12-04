@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -519,7 +520,7 @@
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+                    <span class="n">plain</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Parse text or bytes in any registered format into a document: SVG, Mermaid, DOT, TikZ, PNG, ...</span>
 
 <span class="sd">        Text formats that are usually files (``"mermaid"``, ``"dot"``, ``"tikz"``, ``"markdown"``,</span>
@@ -536,6 +537,9 @@
 <span class="sd">        strictness : Strictness, optional</span>
 <span class="sd">            How SVG treats unknown elements and unsupported attributes. Defaults to</span>
 <span class="sd">            ``Strictness.LENIENT``. SVG only.</span>
+<span class="sd">        plain : bool, optional</span>
+<span class="sd">            Open smart objects (saved subclasses of element classes) as the plain SVG elements they draw.</span>
+<span class="sd">            Defaults to False, which rebuilds each one as its class when that class is loaded. SVG only.</span>
 <span class="sd">        **options : Any</span>
 <span class="sd">            Options of the importer (for example ``theme=`` for Mermaid). SVG takes only ``theme=``, the</span>
 <span class="sd">            theme to restyle the document with (by default the one that wrote it is kept).</span>
@@ -579,8 +583,8 @@
                 <span class="n">found</span> <span class="o">=</span> <span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="nb">format</span> <span class="o">=</span> <span class="s2">"svg"</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span>
         <span class="k">if</span> <span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"svg"</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"strictness= applies to SVG only"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">plain</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'strictness'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">strictness</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'plain'</span><span class="si">}</span><span class="s2">= applies to SVG only"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">reader</span><span class="p">(</span><span class="nb">format</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>  <span class="c1"># type: ignore[return-value]</span>
         <span class="k">if</span> <span class="n">data</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">GZIP_MAGIC</span><span class="p">:</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
@@ -589,7 +593,7 @@
         <span class="n">theme</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SVG takes no option </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="nb">sorted</span><span class="p">(</span><span class="n">options</span><span class="p">)))</span><span class="si">}</span><span class="s2">; only theme="</span><span class="p">)</span>
-        <span class="n">root</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">strictness</span><span class="o">=</span><span class="n">strictness</span> <span class="ow">or</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">)</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">strictness</span><span class="o">=</span><span class="n">strictness</span> <span class="ow">or</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="n">plain</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">Svg</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"root element is &lt;</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt;, not &lt;svg&gt;"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">root</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">)</span></div>

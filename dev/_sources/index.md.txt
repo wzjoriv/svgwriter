@@ -69,6 +69,7 @@ guides/widgets
 
 guides/units
 guides/inkscape
+guides/smart-objects
 guides/extending
 ```
 

@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -331,6 +332,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._smart</span><span class="w"> </span><span class="kn">import</span> <span class="n">keeps_constructor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
@@ -401,7 +403,7 @@
 
 <div class="viewcode-block" id="Spacer">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Spacer">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Spacer</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Spacer</span><span class="p">(</span><span class="n">Group</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"spacer"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Flexible empty space in a stack: spacers share the free space along the main axis.</span>
 
 <span class="sd">    Parameters</span>
@@ -426,6 +428,25 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grow</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SPACER_GROW</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">grow</span> <span class="o">=</span> <span class="n">grow</span>
+
+<div class="viewcode-block" id="Spacer.to_params">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Spacer.to_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The current share, as the constructor takes it (saved in files).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict or None</span>
+<span class="sd">            ``{"grow": ...}``; None for a subclass with its own constructor.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.Spacer(2).to_params()</span>
+<span class="sd">        {'grow': 2.0}</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"grow"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grow</span><span class="p">}</span> <span class="k">if</span> <span class="n">keeps_constructor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></div>
+
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">grow</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -498,6 +519,8 @@
 
     <span class="n">axis</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="w">    </span><span class="sd">"""0 lays children out left to right, 1 top to bottom."""</span>
+    <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"gap"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"gap"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"align_items"</span><span class="p">,</span> <span class="n">STACK_ALIGN</span><span class="p">),</span> <span class="s2">"justify"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"justify_content"</span><span class="p">,</span> <span class="n">START</span><span class="p">)}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -713,7 +736,7 @@
 
 <div class="viewcode-block" id="HStack">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.HStack">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">HStack</span><span class="p">(</span><span class="n">Stack</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HStack</span><span class="p">(</span><span class="n">Stack</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"hstack"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Children left to right; see :class:`Stack` for the arguments.</span>
 
 <span class="sd">    Examples</span>
@@ -730,7 +753,7 @@
 
 <div class="viewcode-block" id="VStack">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.VStack">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">VStack</span><span class="p">(</span><span class="n">Stack</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VStack</span><span class="p">(</span><span class="n">Stack</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"vstack"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Children top to bottom; see :class:`Stack` for the arguments.</span>
 
 <span class="sd">    Examples</span>

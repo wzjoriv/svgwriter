@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -327,7 +328,8 @@
 <span class="sd">Parametric stars, polygons and arcs: paths that keep their parameters and redraw from them.</span>
 
 <span class="sd">The parameters are stored the way Inkscape stores them (``sodipodi:type`` and its companions), so the</span>
-<span class="sd">same path stays an editable star or arc when the file opens in Inkscape.</span>
+<span class="sd">same path stays an editable star or arc when the file opens in Inkscape. Both are smart objects: a saved</span>
+<span class="sd">file opens as a :class:`Star` or :class:`Arc` again.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -338,10 +340,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ARC_ATTRIBUTES</span><span class="p">,</span>
     <span class="n">ARC_KINDS</span><span class="p">,</span>
+    <span class="n">DEGREE_PRECISION</span><span class="p">,</span>
     <span class="n">PARAMETER_PRECISION</span><span class="p">,</span>
     <span class="n">PARAMETRIC_TYPE</span><span class="p">,</span>
     <span class="n">QUARTER_TURN</span><span class="p">,</span>
@@ -361,22 +363,15 @@
     <span class="k">return</span> <span class="n">format_number</span><span class="p">(</span><span class="n">radians</span><span class="p">,</span> <span class="n">PARAMETER_PRECISION</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_number</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-    <span class="n">value</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">default</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">_Shape</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Shape</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">""</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">Path</span><span class="p">)</span> <span class="ow">or</span> <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PARAMETRIC_TYPE</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape_type</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not a parametric </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape_type</span><span class="si">}</span><span class="s2"> "</span>
-                             <span class="sa">f</span><span class="s2">"(sodipodi:type=</span><span class="se">\"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape_type</span><span class="si">}</span><span class="se">\"</span><span class="s2"> on a path)"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parameter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">default</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -384,39 +379,58 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">center</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Centre in the path's own coordinates; assign a point to move it."""</span>
-        <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"sodipodi:cx"</span><span class="p">),</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"sodipodi:cy"</span><span class="p">))</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Horizontal centre in the path's own coordinates (``sodipodi:cx``)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cx"</span><span class="p">)</span>
 
-    <span class="nd">@center</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">center</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">])})</span>
+    <span class="nd">@cx</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cx</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Vertical centre in the path's own coordinates (``sodipodi:cy``)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cy"</span><span class="p">)</span>
+
+    <span class="nd">@cy</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 
 
 <div class="viewcode-block" id="Star">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Star">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Star</span><span class="p">(</span><span class="n">_Shape</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""The editable parameters of a parametric star or polygon.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Star</span><span class="p">(</span><span class="n">_Shape</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"star"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A star or regular polygon that keeps its parameters: assign one and the outline redraws.</span>
 
-<span class="sd">    A live view on a ``&lt;path sodipodi:type="star"&gt;``: reading a property reads the</span>
-<span class="sd">    stored parameter, and assigning one writes it and redraws ``d``. The parameters</span>
-<span class="sd">    use Inkscape's names, so the path also stays an editable star in Inkscape.</span>
+<span class="sd">    The parameters are stored with Inkscape's names, so the path is also an editable star in</span>
+<span class="sd">    Inkscape, and a saved file opens as a ``Star`` again.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    path : Path</span>
-<span class="sd">        A path carrying ``sodipodi:type="star"``.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If `path` is not a parametric star.</span>
+<span class="sd">    cx, cy : float</span>
+<span class="sd">        Centre.</span>
+<span class="sd">    outer : float</span>
+<span class="sd">        Radius of the tips.</span>
+<span class="sd">    inner : float, optional</span>
+<span class="sd">        Radius of the notches. Defaults to None, half of `outer`.</span>
+<span class="sd">    sides : int, optional</span>
+<span class="sd">        Number of tips (corners for a polygon). Defaults to 5.</span>
+<span class="sd">    angle : float, optional</span>
+<span class="sd">        Direction of the first tip in degrees. Defaults to -90 (up).</span>
+<span class="sd">    twist : float, optional</span>
+<span class="sd">        How far the notches turn away from halfway between tips, in degrees. Defaults to 0.</span>
+<span class="sd">    flatsided : bool, optional</span>
+<span class="sd">        A regular polygon instead of a star. Defaults to False.</span>
+<span class="sd">    rounded : float, optional</span>
+<span class="sd">        Rounding factor, as Inkscape defines it; 0 keeps sharp corners. Defaults to 0.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Presentation attributes for the path.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    Arc : The same for ellipses and arcs.</span>
-<span class="sd">    star : ``parametric=True`` builds one.</span>
-<span class="sd">    parametric : The right view for any element.</span>
+<span class="sd">    star : Plain stars, with rounded tips and arrays.</span>
+<span class="sd">    parametric : The ``Star`` or ``Arc`` behind a path read from an Inkscape file.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -427,60 +441,47 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; star = svg.paths.Star.create(50, 50, 40, 20, 5)</span>
-<span class="sd">    &gt;&gt;&gt; view = svg.paths.Star(star)</span>
-<span class="sd">    &gt;&gt;&gt; view.sides = 6</span>
+<span class="sd">    &gt;&gt;&gt; star = svg.paths.Star(50, 50, 40, 20)</span>
+<span class="sd">    &gt;&gt;&gt; star.sides = 6</span>
 <span class="sd">    &gt;&gt;&gt; star.get("sodipodi:sides"), len(star.d)</span>
 <span class="sd">    (6, 13)</span>
 <span class="sd">    """</span>
 
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">"star"</span>
 
-<div class="viewcode-block" id="Star.create">
-<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Star.create">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">QUARTER_TURN</span><span class="p">,</span>
-               <span class="n">flatsided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">rounded</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a new parametric star path.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">QUARTER_TURN</span><span class="p">,</span> <span class="n">twist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">flatsided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">rounded</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">outer</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">inner</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">inner</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+            <span class="n">PARAMETRIC_TYPE</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape_type</span><span class="p">,</span> <span class="s2">"sodipodi:sides"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">sides</span><span class="p">),</span> <span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span>
+            <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cy</span><span class="p">),</span> <span class="s2">"sodipodi:r1"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">outer</span><span class="p">),</span> <span class="s2">"sodipodi:r2"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">inner</span><span class="p">),</span>
+            <span class="s2">"sodipodi:arg1"</span><span class="p">:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">first</span><span class="p">),</span> <span class="s2">"sodipodi:arg2"</span><span class="p">:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">first</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">sides</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">twist</span><span class="p">)),</span>
+            <span class="n">STAR_FLATSIDED</span><span class="p">:</span> <span class="n">XML_TRUE</span> <span class="k">if</span> <span class="n">flatsided</span> <span class="k">else</span> <span class="n">XML_FALSE</span><span class="p">,</span> <span class="n">STAR_ROUNDED</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rounded</span><span class="p">),</span> <span class="n">STAR_RANDOMIZED</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
 
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        cx, cy : float</span>
-<span class="sd">            Centre.</span>
-<span class="sd">        outer, inner : float</span>
-<span class="sd">            Radii of the tips and of the notches.</span>
-<span class="sd">        sides : int</span>
-<span class="sd">            Number of tips (corners for a polygon).</span>
-<span class="sd">        angle : float, optional</span>
-<span class="sd">            Direction of the first tip in degrees. Defaults to -90 (up).</span>
-<span class="sd">        flatsided : bool, optional</span>
-<span class="sd">            A regular polygon instead of a star. Defaults to False.</span>
-<span class="sd">        rounded : float, optional</span>
-<span class="sd">            Rounding factor, as Inkscape defines it; 0 keeps sharp corners. Defaults to 0.</span>
-<span class="sd">        **kwargs</span>
-<span class="sd">            Presentation attributes for the path.</span>
+<div class="viewcode-block" id="Star.to_params">
+<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Star.to_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The current parameters, as the constructor takes them (saved in files).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        Path</span>
-<span class="sd">            The star, with ``sodipodi:`` parameters and matching ``d``.</span>
+<span class="sd">        dict</span>
+<span class="sd">            Parameter names and values.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.paths.Star.create(0, 0, 10, 5, 4).get("sodipodi:type")</span>
-<span class="sd">        'star'</span>
+<span class="sd">        &gt;&gt;&gt; svg.paths.Star(0, 0, 10, 4, 3).to_params()["sides"]</span>
+<span class="sd">        3</span>
 <span class="sd">        """</span>
-        <span class="n">first</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-            <span class="n">PARAMETRIC_TYPE</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">shape_type</span><span class="p">,</span> <span class="s2">"sodipodi:sides"</span><span class="p">:</span> <span class="n">sides</span><span class="p">,</span> <span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span> <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cy</span><span class="p">),</span>
-            <span class="s2">"sodipodi:r1"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">outer</span><span class="p">),</span> <span class="s2">"sodipodi:r2"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">inner</span><span class="p">),</span> <span class="s2">"sodipodi:arg1"</span><span class="p">:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">first</span><span class="p">),</span>
-            <span class="s2">"sodipodi:arg2"</span><span class="p">:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">first</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">sides</span><span class="p">),</span> <span class="n">STAR_FLATSIDED</span><span class="p">:</span> <span class="n">XML_TRUE</span> <span class="k">if</span> <span class="n">flatsided</span> <span class="k">else</span> <span class="n">XML_FALSE</span><span class="p">,</span>
-            <span class="n">STAR_ROUNDED</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rounded</span><span class="p">),</span> <span class="n">STAR_RANDOMIZED</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="p">})</span>
-        <span class="bp">cls</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">path</span></div>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"cx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">,</span> <span class="s2">"outer"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">outer</span><span class="p">,</span> <span class="s2">"inner"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sides</span><span class="p">,</span>
+                <span class="s2">"angle"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">,</span> <span class="n">DEGREE_PRECISION</span><span class="p">),</span> <span class="s2">"twist"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">twist</span><span class="p">,</span> <span class="n">DEGREE_PRECISION</span><span class="p">),</span>
+                <span class="s2">"flatsided"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">flatsided</span><span class="p">,</span> <span class="s2">"rounded"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">rounded</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="Star.redraw">
@@ -491,110 +492,117 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; star = svg.paths.Star.create(0, 0, 10, 5, 3)</span>
+<span class="sd">        &gt;&gt;&gt; star = svg.paths.Star(0, 0, 10, 5, 3)</span>
 <span class="sd">        &gt;&gt;&gt; star.d = "M0 0"</span>
-<span class="sd">        &gt;&gt;&gt; svg.paths.Star(star).redraw()</span>
+<span class="sd">        &gt;&gt;&gt; star.redraw()</span>
 <span class="sd">        &gt;&gt;&gt; len(star.d)</span>
 <span class="sd">        7</span>
 <span class="sd">        """</span>
-        <span class="n">centre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">center</span>
-        <span class="n">outline</span> <span class="o">=</span> <span class="n">star_outline</span><span class="p">(</span><span class="n">centre</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">centre</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">),</span>
-                               <span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]),</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])),</span>
+        <span class="n">outline</span> <span class="o">=</span> <span class="n">star_outline</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">),</span>
+                               <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])),</span>
                                <span class="bp">self</span><span class="o">.</span><span class="n">sides</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">flatsided</span><span class="p">,</span> <span class="n">rounded</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rounded</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">build</span><span class="p">()</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Radius of the tips (``sodipodi:r1``)."""</span>
-        <span class="k">return</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r1"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r1"</span><span class="p">])</span>
 
     <span class="nd">@outer</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r1"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r1"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Radius of the notches (``sodipodi:r2``)."""</span>
-        <span class="k">return</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r2"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r2"</span><span class="p">])</span>
 
     <span class="nd">@inner</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r2"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"r2"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sides</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Number of tips or corners (``sodipodi:sides``); the notch angle follows."""</span>
-        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"sides"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"sides"</span><span class="p">]))</span>
 
     <span class="nd">@sides</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sides</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">twist</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_twist</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"sides"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">value</span> <span class="o">+</span> <span class="n">twist</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"sides"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">value</span> <span class="o">+</span> <span class="n">twist</span><span class="p">)})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Direction of the first tip in degrees (``sodipodi:arg1``); the notches turn with it."""</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]))</span>
 
     <span class="nd">@angle</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">turn</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">)),</span>
-                     <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])</span> <span class="o">+</span> <span class="n">turn</span><span class="p">)})</span>
+        <span class="n">turn</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">)),</span>
+                     <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])</span> <span class="o">+</span> <span class="n">turn</span><span class="p">)})</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_twist</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-        <span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span> <span class="o">=</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]),</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])</span>
+        <span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">arg2</span> <span class="o">-</span> <span class="n">arg1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sides</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">skew</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">twist</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""How far the notches turn away from halfway between tips, in degrees."""</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_twist</span><span class="p">())</span>
 
-    <span class="nd">@skew</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">skew</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">arg1</span> <span class="o">=</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">arg1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">sides</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
+    <span class="nd">@twist</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">twist</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">arg1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg1"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ATTRIBUTES</span><span class="p">[</span><span class="s2">"arg2"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">arg1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">sides</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">flatsided</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A regular polygon (``inkscape:flatsided``) instead of a star."""</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">STAR_FLATSIDED</span><span class="p">,</span> <span class="n">XML_FALSE</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">XML_TRUE</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">STAR_FLATSIDED</span><span class="p">,</span> <span class="n">XML_FALSE</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">XML_TRUE</span>
 
     <span class="nd">@flatsided</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">flatsided</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_FLATSIDED</span><span class="p">:</span> <span class="n">XML_TRUE</span> <span class="k">if</span> <span class="n">value</span> <span class="k">else</span> <span class="n">XML_FALSE</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_FLATSIDED</span><span class="p">:</span> <span class="n">XML_TRUE</span> <span class="k">if</span> <span class="n">value</span> <span class="k">else</span> <span class="n">XML_FALSE</span><span class="p">})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rounded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Rounding factor (``inkscape:rounded``); 0 is sharp."""</span>
-        <span class="k">return</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">STAR_ROUNDED</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">STAR_ROUNDED</span><span class="p">)</span>
 
     <span class="nd">@rounded</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rounded</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">STAR_ROUNDED</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">STAR_ROUNDED</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span></div>
 
 
 
 <div class="viewcode-block" id="Arc">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arc">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Arc</span><span class="p">(</span><span class="n">_Shape</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""The editable parameters of a parametric ellipse, arc or pie slice.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Arc</span><span class="p">(</span><span class="n">_Shape</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"arc"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An ellipse, arc or pie slice that keeps its parameters: assign one and the outline redraws.</span>
 
-<span class="sd">    A live view on a ``&lt;path sodipodi:type="arc"&gt;``; assigning a property writes the</span>
-<span class="sd">    ``sodipodi:`` attribute and redraws ``d``.</span>
+<span class="sd">    The parameters are stored with Inkscape's names (``sodipodi:type="arc"``), so the path is also an</span>
+<span class="sd">    editable ellipse in Inkscape, and a saved file opens as an ``Arc`` again.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    path : Path</span>
-<span class="sd">        A path carrying ``sodipodi:type="arc"``.</span>
+<span class="sd">    cx, cy : float</span>
+<span class="sd">        Centre.</span>
+<span class="sd">    rx, ry : float</span>
+<span class="sd">        Radii.</span>
+<span class="sd">    start, end : float, optional</span>
+<span class="sd">        Angles in degrees; equal angles give a whole ellipse. Default to 0.</span>
+<span class="sd">    kind : {"slice", "arc", "chord"}, optional</span>
+<span class="sd">        A pie slice, an open arc or a closed chord. Defaults to ``"slice"``.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Presentation attributes for the path.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If `path` is not a parametric arc.</span>
+<span class="sd">        If `kind` is unknown.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -607,156 +615,153 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; pie = svg.paths.Arc.create(0, 0, 10, 10, start=0, end=90)</span>
-<span class="sd">    &gt;&gt;&gt; svg.paths.Arc(pie).kind</span>
-<span class="sd">    'slice'</span>
+<span class="sd">    &gt;&gt;&gt; pie = svg.paths.Arc(0, 0, 10, 10, start=0, end=90)</span>
+<span class="sd">    &gt;&gt;&gt; pie.kind, svg.paths.Arc(5, 5, 4, 2).bbox</span>
+<span class="sd">    ('slice', BBox(x=1.0, y=3.0, width=8.0, height=4.0))</span>
 <span class="sd">    """</span>
 
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">"arc"</span>
 
-<div class="viewcode-block" id="Arc.create">
-<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arc.create">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">ry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-               <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a new parametric arc path.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">ry</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+            <span class="n">PARAMETRIC_TYPE</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape_type</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"cx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"cy"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cy</span><span class="p">),</span>
+            <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rx</span><span class="p">),</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ry</span><span class="p">),</span>
+        <span class="p">})</span>
+        <span class="k">if</span> <span class="n">start</span> <span class="o">!=</span> <span class="n">end</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">start</span><span class="p">)),</span>
+                                    <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">end</span><span class="p">))})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">kind</span>
 
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        cx, cy : float</span>
-<span class="sd">            Centre.</span>
-<span class="sd">        rx, ry : float</span>
-<span class="sd">            Radii.</span>
-<span class="sd">        start, end : float, optional</span>
-<span class="sd">            Angles in degrees; equal angles give a whole ellipse. Default to 0.</span>
-<span class="sd">        kind : {"slice", "arc", "chord"}, optional</span>
-<span class="sd">            A pie slice, an open arc or a closed chord. Defaults to ``"slice"``.</span>
-<span class="sd">        **kwargs</span>
-<span class="sd">            Presentation attributes for the path.</span>
+<div class="viewcode-block" id="Arc.to_params">
+<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arc.to_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The current parameters, as the constructor takes them (saved in files).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        Path</span>
-<span class="sd">            The arc, with ``sodipodi:`` parameters and matching ``d``.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If `kind` is unknown.</span>
+<span class="sd">        dict</span>
+<span class="sd">            Parameter names and values.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.paths.Arc.create(5, 5, 4, 2).bbox</span>
-<span class="sd">        BBox(x=1.0, y=3.0, width=8.0, height=4.0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.paths.Arc(0, 0, 4, 2, start=0, end=90).to_params()["end"]</span>
+<span class="sd">        90.0</span>
 <span class="sd">        """</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-            <span class="n">PARAMETRIC_TYPE</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">shape_type</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"cx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"cy"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cy</span><span class="p">),</span>
-            <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rx</span><span class="p">),</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ry</span><span class="p">),</span>
-        <span class="p">})</span>
-        <span class="n">view</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">start</span> <span class="o">!=</span> <span class="n">end</span><span class="p">:</span>
-            <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">start</span><span class="p">)),</span>
-                                    <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">end</span><span class="p">))})</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">kind</span>
-        <span class="k">return</span> <span class="n">path</span></div>
+        <span class="n">whole</span> <span class="o">=</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"cx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="s2">"ry"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span>
+                <span class="s2">"start"</span><span class="p">:</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">whole</span> <span class="k">else</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">DEGREE_PRECISION</span><span class="p">),</span>
+                <span class="s2">"end"</span><span class="p">:</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">whole</span> <span class="k">else</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">DEGREE_PRECISION</span><span class="p">),</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="Arc.redraw">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arc.redraw">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Recompute ``d`` from the parameters, the way Inkscape draws them."""</span>
-        <span class="n">centre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">center</span>
-        <span class="n">outline</span> <span class="o">=</span> <span class="n">arc_outline</span><span class="p">(</span><span class="n">centre</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">centre</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]),</span>
-                              <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">math</span><span class="o">.</span><span class="n">tau</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+        <span class="n">outline</span> <span class="o">=</span> <span class="n">arc_outline</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]),</span>
+                              <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">math</span><span class="o">.</span><span class="n">tau</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">outline</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">build</span><span class="p">()</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Horizontal radius (``sodipodi:rx``)."""</span>
-        <span class="k">return</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">])</span>
 
     <span class="nd">@rx</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rx</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"rx"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Vertical radius (``sodipodi:ry``)."""</span>
-        <span class="k">return</span> <span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">])</span>
 
     <span class="nd">@ry</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"ry"</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Start angle in degrees (``sodipodi:start``)."""</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]))</span>
 
     <span class="nd">@start</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""End angle in degrees (``sodipodi:end``); a whole turn when unset."""</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">_number</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">math</span><span class="o">.</span><span class="n">tau</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">math</span><span class="o">.</span><span class="n">tau</span><span class="p">))</span>
 
     <span class="nd">@end</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span> <span class="n">_angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">value</span><span class="p">))})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``"slice"``, ``"arc"`` (open) or ``"chord"`` (``sodipodi:arc-type``)."""</span>
-        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">])</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sodipodi:open"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">XML_TRUE</span> <span class="k">else</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sodipodi:open"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">XML_TRUE</span> <span class="k">else</span> <span class="n">ARC_KINDS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@kind</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ARC_KINDS</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown arc type </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">; choose one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARC_KINDS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"sodipodi:open"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_store</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]:</span> <span class="n">value</span><span class="p">})</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"sodipodi:open"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]:</span> <span class="n">value</span><span class="p">})</span></div>
 
 
 
 <div class="viewcode-block" id="parametric">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.parametric">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parametric</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Star</span> <span class="o">|</span> <span class="n">Arc</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The parametric star or arc behind *element*, or None for any other element.</span>
+<span class="w">    </span><span class="sd">"""The element as a :class:`Star` or :class:`Arc` when it is a parametric path, else None.</span>
+
+<span class="sd">    A path read from an Inkscape file keeps Inkscape's star or arc parameters; this turns that same</span>
+<span class="sd">    path into a ``Star`` or ``Arc`` (in place), so assigning a parameter redraws it.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    element : Element</span>
-<span class="sd">        Any element, such as one built with ``parametric=True`` or read from an Inkscape file.</span>
+<span class="sd">        Any element, such as a path read from an Inkscape file.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Star, Arc or None</span>
-<span class="sd">        A live view of the parameters.</span>
+<span class="sd">        The same element, now editable through its parameters.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    Star, Arc : The views themselves.</span>
+<span class="sd">    Star, Arc : The classes themselves.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; type(svg.paths.parametric(svg.paths.Star.create(0, 0, 4, 2, 5))).__name__</span>
-<span class="sd">    'Star'</span>
+<span class="sd">    &gt;&gt;&gt; path = svg.parse('&lt;path xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi='</span>
+<span class="sd">    ...                  '"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" sodipodi:type="star" '</span>
+<span class="sd">    ...                  'sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="4" sodipodi:r2="2" '</span>
+<span class="sd">    ...                  'sodipodi:arg1="0" sodipodi:arg2="0.6" d="M4 0"/&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; star = svg.paths.parametric(path)</span>
+<span class="sd">    &gt;&gt;&gt; star is path, type(star).__name__, star.sides</span>
+<span class="sd">    (True, 'Star', 5)</span>
 <span class="sd">    &gt;&gt;&gt; svg.paths.parametric(svg.rect(0, 0, 1, 1)) is None</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
-    <span class="n">kinds</span> <span class="o">=</span> <span class="p">{</span><span class="n">Star</span><span class="o">.</span><span class="n">shape_type</span><span class="p">:</span> <span class="n">Star</span><span class="p">,</span> <span class="n">Arc</span><span class="o">.</span><span class="n">shape_type</span><span class="p">:</span> <span class="n">Arc</span><span class="p">}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="p">(</span><span class="n">Star</span><span class="p">,</span> <span class="n">Arc</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">element</span>
+    <span class="n">kinds</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Star</span><span class="p">]</span> <span class="o">|</span> <span class="nb">type</span><span class="p">[</span><span class="n">Arc</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span><span class="n">Star</span><span class="o">.</span><span class="n">shape_type</span><span class="p">:</span> <span class="n">Star</span><span class="p">,</span> <span class="n">Arc</span><span class="o">.</span><span class="n">shape_type</span><span class="p">:</span> <span class="n">Arc</span><span class="p">}</span>
     <span class="n">found</span> <span class="o">=</span> <span class="n">kinds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PARAMETRIC_TYPE</span><span class="p">)))</span>
-    <span class="k">return</span> <span class="n">found</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">Path</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></div>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="s2">"__class__"</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">element</span>  <span class="c1"># type: ignore[return-value]</span></div>
 
 </pre></div>
         </article>

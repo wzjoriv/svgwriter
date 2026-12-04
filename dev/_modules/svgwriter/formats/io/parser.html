@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -340,6 +341,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Layer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._smart</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_smart_uri</span><span class="p">,</span> <span class="n">restore</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
@@ -422,7 +424,8 @@
         <span class="n">element</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_convert</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span><span class="p">,</span> <span class="n">prefixes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span><span class="p">,</span> <span class="n">prefixes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+             <span class="n">smart</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
     <span class="n">namespace</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
     <span class="n">attributes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -450,10 +453,12 @@
         <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Group</span> <span class="ow">and</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"inkscape:groupmode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"layer"</span><span class="p">:</span>
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">Layer</span>
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">smart</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_smart_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
+        <span class="n">smart</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>
 
     <span class="n">_add_text</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">child_node</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
-        <span class="n">child</span> <span class="o">=</span> <span class="n">_convert</span><span class="p">(</span><span class="n">child_node</span><span class="p">,</span> <span class="n">strictness</span><span class="p">,</span> <span class="n">prefixes</span><span class="p">)</span>
+        <span class="n">child</span> <span class="o">=</span> <span class="n">_convert</span><span class="p">(</span><span class="n">child_node</span><span class="p">,</span> <span class="n">strictness</span><span class="p">,</span> <span class="n">prefixes</span><span class="p">,</span> <span class="n">smart</span><span class="p">)</span>
         <span class="n">child</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">element</span>
         <span class="n">element</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
         <span class="n">_add_text</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">child_node</span><span class="o">.</span><span class="n">tail</span><span class="p">)</span>
@@ -462,7 +467,7 @@
 
 <div class="viewcode-block" id="parse">
 <a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.parse">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">,</span> <span class="n">plain</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse SVG text into an element tree.</span>
 
 <span class="sd">    Reads the text with ``xml.etree`` and rebuilds it with the library's element</span>
@@ -471,6 +476,9 @@
 <span class="sd">    and those declarations stay on the root, so writing the tree again uses the</span>
 <span class="sd">    same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and</span>
 <span class="sd">    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`.</span>
+<span class="sd">    Smart objects saved by svgwriter come back as their classes when those are loaded (see the Smart</span>
+<span class="sd">    objects guide); anything else opens as the plain SVG it draws, with a</span>
+<span class="sd">    :class:`~svgwriter.errors.SmartObjectWarning` saying why.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -479,6 +487,9 @@
 <span class="sd">    strictness : Strictness, optional</span>
 <span class="sd">        What to do with unknown elements and unsupported attributes. Defaults to</span>
 <span class="sd">        ``Strictness.LENIENT``.</span>
+<span class="sd">    plain : bool, optional</span>
+<span class="sd">        Open smart objects as the plain SVG elements they draw, dropping their ``svgwriter:`` data.</span>
+<span class="sd">        Defaults to False, which rebuilds them.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -511,19 +522,24 @@
         <span class="n">root</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">except</span> <span class="n">ET</span><span class="o">.</span><span class="n">ParseError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
-    <span class="n">element</span> <span class="o">=</span> <span class="n">_convert</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">strictness</span><span class="p">,</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="p">)</span>
+    <span class="n">smart_prefixes</span> <span class="o">=</span> <span class="p">{</span><span class="n">prefix</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_smart_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">smart_prefixes</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">element</span> <span class="o">=</span> <span class="n">_convert</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">strictness</span><span class="p">,</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">UnknownElement</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not an SVG element; expected &lt;svg&gt; or an SVG fragment such as &lt;g&gt;"</span><span class="p">)</span>
-    <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"xmlns:</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">uri</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">uri</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_IMPLIED</span><span class="p">}</span>
+    <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"xmlns:</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">uri</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">uri</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_IMPLIED</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_smart_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
     <span class="n">element</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">,</span> <span class="o">**</span><span class="n">declared</span><span class="p">}</span>
     <span class="n">read_transform_centers</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
+        <span class="n">element</span> <span class="o">=</span> <span class="n">restore</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">smart_prefixes</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="n">plain</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">element</span></div>
 
 
 
 <div class="viewcode-block" id="parse_file">
 <a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.parse_file">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span> <span class="o">=</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">,</span> <span class="n">plain</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse an SVG file.</span>
 
 <span class="sd">    Reads the file as bytes, so the encoding declared in the XML prolog is honored.</span>
@@ -535,6 +551,8 @@
 <span class="sd">    strictness : Strictness, optional</span>
 <span class="sd">        What to do with unknown elements and unsupported attributes. Defaults to</span>
 <span class="sd">        ``Strictness.LENIENT``.</span>
+<span class="sd">    plain : bool, optional</span>
+<span class="sd">        Open smart objects as plain SVG elements (see :func:`parse`). Defaults to False.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -563,7 +581,7 @@
 <span class="sd">    Svg</span>
 <span class="sd">    """</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">parse</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">strictness</span><span class="o">=</span><span class="n">strictness</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">parse</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">strictness</span><span class="o">=</span><span class="n">strictness</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="n">plain</span><span class="p">)</span></div>
 
 </pre></div>
         </article>

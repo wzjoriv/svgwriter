@@ -249,6 +249,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -384,11 +385,23 @@ subpackage can then be reorganised without breaking another. <code class="docuti
 “did you mean” errors on unknown names, and plugins loaded lazily from the entry-point group
 <code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Each kind is reached as <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>: effect, filter, path_effect, animation,
 behavior, shape, size, pattern, gradient, marker, interaction, interpolator, font, event, converter,
-format, command, theme, renderer, project_preset.</p>
+format, command, theme, renderer, project_preset, smart.</p>
 <p>A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogues (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, as
 <code class="docutils literal notranslate"><span class="pre">svg.Catalogue</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:
 <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.path_effect.&lt;name&gt;</span></code>.</p>
+</section>
+<section id="smart-objects">
+<h2>Smart objects<a class="headerlink" href="#smart-objects" title="Link to this heading">¶</a></h2>
+<p>Every subclass of an element class defined outside svgwriter joins <code class="docutils literal notranslate"><span class="pre">svg.registry.smart</span></code> when the class is
+defined (<code class="docutils literal notranslate"><span class="pre">Element.__init_subclass__</span></code>), under its module path or the <code class="docutils literal notranslate"><span class="pre">smart=&quot;name&quot;</span></code> of its class line; library
+classes join only with an explicit name. Such classes record their constructor arguments
+(<code class="docutils literal notranslate"><span class="pre">_internal/_smart.py</span></code>). The SVG writer (<code class="docutils literal notranslate"><span class="pre">formats/io/_smart.py</span></code>) turns each one into plain SVG plus
+<code class="docutils literal notranslate"><span class="pre">svgwriter:smart</span></code>, <code class="docutils literal notranslate"><span class="pre">bases</span></code>, <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> attributes, after rebuilding the object from the arguments
+and comparing the canonical form of both drawings; the parser rebuilds each one from the registry (never by
+importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
+the plain elements. Layout item options travel with the children through <code class="docutils literal notranslate"><span class="pre">CHILD_STATES</span></code>; format natives
+attach to a class through <code class="docutils literal notranslate"><span class="pre">svg.registry.smart.native</span></code>, ready for exporters that write native objects.</p>
 </section>
 <section id="formats-and-converters">
 <h2>Formats and converters<a class="headerlink" href="#formats-and-converters" title="Link to this heading">¶</a></h2>
@@ -490,6 +503,7 @@ attribute groups between <code class="docutils literal notranslate"><span class=
 <li><a class="reference internal" href="#">Architecture</a><ul>
 <li><a class="reference internal" href="#package-map">Package map</a></li>
 <li><a class="reference internal" href="#registries">Registries</a></li>
+<li><a class="reference internal" href="#smart-objects">Smart objects</a></li>
 <li><a class="reference internal" href="#formats-and-converters">Formats and converters</a></li>
 <li><a class="reference internal" href="#the-layout-pass">The layout pass</a></li>
 <li><a class="reference internal" href="#themes-and-roles">Themes and roles</a></li>

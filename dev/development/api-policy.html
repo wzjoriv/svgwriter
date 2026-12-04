@@ -249,6 +249,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -409,7 +410,8 @@ or <code class="docutils literal notranslate"><span class="pre">_</span></code>.
 <h2>Extending<a class="headerlink" href="#extending" title="Link to this heading">¶</a></h2>
 <p>Every extension point is a <code class="docutils literal notranslate"><span class="pre">Registry</span></code> reached as <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>, with the entry-point group
 <code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Register with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.&lt;kind&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;(item,</span> <span class="pre">name=...)</span></code>; formats
-register by subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code>. There are no ad-hoc <code class="docutils literal notranslate"><span class="pre">register_x</span></code> functions. The plural catalogues
+register by subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code>, and smart objects (<code class="docutils literal notranslate"><span class="pre">svg.registry.smart</span></code>) by subclassing an element class,
+with <code class="docutils literal notranslate"><span class="pre">smart=&quot;name&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">smart=False</span></code> on the class line. There are no ad-hoc <code class="docutils literal notranslate"><span class="pre">register_x</span></code> functions. The plural catalogues
 (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, …) are for browsing, registries for extending. See
 <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a>.</p>
 </section>

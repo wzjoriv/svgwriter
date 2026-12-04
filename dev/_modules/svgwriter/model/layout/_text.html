@@ -248,6 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -375,7 +376,7 @@
 
 <div class="viewcode-block" id="TextBlock">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.TextBlock">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Frame</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Frame</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"text_block"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Text that breaks into lines to fit the width it is given, as real ``&lt;text&gt;`` with ``&lt;tspan&gt;`` lines.</span>
 
 <span class="sd">    Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it</span>
@@ -418,6 +419,10 @@
 <span class="sd">    """</span>
 
     <span class="n">wraps</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_takes_children</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"max_lines"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_lines"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"ellipsis"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ellipsis"</span><span class="p">,</span> <span class="n">ELLIPSIS</span><span class="p">),</span>
+        <span class="s2">"line_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"line_height"</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_align"</span><span class="p">,</span> <span class="n">TEXT_ALIGN</span><span class="p">)}</span>
 <span class="w">    </span><span class="sd">"""Layouts may narrow a text block to fit; it wraps its lines."""</span>
     <span class="n">_drawn</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_line_boxes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
