@@ -32,25 +32,27 @@ doc.save("badge.svg")                                    # also .png .pdf .pptx 
 
 <img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/tutorial/readme.png" alt="The badge drawn by the code above" width="320">
 
-## Geometry in one minute
+## Move and place shapes
 
-SVG coordinates are an element's own geometry and are written exactly as given; everything after that
-goes through the transform, so the output stays the SVG a person would write.
+Shapes keep the numbers you give them. Moving, rotating and scaling add up in one transform, and shapes snap
+together by their edges and points.
 
 ```python
 import svgwriter as svg
 
-c = svg.circle(50, 50, 10)          # writes cx="50" cy="50" r="10"
-c.translate(20, 0).rotate(45)       # parent axes by default; local=True for the shape's own axes
-print(c.cx, c.position)             # 50.0 (local geometry) and where its centre is now: (70, 50)
-print(c.matrix)                         # shortest equivalent transform text
+doc = svg.Document()
+card = doc.rect(0, 0, 120, 60, rx=8, fill="lavender")
+dot = doc.circle(0, 0, 6, fill="tomato")
+dot.center = card.center_left                 # points: center, top_left, center_right, ...
 
-ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)   # boolean difference, a <path>
-print(round(ring.length, 1), ring.contains(0, 0))
+label = doc.text("Hello", x=0, y=0)
+label.top = card.bottom + 8                   # edges: top, bottom, left, right
+label.left = card.left
+
+doc.line(card.center_right, (160, 30), marker_end="arrow")
+doc += svg.paths.star(140, 80, 10).rotate(15)  # moves, rotations and scales add up
+ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)   # combine shapes with | & - ^
 ```
-
-`*` and `@` never bake coordinates: `el * 2` is a scaled copy, `el @ 30` a rotated copy and `M @ el` a
-copy with matrix `M` applied. Baking is explicit: `el.to_path()` folds the transform into `d`.
 
 ## Demos
 
@@ -65,14 +67,15 @@ copy with matrix `M` applied. Baking is explicit: `el.to_path()` folds the trans
 | Area | What you get |
 | --- | --- |
 | Elements | Every static SVG 1.1 element as a class (`svg.Circle` / `svg.circle`), attributes by Python name (`el.stroke_width`) ([Documents](https://wzjoriv.github.io/svgwriter/guides/documents.html)) |
-| Placement | One affine `el.matrix`; `translate`, `rotate`, `scale`, `place(x, y)`; edges as attributes (`a.top = b.bottom + 4`); `el * 2`, `el @ 30` ([Geometry](https://wzjoriv.github.io/svgwriter/guides/geometry.html)) |
+| Placement | One affine `el.matrix`; `translate`, `rotate`, `scale`, `place(x, y)`; edges and points as attributes (`a.top = b.bottom + 4`, `a.center = b.center`); `el * 2`, `el @ 30` ([Geometry](https://wzjoriv.github.io/svgwriter/guides/geometry.html)) |
 | Booleans and paths | `a \| b`, `a & b`, `a - b`, `a ^ b` on shapes and text; fluent `svg.path()`, `roughen`, `dash`, `svg.paths.star()`, `length`, `contains` ([Paths](https://wzjoriv.github.io/svgwriter/guides/paths.html)) |
 | Text | `text[i]` and `text[a:b]` move or style characters while staying real text; `text.glyphs()` for outlines; custom and icon fonts ([Text](https://wzjoriv.github.io/svgwriter/guides/text.html)) |
-| Colors and images | 0-1 `Color` with alpha, OKLCH mixing, `Image(numpy_array)`, Porter-Duff `a \| b`, `a.composite(b, "screen")`, `svg.types` for typed values ([Colors and images](https://wzjoriv.github.io/svgwriter/guides/colors-and-images.html)) |
+| Colors and images | 0-1 `Color` with alpha, every CSS color by name (`svg.colors.tomato`), OKLCH mixing, `Image(numpy_array)`, Porter-Duff `a \| b`, `a.composite(b, "screen")`, `svg.types` for typed values ([Colors and images](https://wzjoriv.github.io/svgwriter/guides/colors-and-images.html)) |
 | Documents and layers | `doc["logo"]`, `doc.layers`, auto-size, `doc.add(fig)` for matplotlib, PIL or anything with `_repr_svg_`; `doc.to("pil")` out, `Document.from_object(x)` in ([Documents](https://wzjoriv.github.io/svgwriter/guides/documents.html#python-objects)) |
 | Layout and units | `VStack`, `HStack` and `Grid` that size themselves, shadows counted by `visual_bbox`; real units: `Document(size="a4")`, `svg.mm` ([Layout](https://wzjoriv.github.io/svgwriter/guides/layout.html)) |
+| Smart objects | Subclass any element (`class Badge(svg.Group)`), save, open the file again and get your `Badge` back; the file stays plain SVG ([Smart objects](https://wzjoriv.github.io/svgwriter/guides/smart-objects.html)) |
 | Themes | `svg.Theme` palettes and role styles with `el.as_role("box")`; light, dark, sketch, paper and more built in; TOML theme files ([Themes](https://wzjoriv.github.io/svgwriter/guides/themes.html)) |
-| Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()`, 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/guides/presets.html)) |
+| Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()` (or `marker_end="arrow"`), 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/guides/presets.html)) |
 | Effects | `shape.effect("neon")`, `text[4:9].effect("fire")`: glass, sticker, neon, smoke and more; text stays text; animated for GIF and video ([Filters](https://wzjoriv.github.io/svgwriter/guides/filters.html)) |
 | Animation | SMIL and `el.animate` presets, `svg.Scene` rendered to SVG, GIF or video, `svg.interpolate(a, b, t)` morphs ([Animation](https://wzjoriv.github.io/svgwriter/guides/animation.html)) |
 | Widgets | `svg.explore(fn)` with sliders and toggles in a notebook, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/guides/widgets.html)) |
