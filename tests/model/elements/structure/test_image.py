@@ -74,8 +74,12 @@ class TestConstruction:
             svg.Image(np.zeros((2, 3, 3)), alpha=alpha)
 
     def test_errors(self) -> None:
-        with pytest.raises(ValueError, match="0..1"):
-            svg.Image(np.full((2, 2, 3), 2.0))
+        with pytest.raises(ValueError, match="alpha must be in 0..1"):
+            svg.Image(np.full((2, 2, 3), 0.5), alpha=2.0)
+        with pytest.raises(ValueError, match="alpha must be in 0..1"):
+            svg.Image(np.full((2, 2, 4), 1.5))
+        with pytest.raises(ValueError, match="finite"):
+            svg.Image(np.full((2, 2, 3), np.nan))
         with pytest.raises(ValueError, match="shape"):
             svg.Image(np.zeros((2, 2, 5)))
         with pytest.raises(ValueError, match="twice"):
