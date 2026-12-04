@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="110" viewBox="0 0 420 110" version="1.1">
+  <rect x="0" y="0" width="420" height="110" fill="white"/>
+  <text x="16" y="40" style="font-variation-settings:&quot;wdth&quot; 75, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" font-variation-settings="&quot;wdth&quot; 75, &quot;wght&quot; 600">Width 75: the quick brown fox</text>
+  <text x="16" y="84" style="font-variation-settings:&quot;wdth&quot; 100, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" font-variation-settings="&quot;wdth&quot; 100, &quot;wght&quot; 600">Width 100: the quick brown fox</text>
+</svg>
