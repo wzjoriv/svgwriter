@@ -1,0 +1,101 @@
+# Project: a themed card
+
+You will build: a recipe card drawn once with roles and theme colours, then shown in the light theme, the dark
+theme and a tomato theme of your own, side by side.
+
+Run it from this folder with ``python themed_card.py``, or open ``themed_card.ipynb``.
+
+Skills from this module: gradients (lesson 1), colour steps and readable ink (lesson 2), roles and built-in
+themes (lesson 3) and a theme of your own (lesson 4).
+
+```python
+import svgwriter as svg
+```
+
+The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
+the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
+`ClipPath` rounds its top corners to match the card.
+
+```python
+WIDTH, HEIGHT = 260, 320
+STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("Simmer", "20 minutes, then salt")]
+
+
+def recipe(theme: svg.Theme | str = "light") -> svg.Document:
+    """A recipe card coloured only by *theme*."""
+    doc = svg.Document(WIDTH, HEIGHT, theme=theme)
+    palette = doc.theme.palette
+    doc.rect(0, 0, WIDTH, HEIGHT, rx=18).as_role("background")
+    header = svg.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
+    corners = doc.define(svg.ClipPath(svg.rect(0, 0, WIDTH, HEIGHT, rx=18)))
+    doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)
+    doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
+             font_family=doc.theme.fonts.family)
+    doc.text("Serves 4  ·  30 min", x=20, y=88, font_size=13, fill=palette.on_primary,
+             font_family=doc.theme.fonts.family)
+    for index, (title, detail) in enumerate(STEPS):
+        y = 140 + index * 56
+        doc.rect(20, y, WIDTH - 40, 44, rx=10).as_role("box")
+        bubble = doc.circle(42, y + 22, 13, fill=palette.primary.tint(0.6))
+        doc.text(str(index + 1), font_size=13, font_weight="bold", fill=palette.primary.tint(0.6).readable(),
+                 font_family=doc.theme.fonts.family).center = bubble.center
+        doc.text(title, x=66, y=y + 19, font_weight="bold").as_role("text")
+        doc.text(detail, x=66, y=y + 35).as_role("caption")
+    return doc
+
+
+recipe()
+```
+
+<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="260"></p>
+
+The same card in the dark theme. Nothing in `recipe` changed.
+
+```python
+recipe("dark")
+```
+
+<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="260"></p>
+
+A theme of your own: the light theme with a tomato red, an accent mixed in OKLCH and a serif font.
+
+```python
+tomato = svg.themes.get("light").replace(
+    name="tomato",
+    palette={
+        "primary": svg.colors.tomato.shade(0.1).hex,
+        "on_primary": "=readable({palette.primary})",
+        "background": "#fff7ed",
+        "accent": "=mix({palette.primary}, gold, 0.5, 'oklch')",
+    },
+    fonts={"family": "Georgia, serif"},
+    roles={"box": {"fill": "white", "stroke": "{palette.accent}"}},
+)
+recipe(tomato)
+```
+
+<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
+
+All three side by side on one sheet.
+
+```python
+GAP = 16
+THEMES = ["light", "dark", tomato]
+sheet = svg.Document(len(THEMES) * (WIDTH + GAP) + GAP, HEIGHT + 2 * GAP)
+for index, theme in enumerate(THEMES):
+    sheet += svg.Image(recipe(theme).rasterize(scale=2), GAP + index * (WIDTH + GAP), GAP, WIDTH, HEIGHT)
+sheet
+```
+
+<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
+
+Save the sheet, each card and your theme as TOML for later.
+Next: [4.1 Pixels](../../04_images_and_effects/01_pixels/) mixes pictures made of pixels with shapes.
+
+```python
+sheet.save("05_themed_cards.svg")
+for theme in THEMES:
+    card = recipe(theme)
+    card.save(f"05_card_{card.theme.name}.svg")
+tomato.save("05_tomato.toml")
+```
