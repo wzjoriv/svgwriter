@@ -347,7 +347,7 @@
 <span class="p">)</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"grid"</span><span class="p">,</span> <span class="s2">"spiral"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">]</span>
 
@@ -465,15 +465,11 @@
 
 
 <span class="nd">@overload</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
-    <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
@@ -484,9 +480,11 @@
     <span class="n">end_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="spiral">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.spiral">[docs]</a>
-<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">)</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span> <span class="n">centered</span><span class="o">=</span><span class="p">())</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build an Archimedean spiral from smooth cubic segments.</span>
 
@@ -495,8 +493,8 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cx, cy : float</span>
-<span class="sd">        Center.</span>
+<span class="sd">    cx, cy : float or point, optional</span>
+<span class="sd">        Center; leave it out for the origin.</span>
 <span class="sd">    turns : float</span>
 <span class="sd">        Number of revolutions; fractions are allowed.</span>
 <span class="sd">    start_radius, end_radius : float</span>
@@ -521,6 +519,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The number of positional numbers decides their meaning.</span>
+<span class="sd">    Without a center the spiral winds around the origin.</span>
+<span class="sd">    A point may replace ``cx, cy`` (``spiral((5, 5), turns=2, start_radius=0, end_radius=20)``), and a keyword size keeps the positionals as ``cx, cy``.</span>
+
 <span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
 <span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.spiral(0, 0, turns=[2, 3], start_radius=1, end_radius=20)``.</span>
 
@@ -528,6 +530,8 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import spiral</span>
 <span class="sd">    &gt;&gt;&gt; round(spiral(0, 0, turns=2, start_radius=0, end_radius=20).bbox.width)</span>
+<span class="sd">    35</span>
+<span class="sd">    &gt;&gt;&gt; round(spiral(turns=2, start_radius=0, end_radius=20).bbox.width)</span>
 <span class="sd">    35</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">turns</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>

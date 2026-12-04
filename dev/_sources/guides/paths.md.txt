@@ -92,6 +92,11 @@ themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`
 their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
 again ([smart objects](smart-objects.md)). Add shapes of your own with `@svg.registry.shape`.
 
+Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
+`star(10, 4)`, `gear(20, teeth=8)`, `regular_polygon(10, 6)`, `heart(10)`, `cross(10)`, `dot()`), and a point
+can replace them (`star((30, 30), 24)`). The count of positional numbers decides: `star(0, 0, 10)` is
+unchanged; in the short form pass optional parameters beyond the second number (`points=` of a star) by keyword. `arrow((0, 0), (40, 10))` takes its ends as points.
+
 ```python
 row = svg.Document()
 row += svg.paths.star(30, 30, 24, points=5, fill="gold")
