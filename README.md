@@ -54,6 +54,8 @@ doc += svg.paths.star(140, 80, 10).rotate(15)  # moves, rotations and scales add
 ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)   # combine shapes with | & - ^
 ```
 
+<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/tutorial/placement.png" alt="A card with a dot on its left edge, a label under it, an arrow and a star" width="320">
+
 ## Demos
 
 [`demos/`](https://github.com/wzjoriv/svgwriter/tree/main/demos) holds complete design projects, each an ordinary `svgwriter new` project that uses several features together; open one and run `svgwriter preview`, or open the notebook in its folder to see it step by step with pictures and live controls (see the [demos page](https://wzjoriv.github.io/svgwriter/dev/demos.html)).
