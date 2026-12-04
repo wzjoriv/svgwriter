@@ -120,14 +120,45 @@ class BBox(NamedTuple):
         """Largest y."""
         return self.y + self.height
 
-    top_left = property(lambda self: self.point("top_left"), doc="Corner at ``(left, top)``.")
-    top_center = property(lambda self: self.point("top_center"), doc="Middle of the top edge.")
-    top_right = property(lambda self: self.point("top_right"), doc="Corner at ``(right, top)``.")
-    center_left = property(lambda self: self.point("center_left"), doc="Middle of the left edge.")
-    center_right = property(lambda self: self.point("center_right"), doc="Middle of the right edge.")
-    bottom_left = property(lambda self: self.point("bottom_left"), doc="Corner at ``(left, bottom)``.")
-    bottom_center = property(lambda self: self.point("bottom_center"), doc="Middle of the bottom edge.")
-    bottom_right = property(lambda self: self.point("bottom_right"), doc="Corner at ``(right, bottom)``.")
+    @property
+    def top_left(self) -> Point:
+        """Corner at ``(left, top)``."""
+        return self.point("top_left")
+
+    @property
+    def top_center(self) -> Point:
+        """Middle of the top edge."""
+        return self.point("top_center")
+
+    @property
+    def top_right(self) -> Point:
+        """Corner at ``(right, top)``."""
+        return self.point("top_right")
+
+    @property
+    def center_left(self) -> Point:
+        """Middle of the left edge."""
+        return self.point("center_left")
+
+    @property
+    def center_right(self) -> Point:
+        """Middle of the right edge."""
+        return self.point("center_right")
+
+    @property
+    def bottom_left(self) -> Point:
+        """Corner at ``(left, bottom)``."""
+        return self.point("bottom_left")
+
+    @property
+    def bottom_center(self) -> Point:
+        """Middle of the bottom edge."""
+        return self.point("bottom_center")
+
+    @property
+    def bottom_right(self) -> Point:
+        """Corner at ``(right, bottom)``."""
+        return self.point("bottom_right")
 
     @staticmethod
     def point_names() -> tuple[str, ...]:
