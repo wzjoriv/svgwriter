@@ -48,7 +48,7 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     target : OutputProfile
         The sRGB profile (a PDF/A-style ``GTS_PDFA1`` intent: the page's DeviceRGB colours are
         sRGB) or a CMYK printing profile (a PDF/X-style ``GTS_PDFX`` intent naming the press
-        condition the RGB colours are meant for).
+        condition the page's CMYK ink is separated for).
 
     Returns
     -------
@@ -63,8 +63,9 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
 
     Notes
     -----
-    Skia writes every colour as DeviceRGB in sRGB, so an RGB intent other than sRGB would
-    reinterpret the colours; it is refused rather than silently shifting them.
+    Skia writes every colour as DeviceRGB in sRGB (CMYK pages are separated before this), so an
+    RGB intent other than sRGB would reinterpret the colours; it is refused rather than silently
+    shifting them.
 
     Examples
     --------

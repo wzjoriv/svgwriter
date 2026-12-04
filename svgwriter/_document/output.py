@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
     import skia
 
+    from .._internal._color._icc_output import IccLike, RenderingIntent
     from ..document import Document
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Svg
@@ -226,6 +227,79 @@ class Output:
         with self._prepared():
             return rasterize_prepared(cast("Document", self), scale=scale, pixels=pixels, padding=padding, background=background,
                                       snapshot=snapshot)
+
+    def proof(self, icc: IccLike, *, intent: RenderingIntent | None = None,
+              gamut_warning: bool | ColorLike = False, scale: float = 1.0, dpi: float | None = None) -> Document:
+        """Preview on screen how the document will look printed with an ICC profile.
+
+        The page is rendered on white paper, converted to the printer's ink as an export with
+        the same `icc` and `intent` would, and converted back for the screen, so colours the
+        printer cannot reach look as they will on paper.
+
+        Parameters
+        ----------
+        icc : bytes or {"srgb", "display-p3"}
+            The printing profile, usually CMYK profile bytes from the print shop.
+        intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
+            The rendering intent, as for the export. ``"absolute-colorimetric"`` also shows the
+            paper's own tint. Defaults to None, relative colorimetric with black point compensation.
+        gamut_warning : bool or color, optional
+            Paint colours the printer cannot reproduce in one flat colour: True for magenta, or
+            any colour. Defaults to False.
+        scale : float, optional
+            Pixels per user unit. Defaults to 1.0.
+        dpi : float, optional
+            Pixels per printed inch instead of `scale`, to inspect fine detail. Defaults to None.
+
+        Returns
+        -------
+        Document
+            A document of the same size holding the preview as one image; save it as PNG or
+            show it in a notebook.
+
+        Raises
+        ------
+        ValueError
+            If `icc` is not a readable profile or `intent` is unknown.
+
+        See Also
+        --------
+        save : Write the print file with ``icc=`` and ``intent=``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> from lcms2 import Profile, spaces
+        >>> press = Profile.from_space(spaces.cmyk).to_bytes()
+        >>> doc = svg.Document(40, 20)
+        >>> _ = doc.rect(0, 0, 40, 20, fill="orange")
+        >>> preview = doc.proof(press, gamut_warning=True)
+        >>> preview.rasterize().shape
+        (20, 40, 4)
+        """
+        from .._internal._color._icc_constants import GAMUT_WARNING
+        from .._internal._color._icc_output import output_profile
+        from .._internal._color._proof import proof_pixels
+        from ..document import Document
+        from ..formats.export._units import dpi_scale
+        from ..model.color import as_color
+        from ..model.elements.structure import Image
+        from ..ops.render import page_size
+
+        page = cast("Document", self)
+        target = output_profile(icc)
+        if dpi is not None:
+            scale = dpi_scale(page, dpi)
+        warning = None
+        if gamut_warning is not False:
+            color = as_color(GAMUT_WARNING if gamut_warning is True else gamut_warning)
+            warning = (color.r, color.g, color.b)
+        pixels = proof_pixels(self.rasterize(scale=scale, background="white"), target, intent, warning)
+        width, height = page.root.get("width"), page.root.get("height")
+        result = Document(width, height) if width is not None and height is not None else Document(*page_size(page))
+        page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
+        result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
+        return result
 
     def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
         """Render to PNG bytes.

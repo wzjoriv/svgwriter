@@ -104,6 +104,13 @@ __all__ = [
     "MEDIA_BOX_RE",
     "PDF_BOX_PRECISION",
     "PDF_ICC_COMPONENTS",
+    "RGB_COLOR_OPERATORS",
+    "SPACE_OPERATORS",
+    "CMYK_PRECISION",
+    "GRADIENT_SEGMENTS",
+    "JPEG_ADOBE",
+    "JPEG_FRAMES",
+    "ADOBE_INVERTED_DECODE",
     "PDF_OUTPUT_INTENTS",
     "PDF_STRING_ESCAPES",
     "PDF_HEADER",
@@ -270,6 +277,17 @@ TRAILER_INFO_RE: Final = re.compile(rb"/Info\s+\d+\s+0\s+R")
 PDF_OUTPUT_INTENTS: Final = {"RGB": (b"GTS_PDFA1", b"sRGB IEC61966-2.1"), "CMYK": (b"GTS_PDFX", b"Custom")}
 """Per profile colour space: the output intent subtype and its output condition identifier."""
 PDF_ICC_COMPONENTS: Final = {"RGB": 3, "CMYK": 4}
+RGB_COLOR_OPERATORS: Final = frozenset({b"rg", b"RG"})
+SPACE_OPERATORS: Final = frozenset({b"cs", b"CS"})
+CMYK_PRECISION: Final = 4
+"""Decimals of ink values written into page content: 1/10000 of full ink."""
+GRADIENT_SEGMENTS: Final = 8
+"""Pieces each gradient blend is split into for CMYK, so the ink follows the sRGB blend between stops."""
+JPEG_ADOBE: Final = (0xEE, b"Adobe")
+"""The ``APP14`` marker Adobe writes into CMYK JPEGs, whose ink values are then stored inverted."""
+JPEG_FRAMES: Final = frozenset({0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF})
+"""Start-of-frame markers, which hold the component count."""
+ADOBE_INVERTED_DECODE: Final = (1, 0, 1, 0, 1, 0, 1, 0)
 PDF_STRING_ESCAPES: Final = {ord("\\"): r"\\", ord("("): r"\(", ord(")"): r"\)"}
 ENCRYPT_RE: Final = re.compile(rb"/Encrypt\s*(?:\d+\s+\d+\s+R|<<)")
 NAME_ESCAPE_RE: Final = re.compile(rb"#([0-9A-Fa-f]{2})")
