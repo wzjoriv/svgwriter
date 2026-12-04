@@ -202,9 +202,56 @@ def _localize(element: Element, root: Element) -> None:
         _rename_result(element, old, element.attributes["id"])
     for target in list(references_of(element)):
         if target.parent is None and target is not root:
+            twin = _equal_definition(target, root)
+            if twin is not None and _repoint(element, target, twin):
+                continue
             root.defs().append(target)  # type: ignore[attr-defined]
         elif foreign_definition(target, root):
             _point_at_copy(element, target, root)
+
+
+_SHAREABLE = frozenset({"marker", "linearGradient", "radialGradient", "pattern", "filter"})
+"""The definitions that are written once when equal ones are added: what presets build again for every use."""
+
+
+def _definition_text(element: Element) -> str:
+    """*element* as text with its generated ids masked, so two equal definitions compare equal."""
+    import re
+
+    text = str(element)
+    ids = sorted({str(n.attributes["id"]) for n in element.iter() if n._auto_id and "id" in n.attributes}, key=len,
+                 reverse=True)
+    if ids:
+        text = re.sub(r"(?<![\w-])(?:" + "|".join(map(re.escape, ids)) + r")(?![\w])", "#id", text)
+    return text
+
+
+def _equal_definition(target: Element, root: Element) -> Element | None:
+    """The definition already in *root*'s ``<defs>`` that *target* equals, or None.
+
+    Only a shareable definition with a generated id is compared (an id given by hand is kept as asked),
+    so the same preset used by three lines is written once.
+    """
+    if target.tag not in _SHAREABLE or not target._auto_id:
+        return None
+    candidates = [c for c in root.defs().children if getattr(c, "tag", None) == target.tag]  # type: ignore[attr-defined]
+    if not candidates:
+        return None
+    wanted = _definition_text(target)
+    return next((c for c in candidates if _definition_text(c) == wanted), None)  # type: ignore[arg-type]
+
+
+def _repoint(element: Element, target: Element, twin: Element) -> bool:
+    """Point *element*'s attributes at *twin* instead of *target*; whether any attribute referred to *target*."""
+    done = False
+    for name, value in list(element.attributes.items()):
+        if isinstance(value, Mapping):
+            continue
+        swapped = _swap(value, target, twin)
+        if swapped is not value:
+            element.attributes[name] = swapped
+            done = True
+    return done
 
 
 def document_of(element: Element) -> Element | None:
