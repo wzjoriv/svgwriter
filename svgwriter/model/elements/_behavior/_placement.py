@@ -15,7 +15,7 @@ from ._constants import BASELINE, ORIGIN
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
-    from ....types import Pivot, PointLike
+    from ....types import LengthLike, Pivot, PointLike
     from ...transform.matrix import Matrix
     from ..core import Element
 
@@ -256,39 +256,122 @@ class Placement(_Host):
         shift = (now - self._edge(side), late - (mx if side in ("left", "right") else my))
         self._shift_split(shift, (0.0, 0.0)) if side in ("left", "right") else self._shift_split((0.0, 0.0), shift)  # type: ignore[attr-defined]
 
-    left = property(lambda self: self._edge("left"), lambda self, v: self._move_edge("left", v),
-                    doc="Smallest x of :attr:`bbox`; assign to move the element so its left edge is there.")
-    right = property(lambda self: self._edge("right"), lambda self, v: self._move_edge("right", v),
-                     doc="Largest x of :attr:`bbox`; assign to move the right edge there.")
-    top = property(lambda self: self._edge("top"), lambda self, v: self._move_edge("top", v),
-                   doc="Smallest y of :attr:`bbox`; assign to move the top edge there.")
-    bottom = property(lambda self: self._edge("bottom"), lambda self, v: self._move_edge("bottom", v),
-                      doc="Largest y of :attr:`bbox`; assign to move the bottom edge there.")
-    center = property(lambda self: self._named_point("center"), lambda self, v: self._move_point("center", v),
-                      doc="Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there.")
-    top_left = property(lambda self: self._named_point("top_left"), lambda self, v: self._move_point("top_left", v),
-                        doc="Top-left corner of :attr:`bbox`; assign to move it there.")
-    top_center = property(lambda self: self._named_point("top_center"),
-                          lambda self, v: self._move_point("top_center", v),
-                          doc="Middle of the top edge of :attr:`bbox`; assign to move it there.")
-    top_right = property(lambda self: self._named_point("top_right"),
-                         lambda self, v: self._move_point("top_right", v),
-                         doc="Top-right corner of :attr:`bbox`; assign to move it there.")
-    center_left = property(lambda self: self._named_point("center_left"),
-                           lambda self, v: self._move_point("center_left", v),
-                           doc="Middle of the left edge of :attr:`bbox`; assign to move it there.")
-    center_right = property(lambda self: self._named_point("center_right"),
-                            lambda self, v: self._move_point("center_right", v),
-                            doc="Middle of the right edge of :attr:`bbox`; assign to move it there.")
-    bottom_left = property(lambda self: self._named_point("bottom_left"),
-                           lambda self, v: self._move_point("bottom_left", v),
-                           doc="Bottom-left corner of :attr:`bbox`; assign to move it there.")
-    bottom_center = property(lambda self: self._named_point("bottom_center"),
-                             lambda self, v: self._move_point("bottom_center", v),
-                             doc="Middle of the bottom edge of :attr:`bbox`; assign to move it there.")
-    bottom_right = property(lambda self: self._named_point("bottom_right"),
-                            lambda self, v: self._move_point("bottom_right", v),
-                            doc="Bottom-right corner of :attr:`bbox`; assign to move it there.")
+    @property
+    def left(self) -> float:
+        """Smallest x of :attr:`bbox`; assign to move the element so its left edge is there."""
+        return self._edge("left")
+
+    @left.setter
+    def left(self, value: LengthLike) -> None:
+        self._move_edge("left", value)
+
+    @property
+    def right(self) -> float:
+        """Largest x of :attr:`bbox`; assign to move the right edge there."""
+        return self._edge("right")
+
+    @right.setter
+    def right(self, value: LengthLike) -> None:
+        self._move_edge("right", value)
+
+    @property
+    def top(self) -> float:
+        """Smallest y of :attr:`bbox`; assign to move the top edge there."""
+        return self._edge("top")
+
+    @top.setter
+    def top(self, value: LengthLike) -> None:
+        self._move_edge("top", value)
+
+    @property
+    def bottom(self) -> float:
+        """Largest y of :attr:`bbox`; assign to move the bottom edge there."""
+        return self._edge("bottom")
+
+    @bottom.setter
+    def bottom(self, value: LengthLike) -> None:
+        self._move_edge("bottom", value)
+
+    @property
+    def center(self) -> Point:
+        """Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there."""
+        return self._named_point("center")
+
+    @center.setter
+    def center(self, value: PointLike) -> None:
+        self._move_point("center", value)
+
+    @property
+    def top_left(self) -> Point:
+        """Top-left corner of :attr:`bbox`; assign to move it there."""
+        return self._named_point("top_left")
+
+    @top_left.setter
+    def top_left(self, value: PointLike) -> None:
+        self._move_point("top_left", value)
+
+    @property
+    def top_center(self) -> Point:
+        """Middle of the top edge of :attr:`bbox`; assign to move it there."""
+        return self._named_point("top_center")
+
+    @top_center.setter
+    def top_center(self, value: PointLike) -> None:
+        self._move_point("top_center", value)
+
+    @property
+    def top_right(self) -> Point:
+        """Top-right corner of :attr:`bbox`; assign to move it there."""
+        return self._named_point("top_right")
+
+    @top_right.setter
+    def top_right(self, value: PointLike) -> None:
+        self._move_point("top_right", value)
+
+    @property
+    def center_left(self) -> Point:
+        """Middle of the left edge of :attr:`bbox`; assign to move it there."""
+        return self._named_point("center_left")
+
+    @center_left.setter
+    def center_left(self, value: PointLike) -> None:
+        self._move_point("center_left", value)
+
+    @property
+    def center_right(self) -> Point:
+        """Middle of the right edge of :attr:`bbox`; assign to move it there."""
+        return self._named_point("center_right")
+
+    @center_right.setter
+    def center_right(self, value: PointLike) -> None:
+        self._move_point("center_right", value)
+
+    @property
+    def bottom_left(self) -> Point:
+        """Bottom-left corner of :attr:`bbox`; assign to move it there."""
+        return self._named_point("bottom_left")
+
+    @bottom_left.setter
+    def bottom_left(self, value: PointLike) -> None:
+        self._move_point("bottom_left", value)
+
+    @property
+    def bottom_center(self) -> Point:
+        """Middle of the bottom edge of :attr:`bbox`; assign to move it there."""
+        return self._named_point("bottom_center")
+
+    @bottom_center.setter
+    def bottom_center(self, value: PointLike) -> None:
+        self._move_point("bottom_center", value)
+
+    @property
+    def bottom_right(self) -> Point:
+        """Bottom-right corner of :attr:`bbox`; assign to move it there."""
+        return self._named_point("bottom_right")
+
+    @bottom_right.setter
+    def bottom_right(self, value: PointLike) -> None:
+        self._move_point("bottom_right", value)
 
     def _named_point(self, name: str) -> Point:
         box = self.bbox
