@@ -269,6 +269,8 @@ args = [
 [tool.devkit.notebooks]
 source = "tutorial"
 pattern = "*/*/*.py"
+readme = true
+readme_index = true
 drop = ["image/png", "text/html"]
 outputs = "svgwriter_tools._notebook_outputs:github_view"
 
