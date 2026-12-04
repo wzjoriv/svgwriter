@@ -103,7 +103,7 @@ faces
 # Save them. Next: [08 Paint](../08_paint/paint.py) fills shapes with gradients and patterns.
 
 # %%
-doc.save("07_typography.svg")
-doc.save("07_typography.png", scale=2)
-world.save("07_scripts.svg")
-faces.save("07_typefaces.svg")
+doc.save("01_typography.svg")
+doc.save("01_typography.png", scale=2)
+world.save("01_scripts.svg")
+faces.save("01_typefaces.svg")

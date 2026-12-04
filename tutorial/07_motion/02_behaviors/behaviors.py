@@ -62,5 +62,5 @@ baked.at(1.0)
 
 # %%
 if __name__ == "__main__":
-    workshop.save("17_workshop.svg")
-    workshop.save("17_workshop.pptx")
+    workshop.save("02_workshop.svg")
+    workshop.save("02_workshop.pptx")

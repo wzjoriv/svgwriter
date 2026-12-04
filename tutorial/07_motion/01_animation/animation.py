@@ -80,6 +80,6 @@ blocks
 # Next: [16 Scenes](../16_scenes/scenes.py) moves shapes frame by frame from Python.
 
 # %%
-doc.save("15_animation.svg")
-doc.save("15_animation.gif", fps=12, duration=3.6)
-blocks.save("15_blocks.svg")
+doc.save("01_animation.svg")
+doc.save("01_animation.gif", fps=12, duration=3.6)
+blocks.save("01_blocks.svg")

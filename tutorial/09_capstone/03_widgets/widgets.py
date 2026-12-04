@@ -44,7 +44,7 @@ def card(rank: str = "A", suit: str = "♠", hue: float = 220, radius: float = 1
     return doc
 
 
-card(rank="Q", suit="♥", hue=330, glow=True).save("23_card.svg")
+card(rank="Q", suit="♥", hue=330, glow=True).save("03_card.svg")
 card()
 
 # %% [markdown]
@@ -66,7 +66,7 @@ for index, (rank, suit, hue) in enumerate(zip("AKQJ", SUITS, (220, 350, 30, 140)
     face = card(rank=rank, suit=suit, hue=hue, radius=6 * index).root
     face.x = index * step
     suits += face
-suits.save("23_suits.svg")
+suits.save("03_suits.svg")
 suits
 
 # %% [markdown]
@@ -75,8 +75,8 @@ suits
 
 # %%
 sweep = svg.sweep(card, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out")
-sweep.save("23_card_sweep.svg")
-sweep.save("23_card_sweep.gif")
+sweep.save("03_card_sweep.svg")
+sweep.save("03_card_sweep.gif")
 sweep
 
 # %% [markdown]
@@ -103,7 +103,7 @@ def hand(suit: str = "♠", hue: float = 220, radius: float = 12) -> svg.Documen
 
 
 svg.sweep(hand, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out").save(
-    "23_hand_sweep.gif")
+    "03_hand_sweep.gif")
 hand()
 
 # %% [markdown]
@@ -140,7 +140,7 @@ def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: 
     return doc
 
 
-calculator().save("23_calculator.svg")
+calculator().save("03_calculator.svg")
 calculator()
 
 # %%

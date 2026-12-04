@@ -33,7 +33,7 @@ doc
 formats = Path("formats")
 formats.mkdir(exist_ok=True)
 
-doc.save("11_formats.svg")
+doc.save("01_formats.svg")
 doc.save(formats / "drawing.svg")
 doc.save(formats / "drawing.png", scale=2)
 print("svg and png:", ", ".join(sorted(path.name for path in formats.iterdir())))

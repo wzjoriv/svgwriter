@@ -55,4 +55,4 @@ doc
 # Save it. Next: [07 Typography](../07_typography/typography.py) styles text.
 
 # %%
-doc.save("06_measuring.svg")
+doc.save("02_measuring.svg")

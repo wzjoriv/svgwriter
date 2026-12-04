@@ -61,4 +61,4 @@ doc
 # Save it. Next: [09 Filters](../09_filters/filters.py) adds shadows and glows.
 
 # %%
-doc.save("08_paint.svg")
+doc.save("01_paint.svg")

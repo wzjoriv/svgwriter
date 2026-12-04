@@ -79,6 +79,6 @@ sheet()
 
 # %%
 if __name__ == "__main__":
-    sheet().save("18_themes.svg")
+    sheet().save("03_themes.svg")
     for name in svg.themes.list():
-        card(name).save(f"18_theme_{name}.svg")
+        card(name).save(f"03_theme_{name}.svg")

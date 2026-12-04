@@ -49,7 +49,7 @@ card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
                   background=svg.rect(0, 0, 1, 1, rx=20).as_role("background"))
 doc = svg.Document(theme="dark")
 doc += card
-doc.save("22_calculator.svg")
+doc.save("01_calculator.svg")
 states = [doc.rasterize(scale=2)]
 doc
 
@@ -59,7 +59,7 @@ doc
 # %%
 keypad.gap = 14
 card.padding = 24
-doc.save("22_calculator_roomy.svg")
+doc.save("01_calculator_roomy.svg")
 states.append(doc.rasterize(scale=2))
 doc
 
@@ -68,7 +68,7 @@ doc
 
 # %%
 display[1].text_content = "3.14159265358979"
-doc.save("22_calculator.pdf")
+doc.save("01_calculator.pdf")
 doc
 
 # %% [markdown]
@@ -85,7 +85,7 @@ for state in states:
     h, w = state.shape[0] / 2, state.shape[1] / 2
     both += svg.Image(state, x, MARGIN + (height - h) / 2, w, h)
     x += w + GAP
-both.save("22_layout.svg")
+both.save("01_layout.svg")
 both
 
 # %% [markdown]
@@ -101,5 +101,5 @@ note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it,
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
 card.append(note)
-doc.save("22_calculator_note.svg")
+doc.save("01_calculator_note.svg")
 doc

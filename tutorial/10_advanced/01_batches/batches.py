@@ -35,8 +35,8 @@ ticks = np.arange(50, 500, 50)
 plot.line(40, 370, 480, 370, stroke="#333")
 plot.add(svg.batch.lines(ticks, 370, ticks, 376, stroke="#333"))
 plot.add(svg.batch.texts([str(t) for t in ticks], ticks, 390, font_size=10, text_anchor="middle", fill="#333"))
-plot.save("27_scatter.svg")
-plot.save("27_scatter.png")
+plot.save("01_scatter.svg")
+plot.save("01_scatter.png")
 svg.Image(plot.rasterize(scale=0.4))
 
 # %% [markdown]
@@ -64,7 +64,7 @@ particles.translate(push * np.cos(turn), push * np.sin(turn))
 particles.rotate(rng.normal(0, 15, count))
 particles.scale(np.linspace(0.6, 1.8, count))
 particles.set(opacity=np.clip(radius / radius.max() + 0.2, 0, 1))
-field.save("27_field.png")
+field.save("01_field.png")
 svg.Image(field.rasterize(scale=0.4))
 
 # %% [markdown]
@@ -78,6 +78,6 @@ tail = svg.batch.instances(arrow, 250 + radius[-30:] * np.cos(turn[-30:]), 250 +
 tail.animate.fade_in(0.4, stagger=0.05)
 tail[0].fill = "gold"
 field.add(tail)
-field.save("27_field.svg")
+field.save("01_field.svg")
 print(tail.compact, len(tail), tail[0].get("fill"))
 tail

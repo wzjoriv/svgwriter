@@ -57,4 +57,4 @@ doc
 # Save it. Next: [06 Measuring](../06_measuring/measuring.py) measures paths and finds points on them.
 
 # %%
-doc.save("05_booleans.svg")
+doc.save("03_booleans.svg")

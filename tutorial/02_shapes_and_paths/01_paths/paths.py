@@ -84,5 +84,5 @@ pie
 # Save both. Next: [05 Booleans](../05_booleans/booleans.py) combines shapes into new ones.
 
 # %%
-trail.save("04_trail.svg")
-pie.save("04_pie.svg")
+trail.save("01_trail.svg")
+pie.save("01_pie.svg")

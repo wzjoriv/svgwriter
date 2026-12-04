@@ -48,6 +48,6 @@ sketch
 # Save all three. Next: [14 Interop](../14_interop/interop.py) adds charts from other libraries.
 
 # %%
-formulas.save("13_math.svg")
-flow.save("13_flowchart.svg")
-sketch.save("13_sketch.svg")
+formulas.save("04_math.svg")
+flow.save("04_flowchart.svg")
+sketch.save("04_sketch.svg")

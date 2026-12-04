@@ -123,4 +123,4 @@ doc
 # Save the board. Next: [15 Animation](../15_animation/animation.py) makes things move.
 
 # %%
-doc.save("14_interop.svg")
+doc.save("05_interop.svg")

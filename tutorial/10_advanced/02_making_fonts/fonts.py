@@ -32,8 +32,8 @@ for char, d in LETTERS.items():
 hand.glyph(" ", advance=300)
 hand.kern("w", "o", -60)
 hand.kern("r", "l", -40)
-hand.save("26_hand.otf")
-hand.save("26_hand.ttf")
+hand.save("02_hand.otf")
+hand.save("02_hand.ttf")
 
 # %% [markdown]
 # `typeface()` lets text use the new font right away, no install needed; `embed_fonts()` packs it into the SVG.
@@ -43,7 +43,7 @@ written = svg.Document(520, 110)
 written.rect(0, 0, 520, 110, fill="#fffbeb")
 written.text("hello world", x=24, y=78, font_family=hand.typeface(), font_size=72, fill="#1e3a8a")
 written.embed_fonts()
-written.save("26_hand.svg")
+written.save("02_hand.svg")
 written
 
 # %% [markdown]
@@ -65,9 +65,9 @@ icons.icon("bell", svg.group(
     svg.path("M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"),
     svg.circle(12, 21, 2),
 ))
-icons.save("26_icons.woff")
-icons.save_css("26_icons.css", font="26_icons.woff")
-print(icons.to_css("26_icons.woff").splitlines()[-1])
+icons.save("02_icons.woff")
+icons.save_css("02_icons.css", font="02_icons.woff")
+print(icons.to_css("02_icons.woff").splitlines()[-1])
 
 # %%
 icon_face = icons.typeface()
@@ -76,7 +76,7 @@ row.rect(0, 0, 360, 90, fill="#0f172a")
 for index, char in enumerate(icons.icons.values()):
     row.text(char, x=24 + index * 84, y=66, font_family=icon_face, font_size=56, fill="#fbbf24")
 row.embed_fonts()
-row.save("26_icons.svg")
+row.save("02_icons.svg")
 row
 
 # %% [markdown]
@@ -85,7 +85,7 @@ row
 
 # %%
 sheet = icons.cheatsheet(columns=4)
-sheet.save("26_cheatsheet.svg")
+sheet.save("02_cheatsheet.svg")
 sheet
 
 # %%
@@ -93,5 +93,5 @@ SHEET_WIDTH, SHEET_HEIGHT, HAND_HEIGHT = 540, 174, 114
 both = svg.Document(SHEET_WIDTH, HAND_HEIGHT + SHEET_HEIGHT)
 both += svg.Image(written.rasterize(scale=2), 0, 0, SHEET_WIDTH, HAND_HEIGHT)
 both += svg.Image(sheet.rasterize(scale=2), 0, HAND_HEIGHT, SHEET_WIDTH, SHEET_HEIGHT)
-both.save("26_fonts.svg")
+both.save("02_fonts.svg")
 both

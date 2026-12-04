@@ -92,7 +92,7 @@ svg.Image(halftone.rasterize(scale=0.5))
 # Save them. This is the last step of the learning path; the [demos](../../demos/) show whole projects.
 
 # %%
-filled.save("28_filled.svg")
-poster.save("28_poster.svg")
-print_.save("28_duotone.svg")
-halftone.save("28_halftone.svg")
+filled.save("02_filled.svg")
+poster.save("02_poster.svg")
+print_.save("02_duotone.svg")
+halftone.save("02_halftone.svg")

@@ -51,7 +51,7 @@ card
 # Next: [13 Math and diagrams](../13_math_and_diagrams/math_and_diagrams.py).
 
 # %%
-card.save("12_postcard.svg")
-card.save("12_postcard.png", dpi=300)
-print("12_postcard.png is", svg.Document.open("12_postcard.png").root.get("width"), "px wide")
+card.save("02_postcard.svg")
+card.save("02_postcard.png", dpi=300)
+print("02_postcard.png is", svg.Document.open("02_postcard.png").root.get("width"), "px wide")
 

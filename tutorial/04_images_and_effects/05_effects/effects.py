@@ -24,8 +24,8 @@ for row, words in enumerate(LINES):
         if word in words:
             start = words.index(word)
             line[start:start + len(word)].effect(effect)
-sentence.save("25_sentence.svg")
-sentence.save("25_sentence.gif")
+sentence.save("05_sentence.svg")
+sentence.save("05_sentence.gif")
 sentence
 
 # %% [markdown]
@@ -36,7 +36,7 @@ shapes = svg.Document(500, 110)
 shapes.rect(0, 0, 500, 110, fill="#0f172a")
 for column, effect in enumerate(("fire", "ice", "metal", "neon", "glitch")):
     shapes.add(svg.paths.star(50 + column * 100, 55, 34, points=5)).effect(effect)
-shapes.save("25_shapes.svg")
+shapes.save("05_shapes.svg")
 shapes
 
 # %% [markdown]
@@ -57,8 +57,8 @@ for index, look in enumerate(LOOKS):
     name = look.replace("_", " ") if look else "plain"
     looks.text(name, x=x + 90, y=y + 128, font_size=18, font_weight="bold", fill="white",
                text_anchor="middle").effect.drop_shadow(1, 1, blur=1)
-looks.save("25_looks.svg")
-looks.save("25_looks.gif")
+looks.save("05_looks.svg")
+looks.save("05_looks.gif")
 looks
 
 # %% [markdown]
@@ -73,8 +73,8 @@ with goo.group(fill="#7c3aed") as blobs:
         drop = goo.circle(120, 60, 18)
         drop.animate.move_by(shift, 0, 1.5).move_by(-shift, 0, 1.5, begin=1.5)
 blobs.filter = svg.filters.goo(10)
-goo.save("25_goo.svg")
-goo.save("25_goo.gif")
+goo.save("05_goo.svg")
+goo.save("05_goo.gif")
 goo
 
 # %% [markdown]
@@ -88,7 +88,7 @@ strokes += star.roughen(6, 2)
 strokes += svg.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dash(6, 4)
 wave = svg.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")
 strokes += wave.taper(1, 8, 1)
-strokes.save("25_strokes.svg")
+strokes.save("05_strokes.svg")
 strokes
 
 # %% [markdown]
@@ -109,4 +109,4 @@ embers.rect(0, 0, 320, 60, fill="#111827")
 title = embers.text("still warm", x=20, y=42, font_size=32, font_weight="bold", fill="#e2e8f0")
 title[6:].effect("ember")
 embers
-embers.save("25_ember.svg")
+embers.save("05_ember.svg")

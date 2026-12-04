@@ -83,6 +83,6 @@ doc2
 # Save them. Next: [11 Formats](../11_formats/formats.py) exports to PNG, PDF, PowerPoint and more.
 
 # %%
-doc.save("10_pixels.svg")
-board.save("10_compositing.svg")
-doc2.save("10_blend.svg")
+doc.save("01_pixels.svg")
+board.save("01_compositing.svg")
+doc2.save("01_blend.svg")

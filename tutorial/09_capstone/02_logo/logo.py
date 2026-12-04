@@ -77,10 +77,10 @@ logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#
 # %%
 if __name__ == "__main__":
     for variant in VARIANTS:
-        logo(variant).save(f"20_logo-{variant}.svg")
+        logo(variant).save(f"02_logo-{variant}.svg")
     light = logo()
     for size in (16, 32, 48, 64, 128, 256, 512, 1024):
-        light.save(f"20_logo-{size}.png", pixels=size, padding=PADDING)
-    light.save("20_favicon.ico", padding=PADDING, sizes=(16, 32, 48))
-    light.save("20_logo.icns", padding=PADDING)
-    light.save("20_apple-touch-icon.png", padding=PADDING, pixels=180, background=svg.themes.get("light").palette.primary)
+        light.save(f"02_logo-{size}.png", pixels=size, padding=PADDING)
+    light.save("02_favicon.ico", padding=PADDING, sizes=(16, 32, 48))
+    light.save("02_logo.icns", padding=PADDING)
+    light.save("02_apple-touch-icon.png", padding=PADDING, pixels=180, background=svg.themes.get("light").palette.primary)

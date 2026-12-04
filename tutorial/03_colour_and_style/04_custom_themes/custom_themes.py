@@ -95,6 +95,6 @@ default.theme.name
 
 # %%
 if __name__ == "__main__":
-    brand.save("19_brand.toml")
-    card(brand).save("19_brand.svg")
-    card(dusk).save("19_dusk.svg")
+    brand.save("04_brand.toml")
+    card(brand).save("04_brand.svg")
+    card(dusk).save("04_dusk.svg")

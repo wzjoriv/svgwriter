@@ -58,7 +58,28 @@ title.center_left = (icon.right + 14, icon.center.y)
 doc
 
 # %% [markdown]
-# Save it. Next: [04 Paths](../04_paths/paths.py) draws your own shapes.
+# Shapes can line up with each other directly. `a.center = b.center` puts one centre on another,
+# `a.top = b.bottom + 8` puts a shape 8 units below another, and `doc.line(a.center_right, b.center_left)`
+# joins the right side of one shape to the left side of the next.
+
+# %%
+parts = svg.Document(320, 120)
+parts.rect(0, 0, 320, 120, fill="#f1f5f9")
+bulb = parts.circle(80, 46, 26, fill="#fef3c7", stroke="#b45309", stroke_width=2)
+spark = parts.circle(0, 0, 10, fill="#f59e0b")
+spark.center = bulb.center
+label = parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT)
+label.center = bulb.center
+label.top = bulb.bottom + 8
+chip = parts.rect(0, 0, 80, 28, rx=14, fill="#0369a1")
+chip.center = (240, bulb.center.y)
+parts.text("$4", font_size=14, font_weight="bold", fill="white", font_family=FONT).center = chip.center
+parts.line(bulb.center_right, chip.center_left, stroke="#94a3b8", stroke_width=2, stroke_dasharray=(4, 4))
+parts
+
+# %% [markdown]
+# Save both. Next: [04 Paths](../04_paths/paths.py) draws your own shapes.
 
 # %%
 doc.save("03_alignment.svg")
+parts.save("03_parts.svg")

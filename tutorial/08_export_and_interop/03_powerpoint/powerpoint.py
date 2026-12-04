@@ -90,7 +90,7 @@ quarterly[0]
 
 
 if __name__ == "__main__":
-    svg.export.save(DECK, "21_powerpoint.pptx")
-    slides = svg.Document.open_all("21_powerpoint.pptx")
+    svg.export.save(DECK, "03_powerpoint.pptx")
+    slides = svg.Document.open_all("03_powerpoint.pptx")
     print(len(slides), "slides read back")
-    compare(DECK[1:], slides[1:]).save("21_powerpoint.svg")
+    compare(DECK[1:], slides[1:]).save("03_powerpoint.svg")
