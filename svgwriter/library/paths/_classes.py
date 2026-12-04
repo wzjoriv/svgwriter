@@ -6,15 +6,20 @@ Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draw
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Callable
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, overload
 
+from ..._internal._points import center_call
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path, Polygon
 from ._constants import DEFAULT_HEAD_SIZE, DEFAULT_TEETH
 from ._lines import spiral, wave
 from ._shapes import arrow, gear, regular_polygon
 from ._symbols import callout, cross, heart
+
+if TYPE_CHECKING:
+    from ...types import PointLike
 
 __all__ = ["Arrow", "Callout", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
 
@@ -113,11 +118,62 @@ class RegularPolygon(_Parametric, Path, smart="regular_polygon"):
     rotation = _parameter("rotation", "Clockwise rotation in degrees.")
     corner_radius = _parameter("corner_radius", "Radius of the fillet at every corner.")
 
-    def __init__(self, cx: float, cy: float, r: float, sides: int, *, rotation: float = 0,
+    @overload
+    def __init__(
+        self,
+        cx: float,
+        cy: float,
+        r: float,
+        sides: int,
+        *,
+        rotation: float = ...,
+        corner_radius: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        center: PointLike,
+        r: float,
+        sides: int,
+        /,
+        *,
+        rotation: float = ...,
+        corner_radius: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        r: float,
+        sides: int,
+        /,
+        *,
+        rotation: float = ...,
+        corner_radius: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        r: float,
+        /,
+        *,
+        sides: int,
+        rotation: float = ...,
+        corner_radius: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("r", "sides")), **kwargs)
+
+    def _construct(self, cx: float, cy: float, r: float, sides: int, *, rotation: float = 0,
                  corner_radius: float = 0, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"cx": cx, "cy": cy, "r": r, "sides": sides, "rotation": rotation,
                          "corner_radius": corner_radius})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
 class Gear(_Parametric, Polygon, smart="gear"):
@@ -149,9 +205,22 @@ class Gear(_Parametric, Polygon, smart="gear"):
     radius = _parameter("radius", "Outer radius of the teeth.")
     teeth = _parameter("teeth", "Number of teeth.")
 
-    def __init__(self, cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> None:
+    @overload
+    def __init__(self, cx: float, cy: float, radius: float, teeth: int = ..., **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, center: PointLike, radius: float, teeth: int = ..., /, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, radius: float, teeth: int = ..., /, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, radius: float, /, *, teeth: int = ..., **kwargs: Any) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("radius",)), **kwargs)
+
+    def _construct(self, cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"cx": cx, "cy": cy, "radius": radius, "teeth": teeth})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
 class Arrow(_Parametric, Path, smart="arrow"):
@@ -216,9 +285,20 @@ class Heart(_Parametric, Path, smart="heart"):
     cy = _parameter("cy", "Vertical centre.")
     size = _parameter("size", "Width and height.")
 
-    def __init__(self, cx: float, cy: float, size: float, **kwargs: Any) -> None:
+    @overload
+    def __init__(self, cx: float, cy: float, size: float, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, center: PointLike, size: float, /, **kwargs: Any) -> None: ...
+    @overload
+    def __init__(self, size: float, /, **kwargs: Any) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("size",)), **kwargs)
+
+    def _construct(self, cx: float, cy: float, size: float, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"cx": cx, "cy": cy, "size": size})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
 class Spiral(_Parametric, Path, smart="spiral"):
@@ -250,11 +330,40 @@ class Spiral(_Parametric, Path, smart="spiral"):
     start_radius = _parameter("start_radius", "Radius at the start.")
     end_radius = _parameter("end_radius", "Radius at the end.")
 
-    def __init__(self, cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float,
+    @overload
+    def __init__(
+        self,
+        cx: float,
+        cy: float,
+        *,
+        turns: float,
+        start_radius: float,
+        end_radius: float,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        center: PointLike,
+        /,
+        *,
+        turns: float,
+        start_radius: float,
+        end_radius: float,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(self, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ()), **kwargs)
+
+    def _construct(self, cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float,
                  **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"cx": cx, "cy": cy, "turns": turns, "start_radius": start_radius,
                          "end_radius": end_radius})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
 class Wave(_Parametric, Path, smart="wave"):
@@ -366,6 +475,33 @@ class Cross(_Parametric, Polygon, smart="cross"):
     size = _parameter("size", "Width and height.")
     thickness = _parameter("thickness", "Width of the bars, or None for a third of the size.")
 
-    def __init__(self, cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> None:
+    @overload
+    def __init__(
+        self,
+        cx: float,
+        cy: float,
+        size: float,
+        *,
+        thickness: float | None = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        center: PointLike,
+        size: float,
+        /,
+        *,
+        thickness: float | None = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(self, size: float, /, *, thickness: float | None = ..., **kwargs: Any) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("size",)), **kwargs)
+
+    def _construct(self, cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"cx": cx, "cy": cy, "size": size, "thickness": thickness})
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]

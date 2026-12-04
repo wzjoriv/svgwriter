@@ -20,7 +20,7 @@ from ._constants import (
 from ._rounded import rounded_outline
 
 if TYPE_CHECKING:
-    from ...types import NumbersLike
+    from ...types import NumbersLike, PointLike
 
 __all__ = ["callout", "cross", "heart"]
 
@@ -28,15 +28,21 @@ __all__ = ["callout", "cross", "heart"]
 @overload
 def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path: ...
 @overload
+def heart(center: PointLike, size: float, **kwargs: Any) -> Path: ...
+@overload
+def heart(size: float, **kwargs: Any) -> Path: ...
+@overload
 def heart(cx: NumbersLike, cy: NumbersLike, size: NumbersLike, **kwargs: Any) -> Path: ...
-@shape
+@overload
+def heart(size: NumbersLike, **kwargs: Any) -> Path: ...
+@shape(centered=("size",))
 def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     """Build a heart made of cubic curves, point down.
 
     Parameters
     ----------
-    cx, cy : float
-        Center of the bounding box.
+    cx, cy : float or point, optional
+        Center of the bounding box; leave it out for the origin.
     size : float
         Width of the heart; its height is 95% of that.
     **kwargs
@@ -53,6 +59,10 @@ def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
 
     Notes
     -----
+    The number of positional numbers decides their meaning.
+    ``heart(size)`` leaves the center out: the heart sits at the origin.
+    A point may replace ``cx, cy`` (``heart((5, 5), 10)``), and a keyword size keeps the positionals as ``cx, cy``.
+
     Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
     :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.heart([0, 40], 0, 30)``.
 
@@ -62,6 +72,8 @@ def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     >>> box = heart(50, 50, 40).bbox
     >>> round(box.width, 1), round(box.height, 1)
     (40.0, 38.0)
+    >>> heart(10).bbox.center.x == 0
+    True
     """
 
     def place(point: tuple[float, float], side: int) -> tuple[float, float]:
@@ -174,6 +186,10 @@ def callout(
 @overload
 def cross(cx: float, cy: float, size: float, *, thickness: float | None = ..., **kwargs: Any) -> Polygon: ...
 @overload
+def cross(center: PointLike, size: float, *, thickness: float | None = ..., **kwargs: Any) -> Polygon: ...
+@overload
+def cross(size: float, *, thickness: float | None = ..., **kwargs: Any) -> Polygon: ...
+@overload
 def cross(
     cx: NumbersLike,
     cy: NumbersLike,
@@ -182,14 +198,16 @@ def cross(
     thickness: NumbersLike | None = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape
+@overload
+def cross(size: NumbersLike, *, thickness: NumbersLike | None = ..., **kwargs: Any) -> Path: ...
+@shape(centered=("size",))
 def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> Polygon:
     """Build a plus sign.
 
     Parameters
     ----------
-    cx, cy : float
-        Center.
+    cx, cy : float or point, optional
+        Center; leave it out for the origin.
     size : float
         Full width and height of the sign.
     thickness : float, optional
@@ -213,6 +231,10 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
 
     Notes
     -----
+    The number of positional numbers decides their meaning.
+    ``cross(size)`` leaves the center out: the sign sits at the origin.
+    A point may replace ``cx, cy`` (``cross((5, 5), 10)``), and a keyword size keeps the positionals as ``cx, cy``.
+
     Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
     :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.cross([0, 20], 0, 10)``.
 
@@ -222,6 +244,8 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
     >>> len(cross(0, 0, 30).points)
     12
     >>> cross(0, 0, 30, thickness=6).bbox.width
+    30.0
+    >>> cross(30).bbox.width
     30.0
     """
     thickness = size * CROSS_THICKNESS_RATIO if thickness is None else thickness

@@ -7,12 +7,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._broadcast import broadcast_shape
+from ..._internal._points import centered
 from ..._internal._roles import with_role
 from ...model.elements.shapes import Circle, Line, Path, Rect
 from ._constants import DASH_PATTERN, DOT_RADIUS, FALLBACK_INK
 
 if TYPE_CHECKING:
-    from ...types import NumbersLike
+    from ...types import NumbersLike, PointLike
 
 __all__ = ["dashed_line", "dot", "outline"]
 
@@ -106,15 +107,22 @@ def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Li
 @overload
 def dot(cx: float, cy: float, r: float = ..., **kwargs: Any) -> Circle: ...
 @overload
+def dot(center: PointLike, r: float = ..., **kwargs: Any) -> Circle: ...
+@overload
+def dot(r: float = ..., **kwargs: Any) -> Circle: ...
+@overload
 def dot(cx: NumbersLike, cy: NumbersLike, r: NumbersLike = ..., **kwargs: Any) -> Path: ...
+@overload
+def dot(r: NumbersLike = ..., **kwargs: Any) -> Path: ...
+@centered(())
 @broadcast_shape
 def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     """A small filled circle with the theme role ``"dot"``.
 
     Parameters
     ----------
-    cx, cy : float
-        Center.
+    cx, cy : float or point, optional
+        Center; leave it out for the origin.
     r : float, optional
         Radius. Defaults to 2.
     **kwargs
@@ -127,6 +135,10 @@ def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
 
     Notes
     -----
+    The number of positional numbers decides their meaning.
+    ``dot()`` and ``dot(r)`` sit at the origin.
+    A point may replace ``cx, cy`` (``dot((5, 5))``), and a keyword size keeps the positionals as ``cx, cy``.
+
     Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
     :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dot([0, 10, 20], 0)``.
 
@@ -137,5 +149,7 @@ def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     >>> doc += svg.paths.dot(5, 5)
     >>> ".role-dot { fill:#b45309" in doc.to_string()
     True
+    >>> svg.paths.dot(r=3).get("r")
+    3
     """
     return with_role(Circle(cx, cy, r, **kwargs), "dot", kwargs)
