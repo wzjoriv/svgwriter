@@ -118,7 +118,14 @@ class TestAnyElement:
         tall = svg.text("Wide words here", x=0, y=40, font_size=32)
         area = svg.effects.fire(tall).get("filter").element
         box = tall.local_visible_bbox
-        assert area.get("height") == pytest.approx(round(box.height * 2.8, 3), abs=0.01)
+        assert area.get("filterUnits") is None   # relative to the text's own box: follows any font
+        assert area.get("height") == pytest.approx(2.8 * box.height / tall.local_bbox.height, abs=0.01)
+
+    def test_text_region_is_relative_to_the_text(self) -> None:
+        line = svg.text("Star Drift", x=0, y=40, font_size=32)
+        area = svg.effects.fire(line[5:10]).get("filter").element
+        assert area.get("filterUnits") is None
+        assert 0.3 < area.get("x") < 0.6 and area.get("width") < 0.9
 
     def test_not_an_element(self) -> None:
         with pytest.raises(TypeError, match="effects apply to an element or a range of a text"):
