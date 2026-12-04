@@ -37,6 +37,7 @@ from ..._internal._constants import (
 )
 from ..._internal._errors import SmartObjectWarning
 from ..._internal._generation import generation, set_generation
+from ..._internal._ink import INK_ROLE
 from ..._internal._smart import CALL, CHILD_STATES, SMART, smart_class
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import Color
@@ -126,6 +127,10 @@ def _split(name: str) -> tuple[str | None, str]:
     return None, name
 
 
+_INK_CLASS: Final = f"role-{INK_ROLE}"
+"""The class writing gives strokeless lines; it is a write-time default, not an edit."""
+
+
 def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
     out.append("<" + _split(node.tag)[1])
     attributes = []
@@ -133,6 +138,10 @@ def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
         namespace, local = _split(key)
         if namespace not in (None, SVG_NS) or local in _SKIPPED or (root and local in _FREE):
             continue
+        if local == "class":
+            value = " ".join(name for name in value.split() if name != _INK_CLASS)
+            if not value:
+                continue
         attributes.append(f"{local}={_value(local, value)}")
     out.extend(sorted(attributes))
     if _text(node.text):
