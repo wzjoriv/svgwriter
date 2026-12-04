@@ -32,7 +32,7 @@ app.add_typer(snippets, name="snippets")
 def gallery() -> None:
     """Render the README gallery: each example's picture and each demo's tile as a PNG (animations as GIF).
 
-    Example pictures go to docs/_static/examples, demo tiles to docs/_static/demos.
+    Example pictures go to docs/_static/tutorial, demo tiles to docs/_static/demos.
     """
     from ._gallery import build_demos, build_gallery
 

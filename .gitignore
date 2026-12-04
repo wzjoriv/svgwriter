@@ -12,7 +12,7 @@ PROMPT.md
 *.prof
 *.mp4
 *.gif
-!docs/_static/examples/*.gif
+!docs/_static/tutorial/*.gif
 !docs/_static/demos/*.gif
 
 # ---- Byte-compiled / optimized / DLL files ----
@@ -54,18 +54,18 @@ env/
 # ---- Generated stubs (stubpy; built by release.yml before packaging) ----
 *.pyi
 
-# ---- Files the examples write when run from examples/ ----
-examples/*.svg
-examples/*.png
-examples/*.gif
-examples/*.pdf
-examples/*.eps
-examples/*.tex
-examples/*.tikz
-examples/*.pptx
-examples/*.dxf
-examples/*.ico
-examples/*.icns
-examples/*.mmd
-examples/*/[0-9][0-9]_*
-examples/11_formats/formats/
+# ---- Files the tutorial scripts write when run from tutorial/ ----
+tutorial/*.svg
+tutorial/*.png
+tutorial/*.gif
+tutorial/*.pdf
+tutorial/*.eps
+tutorial/*.tex
+tutorial/*.tikz
+tutorial/*.pptx
+tutorial/*.dxf
+tutorial/*.ico
+tutorial/*.icns
+tutorial/*.mmd
+tutorial/*/[0-9][0-9]_*
+tutorial/11_formats/formats/

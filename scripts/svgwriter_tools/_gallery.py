@@ -18,7 +18,7 @@ __all__ = ["DEMO_DIR", "DEMO_GALLERY", "GALLERY", "GALLERY_DIR", "DemoPicture", 
            "build_gallery", "build_site"]
 
 ROOT = Path(__file__).resolve().parents[2]
-GALLERY_DIR = ROOT / "docs" / "_static" / "examples"
+GALLERY_DIR = ROOT / "docs" / "_static" / "tutorial"
 DEMO_DIR = ROOT / "docs" / "_static" / "demos"
 DEMOS = ROOT / "demos"
 SCALE = 2.0
@@ -195,8 +195,8 @@ def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 2
 
 
 def example_script(name: str) -> Path:
-    """The script of example *name* (``NN_topic``): ``examples/NN_topic/topic.py``."""
-    return ROOT / "examples" / name / f"{name.split('_', 1)[1]}.py"
+    """The script of example *name* (``NN_topic``): ``tutorial/NN_topic/topic.py``."""
+    return ROOT / "tutorial" / name / f"{name.split('_', 1)[1]}.py"
 
 
 def _run_example(picture: Picture, folder: Path, env: dict[str, str]) -> bool:
@@ -218,7 +218,7 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
     Parameters
     ----------
     out : Path, optional
-        Destination folder. Defaults to ``docs/_static/examples``.
+        Destination folder. Defaults to ``docs/_static/tutorial``.
     scale : float, optional
         Raster scale of the PNGs. Defaults to 2.
 

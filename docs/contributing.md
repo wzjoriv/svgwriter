@@ -17,7 +17,7 @@ $ python scripts/dev.py svgwriter conformance    # W3C SVG 1.1 suite (after: svg
 $ python scripts/dev.py svgwriter bench          # timing of the hot paths
 $ python scripts/dev.py svgwriter formats        # every export and round trip side by side, scored (build/formats)
 $ python scripts/dev.py svgwriter signatures write  # regenerate the element constructors (CI runs: signatures check)
-$ python scripts/dev.py notebooks build          # example notebooks from their cell scripts
+$ python scripts/dev.py notebooks build          # tutorial notebooks from their cell scripts
 ```
 
 ## Conventions
