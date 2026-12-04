@@ -165,7 +165,7 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
         super().__init__(*args, **kwargs)
     # endregion
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box around the group's children.
 
         Returns
@@ -176,7 +176,7 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Group(svg.rect(0, 0, 5, 5), svg.rect(10, 10, 5, 5)).local_bbox()
+        >>> svg.Group(svg.rect(0, 0, 5, 5), svg.rect(10, 10, 5, 5)).local_bbox
         BBox(x=0.0, y=0.0, width=15.0, height=15.0)
         """
         return children_bbox(self)

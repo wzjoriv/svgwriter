@@ -10,9 +10,11 @@ the cascade and layouts read (class rules, document themes, layout options, regi
 from __future__ import annotations
 
 from collections.abc import Iterable
+from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["Attributes", "Children", "bump", "generation", "set_generation", "tracked_attributes", "tracked_children"]
+__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "set_generation", "tracked_attributes",
+           "tracked_children"]
 
 T = TypeVar("T")
 
@@ -21,6 +23,9 @@ _CURRENT: list[object | None] = [None]
 
 A write is a single store, and two reads with no change between them get the same object.
 """
+
+LAYOUT_PASS: ContextVar[Any] = ContextVar("svgwriter_layout_pass", default=None)
+"""The open layout pass (set by the layout package), during which arranging changes the tree as it measures."""
 
 
 def bump() -> None:

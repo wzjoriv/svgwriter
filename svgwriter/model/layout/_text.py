@@ -98,6 +98,8 @@ class TextBlock(Frame, smart="text_block"):
     """Layouts may narrow a text block to fit; it wraps its lines."""
     _drawn: tuple[object, ...] | None = None
     _line_boxes: ClassVar[bool] = True
+    _line_width = staticmethod(_width)
+    """Advance width of a line in a style key (shared with exporters laying out text the same way)."""
 
     def __init__(
         self,
@@ -231,7 +233,7 @@ class TextBlock(Frame, smart="text_block"):
     def _narrowest(self, axis: int) -> float:
         """The least outer size along *axis* the block can wrap to (its longest word across, its height down)."""
         if axis == 1:
-            return self.local_bbox().height
+            return self._local_bbox().height
         text = self._text()
         if text is None:
             return 0.0

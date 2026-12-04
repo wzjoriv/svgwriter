@@ -29,10 +29,10 @@ class TestOpenPaths:
         with warnings.catch_warnings():
             warnings.simplefilter("error")
             assert len((a - a).d) == 0
-            assert (svg.polyline([(0, 0), (10, 0), (10, 10)]) | b).bbox_exact().width == 15
+            assert (svg.polyline([(0, 0), (10, 0), (10, 10)]) | b).exact_bbox.width == 15
         with pytest.warns(UserWarning, match="stroked"):
             svg.line(0, 0, 10, 0) | svg.line(0, 1, 10, 1)
-        assert (svg.line(0, 0, 10, 0, stroke_width=2).stroked() | b).bbox_exact().width == 15
+        assert (svg.line(0, 0, 10, 0, stroke_width=2).stroked() | b).exact_bbox.width == 15
 
 
 class TestJoinVersusUnion:

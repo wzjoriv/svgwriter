@@ -24,15 +24,14 @@ from ._constants import (
     START,
     STRETCH,
     TOLERANCE,
-    VISUAL,
 )
 from ._frame import Frame
 from ._items import clamp, constrain, limits, options, prepare, wraps
 from ._lengths import Edges, resolve
-from ._measure import extent, move, resizable, resize
+from ._measure import _child_bbox, move, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength
+    from ...types import Child, LayoutLength, LayoutMeasure
 
 __all__ = ["HStack", "Spacer", "Stack", "VStack", "check_choice"]
 
@@ -262,7 +261,7 @@ class Stack(Frame):
         main, cross = self.axis, 1 - self.axis
         gap = resolve(self._gap, scale)
         given = (width, height)
-        visual = self.measure == VISUAL
+        measure = self.measure
         fit: list[float | None] = [None, None]
         fit[cross] = given[cross]
         entries: list[list[Any]] = []
@@ -272,15 +271,15 @@ class Stack(Frame):
                 entries.append([child, None, child.grow])
                 continue
             prepare(child, given)
-            box = extent(child, visual)
+            box = _child_bbox(child, measure)
             if box is not None:
-                box = constrain(child, box, given, scale, visual, (fit[0], fit[1]))
+                box = constrain(child, box, given, scale, measure, (fit[0], fit[1]))
                 entries.append([child, box, options(child).grow])
         given_along, given_across = given[main], given[cross]
         if main == 1 and given_across is None:
-            self._wrap_to_siblings(entries, given, scale, visual)
+            self._wrap_to_siblings(entries, given, scale, measure)
         if given_along is not None:
-            self._flex(entries, given_along - self._content(entries, gap), given, scale, visual)
+            self._flex(entries, given_along - self._content(entries, gap), given, scale, measure)
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]
         across = given_across if given_across is not None else max((size[cross] for size in sizes), default=0.0)
         for entry in entries:
@@ -291,7 +290,7 @@ class Stack(Frame):
             sides: list[float | None] = [None, None]
             sides[cross] = target
             resize(child, box, sides[0], sides[1])
-            stretched = extent(child, visual) if wraps(child) else None
+            stretched = _child_bbox(child, measure) if wraps(child) else None
             entry[1] = stretched if stretched is not None else BBox(
                 box.x, box.y, *((box.width, target) if main == 0 else (target, box.height)))
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]
@@ -314,7 +313,7 @@ class Stack(Frame):
         return (along, across) if main == 0 else (across, along)
 
     def _wrap_to_siblings(self, entries: list[list[Any]], given: tuple[float | None, float | None], scale: float,
-                          visual: bool) -> None:
+                          measure: LayoutMeasure) -> None:
         """In a column sized by its content, wrap text blocks to the widest other child instead of widening it."""
         wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])
                     and options(entry[0]).width is None]
@@ -325,7 +324,7 @@ class Stack(Frame):
         for entry in wrapping:
             if entry[1].width > room + TOLERANCE:
                 floor = entry[0]._narrowest(0)
-                entry[1] = constrain(entry[0], entry[1], given, scale, visual, (max(room, floor), None))
+                entry[1] = constrain(entry[0], entry[1], given, scale, measure, (max(room, floor), None))
 
     def _alignment(self, child: Element) -> str:
         own = options(child).align
@@ -339,7 +338,7 @@ class Stack(Frame):
         return sum(lengths) + gap * max(len(entries) - 1, 0)
 
     def _flex(self, entries: list[list[Any]], free: float, given: tuple[float | None, float | None], scale: float,
-              visual: bool) -> None:
+              measure: LayoutMeasure) -> None:
         """Grow children with a ``grow`` share into *free* space, or narrow text blocks when it is negative."""
         main = self.axis
         for child, _, _ in entries:
@@ -366,7 +365,7 @@ class Stack(Frame):
                     added[id(entry[0])] = caps[id(entry[0])]
                     active.remove(entry)
             for entry in growing:
-                self._lengthen(entry, added[id(entry[0])], given, visual)
+                self._lengthen(entry, added[id(entry[0])], given, measure)
         elif free < -TOLERANCE:
             narrowing = [entry for entry in entries if entry[1] is not None and wraps(entry[0])
                          and options(entry[0]).width is None]
@@ -380,10 +379,10 @@ class Stack(Frame):
                 return
             take = min(-free, total)
             for entry in narrowing:
-                self._lengthen(entry, -take * room[id(entry[0])] / total, given, visual)
+                self._lengthen(entry, -take * room[id(entry[0])] / total, given, measure)
 
     def _lengthen(self, entry: list[Any], amount: float, given: tuple[float | None, float | None],
-                  visual: bool) -> None:
+                  measure: LayoutMeasure) -> None:
         if abs(amount) <= TOLERANCE:
             return
         main = self.axis
@@ -395,7 +394,7 @@ class Stack(Frame):
         sides: list[float | None] = [None, None]
         sides[main] = length
         resize(child, box, sides[0], sides[1])
-        measured = extent(child, visual) if wraps(child) else None
+        measured = _child_bbox(child, measure) if wraps(child) else None
         entry[1] = measured if measured is not None else BBox(
             box.x, box.y, *((length, box.height) if main == 0 else (box.width, length)))
 

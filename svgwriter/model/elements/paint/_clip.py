@@ -185,7 +185,7 @@ class ClipPath(
         super().__init__(*children, **kwargs)
         self._assign(clip_path_units=clip_path_units)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box around the clipping shapes.
 
         Returns
@@ -196,7 +196,7 @@ class ClipPath(
         Examples
         --------
         >>> import svgwriter as svg
-        >>> ClipPath(svg.Rect(0, 0, 10, 20)).local_bbox().height
+        >>> ClipPath(svg.Rect(0, 0, 10, 20)).local_bbox.height
         20.0
         """
         return children_bbox(self)

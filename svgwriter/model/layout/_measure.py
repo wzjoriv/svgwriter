@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
@@ -16,9 +16,12 @@ from ..elements import Transformable
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ..transform.matrix import Matrix
-from ._constants import RESIZABLE_TAGS, TOLERANCE
+from ._constants import RESIZABLE_TAGS, TOLERANCE, VISUAL
 
-__all__ = ["extent", "measuring", "move", "release", "resizable", "resize", "text_box"]
+if TYPE_CHECKING:
+    from ...types import LayoutMeasure
+
+__all__ = ["measuring", "move", "release", "resizable", "resize", "text_box"]
 
 ASSIGNED = "_layout_assigned"
 SIDES = ("width", "height")
@@ -117,11 +120,11 @@ def _text_box(text: Element) -> BBox | None:
     return BBox(left, top, right - left, bottom - top)
 
 
-def extent(child: Element, visual: bool = True) -> BBox | None:
+def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
     """The box a layout gives *child*, in the group's coordinates.
 
     Text counts by its line box (:func:`text_box`), everything else by its
-    :attr:`~svgwriter.model.elements.Transformable.bbox`. With *visual* the box also takes in
+    :attr:`~svgwriter.model.elements.Transformable.bbox`. With *measure* ``"visual"`` the box also takes in
     what paints outside the geometry (stroke, markers, filter effects such as shadows and glows),
     like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`. A layout group with a background
     or a fixed width or height counts by its own box on those axes, so its children's effects paint
@@ -131,8 +134,9 @@ def extent(child: Element, visual: bool = True) -> BBox | None:
     ----------
     child : Element
         A child of a layout group.
-    visual : bool, optional
-        Count the stroke, markers and filter effects. Defaults to True.
+    measure : {"visual", "geometry"}, optional
+        ``"visual"`` counts the stroke, markers and filter effects; ``"geometry"`` counts the
+        geometry alone. Defaults to ``"visual"``.
 
     Returns
     -------
@@ -142,21 +146,21 @@ def extent(child: Element, visual: bool = True) -> BBox | None:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.model.layout._measure import extent
-    >>> extent(svg.rect(0, 0, 4, 2).translate(1, 1)), extent(svg.Title("x"))
+    >>> from svgwriter.model.layout._measure import _child_bbox
+    >>> _child_bbox(svg.rect(0, 0, 4, 2).translate(1, 1)), _child_bbox(svg.Title("x"))
     (BBox(x=1.0, y=1.0, width=4.0, height=2.0), None)
     >>> ringed = svg.rect(0, 0, 4, 2, stroke="black", stroke_width=2)
-    >>> extent(ringed), extent(ringed, visual=False)
+    >>> _child_bbox(ringed), _child_bbox(ringed, "geometry")
     (BBox(x=-1.0, y=-1.0, width=6.0, height=4.0), BBox(x=0.0, y=0.0, width=4.0, height=2.0))
     """
     if not isinstance(child, Transformable):
         return None
     if child.tag == "text":
         box = text_box(child)
-        if box is not None and visual:
+        if box is not None and measure == VISUAL:
             box = filter_box(child, box, painted_box(child, box))
         return None if box is None else _transformed(box, child.matrix)
-    if not visual:
+    if measure != VISUAL:
         return child.bbox  # type: ignore[attr-defined]
     held = getattr(child, "_layout_box", None)
     return held() if held is not None else child.visual_bbox  # type: ignore[attr-defined]
@@ -170,7 +174,7 @@ def move(child: Element, box: BBox, x: float, y: float) -> None:
     child : Element
         A transformable child.
     box : BBox
-        Its current :func:`extent`.
+        Its current :func:`_child_bbox`.
     x, y : float
         The target corner in the group's coordinates.
 
@@ -251,7 +255,7 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
     child : Element
         A resizable child.
     box : BBox
-        Its current :func:`extent`.
+        Its current :func:`_child_bbox`.
     width, height : float or None
         The new size along each axis; None leaves that axis alone.
 
@@ -271,7 +275,7 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
     if hasattr(child, "_stretch"):
         child._stretch = (width, height)
         return
-    local = child.local_bbox()  # type: ignore[attr-defined]
+    local = child.local_bbox  # type: ignore[attr-defined]
     if local is None:
         return
     assigned = dict(child.__dict__.get(ASSIGNED, {}))

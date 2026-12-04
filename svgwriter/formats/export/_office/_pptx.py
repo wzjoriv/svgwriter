@@ -38,7 +38,8 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....model.color.color import Color
     from ....model.pathdata.data import PathData
-    from ._layout import Equation
+    from ._layout import Equation, TextBox
+    from ._pptx_text import TextParagraph, TextRun
 
 
 def _a(tag: str) -> str:
@@ -81,12 +82,13 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     presentation_module = require("pptx")
     from ...._internal._flat._flatten import flatten
     from ...._internal._render._layers import pixel_box
-    from ._layout import split_equations
+    from ._layout import split_equations, take_text_blocks
     from ._pptx_anim import slide_animations
 
     animations = [slide_animations(document) for document in documents]
     parts = [split_equations(animated.document) for animated in animations]
     documents = [rest for rest, _ in parts]
+    blocks = [take_text_blocks(document) for document in documents]
     scenes = [flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale) for document in documents]
     width, height = max(scene.width for scene in scenes), max(scene.height for scene in scenes)
     scale = _emu_scale(width, height)
@@ -95,7 +97,7 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     pad_x, pad_y = (deck.slide_width / scale - width) / 2, (deck.slide_height / scale - height) / 2
     _record_page_size(deck, width, height, (pad_x * scale / EMU_PER_UNIT, pad_y * scale / EMU_PER_UNIT))
     dropped: list[str] = []
-    for scene, (_, equations), animated in zip(scenes, parts, animations, strict=True):
+    for scene, (_, equations), animated, boxes in zip(scenes, parts, animations, blocks, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
         place = _Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
         for item in scene.painted():
@@ -108,6 +110,8 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
                 animated.attach(_freeform(slide, item, place), item.source)
         for run in scene.texts:
             animated.attach(_textbox(slide, run, place), run.source)
+        for box in boxes:
+            animated.attach(_text_frame(slide, box, place), box.source)
         for equation in equations:
             _equation(slide, equation, place)
         dropped += animated.write(slide, (width, height))
@@ -158,6 +162,80 @@ def _textbox(slide: Any, run: Any, place: _Place) -> Any:
             alpha = fill.makeelement(_a("alpha"), {"val": str(round(run.opacity * ALPHA_SCALE))})
             fill.append(alpha)
     return box
+
+
+def _text_frame(slide: Any, box: TextBox, place: _Place) -> Any:
+    """A text block as one editable PowerPoint text box with its wrap, insets, anchor, autofit and paragraphs."""
+    from pptx.oxml import parse_xml
+
+    shape = slide.shapes.add_textbox(*place.emu(box.x, box.y, box.width, box.height))
+    shape.rotation = box.angle
+    settings = box.settings
+    body = shape.text_frame._txBody  # noqa: SLF001 - the body properties are written whole
+    left, top, right, bottom = (round(side * place.scale) for side in settings.insets)
+    fit = "<a:noAutofit/>"
+    if settings.autofit == "shape":
+        fit = "<a:spAutoFit/>"
+    elif settings.autofit == "normal":
+        font_scale, reduction = box.fitted
+        fit = "<a:normAutofit" + (f' fontScale="{round(font_scale * ALPHA_SCALE)}"' if font_scale < 1 else "") + (
+            f' lnSpcReduction="{round(reduction * ALPHA_SCALE)}"' if reduction > 0 else "") + "/>"
+    properties = parse_xml(
+        f'<a:bodyPr xmlns:a="{A_NS}" wrap="{"square" if settings.wrap else "none"}" lIns="{left}" tIns="{top}" '
+        f'rIns="{right}" bIns="{bottom}" rtlCol="0" anchor="{settings.anchor}">{fit}</a:bodyPr>')
+    body.replace(body.find(_a("bodyPr")), properties)
+    for paragraph in body.findall(_a("p")):
+        body.remove(paragraph)
+    for paragraph in box.paragraphs:
+        body.append(parse_xml(_paragraph_xml(paragraph, place.scale)))
+    return shape
+
+
+def _paragraph_xml(paragraph: TextParagraph, scale: float) -> str:
+    """One ``<a:p>`` with its alignment, indent, spacing, bullet and runs (lengths in page units at *scale* EMU each)."""
+    def points(length: float) -> int:
+        return round(length * scale / EMU_PER_POINT * 100)
+
+    attributes = f' marL="{round(paragraph.margin * scale)}" indent="{round(paragraph.indent * scale)}"'
+    if paragraph.level:
+        attributes += f' lvl="{paragraph.level}"'
+    attributes += f' algn="{paragraph.align}"'
+    inner = ""
+    if paragraph.line_points is not None:
+        inner += f'<a:lnSpc><a:spcPts val="{points(paragraph.line_points)}"/></a:lnSpc>'
+    elif paragraph.line_spacing != 1.0:
+        inner += f'<a:lnSpc><a:spcPct val="{round(paragraph.line_spacing * ALPHA_SCALE)}"/></a:lnSpc>'
+    if paragraph.space_before:
+        inner += f'<a:spcBef><a:spcPts val="{points(paragraph.space_before)}"/></a:spcBef>'
+    if paragraph.space_after:
+        inner += f'<a:spcAft><a:spcPts val="{points(paragraph.space_after)}"/></a:spcAft>'
+    if paragraph.bullet is not None:
+        inner += f'<a:buChar char="{escape(paragraph.bullet, {chr(34): "&quot;"})}"/>'
+    elif paragraph.numbering is not None:
+        start = f' startAt="{paragraph.start_at}"' if paragraph.start_at != 1 else ""
+        inner += f'<a:buAutoNum type="{paragraph.numbering}"{start}/>'
+    else:
+        inner += "<a:buNone/>"
+    runs = "".join(_run_xml(run, points) for run in paragraph.runs)
+    end = f'<a:endParaRPr lang="en-US" sz="{points(paragraph.size)}" dirty="0"/>'
+    return f'<a:p xmlns:a="{A_NS}"><a:pPr{attributes}>{inner}</a:pPr>{runs}{end}</a:p>'
+
+
+def _run_xml(run: TextRun, points: Any) -> str:
+    """One ``<a:r>`` (or ``<a:br>`` for a line break) with its font."""
+    tag = "br" if run.text == "\n" else "r"
+    flags = (' b="1"' if run.bold else "") + (' i="1"' if run.italic else "")
+    inner = ""
+    if run.fill is not None:
+        red, green, blue, _ = run.fill.uint8
+        alpha = f'<a:alpha val="{round(run.fill.a * ALPHA_SCALE)}"/>' if run.fill.a < 1 else ""
+        inner += f'<a:solidFill><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}</a:srgbClr></a:solidFill>'
+    if run.family:
+        inner += f'<a:latin typeface="{escape(_office_family(run.family), {chr(34): "&quot;"})}"/>'
+    properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} dirty="0">{inner}</a:rPr>'
+    if tag == "br":
+        return f"<a:br>{properties}</a:br>"
+    return f"<a:r>{properties}<a:t>{escape(run.text)}</a:t></a:r>"
 
 
 def text_box(run: Any) -> tuple[float, float, float, float, float, float]:

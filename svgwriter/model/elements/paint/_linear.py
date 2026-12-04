@@ -183,7 +183,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         super().__init__(*stops, **kwargs)
         self._assign(x1=x1, y1=y1, x2=x2, y2=y2)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box spanned by the gradient vector.
 
         Returns
@@ -194,7 +194,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
 
         Examples
         --------
-        >>> LinearGradient(x1=0, y1=0, x2=10, y2=5, gradient_units="userSpaceOnUse").local_bbox().width
+        >>> LinearGradient(x1=0, y1=0, x2=10, y2=5, gradient_units="userSpaceOnUse").local_bbox.width
         10.0
         """
         box = self._units_bbox("gradientUnits")

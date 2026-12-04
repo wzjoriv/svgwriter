@@ -103,7 +103,7 @@ class UseGeometry(_Host):
             return target
         return self.root.get_element_by_id(self.target) if self.target else None
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box of the referenced element, moved by ``x``/``y``.
 
         Returns
@@ -115,7 +115,7 @@ class UseGeometry(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Use(svg.circle(0, 0, 2), x=10, y=20).local_bbox()
+        >>> svg.Use(svg.circle(0, 0, 2), x=10, y=20).local_bbox
         BBox(x=8.0, y=18.0, width=4.0, height=4.0)
         """
         box = positioned_bbox(self)

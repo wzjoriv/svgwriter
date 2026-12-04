@@ -110,7 +110,7 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
         return joined
 
     @abstractmethod
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Geometric bounding box in user units, ignoring stroke and transform.
 
         Returns
@@ -122,6 +122,6 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Circle(5, 5, 3).local_bbox()
+        >>> svg.Circle(5, 5, 3).local_bbox
         BBox(x=2.0, y=2.0, width=6.0, height=6.0)
         """

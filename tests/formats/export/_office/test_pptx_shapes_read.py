@@ -45,10 +45,11 @@ def test_shape_text_follows_its_alignment_and_anchor(tmp_path):
         box.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     doc = svg.Document.open(_deck(tmp_path, build))
-    text = next(e for e in doc.root.iter() if e.tag == "text")
-    assert text.get("text-anchor") == "middle"
+    block = next(e for e in doc.root.iter() if isinstance(e, svg.TextBlock))
+    box = next(e for e in block.iter() if e.tag == "text").bbox
     centre_x, centre_y = (1 + 2) * 96, (1 + 1) * 96
-    assert abs(float(text.get("x")) - centre_x) < 2 and abs(float(text.get("y")) - centre_y) < 20
+    middle = block.matrix.map(box.x + box.width / 2, box.y + box.height / 2)
+    assert abs(middle.x - centre_x) < 2 and abs(middle.y - centre_y) < 6
 
 
 def test_theme_colours_follow_their_brightness(tmp_path):
@@ -135,13 +136,14 @@ def _paths(tmp_path, shapes):
 @pytest.mark.parametrize("name", sorted(_POINT_PRESETS))
 def test_curved_and_flowchart_presets_read_as_paths(tmp_path, name):
     kind, (left, top, right, bottom), vertex = _POINT_PRESETS[name]
-    path, = _paths(tmp_path, [kind])
-    box = path.bbox
+    pages = _paths(tmp_path, [kind])
+    boxes = [page.bbox for page in pages]
+    box = (min(b.left for b in boxes), min(b.top for b in boxes), max(b.right for b in boxes), max(b.bottom for b in boxes))
     expected = (*_at(left, top), *_at(right, bottom))
-    assert (box.left, box.top, box.right, box.bottom) == pytest.approx(expected, abs=2.5 if name == "CLOUD" else 0.5)
+    assert box == pytest.approx(expected, abs=2.5 if name == "CLOUD" else 0.5)
     if vertex is not None:
         assert any(abs(x - vertex[0]) < 0.5 and abs(y - vertex[1]) < 0.5
-                   for x, y in _vertices(path)), f"{vertex} is not on the outline"
+                   for page in pages for x, y in _vertices(page)), f"{vertex} is not on the outline"
 
 
 def _vertices(path):
@@ -193,7 +195,14 @@ def test_all_new_presets_in_one_deck_round_trip(tmp_path):
         MSO_SHAPE.RECTANGULAR_CALLOUT, MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, MSO_SHAPE.OVAL_CALLOUT,
         MSO_SHAPE.CLOUD_CALLOUT]
     paths = _paths(tmp_path, kinds)
-    assert len(paths) == len(kinds)
+    assert len(paths) == len(kinds) + 2  # the multiple documents are three pages
     assert all(len(path.d) > 3 for path in paths)
     assert svg.Document.open(_deck(tmp_path, lambda slide: [
         slide.shapes.add_shape(kind, Inches(1), Inches(1), Inches(2), Inches(1)) for kind in kinds])).export("svg")
+
+
+def test_multiple_documents_are_pages_drawn_back_to_front(tmp_path):
+    back, middle, front = _paths(tmp_path, [MSO_SHAPE.FLOWCHART_MULTIDOCUMENT])
+    assert back.bbox.top < middle.bbox.top < front.bbox.top
+    assert back.bbox.right > middle.bbox.right > front.bbox.right
+    assert front.get("fill") == back.get("fill") and front.get("stroke") == back.get("stroke")

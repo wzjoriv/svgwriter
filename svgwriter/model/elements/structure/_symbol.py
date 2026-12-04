@@ -307,7 +307,7 @@ class Switch(PathOperand, GraphicsElement, GraphicsContainer, tag="switch", cate
         super().__init__(*args, **kwargs)
     # endregion
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box around the switch's children.
 
         Returns
@@ -318,7 +318,7 @@ class Switch(PathOperand, GraphicsElement, GraphicsContainer, tag="switch", cate
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Switch(svg.rect(0, 0, 5, 5)).local_bbox()
+        >>> svg.Switch(svg.rect(0, 0, 5, 5)).local_bbox
         BBox(x=0.0, y=0.0, width=5.0, height=5.0)
         """
         return children_bbox(self)

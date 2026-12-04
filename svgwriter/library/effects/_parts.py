@@ -58,7 +58,7 @@ def fit(element: Element) -> Fit:
     A text is sized by the height of its visible glyphs (only the range, on an isolated layer); any other
     element by the shorter side of its bounding box (the longer one for a line), as if it were a glyph that tall.
     """
-    box = element.local_visible_bbox() if isinstance(element, Text) else element.local_bbox()
+    box = element.local_visible_bbox if isinstance(element, Text) else element.local_bbox
     extent = 0.0 if box is None else box.height if isinstance(element, Text) else         min(box.width, box.height) or max(box.width, box.height)
     if box is None or extent <= 0:
         return Fit(1.0, {"x": REGION_MARGIN, "y": REGION_MARGIN, "width": REGION_EXTENT, "height": REGION_EXTENT})

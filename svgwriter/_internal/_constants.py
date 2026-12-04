@@ -171,6 +171,7 @@ __all__ = [
     "FILTER_LIBRARY",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
+    "PRESS_DEPTH",
     "SHAKE_DISTANCE",
     "SHAKE_STEPS",
     "SIDES",
@@ -401,6 +402,7 @@ CREATE_DRAW_SHARE: Final = 0.6
 DEFAULT_DURATION: Final = 1.0
 FOREVER: Final = "indefinite"
 PULSE_SCALE: Final = 1.1
+PRESS_DEPTH: Final = 3.0
 SHAKE_DISTANCE: Final = 4.0
 SHAKE_STEPS: Final = 6
 WRITE_LAG: Final = 0.35

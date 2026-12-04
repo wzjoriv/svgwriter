@@ -18,7 +18,7 @@ from ._constants import (
     ASCENT,
     DEFAULT_TEXT_PT,
     EMU_PER_UNIT,
-    HORIZONTAL_ALIGNS,
+    LEVEL_INDENT,
     LINE_HEIGHT,
     M_NS,
     P_NS,
@@ -30,7 +30,6 @@ from ._constants import (
     SCHEME_ALIASES,
     STYLE_LINE_WIDTH,
     THEME_RELATIONSHIP,
-    VERTICAL_ANCHORS,
 )
 from ._drawingml import read_gradient, read_line_style
 from ._pptx import _a
@@ -212,8 +211,9 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
 
     Returns
     -------
-    Path or None
-        None when the geometry is unknown or nothing is painted.
+    Path, Group or None
+        A group of paths, back to front, for a shape of overlapping pieces (the multiple documents of a
+        flowchart); None when the geometry is unknown or nothing is painted.
 
     Examples
     --------
@@ -235,7 +235,8 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
         return None
     if data is None:
         return None
-    path = Path(data)
+    parts = data if isinstance(data, list) else [data]
+    path = Path(parts[0])
     fill, stroke = _solid(properties.find(_a("solidFill")), scheme), None
     shade = properties.find(_a("gradFill"))
     if fill is None and shade is not None:
@@ -258,7 +259,16 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
     path.set("fill", fill if fill is not None else "none")
     if stroke is not None:
         path.set("stroke", stroke)
-    return path
+    if len(parts) == 1:
+        return path
+    from ....model.elements.structure import Group
+
+    group = Group(path)
+    for part in parts[1:]:
+        piece = path.clone()
+        piece.d = part
+        group.add(piece)
+    return group
 
 
 def _solid(fill: Any, scheme: dict[str, str] | None = None) -> Any:
@@ -371,43 +381,146 @@ def _preset_path(name: str | None, left: float, top: float, width: float, height
 
 
 def _text(shape: Any, left: float, top: float) -> Any:
-    """A text box's paragraphs as one ``<text>`` per line, with font, weight, style and colour, or None."""
+    """A text box as a :class:`PptxText` wrapping its paragraphs inside the box, an equation, or None."""
     from ....model.elements.structure import Group
-    from ....model.elements.text import Text
 
     if not getattr(shape, "has_text_frame", False) or not (
             shape.text_frame.text.strip() or _math_text(shape.text_frame._txBody)):
         return None
     frame = shape.text_frame
-    group = Group()
     if not frame.text.strip():
-        return _equation(shape, left, top, group)
-    inner_left = left + (frame.margin_left or 0) / EMU_PER_UNIT
-    inner_top = top + (frame.margin_top or 0) / EMU_PER_UNIT
-    inner_width = (shape.width or 0) / EMU_PER_UNIT - ((frame.margin_left or 0) + (frame.margin_right or 0)) / EMU_PER_UNIT
-    inner_height = (shape.height or 0) / EMU_PER_UNIT - ((frame.margin_top or 0) + (frame.margin_bottom or 0)) / EMU_PER_UNIT
-    lines = []
-    for paragraph in frame.paragraphs:
-        font = next((run.font for run in paragraph.runs if run.font.size is not None), None)
-        size_units = (font.size.pt if font is not None else DEFAULT_TEXT_PT) / POINTS_PER_UNIT
-        lines.append((paragraph, font, size_units))
-    total = sum(size * LINE_HEIGHT for _, _, size in lines)
-    anchor = frame._txBody.find(_a("bodyPr"))  # noqa: SLF001 - the vertical anchor is not exposed by python-pptx
-    vertical = anchor.get("anchor", "t") if anchor is not None else "t"
-    line_top = inner_top + max(inner_height - total, 0) * VERTICAL_ANCHORS.get(vertical, 0.0)
-    for paragraph, font, size_units in lines:
-        content = paragraph.text
-        if content:
-            properties = paragraph._p.find(_a("pPr"))  # noqa: SLF001 - read the raw alignment code
-            align = properties.get("algn", "l") if properties is not None else "l"
-            share, text_anchor = HORIZONTAL_ALIGNS.get(align, (0.0, None))
-            text = Text(content, x=inner_left + inner_width * share, y=line_top + size_units * ASCENT,
-                        font_size=math.floor(size_units * 100) / 100, text_anchor=text_anchor)
-            if font is not None:
-                _text_style(text, font)
-            group.add(text)
-        line_top += size_units * LINE_HEIGHT
-    return group if len(group) else None
+        return _equation(shape, left, top, Group())
+    return read_text_body(frame._txBody, left, top, (shape.width or 0) / EMU_PER_UNIT,  # noqa: SLF001
+                          (shape.height or 0) / EMU_PER_UNIT, _scheme(shape))
+
+
+def read_text_body(body: Any, left: float, top: float, width: float, height: float,
+                   scheme: dict[str, str] | None = None) -> Any:
+    """A DrawingML ``<p:txBody>`` as a :class:`PptxText` filling the box at *left*, *top*.
+
+    Parameters
+    ----------
+    body : lxml element
+        The ``<p:txBody>``.
+    left, top, width, height : float
+        The shape's box in user units.
+    scheme : dict, optional
+        Theme colours by slot, for ``<a:schemeClr>`` text.
+
+    Returns
+    -------
+    PptxText
+        The text box, its PowerPoint settings on ``settings``.
+
+    Examples
+    --------
+    >>> from lxml import etree
+    >>> from svgwriter.formats.export._office._pptx_read import read_text_body
+    >>> body = etree.fromstring('<p:txBody xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+    ...     'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:bodyPr anchor="ctr"/>'
+    ...     '<a:p><a:r><a:t>Hi</a:t></a:r></a:p></p:txBody>')
+    >>> block = read_text_body(body, 0, 0, 200, 50)
+    >>> block.settings.anchor, block.lines
+    ('ctr', ['Hi'])
+    """
+    from ._pptx_text import DEFAULT_INSETS, BoxSettings, PptxText
+
+    properties = body.find(_a("bodyPr"))
+    attributes = properties.attrib if properties is not None else {}
+
+    def inset(name: str, default: float) -> float:
+        value = attributes.get(name)
+        return default if value is None else int(value) / EMU_PER_UNIT
+
+    autofit, font_scale, reduction = "none", None, None
+    fit = properties.find(_a("normAutofit")) if properties is not None else None
+    if fit is not None:
+        autofit = "normal"
+        if fit.get("fontScale") is not None:
+            font_scale = int(fit.get("fontScale")) / ALPHA_SCALE
+        if fit.get("lnSpcReduction") is not None:
+            reduction = int(fit.get("lnSpcReduction")) / ALPHA_SCALE
+    elif properties is not None and properties.find(_a("spAutoFit")) is not None:
+        autofit = "shape"
+    settings = BoxSettings((inset("lIns", DEFAULT_INSETS[0]), inset("tIns", DEFAULT_INSETS[1]),
+                            inset("rIns", DEFAULT_INSETS[2]), inset("bIns", DEFAULT_INSETS[3])),
+                           wrap=attributes.get("wrap", "square") != "none", anchor=attributes.get("anchor", "t"),
+                           autofit=autofit, font_scale=font_scale, line_reduction=reduction)
+    paragraphs = [_paragraph(node, scheme) for node in body.iter(_a("p"))]
+    grows = autofit == "shape"
+    block = PptxText(paragraphs, settings, width=None if grows and not settings.wrap else width,
+                     height=None if grows else height)
+    block.translate(left, top)
+    block.arrange()
+    return block
+
+
+def _paragraph(node: Any, scheme: dict[str, str] | None) -> Any:
+    """One ``<a:p>`` as a :class:`TextParagraph`."""
+    from ._pptx_text import TextParagraph
+
+    properties = node.find(_a("pPr"))
+    attributes = properties.attrib if properties is not None else {}
+    level = int(attributes.get("lvl", 0))
+    runs = []
+    for child in node:
+        name = _local_name(child)
+        if name in ("r", "fld"):
+            runs.append(_run(child, "".join(t.text or "" for t in child.iter(_a("t"))), scheme))
+        elif name == "br":
+            runs.append(_run(child, "\n", scheme))
+    end = node.find(_a("endParaRPr"))
+    size = runs[0].size if runs else _run(end, "", scheme).size if end is not None else DEFAULT_TEXT_PT / POINTS_PER_UNIT
+    spacing, points = 1.0, None
+    found = properties.find(_a("lnSpc")) if properties is not None else None
+    if found is not None and found.find(_a("spcPct")) is not None:
+        spacing = int(found.find(_a("spcPct")).get("val")) / ALPHA_SCALE
+    elif found is not None and found.find(_a("spcPts")) is not None:
+        points = int(found.find(_a("spcPts")).get("val")) / PPTX_SIZE_SCALE / POINTS_PER_UNIT
+    bullet = numbering = None
+    start = 1
+    if properties is not None:
+        character, automatic = properties.find(_a("buChar")), properties.find(_a("buAutoNum"))
+        if character is not None:
+            bullet = character.get("char")
+        elif automatic is not None:
+            numbering, start = automatic.get("type", "arabicPeriod"), int(automatic.get("startAt", 1))
+    margin = attributes.get("marL")
+    return TextParagraph(tuple(runs), align=attributes.get("algn", "l"), line_spacing=spacing, line_points=points,
+                         space_before=_spacing(properties, "spcBef", size),
+                         space_after=_spacing(properties, "spcAft", size), level=level,
+                         margin=(int(margin) if margin is not None else level * LEVEL_INDENT) / EMU_PER_UNIT,
+                         indent=int(attributes.get("indent", 0)) / EMU_PER_UNIT, bullet=bullet,
+                         numbering=numbering, start_at=start, size=size)
+
+
+def _spacing(properties: Any, name: str, size: float) -> float:
+    """Space before or after a paragraph (``<a:spcBef>``/``<a:spcAft>``) in user units."""
+    found = properties.find(_a(name)) if properties is not None else None
+    if found is None:
+        return 0.0
+    points, share = found.find(_a("spcPts")), found.find(_a("spcPct"))
+    if points is not None:
+        return int(points.get("val")) / PPTX_SIZE_SCALE / POINTS_PER_UNIT
+    if share is not None:
+        return int(share.get("val")) / ALPHA_SCALE * size * LINE_HEIGHT
+    return 0.0
+
+
+def _run(node: Any, text: str, scheme: dict[str, str] | None) -> Any:
+    """A run's characters with the font of its ``<a:rPr>`` (or of an ``<a:endParaRPr>`` itself)."""
+    from ._pptx_text import TextRun
+
+    properties = node if _local_name(node) == "endParaRPr" else node.find(_a("rPr"))
+    attributes = properties.attrib if properties is not None else {}
+    size = int(attributes["sz"]) / PPTX_SIZE_SCALE if "sz" in attributes else DEFAULT_TEXT_PT
+    latin = properties.find(_a("latin")) if properties is not None else None
+    family = latin.get("typeface") if latin is not None else None
+    if family is not None and family.startswith("+"):
+        family = None
+    fill = _solid(properties.find(_a("solidFill")), scheme) if properties is not None else None
+    return TextRun(text, size / POINTS_PER_UNIT, family, attributes.get("b") in ("1", "true"),
+                   attributes.get("i") in ("1", "true"), fill)
 
 
 def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
@@ -427,17 +540,3 @@ def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
 def _math_text(element: Any) -> str:
     """The characters of the Office equations under *element*, in reading order, without their layout."""
     return "".join(node.text or "" for node in element.iter(f"{{{M_NS}}}t"))
-
-
-def _text_style(text: Any, font: Any) -> None:
-    """Copy a python-pptx run font's family, weight, style and explicit colour onto *text*."""
-    if font.name:
-        text.set("font-family", font.name)
-    if font.bold:
-        text.set("font-weight", "bold")
-    if font.italic:
-        text.set("font-style", "italic")
-    properties = font._rPr  # noqa: SLF001 - the colour's alpha is not exposed
-    color = _solid(properties.find(_a("solidFill"))) if properties is not None else None
-    if color is not None:
-        text.set("fill", color)

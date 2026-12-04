@@ -141,9 +141,8 @@ def _degenerate(element: Element, server: Element) -> bool:
     units = SERVER_UNITS[server.tag]
     if str(server.get(units, OBJECT_BOUNDING_BOX)) != OBJECT_BOUNDING_BOX:
         return False
-    measure = getattr(element, "local_bbox", None)
     try:
-        box = measure() if measure is not None else None
+        box = getattr(element, "local_bbox", None)
     except (TypeError, ValueError):
         return False
     return box is not None and (not box.width or not box.height)

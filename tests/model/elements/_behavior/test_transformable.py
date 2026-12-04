@@ -268,7 +268,7 @@ class TestArithmetic:
     def test_element_operands_keep_their_meaning(self) -> None:
         a, b = svg.Rect(0, 0, 10, 10), svg.Rect(5, 0, 10, 10)
         assert isinstance(a + b, svg.Path) and isinstance(a + svg.Text("t"), svg.Group)
-        assert (a - b).bbox_exact() == (0, 0, 5, 10)
+        assert (a - b).exact_bbox == (0, 0, 5, 10)
 
     def test_path_in_place_offsets(self) -> None:
         p = svg.Path("M0 0 L10 0")
@@ -370,7 +370,7 @@ class TestNamedPoints:
     def test_bbox_is_in_parent_coordinates_for_every_kind(self):
         shapes = [svg.rect(0, 0, 4, 2), svg.circle(1, 1, 1), svg.line(0, 0, 4, 2), svg.path("M0 0 H4 V2")]
         for shape in shapes:
-            x, y, width, height = shape.translate(10, 20).local_bbox()
+            x, y, width, height = shape.translate(10, 20).local_bbox
             assert shape.bbox == pytest.approx((x + 10, y + 20, width, height))
         assert svg.group(svg.rect(0, 0, 2, 2)).translate(1, 1).bbox == (1, 1, 2, 2)
         assert svg.Image(href="x.png", x=1, y=2, width=3, height=4).scale(2, about=(0, 0)).bbox == (2, 4, 6, 8)
@@ -379,10 +379,10 @@ class TestNamedPoints:
         assert svg.text("Hi", x=0, y=20).bbox.width > 0 and svg.text("Hi", x=0, y=20)[0].bbox.width > 0
         assert svg.Group().bbox is None
 
-    def test_bbox_exact_hugs_the_curves(self):
+    def test_exact_bbox_hugs_the_curves(self):
         ring = svg.circle(0, 0, 10).rotate(45, about=(0, 0))
-        assert ring.bbox_exact() == pytest.approx((-10, -10, 20, 20), abs=0.01)
-        assert ring.bbox.width > ring.bbox_exact().width
+        assert ring.exact_bbox == pytest.approx((-10, -10, 20, 20), abs=0.01)
+        assert ring.bbox.width > ring.exact_bbox.width
 
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
@@ -476,7 +476,7 @@ class TestPageLengths:
 ])
 def test_nothing_to_measure_gives_no_box(empty) -> None:
     element = empty().translate(5, 5)
-    assert element.local_bbox() is None
+    assert element.local_bbox is None
     assert element.bbox is None
     assert element.visual_bbox is None
 
@@ -489,7 +489,7 @@ def test_nothing_to_measure_gives_no_box(empty) -> None:
     pytest.param(lambda: svg.Line(0, 0, 4, 2), id="line"),
 ])
 def test_measurable_elements_give_a_box(shape) -> None:
-    assert shape().local_bbox() == svg.BBox(0, 0, 4, 2)
+    assert shape().local_bbox == svg.BBox(0, 0, 4, 2)
 
 
 def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:

@@ -20,8 +20,8 @@ if TYPE_CHECKING:
 __all__ = [
     "at",
     "at_length",
-    "bbox_exact",
     "contains",
+    "exact_bbox",
     "length",
     "normal_at",
     "normal_at_length",
@@ -37,7 +37,7 @@ def _skia_path(item: Geometry) -> Any:
     return to_skia(data, evenodd=evenodd)
 
 
-def bbox_exact(item: Geometry) -> BBox:
+def exact_bbox(item: Geometry) -> BBox:
     """Tight bounding box computed from the curves, not from samples.
 
     Parameters
@@ -52,8 +52,8 @@ def bbox_exact(item: Geometry) -> BBox:
 
     Examples
     --------
-    >>> from svgwriter.ops import bbox_exact
-    >>> box = bbox_exact("M0 0 L10 20")
+    >>> from svgwriter.ops import exact_bbox
+    >>> box = exact_bbox("M0 0 L10 20")
     >>> (box.width, box.height)
     (10.0, 20.0)
     """
@@ -432,7 +432,7 @@ def stroked(
 
     See Also
     --------
-    bbox_exact : Measure the resulting outline.
+    exact_bbox : Measure the resulting outline.
 
     Examples
     --------

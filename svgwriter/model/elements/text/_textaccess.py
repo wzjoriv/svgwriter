@@ -97,7 +97,7 @@ class TextAccess(_Host):
         """
         return layout(self)
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Tight box of the glyph outlines in local coordinates.
 
         Returns
@@ -108,7 +108,7 @@ class TextAccess(_Host):
         Examples
         --------
         >>> from svgwriter.model.elements.text import Text
-        >>> Text("Hi", x=0, y=20).local_bbox() is not None
+        >>> Text("Hi", x=0, y=20).local_bbox is not None
         True
         """
         return settled_value(self, "bbox", self._glyph_bbox)
@@ -193,8 +193,12 @@ class TextAccess(_Host):
         text = cast("Text", self)
         return (Character(text, i, bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1))
 
+    @property
     def local_visible_bbox(self) -> BBox | None:
         """Tight box, in local coordinates, of the characters not hidden with ``visibility="hidden"``.
+
+        Cached like the other boxes (``bbox``, ``local_bbox``, ``visual_bbox``, ``exact_bbox``) and
+        refreshed after any change.
 
         Returns
         -------
@@ -211,12 +215,13 @@ class TextAccess(_Host):
         >>> doc = svg.Document(200, 40)
         >>> line = doc.text("Hello world", x=0, y=30)
         >>> layer = line[6:11].isolate()
-        >>> layer.local_visible_bbox().x > line.local_bbox().x
+        >>> layer.local_visible_bbox.x > line.local_bbox.x
         True
         """
+        from ...._internal._boxes import cached_box
         from ._isolate import visible_bbox
 
-        return visible_bbox(self)  # type: ignore[arg-type]
+        return cached_box(cast("Element", self), "local_visible", lambda: visible_bbox(self))  # type: ignore[arg-type]
 
     def _run_style(self, source: Element) -> dict[str, object]:
         """Presentation attributes that apply to glyphs coming from *source*.

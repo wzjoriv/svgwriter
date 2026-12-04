@@ -60,7 +60,7 @@ class ItemMeasures:
             return None
         return np.broadcast_to(np.array([box.x, box.y, box.x + box.width, box.y + box.height]), (self._count, 4))
 
-    def local_bbox(self) -> BBox | None:
+    def _local_bbox(self) -> BBox | None:
         """Box around every item, each item's box carried through its own transform.
 
         Returns
@@ -71,14 +71,14 @@ class ItemMeasures:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.batch.circles([0, 10], [0, 5], 1).local_bbox()
+        >>> svg.batch.circles([0, 10], [0, 5], 1).local_bbox
         BBox(x=-1.0, y=-1.0, width=12.0, height=7.0)
         """
         if self._columns is None or self._count == 0:
-            return super().local_bbox()  # type: ignore[misc, no-any-return]
+            return super()._local_bbox()  # type: ignore[misc, no-any-return]
         boxes = self._item_boxes()
         if boxes is None:
-            return self.clone().expand().local_bbox()  # type: ignore[attr-defined, no-any-return]
+            return self.clone().expand().local_bbox  # type: ignore[attr-defined, no-any-return]
         m = self._matrices()  # type: ignore[attr-defined]
         xs = np.stack([boxes[:, 0], boxes[:, 2], boxes[:, 2], boxes[:, 0]], axis=1)
         ys = np.stack([boxes[:, 1], boxes[:, 1], boxes[:, 3], boxes[:, 3]], axis=1)

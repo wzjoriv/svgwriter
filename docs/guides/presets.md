@@ -171,9 +171,8 @@ warning naming them.
 
 ## Presets of your own
 
-Each kind has a registry, and its decorator adds your function to the registry and to the matching catalogue under its name (or `name=`); a taken
-name raises an error naming its owner, and `replace=True` replaces one on purpose, a built-in included.
-The wrapper checks the return type, so a mistake fails where it is made.
+Add your own with the kind's registry decorator; it joins the catalogue under its name. The rules (names, `replace=True`,
+`unregister`, entry points) are in [Extending svgwriter](extending.md).
 
 ```python
 @svg.registry.pattern
@@ -201,5 +200,4 @@ event-started animations, and answer as `el.interact.<name>()` (see the animatio
 receives the element (for a range, the copy holding the range's characters) and styles it in
 place; registering it makes it work on every element and on ranges. An effect that only suits some
 elements raises `TypeError` for the others. `svg.registry.filter.list()` lists the filter names and `svg.registry.marker.get("arrow")` looks one up
-by name. The functions are documented in the [preset reference](../reference/presets.md); packages can ship presets
-through entry points (see [Extending svgwriter](extending.md)).
+by name. The functions are documented in the [preset reference](../reference/presets.md).

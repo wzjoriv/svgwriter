@@ -121,7 +121,7 @@ def painted_box(element: Element, box: BBox) -> BBox:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._visual import painted_box
     >>> r = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
-    >>> painted_box(r, r.local_bbox())
+    >>> painted_box(r, r.local_bbox)
     BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)
     """
     reach = max(_stroke(element), _markers(element))
@@ -275,7 +275,7 @@ def filter_box(element: Element, geometry: BBox | None, painted: BBox | None) ->
     >>> from svgwriter._internal._visual import filter_box
     >>> r = svg.rect(0, 0, 10, 10)
     >>> r.filter = svg.filters.blur(1)
-    >>> filter_box(r, r.local_bbox(), r.local_bbox())
+    >>> filter_box(r, r.local_bbox, r.local_bbox)
     BBox(x=-2.0, y=-2.0, width=14.0, height=14.0)
     """
     from ._tree import resolve
