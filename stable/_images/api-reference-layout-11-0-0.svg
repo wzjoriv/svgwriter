@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="128" viewBox="-3 -3 25 16" version="1.1">
-  <g>
-    <rect x="0" y="0" width="10" height="10" stroke="black" stroke-width="2"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(10)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="200" viewBox="-2 -2 24 24" version="1.1">
+  <defs>
+    <clipPath id="s2da3c3-clipPath1">
+      <rect x="0" y="0" width="20" height="20"/>
+    </clipPath>
+    <clipPath id="s2da3c3-clipPath2">
+      <rect x="0" y="0" width="20" height="20"/>
+    </clipPath>
+    <clipPath id="s2da3c3-clipPath3">
+      <rect x="0" y="0" width="20" height="20"/>
+    </clipPath>
+    <clipPath id="s2da3c3-clipPath4">
+      <rect x="0" y="0" width="20" height="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#s2da3c3-clipPath3)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;height&quot;:20,&quot;clip&quot;:true}" svgwriter:hash="211429d137e28ffd">
+    <rect x="0" y="0" width="50" height="50"/>
   </g>
 </svg>

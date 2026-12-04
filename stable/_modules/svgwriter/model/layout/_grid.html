@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._grid - svgwriter 2.26.0</title>
+        <title>svgwriter.model.layout._grid - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -209,6 +209,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -243,6 +244,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -328,7 +330,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">accumulate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">lcm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
@@ -379,7 +381,7 @@
 
 <div class="viewcode-block" id="Grid">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Grid">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Grid</span><span class="p">(</span><span class="n">Frame</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Grid</span><span class="p">(</span><span class="n">Frame</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"grid"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Children in rows and columns, filled row by row.</span>
 
 <span class="sd">    See :class:`Frame` for `padding`, `width`, `height` and `background`.</span>
@@ -418,6 +420,10 @@
 <span class="sd">    &gt;&gt;&gt; pad.bbox, keys[4].bbox</span>
 <span class="sd">    (BBox(x=0.0, y=0.0, width=34.0, height=22.0), BBox(x=12.0, y=12.0, width=10.0, height=10.0))</span>
 <span class="sd">    """</span>
+
+    <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"columns"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"columns"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"rows"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"gap"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"gap"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"align_items"</span><span class="p">,</span> <span class="n">GRID_ALIGN</span><span class="p">),</span> <span class="s2">"justify"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"justify_items"</span><span class="p">,</span> <span class="n">GRID_ALIGN</span><span class="p">)}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -695,7 +701,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

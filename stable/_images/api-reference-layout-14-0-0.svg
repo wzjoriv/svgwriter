@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 12 8" version="1.1">
-  <g>
-    <circle cx="0" cy="0" r="2" transform="translate(6 2)"/>
-    <rect x="0" y="0" width="4" height="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="160" viewBox="-2 -2 10 8" version="1.1">
+  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}]}" svgwriter:hash="f9bdff421cc09c21">
+    <rect x="0" y="0" width="2" height="2"/>
+    <rect x="0" y="0" width="4" height="4" transform="translate(2)"/>
   </g>
 </svg>

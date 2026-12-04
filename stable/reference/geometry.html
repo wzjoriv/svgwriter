@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry - svgwriter 2.26.0</title>
+        <title>Geometry - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -210,6 +210,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -244,6 +245,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -1972,49 +1974,49 @@ applied first) and also accepts single operations and matrices.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.top_left">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_left</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_left" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_left" title="Link to this definition">¶</a></dt>
 <dd><p>Corner at <code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">top)</span></code>.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.top_center">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_center</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_center" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_center" title="Link to this definition">¶</a></dt>
 <dd><p>Middle of the top edge.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.top_right">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_right</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_right" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">top_right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.top_right" title="Link to this definition">¶</a></dt>
 <dd><p>Corner at <code class="docutils literal notranslate"><span class="pre">(right,</span> <span class="pre">top)</span></code>.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.center_left">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_left</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.center_left" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.center_left" title="Link to this definition">¶</a></dt>
 <dd><p>Middle of the left edge.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.center_right">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_right</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.center_right" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.center_right" title="Link to this definition">¶</a></dt>
 <dd><p>Middle of the right edge.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.bottom_left">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_left</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_left" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_left" title="Link to this definition">¶</a></dt>
 <dd><p>Corner at <code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom)</span></code>.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.bottom_center">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_center</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_center" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_center" title="Link to this definition">¶</a></dt>
 <dd><p>Middle of the bottom edge.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.bottom_right">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_right</span></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_right" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bottom_right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.bottom_right" title="Link to this definition">¶</a></dt>
 <dd><p>Corner at <code class="docutils literal notranslate"><span class="pre">(right,</span> <span class="pre">bottom)</span></code>.</p>
 </dd></dl>
 
@@ -3670,7 +3672,7 @@ node has both coordinates.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

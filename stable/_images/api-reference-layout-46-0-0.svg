@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96.5517" height="200" viewBox="-2 -2 14 29" version="1.1">
-  <g>
-    <rect x="0" y="0" width="10" height="10"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(0 15)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="116" height="36" viewBox="-8 -8 116 36" version="1.1">
+  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;item&quot;:{&quot;grow&quot;:1.0}}}],&quot;width&quot;:100,&quot;gap&quot;:4}" svgwriter:hash="3de49b7861d8226f">
+    <rect x="0" y="0" width="20" height="10"/>
+    <rect x="0" y="0" width="76" height="10" transform="translate(24)"/>
   </g>
 </svg>

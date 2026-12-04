@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="114.2857" viewBox="-2 -2 14 8" version="1.1">
-  <g>
-    <circle cx="0" cy="0" r="2" transform="translate(5 2)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="200" viewBox="-2 -2 14 14" version="1.1">
+  <g svgwriter:smart="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;columns&quot;:1,&quot;rows&quot;:[10],&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="1fc4b920a584029a">
+    <rect x="0" y="0" width="10" height="4" transform="translate(0 6)"/>
   </g>
 </svg>

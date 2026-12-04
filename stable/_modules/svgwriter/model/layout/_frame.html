@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._frame - svgwriter 2.26.0</title>
+        <title>svgwriter.model.layout._frame - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -209,6 +209,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -243,6 +244,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -330,6 +332,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">LAYOUT_PASS</span><span class="p">,</span> <span class="n">generation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._smart</span><span class="w"> </span><span class="kn">import</span> <span class="n">keeps_constructor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
@@ -562,6 +565,13 @@
     <span class="n">_aspect_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_clip</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">_clip_box</span><span class="p">:</span> <span class="n">Rect</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_takes_children</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"padding"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"min_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"min_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"max_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"min_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"min_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"max_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"aspect_ratio"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"clip"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"clipped"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="s2">"background"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"background"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"measure"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"measure"</span><span class="p">,</span> <span class="n">VISUAL</span><span class="p">)}</span>
+<span class="w">    </span><span class="sd">"""Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -599,6 +609,41 @@
         <span class="k">if</span> <span class="n">clip</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">clipped</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="n">background</span>
+
+<div class="viewcode-block" id="Frame.to_params">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.to_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The current options and children in layout order, as the constructor takes them (saved in files).</span>
+
+<span class="sd">        Item options (:func:`~svgwriter.layout.item`) travel with the children.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict or None</span>
+<span class="sd">            Argument names and values, defaults left out; None for a subclass with its own constructor,</span>
+<span class="sd">            which is saved by its own arguments.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 4, 4), gap=3)</span>
+<span class="sd">        &gt;&gt;&gt; column.gap = 5</span>
+<span class="sd">        &gt;&gt;&gt; params = column.to_params()</span>
+<span class="sd">        &gt;&gt;&gt; params["gap"], len(params["children"])</span>
+<span class="sd">        (5, 1)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">keeps_constructor</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"children"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span><span class="p">}</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_takes_children</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span> <span class="ow">in</span> <span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_parameters"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">default</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="n">default</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">==</span> <span class="n">default</span><span class="p">):</span>
+                    <span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">params</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">return</span> <span class="n">params</span></div>
+
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">padding</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PaddingLike</span><span class="p">:</span>
@@ -1397,7 +1442,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

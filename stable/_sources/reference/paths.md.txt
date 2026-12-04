@@ -37,33 +37,38 @@ are `outline`, `line` and `dot`. Presentation keywords you pass go into the inli
 `style`, so they win over the role. `grid`, `spiral` and `wave` return open paths with `fill="none"`.
 `wave` takes `kind="sine"` (smooth cubic segments), `"square"`, `"triangle"` or `"sawtooth"`.
 
-## Parametric stars, polygons and arcs
+## Shapes that keep their parameters
 
-A parametric shape is a path that keeps the numbers it was drawn from. `paths.star(..., parametric=True)`
-and `paths.regular_polygon(..., parametric=True)` build one, `paths.Star.create` and `paths.Arc.create`
-take every parameter, and `paths.Star` and `paths.Arc` are live views on an existing one: assigning a
-parameter redraws the path. `paths.parametric(element)` returns the right view, or None for any other
-element. Angles are in degrees. The result is an ordinary path, so every export format draws it.
+The lowercase functions draw plain shapes. The classes `paths.Star`, `paths.Arc`, `paths.RegularPolygon`,
+`paths.Gear`, `paths.Arrow`, `paths.Heart`, `paths.Spiral`, `paths.Wave`, `paths.Callout` and `paths.Cross`
+take the same arguments and keep them: assigning one (`gear.teeth = 8`) redraws the shape, and they are
+[smart objects](../guides/smart-objects.md), so a saved file opens as the class again. Each is an ordinary
+path or polygon, so every export format draws it. `paths.star(..., parametric=True)` and
+`paths.regular_polygon(..., parametric=True)` return a `Star`. Angles are in degrees.
 
 ```python
 import svgwriter as svg
 from svgwriter import paths
 
 doc = svg.Document(200, 100)
-logo = doc.add(paths.star(50, 50, 30, 12, 5, parametric=True, fill="gold"))
+star = doc.add(paths.Star(50, 50, 30, 12, sides=5, fill="gold"))
 hexagon = doc.add(paths.regular_polygon(150, 50, 25, 6, parametric=True, fill="teal"))
+wheel = doc.add(paths.Gear(150, 50, 12, teeth=8, fill="slategray"))
 
-star = paths.parametric(logo)
 star.sides = 7                          # 7 tips, redrawn
 star.rounded = 0.2                      # smooth corners
-pie = doc.add(paths.Arc.create(100, 80, 15, 15, start=0, end=270, fill="tomato"))
-paths.Arc(pie).kind = "chord"
-print(star.sides, round(star.angle), paths.parametric(hexagon).flatsided)
+wheel.teeth = 10
+pie = doc.add(paths.Arc(100, 80, 15, 15, start=0, end=270, fill="tomato"))
+pie.kind = "chord"
+print(star.sides, round(star.angle), hexagon.flatsided, wheel.to_params())
 ```
 
-`corner_radius` does not combine with `parametric=True`; set `rounded` instead. The parameters are stored
-under Inkscape's names, so the shapes stay editable with Inkscape's star and ellipse tools, and stars and
-arcs drawn in Inkscape come back as parametric shapes (see [Inkscape files](../guides/inkscape.md)).
+`Star` and `Arc` store their parameters under Inkscape's names too, so they stay editable with Inkscape's
+star and ellipse tools. A star or arc drawn in Inkscape is read as a plain path; `paths.parametric(path)`
+turns it into a `Star` or `Arc` in place (None for any other element).
+
+`corner_radius` does not combine with `parametric=True`; set `rounded` instead (see also
+[Inkscape files](../guides/inkscape.md)).
 
 ## Your own presets
 

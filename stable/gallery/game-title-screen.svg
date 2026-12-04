@@ -17,7 +17,7 @@
       <stop offset="0.72" stop-color="#dfe1e4"/>
       <stop offset="1" stop-color="#4e545c"/>
     </linearGradient>
-    <filter id="filter1" x="176.445" y="-133.805" width="333.016" height="198.844" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+    <filter id="filter1" x="0.3913" y="-0.8988" width="0.7533" height="2.7963" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="2.219" result="feGaussianBlur1-out"/>
       <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="5.548" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
         <feDistantLight azimuth="200" elevation="40">
@@ -57,7 +57,7 @@
       <stop offset="0.95" stop-color="#7b0612"/>
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="filter2" x="-60.53" y="-133.889" width="324.497" height="199.106" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+    <filter id="filter2" x="-0.1448" y="-0.9" width="0.734" height="2.8" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence1" baseFrequency="0.0113 0.0315" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
         <animate attributeName="baseFrequency" values="0.0113 0.0315;0.0135 0.045;0.0099 0.0383;0.0113 0.0315" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
@@ -88,32 +88,6 @@
         <feMergeNode in="feGaussianBlur5-out"/>
         <feMergeNode in="feGaussianBlur5-out"/>
         <feMergeNode in="feColorMatrix1-out"/>
-      </feMerge>
-    </filter>
-    <filter id="filter5" x="-32.4" y="-32.4" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="feFlood4" flood-color="#b45309" flood-opacity="1" result="feFlood4-out"/>
-      <feComposite id="feComposite6" in="feFlood4-out" in2="SourceAlpha" operator="in" result="feComposite6-out"/>
-      <feGaussianBlur id="feGaussianBlur6" in="feComposite6-out" stdDeviation="10.125" result="feGaussianBlur6-out"/>
-      <feGaussianBlur id="feGaussianBlur7" in="feComposite6-out" stdDeviation="3.375" result="feGaussianBlur7-out"/>
-      <feColorMatrix id="feColorMatrix2" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix2-out"/>
-      <feMerge>
-        <feMergeNode in="feGaussianBlur6-out"/>
-        <feMergeNode in="feGaussianBlur7-out"/>
-        <feMergeNode in="feGaussianBlur7-out"/>
-        <feMergeNode in="feColorMatrix2-out"/>
-      </feMerge>
-    </filter>
-    <filter id="filter6" x="-32.4" y="-32.4" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="feFlood5" flood-color="#b45309" flood-opacity="1" result="feFlood5-out"/>
-      <feComposite id="feComposite7" in="feFlood5-out" in2="SourceAlpha" operator="in" result="feComposite7-out"/>
-      <feGaussianBlur id="feGaussianBlur8" in="feComposite7-out" stdDeviation="10.125" result="feGaussianBlur8-out"/>
-      <feGaussianBlur id="feGaussianBlur9" in="feComposite7-out" stdDeviation="3.375" result="feGaussianBlur9-out"/>
-      <feColorMatrix id="feColorMatrix3" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix3-out"/>
-      <feMerge>
-        <feMergeNode in="feGaussianBlur8-out"/>
-        <feMergeNode in="feGaussianBlur9-out"/>
-        <feMergeNode in="feGaussianBlur9-out"/>
-        <feMergeNode in="feColorMatrix3-out"/>
       </feMerge>
     </filter>
   </defs>
@@ -247,13 +221,13 @@
     </a>
   </g>
   <g transform="translate(227.9062 110)">
-    <g transform="translate(-3 72.5625)">
-      <text style="letter-spacing:4;font-size:96;font-weight:bold" class="role-text"><tspan visibility="hidden">Star</tspan> <tspan visibility="hidden">Drift</tspan></text>
-      <text style="letter-spacing:4;font-size:96;font-weight:bold;fill:url(#linearGradient1);stroke:#2f3338;stroke-width:1.332;filter:url(#filter1)" class="role-text"><tspan visibility="hidden"><tspan visibility="hidden">Star</tspan></tspan><tspan visibility="hidden"> </tspan>Drift</text>
-      <text style="letter-spacing:4;font-size:96;font-weight:bold;fill:url(#linearGradient2);filter:url(#filter2)" class="role-text">Star<tspan visibility="hidden"> Drift</tspan></text>
+    <g transform="translate(250.875 72.5625)">
+      <text style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle" class="role-text"><tspan visibility="hidden">Star</tspan> <tspan visibility="hidden">Drift</tspan></text>
+      <text style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle;fill:url(#linearGradient1);stroke:#2f3338;stroke-width:1.332;filter:url(#filter1)" class="role-text"><tspan visibility="hidden">Star </tspan>Drift</text>
+      <text style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle;fill:url(#linearGradient2);filter:url(#filter2)" class="role-text">Star<tspan visibility="hidden"> Drift</tspan></text>
     </g>
-    <text style="font-size:20" class="role-caption" transform="translate(104.9209 120.7305)">A journey past the last lighthouse</text>
-    <text style="letter-spacing:6;font-size:22;font-weight:bold;filter:url(#filter3)" class="role-prompt" transform="translate(145.083 173.0312)">PRESS START<animate attributeName="opacity" values="1;0;1" begin="0s" dur="1.2s" repeatCount="indefinite"/></text>
+    <text style="font-size:20;text-anchor:middle" class="role-caption" transform="translate(252.0938 120.7305)">A journey past the last lighthouse</text>
+    <text style="letter-spacing:6;font-size:22;font-weight:bold;text-anchor:middle;filter:url(#filter3)" class="role-prompt" transform="translate(252.0938 173.0312)">PRESS START<animate attributeName="opacity" values="1;0;1" begin="0s" dur="1.2s" repeatCount="indefinite"/></text>
     <g transform="translate(142.0938 205.6934)">
       <g id="g1">
         <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
@@ -263,14 +237,14 @@
         <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
       </g>
       <g id="g2" transform="translate(0 48)">
-        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter5)">
+        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
           <animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/>
         </rect>
         <text x="110" y="24" style="font-size:18;text-anchor:middle" class="role-label">Continue</text>
         <animate attributeName="opacity" from="1" to="0.6" begin="g2.mousedown" dur="0.15s"/>
       </g>
       <g id="g3" transform="translate(0 96)">
-        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter6)">
+        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
           <animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/>
         </rect>
         <text x="110" y="24" style="font-size:18;text-anchor:middle" class="role-label">Options</text>

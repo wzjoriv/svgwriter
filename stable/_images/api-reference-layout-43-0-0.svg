@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="121.9351" viewBox="-2 -2 104 63.4062" version="1.1">
-  <style id="s4e09a6-svgwriter-theme" type="text/css">.s4e09a6-role-surface { fill:#f4f6f8;stroke:none }</style>
-  <g>
-    <rect x="0" y="0" width="100" height="59.4062" class="s4e09a6-role-surface" fill="#f4f6f8" stroke="none"/>
-    <text font-size="12" transform="translate(10 20.8633)">Total</text>
-    <rect x="0" y="0" width="80" height="20" rx="4" transform="translate(10 29.4062)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="44.6154" viewBox="-2 -2 104 23.2" version="1.1">
+  <g svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:100,&quot;text&quot;:&quot;centred&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f31a441ee8e03b92">
+    <text text-anchor="middle"><tspan x="50" y="15.1469">centred</tspan></text>
   </g>
 </svg>

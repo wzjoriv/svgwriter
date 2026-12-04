@@ -27,6 +27,14 @@ in colors, so a translucent `fill`, `stroke`, `stop-color` or `flood-color` also
 print(svg.rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5)))     # fill="#ff0000" fill-opacity="0.5"
 ```
 
+### Named colors
+
+`svg.colors` is the catalogue of every CSS color name as a `Color`, so an editor completes them and they can be
+adjusted like any color: `svg.colors.tomato`, `svg.colors.rebeccapurple`, `svg.colors.tomato.lighten(0.2)`.
+`svg.colors.list()` gives the names, `svg.colors.get(name)` looks one up from a variable (an unknown name suggests
+the closest) and `svg.colors.swatches()` is a sheet of them all. Strings keep working: `fill="tomato"` and
+`fill=svg.colors.tomato` write the same file.
+
 ### CSS Color 4 text
 
 `Color.parse` (and every color argument) reads the CSS Color 4 functions and converts them to sRGB:

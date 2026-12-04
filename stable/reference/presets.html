@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Preset libraries - svgwriter 2.26.0</title>
+        <title>Preset libraries - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -210,6 +210,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -244,6 +245,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -2227,6 +2229,84 @@ draws black.</p></li>
 </div>
 </dd></dl>
 
+<p id="module-svgwriter.library.colors">Every CSS named colour as a <code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code>: <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.rebeccapurple</span></code>.</p>
+<p>The names are the CSS color keywords (the 147 of SVG 1.1 and <code class="docutils literal notranslate"><span class="pre">rebeccapurple</span></code>), in lower case. Each answers with
+the same immutable color the string form gives, so <code class="docutils literal notranslate"><span class="pre">fill=svg.colors.tomato</span></code> and <code class="docutils literal notranslate"><span class="pre">fill=&quot;tomato&quot;</span></code> write the same
+file; the catalogue is for completion, previews and arithmetic (<code class="docutils literal notranslate"><span class="pre">svg.colors.tomato.lighten(0.2)</span></code>).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">rebeccapurple</span><span class="o">.</span><span class="n">hex</span>
+<span class="go">('#ff6347', '#663399')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]</span>
+<span class="go">['aliceblue', 'antiquewhite', 'aqua']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.colors.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="color.html#svgwriter.model.color.Color" title="svgwriter.model.color.color.Color"><span class="pre">Color</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/colors.html#get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.colors.get" title="Link to this definition">¶</a></dt>
+<dd><p>The color called <em>name</em>; the lookup behind <code class="docutils literal notranslate"><span class="pre">svg.colors.&lt;name&gt;</span></code>, for names held in a variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A CSS color keyword, any case.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Color</em> – The color, carrying its name.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If there is no such color; the message suggests the closest names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+<span class="go">'tomato'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.colors.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/colors.html#list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.colors.list" title="Link to this definition">¶</a></dt>
+<dd><p>Every color name, alphabetically.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of str</em> – The names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">list</span><span class="p">()),</span> <span class="s2">"rebeccapurple"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
+<span class="go">(148, True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.colors.swatches">
+<span class="sig-name descname"><span class="pre">swatches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/colors.html#swatches"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.colors.swatches" title="Link to this definition">¶</a></dt>
+<dd><p>A sheet of every named color with its name, as a document (<code class="docutils literal notranslate"><span class="pre">doc.add(svg.colors.swatches())</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>columns</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Swatches per row. Defaults to 6.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Document</em> – The sheet.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;rect"</span><span class="p">)</span>
+<span class="go">148</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-69-0-0.svg" />
+</figure>
+</dd></dl>
+
 <p id="module-svgwriter.library.effects">Effects for any element: <code class="docutils literal notranslate"><span class="pre">svg.effects.fire(shape)</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect(&quot;neon&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">text[4:9].effect(&quot;ice&quot;)</span></code>.</p>
 <p>Effects are looks that may combine several things: each sets paint (a color, gradient or pattern), a filter
 and, unless <code class="docutils literal notranslate"><span class="pre">animate=False</span></code>, a small SMIL loop, so the effect plays in browsers, GIFs and videos alike. Every
@@ -2250,7 +2330,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-0-4-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-0-5-0.svg" />
 </figure>
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.library.effects.embossed">
@@ -2273,7 +2353,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-67-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-70-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2304,7 +2384,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-68-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-71-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2329,7 +2409,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-69-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-72-0-0.svg" />
 </figure>
 <p class="rubric">Notes</p>
 <p>SVG cannot blur what lies behind an element, so the glass is a translucent sheen rather than frosted
@@ -2356,7 +2436,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-70-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-73-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2381,7 +2461,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-71-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-74-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2409,7 +2489,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-72-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-75-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2436,7 +2516,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-73-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-76-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2461,7 +2541,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-74-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-77-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2486,7 +2566,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-75-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-78-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2511,7 +2591,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-76-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-79-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2538,7 +2618,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-77-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-80-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2562,7 +2642,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-78-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-81-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3114,6 +3194,9 @@ under <code class="docutils literal notranslate"><span class="pre">svg.registry.
 <li><a class="reference internal" href="#svgwriter.library.markers.dot"><code class="docutils literal notranslate"><span class="pre">dot()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.markers.open_arrow"><code class="docutils literal notranslate"><span class="pre">open_arrow()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.markers.square"><code class="docutils literal notranslate"><span class="pre">square()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.embossed"><code class="docutils literal notranslate"><span class="pre">embossed()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.fire"><code class="docutils literal notranslate"><span class="pre">fire()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.glass"><code class="docutils literal notranslate"><span class="pre">glass()</span></code></a></li>
@@ -3171,7 +3254,7 @@ under <code class="docutils literal notranslate"><span class="pre">svg.registry.
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

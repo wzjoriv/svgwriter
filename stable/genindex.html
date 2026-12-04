@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
-    <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 --><title>Index - svgwriter 2.26.0</title>
+    <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 --><title>Index - svgwriter 2.27.0</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -192,10 +192,10 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -208,6 +208,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -242,6 +243,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -413,6 +415,8 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Restart.ALWAYS">ALWAYS (Restart attribute)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Wave.amplitude">amplitude (Wave property)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.Anchor">Anchor (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.anchor">anchor (Transformable property)</a>
@@ -564,6 +568,8 @@
         <li><a href="reference/video.html#svgwriter.motion.video.Video.array_at">array_at() (Video method)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.ArrayLike">ArrayLike (in module svgwriter.types)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow">Arrow (class in svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.markers.arrow">arrow() (in module svgwriter.library.markers)</a>
 
@@ -773,6 +779,8 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.CalcMode">CalcMode (class in svgwriter.model.elements.animation)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Callout">Callout (class in svgwriter.library.paths)</a>
+</li>
         <li><a href="reference/paths.html#svgwriter.library.paths.callout">callout() (in module svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.rules.RuleSet.candidates">candidates() (RuleSet method)</a>
@@ -957,6 +965,8 @@
 </li>
         <li><a href="reference/batch.html#svgwriter.model.batch.circles">circles() (in module svgwriter.model.batch)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.claim">claim() (SmartRegistry method)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.clamp">clamp() (Angle method)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.clamp">[1]</a>
 
         <ul>
@@ -1015,8 +1025,6 @@
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.VLineTo.code">(VLineTo attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Control.code">code() (Control method)</a>
 
         <ul>
@@ -1031,6 +1039,8 @@
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Slider.code">(Slider method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.Filter.collect">collect() (Filter method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.COLOR">COLOR (BlendMode attribute)</a>
@@ -1205,6 +1215,12 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Rect.corner_radii">corner_radii() (Rect method)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Callout.corner_radius">corner_radius (Callout property)</a>
+
+        <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.corner_radius">(RegularPolygon property)</a>
+</li>
+        </ul></li>
         <li><a href="reference/types.html#svgwriter.types.CornerFilter">CornerFilter (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.corners">corners() (in module svgwriter.ops)</a>
@@ -1213,14 +1229,10 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.PathData.count">count() (PathData method)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.paths.Arc.create">create() (Arc class method)</a>
-
-        <ul>
-          <li><a href="reference/elements.html#svgwriter.Motion.create">(Motion method)</a>
+        <li><a href="reference/elements.html#svgwriter.Motion.create">create() (Motion method)</a>
 </li>
-          <li><a href="reference/paths.html#svgwriter.library.paths.Star.create">(Star class method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Cross">Cross (class in svgwriter.library.paths)</a>
 </li>
-        </ul></li>
         <li><a href="reference/paths.html#svgwriter.library.paths.cross">cross() (in module svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.patterns.crosshatch">crosshatch() (in module svgwriter.library.patterns)</a>
@@ -1250,9 +1262,19 @@
         <ul>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Circle.cx">(Circle attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Cross.cx">(Cross property)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Ellipse.cx">(Ellipse attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Gear.cx">(Gear property)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Heart.cx">(Heart property)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.cx">(RegularPolygon property)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Rotate.cx">(Rotate attribute)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.cx">(Spiral property)</a>
 </li>
         </ul></li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.CenterArc.cy">cy (CenterArc attribute)</a>
@@ -1260,9 +1282,19 @@
         <ul>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Circle.cy">(Circle attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Cross.cy">(Cross property)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Ellipse.cy">(Ellipse attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Gear.cy">(Gear property)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Heart.cy">(Heart property)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.cy">(RegularPolygon property)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Rotate.cy">(Rotate attribute)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.cy">(Spiral property)</a>
 </li>
         </ul></li>
     </ul></td>
@@ -1331,6 +1363,8 @@
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.descent">descent (FaceMetrics attribute)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.describe">describe() (SmartRegistry method)</a>
+</li>
         <li><a href="reference/project.html#svgwriter.tools.project.Preset.description">description (Preset attribute)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.determinant">determinant (Matrix property)</a>
@@ -1351,10 +1385,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.MorphologyOperator.DILATE">DILATE (MorphologyOperator attribute)</a>
 </li>
-        <li><a href="reference/presets.html#svgwriter.library.filters.dilate">dilate() (in module svgwriter.library.filters)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/presets.html#svgwriter.library.filters.dilate">dilate() (in module svgwriter.library.filters)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.Quantity.dimension">dimension (Quantity property)</a>, <a href="reference/units.html#svgwriter.model.units.quantities.Quantity.dimension">[1]</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.quantities.dimension_name">dimension_name() (in module svgwriter.model.units.quantities)</a>
@@ -1521,6 +1555,8 @@
         </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.end_radius">end_radius (Spiral property)</a>
+</li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.endpoint_to_center">endpoint_to_center() (in module svgwriter.model.pathdata)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.ensure_id">ensure_id() (Element method)</a>
@@ -1931,6 +1967,8 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Stack.gap">(Stack property)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Gear">Gear (class in svgwriter.library.paths)</a>
+</li>
         <li><a href="reference/paths.html#svgwriter.library.paths.gear">gear() (in module svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.Geometry">Geometry (in module svgwriter.types)</a>
@@ -1961,6 +1999,8 @@
 
         <ul>
           <li><a href="reference/elements.html#svgwriter.model.elements.Element.get">(Element method)</a>
+</li>
+          <li><a href="reference/presets.html#svgwriter.library.colors.get">(in module svgwriter.library.colors)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.Registry.get">(Registry method)</a>
 </li>
@@ -2041,13 +2081,19 @@
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.patterns.hatch">hatch() (in module svgwriter.library.patterns)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow.head">head (Arrow property)</a>
+</li>
         <li><a href="reference/document.html#svgwriter.Document.heading">heading() (Document method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Heart">Heart (class in svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.heart">heart() (in module svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.BBox.height">height (BBox attribute)</a>
 
         <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Callout.height">(Callout property)</a>
+</li>
           <li><a href="reference/video.html#svgwriter.motion.video.Frame.height">(Frame attribute)</a>
 </li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Frame.height">(Frame property)</a>
@@ -2318,7 +2364,11 @@
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/paths.html#svgwriter.library.paths.Arc.kind">kind (Arc property)</a>
+
+        <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Wave.kind">(Wave property)</a>
 </li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -2419,13 +2469,15 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.LightSource">LightSource (class in svgwriter.model.elements.filters)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line">Line (class in svgwriter.model.elements.shapes)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock.line_height">line_height (TextBlock property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.LINE_THROUGH">LINE_THROUGH (TextDecoration attribute)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.lineage">lineage() (SmartRegistry method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.CalcMode.LINEAR">LINEAR (CalcMode attribute)</a>
 </li>
@@ -2446,6 +2498,8 @@
         <li><a href="reference/presets.html#svgwriter.Catalogue.list">list() (Catalogue method)</a>
 
         <ul>
+          <li><a href="reference/presets.html#svgwriter.library.colors.list">(in module svgwriter.library.colors)</a>
+</li>
           <li><a href="reference/presets.html#svgwriter.Registry.list">(Registry method)</a>
 </li>
         </ul></li>
@@ -2641,6 +2695,8 @@
 </li>
           <li><a href="reference/io.html#module-svgwriter.formats.io">svgwriter.formats.io</a>
 </li>
+          <li><a href="reference/presets.html#module-svgwriter.library.colors">svgwriter.library.colors</a>
+</li>
           <li><a href="reference/presets.html#module-svgwriter.library.effects">svgwriter.library.effects</a>
 </li>
           <li><a href="reference/presets.html#module-svgwriter.library.filters">svgwriter.library.filters</a>
@@ -2775,12 +2831,18 @@
 </li>
           <li><a href="reference/paths.html#svgwriter.library.registry.SizePresets.name_of">(SizePresets method)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.name_of">(SmartRegistry method)</a>
+</li>
         </ul></li>
         <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.namedview">namedview() (in module svgwriter.formats.inkscape)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.namespace">namespace (Element attribute)</a>
 </li>
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.namespaces">namespaces (SerializeOptions attribute)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.native">native() (SmartRegistry method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.native_for">native_for() (SmartRegistry method)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.effects.neon">neon() (in module svgwriter.library.effects)</a>
 
@@ -2790,12 +2852,12 @@
         </ul></li>
         <li><a href="reference/document.html#svgwriter.Document.nest">nest() (Document method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Restart.NEVER">NEVER (Restart attribute)</a>
 </li>
         <li><a href="reference/project.html#svgwriter.Project.new">new() (Project class method)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.new_layer">new_layer() (in module svgwriter.formats.inkscape)</a>
 </li>
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.newline">newline (SerializeOptions attribute)</a>
@@ -3052,10 +3114,16 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.place">place() (Transformable method)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.plain">plain (SerializeOptions attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/document.html#svgwriter.Document.plain">plain() (Document method)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Element.plain">(Element method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/video.html#svgwriter.motion.video.Frame.png">png (Frame attribute)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Point">Point (class in svgwriter.model.transform)</a>
@@ -3129,6 +3197,8 @@
 </li>
           <li><a href="reference/presets.html#svgwriter.Registry.prepare">(Registry method)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.prepare">(SmartRegistry method)</a>
+</li>
         </ul></li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Style.presentation_only">presentation_only() (Style method)</a>
 </li>
@@ -3199,10 +3269,14 @@
         <ul>
           <li><a href="reference/color.html#svgwriter.model.color.Color.r">(Color attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.r">(RegularPolygon property)</a>
+</li>
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.paint.RadialGradient">RadialGradient (class in svgwriter.model.elements.paint)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.radians">radians (Angle property)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.radians">[1]</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Gear.radius">radius (Gear property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.ranges">ranges (CharacterSelection attribute)</a>
 </li>
@@ -3275,6 +3349,8 @@
         <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Polyline.regular">regular() (Polyline class method)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.regular_polygon">regular_polygon() (in module svgwriter.library.paths)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon">RegularPolygon (class in svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.relative">relative (ArcTo attribute)</a>
 
@@ -3426,6 +3502,8 @@
 
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.CenterArc.rotation">(CenterArc attribute)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.rotation">(RegularPolygon property)</a>
 </li>
         </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.roughen">roughen() (in module svgwriter.ops)</a>
@@ -3632,8 +3710,12 @@
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Recorder.show">(Recorder method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/paths.html#svgwriter.library.paths.Star.sides">sides (Star property)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.sides">sides (RegularPolygon property)</a>
+
+        <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Star.sides">(Star property)</a>
 </li>
+        </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.simplify">simplify() (in module svgwriter.ops)</a>
 
         <ul>
@@ -3646,9 +3728,13 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.SingleInput">SingleInput (class in svgwriter.model.elements.filters)</a>
 </li>
-        <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.size">size (ProjectConfig attribute)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Cross.size">size (Cross property)</a>
 
         <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Heart.size">(Heart property)</a>
+</li>
+          <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.size">(ProjectConfig attribute)</a>
+</li>
           <li><a href="reference/video.html#svgwriter.motion.video.Scene.size">(Scene attribute)</a>
 </li>
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Sweep.size">(Sweep attribute)</a>
@@ -3663,8 +3749,6 @@
 </li>
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.filters.sketch">sketch() (in module svgwriter.library.filters)</a>
-</li>
-        <li><a href="reference/paths.html#svgwriter.library.paths.Star.skew">skew (Star property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.skew">skew() (Transformable method)</a>
 </li>
@@ -3695,6 +3779,10 @@
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Slider">Slider (class in svgwriter.tools.widgets)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Frame.slots">slots (Frame property)</a>
+</li>
+        <li><a href="reference/errors.html#svgwriter.errors.SmartObjectWarning">SmartObjectWarning</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry">SmartRegistry (class in svgwriter.library.registry)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Ease.smil">smil() (Ease method)</a>
 </li>
@@ -3748,6 +3836,8 @@
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.cascade.specified">specified() (in module svgwriter.model.attributes.cascade)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Spiral">Spiral (class in svgwriter.library.paths)</a>
+</li>
         <li><a href="reference/paths.html#svgwriter.library.paths.spiral">spiral() (in module svgwriter.library.paths)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.CalcMode.SPLINE">SPLINE (CalcMode attribute)</a>
@@ -3782,6 +3872,8 @@
         </ul></li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.CenterArc.start_angle">start_angle (CenterArc attribute)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.start_radius">start_radius (Spiral property)</a>
+</li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Control.starting_at">starting_at() (Control method)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.Registry.state">state() (Registry method)</a>
@@ -3800,12 +3892,12 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.paint.Stop">Stop (class in svgwriter.model.elements.paint)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/types.html#svgwriter.types.StopSpec">StopSpec (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.Face.stretch">stretch (Face attribute)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/io.html#svgwriter.formats.io.Strictness.STRICT">STRICT (Strictness attribute)</a>
 </li>
         <li><a href="reference/io.html#svgwriter.formats.io.Strictness">Strictness (class in svgwriter.formats.io)</a>
@@ -3930,6 +4022,13 @@
 
         <ul>
           <li><a href="reference/io.html#module-svgwriter.formats.io">module</a>
+</li>
+        </ul></li>
+        <li>
+    svgwriter.library.colors
+
+        <ul>
+          <li><a href="reference/presets.html#module-svgwriter.library.colors">module</a>
 </li>
         </ul></li>
         <li>
@@ -4199,6 +4298,8 @@
         </ul></li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Swatches">Swatches (class in svgwriter.tools.widgets)</a>
 </li>
+        <li><a href="reference/presets.html#svgwriter.library.colors.swatches">swatches() (in module svgwriter.library.colors)</a>
+</li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.sweep">sweep (ArcTo attribute)</a>
 
         <ul>
@@ -4401,6 +4502,8 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.text.VKern.tag">(VKern attribute)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Callout.tail">tail (Callout property)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.tan">tan() (Angle method)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.tan">[1]</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.tangent_at">tangent_at() (in module svgwriter.ops)</a>
@@ -4410,6 +4513,8 @@
         <li><a href="reference/ops.html#svgwriter.ops.taper">taper() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.target">target (IRI attribute)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Gear.teeth">teeth (Gear property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.Text">Text (class in svgwriter.model.elements.text)</a>
 
@@ -4457,14 +4562,14 @@
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.text_outline">text_outline() (in module svgwriter.ops)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/ops.html#svgwriter.ops.text_width">text_width() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock">TextBlock (class in svgwriter.model.layout)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration">TextDecoration (class in svgwriter.model.elements.text)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextPath">TextPath (class in svgwriter.model.elements.text)</a>
 </li>
         <li><a href="reference/batch.html#svgwriter.model.batch.texts">texts() (in module svgwriter.model.batch)</a>
@@ -4499,6 +4604,8 @@
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.themes">(ProjectConfig attribute)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Cross.thickness">thickness (Cross property)</a>
+</li>
         <li><a href="reference/presets.html#svgwriter.library.filters.threshold">threshold() (in module svgwriter.library.filters)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Ease.time_of">time_of() (Ease method)</a>
@@ -4575,6 +4682,16 @@
           <li><a href="reference/geometry.html#svgwriter.model.transform.TransformOp.to_matrix">(TransformOp method)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.to_matrix">(Translate method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arc.to_params">to_params() (Arc method)</a>
+
+        <ul>
+          <li><a href="reference/layout.html#svgwriter.model.layout.Frame.to_params">(Frame method)</a>
+</li>
+          <li><a href="reference/layout.html#svgwriter.model.layout.Spacer.to_params">(Spacer method)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Star.to_params">(Star method)</a>
 </li>
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.to_path">to_path() (CharacterSelection method)</a>
@@ -4685,7 +4802,11 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.TurbulenceType">TurbulenceType (class in svgwriter.model.elements.filters)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.turns">turns (Spiral property)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.Motion.tween">tween() (Motion method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Star.twist">twist (Star property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.TwoInputs">TwoInputs (class in svgwriter.model.elements.filters)</a>
 </li>
@@ -4761,10 +4882,10 @@
         </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.units_per_em">units_per_em (FaceMetrics attribute)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.Registry.unknown">unknown() (Registry method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/theme.html#svgwriter.model.theme.sheet.unknown_role_message">unknown_role_message() (in module svgwriter.model.theme.sheet)</a>
 </li>
         <li><a href="reference/errors.html#svgwriter.errors.UnknownAttributeError">UnknownAttributeError</a>
@@ -4779,6 +4900,8 @@
           <li><a href="reference/paths.html#svgwriter.library.registry.InterpolatorPresets.unregister">(InterpolatorPresets method)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.Registry.unregister">(Registry method)</a>
+</li>
+          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.unregister">(SmartRegistry method)</a>
 </li>
         </ul></li>
         <li><a href="reference/types.html#svgwriter.types.Update">Update (in module svgwriter.types)</a>
@@ -4919,12 +5042,16 @@
 </li>
         <li><a href="reference/presets.html#svgwriter.library.filters.watercolor">watercolor() (in module svgwriter.library.filters)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Wave">Wave (class in svgwriter.library.paths)</a>
+</li>
         <li><a href="reference/presets.html#svgwriter.library.filters.wave">wave() (in module svgwriter.library.filters)</a>
 
         <ul>
           <li><a href="reference/paths.html#svgwriter.library.paths.wave">(in module svgwriter.library.paths)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Wave.wavelength">wavelength (Wave property)</a>
+</li>
         <li><a href="reference/presets.html#svgwriter.library.patterns.waves">waves() (in module svgwriter.library.patterns)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.Face.weight">weight (Face attribute)</a>
@@ -4936,6 +5063,8 @@
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.BBox.width">width (BBox attribute)</a>
 
         <ul>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Callout.width">(Callout property)</a>
+</li>
           <li><a href="reference/video.html#svgwriter.motion.video.Frame.width">(Frame attribute)</a>
 </li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Frame.width">(Frame property)</a>
@@ -4950,13 +5079,15 @@
 </li>
           <li><a href="reference/attributes.html#svgwriter.model.attributes.ViewBox.width">(ViewBox attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Wave.width">(Wave property)</a>
+</li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/video.html#svgwriter.motion.video.behaviors.wiggle">wiggle() (in module svgwriter.motion.video.behaviors)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.effects.wind">wind() (in module svgwriter.library.effects)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.Motion.wipe">wipe() (Motion method)</a>
 </li>
         <li><a href="reference/document.html#svgwriter.Document.wireframe">wireframe() (Document method)</a>
@@ -5014,6 +5145,8 @@
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.BBox.x">(BBox attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Callout.x">(Callout property)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.x">(CurveTo attribute)</a>
 </li>
           <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.Guide.x">(Guide attribute)</a>
@@ -5034,25 +5167,31 @@
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.SmoothQuadTo.x">(SmoothQuadTo attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Wave.x">(Wave property)</a>
+</li>
         </ul></li>
-        <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.x1">x1 (CurveTo attribute)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow.x1">x1 (Arrow property)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.x1">(CurveTo attribute)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line.x1">(Line attribute)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.QuadTo.x1">(QuadTo attribute)</a>
 </li>
         </ul></li>
-        <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.x2">x2 (CurveTo attribute)</a>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow.x2">x2 (Arrow property)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.x2">(CurveTo attribute)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line.x2">(Line attribute)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.SmoothCurveTo.x2">(SmoothCurveTo attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.x_height">x_height (FaceMetrics attribute)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Align.X_MAX_Y_MAX">X_MAX_Y_MAX (Align attribute)</a>
@@ -5096,6 +5235,8 @@
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.BBox.y">(BBox attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Callout.y">(Callout property)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.y">(CurveTo attribute)</a>
 </li>
           <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.Guide.y">(Guide attribute)</a>
@@ -5116,20 +5257,26 @@
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.VLineTo.y">(VLineTo attribute)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.paths.Wave.y">(Wave property)</a>
+</li>
         </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.y1">y1 (CurveTo attribute)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow.y1">y1 (Arrow property)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.y1">(CurveTo attribute)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line.y1">(Line attribute)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.QuadTo.y1">(QuadTo attribute)</a>
 </li>
         </ul></li>
-        <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.y2">y2 (CurveTo attribute)</a>
+        <li><a href="reference/paths.html#svgwriter.library.paths.Arrow.y2">y2 (Arrow property)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo.y2">(CurveTo attribute)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line.y2">(Line attribute)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.pathdata.SmoothCurveTo.y2">(SmoothCurveTo attribute)</a>
@@ -5197,7 +5344,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="_static/documentation_options.js?v=28a45fd4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

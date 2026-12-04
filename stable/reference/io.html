@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Reading and writing SVG - svgwriter 2.26.0</title>
+        <title>Reading and writing SVG - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -210,6 +210,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -244,6 +245,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -358,7 +360,8 @@ prefixes declared by a parsed file) are declared once on the root too.</p></li>
 <li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Write plain SVG: every element and attribute outside the standard SVG, XLink and XML namespaces is
 left out, with the namespace declarations. That removes <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data (layers
 stay as <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> groups, <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> goes) and any other foreign namespace, such as
-metadata svgwriter may add. Defaults to False.</p></li>
+metadata svgwriter may add; smart objects are written as the elements they draw, without the
+<code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data that rebuilds them on opening. Defaults to False.</p></li>
 </ul>
 </dd>
 </dl>
@@ -674,20 +677,25 @@ the prolog for this call.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.formats.io.parse">
-<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.parser.Strictness"><span class="pre">Strictness</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Strictness.LENIENT</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/io/parser.html#parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.io.parse" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.parser.Strictness"><span class="pre">Strictness</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Strictness.LENIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/io/parser.html#parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.io.parse" title="Link to this definition">¶</a></dt>
 <dd><p>Parse SVG text into an element tree.</p>
 <p>Reads the text with <code class="docutils literal notranslate"><span class="pre">xml.etree</span></code> and rebuilds it with the library’s element
 classes, so the result can be edited and written back out. Attributes in
 other namespaces keep the prefix the source declared (<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>),
 and those declarations stay on the root, so writing the tree again uses the
 same prefixes. Inkscape rotation centres (<code class="docutils literal notranslate"><span class="pre">inkscape:transform-center-x</span></code> and
-<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.
+Smart objects saved by svgwriter come back as their classes when those are loaded (see the Smart
+objects guide); anything else opens as the plain SVG it draws, with a
+<a class="reference internal" href="errors.html#svgwriter.errors.SmartObjectWarning" title="svgwriter.errors.SmartObjectWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">SmartObjectWarning</span></code></a> saying why.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The document. A DOCTYPE and XML declaration are accepted.</p></li>
 <li><p><strong>strictness</strong> (<a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – What to do with unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>.</p></li>
+<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open smart objects as the plain SVG elements they draw, dropping their <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data.
+Defaults to False, which rebuilds them.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -721,7 +729,7 @@ same prefixes. Inkscape rotation centres (<code class="docutils literal notransl
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.formats.io.parse_file">
-<span class="sig-name descname"><span class="pre">parse_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><span class="pre">Strictness</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Strictness.LENIENT</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/io/parser.html#parse_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.io.parse_file" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">parse_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><span class="pre">Strictness</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Strictness.LENIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/io/parser.html#parse_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.io.parse_file" title="Link to this definition">¶</a></dt>
 <dd><p>Parse an SVG file.</p>
 <p>Reads the file as bytes, so the encoding declared in the XML prolog is honored.</p>
 <dl class="field-list simple">
@@ -730,6 +738,7 @@ same prefixes. Inkscape rotation centres (<code class="docutils literal notransl
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file to read.</p></li>
 <li><p><strong>strictness</strong> (<a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – What to do with unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>.</p></li>
+<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open smart objects as plain SVG elements (see <a class="reference internal" href="#svgwriter.formats.io.parse" title="svgwriter.formats.io.parse"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse()</span></code></a>). Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1002,7 +1011,7 @@ same prefixes. Inkscape rotation centres (<code class="docutils literal notransl
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

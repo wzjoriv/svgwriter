@@ -4,7 +4,7 @@ The [`demos/`](https://github.com/wzjoriv/svgwriter/tree/main/demos) folder hold
 Each one is an ordinary project, as `svgwriter new` makes them: `svgwriter.toml`, `main.py`, `theme.toml`,
 `components/`, `animations/` and `assets/`, and each uses several features together. Open a demo's folder
 and run `svgwriter preview` to see it live (with its controls, where it has them), or `svgwriter build` to
-write its outputs into `output/`. The [`examples/`](https://github.com/wzjoriv/svgwriter/tree/main/examples)
+write its outputs into `output/`. The [`tutorial/`](https://github.com/wzjoriv/svgwriter/tree/main/tutorial)
 stay short scripts about one topic each; see {doc}`guides/projects` for how projects work.
 
 Every demo also has a Jupyter notebook beside its `main.py`, named after the demo (`<name>/<name>.ipynb`), that

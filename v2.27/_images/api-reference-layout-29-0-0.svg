@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="106.25" viewBox="-2 -2 64 34" version="1.1">
+  <g svgwriter:smart="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}]}" svgwriter:hash="e8237ab7bf64432e">
+    <rect x="0" y="0" width="60" height="30" rx="6"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(25 10)"/>
+    <text font-size="12" transform="translate(17.5 19.1602)">Sale</text>
+  </g>
+</svg>

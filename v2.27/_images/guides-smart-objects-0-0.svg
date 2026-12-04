@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="200" viewBox="8 6 28 28" version="1.1">
+  <g transform="translate(10 8)" svgwriter:smart="__docs__.Badge" svgwriter:params="{&quot;label&quot;:&quot;A&quot;}" svgwriter:hash="18be207adf96c6ae">
+    <rect x="0" y="0" width="24" height="24" rx="4" fill="gold"/>
+    <text x="12" y="15.6" text-anchor="middle">A</text>
+  </g>
+</svg>

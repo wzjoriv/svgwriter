@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
-  <style id="s767311-svgwriter-theme" type="text/css">.s767311-role-surface { fill:#f4f6f8;stroke:none }
-.s767311-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
-    <g transform="translate(0.5 0.5)">
-      <rect x="0" y="0" width="200" height="29.4062" class="s767311-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
+  <style id="sb16ef0-svgwriter-theme" type="text/css">.sb16ef0-role-surface { fill:#f4f6f8;stroke:none }
+.sb16ef0-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:400,&quot;gap&quot;:10}" svgwriter:hash="3d591c32eb3ccc50">
+    <g transform="translate(0.5 0.5)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;width&quot;:&quot;50%&quot;,&quot;background&quot;:{&quot;$child&quot;:[0]}}" svgwriter:hash="c074d779f64710b5">
+      <rect x="0" y="0" width="200" height="29.4062" class="sb16ef0-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(8 18.8633)">Left</text>
     </g>
-    <g transform="translate(211)">
-      <rect x="0" y="0" width="56" height="56" class="s767311-role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(211)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;aspect_ratio&quot;:1.0,&quot;background&quot;:{&quot;$child&quot;:[0]}}" svgwriter:hash="2cdd202afee677b4">
+      <rect x="0" y="0" width="56" height="56" class="sb16ef0-role-surface" fill="#f4f6f8" stroke="none"/>
       <text font-size="12" transform="translate(8 18.8633)">Square</text>
     </g>
   </g>

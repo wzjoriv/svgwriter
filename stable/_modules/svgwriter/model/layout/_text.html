@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._text - svgwriter 2.26.0</title>
+        <title>svgwriter.model.layout._text - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -209,6 +209,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -243,6 +244,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -370,7 +372,7 @@
 
 <div class="viewcode-block" id="TextBlock">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.TextBlock">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Frame</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Frame</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"text_block"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Text that breaks into lines to fit the width it is given, as real ``&lt;text&gt;`` with ``&lt;tspan&gt;`` lines.</span>
 
 <span class="sd">    Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it</span>
@@ -413,6 +415,10 @@
 <span class="sd">    """</span>
 
     <span class="n">wraps</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_takes_children</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"max_lines"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_lines"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"ellipsis"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ellipsis"</span><span class="p">,</span> <span class="n">ELLIPSIS</span><span class="p">),</span>
+        <span class="s2">"line_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"line_height"</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_align"</span><span class="p">,</span> <span class="n">TEXT_ALIGN</span><span class="p">)}</span>
 <span class="w">    </span><span class="sd">"""Layouts may narrow a text block to fit; it wraps its lines."""</span>
     <span class="n">_drawn</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_line_boxes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -649,7 +655,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

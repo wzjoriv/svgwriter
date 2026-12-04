@@ -22,6 +22,7 @@ doc.save("badge.png", scale=3)
 
 start/installation
 start/quickstart
+start/tutorial
 demos
 ```
 
@@ -68,6 +69,7 @@ guides/widgets
 
 guides/units
 guides/inkscape
+guides/smart-objects
 guides/extending
 ```
 

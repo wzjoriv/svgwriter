@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
+  <g svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:&quot;5mm&quot;,&quot;gap&quot;:{&quot;$length&quot;:[3.0,&quot;mm&quot;]}}" svgwriter:hash="eeac006454076ab2">
     <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
     <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
   </g>

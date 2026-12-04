@@ -17,6 +17,9 @@ under [Composite shapes and effects](paths.md)) add your own to these catalogues
 .. automodule:: svgwriter.library.markers
    :members:
 
+.. automodule:: svgwriter.library.colors
+   :members:
+
 .. automodule:: svgwriter.library.effects
    :members:
 

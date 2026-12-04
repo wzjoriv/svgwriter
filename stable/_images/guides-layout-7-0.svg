@@ -1,16 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 180 120" version="1.1">
-  <style id="s735c40-svgwriter-theme" type="text/css">.s735c40-role-surface { fill:#f4f6f8;stroke:none }
-.s735c40-role-accent { fill:#fbbf24;stroke:none }
-.s735c40-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="133.3333" viewBox="-2 -2 180 120" version="1.1">
+  <style id="sefcb1d-svgwriter-theme" type="text/css">.sefcb1d-role-surface { fill:#f4f6f8;stroke:none }
+.sefcb1d-role-accent { fill:#fbbf24;stroke:none }
+.sefcb1d-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
   <defs>
-    <clipPath id="s735c40-clipPath1">
+    <clipPath id="sefcb1d-clipPath1">
+      <rect x="0" y="0" width="176" height="116"/>
+    </clipPath>
+    <clipPath id="sefcb1d-clipPath2">
+      <rect x="0" y="0" width="176" height="116"/>
+    </clipPath>
+    <clipPath id="sefcb1d-clipPath3">
+      <rect x="0" y="0" width="176" height="116"/>
+    </clipPath>
+    <clipPath id="sefcb1d-clipPath4">
       <rect x="0" y="0" width="176" height="116"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#s735c40-clipPath1)">
-    <rect x="0" y="0" width="176" height="116" rx="10" class="s735c40-role-surface" fill="#f4f6f8" stroke="none"/>
-    <rect x="0" y="0" width="160" height="100" class="s735c40-role-accent" transform="translate(8 8)" fill="#fbbf24" stroke="none"/>
+  <g clip-path="url(#sefcb1d-clipPath3)" svgwriter:smart="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3],&quot;state&quot;:{&quot;item&quot;:{&quot;pin&quot;:{&quot;$tuple&quot;:[&quot;center&quot;,&quot;top_right&quot;]},&quot;offset&quot;:{&quot;$tuple&quot;:[-6,6]}}}}],&quot;padding&quot;:8,&quot;clip&quot;:true,&quot;background&quot;:{&quot;$child&quot;:[0]},&quot;align&quot;:&quot;bottom_left&quot;}" svgwriter:hash="2ab5896613fd377b">
+    <rect x="0" y="0" width="176" height="116" rx="10" class="sefcb1d-role-surface" fill="#f4f6f8" stroke="none"/>
+    <rect x="0" y="0" width="160" height="100" class="sefcb1d-role-accent" transform="translate(8 8)" fill="#fbbf24" stroke="none"/>
     <text font-size="14" transform="translate(8 105.0332)">Lagoon</text>
-    <circle cx="0" cy="0" r="10" class="s735c40-role-title" transform="translate(170 6)" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700"/>
+    <circle cx="0" cy="0" r="10" class="sefcb1d-role-title" transform="translate(170 6)" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700"/>
   </g>
 </svg>

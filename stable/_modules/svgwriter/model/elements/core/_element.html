@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.core._element - svgwriter 2.26.0</title>
+        <title>svgwriter.model.elements.core._element - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -209,6 +209,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -243,6 +244,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -325,13 +327,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOXES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span><span class="p">,</span> <span class="n">FOLLOWERS</span><span class="p">,</span> <span class="n">HOVER_STYLE</span><span class="p">,</span> <span class="n">ISOLATED_LAYERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">_CURRENT</span><span class="p">,</span> <span class="n">Attributes</span><span class="p">,</span> <span class="n">Children</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._smart</span><span class="w"> </span><span class="kn">import</span> <span class="n">declare</span><span class="p">,</span> <span class="n">to_plain</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownAttributeError</span><span class="p">,</span> <span class="n">UnknownKeywordError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNOWN_ATTRIBUTES</span><span class="p">,</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">,</span> <span class="n">svg_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_value</span>
@@ -430,8 +433,17 @@
         <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">category</span><span class="p">:</span> <span class="n">Category</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">content</span><span class="p">:</span> <span class="n">ContentModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">smart</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">native</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register a new element class: by its SVG `tag`, or else as a smart object.</span>
+
+<span class="sd">        A subclass defined outside svgwriter becomes a smart object: saved files record its constructor</span>
+<span class="sd">        arguments, and opening them builds the class again (see the Smart objects guide). `smart` sets the</span>
+<span class="sd">        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``smart=False`` keeps the</span>
+<span class="sd">        class plain. `native` maps output formats to native writers (``{"pptx": write_badge}``).</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">category</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">category</span> <span class="o">=</span> <span class="n">category</span>
@@ -440,6 +452,7 @@
         <span class="k">if</span> <span class="n">tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">tag</span> <span class="o">=</span> <span class="n">tag</span>
             <span class="n">Element</span><span class="o">.</span><span class="n">_registry</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
+        <span class="n">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">smart</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -500,6 +513,10 @@
             <span class="n">_CURRENT</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="k">return</span>
         <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KNOWN_ATTRIBUTES</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"svgwriter"</span><span class="p">):</span>
+                <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>  <span class="c1"># a field of a user's own subclass (``self.label = ...``)</span>
+                <span class="n">_CURRENT</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">return</span>
             <span class="k">raise</span> <span class="n">UnknownAttributeError</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
@@ -658,6 +675,35 @@
         <span class="k">return</span> <span class="n">svg_value</span><span class="p">()</span> <span class="k">if</span> <span class="n">svg_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="k">else</span> <span class="n">value</span></div>
 
 
+<div class="viewcode-block" id="Element.plain">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element.plain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A copy made of SVG element classes only: smart objects inside become the elements they draw.</span>
+
+<span class="sd">        Layouts become plain groups (arranged first), shape classes plain paths or polygons, and</span>
+<span class="sd">        your own subclasses their SVG base class, so the copy saves as plain SVG with the same</span>
+<span class="sd">        drawing. The original is untouched.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Element</span>
+<span class="sd">            The plain copy.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        clone : A copy that keeps every class.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; column = svg.VStack(svg.rect(0, 0, 10, 4), svg.paths.Star(5, 5, 4), gap=2)</span>
+<span class="sd">        &gt;&gt;&gt; flat = column.plain()</span>
+<span class="sd">        &gt;&gt;&gt; type(flat).__name__, [type(child).__name__ for child in flat]</span>
+<span class="sd">        ('Group', ['Rect', 'Path'])</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">to_plain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span></div>
+
+
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">E</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">linked</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">E</span><span class="p">:</span> <span class="o">...</span>
     <span class="nd">@overload</span>
@@ -814,7 +860,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

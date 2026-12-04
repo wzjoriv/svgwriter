@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="101.8868" viewBox="-2 -2 106 54" version="1.1">
+  <style id="s85644e-svgwriter-theme" type="text/css">.s85644e-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="36" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9 13.0527)">Tab</text>
+    </g>
+    <g transform="translate(39.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(7.5 13.0527)">Q</text>
+    </g>
+    <g transform="translate(65.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(7 13.0527)">W</text>
+    </g>
+    <g transform="translate(0.5 26.5)">
+      <rect x="0" y="0" width="42.5" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9.25 13.0527)">Caps</text>
+    </g>
+    <g transform="translate(46 26.5)">
+      <rect x="0" y="0" width="23" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(8 13.0527)">A</text>
+    </g>
+    <g transform="translate(72 26.5)">
+      <rect x="0" y="0" width="29.5" height="23" class="s85644e-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(2.25 13.0527)">Enter</text>
+    </g>
+  </g>
+</svg>

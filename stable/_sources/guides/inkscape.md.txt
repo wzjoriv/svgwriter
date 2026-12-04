@@ -71,9 +71,9 @@ arm.rotate(30)                                          # turns around the same 
 
 Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside
 (`sodipodi:type="star"` or `"arc"`). These are svgwriter's own
-[parametric shapes](../reference/paths.md#parametric-stars-polygons-and-arcs): read from a file, they give
-`svg.paths.Star` and `svg.paths.Arc` views, and the parameters are saved back so they stay editable with
-Inkscape's tools.
+[shapes that keep their parameters](../reference/paths.md#shapes-that-keep-their-parameters): read from a
+file they are plain paths, `svg.paths.parametric(path)` turns one into a `svg.paths.Star` or
+`svg.paths.Arc` in place, and the parameters are saved back so they stay editable with Inkscape's tools.
 
 ```python
 import svgwriter as svg

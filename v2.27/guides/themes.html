@@ -1,0 +1,1300 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Projects" href="projects.html"><link rel="prev" title="Documents" href="documents.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Themes - svgwriter 2.27.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">2.27.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layout.html">Layout</a></li>
+<li class="toctree-l1"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fonts.html">Making fonts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documents &amp; output</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="documents.html">Documents</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="projects.html">Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rendering.html">Rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="batches.html">Performance and batches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Motion</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="animation.html">Animation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l1"><a class="reference internal" href="widgets.html">Widgets</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units.html">Units and angles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extending.html">Extending svgwriter</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/design.html">Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/conformance.html">Conformance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/inkscape.html">Inkscape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
+</ul>
+</li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/themes.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/themes.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="themes">
+<h1>Themes<a class="headerlink" href="#themes" title="Link to this heading">¶</a></h1>
+<p>A theme is a palette, fonts and the styles of named <em>roles</em>. Elements say what they are
+(<code class="docutils literal notranslate"><span class="pre">as_role(&quot;box&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">as_role(&quot;title&quot;)</span></code>) rather than which colors they use, and the document’s theme
+decides how each role looks. Changing the theme restyles the whole drawing.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Results"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">34</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>          <span class="c1"># builder shapes carry roles already</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">67</span><span class="p">)</span>
+
+<span class="n">dark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                  <span class="c1"># a still of the dark one, to compare</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"paper"</span>                               <span class="c1"># restyle everything</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()[:</span><span class="mi">200</span><span class="p">])</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-0-1.svg" />
+</figcaption>
+</figure>
+<section id="roles-in-the-output">
+<h2>Roles in the output<a class="headerlink" href="#roles-in-the-output" title="Link to this heading">¶</a></h2>
+<p>The SVG gets one <code class="docutils literal notranslate"><span class="pre">&lt;style</span> <span class="pre">id=&quot;svgwriter-theme&quot;&gt;</span></code> holding a <code class="docutils literal notranslate"><span class="pre">.role-&lt;name&gt;</span></code> rule for each role in use
+(<code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> becomes <code class="docutils literal notranslate"><span class="pre">.role-arrow-head</span></code>), and elements get the matching class. Nothing else changes, so
+the file stays portable: browsers, editors and every svgwriter renderer and exporter (PNG, PDF, EPS,
+PowerPoint, …) resolve the sheet. A themed file read back with <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> keeps its sheet; setting
+<code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> replaces the rules on output.</p>
+<p>Corner radii and radius (<code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>) are geometry, which SVG 1.1 style sheets cannot set, so a role
+that gives them writes them as attributes on its elements instead (an <code class="docutils literal notranslate"><span class="pre">rx</span></code> set on the element wins):
+<code class="docutils literal notranslate"><span class="pre">theme.replace(roles={&quot;card&quot;:</span> <span class="pre">{&quot;fill&quot;:</span> <span class="pre">&quot;{surface}&quot;,</span> <span class="pre">&quot;rx&quot;:</span> <span class="pre">&quot;6&quot;}})</span></code> rounds every card.</p>
+<section id="element-values-beat-roles">
+<h3>Element values beat roles<a class="headerlink" href="#element-values-beat-roles" title="Link to this heading">¶</a></h3>
+<p>An element’s own <code class="docutils literal notranslate"><span class="pre">fill=</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> and other presentation values always win over its role, whichever came
+first. Role rules would override plain attributes, as CSS rules do, so svgwriter keeps the element’s
+values in its inline <code class="docutils literal notranslate"><span class="pre">style</span></code>: <code class="docutils literal notranslate"><span class="pre">as_role</span></code> moves the ones already set there, and ones set afterwards with
+<code class="docutils literal notranslate"><span class="pre">el.fill</span> <span class="pre">=</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code> go there too.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">warn</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>   <span class="c1"># fill from the theme, stroke red</span>
+<span class="n">warn</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"gold"</span>                                           <span class="c1"># set after the role: still wins</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">warn</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"stroke"</span><span class="p">],</span> <span class="n">warn</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">],</span> <span class="n">warn</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-1-0.svg" />
+</figure>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Where the value comes from</p></th>
+<th class="head"><p>Wins over the role?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill=</span></code> when the element is made, then <code class="docutils literal notranslate"><span class="pre">.as_role(...)</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.as_role(...)</span></code>, then <code class="docutils literal notranslate"><span class="pre">el.fill</span> <span class="pre">=</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">style=</span></code> on the element</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>a fallback a library builder writes for viewers without the sheet (<code class="docutils literal notranslate"><span class="pre">svg.paths.outline</span></code> writes <code class="docutils literal notranslate"><span class="pre">stroke=&quot;black&quot;</span></code>)</p></td>
+<td><p>no: the role restyles it</p></td>
+</tr>
+<tr class="row-even"><td><p>a plain attribute in a file read with <code class="docutils literal notranslate"><span class="pre">Document.open</span></code></p></td>
+<td><p>no: the file is kept as written</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To let the theme decide again, remove the value: <code class="docutils literal notranslate"><span class="pre">el.fill</span> <span class="pre">=</span> <span class="pre">None</span></code>.</p>
+<p>Builder presets work the same way: <code class="docutils literal notranslate"><span class="pre">svg.paths.star(...,</span> <span class="pre">fill=&quot;gold&quot;)</span></code> keeps its gold fill and takes the
+rest of the <code class="docutils literal notranslate"><span class="pre">shape</span></code> role.</p>
+</section>
+</section>
+<section id="standard-roles">
+<h2>Standard roles<a class="headerlink" href="#standard-roles" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Look</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>filled with <code class="docutils literal notranslate"><span class="pre">background</span></code> / <code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code> fill, thin <code class="docutils literal notranslate"><span class="pre">border</span></code> stroke</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code>, <code class="docutils literal notranslate"><span class="pre">accent</span></code></p></td>
+<td><p>filled with <code class="docutils literal notranslate"><span class="pre">primary</span></code> / <code class="docutils literal notranslate"><span class="pre">accent</span></code> (registered builder shapes default to <code class="docutils literal notranslate"><span class="pre">shape</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shadow</span></code></p></td>
+<td><p>filled with <code class="docutils literal notranslate"><span class="pre">shadow</span></code>; draw it offset behind a shape</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outline</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code></p></td>
+<td><p>unfilled, thin <code class="docutils literal notranslate"><span class="pre">border</span></code> stroke</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">line</span></code></p></td>
+<td><p>unfilled, <code class="docutils literal notranslate"><span class="pre">primary</span></code> stroke</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arrow.line</span></code>, <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">foreground</span></code> stroke / fill; <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> also fills the <a class="reference internal" href="presets.html#markers"><span class="std std-ref">markers</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code></p></td>
+<td><p>filled with <code class="docutils literal notranslate"><span class="pre">primary</span></code>; the shapes of <a class="reference internal" href="presets.html#patterns"><span class="std std-ref">patterns</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filter.shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">filter.ink</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flood-color</span></code> <code class="docutils literal notranslate"><span class="pre">shadow</span></code> / <code class="docutils literal notranslate"><span class="pre">foreground</span></code> of shadow and outline <a class="reference internal" href="presets.html#filters"><span class="std std-ref">filters</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dot</span></code></p></td>
+<td><p>filled with <code class="docutils literal notranslate"><span class="pre">accent</span></code>, thin <code class="docutils literal notranslate"><span class="pre">primary</span></code> ring</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">code</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">foreground</span></code> text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
+<td><p>bold <code class="docutils literal notranslate"><span class="pre">primary</span></code> text</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subtitle</span></code>, <code class="docutils literal notranslate"><span class="pre">caption</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">muted</span></code> text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+<td><p>bold <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> text, for text on a <code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">foreground</span></code> text at the <a class="reference internal" href="#type-scale">type scale</a>’s <code class="docutils literal notranslate"><span class="pre">base</span></code> size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heading.1</span></code> … <code class="docutils literal notranslate"><span class="pre">heading.6</span></code></p></td>
+<td><p>bold <code class="docutils literal notranslate"><span class="pre">foreground</span></code> text, sized by the type scale (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code> largest)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quote</span></code></p></td>
+<td><p>italic <code class="docutils literal notranslate"><span class="pre">muted</span></code> text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p>underlined text in the <code class="docutils literal notranslate"><span class="pre">link</span></code> palette color (<code class="docutils literal notranslate"><span class="pre">secondary</span></code> unless a theme sets it)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footnote</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">muted</span></code> text one scale step below <code class="docutils literal notranslate"><span class="pre">base</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p>filled with the status colors</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="type-scale">
+<h2>Type scale<a class="headerlink" href="#type-scale" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">[fonts.scale]</span></code> sets the size of body text (<code class="docutils literal notranslate"><span class="pre">base</span></code>) and the factor between heading levels (<code class="docutils literal notranslate"><span class="pre">ratio</span></code>).
+<code class="docutils literal notranslate"><span class="pre">heading.5</span></code> and <code class="docutils literal notranslate"><span class="pre">body</span></code> are <code class="docutils literal notranslate"><span class="pre">base</span></code>, each level up multiplies by <code class="docutils literal notranslate"><span class="pre">ratio</span></code> (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code> is
+<code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">*</span> <span class="pre">ratio**4</span></code>), and <code class="docutils literal notranslate"><span class="pre">heading.6</span></code> and <code class="docutils literal notranslate"><span class="pre">footnote</span></code> are one step below. The default is base 14 and
+ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</span></code> and <code class="docutils literal notranslate"><span class="pre">print</span></code> use a gentler 1.2, <code class="docutils literal notranslate"><span class="pre">brutalist</span></code> a louder 1.333.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">157</span><span class="p">,</span> <span class="mi">175</span><span class="p">)):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Heading </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Body text at the base size"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A quote, muted and italic"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"quote"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A footnote"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">238</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"footnote"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-2-0.svg" />
+</figure>
+<p>Change the scale and every heading follows; a role entry still wins for one level:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">big</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">fonts</span><span class="o">=</span><span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"base"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}},</span>
+                                     <span class="n">roles</span><span class="o">=</span><span class="p">{</span><span class="s2">"heading.1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">}})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">big</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Bold claim"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Supporting point"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Details in body text."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">126</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-3-0.svg" />
+</figure>
+<p>In a theme file:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[fonts.scale]</span>
+<span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.333</span>
+
+<span class="k">[roles.heading.2]</span><span class="w">   </span><span class="c1"># one level of the scale, overridden</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.primary}"</span>
+</pre></div>
+</div>
+<p>Role names may have number segments (<code class="docutils literal notranslate"><span class="pre">heading.1</span></code>); the CSS class is <code class="docutils literal notranslate"><span class="pre">role-heading-1</span></code>. The
+<a class="reference internal" href="export.html"><span class="std std-doc">Markdown and Word readers</span></a> mark headings, paragraphs, quotes, lists and links with these
+roles, so an imported document restyles with <code class="docutils literal notranslate"><span class="pre">doc.theme</span> <span class="pre">=</span> <span class="pre">...</span></code>.</p>
+</section>
+<section id="role-effects">
+<h2>Role effects<a class="headerlink" href="#role-effects" title="Link to this heading">¶</a></h2>
+<p>A role can name an <code class="docutils literal notranslate"><span class="pre">effect</span></code>: any registered <a class="reference internal" href="presets.html#effects"><span class="std std-ref">effect</span></a>, and so any filter preset. Every element
+of the role gets it when the document is written, so switching <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> switches the effect too. Options follow
+the name, and may be references (<code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code>) that resolve against the theme:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">soft</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"card"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.surface}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.border}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"8"</span><span class="p">,</span>
+             <span class="s2">"effect"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"drop_shadow"</span><span class="p">,</span> <span class="s2">"dx"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"dy"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}},</span>
+<span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">soft</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">140</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"card"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-4-0.svg" />
+</figure>
+<p>A filter effect is built once per role and shared by its elements; its shadow colour comes from the
+<code class="docutils literal notranslate"><span class="pre">filter.shadow</span></code> role, so it follows the palette. Other effects (<code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">glass</span></code>, …) style each element as
+<code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;(...)</span></code> would, sized to it. An element’s own <code class="docutils literal notranslate"><span class="pre">filter</span></code> wins over a role’s filter effect. Like any
+filter, a role effect becomes a picture or is dropped in PowerPoint, Word and PDF (see
+<a class="reference internal" href="diagrams-and-office.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">pictures where an effect has no shape</span></a>). <code class="docutils literal notranslate"><span class="pre">&quot;effect&quot;:</span> <span class="pre">&quot;none&quot;</span></code> removes an effect in a variant; a role sets either <code class="docutils literal notranslate"><span class="pre">filter</span></code>
+or <code class="docutils literal notranslate"><span class="pre">effect</span></code>, not both.</p>
+<p>In a theme file, an effect is a name or an inline table:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[roles.card]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.surface}"</span>
+<span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"drop_shadow"</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">blur</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">4</span><span class="p">}</span>
+
+<span class="k">[roles.badge]</span>
+<span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"glow"</span>
+</pre></div>
+</div>
+</section>
+<section id="hand-drawn-roles-path-effects">
+<h2>Hand-drawn roles: path effects<a class="headerlink" href="#hand-drawn-roles-path-effects" title="Link to this heading">¶</a></h2>
+<p>A role can name a <code class="docutils literal notranslate"><span class="pre">path_effect</span></code>: any registered <a class="reference internal" href="presets.html"><span class="std std-doc">path effect</span></a> (<code class="docutils literal notranslate"><span class="pre">roughen</span></code>, <code class="docutils literal notranslate"><span class="pre">dash</span></code>, <code class="docutils literal notranslate"><span class="pre">taper</span></code>, <code class="docutils literal notranslate"><span class="pre">stamp</span></code>, or
+your own from <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.path_effect</span></code>). When the document is written, every shape of the role (rectangles,
+circles, lines, polygons, paths; not text or groups) is drawn as the <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> that <code class="docutils literal notranslate"><span class="pre">el.path_effect(name,</span> <span class="pre">...)</span></code>
+makes from it, so one theme can make a whole drawing look hand-drawn. The model keeps the original shapes;
+switching <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> switches the look. The path keeps the shape’s id, titles and animations. Options are those
+of the path effect and may be lengths with units (<code class="docutils literal notranslate"><span class="pre">&quot;1mm&quot;</span></code>), which follow the page; shapes without a <code class="docutils literal notranslate"><span class="pre">seed</span></code>
+option get one each, so equal shapes do not wobble alike.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">wobbly</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"box"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path_effect"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"roughen"</span><span class="p">,</span> <span class="s2">"segment"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"deviation"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}},</span>
+    <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path_effect"</span><span class="p">:</span> <span class="s2">"roughen"</span><span class="p">,</span> <span class="s2">"stroke-linecap"</span><span class="p">:</span> <span class="s2">"round"</span><span class="p">},</span>
+<span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">wobbly</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">134</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">106</span><span class="p">,</span> <span class="mi">46</span><span class="p">,</span> <span class="mi">134</span><span class="p">,</span> <span class="mi">46</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-5-0.svg" />
+</figure>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[roles.box]</span>
+<span class="n">path-effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"roughen"</span><span class="p">,</span><span class="w"> </span><span class="n">deviation</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">1.5</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The built-in <code class="docutils literal notranslate"><span class="pre">sketch</span></code> theme uses this: a paper-white ground, graphite outlines redrawn with a gentle wobble,
+a handwriting font list (<code class="docutils literal notranslate"><span class="pre">'Segoe</span> <span class="pre">Print',</span> <span class="pre">'Bradley</span> <span class="pre">Hand',</span> <span class="pre">'Comic</span> <span class="pre">Neue',</span> <span class="pre">'Comic</span> <span class="pre">Sans</span> <span class="pre">MS',</span> <span class="pre">'Chalkboard</span> <span class="pre">SE',</span> <span class="pre">cursive</span></code>) and a faint dashed grid.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"sketch"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"grid"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hand-drawn plan"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Collect"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">176</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">254</span><span class="p">,</span> <span class="mi">104</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">44</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ship"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">284</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"accent"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">220</span><span class="p">),</span> <span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">170</span><span class="p">),</span> <span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">220</span><span class="p">)])</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"success"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">290</span><span class="p">,</span> <span class="mi">196</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"dot"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"a quick caption"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">260</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-6-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;path_effect&quot;:</span> <span class="pre">&quot;none&quot;</span></code> removes one in a variant; state roles cannot add one. Names and options are checked
+when the theme is made: <code class="docutils literal notranslate"><span class="pre">roles.box.path-effect:</span> <span class="pre">unknown</span> <span class="pre">path</span> <span class="pre">effect</span> <span class="pre">'roughn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'roughen'?</span></code>.</p>
+</section>
+<section id="gradient-and-pattern-roles">
+<h2>Gradient and pattern roles<a class="headerlink" href="#gradient-and-pattern-roles" title="Link to this heading">¶</a></h2>
+<p>A role’s <code class="docutils literal notranslate"><span class="pre">fill</span></code> or <code class="docutils literal notranslate"><span class="pre">stroke</span></code> may be a gradient or pattern instead of a color: a preset named with its options
+(<code class="docutils literal notranslate"><span class="pre">{&quot;gradient&quot;:</span> <span class="pre">&quot;theme&quot;,</span> <span class="pre">&quot;angle&quot;:</span> <span class="pre">90}</span></code>, <code class="docutils literal notranslate"><span class="pre">{&quot;pattern&quot;:</span> <span class="pre">&quot;dots&quot;}</span></code>) or, in Python, a paint element. The role’s rule
+reads <code class="docutils literal notranslate"><span class="pre">fill:url(#role-card-fill)</span></code>, and the paint is built from the document’s theme into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> each time the
+document is written:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">banner</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"banner"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"gradient"</span><span class="p">:</span> <span class="s2">"theme"</span><span class="p">,</span> <span class="s2">"angle"</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"10"</span><span class="p">},</span>
+    <span class="s2">"panel"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"pattern"</span><span class="p">:</span> <span class="s2">"dots"</span><span class="p">,</span> <span class="s2">"gap"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.border}</span><span class="s2">"</span><span class="p">},</span>
+<span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">banner</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">88</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"banner"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">88</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"panel"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-7-0.svg" />
+</figure>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[roles.banner]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">gradient</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"theme"</span><span class="p">,</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">90</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Presets that leave colors to the theme work the same way outside roles: <code class="docutils literal notranslate"><span class="pre">svg.gradients.theme()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.gradients.blend()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients.mesh()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters.duotone()</span></code> and effects such as <code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">glass</span></code> or
+<code class="docutils literal notranslate"><span class="pre">embossed</span></code> remember that they read the theme, and a document with another palette rebuilds them from its own
+when it is written. A gradient made outside any <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block is dark in a dark document:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">paint</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">theme</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>          <span class="c1"># built with the default (light) palette</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paint</span><span class="p">)</span>    <span class="c1"># written with the dark primary and accent</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-8-0.svg" />
+</figure>
+</section>
+<section id="role-states">
+<h2>Role states<a class="headerlink" href="#role-states" title="Link to this heading">¶</a></h2>
+<p>A role named <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.hover</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.active</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.focus</span></code> styles the elements of <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;</span></code> in that state, as a
+<code class="docutils literal notranslate"><span class="pre">.role-&lt;role&gt;:hover</span></code> rule (<code class="docutils literal notranslate"><span class="pre">:active</span></code>, <code class="docutils literal notranslate"><span class="pre">:focus</span></code>). Elements keep <code class="docutils literal notranslate"><span class="pre">as_role(&quot;button&quot;)</span></code>; the state rules come with it.
+Viewers that are not interactive (images, PDF, video, office formats) show the resting state.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">ui</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"button"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"6"</span><span class="p">},</span>
+    <span class="s2">"button.hover"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=lighten(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
+    <span class="s2">"button.active"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=darken(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
+<span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">ui</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hover me"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="70" viewBox="0 0 200 70" version="1.1">
+  <style id="sadf7aa-svgwriter-theme" type="text/css">.sadf7aa-role-label { fill:#ffffff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700 }
+.sadf7aa-role-button { fill:#0f766e }
+.sadf7aa-role-button:hover { fill:#15a398 }
+.sadf7aa-role-button:active { fill:#094944 }</style>
+  <rect x="20" y="15" width="160" height="40" rx="6" class="sadf7aa-role-button" fill="#0f766e"/>
+  <text x="100" y="40" style="text-anchor:middle" class="sadf7aa-role-label" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700" text-anchor="middle">Hover me</text>
+</svg>
+</div></figure>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[roles.button.hover]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=lighten({palette.primary}, 0.1)"</span>
+</pre></div>
+</div>
+<p>A state needs its role in the theme and cannot add an effect. <code class="docutils literal notranslate"><span class="pre">el.interact.hover(fill=&quot;{palette.accent}&quot;)</span></code>
+also resolves references against the document theme.</p>
+</section>
+<section id="motion">
+<h2>Motion<a class="headerlink" href="#motion" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">[motion]</span></code> table sets what <code class="docutils literal notranslate"><span class="pre">element.animate</span></code> presets use when the caller gives no <code class="docutils literal notranslate"><span class="pre">dur</span></code> or <code class="docutils literal notranslate"><span class="pre">ease</span></code>: <code class="docutils literal notranslate"><span class="pre">duration</span></code>
+(seconds, default 1), <code class="docutils literal notranslate"><span class="pre">easing</span></code> (<code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">ease</span></code>, <code class="docutils literal notranslate"><span class="pre">ease-in</span></code>, <code class="docutils literal notranslate"><span class="pre">ease-out</span></code>, <code class="docutils literal notranslate"><span class="pre">ease-in-out</span></code>, <code class="docutils literal notranslate"><span class="pre">step-start</span></code>,
+<code class="docutils literal notranslate"><span class="pre">step-end</span></code>; default <code class="docutils literal notranslate"><span class="pre">linear</span></code>) and <code class="docutils literal notranslate"><span class="pre">stagger</span></code>, the step of <code class="docutils literal notranslate"><span class="pre">animate.stagger(...)</span></code> (seconds, default 0.2). The theme
+is the element’s document theme, else a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block’s; values a preset is given win.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">snappy</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">motion</span><span class="o">=</span><span class="p">{</span><span class="s2">"duration"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"easing"</span><span class="p">:</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="s2">"stagger"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">snappy</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span> <span class="o">+</span> <span class="mi">35</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"dot"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="n">row</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">stagger</span><span class="p">(</span><span class="s2">"fade_in"</span><span class="p">)</span>                 <span class="c1"># 0.4 s each, 0.1 s apart, easing out</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">snappy</span><span class="o">.</span><span class="n">motion</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">],</span> <span class="n">row</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-10-0.svg" />
+</figure>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[motion]</span>
+<span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span>
+<span class="n">easing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ease-out"</span>
+<span class="n">stagger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+</pre></div>
+</div>
+</section>
+<section id="built-in-themes">
+<h2>Built-in themes<a class="headerlink" href="#built-in-themes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Theme</p></th>
+<th class="head"><p>Character</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light</span></code></p></td>
+<td><p>the default: slate text, teal titles and shapes, amber dots</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dark</span></code></p></td>
+<td><p>light text on near-black, mint titles</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paper</span></code></p></td>
+<td><p>warm cream ground, brown ink</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">print</span></code></p></td>
+<td><p>for papers: serif fonts, dark grey text, ink-blue emphasis, orange second colour, no shadow</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td><p>black and white only, black borders and hard shadows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">noir</span></code></p></td>
+<td><p>dark paper: warm off-white on charcoal, pale blue accent, faint light shadow</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">brutalist</span></code></p></td>
+<td><p>yellow ground, black 2px borders and hard shadows, electric blue, heavy weights</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dracula</span></code>, <code class="docutils literal notranslate"><span class="pre">alucard</span></code></p></td>
+<td><p>the Dracula palette, dark and light</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">one-dark</span></code>, <code class="docutils literal notranslate"><span class="pre">one-light</span></code></p></td>
+<td><p>the One palettes, dark and light</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sketch</span></code></p></td>
+<td><p>hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both <code class="docutils literal notranslate"><span class="pre">background</span></code>
+and <code class="docutils literal notranslate"><span class="pre">surface</span></code>; titles, which are large, meet 3:1. <code class="docutils literal notranslate"><span class="pre">svg.themes.get(name)</span></code> returns one;
+<code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code> lists them, <code class="docutils literal notranslate"><span class="pre">svg.registry.theme.register(theme)</span></code> registers your own under its name, and
+<code class="docutils literal notranslate"><span class="pre">svg.registry.theme.unregister(name)</span></code> removes it again. A package can ship themes through the <code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code>
+entry-point group (see <a class="reference internal" href="extending.html"><span class="std std-doc">Extending svgwriter</span></a>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">dracula</span></code> and <code class="docutils literal notranslate"><span class="pre">alucard</span></code> follow the Dracula palette (MIT licensed, draculatheme.com); <code class="docutils literal notranslate"><span class="pre">one-dark</span></code> and
+<code class="docutils literal notranslate"><span class="pre">one-light</span></code> follow Atom’s One Dark and One Light themes (MIT licensed). Where an official comment grey is
+too faint for caption text, the theme uses a lighter grey from the same palette.</p>
+<p>Palette roles: <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">foreground</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code>, <code class="docutils literal notranslate"><span class="pre">muted</span></code>, <code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> (ink on
+<code class="docutils literal notranslate"><span class="pre">primary</span></code>), <code class="docutils literal notranslate"><span class="pre">secondary</span></code>, <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">shadow</span></code>. Unless a theme gives them, five
+are <a class="reference internal" href="#expressions">expressions</a> or references to the others:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">border</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=mix({palette.foreground},</span> <span class="pre">{palette.background},</span> <span class="pre">0.7)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">muted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=mix({palette.foreground},</span> <span class="pre">{palette.background},</span> <span class="pre">0.25)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shadow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=alpha({palette.foreground},</span> <span class="pre">0.2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_primary</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=readable({palette.primary},</span> <span class="pre">{palette.background},</span> <span class="pre">{palette.foreground})</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{palette.secondary}</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="variants">
+<h2>Variants<a class="headerlink" href="#variants" title="Link to this heading">¶</a></h2>
+<p>Themes are immutable. <code class="docutils literal notranslate"><span class="pre">replace</span></code> builds a variant: palette entries, font values and role properties merge
+into the original. Palette entries can be functions of the palette and role values functions of the
+theme, written with the typed <code class="docutils literal notranslate"><span class="pre">Color</span></code> methods (<code class="docutils literal notranslate"><span class="pre">lighten</span></code>, <code class="docutils literal notranslate"><span class="pre">darken</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">with_alpha</span></code>), so derived values
+follow their sources:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span>
+    <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">background</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)},</span>
+    <span class="n">fonts</span><span class="o">=</span><span class="p">{</span><span class="s2">"family"</span><span class="p">:</span> <span class="s2">"Georgia, serif"</span><span class="p">,</span> <span class="s2">"sizes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="mi">28</span><span class="p">}},</span>
+    <span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"box"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke-width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>                                  <span class="c1"># merged into the existing box role</span>
+        <span class="s2">"badge"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">},</span>  <span class="c1"># a new role</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s2">"box"</span><span class="p">),</span> <span class="n">brand</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">))</span>
+<span class="n">tag</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>
+<span class="n">tag</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-themes-11-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-11-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>A role value may also be a reference, <code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;{fonts.sizes.title}&quot;</span></code>, alone or inside
+text (<code class="docutils literal notranslate"><span class="pre">&quot;1px</span> <span class="pre">solid</span> <span class="pre">{palette.border}&quot;</span></code>), or an expression starting with <code class="docutils literal notranslate"><span class="pre">=</span></code>. Unknown roles and references and reference cycles
+raise <code class="docutils literal notranslate"><span class="pre">svg.errors.ThemeError</span></code> with the path of the value.</p>
+</section>
+<section id="light-and-dark">
+<h2>Light and dark<a class="headerlink" href="#light-and-dark" title="Link to this heading">¶</a></h2>
+<p>A theme can be paired with a dark theme, so a drawing follows the viewer’s light or dark setting. <code class="docutils literal notranslate"><span class="pre">dark=</span></code> takes a
+theme, a registered name, or the changes (<code class="docutils literal notranslate"><span class="pre">palette</span></code>, <code class="docutils literal notranslate"><span class="pre">fonts</span></code>, <code class="docutils literal notranslate"><span class="pre">roles</span></code>, <code class="docutils literal notranslate"><span class="pre">motion</span></code>) over the light side, which then
+follow the light side’s own changes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">duo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"duo"</span><span class="p">,</span> <span class="n">dark</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"palette"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#24201b"</span><span class="p">,</span> <span class="s2">"foreground"</span><span class="p">:</span> <span class="s2">"#efe6d8"</span><span class="p">,</span> <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#2f2a23"</span><span class="p">,</span>
+                <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#e0a37a"</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"#d9b45a"</span><span class="p">},</span>
+<span class="p">})</span>
+<span class="n">pictures</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">scheme</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">):</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">duo</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">color_scheme</span> <span class="o">=</span> <span class="n">scheme</span>                  <span class="c1"># one side each, for this page</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
+    <span class="n">pictures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-12-0.svg" />
+</figure>
+<p>SVG and HTML output write the dark side’s rules under <code class="docutils literal notranslate"><span class="pre">&#64;media</span> <span class="pre">(prefers-color-scheme:</span> <span class="pre">dark)</span></code>, so one file shows
+the right side in any browser. In notebooks the drawing follows the notebook’s own theme in VS Code and
+JupyterLab (by the classes their pages carry), and the system setting elsewhere; the plain attributes
+written for viewers that drop style sheets (GitHub) show the light side, and the sheet wins wherever it is
+read. Formats with one look (PNG, PDF, PowerPoint, Word, …) show the light side. <code class="docutils literal notranslate"><span class="pre">doc.color_scheme</span></code> picks:
+<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (the default) as above, or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> everywhere.</p>
+<p>Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
+light side. In a theme file, <code class="docutils literal notranslate"><span class="pre">dark</span></code> is a registered name or a table:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"duo"</span>
+<span class="n">extends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"paper"</span>
+
+<span class="k">[dark.palette]</span>
+<span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#24201b"</span>
+<span class="n">foreground</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#efe6d8"</span>
+
+<span class="k">[dark.roles.box]</span>
+<span class="n">stroke-width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</pre></div>
+</div>
+</section>
+<section id="expressions">
+<h2>Expressions<a class="headerlink" href="#expressions" title="Link to this heading">¶</a></h2>
+<p>An expression starts with <code class="docutils literal notranslate"><span class="pre">=</span></code>, like a spreadsheet formula: <code class="docutils literal notranslate"><span class="pre">&quot;=readable({palette.primary})&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;={fonts.sizes.text}</span> <span class="pre">*</span> <span class="pre">1.5&quot;</span></code> (spaces after the <code class="docutils literal notranslate"><span class="pre">=</span></code> are fine). A text value without the <code class="docutils literal notranslate"><span class="pre">=</span></code> is never
+evaluated: a color, a lone reference such as <code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code>, or CSS text with its references filled
+in, so <code class="docutils literal notranslate"><span class="pre">&quot;1px</span> <span class="pre">solid</span> <span class="pre">{palette.border}&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;12px/1.5</span> <span class="pre">serif&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;-0.02em&quot;</span></code> stay exactly as written.</p>
+<p>Palette entries and role values can compute from other values this way, in Python and in theme files alike.
+Derived values follow their sources: replacing <code class="docutils literal notranslate"><span class="pre">primary</span></code> changes everything computed from it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#7c3aed"</span><span class="p">,</span>
+        <span class="s2">"on_primary"</span><span class="p">:</span> <span class="s2">"=readable(</span><span class="si">{palette.primary}</span><span class="s2">)"</span><span class="p">,</span>
+        <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"=mix(</span><span class="si">{palette.primary}</span><span class="s2">, </span><span class="si">{palette.background}</span><span class="s2">, 0.4, 'oklch')"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">roles</span><span class="o">=</span><span class="p">{</span><span class="s2">"badge"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=lighten(</span><span class="si">{palette.accent}</span><span class="s2">, 0.2)"</span><span class="p">,</span>
+        <span class="s2">"font-size"</span><span class="p">:</span> <span class="s2">"=</span><span class="si">{fonts.sizes.text}</span><span class="s2"> * 1.5"</span><span class="p">,</span>
+        <span class="s2">"opacity"</span><span class="p">:</span> <span class="s2">"=if(is_dark(</span><span class="si">{palette.background}</span><span class="s2">), 0.9, 0.7)"</span><span class="p">,</span>
+    <span class="p">}},</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">))</span>
+<span class="n">tag</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>
+<span class="n">tag</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-themes-13-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-13-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Forms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Colors</p></td>
+<td><p>anything <code class="docutils literal notranslate"><span class="pre">svg.Color.parse</span></code> reads: names (<code class="docutils literal notranslate"><span class="pre">navy</span></code>), hex (<code class="docutils literal notranslate"><span class="pre">#0f766e</span></code>), <code class="docutils literal notranslate"><span class="pre">rgb()</span></code>, <code class="docutils literal notranslate"><span class="pre">hsl()</span></code>, <code class="docutils literal notranslate"><span class="pre">hwb()</span></code>, <code class="docutils literal notranslate"><span class="pre">lab()</span></code>, <code class="docutils literal notranslate"><span class="pre">lch()</span></code>, <code class="docutils literal notranslate"><span class="pre">oklab()</span></code>, <code class="docutils literal notranslate"><span class="pre">oklch()</span></code>, <code class="docutils literal notranslate"><span class="pre">color()</span></code>, <code class="docutils literal notranslate"><span class="pre">device-cmyk()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Numbers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12</span></code>, <code class="docutils literal notranslate"><span class="pre">0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">.5</span></code>, optionally with a unit (<code class="docutils literal notranslate"><span class="pre">2px</span></code>, <code class="docutils literal notranslate"><span class="pre">1mm</span></code>, <code class="docutils literal notranslate"><span class="pre">0.5em</span></code>, see <a class="reference internal" href="#lengths-with-units">lengths</a>); no exponents</p></td>
+</tr>
+<tr class="row-even"><td><p>Text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'oklch'</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, without escapes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conditions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>References</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{palette.primary}</span></code>, <code class="docutils literal notranslate"><span class="pre">{fonts.family}</span></code>, <code class="docutils literal notranslate"><span class="pre">{fonts.sizes.title}</span></code>, <code class="docutils literal notranslate"><span class="pre">{fonts.weights.bold}</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Arithmetic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code> and unary <code class="docutils literal notranslate"><span class="pre">-</span></code> on numbers, with parentheses</p></td>
+</tr>
+<tr class="row-even"><td><p>Comparisons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> on numbers; <code class="docutils literal notranslate"><span class="pre">==</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code> on values of one kind; not chained</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code> on conditions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lighten(c,</span> <span class="pre">amount)</span></code>, <code class="docutils literal notranslate"><span class="pre">darken(c,</span> <span class="pre">amount)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c</span></code> moved toward white or black in HSL; <code class="docutils literal notranslate"><span class="pre">amount</span></code> from 0 to 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tint(c,</span> <span class="pre">amount)</span></code>, <code class="docutils literal notranslate"><span class="pre">shade(c,</span> <span class="pre">amount)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c</span></code> mixed with white or black in OKLab, keeping its hue; <code class="docutils literal notranslate"><span class="pre">amount</span></code> from 0 to 1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mix(a,</span> <span class="pre">b,</span> <span class="pre">weight?,</span> <span class="pre">space?,</span> <span class="pre">hue?)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> blended toward <code class="docutils literal notranslate"><span class="pre">b</span></code> by <code class="docutils literal notranslate"><span class="pre">weight</span></code> (default 0.5) in a CSS <code class="docutils literal notranslate"><span class="pre">color-mix()</span></code> space: <code class="docutils literal notranslate"><span class="pre">'srgb'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'srgb-linear'</span></code>, <code class="docutils literal notranslate"><span class="pre">'display-p3'</span></code>, <code class="docutils literal notranslate"><span class="pre">'a98-rgb'</span></code>, <code class="docutils literal notranslate"><span class="pre">'rec2020'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'oklab'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xyz'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xyz-d50'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hsl'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hwb'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lch'</span></code> or <code class="docutils literal notranslate"><span class="pre">'oklch'</span></code>; <code class="docutils literal notranslate"><span class="pre">hue</span></code> is <code class="docutils literal notranslate"><span class="pre">'shorter'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'longer'</span></code>, <code class="docutils literal notranslate"><span class="pre">'increasing'</span></code> or <code class="docutils literal notranslate"><span class="pre">'decreasing'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha(c,</span> <span class="pre">a)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c</span></code> with opacity <code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">saturate(c,</span> <span class="pre">amount)</span></code>, <code class="docutils literal notranslate"><span class="pre">desaturate(c,</span> <span class="pre">amount)</span></code></p></td>
+<td><p>HSL saturation raised or lowered</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hue_shift(c,</span> <span class="pre">degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">complement(c)</span></code></p></td>
+<td><p>hue turned by <code class="docutils literal notranslate"><span class="pre">degrees</span></code>, or by 180</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grayscale(c)</span></code>, <code class="docutils literal notranslate"><span class="pre">invert(c)</span></code></p></td>
+<td><p>grey of the same luminance; inverted channels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">luminance(c)</span></code></p></td>
+<td><p>WCAG relative luminance, 0 to 1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contrast(a,</span> <span class="pre">b)</span></code></p></td>
+<td><p>WCAG contrast ratio, 1 to 21</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_dark(c)</span></code>, <code class="docutils literal notranslate"><span class="pre">is_light(c)</span></code></p></td>
+<td><p>a condition</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">readable(bg,</span> <span class="pre">a?,</span> <span class="pre">b?)</span></code></p></td>
+<td><p>of <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> (default black and white), the one with more contrast on <code class="docutils literal notranslate"><span class="pre">bg</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min(x,</span> <span class="pre">...)</span></code>, <code class="docutils literal notranslate"><span class="pre">max(x,</span> <span class="pre">...)</span></code></p></td>
+<td><p>the smallest or largest number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clamp(x,</span> <span class="pre">low,</span> <span class="pre">high)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span></code> kept within <code class="docutils literal notranslate"><span class="pre">low</span></code> and <code class="docutils literal notranslate"><span class="pre">high</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">round(x,</span> <span class="pre">digits?)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span></code> rounded to 0 (default) to 6 digits</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if(condition,</span> <span class="pre">then,</span> <span class="pre">else)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">then</span></code> or <code class="docutils literal notranslate"><span class="pre">else</span></code>; only the chosen one is evaluated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A palette entry must come out as a color; a role value as a color, number or text (a condition alone is
+an error: choose with <code class="docutils literal notranslate"><span class="pre">if</span></code>). Saving a theme writes expressions back as given, <code class="docutils literal notranslate"><span class="pre">=</span></code> included.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[palette]</span>
+<span class="n">primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#38bdf8"</span>
+<span class="n">on_primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=readable({palette.primary})"</span>
+<span class="n">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=mix({palette.foreground}, {palette.background}, 0.6, 'oklab')"</span>
+
+<span class="k">[roles.badge]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.primary}"</span>
+<span class="n">stroke</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=darken({palette.primary}, 0.3)"</span>
+<span class="n">stroke-width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=max(1, {fonts.sizes.text} / 10)"</span>
+</pre></div>
+</div>
+<section id="lengths-with-units">
+<h3>Lengths with units<a class="headerlink" href="#lengths-with-units" title="Link to this heading">¶</a></h3>
+<p>Role lengths may carry CSS units, written plainly (<code class="docutils literal notranslate"><span class="pre">&quot;stroke-width&quot;:</span> <span class="pre">&quot;0.5mm&quot;</span></code>) or in expressions
+(<code class="docutils literal notranslate"><span class="pre">&quot;=1mm</span> <span class="pre">+</span> <span class="pre">2pt&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;={fonts.sizes.text}</span> <span class="pre">*</span> <span class="pre">0.1em&quot;</span></code>). An expression computes in its first unit other than <code class="docutils literal notranslate"><span class="pre">px</span></code>:
+other absolute units (<code class="docutils literal notranslate"><span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code>, <code class="docutils literal notranslate"><span class="pre">pc</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">Q</span></code>) convert into it, plain numbers count in it, and
+the result is CSS text such as <code class="docutils literal notranslate"><span class="pre">&quot;1.7056mm&quot;</span></code>. Relative units (<code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>) cannot mix with another unit.
+When the document is written, absolute lengths become user units of the document: on a physically sized page
+(<code class="docutils literal notranslate"><span class="pre">size=&quot;a4&quot;</span></code>) they count in the page unit, as everywhere else, so <code class="docutils literal notranslate"><span class="pre">0.5mm</span></code> is half a millimetre on paper;
+elsewhere they convert at 96 per inch. <code class="docutils literal notranslate"><span class="pre">px</span></code> and relative units stay as written.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">fine</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"print"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span><span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke-width"</span><span class="p">:</span> <span class="s2">"=0.25mm * 2"</span><span class="p">},</span> <span class="s2">"box"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"2mm"</span><span class="p">}})</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a6-landscape"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">fine</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">85</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">52</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fine</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)[</span><span class="s2">"stroke-width"</span><span class="p">])</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-14-0.svg" />
+</figure>
+</section>
+<section id="fonts">
+<h3>Fonts<a class="headerlink" href="#fonts" title="Link to this heading">¶</a></h3>
+<p>When a document is written, the font families its text roles use are checked against registered fonts
+(<code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code>) and installed ones, once per family list. A family that looks like a typo of a known
+font warns with the closest names (<code class="docutils literal notranslate"><span class="pre">font</span> <span class="pre">family</span> <span class="pre">'Robotto'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">registered</span> <span class="pre">or</span> <span class="pre">installed;</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'Roboto'?</span></code>), and so does a list where nothing is available and no generic family (<code class="docutils literal notranslate"><span class="pre">serif</span></code>, <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>,
+<code class="docutils literal notranslate"><span class="pre">monospace</span></code>, <code class="docutils literal notranslate"><span class="pre">cursive</span></code>, <code class="docutils literal notranslate"><span class="pre">fantasy</span></code>) ends it. A registered family used by a theme is drawn with its own files in
+PNG and embedded in PDF; for SVG, <code class="docutils literal notranslate"><span class="pre">doc.embed_fonts()</span></code> writes it into the file (see <a class="reference internal" href="text.html#typography"><span class="std std-ref">Typography</span></a>).</p>
+</section>
+<section id="safety">
+<h3>Safety<a class="headerlink" href="#safety" title="Link to this heading">¶</a></h3>
+<p>Nothing in an expression, or anywhere in a theme file, runs Python. Expressions are read by a dedicated
+tokenizer and parser and evaluated over a fixed table of the functions above, each mapped to one
+<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> method or arithmetic helper; there is no <code class="docutils literal notranslate"><span class="pre">eval</span></code>, <code class="docutils literal notranslate"><span class="pre">exec</span></code> or <code class="docutils literal notranslate"><span class="pre">compile</span></code>, no attribute access,
+no imports and no string formatting, and names in a file are never looked up as Python names. Text without
+<code class="docutils literal notranslate"><span class="pre">=</span></code> is never evaluated at all. After <code class="docutils literal notranslate"><span class="pre">=</span></code>, anything outside the language is an error: names that are not
+functions from the table (<code class="docutils literal notranslate"><span class="pre">=__import__('os')</span></code>, <code class="docutils literal notranslate"><span class="pre">=eval(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">=a.b()</span></code>), unsupported operators (<code class="docutils literal notranslate"><span class="pre">**</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>)
+and exponents (<code class="docutils literal notranslate"><span class="pre">9e999</span></code>). Limits keep evaluation small:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limit</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Expression length</p></td>
+<td><p>512 characters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nesting of parentheses, calls and unary operators</p></td>
+<td><p>32 levels</p></td>
+</tr>
+<tr class="row-even"><td><p>Chain of palette references</p></td>
+<td><p>16 levels; cycles are errors</p></td>
+</tr>
+<tr class="row-odd"><td><p>Size of any number, written or computed</p></td>
+<td><p>1,000,000</p></td>
+</tr>
+<tr class="row-even"><td><p>Arguments of <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code></p></td>
+<td><p>16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every error is a <code class="docutils literal notranslate"><span class="pre">ThemeError</span></code> that names the key, and the file when one was loaded, with a short reason:
+<code class="docutils literal notranslate"><span class="pre">night.toml:</span> <span class="pre">palette.accent:</span> <span class="pre">lighten():</span> <span class="pre">argument</span> <span class="pre">2</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">between</span> <span class="pre">0</span> <span class="pre">and</span> <span class="pre">1,</span> <span class="pre">got</span> <span class="pre">5</span></code>.</p>
+</section>
+</section>
+<section id="errors-and-safety">
+<h2>Errors and safety<a class="headerlink" href="#errors-and-safety" title="Link to this heading">¶</a></h2>
+<p>Role values are checked once they resolve, so theme files are safe to take from untrusted sources:</p>
+<ul class="simple">
+<li><p>A value that could leave its CSS declaration (braces, <code class="docutils literal notranslate"><span class="pre">;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, <code class="docutils literal notranslate"><span class="pre">\</span></code>, comments or unbalanced
+quotes) is an error rather than text written into the <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet.</p></li>
+<li><p>Paints (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code>, <code class="docutils literal notranslate"><span class="pre">flood-color</span></code>, <code class="docutils literal notranslate"><span class="pre">lighting-color</span></code>, <code class="docutils literal notranslate"><span class="pre">color</span></code>) must parse as colors:
+names, hex, color functions, <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">currentColor</span></code> or <code class="docutils literal notranslate"><span class="pre">url(#id)</span></code>. References and expressions resolve
+first. <code class="docutils literal notranslate"><span class="pre">fill</span> <span class="pre">=</span> <span class="pre">&quot;#ff&quot;</span></code> fails with the role and property: <code class="docutils literal notranslate"><span class="pre">roles.box.fill:</span> <span class="pre">'#ff'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">color</span></code>.</p></li>
+<li><p>Property names must be presentation properties (or <code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>); a typo suggests the closest one,
+<code class="docutils literal notranslate"><span class="pre">roles.box.fil:</span> <span class="pre">unknown</span> <span class="pre">property</span> <span class="pre">'fil';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'fill'</span> <span class="pre">or</span> <span class="pre">'filter'?</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">filter</span></code> takes CSS filter functions (<code class="docutils literal notranslate"><span class="pre">blur(2px)</span></code>, <code class="docutils literal notranslate"><span class="pre">drop-shadow(...)</span></code>) or <code class="docutils literal notranslate"><span class="pre">url(#id)</span></code>; filter presets go in
+the <a class="reference internal" href="#role-effects"><code class="docutils literal notranslate"><span class="pre">effect</span></code></a> key. CSS motion (<code class="docutils literal notranslate"><span class="pre">transition</span></code>, <code class="docutils literal notranslate"><span class="pre">animation</span></code>) is rejected: animate with
+<code class="docutils literal notranslate"><span class="pre">element.animate</span></code> presets, whose defaults come from <a class="reference internal" href="#motion"><code class="docutils literal notranslate"><span class="pre">[motion]</span></code></a>, and style states with
+<a class="reference internal" href="#role-states">state roles</a>.</p></li>
+<li><p>Effect, gradient and pattern names and their options are checked when the theme is made, with the closest
+names suggested: <code class="docutils literal notranslate"><span class="pre">roles.card.effect:</span> <span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'drop_shadw';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'drop_shadow'?</span></code>,
+<code class="docutils literal notranslate"><span class="pre">effect</span> <span class="pre">'drop_shadow'</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">option</span> <span class="pre">'blurr';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'blur'?</span></code>.</p></li>
+<li><p>Unknown names suggest close ones: <code class="docutils literal notranslate"><span class="pre">theme.style(&quot;boxx&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;drak&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">el.as_role(&quot;boxx&quot;)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">as_role</span></code> checks as soon as the theme is known (the element’s document, or a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block), else
+when the document is written, where the error names the element.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with</span></code> blocks must close innermost first; leaving an outer theme early is an error.</p></li>
+<li><p>Hover styles (<code class="docutils literal notranslate"><span class="pre">el.interact.hover(fill=&quot;{palette.accent}&quot;)</span></code>) resolve references against the document
+theme each time it is written.</p></li>
+</ul>
+</section>
+<section id="using-a-theme">
+<h2>Using a theme<a class="headerlink" href="#using-a-theme" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">svg.Document(theme=...)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Theme</span></code> or a registered name; <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> reads or changes it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> makes a theme the default for documents created in the block. It is a context variable,
+so threads and async tasks each keep their own; outside any block the default is <code class="docutils literal notranslate"><span class="pre">light</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">theme.style(role)</span></code> gives a role’s resolved <code class="docutils literal notranslate"><span class="pre">Style</span></code>, for elements styled inline instead of by class;
+<code class="docutils literal notranslate"><span class="pre">theme.palette.primary</span></code> gives a single color.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"print"</span><span class="p">):</span>
+    <span class="n">figure</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+    <span class="n">figure</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">192</span><span class="p">,</span> <span class="mi">72</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+    <span class="n">figure</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Figure 1"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">figure</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-15-0.svg" />
+</figure>
+</section>
+<section id="theme-files">
+<h2>Theme files<a class="headerlink" href="#theme-files" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">theme.save(path)</span></code> writes TOML and <code class="docutils literal notranslate"><span class="pre">svg.Theme.load(path)</span></code> reads it. A file extends a registered theme
+(<code class="docutils literal notranslate"><span class="pre">light</span></code> unless <code class="docutils literal notranslate"><span class="pre">extends</span></code> says otherwise) and holds only literals, references and
+<a class="reference internal" href="#expressions">expressions</a>; nothing in it runs.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"night"</span>
+<span class="n">extends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dark"</span>
+
+<span class="k">[palette]</span>
+<span class="n">primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#38bdf8"</span>
+<span class="n">accent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.primary}"</span>
+<span class="n">on_primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"=readable({palette.primary})"</span>
+
+<span class="k">[fonts.sizes]</span>
+<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">26</span>
+
+<span class="k">[roles.title]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.primary}"</span>
+
+<span class="k">[roles.</span><span class="s2">"arrow.head"</span><span class="k">]</span>
+<span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{palette.accent}"</span>
+</pre></div>
+</div>
+<p>A file may also hold a <a class="reference internal" href="#motion"><code class="docutils literal notranslate"><span class="pre">[motion]</span></code></a> table and a <a class="reference internal" href="#light-and-dark"><code class="docutils literal notranslate"><span class="pre">dark</span></code></a> entry, and roles may give
+<code class="docutils literal notranslate"><span class="pre">effect</span></code>, <code class="docutils literal notranslate"><span class="pre">path-effect</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">stroke</span></code> as inline tables (<code class="docutils literal notranslate"><span class="pre">fill</span> <span class="pre">=</span> <span class="pre">{gradient</span> <span class="pre">=</span> <span class="pre">&quot;theme&quot;}</span></code>); saving writes them back the same way (a paint given as a Python element
+cannot be saved).</p>
+<p>Values are text (colors, CSS, references or <code class="docutils literal notranslate"><span class="pre">=</span></code> expressions), numbers, or color arrays: <code class="docutils literal notranslate"><span class="pre">[r,</span> <span class="pre">g,</span> <span class="pre">b]</span></code> or
+<code class="docutils literal notranslate"><span class="pre">[r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a]</span></code>, either all floats from 0 to 1 or all integers from 0 to 255 (a mix is an error). Font
+sizes and weights are numbers. <code class="docutils literal notranslate"><span class="pre">fonts.family</span></code> and <code class="docutils literal notranslate"><span class="pre">fonts.monospace</span></code> are a family name or a list of font
+files, relative to the theme file, loaded as an <code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code> (see <a class="reference internal" href="text.html#typography"><span class="std std-ref">Typography</span></a>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">extends</span></code> may also name another theme file: a value ending in <code class="docutils literal notranslate"><span class="pre">.toml</span></code> is a path relative to the file
+that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
+extend a file that extends <code class="docutils literal notranslate"><span class="pre">paper</span></code>), and a cycle is an error naming every file in it. Only
+<code class="docutils literal notranslate"><span class="pre">svg.Theme.load</span></code> reads such files, since <code class="docutils literal notranslate"><span class="pre">from_toml</span></code> has no folder to resolve against.</p>
+<p><code class="docutils literal notranslate"><span class="pre">extends</span></code> also takes a list, applied in order with later entries winning: <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">[&quot;dark&quot;,</span> <span class="pre">&quot;roles.toml&quot;]</span></code>
+starts from <code class="docutils literal notranslate"><span class="pre">dark</span></code>, then lays <code class="docutils literal notranslate"><span class="pre">roles.toml</span></code> (a built-in theme name or a <code class="docutils literal notranslate"><span class="pre">.toml</span></code> path relative to the file)
+over it. A listed file contributes only what it sets (and what it extends itself), so a file holding just
+<code class="docutils literal notranslate"><span class="pre">[roles]</span></code> adds roles without resetting the palette. Chains and cycle errors work as above, and <code class="docutils literal notranslate"><span class="pre">save</span></code> writes
+only what differs from the combined base.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="c1"># theme-dark.toml: everything else comes from theme.toml</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"kit-dark"</span>
+<span class="n">extends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme.toml"</span>
+
+<span class="k">[palette]</span>
+<span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#111827"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#f9fafb"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">save</span></code> writes what differs from the theme it <code class="docutils literal notranslate"><span class="pre">extends</span></code>: a variant made with <code class="docutils literal notranslate"><span class="pre">replace</span></code> on a registered theme
+extends that theme, so <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;dark&quot;).replace(name=&quot;night&quot;).save(path)</span></code> writes two lines. References
+and expressions are written as given, so they stay live; only values given as Python functions are written
+as the colors and numbers they produce (a role given as a function is written as the properties it returns,
+which a reader merges over the extended role). A theme read from a file remembers the file: saving it, or a
+<code class="docutils literal notranslate"><span class="pre">replace</span></code> variant of it, edits that text, so comments, blank lines and key order stay, and only edited or
+new keys change. A theme built directly with <code class="docutils literal notranslate"><span class="pre">svg.Theme(...)</span></code> is written in full.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">night</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">from_toml</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2"># Night, for slides</span>
+<span class="s2">extends = "dark"</span>
+
+<span class="s2">[palette]</span>
+<span class="s2">primary = "#38bdf8"   # sky blue</span>
+<span class="s2">"""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">night</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">})</span><span class="o">.</span><span class="n">to_toml</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="projects.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Projects</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="documents.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Documents</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Themes</a><ul>
+<li><a class="reference internal" href="#roles-in-the-output">Roles in the output</a><ul>
+<li><a class="reference internal" href="#element-values-beat-roles">Element values beat roles</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#standard-roles">Standard roles</a></li>
+<li><a class="reference internal" href="#type-scale">Type scale</a></li>
+<li><a class="reference internal" href="#role-effects">Role effects</a></li>
+<li><a class="reference internal" href="#hand-drawn-roles-path-effects">Hand-drawn roles: path effects</a></li>
+<li><a class="reference internal" href="#gradient-and-pattern-roles">Gradient and pattern roles</a></li>
+<li><a class="reference internal" href="#role-states">Role states</a></li>
+<li><a class="reference internal" href="#motion">Motion</a></li>
+<li><a class="reference internal" href="#built-in-themes">Built-in themes</a></li>
+<li><a class="reference internal" href="#variants">Variants</a></li>
+<li><a class="reference internal" href="#light-and-dark">Light and dark</a></li>
+<li><a class="reference internal" href="#expressions">Expressions</a><ul>
+<li><a class="reference internal" href="#lengths-with-units">Lengths with units</a></li>
+<li><a class="reference internal" href="#fonts">Fonts</a></li>
+<li><a class="reference internal" href="#safety">Safety</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#errors-and-safety">Errors and safety</a></li>
+<li><a class="reference internal" href="#using-a-theme">Using a theme</a></li>
+<li><a class="reference internal" href="#theme-files">Theme files</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    </body>
+</html>

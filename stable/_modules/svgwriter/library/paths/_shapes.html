@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._shapes - svgwriter 2.26.0</title>
+        <title>svgwriter.library.paths._shapes - svgwriter 2.27.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.26.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.26.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.26.0</span>
+  <span class="sidebar-versions-label">2.27.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -209,6 +209,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -243,6 +244,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -365,7 +367,7 @@
                      <span class="o">*</span><span class="p">,</span> <span class="n">flatsided</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">corner_radius</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"corner_radius= does not apply to parametric stars; set Star.rounded instead"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Star</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="n">flatsided</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Star</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">flatsided</span><span class="o">=</span><span class="n">flatsided</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
 <span class="nd">@overload</span>
@@ -422,8 +424,8 @@
 <span class="sd">        Radius of the circular fillet at every tip and notch; it shrinks where the star is too small</span>
 <span class="sd">        for it. Defaults to 0 (sharp).</span>
 <span class="sd">    parametric : bool, optional</span>
-<span class="sd">        Build a path that keeps its star parameters, editable afterwards through</span>
-<span class="sd">        :class:`Star` (and with Inkscape's star tool). Defaults to False.</span>
+<span class="sd">        Return a :class:`Star`, which keeps its parameters: assigning one redraws it, Inkscape's star</span>
+<span class="sd">        tool edits it, and a saved file opens as a ``Star`` again. Defaults to False.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`</span>
 <span class="sd">        (:class:`~svgwriter.model.elements.Path` when rounded or `parametric`).</span>
@@ -634,8 +636,7 @@
 <span class="sd">    corner_radius : float, optional</span>
 <span class="sd">        Radius of the circular fillet at every corner. Defaults to 0 (sharp).</span>
 <span class="sd">    parametric : bool, optional</span>
-<span class="sd">        Build a path that keeps its polygon parameters (a flat-sided :class:`Star`),</span>
-<span class="sd">        editable afterwards through :class:`Star` (and with Inkscape's star tool).</span>
+<span class="sd">        Return a flat-sided :class:`Star`, which keeps its parameters (see :func:`star`).</span>
 <span class="sd">        Defaults to False.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`</span>
@@ -715,7 +716,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=4c6b8f90"></script>
+</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

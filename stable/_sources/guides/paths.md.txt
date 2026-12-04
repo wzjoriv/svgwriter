@@ -19,6 +19,10 @@ Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to
 Each takes `relative=True` for the lowercase command. Path data text works too: `svg.path("M0 0 H10")`.
 `svg.path()` is the one way to build path data step by step; `doc.path(...)` does the same inside a document.
 
+Every coordinate pair can be a point (a `svg.Point` or an `(x, y)` tuple): `.move_to(start).curve_to(c1, c2, end)`, and the shapes take one too: `svg.line(a, b)`, `svg.circle(center, 5)`, `svg.ellipse(center, 8, 3)`, `svg.rect(corner, 20, 10)`, `svg.text("a", at)`. Plain numbers work as always.
+
+A line, polyline or open path that nothing strokes (no `stroke` on it or a group above, no theme role or style rule giving one) is drawn in the theme's foreground colour when the document is written, so `doc.line(a, b)` is visible; the stroke is 1 wide unless a width is set or inherited. Set a stroke, or `stroke="none"`, and nothing is added. Filled shapes keep SVG's default.
+
 ## Several shapes in one path
 
 Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,
@@ -83,10 +87,10 @@ print(moved.tag)
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
 `star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
 (sine, triangle, square), `callout` (a speech bubble), `arrow`, `cross`, `grid` (graph paper), plus the
-themed `dot`, `dashed_line` and `outline`. With `parametric=True`, `star` and `regular_polygon` stay
-editable: `svg.paths.parametric(el)` returns the `Star` behind one (`sides`, `outer`, `inner`, `rounded`, `angle`;
-assign, then `redraw()`), and `Arc` does the same for ellipses, arcs and pie slices. Add shapes of your
-own with `@svg.registry.shape`.
+themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
+`Heart`, `Spiral`, `Wave`, `Callout`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
+their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
+again ([smart objects](smart-objects.md)). Add shapes of your own with `@svg.registry.shape`.
 
 ```python
 row = svg.Document()
@@ -98,8 +102,9 @@ row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="n
 row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
 row.fit(padding=6)
-star = svg.paths.star(0, 0, 10, parametric=True)
-print(svg.paths.parametric(star).sides)   # the editable parameters behind the path
+star = svg.paths.Star(0, 0, 10)
+star.sides = 6                            # redrawn with six tips
+print(star.sides)
 ```
 
 ## Nodes as arrays
