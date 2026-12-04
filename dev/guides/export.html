@@ -440,7 +440,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.tif</span></code> <code class="docutils literal notranslate"><span class="pre">.tiff</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK, with <code class="docutils literal notranslate"><span class="pre">intent=</span></code>; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>ICO</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ico</span></code></p></td>
@@ -458,7 +458,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc</span></code> output intent; <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
+<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent (<a class="reference internal" href="print-and-colour.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>

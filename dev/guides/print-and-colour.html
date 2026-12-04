@@ -388,8 +388,6 @@ profiles are parsed once):</p>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">)</span>               <span class="c1"># tagged sRGB, pixels unchanged</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># pixels converted to Display P3, profile in iCCP</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.jpg"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># profile in APP2 segments</span>
-<span class="c1"># swatch.save("press.tif", icc=open("press.icc", "rb").read(), dpi=300)   # CMYK ink for a CMYK profile</span>
-<span class="c1"># swatch.save("print.pdf", icc=open("press.icc", "rb").read())            # PDF/X-style output intent</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -416,15 +414,78 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 <td><p>the same, or CMYK profile bytes: the file is CMYK, flattened on white since ink has no alpha</p></td>
 </tr>
 <tr class="row-even"><td><p>PDF</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> adds an sRGB output intent (as PDF/A expects); CMYK profile bytes add a PDF/X-style intent naming the press condition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> keeps sRGB and adds an sRGB output intent (as PDF/A expects); CMYK profile bytes make a CMYK print file (see <a class="reference internal" href="#printing">Printing</a>)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A PDF keeps its colours as sRGB DeviceRGB: skia’s PDF backend writes no other colour space and no
-CMYK, so the intent is appended as an incremental update and a non-sRGB RGB profile is refused rather
-than silently reinterpreting the colours; a RIP converts the RGB to the press condition named by a
-CMYK intent. Without the extra, <code class="docutils literal notranslate"><span class="pre">icc=</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming it.</p>
+<p>Without the extra, <code class="docutils literal notranslate"><span class="pre">icc=</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming it.</p>
+</section>
+<section id="printing">
+<h2>Printing<a class="headerlink" href="#printing" title="Link to this heading">¶</a></h2>
+<p>A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
+the shop for its ICC profile (or use the standard one it names, such as FOGRA39 for coated paper in
+Europe or GRACoL in North America) and pass its bytes as <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span><span class="p">,</span> <span class="n">spaces</span>
+
+<span class="n">press</span> <span class="o">=</span> <span class="n">Profile</span><span class="o">.</span><span class="n">from_space</span><span class="p">(</span><span class="n">spaces</span><span class="o">.</span><span class="n">cmyk</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">()</span>   <span class="c1"># a stand-in; use open("press.icc", "rb").read()</span>
+
+<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"business-card"</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0b3d91"</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">)))</span>
+<span class="n">card</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ada Lovelace"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                      <span class="c1"># CMYK PDF, ready for the press</span>
+<span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.tif"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>             <span class="c1"># CMYK TIFF at print resolution</span>
+<span class="n">preview</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">proof</span><span class="p">(</span><span class="n">press</span><span class="p">,</span> <span class="n">gamut_warning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># what the paper will show, unprintable colours in magenta</span>
+<span class="n">preview</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card-proof.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-print-and-colour-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-print-and-colour-3-1.svg" />
+</figcaption>
+</figure>
+<p>The PDF is written in the press’s ink: every fill, stroke and gradient becomes CMYK values, images are
+converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop’s RIP
+prints the values as they are. Text stays text, links stay links and the page keeps its exact size.</p>
+<p><code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses how colours the press cannot reach (vivid greens, saturated blues, the brightest
+screen colours) are brought into its range; the same option works for the PDF, the TIFF and the proof:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">intent=</span></code></p></th>
+<th class="head"><p>Use it for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;relative-colorimetric&quot;</span></code> (default)</p></td>
+<td><p>Most work: colours the press can print stay exact, the rest move to the nearest printable colour. Black point compensation maps the darkest black to the press’s darkest ink.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;perceptual&quot;</span></code></p></td>
+<td><p>Photos and smooth gradients full of vivid colour: the whole range is compressed, so differences between colours survive.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;saturation&quot;</span></code></p></td>
+<td><p>Charts and diagrams, where vivid separate colours matter more than exact ones.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;absolute-colorimetric&quot;</span></code></p></td>
+<td><p>Proofs that imitate another paper, including its tint.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">doc.proof(icc)</span></code> shows the result on screen before anything is printed: it renders the page on white
+paper, converts it to the press’s ink and back, and returns a document of the same size holding that
+preview. <code class="docutils literal notranslate"><span class="pre">gamut_warning=True</span></code> paints every colour the press cannot reproduce in flat magenta (or
+pass a colour), so you can adjust them while they are still yours to choose; <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> renders it at
+print resolution.</p>
+<p>Photos keep their print data. An image opened with <code class="docutils literal notranslate"><span class="pre">svg.Image.open</span></code> from a CMYK JPEG and left
+unedited goes into the PDF as the original file: its ink values reach the press unchanged, with its
+own profile attached when it came from another press. An unedited JPEG with its own RGB profile
+(Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
+squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.</p>
+<p>A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
+gradients with <code class="docutils literal notranslate"><span class="pre">spreadMethod=&quot;reflect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;repeat&quot;</span></code>, which are written as small programs. Soft
+masks are left as they are, since they hold coverage, not ink.</p>
 </section>
 </section>
 
@@ -486,6 +547,7 @@ CMYK intent. Without the extra, <code class="docutils literal notranslate"><span
 <li><a class="reference internal" href="#">Print and colour</a><ul>
 <li><a class="reference internal" href="#physical-size">Physical size</a></li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
+<li><a class="reference internal" href="#printing">Printing</a></li>
 </ul>
 </li>
 </ul>

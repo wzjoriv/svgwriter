@@ -52,8 +52,6 @@ swatch.rect(0, 0, 80, 40, fill="#00c853")        # a saturated green: it shifts 
 swatch.save("swatch.png", icc="srgb")               # tagged sRGB, pixels unchanged
 swatch.save("swatch.png", icc="display-p3")         # pixels converted to Display P3, profile in iCCP
 swatch.save("swatch.jpg", icc="display-p3")         # profile in APP2 segments
-# swatch.save("press.tif", icc=open("press.icc", "rb").read(), dpi=300)   # CMYK ink for a CMYK profile
-# swatch.save("print.pdf", icc=open("press.icc", "rb").read())            # PDF/X-style output intent
 ```
 
 Wide-gamut colours (`oklch(...)`, `color(display-p3 ...)`) keep their own space through theme
@@ -66,9 +64,57 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 |---|---|
 | PNG, APNG, JPEG | `"srgb"`, `"display-p3"` or RGB profile bytes; the pixels are converted and the profile embedded |
 | TIFF | the same, or CMYK profile bytes: the file is CMYK, flattened on white since ink has no alpha |
-| PDF | `"srgb"` adds an sRGB output intent (as PDF/A expects); CMYK profile bytes add a PDF/X-style intent naming the press condition |
+| PDF | `"srgb"` keeps sRGB and adds an sRGB output intent (as PDF/A expects); CMYK profile bytes make a CMYK print file (see [Printing](#printing)) |
 
-A PDF keeps its colours as sRGB DeviceRGB: skia's PDF backend writes no other colour space and no
-CMYK, so the intent is appended as an incremental update and a non-sRGB RGB profile is refused rather
-than silently reinterpreting the colours; a RIP converts the RGB to the press condition named by a
-CMYK intent. Without the extra, `icc=` raises an `ImportError` naming it.
+Without the extra, `icc=` raises an `ImportError` naming it.
+
+## Printing
+
+A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
+the shop for its ICC profile (or use the standard one it names, such as FOGRA39 for coated paper in
+Europe or GRACoL in North America) and pass its bytes as `icc=`:
+
+```python
+from lcms2 import Profile, spaces
+
+press = Profile.from_space(spaces.cmyk).to_bytes()   # a stand-in; use open("press.icc", "rb").read()
+
+card = svg.Document(size="business-card")
+card.rect(0, 0, 3.5, 2, fill="#0b3d91")
+card.rect(0.2, 0.2, 3.1, 1.6, fill=svg.LinearGradient(svg.Stop(0, "gold"), svg.Stop(1, "tomato")))
+card.text("Ada Lovelace", x=0.3, y=1.1, font_size=0.3, fill="white")
+card.save("card.pdf", icc=press)                      # CMYK PDF, ready for the press
+card.save("card.tif", icc=press, dpi=300)             # CMYK TIFF at print resolution
+preview = card.proof(press, gamut_warning=True)       # what the paper will show, unprintable colours in magenta
+preview.save("card-proof.png")
+```
+
+The PDF is written in the press's ink: every fill, stroke and gradient becomes CMYK values, images are
+converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop's RIP
+prints the values as they are. Text stays text, links stay links and the page keeps its exact size.
+
+`intent=` chooses how colours the press cannot reach (vivid greens, saturated blues, the brightest
+screen colours) are brought into its range; the same option works for the PDF, the TIFF and the proof:
+
+| `intent=` | Use it for |
+|---|---|
+| `"relative-colorimetric"` (default) | Most work: colours the press can print stay exact, the rest move to the nearest printable colour. Black point compensation maps the darkest black to the press's darkest ink. |
+| `"perceptual"` | Photos and smooth gradients full of vivid colour: the whole range is compressed, so differences between colours survive. |
+| `"saturation"` | Charts and diagrams, where vivid separate colours matter more than exact ones. |
+| `"absolute-colorimetric"` | Proofs that imitate another paper, including its tint. |
+
+`doc.proof(icc)` shows the result on screen before anything is printed: it renders the page on white
+paper, converts it to the press's ink and back, and returns a document of the same size holding that
+preview. `gamut_warning=True` paints every colour the press cannot reproduce in flat magenta (or
+pass a colour), so you can adjust them while they are still yours to choose; `dpi=` renders it at
+print resolution.
+
+Photos keep their print data. An image opened with `svg.Image.open` from a CMYK JPEG and left
+unedited goes into the PDF as the original file: its ink values reach the press unchanged, with its
+own profile attached when it came from another press. An unedited JPEG with its own RGB profile
+(Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
+squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.
+
+A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
+gradients with `spreadMethod="reflect"` or `"repeat"`, which are written as small programs. Soft
+masks are left as they are, since they hold coverage, not ink.
