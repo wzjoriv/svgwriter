@@ -1,0 +1,109 @@
+"""# Project: a slide deck
+
+You will build: a four-slide talk about a field trip, with a map, a matplotlib chart and a formula, saved as
+one PowerPoint deck, one PDF and a contact sheet of all slides.
+
+Run it from this folder with ``python slide_deck.py``, or open ``slide_deck.ipynb``. The PowerPoint file needs
+``pip install "pysvgwriter[office]"``; the chart slide needs matplotlib and the formula needs ``[math]``.
+
+Skills from this module: formats (lesson 1), print sizes (lesson 2), PowerPoint (lesson 3), formulas
+(lesson 4), charts (lesson 5) and maps (lesson 6).
+"""
+
+import importlib.util
+
+import svgwriter as svg
+
+# %% [markdown]
+# Every slide starts from the same function, so the deck looks like one piece. Slides are 16:9.
+
+# %%
+WIDTH, HEIGHT = 480, 270
+
+
+def slide(title: str, subtitle: str = "") -> svg.Document:
+    """An empty slide with a title, a subtitle and a coloured edge."""
+    doc = svg.Document(WIDTH, HEIGHT, theme="light")
+    doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
+    doc.rect(0, 0, 8, HEIGHT).as_role("shape")
+    doc.text(title, x=32, y=52).as_role("title")
+    if subtitle:
+        doc.text(subtitle, x=32, y=76).as_role("caption")
+    return doc
+
+
+cover = slide("Our trip to Pebble Island", "Class 4B, spring field trip")
+cover += svg.paths.star(410, 190, 40, 18)
+cover
+
+# %% [markdown]
+# A map slide drawn from GeoJSON, as in lesson 6.
+
+# %%
+ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3, 2.2], [0, 0]]
+where = slide("Where we went", "Three days, three towns")
+island = svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=26).update(fill="#bbf7d0",
+                                                                                    stroke="#15803d")
+where.add(island).place(WIDTH / 2, 175)
+for x, y, name in ((200, 135, "Northport"), (285, 180, "Mill End"), (180, 210, "Saltby")):
+    where.circle(x, y, 5, fill="#b91c1c")
+    where.text(name, x=x + 9, y=y + 4, font_size=11).as_role("text")
+where
+
+# %% [markdown]
+# A chart slide: a matplotlib figure added like any shape. Without matplotlib the slide draws its own bars.
+
+# %%
+BIRDS = {"gulls": 34, "herons": 6, "terns": 18, "puffins": 11}
+seen = slide("Birds we counted")
+if importlib.util.find_spec("matplotlib") is not None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(4.2, 1.9))
+    ax.bar(list(BIRDS), list(BIRDS.values()), color="#0f766e")
+    ax.spines[["top", "right"]].set_visible(False)
+    seen.add(fig).place(WIDTH / 2, 160)
+    plt.close(fig)
+else:
+    for index, (name, count) in enumerate(BIRDS.items()):
+        seen.rect(60 + index * 100, 240 - 4 * count, 60, 4 * count).as_role("box")
+seen
+
+# %% [markdown]
+# A formula slide: how fast the tide rose. With LaTeX missing, the formula is written as plain text.
+
+# %%
+tide = slide("How fast the tide rose", "metres per hour")
+try:
+    tide.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{2.4\,\mathrm{m}}{6\,\mathrm{h}} = 0.4",
+                       display=True).scale(1.8).place(WIDTH / 2, 170))
+except Exception:  # noqa: BLE001 - no LaTeX on this computer
+    tide.text("v = 2.4 m / 6 h = 0.4 m/h", x=WIDTH / 2, y=170, text_anchor="middle").as_role("title")
+tide
+
+# %% [markdown]
+# A contact sheet of the four slides, to check the whole deck at a glance.
+
+# %%
+DECK = [cover, where, seen, tide]
+sheet = svg.Document(2 * WIDTH + 30, 2 * HEIGHT + 30)
+sheet.rect(0, 0, sheet.root.width, sheet.root.height, fill="#e2e8f0")
+for index, page in enumerate(DECK):
+    x, y = 10 + (index % 2) * (WIDTH + 10), 10 + (index // 2) * (HEIGHT + 10)
+    sheet += svg.Image(page.rasterize(scale=2), x, y, WIDTH, HEIGHT)
+sheet
+
+# %% [markdown]
+# Save the deck: one PDF page and one PowerPoint slide per document, every shape still editable.
+# Next: [9.1 Projects](../../09_capstone/01_projects/projects.py) starts a whole design project from the
+# command line.
+
+# %%
+if __name__ == "__main__":
+    sheet.save("07_contact_sheet.svg")
+    svg.export.save(DECK, "07_field_trip.pdf")
+    if importlib.util.find_spec("pptx") is not None:
+        svg.export.save(DECK, "07_field_trip.pptx")
