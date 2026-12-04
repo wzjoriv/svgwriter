@@ -25,8 +25,8 @@ __all__ = ["IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "
 IccLike: TypeAlias = "Literal['srgb', 'display-p3'] | bytes"
 """An output profile: ``"srgb"``, ``"display-p3"`` or the bytes of an ICC profile."""
 
-RenderingIntent: TypeAlias = ("Literal['relative-colorimetric', 'perceptual', 'saturation', 'absolute-colorimetric', "
-                              "'relative_colorimetric', 'absolute_colorimetric']")
+RenderingIntent: TypeAlias = Literal["relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric",
+                                     "relative_colorimetric", "absolute_colorimetric"]
 """How colours outside the output gamut are brought in: ``"relative-colorimetric"`` keeps in-gamut
 colours exact and clips the rest, ``"perceptual"`` compresses the whole gamut smoothly,
 ``"saturation"`` keeps colours vivid for charts, ``"absolute-colorimetric"`` also simulates the

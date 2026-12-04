@@ -297,8 +297,8 @@ class Output:
         pixels = proof_pixels(self.rasterize(scale=scale, background="white"), target, intent, warning)
         width, height = page.root.get("width"), page.root.get("height")
         result = Document(width, height) if width is not None and height is not None else Document(*page_size(page))
-        box = result.root.view_box
-        result.add(Image(pixels, 0, 0, box.width, box.height, preserveAspectRatio="none"))
+        page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
+        result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
         return result
 
     def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:

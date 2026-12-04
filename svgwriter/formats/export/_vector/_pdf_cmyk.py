@@ -357,7 +357,8 @@ def _cmyk_function(objects: dict[int, Any], function: Any, separation: _Separati
     start, end = np.array(function["C0"], float), np.array(function["C1"], float)
     exponent = float(function.get("N", 1))
     steps = np.linspace(0.0, 1.0, GRADIENT_SEGMENTS + 1)
-    samples = [tuple(float(v) for v in np.clip(start + (end - start) * t ** exponent, 0.0, 1.0)) for t in steps]
+    blends = np.clip(start + (end - start) * steps[:, None] ** exponent, 0.0, 1.0)
+    samples = [(float(red), float(green), float(blue)) for red, green, blue in blends]
     separation.ink(samples)
     inks = [separation.numbers(color) for color in samples]
     low, high = (float(v) for v in function.get("Domain", [0, 1])[:2])
