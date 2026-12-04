@@ -63,6 +63,13 @@ def fit(element: Element) -> Fit:
     if box is None or extent <= 0:
         return Fit(1.0, {"x": REGION_MARGIN, "y": REGION_MARGIN, "width": REGION_EXTENT, "height": REGION_EXTENT})
     pad = REGION_PAD * extent
+    whole = element.local_bbox if isinstance(element, Text) else None
+    if whole is not None and whole.width > 0 and whole.height > 0:
+        # relative to the text's own box, so the region follows the glyphs in any font the viewer picks
+        area = {"x": round((box.x - pad - whole.x) / whole.width, 4), "y": round((box.y - pad - whole.y) / whole.height, 4),
+                "width": round((box.width + 2 * pad) / whole.width, 4),
+                "height": round((box.height + 2 * pad) / whole.height, 4)}
+        return Fit(extent / REFERENCE_HEIGHT, area)
     area = {"filter_units": "userSpaceOnUse", "x": round(box.x - pad, 3), "y": round(box.y - pad, 3),
             "width": round(box.width + 2 * pad, 3), "height": round(box.height + 2 * pad, 3)}
     return Fit(extent / REFERENCE_HEIGHT, area)
