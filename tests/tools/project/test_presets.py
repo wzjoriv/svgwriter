@@ -181,6 +181,42 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     assert ">Edited<" in vector[0].read_text(encoding="utf-8")
 
 
+def _contrasts(doc: svg.Document) -> dict[str, float]:
+    """Each text's contrast with what is under it once animations end, from renders with and without it."""
+    import numpy as np
+
+    def color(pixels: np.ndarray) -> svg.Color:
+        return svg.Color.parse("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
+
+    doc = svg.Document.from_string(doc.at(60).to_string())   # every animation settled
+    full = doc.rasterize(background="white")
+    found: dict[str, float] = {}
+    for text in doc.root.find_all(svg.Text):
+        if not text.characters.strip():
+            continue
+        text.attributes["display"] = "none"
+        bare = doc.rasterize(background="white")
+        del text.attributes["display"]
+        change = np.abs(full[..., :3] - bare[..., :3]).sum(-1)
+        ink = change >= 0.8 * change.max()   # the glyphs' cores, past their anti-aliased edges
+        found[text.characters] = color(full[..., :3][ink].mean(0)).contrast(color(np.median(bare[..., :3][ink], 0)))
+    return found
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("preset", list(OUTPUTS))
+def test_every_preset_reads_in_light_and_dark(preset: str, theme: str, tmp_path: Path) -> None:
+    # A chosen theme used to keep the preset's own palette: the dark social card kept its light background.
+    project = svg.Project.new(tmp_path / preset, preset=preset, theme=theme)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        pages = [path for path in project.build(["svg"]) if not path.name.endswith(".sprite.svg")]
+        faint = {f"{path.name}: {text!r}": round(ratio, 2) for path in pages
+                 for text, ratio in _contrasts(svg.Document.open(path)).items() if ratio < 3}
+    assert pages and not faint
+
+
 @pytest.mark.parametrize("preset", list(OUTPUTS))
 def test_preset_has_a_readme_naming_its_commands(preset: str, tmp_path: Path) -> None:
     root = svg.Project.new(tmp_path / preset, preset=preset).root
