@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <style id="sab3c7a-svgwriter-theme" type="text/css">.sab3c7a-role-background { fill:#ffffff;stroke:none }
+.sab3c7a-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.sab3c7a-role-shape { fill:#0f766e;stroke:none }
+.sab3c7a-role-arrow-line { fill:none;stroke:#1f2933;stroke-width:2px }
+.sab3c7a-role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }
+.sab3c7a-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+.sab3c7a-role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <rect x="0" y="0" width="480" height="270" class="sab3c7a-role-background" fill="#ffffff" stroke="none"/>
+  <rect x="0" y="0" width="8" height="270" class="sab3c7a-role-shape" fill="#0f766e" stroke="none"/>
+  <text x="32" y="52" class="sab3c7a-role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Pipeline</text>
+  <text x="32" y="76" class="sab3c7a-role-caption" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">Each step is a native shape</text>
+  <rect x="40" y="130" width="110" height="60" rx="10" class="sab3c7a-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+  <text x="95" y="166" style="text-anchor:middle" class="sab3c7a-role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400" text-anchor="middle">collect</text>
+  <rect x="190" y="130" width="110" height="60" rx="10" class="sab3c7a-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+  <text x="245" y="166" style="text-anchor:middle" class="sab3c7a-role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400" text-anchor="middle">model</text>
+  <path d="M154 160 L186 160 M179.9378 163.5 L186 160 M179.9378 156.5 L186 160" fill="none" class="sab3c7a-role-arrow-line" stroke="#1f2933" stroke-width="2px"/>
+  <rect x="340" y="130" width="110" height="60" rx="10" class="sab3c7a-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+  <text x="395" y="166" style="text-anchor:middle" class="sab3c7a-role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400" text-anchor="middle">report</text>
+  <path d="M304 160 L336 160 M329.9378 163.5 L336 160 M329.9378 156.5 L336 160" fill="none" class="sab3c7a-role-arrow-line" stroke="#1f2933" stroke-width="2px"/>
+</svg>

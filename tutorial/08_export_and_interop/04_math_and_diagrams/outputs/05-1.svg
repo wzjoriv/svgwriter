@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568.6711" height="177" viewBox="-10.5 -88.5 568.6711 177" version="1.1">
+  <g class="flowchart" font-family="sans-serif" font-size="14">
+    <g class="subgraphs"/>
+    <g class="edges" fill="none" stroke="#333333">
+      <line x1="105.834" y1="0" x2="155.834" y2="0" stroke-width="1.2"/>
+      <polygon points="148.7704,3.7558 155.834,0 148.7704,-3.7558" fill="#333333" stroke="none"/>
+      <line x1="245.4025" y1="-12.2074" x2="342.1022" y2="-50.5787" stroke-width="1.2"/>
+      <polygon points="336.9219,-44.4825 342.1022,-50.5787 334.1514,-51.4644" fill="#333333" stroke="none"/>
+      <rect x="274.7007" y="-35.8196" width="38.417" height="10.466" fill="#e8e8e8" stroke="none"/>
+      <text x="293.7524" y="-26.493" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">vector</text>
+      <line x1="273.4436" y1="0" x2="324.216" y2="0" stroke-width="1.2"/>
+      <polygon points="317.1524,3.7558 324.216,0 317.1524,-3.7558" fill="#333333" stroke="none"/>
+      <rect x="281.3935" y="-4.4265" width="35.8081" height="10.466" fill="#e8e8e8" stroke="none"/>
+      <text x="298.8298" y="4.9" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">raster</text>
+      <line x1="245.4025" y1="12.2074" x2="330.5634" y2="46" stroke-width="1.2"/>
+      <polygon points="322.6125,46.8857 330.5634,46 325.383,39.9037" fill="#333333" stroke="none"/>
+      <rect x="256.2846" y="24.4854" width="63.3443" height="10.6577" fill="#e8e8e8" stroke="none"/>
+      <text x="287.9829" y="34.0037" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">documents</text>
+      <line x1="399.6677" y1="-55.4925" x2="469.303" y2="-39.7487" stroke-width="1.2"/>
+      <polygon points="461.5851,-37.6431 469.303,-39.7487 463.2416,-44.9697" fill="#333333" stroke="none"/>
+      <line x1="417.5539" y1="-10.5514" x2="469.303" y2="-22.2513" stroke-width="1.2"/>
+      <polygon points="463.2416,-17.0303 469.303,-22.2513 461.5851,-24.3569" fill="#333333" stroke="none"/>
+      <line x1="418.3264" y1="59.4646" x2="475.3195" y2="56.4188" stroke-width="1.2"/>
+      <polygon points="468.4664,60.5462 475.3195,56.4188 468.0656,53.0453" fill="#333333" stroke="none"/>
+    </g>
+    <g class="nodes">
+      <rect x="0" y="-16" width="105.834" height="32" rx="16" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="52.917" y="4.9" text-anchor="middle">Python code</text>
+      <polygon points="214.6388,-25.6 273.4436,0 214.6388,25.6 155.834,0" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="214.6388" y="4.9" text-anchor="middle">svgwriter</text>
+      <rect x="342.1022" y="-78" width="57.5654" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.885" y="-57.1" text-anchor="middle">SVG</text>
+      <rect x="324.216" y="-16" width="93.3379" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.885" y="4.9" text-anchor="middle">PNG / GIF</text>
+      <rect x="323.4436" y="46" width="94.8828" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.885" y="66.9" text-anchor="middle">PDF / TikZ</text>
+      <circle cx="507.9987" cy="-31" r="39.6724" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="507.9987" y="-26.1" text-anchor="middle">Browser</text>
+      <rect x="475.3195" y="38.6724" width="65.3584" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="507.9987" y="59.5724" text-anchor="middle">Paper</text>
+    </g>
+  </g>
+</svg>
