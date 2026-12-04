@@ -48,7 +48,7 @@ def _width(style: tuple[object, ...], line: str) -> float:
     return known
 
 
-class TextBlock(Frame):
+class TextBlock(Frame, smart="text_block"):
     """Text that breaks into lines to fit the width it is given, as real ``<text>`` with ``<tspan>`` lines.
 
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
@@ -91,6 +91,10 @@ class TextBlock(Frame):
     """
 
     wraps: ClassVar[bool] = True
+    _takes_children: ClassVar[bool] = False
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
+        "text": ("text_content", None), "max_lines": ("max_lines", None), "ellipsis": ("ellipsis", ELLIPSIS),
+        "line_height": ("line_height", LINE_HEIGHT), "align": ("text_align", TEXT_ALIGN)}
     """Layouts may narrow a text block to fit; it wraps its lines."""
     _drawn: tuple[object, ...] | None = None
     _line_boxes: ClassVar[bool] = True

@@ -187,7 +187,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
 
     @classmethod
     def from_string(cls, text: str | bytes, format: str | None = None, *, strictness: Strictness | None = None,
-                    **options: Any) -> Document:
+                    plain: bool = False, **options: Any) -> Document:
         """Parse text or bytes in any registered format into a document: SVG, Mermaid, DOT, TikZ, PNG, ...
 
         Text formats that are usually files (``"mermaid"``, ``"dot"``, ``"tikz"``, ``"markdown"``,
@@ -204,6 +204,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         strictness : Strictness, optional
             How SVG treats unknown elements and unsupported attributes. Defaults to
             ``Strictness.LENIENT``. SVG only.
+        plain : bool, optional
+            Open smart objects (saved subclasses of element classes) as the plain SVG elements they draw.
+            Defaults to False, which rebuilds each one as its class when that class is loaded. SVG only.
         **options : Any
             Options of the importer (for example ``theme=`` for Mermaid). SVG takes only ``theme=``, the
             theme to restyle the document with (by default the one that wrote it is kept).
@@ -247,8 +250,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
                 found = identify(data)
             format = "svg" if found is None else found.name
         if format.lower() != "svg":
-            if strictness is not None:
-                raise TypeError("strictness= applies to SVG only")
+            if strictness is not None or plain:
+                raise TypeError(f"{'strictness' if strictness is not None else 'plain'}= applies to SVG only")
             return reader(format).read(data, **options)  # type: ignore[return-value]
         if data[:2] == GZIP_MAGIC:
             import gzip
@@ -257,7 +260,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
         theme = options.pop("theme", None)
         if options:
             raise TypeError(f"SVG takes no option {', '.join(map(repr, sorted(options)))}; only theme=")
-        root = parse(text, strictness=strictness or Strictness.LENIENT)
+        root = parse(text, strictness=strictness or Strictness.LENIENT, plain=plain)
         if not isinstance(root, Svg):
             raise ValueError(f"root element is <{root.tag}>, not <svg>")
         return cls(root=root, theme=theme)

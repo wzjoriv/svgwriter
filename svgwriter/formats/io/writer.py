@@ -15,6 +15,8 @@ from ..._internal._constants import (
     DOCTYPE,
     INKSCAPE_NS,
     KNOWN_NAMESPACES,
+    SMART_NS,
+    SMART_PREFIX,
     SVG_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
@@ -37,6 +39,7 @@ from ._markup import (
     ordered,
     used_namespaces,
 )
+from ._smart import save_data
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -76,7 +79,8 @@ class SerializeOptions:
         Write plain SVG: every element and attribute outside the standard SVG, XLink and XML namespaces is
         left out, with the namespace declarations. That removes ``inkscape:`` and ``sodipodi:`` data (layers
         stay as ``<g>`` groups, ``<sodipodi:namedview>`` goes) and any other foreign namespace, such as
-        metadata svgwriter may add. Defaults to False.
+        metadata svgwriter may add; smart objects are written as the elements they draw, without the
+        ``svgwriter:`` data that rebuilds them on opening. Defaults to False.
 
     See Also
     --------
@@ -133,6 +137,7 @@ class Writer:
 
     def __init__(self, options: SerializeOptions | None = None, **kwargs: Any) -> None:
         self.options = options if options is not None else SerializeOptions(**kwargs)
+        self._smart: dict[int, list[tuple[str, str]]] = {}
 
     def _value(self, name: str, value: Any) -> str:
         if self.options.compact_paths and isinstance(value, PathData):
@@ -159,6 +164,9 @@ class Writer:
             attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
         if INKSCAPE_NS in names and not self.options.plain:
             attributes.update({key: self._value(key, value) for key, value in transform_center(element).items()})
+        smart = self._smart.get(id(element))
+        if smart:
+            attributes.update({f"{names[SMART_NS]}:{key}": value for key, value in smart})
         parts = [tag] + [f'{k}="{escape_attribute(v)}"' for k, v in attributes.items()]
         return "<" + " ".join(parts)
 
@@ -167,7 +175,11 @@ class Writer:
         declared: dict[str, str] = {}
         if element.tag == "svg" and not isinstance(element, UnknownElement):
             declared.update(self.options.namespaces)
-        prefixes, attribute_uris, element_uris = used_namespaces(element)
+        found: list[Element] | None = None if self.options.plain else []
+        prefixes, attribute_uris, element_uris = used_namespaces(element, found)
+        self._smart = save_data(found, self.options.precision) if found else {}
+        if self._smart:
+            declared.setdefault(f"xmlns:{SMART_PREFIX}", SMART_NS)
         scope: Element | None = element
         while scope is not None:
             for key, value in scope.attributes.items():

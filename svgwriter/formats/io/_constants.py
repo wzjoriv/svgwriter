@@ -18,6 +18,7 @@ __all__ = [
     "LEADING_ATTRIBUTES",
     "NAMESPACE_DECLARATION",
     "RANK",
+    "SMART_SAVED",
     "STANDARD_NAMESPACES",
     "STANDARD_PREFIXES",
 ]
@@ -36,6 +37,8 @@ CENTER_X: Final = "inkscape:transform-center-x"
 CENTER_Y: Final = "inkscape:transform-center-y"
 CENTER_TOLERANCE: Final = 1e-9
 NAMESPACE_DECLARATION: Final = "xmlns"
+SMART_SAVED: Final = "_smart_saved"
+"""The instance field caching whether a smart object rebuilt the same, with what it was checked against."""
 STANDARD_NAMESPACES: Final = (SVG_NS, XLINK_NS, XML_NS)
 """The namespaces a plain SVG keeps; everything else (Inkscape, Sodipodi, any other) is foreign."""
 STANDARD_PREFIXES: Final = ("xlink", "xml")

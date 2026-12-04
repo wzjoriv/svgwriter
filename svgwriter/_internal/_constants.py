@@ -92,6 +92,12 @@ __all__ = [
     "LATIN_EXTENDED_ADDITIONAL",
     "LINK_CACHE",
     "SODIPODI_NS",
+    "SMART_ATTRIBUTES",
+    "SMART_LIMITS",
+    "SMART_NS",
+    "SMART_NS_BASE",
+    "SMART_PREFIX",
+    "SMART_VERSION",
     "VIEWPORT_AXES",
     "TILE_OFFSETS",
     "TILE_COPY_SUFFIX",
@@ -487,3 +493,23 @@ ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 
 MULTI_ROWS: Final = 8
 """The most rows a several-option list shows before it scrolls, in the notebook panel and the preview form."""
+
+SMART_NS_BASE: Final = "https://wzjoriv.github.io/svgwriter/ns/"
+"""The svgwriter namespace URI without its format version; smart objects store their data under it."""
+SMART_VERSION: Final = 1
+"""The smart-object data format this svgwriter writes; the namespace URI ends with it."""
+SMART_NS: Final = f"{SMART_NS_BASE}{SMART_VERSION}"
+SMART_PREFIX: Final = "svgwriter"
+SMART_ATTRIBUTES: Final = ("smart", "bases", "params", "hash")
+"""The attributes a smart object carries, in writing order: its name, its smart ancestors, its parameters, a
+fingerprint of its plain content."""
+SMART_LIMITS: Final = {
+    "params": 1 << 20,
+    "depth": 32,
+    "name": 256,
+    "bases": 16,
+    "markup": 4,
+    "array": 1 << 20,
+}
+"""Caps on smart-object data read from a file: parameter text length, nesting depth, name length, ancestor count,
+nested element markup depth and array size."""

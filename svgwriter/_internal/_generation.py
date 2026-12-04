@@ -13,7 +13,8 @@ from collections.abc import Iterable
 from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "tracked_attributes", "tracked_children"]
+__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "set_generation", "tracked_attributes",
+           "tracked_children"]
 
 T = TypeVar("T")
 
@@ -65,6 +66,21 @@ def generation() -> object:
     if current is None:
         current = _CURRENT[0] = object()
     return current
+
+
+def set_generation(marker: object) -> None:
+    """Put the generation back to *marker*, after work that changed only throwaway elements.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import bump, generation, set_generation
+    >>> before = generation()
+    >>> bump()
+    >>> set_generation(before)
+    >>> generation() is before
+    True
+    """
+    _CURRENT[0] = marker
 
 
 class Attributes(dict[str, Any]):

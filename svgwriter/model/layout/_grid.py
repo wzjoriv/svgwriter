@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from fractions import Fraction
 from itertools import accumulate
 from math import lcm
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 from ..._internal._generation import bump
 from ..elements.core import Element
@@ -57,7 +57,7 @@ def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
     return [start + before + gap * index for index, before in enumerate(accumulate([0.0, *sizes[:-1]]))]
 
 
-class Grid(Frame):
+class Grid(Frame, smart="grid"):
     """Children in rows and columns, filled row by row.
 
     See :class:`Frame` for `padding`, `width`, `height` and `background`.
@@ -96,6 +96,10 @@ class Grid(Frame):
     >>> pad.bbox, keys[4].bbox
     (BBox(x=0.0, y=0.0, width=34.0, height=22.0), BBox(x=12.0, y=12.0, width=10.0, height=10.0))
     """
+
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
+        "columns": ("columns", None), "rows": ("rows", None), "gap": ("gap", 0),
+        "align": ("align_items", GRID_ALIGN), "justify": ("justify_items", GRID_ALIGN)}
 
     def __init__(
         self,

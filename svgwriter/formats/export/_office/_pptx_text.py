@@ -5,9 +5,10 @@ PowerPoint text boxes as wrapping text: the box settings, the styled paragraphs 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields, replace
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._smart import keeps_constructor
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import ASCENT, LINE_HEIGHT
@@ -228,7 +229,7 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
                                size=size) for line in text.split("\n"))
 
 
-class PptxText(TextBlock):
+class PptxText(TextBlock, smart="pptx_text"):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
 
     The block is the box itself (its `width` and `height`, `padding` from the insets); the
@@ -266,6 +267,56 @@ class PptxText(TextBlock):
         left, top, right, bottom = self.settings.insets
         kwargs.setdefault("padding", (top, right, bottom, left))
         super().__init__("\n".join(p.text for p in self.paragraphs), width=width, height=height, **kwargs)
+
+    def to_params(self) -> dict[str, Any] | None:
+        """The paragraphs, box settings and size as data (saved in SVG files, so the box opens as itself).
+
+        Returns
+        -------
+        dict or None
+            The parameters; None for a subclass with its own constructor.
+
+        Examples
+        --------
+        >>> from svgwriter.formats.export._office._pptx_text import PptxText, plain_paragraphs
+        >>> sorted(PptxText(plain_paragraphs("a", 16), width=50).to_params())
+        ['height', 'paragraphs', 'settings', 'width']
+        """
+        if not keeps_constructor(self):
+            return None
+        paragraphs = [{**{f.name: getattr(p, f.name) for f in fields(p) if f.name != "runs"},
+                       "runs": [asdict(run) | {"fill": run.fill} for run in p.runs]} for p in self.paragraphs]
+        return {"paragraphs": paragraphs, "settings": asdict(self.settings), "width": self.width,
+                "height": self.height}
+
+    @classmethod
+    def from_params(cls, params: dict[str, Any]) -> PptxText:
+        """Build a box from :meth:`to_params` data.
+
+        Parameters
+        ----------
+        params : dict
+            The saved parameters.
+
+        Returns
+        -------
+        PptxText
+            The box.
+
+        Examples
+        --------
+        >>> from svgwriter.formats.export._office._pptx_text import PptxText, plain_paragraphs
+        >>> box = PptxText(plain_paragraphs("a b", 16), width=50)
+        >>> PptxText.from_params(box.to_params()).text_content
+        'a b'
+        """
+        paragraphs = []
+        for data in params["paragraphs"]:
+            runs = tuple(TextRun(**run) for run in data["runs"])
+            paragraphs.append(TextParagraph(**{**data, "runs": runs}))
+        settings = dict(params["settings"])
+        settings["insets"] = tuple(settings["insets"])
+        return cls(paragraphs, BoxSettings(**settings), width=params.get("width"), height=params.get("height"))
 
     @property
     def paragraphs(self) -> tuple[TextParagraph, ...]:

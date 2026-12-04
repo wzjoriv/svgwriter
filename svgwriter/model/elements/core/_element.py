@@ -5,13 +5,14 @@ The ``Element`` base class and the element registry.
 from __future__ import annotations
 
 import functools
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
 
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ...._internal._generation import _CURRENT, Attributes, Children
+from ...._internal._smart import declare, to_plain
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -108,8 +109,17 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         tag: str | None = None,
         category: Category | None = None,
         content: ContentModel | None = None,
+        smart: str | bool | None = None,
+        native: Mapping[str, Callable[..., Any]] | None = None,
         **kwargs: Any,
     ) -> None:
+        """Register a new element class: by its SVG `tag`, or else as a smart object.
+
+        A subclass defined outside svgwriter becomes a smart object: saved files record its constructor
+        arguments, and opening them builds the class again (see the Smart objects guide). `smart` sets the
+        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``smart=False`` keeps the
+        class plain. `native` maps output formats to native writers (``{"pptx": write_badge}``).
+        """
         super().__init_subclass__(**kwargs)
         if category is not None:
             cls.category = category
@@ -118,6 +128,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if tag is not None:
             cls.tag = tag
             Element._registry[tag] = cls
+        declare(cls, smart, native, tag=tag)
 
     def __init__(
         self,
@@ -178,6 +189,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             _CURRENT[0] = None
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
+            if not type(self).__module__.startswith("svgwriter"):
+                object.__setattr__(self, name, value)  # a field of a user's own subclass (``self.label = ...``)
+                _CURRENT[0] = None
+                return
             raise UnknownAttributeError(type(self).__name__, name)
         self.set(key, value)
 
@@ -329,6 +344,32 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         value = computed(self, svg_name(name), default)
         svg_value = getattr(value, "svg_value", None)
         return svg_value() if svg_value is not None and not isinstance(value, (int, float)) else value
+
+    def plain(self) -> Element:
+        """A copy made of SVG element classes only: smart objects inside become the elements they draw.
+
+        Layouts become plain groups (arranged first), shape classes plain paths or polygons, and
+        your own subclasses their SVG base class, so the copy saves as plain SVG with the same
+        drawing. The original is untouched.
+
+        Returns
+        -------
+        Element
+            The plain copy.
+
+        See Also
+        --------
+        clone : A copy that keeps every class.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> column = svg.VStack(svg.rect(0, 0, 10, 4), svg.paths.Star(5, 5, 4), gap=2)
+        >>> flat = column.plain()
+        >>> type(flat).__name__, [type(child).__name__ for child in flat]
+        ('Group', ['Rect', 'Path'])
+        """
+        return to_plain(self)  # type: ignore[no-any-return]
 
     @overload
     def clone(self: E, *, linked: Literal[False] = False) -> E: ...

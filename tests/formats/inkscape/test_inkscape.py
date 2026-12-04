@@ -115,24 +115,25 @@ class TestShapes:
         assert isinstance(star, Star)
         assert (star.sides, star.outer, star.inner, star.flatsided) == (5, 20, 10, False)
         assert star.angle == pytest.approx(-90)
-        assert star.skew == pytest.approx(0, abs=1e-5)
+        assert star.twist == pytest.approx(0, abs=1e-5)
 
     def test_star_edit_redraws(self, doc: svg.Document) -> None:
-        star = Star(doc["star"])
+        star = svg.paths.parametric(doc["star"])
         star.sides = 7
         assert doc["star"].get("sodipodi:sides") == 7
         assert len(doc["star"].d) == 2 * 7 + 1
         assert doc["star"].bbox.height == pytest.approx(20 + 20 * max(math.sin(math.radians(360 / 7 * k - 90)) for k in range(7)))
 
     def test_saved_star_stays_an_inkscape_star(self, doc: svg.Document) -> None:
-        Star(doc["star"]).sides = 6
+        svg.paths.parametric(doc["star"]).sides = 6
         back = svg.Document.from_string(doc.to_string())
         star = svg.paths.parametric(back["star"])
         assert isinstance(star, Star) and star.sides == 6
         assert 'sodipodi:type="star"' in doc.to_string()
 
     def test_arc(self, doc: svg.Document) -> None:
-        pie = Arc(doc["pie"])
+        pie = svg.paths.parametric(doc["pie"])
+        assert isinstance(pie, Arc)
         assert (pie.kind, pie.start, pie.end) == ("slice", 0, pytest.approx(90))
         pie.end = 180
         assert doc["pie"].bbox.height == pytest.approx(20)

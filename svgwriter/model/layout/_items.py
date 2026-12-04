@@ -6,9 +6,10 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..._internal._generation import bump
+from ..._internal._smart import CHILD_STATES
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGNMENTS, POINTS, TOLERANCE
@@ -193,6 +194,24 @@ def item(
         object.__setattr__(child, ITEM, options)
     bump()
     return child
+
+
+def _item_state(child: Element) -> dict[str, Any] | None:
+    """The item options of *child* that differ from the defaults, for saving with a smart layout."""
+    found = child.__dict__.get(ITEM)
+    if found is None:
+        return None
+    return {name: getattr(found, name) for name in Item.__dataclass_fields__
+            if getattr(found, name) != getattr(NO_ITEM, name)}
+
+
+def _apply_item_state(child: Element, state: Any) -> None:
+    if not isinstance(state, dict):
+        raise TypeError("item options are a set of names")
+    item(child, **state)
+
+
+CHILD_STATES["item"] = (_item_state, _apply_item_state)
 
 
 def options(child: Element) -> Item:

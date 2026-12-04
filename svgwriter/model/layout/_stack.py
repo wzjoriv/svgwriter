@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
+from ..._internal._smart import keeps_constructor
 from ..elements import Group
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -74,7 +75,7 @@ def check_choice(value: str, choices: tuple[C, ...], what: str) -> C:
     return choices[choices.index(spelled)]
 
 
-class Spacer(Group):
+class Spacer(Group, smart="spacer"):
     """Flexible empty space in a stack: spacers share the free space along the main axis.
 
     Parameters
@@ -99,6 +100,22 @@ class Spacer(Group):
     def __init__(self, grow: float = SPACER_GROW, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self.grow = grow
+
+    def to_params(self) -> dict[str, Any] | None:
+        """The current share, as the constructor takes it (saved in files).
+
+        Returns
+        -------
+        dict or None
+            ``{"grow": ...}``; None for a subclass with its own constructor.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Spacer(2).to_params()
+        {'grow': 2.0}
+        """
+        return {"grow": self.grow} if keeps_constructor(self) else None
 
     @property
     def grow(self) -> float:
@@ -168,6 +185,8 @@ class Stack(Frame):
 
     axis: ClassVar[int] = 0
     """0 lays children out left to right, 1 top to bottom."""
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
+        "gap": ("gap", 0), "align": ("align_items", STACK_ALIGN), "justify": ("justify_content", START)}
 
     def __init__(
         self,
@@ -380,7 +399,7 @@ class Stack(Frame):
             box.x, box.y, *((length, box.height) if main == 0 else (box.width, length)))
 
 
-class HStack(Stack):
+class HStack(Stack, smart="hstack"):
     """Children left to right; see :class:`Stack` for the arguments.
 
     Examples
@@ -394,7 +413,7 @@ class HStack(Stack):
     axis: ClassVar[int] = 0
 
 
-class VStack(Stack):
+class VStack(Stack, smart="vstack"):
     """Children top to bottom; see :class:`Stack` for the arguments.
 
     Examples

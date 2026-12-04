@@ -4,7 +4,8 @@ Every kind is a registry: animations, behaviors, shapes, patterns, filters, grad
 effects, interactions, path effects, interpolators, converters, renderers and command-line commands register by
 decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), events by a call
-(``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``); each has ``list()``, ``get(name)`` and ``unregister(name)``. A
+(``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
+smart objects (``svg.registry.smart``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogues
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
@@ -60,6 +61,7 @@ from ..._internal._presets import (
     ShapePresets,
     SizePresets,
 )
+from ..._internal._smart import SMART, SmartRegistry
 
 animation: Final = ANIMATIONS
 behavior: Final = BEHAVIORS
@@ -77,6 +79,7 @@ font: Final = FONTS
 event: Final = EVENTS
 converter: Final = CONVERTERS
 command: Final = COMMANDS
+smart: Final = SMART
 
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
@@ -109,6 +112,7 @@ __all__ = [
     "PathEffectPresets",
     "ShapePresets",
     "SizePresets",
+    "SmartRegistry",
     "animation",
     "behavior",
     "command",
@@ -128,6 +132,7 @@ __all__ = [
     "renderer",
     "shape",
     "size",
+    "smart",
     "theme",
 ]
 

@@ -2,7 +2,8 @@
 Parametric stars, polygons and arcs: paths that keep their parameters and redraw from them.
 
 The parameters are stored the way Inkscape stores them (``sodipodi:type`` and its companions), so the
-same path stays an editable star or arc when the file opens in Inkscape.
+same path stays an editable star or arc when the file opens in Inkscape. Both are smart objects: a saved
+file opens as a :class:`Star` or :class:`Arc` again.
 """
 
 from __future__ import annotations
@@ -13,10 +14,10 @@ from typing import Any
 from ..._internal._numbers import format_number
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path
-from ...model.transform.matrix import Point
 from ._constants import (
     ARC_ATTRIBUTES,
     ARC_KINDS,
+    DEGREE_PRECISION,
     PARAMETER_PRECISION,
     PARAMETRIC_TYPE,
     QUARTER_TURN,
@@ -36,22 +37,15 @@ def _angle(radians: float) -> str:
     return format_number(radians, PARAMETER_PRECISION)
 
 
-def _number(element: Element, name: str, default: float = 0.0) -> float:
-    value = element.attributes.get(name)
-    return default if value is None else float(value)
-
-
-class _Shape:
+class _Shape(Path, smart=False):
     shape_type = ""
 
-    def __init__(self, path: Element) -> None:
-        if not isinstance(path, Path) or path.attributes.get(PARAMETRIC_TYPE) != self.shape_type:
-            raise ValueError(f"<{path.tag}> is not a parametric {self.shape_type} "
-                             f"(sodipodi:type=\"{self.shape_type}\" on a path)")
-        self.path = path
+    def _parameter(self, name: str, default: float = 0.0) -> float:
+        value = self.attributes.get(name)
+        return default if value is None else float(value)
 
-    def _store(self, values: dict[str, Any]) -> None:
-        self.path.attributes.update(values)
+    def _set_parameters(self, values: dict[str, Any]) -> None:
+        self.attributes.update(values)
         self.redraw()
 
     def redraw(self) -> None:
@@ -59,37 +53,56 @@ class _Shape:
         raise NotImplementedError
 
     @property
-    def center(self) -> Point:
-        """Centre in the path's own coordinates; assign a point to move it."""
-        return Point(_number(self.path, "sodipodi:cx"), _number(self.path, "sodipodi:cy"))
+    def cx(self) -> float:
+        """Horizontal centre in the path's own coordinates (``sodipodi:cx``)."""
+        return self._parameter("sodipodi:cx")
 
-    @center.setter
-    def center(self, value: tuple[float, float]) -> None:
-        self._store({"sodipodi:cx": float(value[0]), "sodipodi:cy": float(value[1])})
+    @cx.setter
+    def cx(self, value: float) -> None:
+        self._set_parameters({"sodipodi:cx": float(value)})
+
+    @property
+    def cy(self) -> float:
+        """Vertical centre in the path's own coordinates (``sodipodi:cy``)."""
+        return self._parameter("sodipodi:cy")
+
+    @cy.setter
+    def cy(self, value: float) -> None:
+        self._set_parameters({"sodipodi:cy": float(value)})
 
 
-class Star(_Shape):
-    """The editable parameters of a parametric star or polygon.
+class Star(_Shape, smart="star"):
+    """A star or regular polygon that keeps its parameters: assign one and the outline redraws.
 
-    A live view on a ``<path sodipodi:type="star">``: reading a property reads the
-    stored parameter, and assigning one writes it and redraws ``d``. The parameters
-    use Inkscape's names, so the path also stays an editable star in Inkscape.
+    The parameters are stored with Inkscape's names, so the path is also an editable star in
+    Inkscape, and a saved file opens as a ``Star`` again.
 
     Parameters
     ----------
-    path : Path
-        A path carrying ``sodipodi:type="star"``.
-
-    Raises
-    ------
-    ValueError
-        If `path` is not a parametric star.
+    cx, cy : float
+        Centre.
+    outer : float
+        Radius of the tips.
+    inner : float, optional
+        Radius of the notches. Defaults to None, half of `outer`.
+    sides : int, optional
+        Number of tips (corners for a polygon). Defaults to 5.
+    angle : float, optional
+        Direction of the first tip in degrees. Defaults to -90 (up).
+    twist : float, optional
+        How far the notches turn away from halfway between tips, in degrees. Defaults to 0.
+    flatsided : bool, optional
+        A regular polygon instead of a star. Defaults to False.
+    rounded : float, optional
+        Rounding factor, as Inkscape defines it; 0 keeps sharp corners. Defaults to 0.
+    **kwargs
+        Presentation attributes for the path.
 
     See Also
     --------
     Arc : The same for ellipses and arcs.
-    star : ``parametric=True`` builds one.
-    parametric : The right view for any element.
+    star : Plain stars, with rounded tips and arrays.
+    parametric : The ``Star`` or ``Arc`` behind a path read from an Inkscape file.
 
     Notes
     -----
@@ -100,58 +113,45 @@ class Star(_Shape):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> star = svg.paths.Star.create(50, 50, 40, 20, 5)
-    >>> view = svg.paths.Star(star)
-    >>> view.sides = 6
+    >>> star = svg.paths.Star(50, 50, 40, 20)
+    >>> star.sides = 6
     >>> star.get("sodipodi:sides"), len(star.d)
     (6, 13)
     """
 
     shape_type = "star"
 
-    @classmethod
-    def create(cls, cx: float, cy: float, outer: float, inner: float, sides: int, *, angle: float = -QUARTER_TURN,
-               flatsided: bool = False, rounded: float = 0.0, **kwargs: Any) -> Path:
-        """Build a new parametric star path.
+    def __init__(self, cx: float, cy: float, outer: float, inner: float | None = None, sides: int = 5, *,
+                 angle: float = -QUARTER_TURN, twist: float = 0.0, flatsided: bool = False, rounded: float = 0.0,
+                 **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        inner = outer / 2 if inner is None else inner
+        first = math.radians(angle)
+        self.attributes.update({
+            PARAMETRIC_TYPE: self.shape_type, "sodipodi:sides": int(sides), "sodipodi:cx": float(cx),
+            "sodipodi:cy": float(cy), "sodipodi:r1": float(outer), "sodipodi:r2": float(inner),
+            "sodipodi:arg1": _angle(first), "sodipodi:arg2": _angle(first + math.pi / sides + math.radians(twist)),
+            STAR_FLATSIDED: XML_TRUE if flatsided else XML_FALSE, STAR_ROUNDED: float(rounded), STAR_RANDOMIZED: 0,
+        })
+        self.redraw()
 
-        Parameters
-        ----------
-        cx, cy : float
-            Centre.
-        outer, inner : float
-            Radii of the tips and of the notches.
-        sides : int
-            Number of tips (corners for a polygon).
-        angle : float, optional
-            Direction of the first tip in degrees. Defaults to -90 (up).
-        flatsided : bool, optional
-            A regular polygon instead of a star. Defaults to False.
-        rounded : float, optional
-            Rounding factor, as Inkscape defines it; 0 keeps sharp corners. Defaults to 0.
-        **kwargs
-            Presentation attributes for the path.
+    def to_params(self) -> dict[str, Any]:
+        """The current parameters, as the constructor takes them (saved in files).
 
         Returns
         -------
-        Path
-            The star, with ``sodipodi:`` parameters and matching ``d``.
+        dict
+            Parameter names and values.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.paths.Star.create(0, 0, 10, 5, 4).get("sodipodi:type")
-        'star'
+        >>> svg.paths.Star(0, 0, 10, 4, 3).to_params()["sides"]
+        3
         """
-        first = math.radians(angle)
-        path = Path(**kwargs)
-        path.attributes.update({
-            PARAMETRIC_TYPE: cls.shape_type, "sodipodi:sides": sides, "sodipodi:cx": float(cx), "sodipodi:cy": float(cy),
-            "sodipodi:r1": float(outer), "sodipodi:r2": float(inner), "sodipodi:arg1": _angle(first),
-            "sodipodi:arg2": _angle(first + math.pi / sides), STAR_FLATSIDED: XML_TRUE if flatsided else XML_FALSE,
-            STAR_ROUNDED: float(rounded), STAR_RANDOMIZED: 0,
-        })
-        cls(path).redraw()
-        return path
+        return {"cx": self.cx, "cy": self.cy, "outer": self.outer, "inner": self.inner, "sides": self.sides,
+                "angle": round(self.angle, DEGREE_PRECISION), "twist": round(self.twist, DEGREE_PRECISION),
+                "flatsided": self.flatsided, "rounded": self.rounded}
 
     def redraw(self) -> None:
         """Recompute ``d`` from the parameters, the way Inkscape draws them.
@@ -159,106 +159,113 @@ class Star(_Shape):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> star = svg.paths.Star.create(0, 0, 10, 5, 3)
+        >>> star = svg.paths.Star(0, 0, 10, 5, 3)
         >>> star.d = "M0 0"
-        >>> svg.paths.Star(star).redraw()
+        >>> star.redraw()
         >>> len(star.d)
         7
         """
-        centre = self.center
-        outline = star_outline(centre.x, centre.y, (self.outer, self.inner),
-                               (_number(self.path, STAR_ATTRIBUTES["arg1"]), _number(self.path, STAR_ATTRIBUTES["arg2"])),
+        outline = star_outline(self.cx, self.cy, (self.outer, self.inner),
+                               (self._parameter(STAR_ATTRIBUTES["arg1"]), self._parameter(STAR_ATTRIBUTES["arg2"])),
                                self.sides, flatsided=self.flatsided, rounded=self.rounded)
-        self.path.d = outline.build()  # type: ignore[attr-defined]
+        self.d = outline.build()
 
     @property
     def outer(self) -> float:
         """Radius of the tips (``sodipodi:r1``)."""
-        return _number(self.path, STAR_ATTRIBUTES["r1"])
+        return self._parameter(STAR_ATTRIBUTES["r1"])
 
     @outer.setter
     def outer(self, value: float) -> None:
-        self._store({STAR_ATTRIBUTES["r1"]: float(value)})
+        self._set_parameters({STAR_ATTRIBUTES["r1"]: float(value)})
 
     @property
     def inner(self) -> float:
         """Radius of the notches (``sodipodi:r2``)."""
-        return _number(self.path, STAR_ATTRIBUTES["r2"])
+        return self._parameter(STAR_ATTRIBUTES["r2"])
 
     @inner.setter
     def inner(self, value: float) -> None:
-        self._store({STAR_ATTRIBUTES["r2"]: float(value)})
+        self._set_parameters({STAR_ATTRIBUTES["r2"]: float(value)})
 
     @property
     def sides(self) -> int:
         """Number of tips or corners (``sodipodi:sides``); the notch angle follows."""
-        return int(_number(self.path, STAR_ATTRIBUTES["sides"]))
+        return int(self._parameter(STAR_ATTRIBUTES["sides"]))
 
     @sides.setter
     def sides(self, value: int) -> None:
         twist = self._twist()
-        self.path.attributes[STAR_ATTRIBUTES["sides"]] = int(value)
-        self._store({STAR_ATTRIBUTES["arg2"]: _angle(_number(self.path, STAR_ATTRIBUTES["arg1"]) + math.pi / value + twist)})
+        self.attributes[STAR_ATTRIBUTES["sides"]] = int(value)
+        self._set_parameters({STAR_ATTRIBUTES["arg2"]: _angle(self._parameter(STAR_ATTRIBUTES["arg1"]) + math.pi / value + twist)})
 
     @property
     def angle(self) -> float:
         """Direction of the first tip in degrees (``sodipodi:arg1``); the notches turn with it."""
-        return math.degrees(_number(self.path, STAR_ATTRIBUTES["arg1"]))
+        return math.degrees(self._parameter(STAR_ATTRIBUTES["arg1"]))
 
     @angle.setter
     def angle(self, value: float) -> None:
-        turn = math.radians(value) - _number(self.path, STAR_ATTRIBUTES["arg1"])
-        self._store({STAR_ATTRIBUTES["arg1"]: _angle(math.radians(value)),
-                     STAR_ATTRIBUTES["arg2"]: _angle(_number(self.path, STAR_ATTRIBUTES["arg2"]) + turn)})
+        turn = math.radians(value) - self._parameter(STAR_ATTRIBUTES["arg1"])
+        self._set_parameters({STAR_ATTRIBUTES["arg1"]: _angle(math.radians(value)),
+                     STAR_ATTRIBUTES["arg2"]: _angle(self._parameter(STAR_ATTRIBUTES["arg2"]) + turn)})
 
     def _twist(self) -> float:
-        arg1, arg2 = _number(self.path, STAR_ATTRIBUTES["arg1"]), _number(self.path, STAR_ATTRIBUTES["arg2"])
+        arg1, arg2 = self._parameter(STAR_ATTRIBUTES["arg1"]), self._parameter(STAR_ATTRIBUTES["arg2"])
         return arg2 - arg1 - math.pi / max(self.sides, 1)
 
     @property
-    def skew(self) -> float:
+    def twist(self) -> float:
         """How far the notches turn away from halfway between tips, in degrees."""
         return math.degrees(self._twist())
 
-    @skew.setter
-    def skew(self, value: float) -> None:
-        arg1 = _number(self.path, STAR_ATTRIBUTES["arg1"])
-        self._store({STAR_ATTRIBUTES["arg2"]: _angle(arg1 + math.pi / self.sides + math.radians(value))})
+    @twist.setter
+    def twist(self, value: float) -> None:
+        arg1 = self._parameter(STAR_ATTRIBUTES["arg1"])
+        self._set_parameters({STAR_ATTRIBUTES["arg2"]: _angle(arg1 + math.pi / self.sides + math.radians(value))})
 
     @property
     def flatsided(self) -> bool:
         """A regular polygon (``inkscape:flatsided``) instead of a star."""
-        return str(self.path.attributes.get(STAR_FLATSIDED, XML_FALSE)).lower() == XML_TRUE
+        return str(self.attributes.get(STAR_FLATSIDED, XML_FALSE)).lower() == XML_TRUE
 
     @flatsided.setter
     def flatsided(self, value: bool) -> None:
-        self._store({STAR_FLATSIDED: XML_TRUE if value else XML_FALSE})
+        self._set_parameters({STAR_FLATSIDED: XML_TRUE if value else XML_FALSE})
 
     @property
     def rounded(self) -> float:
         """Rounding factor (``inkscape:rounded``); 0 is sharp."""
-        return _number(self.path, STAR_ROUNDED)
+        return self._parameter(STAR_ROUNDED)
 
     @rounded.setter
     def rounded(self, value: float) -> None:
-        self._store({STAR_ROUNDED: float(value)})
+        self._set_parameters({STAR_ROUNDED: float(value)})
 
 
-class Arc(_Shape):
-    """The editable parameters of a parametric ellipse, arc or pie slice.
+class Arc(_Shape, smart="arc"):
+    """An ellipse, arc or pie slice that keeps its parameters: assign one and the outline redraws.
 
-    A live view on a ``<path sodipodi:type="arc">``; assigning a property writes the
-    ``sodipodi:`` attribute and redraws ``d``.
+    The parameters are stored with Inkscape's names (``sodipodi:type="arc"``), so the path is also an
+    editable ellipse in Inkscape, and a saved file opens as an ``Arc`` again.
 
     Parameters
     ----------
-    path : Path
-        A path carrying ``sodipodi:type="arc"``.
+    cx, cy : float
+        Centre.
+    rx, ry : float
+        Radii.
+    start, end : float, optional
+        Angles in degrees; equal angles give a whole ellipse. Default to 0.
+    kind : {"slice", "arc", "chord"}, optional
+        A pie slice, an open arc or a closed chord. Defaults to ``"slice"``.
+    **kwargs
+        Presentation attributes for the path.
 
     Raises
     ------
     ValueError
-        If `path` is not a parametric arc.
+        If `kind` is unknown.
 
     See Also
     --------
@@ -271,144 +278,141 @@ class Arc(_Shape):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> pie = svg.paths.Arc.create(0, 0, 10, 10, start=0, end=90)
-    >>> svg.paths.Arc(pie).kind
-    'slice'
+    >>> pie = svg.paths.Arc(0, 0, 10, 10, start=0, end=90)
+    >>> pie.kind, svg.paths.Arc(5, 5, 4, 2).bbox
+    ('slice', BBox(x=1.0, y=3.0, width=8.0, height=4.0))
     """
 
     shape_type = "arc"
 
-    @classmethod
-    def create(cls, cx: float, cy: float, rx: float, ry: float, *, start: float = 0.0, end: float = 0.0,
-               kind: str = ARC_KINDS[0], **kwargs: Any) -> Path:
-        """Build a new parametric arc path.
+    def __init__(self, cx: float, cy: float, rx: float, ry: float, *, start: float = 0.0, end: float = 0.0,
+                 kind: str = ARC_KINDS[0], **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.attributes.update({
+            PARAMETRIC_TYPE: self.shape_type, ARC_ATTRIBUTES["cx"]: float(cx), ARC_ATTRIBUTES["cy"]: float(cy),
+            ARC_ATTRIBUTES["rx"]: float(rx), ARC_ATTRIBUTES["ry"]: float(ry),
+        })
+        if start != end:
+            self.attributes.update({ARC_ATTRIBUTES["start"]: _angle(math.radians(start)),
+                                    ARC_ATTRIBUTES["end"]: _angle(math.radians(end))})
+        self.kind = kind
 
-        Parameters
-        ----------
-        cx, cy : float
-            Centre.
-        rx, ry : float
-            Radii.
-        start, end : float, optional
-            Angles in degrees; equal angles give a whole ellipse. Default to 0.
-        kind : {"slice", "arc", "chord"}, optional
-            A pie slice, an open arc or a closed chord. Defaults to ``"slice"``.
-        **kwargs
-            Presentation attributes for the path.
+    def to_params(self) -> dict[str, Any]:
+        """The current parameters, as the constructor takes them (saved in files).
 
         Returns
         -------
-        Path
-            The arc, with ``sodipodi:`` parameters and matching ``d``.
-
-        Raises
-        ------
-        ValueError
-            If `kind` is unknown.
+        dict
+            Parameter names and values.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.paths.Arc.create(5, 5, 4, 2).bbox
-        BBox(x=1.0, y=3.0, width=8.0, height=4.0)
+        >>> svg.paths.Arc(0, 0, 4, 2, start=0, end=90).to_params()["end"]
+        90.0
         """
-        path = Path(**kwargs)
-        path.attributes.update({
-            PARAMETRIC_TYPE: cls.shape_type, ARC_ATTRIBUTES["cx"]: float(cx), ARC_ATTRIBUTES["cy"]: float(cy),
-            ARC_ATTRIBUTES["rx"]: float(rx), ARC_ATTRIBUTES["ry"]: float(ry),
-        })
-        view = cls(path)
-        if start != end:
-            path.attributes.update({ARC_ATTRIBUTES["start"]: _angle(math.radians(start)),
-                                    ARC_ATTRIBUTES["end"]: _angle(math.radians(end))})
-        view.kind = kind
-        return path
+        whole = ARC_ATTRIBUTES["start"] not in self.attributes
+        return {"cx": self.cx, "cy": self.cy, "rx": self.rx, "ry": self.ry,
+                "start": 0.0 if whole else round(self.start, DEGREE_PRECISION),
+                "end": 0.0 if whole else round(self.end, DEGREE_PRECISION), "kind": self.kind}
 
     def redraw(self) -> None:
         """Recompute ``d`` from the parameters, the way Inkscape draws them."""
-        centre = self.center
-        outline = arc_outline(centre.x, centre.y, self.rx, self.ry, _number(self.path, ARC_ATTRIBUTES["start"]),
-                              _number(self.path, ARC_ATTRIBUTES["end"], math.tau), self.kind)
+        outline = arc_outline(self.cx, self.cy, self.rx, self.ry, self._parameter(ARC_ATTRIBUTES["start"]),
+                              self._parameter(ARC_ATTRIBUTES["end"], math.tau), self.kind)
         if outline is not None:
-            self.path.d = outline.build()  # type: ignore[attr-defined]
+            self.d = outline.build()
 
     @property
     def rx(self) -> float:
         """Horizontal radius (``sodipodi:rx``)."""
-        return _number(self.path, ARC_ATTRIBUTES["rx"])
+        return self._parameter(ARC_ATTRIBUTES["rx"])
 
     @rx.setter
     def rx(self, value: float) -> None:
-        self._store({ARC_ATTRIBUTES["rx"]: float(value)})
+        self._set_parameters({ARC_ATTRIBUTES["rx"]: float(value)})
 
     @property
     def ry(self) -> float:
         """Vertical radius (``sodipodi:ry``)."""
-        return _number(self.path, ARC_ATTRIBUTES["ry"])
+        return self._parameter(ARC_ATTRIBUTES["ry"])
 
     @ry.setter
     def ry(self, value: float) -> None:
-        self._store({ARC_ATTRIBUTES["ry"]: float(value)})
+        self._set_parameters({ARC_ATTRIBUTES["ry"]: float(value)})
 
     @property
     def start(self) -> float:
         """Start angle in degrees (``sodipodi:start``)."""
-        return math.degrees(_number(self.path, ARC_ATTRIBUTES["start"]))
+        return math.degrees(self._parameter(ARC_ATTRIBUTES["start"]))
 
     @start.setter
     def start(self, value: float) -> None:
-        self._store({ARC_ATTRIBUTES["start"]: _angle(math.radians(value))})
+        self._set_parameters({ARC_ATTRIBUTES["start"]: _angle(math.radians(value))})
 
     @property
     def end(self) -> float:
         """End angle in degrees (``sodipodi:end``); a whole turn when unset."""
-        return math.degrees(_number(self.path, ARC_ATTRIBUTES["end"], math.tau))
+        return math.degrees(self._parameter(ARC_ATTRIBUTES["end"], math.tau))
 
     @end.setter
     def end(self, value: float) -> None:
-        self._store({ARC_ATTRIBUTES["end"]: _angle(math.radians(value))})
+        self._set_parameters({ARC_ATTRIBUTES["end"]: _angle(math.radians(value))})
 
     @property
     def kind(self) -> str:
         """``"slice"``, ``"arc"`` (open) or ``"chord"`` (``sodipodi:arc-type``)."""
-        value = self.path.attributes.get(ARC_ATTRIBUTES["kind"])
+        value = self.attributes.get(ARC_ATTRIBUTES["kind"])
         if value is None:
-            return ARC_KINDS[1] if str(self.path.attributes.get("sodipodi:open", "")).lower() == XML_TRUE else ARC_KINDS[0]
+            return ARC_KINDS[1] if str(self.attributes.get("sodipodi:open", "")).lower() == XML_TRUE else ARC_KINDS[0]
         return str(value)
 
     @kind.setter
     def kind(self, value: str) -> None:
         if value not in ARC_KINDS:
             raise ValueError(f"unknown arc type {value!r}; choose one of {', '.join(ARC_KINDS)}")
-        self.path.attributes.pop("sodipodi:open", None)
-        self._store({ARC_ATTRIBUTES["kind"]: value})
+        self.attributes.pop("sodipodi:open", None)
+        self._set_parameters({ARC_ATTRIBUTES["kind"]: value})
 
 
 def parametric(element: Element) -> Star | Arc | None:
-    """The parametric star or arc behind *element*, or None for any other element.
+    """The element as a :class:`Star` or :class:`Arc` when it is a parametric path, else None.
+
+    A path read from an Inkscape file keeps Inkscape's star or arc parameters; this turns that same
+    path into a ``Star`` or ``Arc`` (in place), so assigning a parameter redraws it.
 
     Parameters
     ----------
     element : Element
-        Any element, such as one built with ``parametric=True`` or read from an Inkscape file.
+        Any element, such as a path read from an Inkscape file.
 
     Returns
     -------
     Star, Arc or None
-        A live view of the parameters.
+        The same element, now editable through its parameters.
 
     See Also
     --------
-    Star, Arc : The views themselves.
+    Star, Arc : The classes themselves.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> type(svg.paths.parametric(svg.paths.Star.create(0, 0, 4, 2, 5))).__name__
-    'Star'
+    >>> path = svg.parse('<path xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi='
+    ...                  '"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" sodipodi:type="star" '
+    ...                  'sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="4" sodipodi:r2="2" '
+    ...                  'sodipodi:arg1="0" sodipodi:arg2="0.6" d="M4 0"/>')
+    >>> star = svg.paths.parametric(path)
+    >>> star is path, type(star).__name__, star.sides
+    (True, 'Star', 5)
     >>> svg.paths.parametric(svg.rect(0, 0, 1, 1)) is None
     True
     """
-    kinds = {Star.shape_type: Star, Arc.shape_type: Arc}
+    if isinstance(element, (Star, Arc)):
+        return element
+    kinds: dict[str, type[Star] | type[Arc]] = {Star.shape_type: Star, Arc.shape_type: Arc}
     found = kinds.get(str(element.attributes.get(PARAMETRIC_TYPE)))
-    return found(element) if found is not None and isinstance(element, Path) else None
+    if found is None or type(element) is not Path:
+        return None
+    object.__setattr__(element, "__class__", found)
+    return element  # type: ignore[return-value]

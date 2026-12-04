@@ -43,8 +43,6 @@ SKIPPED = {
     "Character": "a view into a text element; the text previews",
     "CharacterRange": "a view into a text element; the text previews",
     "CharacterSelection": "a view into a text element; the text previews",
-    "Arc": "the editable parameters of a path already in a drawing; the path previews",
-    "Star": "the editable parameters of a path already in a drawing; the path previews",
     "FontBuilder": "a font under construction; the built Typeface previews",
     "Corner": "a vertex record from outline analysis; nothing useful to draw alone",
     "FaceMetrics": "font metric numbers; their text is the clearest view",

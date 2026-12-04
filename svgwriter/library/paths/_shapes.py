@@ -45,7 +45,7 @@ def _parametric_star(cx: float, cy: float, outer: float, inner: float, sides: in
                      *, flatsided: bool, **kwargs: Any) -> Path:
     if corner_radius > 0:
         raise ValueError("corner_radius= does not apply to parametric stars; set Star.rounded instead")
-    return Star.create(cx, cy, outer, inner, sides, angle=angle, flatsided=flatsided, **kwargs)
+    return Star(cx, cy, outer, inner, sides, angle=angle, flatsided=flatsided, **kwargs)
 
 
 @overload
@@ -100,8 +100,8 @@ def star(
         Radius of the circular fillet at every tip and notch; it shrinks where the star is too small
         for it. Defaults to 0 (sharp).
     parametric : bool, optional
-        Build a path that keeps its star parameters, editable afterwards through
-        :class:`Star` (and with Inkscape's star tool). Defaults to False.
+        Return a :class:`Star`, which keeps its parameters: assigning one redraws it, Inkscape's star
+        tool edits it, and a saved file opens as a ``Star`` again. Defaults to False.
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`
         (:class:`~svgwriter.model.elements.Path` when rounded or `parametric`).
@@ -303,8 +303,7 @@ def regular_polygon(
     corner_radius : float, optional
         Radius of the circular fillet at every corner. Defaults to 0 (sharp).
     parametric : bool, optional
-        Build a path that keeps its polygon parameters (a flat-sided :class:`Star`),
-        editable afterwards through :class:`Star` (and with Inkscape's star tool).
+        Return a flat-sided :class:`Star`, which keeps its parameters (see :func:`star`).
         Defaults to False.
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Polygon`

@@ -1,0 +1,681 @@
+"""
+Smart-object data in SVG files: written next to the plain SVG an element draws, read back into the class.
+
+An element whose class is a smart object (see ``svgwriter._internal._smart``) is written as the plain SVG it
+draws plus four attributes in the svgwriter namespace: ``svgwriter:smart`` (the saved class name),
+``svgwriter:bases`` (its smart ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
+JSON) and ``svgwriter:hash`` (a fingerprint of the plain content). Saving rebuilds the object from the
+parameters first and records nothing when the rebuilt object draws differently; opening rebuilds it only
+when the fingerprint still matches and the rebuilt object draws exactly what the file shows. Every other
+case opens the plain SVG, so the drawing never changes.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import inspect
+import json
+import math
+import re
+import warnings
+import xml.etree.ElementTree as ET
+from collections import Counter
+from collections.abc import Callable, Iterator
+from contextvars import ContextVar
+from typing import Any, Final
+
+import numpy as np
+
+from ..._internal._constants import (
+    DEFAULT_PRECISION,
+    SMART_ATTRIBUTES,
+    SMART_LIMITS,
+    SMART_NS,
+    SMART_NS_BASE,
+    SMART_VERSION,
+    SVG_NS,
+)
+from ..._internal._errors import SmartObjectWarning
+from ..._internal._generation import generation, set_generation
+from ..._internal._ink import INK_ROLE
+from ..._internal._smart import CALL, CHILD_STATES, SMART, smart_class
+from ...model.attributes.names import PRESENTATION_ATTRIBUTES
+from ...model.color import Color
+from ...model.elements.core import Element
+from ...model.units import Length
+from ._constants import SMART_SAVED
+
+__all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_smart_uri", "restore", "save_data", "warn_notes"]
+
+MIGRATIONS: dict[int, Callable[[dict[str, str]], dict[str, str]]] = {}
+"""Upgrades of one element's smart data from format version *n* to *n + 1*, by *n*.
+
+The data is the dict of the element's svgwriter attributes (``smart``, ``bases``, ``params``, ``hash``). A
+file written in an older format is upgraded step by step before it is read; a newer one opens as plain SVG.
+"""
+
+_KEYS: Final = {f"{{{SMART_NS}}}{name}": name for name in SMART_ATTRIBUTES}
+_NAME_RE: Final = re.compile(r"[A-Za-z_][\w.\-<>]*\Z")
+_HASH_RE: Final = re.compile(r"[0-9a-f]{16}\Z")
+_TOKEN_RE: Final = re.compile(r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)|([A-Za-z_]+)|([^\s,])")
+_REFERENCE_RE: Final = re.compile(r"url\(\s*['\"]?#[^)]*\)")
+_FREE: Final = PRESENTATION_ATTRIBUTES | {"class", "style", "transform"}
+"""Attributes of the smart element itself left out of the fingerprint: moving or restyling it keeps it smart."""
+_SKIPPED: Final = frozenset({"id", "href"})
+_DIGITS: Final = 2
+"""Decimals numbers are compared at, so writing at another precision still matches."""
+_DTYPES: Final = frozenset("biuf")
+_MARKUP_DEPTH: ContextVar[int] = ContextVar("smart_markup_depth", default=0)
+
+
+class _Unsupported(Exception):
+    """A parameter value that has no data form."""
+
+
+class _Damaged(Exception):
+    """Saved smart data that is not valid."""
+
+
+def is_smart_uri(uri: str) -> bool:
+    """Whether *uri* is the svgwriter namespace (any format version)."""
+    return uri.startswith(SMART_NS_BASE)
+
+
+# -- the canonical form and fingerprint ---------------------------------------------------------------
+
+
+def _number(text: str) -> str:
+    value = round(float(text), _DIGITS)
+    if not math.isfinite(value):
+        return text
+    out = f"{value:.{_DIGITS}f}".rstrip("0").rstrip(".")
+    return "0" if out in ("-0", "") else out
+
+
+def _value(name: str, value: str) -> str:
+    if value.startswith("#"):
+        return "#"
+    value = _REFERENCE_RE.sub("url(#)", value)
+    tokens = []
+    for number, word, other in _TOKEN_RE.findall(value):
+        tokens.append(_number(number) if number else word or other)
+    return " ".join(tokens)
+
+
+def _free(key: str) -> bool:
+    """Whether the smart element's own attribute *key* is left out of the comparison (style, place, metadata)."""
+    if ":" in key or key.startswith("{"):
+        return True
+    return key in _SKIPPED or key in _FREE
+
+
+def _adopt(rebuilt: Element, source: Element) -> None:
+    """Give *rebuilt* the style, placement and metadata attributes of *source* (its geometry stays its own)."""
+    for key in [key for key in rebuilt.attributes if _free(key)]:
+        del rebuilt.attributes[key]
+    rebuilt.attributes.update({key: value for key, value in source.attributes.items() if _free(key)})
+
+
+def _text(text: str | None) -> str:
+    return " ".join(text.split()) if text else ""
+
+
+def _split(name: str) -> tuple[str | None, str]:
+    if name.startswith("{"):
+        namespace, _, local = name[1:].partition("}")
+        return namespace, local
+    return None, name
+
+
+_INK_CLASS: Final = f"role-{INK_ROLE}"
+"""The class writing gives strokeless lines; it is a write-time default, not an edit."""
+
+
+def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
+    out.append("<" + _split(node.tag)[1])
+    attributes = []
+    for key, value in node.attrib.items():
+        namespace, local = _split(key)
+        if namespace not in (None, SVG_NS) or local in _SKIPPED or (root and local in _FREE):
+            continue
+        if local == "class":
+            value = " ".join(name for name in value.split() if name != _INK_CLASS)
+            if not value:
+                continue
+        attributes.append(f"{local}={_value(local, value)}")
+    out.extend(sorted(attributes))
+    if _text(node.text):
+        out.append('"' + _text(node.text))
+    for child in node:
+        _canonical(child, out, False)
+        if _text(child.tail):
+            out.append('"' + _text(child.tail))
+    out.append(">")
+
+
+def canonical(node: ET.Element) -> str:
+    """The plain content of a smart element, in a form that ignores formatting, ids and its own style."""
+    out: list[str] = []
+    _canonical(node, out, True)
+    return "\x1f".join(out)
+
+
+def fingerprint(text: str) -> str:
+    """The 16-hex-digit fingerprint of a :func:`canonical` form."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def _written(element: Element, precision: int) -> str:
+    """The canonical form of an element already in place (and arranged), as it is being written."""
+    from .writer import to_string
+
+    return canonical(ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False,
+                                             precision=precision)))
+
+
+def _drawn(element: Element, precision: int, context: Element | None) -> str:
+    """The canonical form of a rebuilt *element*, arranged and styled as if it sat under *context*."""
+    if context is not None:
+        object.__setattr__(element, "parent", context)
+    try:
+        text = element.to_string(plain=True, xml_declaration=False, pretty=False, precision=precision)
+    finally:
+        object.__setattr__(element, "parent", None)
+    return canonical(ET.fromstring(text))
+
+
+# -- parameter values as data -------------------------------------------------------------------------
+
+
+def _descendants(element: Element) -> Iterator[tuple[Element, list[int]]]:
+    stack: list[tuple[Element, list[int]]] = [(element, [])]
+    while stack:
+        node, path = stack.pop()
+        if path:
+            yield node, path
+        kids = [child for child in node.children if isinstance(child, Element)]
+        stack.extend((child, [*path, index]) for index, child in enumerate(kids))
+
+
+def _describe(value: object) -> str:
+    if callable(value) and not isinstance(value, type):
+        return "functions aren't data"
+    return f"{type(value).__name__} values aren't data"
+
+
+class _Encoder:
+    """Turns parameter values into JSON: elements inside the object by position, others as markup."""
+
+    def __init__(self, element: Element) -> None:
+        self.paths = {id(node): path for node, path in _descendants(element)}
+
+    def encode(self, value: Any, depth: int = 0) -> Any:
+        if depth > SMART_LIMITS["depth"]:
+            raise _Unsupported("it nests too deeply")
+        if value is None or isinstance(value, (bool, str)):
+            return value
+        if isinstance(value, int):
+            return int(value)
+        if isinstance(value, float):
+            if not math.isfinite(value):
+                raise _Unsupported(f"{value} is not a finite number")
+            return value
+        if isinstance(value, np.generic):
+            return self.encode(value.item(), depth + 1)
+        if isinstance(value, np.ndarray):
+            if value.dtype.kind not in _DTYPES or value.size > SMART_LIMITS["array"]:
+                raise _Unsupported(f"{value.dtype} arrays aren't data")
+            if value.dtype.kind == "f" and not np.isfinite(value).all():
+                raise _Unsupported("arrays with NaN or infinity aren't data")
+            return {"$array": value.tolist(), "dtype": str(value.dtype)}
+        if isinstance(value, tuple):
+            return {"$tuple": [self.encode(item, depth + 1) for item in value]}
+        if isinstance(value, list):
+            return [self.encode(item, depth + 1) for item in value]
+        if isinstance(value, dict):
+            if not all(isinstance(key, str) for key in value):
+                raise _Unsupported("dicts with keys other than strings aren't data")
+            body = {key: self.encode(item, depth + 1) for key, item in value.items()}
+            return {"$dict": body} if any(key.startswith("$") for key in value) else body
+        if isinstance(value, Element):
+            path = self.paths.get(id(value))
+            found: dict[str, Any] = {"$child": path} if path is not None else                 {"$element": value.to_string(xml_declaration=False, pretty=False)}
+            state = {name: read(value) for name, (read, _) in CHILD_STATES.items()}
+            state = {name: self.encode(data, depth + 1) for name, data in state.items() if data is not None}
+            if state:
+                found["state"] = state
+            return found
+        if isinstance(value, Color):
+            if value.icc is not None:
+                raise _Unsupported("ICC colours aren't data")
+            return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
+        if isinstance(value, Length):
+            return {"$length": [value.value, value.unit.value]}
+        raise _Unsupported(_describe(value))
+
+
+class _Decoder:
+    """Turns saved JSON back into parameter values; ``$child`` copies come from *source*'s descendants."""
+
+    def __init__(self, source: Element, make: Callable[[Element], Element] | None = None) -> None:
+        self.source = source
+        self.make = make or (lambda node: node.clone())
+
+    def child(self, path: Any) -> Element:
+        if not isinstance(path, list) or not path or not all(type(index) is int for index in path):
+            raise _Damaged("a child reference is not a list of positions")
+        node = self.source
+        for index in path:
+            kids = [child for child in node.children if isinstance(child, Element)]
+            if not 0 <= index < len(kids):
+                raise _Damaged("a child reference points outside the object")
+            node = kids[index]
+        return self.make(node)
+
+    def decode(self, value: Any, depth: int = 0) -> Any:
+        if depth > SMART_LIMITS["depth"]:
+            raise _Damaged("the parameters nest too deeply")
+        if isinstance(value, list):
+            return [self.decode(item, depth + 1) for item in value]
+        if not isinstance(value, dict):
+            return value
+        tags = [key for key in value if key.startswith("$")]
+        if not tags:
+            return {key: self.decode(item, depth + 1) for key, item in value.items()}
+        tag = tags[0]
+        body = value[tag]
+        if tag == "$tuple" and isinstance(body, list):
+            return tuple(self.decode(item, depth + 1) for item in body)
+        if tag == "$dict" and isinstance(body, dict):
+            return {key: self.decode(item, depth + 1) for key, item in body.items()}
+        if tag in ("$child", "$element"):
+            if tag == "$child":
+                element = self.child(body)
+            elif isinstance(body, str):
+                element = _markup(body)
+            else:
+                raise _Damaged("element markup is not text")
+            state = value.get("state", {})
+            if not isinstance(state, dict):
+                raise _Damaged("element state is not a set of names")
+            for name, data in state.items():
+                if name not in CHILD_STATES:
+                    raise _Damaged(f"unknown element state {name!r}")
+                CHILD_STATES[name][1](element, self.decode(data, depth + 1))
+            return element
+        if tag == "$array":
+            dtype = np.dtype(str(value.get("dtype", "float64")))
+            if dtype.kind not in _DTYPES:
+                raise _Damaged("an array has a type that isn't numeric")
+            array = np.array(body, dtype=dtype)
+            if array.size > SMART_LIMITS["array"]:
+                raise _Damaged("an array is too large")
+            return array
+        if tag == "$color" and isinstance(body, list) and len(body) == 4:
+            name = value.get("name")
+            red, green, blue, alpha = (float(channel) for channel in body)
+            return Color(red, green, blue, alpha, name=name if isinstance(name, str) else None)
+        if tag == "$length" and isinstance(body, list) and len(body) == 2:
+            from ...model.units import length
+
+            return length(float(body[0]), str(body[1]))
+        raise _Damaged(f"unknown value {tag!r}")
+
+
+def _markup(text: str) -> Element:
+    depth = _MARKUP_DEPTH.get()
+    if depth >= SMART_LIMITS["markup"] or len(text) > SMART_LIMITS["params"]:
+        raise _Damaged("element parameters nest too deeply")
+    from .parser import parse
+
+    token = _MARKUP_DEPTH.set(depth + 1)
+    try:
+        return parse(text)
+    finally:
+        _MARKUP_DEPTH.reset(token)
+
+
+def _params_of(element: Element) -> dict[str, Any] | None:
+    """The parameters to save: ``to_params()`` when the class has it, else the recorded constructor call."""
+    to_params = getattr(element, "to_params", None)
+    params = to_params() if callable(to_params) else None
+    if params is not None:
+        if not isinstance(params, dict):
+            raise TypeError(f"{type(element).__name__}.to_params() returned {type(params).__name__}, not a dict")
+        return params
+    call = element.__dict__.get(CALL)
+    if call is None:
+        return None
+    args, kwargs = call
+    signature = inspect.signature(type(element))
+    bound = signature.bind_partial(*args, **kwargs)
+    params = {}
+    for name, value in bound.arguments.items():
+        kind = signature.parameters[name].kind
+        if kind is inspect.Parameter.VAR_KEYWORD:
+            params.update(value)
+        elif kind is inspect.Parameter.VAR_POSITIONAL:
+            params[name] = list(value)
+        else:
+            params[name] = value
+    return params
+
+
+def build(cls: type, params: dict[str, Any], *, exact: bool = True) -> tuple[Element, list[str]]:
+    """``cls.from_params(params)``, or a call of *cls* with *params* matched to its signature.
+
+    For an ancestor (*exact* False) only the parameters its signature names are passed, never extra keywords.
+    Returns the object and the parameter names left out of the call.
+    """
+    from_params = getattr(cls, "from_params", None)
+    if callable(from_params):
+        made = from_params(params)
+        if not isinstance(made, Element):
+            raise TypeError(f"{cls.__name__}.from_params() did not return an element")
+        return made, []
+    signature = inspect.signature(cls)
+    rest = dict(params)
+    positional: list[Any] = []
+    named: dict[str, Any] = {}
+    keywords = False
+    for name, parameter in signature.parameters.items():
+        if parameter.kind is inspect.Parameter.VAR_KEYWORD:
+            keywords = True
+            continue
+        if name not in rest:
+            continue
+        value = rest.pop(name)
+        if parameter.kind is inspect.Parameter.POSITIONAL_ONLY:
+            positional.append(value)
+        elif parameter.kind is inspect.Parameter.VAR_POSITIONAL:
+            if not isinstance(value, list):
+                raise _Damaged(f"{name} is not a list")
+            if value:
+                for earlier, other in signature.parameters.items():
+                    if earlier == name:
+                        break
+                    if other.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD and earlier in named:
+                        positional.append(named.pop(earlier))
+            positional.extend(value)
+        else:
+            named[name] = value
+    if keywords and exact:
+        named.update(rest)
+        rest = {}
+    element = cls(*positional, **named)
+    if not isinstance(element, Element):
+        raise TypeError(f"{cls.__name__} did not build an element")
+    return element, sorted(rest)
+
+
+# -- saving -------------------------------------------------------------------------------------------
+
+
+def _label(cls: type) -> str:
+    return cls.__qualname__.rpartition(".")[2]
+
+
+class _Saved:
+    """One smart object's data while a document is written: its class, parameters and whether it checked out."""
+
+    __slots__ = ("cls", "data", "params", "verified")
+
+    def __init__(self, cls: type, data: list[tuple[str, str]], params: Any, verified: bool) -> None:
+        self.cls, self.data, self.params, self.verified = cls, data, params, verified
+
+
+def _encoded(element: Element, cls: type, notes: set[str]) -> str | None:
+    """The parameters of *element* as JSON text, or None (with a note when the user can act on it)."""
+    try:
+        params = _params_of(element)
+    except Exception as error:  # noqa: BLE001 - any failure means plain SVG
+        notes.add(f"{_label(cls)} couldn't list its arguments ({error}); it was saved as plain SVG.")
+        return None
+    if params is None:
+        return None
+    encoder = _Encoder(element)
+    data: dict[str, Any] = {}
+    for name, value in params.items():
+        try:
+            data[name] = encoder.encode(value)
+        except _Unsupported as reason:
+            notes.add(f"{_label(cls)}({name}=...) can't be saved as a smart object ({reason}); it was saved as "
+                      f"plain SVG. Give {_label(cls)} a to_params() that returns plain values to keep it smart.")
+            return None
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def _parents(element: Element) -> Iterator[Element]:
+    parent = element.parent
+    while parent is not None:
+        yield parent
+        parent = parent.parent
+
+
+def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str, str]]]:
+    """The svgwriter attributes of each smart object in *found* (document order), by element id.
+
+    Each object is rebuilt from its parameters the way opening the file will rebuild it (smart objects
+    inside it from their own parameters) and kept only when it draws the same. One that differs only
+    because a smart layout around it sizes it is kept when that layout checks out with it.
+    """
+    notes: set[str] = set()
+    smart_ids = {id(node) for node in found}
+    saved: dict[int, _Saved] = {}
+    marker = generation()
+
+    def reopened(node: Element) -> Element:
+        entry = saved.get(id(node))
+        if entry is None:
+            return node.clone()
+        rebuilt, _ = build(entry.cls, _Decoder(node, reopened).decode(entry.params))
+        _adopt(rebuilt, node)
+        return rebuilt
+
+    for element in reversed(found):
+        cls = smart_class(type(element))
+        if cls is None:
+            continue
+        text = _encoded(element, cls, notes)
+        if text is None:
+            continue
+        params = json.loads(text)
+        try:
+            original = _written(element, precision)
+            key = (cls, text, original, precision)
+            cached = element.__dict__.get(SMART_SAVED)
+            if cached is not None and cached[0] == key:
+                verified = cached[1]
+            else:
+                rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
+                _adopt(rebuilt, element)
+                verified = _drawn(rebuilt, precision, element.parent) == original
+                element.__dict__[SMART_SAVED] = (key, verified)
+        except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
+            notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
+                      "it was saved as plain SVG.")
+            continue
+        finally:
+            set_generation(marker)  # the rebuilt copies are thrown away; the tree itself did not change
+        if not verified and not any(id(parent) in smart_ids for parent in _parents(element)):
+            continue
+        names = SMART.lineage(cls)
+        data: list[tuple[str, str]] = [("smart", names[0])]
+        if len(names) > 1:
+            data.append(("bases", " ".join(names[1:])))
+        data += [("params", text), ("hash", fingerprint(original))]
+        saved[id(element)] = _Saved(cls, data, params, verified)
+    warn_notes(notes)
+    by_id = {id(node): node for node in found}
+    kept: dict[int, list[tuple[str, str]]] = {}
+    for key, entry in saved.items():
+        if entry.verified or any(saved[id(parent)].verified for parent in _parents(by_id[key])
+                                 if id(parent) in saved):
+            kept[key] = entry.data
+    return kept
+
+
+def warn_notes(notes: set[str] | Counter[str]) -> None:
+    """Emit each collected note once as a :class:`SmartObjectWarning` (with a count when several)."""
+    counts = notes if isinstance(notes, Counter) else Counter(notes)
+    for message, count in sorted(counts.items()):
+        suffix = f" ({count} objects)" if count > 1 else ""
+        warnings.warn(message + suffix, SmartObjectWarning, stacklevel=4)
+
+
+# -- opening ------------------------------------------------------------------------------------------
+
+
+def _version(uri: str) -> int | None:
+    tail = uri[len(SMART_NS_BASE):]
+    return int(tail) if tail.isdigit() else None
+
+
+def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
+    version: int | None = None
+    data: dict[str, str] = {}
+    for key, value in node.attrib.items():
+        namespace, local = _split(key)
+        if namespace is not None and is_smart_uri(namespace):
+            version = _version(namespace)
+            data[local] = value
+    return version, data
+
+
+def _strip(element: Element, prefixes: set[str]) -> None:
+    for key in [key for key in element.attributes
+                if key.partition(":")[0] in prefixes or (key.startswith("{") and is_smart_uri(key[1:]))]:
+        del element.attributes[key]
+
+
+def _parse_data(data: dict[str, str]) -> tuple[list[str], dict[str, Any], str]:
+    name = data.get("smart", "")
+    bases = data.get("bases", "").split()
+    text = data.get("params", "{}")
+    digest = data.get("hash", "")
+    names = [name, *bases]
+    if len(bases) > SMART_LIMITS["bases"] or not all(
+            len(item) <= SMART_LIMITS["name"] and _NAME_RE.match(item) for item in names):
+        raise _Damaged("the saved class name is not valid")
+    if len(text) > SMART_LIMITS["params"]:
+        raise _Damaged("the saved parameters are too long")
+    if not _HASH_RE.match(digest):
+        raise _Damaged("the saved fingerprint is not valid")
+
+    def constant(value: str) -> Any:
+        raise _Damaged(f"{value} is not a number")
+
+    try:
+        params = json.loads(text, parse_constant=constant)
+    except (ValueError, RecursionError) as error:
+        raise _Damaged("the saved parameters are not valid") from error
+    if not isinstance(params, dict):
+        raise _Damaged("the saved parameters are not a set of names")
+    return names, params, digest
+
+
+def _missing(name: str, fallback: str) -> str:
+    module, _, label = name.rpartition(".")
+    if module and "<" not in module:
+        return f"{label} isn't loaded; opened as {fallback}. Import {module} before opening to get {label} back."
+    return f"the smart object {label!r} isn't loaded; opened as {fallback}. Import the package that defines it " \
+           "before opening to get it back."
+
+
+class _Reopened:
+    """The outcome of rebuilding one element: the object (or None), whether it checked out, and a note."""
+
+    __slots__ = ("note", "rebuilt", "verified")
+
+    def __init__(self, rebuilt: Element | None, verified: bool, note: str | None) -> None:
+        self.rebuilt, self.verified, self.note = rebuilt, verified, note
+
+
+def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str]) -> _Reopened:
+    plain = f"a plain {type(element).__name__}"
+    if version is None or version > SMART_VERSION:
+        return _Reopened(None, False, "This file was saved by a newer svgwriter; its smart objects open as plain "
+                                      "SVG. Update svgwriter to edit them.")
+    try:
+        while version < SMART_VERSION:
+            upgrade = MIGRATIONS.get(version)
+            if upgrade is None:
+                raise _Damaged("no upgrade from this format")
+            data, version = upgrade(dict(data)), version + 1
+        names, params, digest = _parse_data(data)
+    except Exception:  # noqa: BLE001 - any damage opens the plain SVG
+        return _Reopened(None, False, f"A smart object's saved data is damaged; it opened as {plain}, exactly as "
+                                      "drawn.")
+    exact = SMART.find(names[0], plugins=False)
+    label = exact.__name__ if exact is not None else names[0].rpartition(".")[2]
+    shown = canonical(node)
+    if fingerprint(shown) != digest:
+        return _Reopened(None, False, f"{label} was changed by another program after svgwriter saved it; it "
+                                      f"opened as {plain} so nothing changes.")
+    candidates = [(name, cls) for name, cls in ((name, SMART.find(name)) for name in names) if cls is not None]
+    if not candidates:
+        return _Reopened(None, False, _missing(names[0], plain))
+    first: _Reopened | None = None
+    for name, cls in candidates:
+        try:
+            rebuilt, _ = build(cls, _Decoder(element).decode(params), exact=name == names[0])
+            _adopt(rebuilt, element)
+            same = _drawn(rebuilt, DEFAULT_PRECISION, element.parent) == shown
+        except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
+            continue
+        note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None
+        if same:
+            return _Reopened(rebuilt, True, note)
+        if first is None:
+            first = _Reopened(rebuilt, False, note)
+    differs = (f"{label} draws differently in this program than when it was saved; it opened as {plain}, "
+               "exactly as drawn.")
+    return _Reopened(first.rebuilt if first else None, False, differs)
+
+
+def _swap(old: Element, new: Element) -> Element | None:
+    """Put *new* where *old* is in its parent; returns *new* when *old* was the root."""
+    parent = old.parent
+    if parent is None:
+        return new
+    index = next(i for i, child in enumerate(parent.children) if child is old)
+    parent.children[index] = new
+    object.__setattr__(new, "parent", parent)
+    return None
+
+
+def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: set[str], *,
+            plain: bool = False) -> Element:
+    """Rebuild the smart objects of a parsed tree (or, with *plain*, only drop their data); returns the root.
+
+    *found* lists each element carrying svgwriter data with its source node, in document order. Inner objects
+    are rebuilt first. One that draws differently only because a smart layout around it sizes it stays
+    rebuilt while that layout is rebuilt and checks out with it; otherwise it goes back to plain SVG.
+    """
+    notes: Counter[str] = Counter()
+    smart_ids = {id(element) for element, _ in found}
+    pending: dict[int, list[tuple[Element, Element, str]]] = {}
+    for element, node in reversed(found):
+        _strip(element, prefixes)
+        if plain:
+            continue
+        version, data = _read(node)
+        outcome = _rebuild(element, node, version, data)
+        inner = pending.pop(id(element), [])
+        outer = next((id(parent) for parent in _parents(element) if id(parent) in smart_ids), None)
+        if outcome.rebuilt is not None and outcome.verified:
+            root = _swap(element, outcome.rebuilt) or root
+            if outcome.note is not None:
+                notes[outcome.note] += 1
+            continue
+        if outcome.rebuilt is not None and outer is not None:
+            root = _swap(element, outcome.rebuilt) or root
+            pending.setdefault(outer, []).extend([*inner, (element, outcome.rebuilt, outcome.note or "")])
+            continue
+        for original, tentative, note in reversed(inner):
+            root = _swap(tentative, original) or root
+            notes[note] += 1
+        if outcome.note is not None:
+            notes[outcome.note] += 1
+    warn_notes(notes)
+    return root

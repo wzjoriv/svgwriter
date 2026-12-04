@@ -10,6 +10,7 @@ from typing import Final
 __all__ = [
     "ARC_ATTRIBUTES",
     "ARC_KINDS",
+    "DEGREE_PRECISION",
     "ARC_MAX_SEGMENTS",
     "ARC_MIN_RADIUS",
     "ARC_TURN_PARTS",
@@ -90,6 +91,8 @@ WAVE_CYCLES: Final = ("sine", *WAVE_KINDS)
 
 PARAMETRIC_TYPE: Final = "sodipodi:type"
 PARAMETER_PRECISION: Final = 9
+DEGREE_PRECISION: Final = 6
+"""Decimals of the angles a parametric shape saves (its radians keep nine)."""
 XML_TRUE: Final = "true"
 XML_FALSE: Final = "false"
 STAR_FLATSIDED: Final = "inkscape:flatsided"

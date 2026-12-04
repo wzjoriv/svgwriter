@@ -1,0 +1,542 @@
+"""Smart objects: element subclasses saved with their parameters and opened as the class again."""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+import subprocess
+import sys
+import textwrap
+import warnings
+from importlib import metadata
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+from svgwriter._internal._constants import SMART_NS
+from svgwriter._internal._smart import SMART
+from svgwriter.formats.io import _smart
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class Badge(svg.Group):
+    """A labelled square: the test's own smart object."""
+
+    def __init__(self, label: str, *, size: float = 10, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.add(svg.rect(0, 0, size, size))
+        self.add(svg.Text(label, x=0, y=size + 8))
+
+
+class NotedBadge(Badge):
+    """A badge with a note that does not change the drawing."""
+
+    def __init__(self, label: str, note: str = "", **kwargs: Any) -> None:
+        super().__init__(label, **kwargs)
+        self.note = note
+
+
+class Plain(svg.Group, smart=False):
+    def __init__(self, size: float) -> None:
+        super().__init__()
+        self.add(svg.rect(0, 0, size, size))
+
+
+class Holder(svg.Group):
+    """Takes values of every data type the parameters carry."""
+
+    def __init__(self, values: Any, colour: svg.Color, length: svg.Length, points: np.ndarray,
+                 pair: tuple[int, int], extra: svg.Element) -> None:
+        super().__init__()
+        self.values, self.colour, self.size, self.points, self.pair = values, colour, length, points, pair
+        self.add(svg.Polyline(points.tolist(), fill=colour, stroke_width=length))
+        self.add(extra)
+
+
+class Callback(svg.Group):
+    def __init__(self, action: Any) -> None:
+        super().__init__()
+        self.add(svg.rect(0, 0, 1, 1))
+
+
+class Custom(svg.Group):
+    """Saves through to_params/from_params instead of its constructor."""
+
+    def __init__(self, count: int) -> None:
+        super().__init__()
+        self.count = count
+        for index in range(count):
+            self.add(svg.circle(index * 4, 0, 1))
+
+    def to_params(self) -> dict[str, Any]:
+        return {"n": self.count}
+
+    @classmethod
+    def from_params(cls, params: dict[str, Any]) -> Custom:
+        return cls(int(params["n"]))
+
+
+def save(*items: svg.Element, **options: Any) -> str:
+    doc = svg.Document(200, 200)
+    for item in items:
+        doc.add(item)
+    return doc.to_string(**options)
+
+
+def reopen(text: str, **options: Any) -> tuple[svg.Document, list[str]]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        doc = svg.Document.from_string(text, **options)
+    return doc, [str(w.message) for w in caught if w.category is svg.errors.SmartObjectWarning]
+
+
+def smart_attributes(text: str) -> list[dict[str, str]]:
+    found = []
+    for match in re.finditer(r"<\w+([^>]*svgwriter:smart=[^>]*)>", text):
+        found.append(dict(re.findall(r'svgwriter:(\w+)="([^"]*)"', match.group(1))))
+    return found
+
+
+def shapes() -> list[svg.Element]:
+    paths = svg.paths
+    return [paths.Star(50, 50, 40, 20, 6, rounded=0.1, fill="gold"), paths.Arc(10, 10, 5, 3, start=10, end=200),
+            paths.RegularPolygon(0, 0, 10, 6, corner_radius=2), paths.Gear(0, 0, 10, teeth=8, fill="red"),
+            paths.Arrow(0, 0, 40, 10, stroke="black"), paths.Heart(5, 5, 10),
+            paths.Spiral(0, 0, turns=2.5, start_radius=1, end_radius=10),
+            paths.Wave(0, 0, 100, amplitude=5, wavelength=20, kind="square"),
+            paths.Callout(0, 0, 60, 30, tail=(10, 45)), paths.Cross(0, 0, 9, thickness=2)]
+
+
+def layouts() -> list[svg.Element]:
+    return [
+        svg.VStack(svg.rect(0, 0, 20, 10), svg.layout.item(svg.rect(0, 0, 10, 10), align="end"), gap=4, padding=2,
+                   background="#eef"),
+        svg.HStack(svg.circle(0, 0, 4), svg.Spacer(2), svg.rect(0, 0, 5, 5), width=60, align="center"),
+        svg.Grid(*[svg.rect(0, 0, 5, 5) for _ in range(5)], columns=2, gap=(2, 3), padding=1),
+        svg.Overlay(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
+        svg.TextBlock("a few words to wrap", width=40, max_lines=2, line_height=1.4),
+    ]
+
+
+class TestRoundTrip:
+    @pytest.mark.parametrize("index", range(10))
+    def test_shape_classes(self, index: int) -> None:
+        original = shapes()[index]
+        text = save(original)
+        doc, notes = reopen(text)
+        back = doc[0]
+        assert type(back) is type(original) and not notes
+        assert back.to_params() == original.to_params()
+        assert doc.to_string() == text
+
+    @pytest.mark.parametrize("index", range(5))
+    def test_layouts(self, index: int) -> None:
+        original = layouts()[index]
+        text = save(original)
+        doc, notes = reopen(text)
+        back = doc[0]
+        assert type(back) is type(original) and not notes
+        assert doc.to_string() == text
+        if hasattr(back, "slots"):
+            assert [type(child) for child in back.slots] == [type(child) for child in original.slots]
+
+    def test_reopened_objects_stay_editable(self) -> None:
+        star = svg.paths.Star(50, 50, 40, 20, 5)
+        column = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=2)
+        doc, _ = reopen(save(star, column))
+        back_star, back_column = doc[0], doc[1]
+        back_star.sides = 8
+        back_column.gap = 10
+        assert len(back_star.d) == 17
+        assert back_column.bbox.height == pytest.approx(30)
+
+    def test_edits_after_construction_are_saved(self) -> None:
+        column = svg.VStack(svg.rect(0, 0, 10, 10), gap=2)
+        column.add(svg.circle(0, 0, 3))
+        column.gap = 7
+        wheel = svg.paths.Gear(0, 0, 10)
+        wheel.teeth = 5
+        doc, _ = reopen(save(column, wheel))
+        assert doc[0].gap == 7 and len(doc[0].slots) == 2
+        assert doc[1].teeth == 5
+
+    def test_nested_smart_objects(self) -> None:
+        inner = svg.HStack(svg.paths.Star(0, 0, 5), svg.TextBlock("hi"), gap=3)
+        outer = svg.VStack(inner, Badge("x"), gap=4)
+        text = save(outer)
+        doc, notes = reopen(text)
+        assert not notes and type(doc[0]) is svg.VStack
+        assert [type(child) for child in doc[0].slots] == [svg.HStack, Badge]
+        assert [type(child) for child in doc[0].slots[0].slots] == [svg.paths.Star, svg.TextBlock]
+        assert doc.to_string() == text
+
+    def test_layouts_that_size_their_children(self) -> None:
+        cards = svg.Grid(*[svg.VStack(svg.TextBlock(f"card {index} text", width=60), svg.paths.Star(0, 0, 8), gap=2)
+                           for index in range(4)], columns=2)
+        text = save(cards)
+        doc, notes = reopen(text)
+        assert not notes and type(doc[0]) is svg.Grid
+        assert [type(card) for card in doc[0].slots] == [svg.VStack] * 4
+        assert type(doc[0].slots[0].slots[0]) is svg.TextBlock
+        assert doc.to_string() == text
+
+    def test_inner_objects_go_plain_with_their_layout(self) -> None:
+        cards = svg.Grid(*[svg.VStack(svg.TextBlock(f"card {index} text", width=60), svg.paths.Star(0, 0, 8))
+                           for index in range(2)], columns=2)
+        text = save(cards).replace("&quot;columns&quot;:2", "&quot;columns&quot;:1", 1)
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Group
+        assert type(doc[0].children[0].children[1]) is svg.paths.Star
+        assert doc.to_string(plain=True) == svg.Document.from_string(text, plain=True).to_string(plain=True)
+        assert any("draws differently" in note for note in notes)
+
+    def test_moved_and_restyled_objects_stay_smart(self) -> None:
+        text = save(svg.paths.Gear(0, 0, 10, fill="red"))
+        edited = text.replace('fill="red"', 'fill="blue" transform="translate(5 5)"')
+        doc, notes = reopen(edited)
+        assert type(doc[0]) is svg.paths.Gear and not notes
+        assert doc[0].get("fill") == "blue"
+
+
+class TestUserClasses:
+    def test_subclass_round_trips_with_its_arguments(self) -> None:
+        badge = Badge("hi", size=4, fill="red")
+        badge.translate(5, 5)
+        text = save(badge)
+        data = smart_attributes(text)[0]
+        assert data["smart"] == f"{__name__}.Badge"
+        assert json.loads(data["params"].replace("&quot;", '"')) == {"label": "hi", "size": 4, "fill": "red"}
+        doc, notes = reopen(text)
+        assert type(doc[0]) is Badge and not notes
+        assert doc.to_string() == text
+
+    def test_edited_children_save_plain(self) -> None:
+        badge = Badge("hi")
+        badge.add(svg.circle(0, 0, 2))
+        text = save(badge)
+        assert "svgwriter:" not in text
+        doc, _ = reopen(text)
+        assert type(doc[0]) is svg.Group and len(doc[0].children) == 3
+
+    def test_opt_out(self) -> None:
+        assert "svgwriter:" not in save(Plain(4))
+        assert SMART.lineage(Plain) == []
+
+    def test_data_values(self) -> None:
+        holder = Holder({"a": [1, 2.5, None, True], "$odd": "kept"}, svg.Color(0.1, 0.2, 0.3, 0.5),
+                        svg.Length(2, "mm"), np.array([[0, 0], [10, 5]], dtype=np.float32), (1, 2),
+                        svg.paths.Heart(0, 0, 4))
+        text = save(holder)
+        doc, notes = reopen(text)
+        back = doc[0]
+        assert type(back) is Holder and not notes
+        assert back.values == {"a": [1, 2.5, None, True], "$odd": "kept"}
+        assert back.colour == holder.colour and back.size == holder.size and back.pair == (1, 2)
+        assert back.points.dtype == np.float32 and back.points.tolist() == [[0, 0], [10, 5]]
+        assert type(back.children[1]) is svg.paths.Heart
+
+    def test_values_without_data_form_save_plain_with_a_warning(self) -> None:
+        with pytest.warns(svg.errors.SmartObjectWarning, match=r"Callback\(action=\.\.\.\).*functions"):
+            text = save(Callback(print))
+        assert "svgwriter:" not in text
+
+    def test_to_params_and_from_params(self) -> None:
+        text = save(Custom(3))
+        assert '{&quot;n&quot;:3}' in text
+        doc, _ = reopen(text)
+        assert type(doc[0]) is Custom and doc[0].count == 3
+
+    def test_redefined_class_replaces_the_old_one(self) -> None:
+        def define() -> type:
+            class Again(svg.Group):
+                pass
+
+            return Again
+
+        first, second = define(), define()
+        assert SMART.get(SMART.name_of(second)) is second
+        assert SMART.name_of(first) == SMART.name_of(second)
+
+    def test_short_name_taken_by_another_class(self) -> None:
+        class First(svg.Group, smart="test-taken"):
+            pass
+
+        try:
+            with pytest.raises(ValueError, match="already registered"):
+                class Second(svg.Group, smart="test-taken"):
+                    pass
+        finally:
+            SMART.unregister("test-taken")
+
+    def test_clone_stays_smart(self) -> None:
+        badge = Badge("hi")
+        text = save(badge.clone())
+        assert reopen(text)[0][0].__class__ is Badge
+
+
+class TestRegistration:
+    def test_call_form(self) -> None:
+        class Chip(svg.Group, smart=False):
+            def __init__(self, label: str) -> None:
+                super().__init__()
+                self.add(svg.Text(label))
+
+        svg.registry.smart(Chip, name="test-chip")
+        try:
+            text = save(Chip("a"))
+            assert 'svgwriter:smart="test-chip"' in text
+            assert type(reopen(text)[0][0]) is Chip
+        finally:
+            SMART.unregister("test-chip")
+
+    def test_entry_point(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        state = SMART.state()
+        text = save(Badge("plugin")).replace(f"{__name__}.Badge", "acme.Plugged")
+        defined: list[type] = []
+
+        def load() -> type:
+            class Plugged(Badge, smart="acme.Plugged"):
+                pass
+
+            defined.append(Plugged)
+            return Plugged
+
+        point = metadata.EntryPoint("acme.Plugged", "acme:Plugged", "svgwriter.smart")
+        monkeypatch.setattr(metadata.EntryPoint, "load", lambda self: load())
+        monkeypatch.setattr(metadata, "entry_points", lambda group=None: [point] if group == "svgwriter.smart" else [])
+        monkeypatch.setattr(SMART, "_plugins_loaded", False)
+        try:
+            doc, notes = reopen(text)
+            assert defined and type(doc[0]) is defined[0] and not notes
+        finally:
+            SMART.restore(state)
+
+    def test_native_writers(self) -> None:
+        def write_card(element: svg.Element, context: Any) -> str:
+            return "roundRect"
+
+        class Card(svg.Group, smart="test-card", native={"pptx": write_card}):
+            pass
+
+        class Wide(Card, smart="test-wide"):
+            pass
+
+        try:
+            assert SMART.native_for(Wide(), "PPTX") is write_card
+            assert SMART.native_for(svg.Group(), "pptx") is None
+        finally:
+            SMART.unregister("test-wide")
+            SMART.unregister("test-card")
+
+    def test_browsing(self) -> None:
+        names = svg.registry.smart.list()
+        assert {"star", "gear", "vstack", "text_block", f"{__name__}.Badge"} <= set(names)
+        assert svg.registry.smart.describe("gear").startswith("gear: svgwriter.library.paths.Gear(cx, cy, radius")
+        assert SMART.lineage(NotedBadge) == [f"{__name__}.NotedBadge", f"{__name__}.Badge"]
+
+
+class TestFallback:
+    def test_unknown_class_opens_plain_with_a_hint(self) -> None:
+        text = save(Badge("hi")).replace(f"{__name__}.Badge", "mypkg.widgets.Badge")
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Group
+        assert notes == ["Badge isn't loaded; opened as a plain Group. Import mypkg.widgets before opening to get "
+                         "Badge back."]
+        assert "svgwriter:" not in doc.to_string()
+
+    def test_nearest_ancestor(self) -> None:
+        text = save(NotedBadge("hi", note="kept in params"))
+        assert f'svgwriter:bases="{__name__}.Badge"' in text
+        SMART.unregister(f"{__name__}.NotedBadge")
+        try:
+            doc, notes = reopen(text)
+        finally:
+            SMART.register(NotedBadge, name=f"{__name__}.NotedBadge")
+        assert type(doc[0]) is Badge
+        assert notes == ["NotedBadge isn't loaded; opened as its base Badge. Import "
+                         f"{__name__} before opening to get NotedBadge back."]
+
+    def test_library_ancestor(self) -> None:
+        class Pill(svg.VStack, smart="test-pill"):
+            pass
+
+        text = save(Pill(svg.rect(0, 0, 4, 4), gap=1))
+        SMART.unregister("test-pill")
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.VStack and len(notes) == 1 and "opened as its base VStack" in notes[0]
+
+    def test_edited_elsewhere(self) -> None:
+        text = save(svg.paths.Gear(0, 0, 10))
+        points = re.search(r'points="([^"]*)"', text).group(1)
+        doc, notes = reopen(text.replace(points, "0,0 10,0 10,10"))
+        assert type(doc[0]) is svg.Polygon
+        assert notes == ["Gear was changed by another program after svgwriter saved it; it opened as a plain "
+                         "Polygon so nothing changes."]
+
+    def test_child_edited_elsewhere(self) -> None:
+        text = save(svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=2))
+        doc, notes = reopen(text.replace("translate(0 12)", "translate(3 12)"))
+        assert type(doc[0]) is svg.Group and "changed by another program" in notes[0]
+
+    def test_newer_format(self) -> None:
+        text = save(svg.paths.Heart(0, 0, 10)).replace(SMART_NS, SMART_NS[:-1] + "9")
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Path and "newer svgwriter" in notes[0]
+
+    def test_migration_hook(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        text = save(svg.paths.Heart(0, 0, 10)).replace(SMART_NS, SMART_NS[:-1] + "0")
+        text = text.replace('svgwriter:smart="heart"', 'svgwriter:smart="old-heart"')
+        seen: list[dict[str, str]] = []
+
+        def upgrade(data: dict[str, str]) -> dict[str, str]:
+            seen.append(data)
+            return {**data, "smart": "heart"}
+
+        monkeypatch.setitem(_smart.MIGRATIONS, 0, upgrade)
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.paths.Heart and not notes and seen[0]["smart"] == "old-heart"
+
+    def test_class_that_draws_differently_now(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        text = save(svg.paths.Heart(0, 0, 10))
+        monkeypatch.setattr(svg.paths.Heart, "_builder", staticmethod(lambda **params: svg.Path("M0 0 L1 1")))
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Path and "draws differently" in notes[0]
+
+    def test_fresh_program_without_the_class(self, tmp_path: Path) -> None:
+        module = tmp_path / "smart_widgets_fixture.py"
+        module.write_text(textwrap.dedent("""
+            import svgwriter as svg
+
+            class Badge(svg.Group):
+                def __init__(self, label):
+                    super().__init__()
+                    self.add(svg.Text(label))
+        """), encoding="utf-8")
+        script = textwrap.dedent(f"""
+            import sys
+            sys.path.insert(0, {str(tmp_path)!r})
+            import svgwriter as svg
+            import smart_widgets_fixture
+            doc = svg.Document(20, 20)
+            doc.add(smart_widgets_fixture.Badge("hi"))
+            doc.save({str(tmp_path / 'badge.svg')!r})
+        """)
+        subprocess.run([sys.executable, "-c", script], check=True, cwd=ROOT)
+        check = textwrap.dedent(f"""
+            import sys, warnings
+            sys.path.insert(0, {str(tmp_path)!r})
+            import svgwriter as svg
+            warnings.simplefilter("ignore")
+            doc = svg.Document.open({str(tmp_path / 'badge.svg')!r})
+            print(type(doc[0]).__name__, "smart_widgets_fixture" in sys.modules)
+            import smart_widgets_fixture
+            print(type(svg.Document.open({str(tmp_path / 'badge.svg')!r})[0]).__name__)
+        """)
+        result = subprocess.run([sys.executable, "-c", check], check=True, cwd=ROOT, capture_output=True, text=True)
+        assert result.stdout.split() == ["Group", "False", "Badge"]
+
+
+class TestPlain:
+    def test_documents_without_smart_objects_do_not_change(self) -> None:
+        doc = svg.Document(50, 50)
+        doc.rect(0, 0, 10, 10, fill="red")
+        doc.add(svg.paths.star(20, 20, 8))
+        doc.add(svg.paths.gear(30, 30, 8))
+        text = doc.to_string()
+        assert "svgwriter:" not in text and SMART_NS not in text and doc.to_string(plain=True) == text
+
+    def test_save_plain(self, tmp_path: Path) -> None:
+        doc = svg.Document(50, 50)
+        doc.add(svg.VStack(svg.paths.Star(5, 5, 4), Badge("x")))
+        doc.save(tmp_path / "plain.svg", plain=True)
+        text = (tmp_path / "plain.svg").read_text(encoding="utf-8")
+        assert "svgwriter:" not in text and SMART_NS not in text
+        assert doc.plain().to_string(plain=True) == text
+        assert type(svg.Document.open(tmp_path / "plain.svg")[0]) is svg.Group
+
+    def test_open_plain(self, tmp_path: Path) -> None:
+        path = tmp_path / "smart.svg"
+        doc = svg.Document(50, 50)
+        doc.add(svg.paths.Gear(10, 10, 8))
+        doc.save(path)
+        for back in (svg.Document.open(path, plain=True),
+                     svg.Document.from_string(path.read_text(encoding="utf-8"), plain=True)):
+            assert type(back[0]) is svg.Polygon and "svgwriter" not in back.to_string()
+
+    def test_element_plain(self) -> None:
+        column = svg.VStack(svg.paths.Star(5, 5, 4), Badge("x"), gap=3)
+        flat = column.plain()
+        assert all(svg.Element.lookup(node.tag) is type(node) for node in flat.iter())
+        assert type(flat) is svg.Group and [type(child) for child in flat] == [svg.Path, svg.Group]
+        assert type(column) is svg.VStack
+        assert flat.to_string(plain=True) == column.to_string(plain=True)
+
+
+class TestSafety:
+    def test_names_in_files_are_never_imported(self) -> None:
+        text = save(Badge("x")).replace(f"{__name__}.Badge", "smart_never_imported_module.Badge")
+        text = text.replace("<g ", '<g svgwriter:bases="os.system subprocess.Popen" ', 1)
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Group and "smart_never_imported_module" not in sys.modules
+
+    @pytest.mark.parametrize("params", [
+        "not json", "[1, 2]", '{"cx": NaN}', '{"cx": Infinity}', "{" * 5000, '{"a": ' * 100 + "1" + "}" * 100,
+        '{"cx": {"$child": [99]}}', '{"cx": {"$child": "x"}}', '{"cx": {"$unknown": 1}}',
+        '{"cx": {"$array": [[1, 2]], "dtype": "object"}}', '{"cx": "a", "cy": 0, "radius": 1}',
+        '{"cx": {"$element": "<g>"}}', '{"cx": {"$color": [1]}}', '{"radius": -1e308, "cx": 0, "cy": 0}',
+        "{}", '{"cx": 0, "cy": 0, "radius": 5, "teeth": 3, "evil": "__import__(\'os\')"}',
+    ])
+    def test_garbage_parameters_open_plain(self, params: str) -> None:
+        text = save(svg.paths.Gear(0, 0, 10))
+        escaped = params.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+        text = re.sub(r'svgwriter:params="[^"]*"', lambda _: f'svgwriter:params="{escaped}"', text)
+        doc, notes = reopen(text)
+        assert type(doc[0]) in (svg.Polygon, svg.paths.Gear)
+        assert type(doc[0]) is svg.Polygon and len(notes) == 1
+
+    def test_element_markup_bomb(self) -> None:
+        inner = '{"$element": "X"}'
+        for _ in range(8):
+            inner = json.dumps({"$element": f'<g xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="{SMART_NS}" '
+                                f'svgwriter:smart="gear" svgwriter:params={json.dumps(inner)}/>'})
+        text = save(svg.paths.Gear(0, 0, 10))
+        escaped = inner.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+        text = re.sub(r'svgwriter:params="[^"]*"', lambda _: f'svgwriter:params="{escaped}"', text)
+        doc, _ = reopen(text)
+        assert type(doc[0]) is svg.Polygon
+
+    def test_fuzzed_attributes_never_raise(self) -> None:
+        generator = random.Random(1234)
+        alphabet = 'ab$.:{}[]",0123456789 <>&\\-xyz'
+        base = save(svg.paths.Star(5, 5, 4), svg.VStack(svg.rect(0, 0, 3, 3), Badge("q")))
+        targets = ["smart", "bases", "params", "hash"]
+        for _ in range(200):
+            text = base
+            for name in generator.sample(targets, generator.randint(1, 4)):
+                value = "".join(generator.choice(alphabet) for _ in range(generator.randint(0, 40)))
+                value = value.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+                text = re.sub(rf'svgwriter:{name}="[^"]*"', lambda _, n=name, v=value: f'svgwriter:{n}="{v}"', text,
+                              count=1)
+            doc, _ = reopen(text)
+            for element in doc.root.iter():
+                assert not any(str(key).startswith("svgwriter:") for key in element.attributes)
+            assert type(doc[0]) in (svg.Path, svg.paths.Star)
+            assert type(doc[1]) in (svg.Group, svg.VStack)
+
+
+def test_pptx_text_boxes_reopen_as_themselves() -> None:
+    from svgwriter.formats.export._office._pptx_text import BoxSettings, PptxText, TextParagraph, TextRun
+
+    box = PptxText((TextParagraph((TextRun("Hello ", 16, bold=True, fill=svg.Color(1, 0, 0)), TextRun("world", 16)),
+                                  align="ctr"),), BoxSettings(anchor="ctr"), width=80, height=40)
+    text = save(box)
+    doc, notes = reopen(text)
+    back = doc[0]
+    assert type(back) is PptxText and not notes
+    assert back.paragraphs == box.paragraphs and back.settings == box.settings
+    assert doc.to_string() == text

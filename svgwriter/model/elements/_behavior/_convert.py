@@ -406,7 +406,7 @@ def render_box(element: Element, box: BBox, scale: float, background: ColorLike 
     from ...transform.matrix import Matrix
 
     x, y, width, height = box.x, box.y, box.width, box.height
-    defs = "".join(to_string(d, xml_declaration=False, pretty=False) for d in _definitions(element))
+    defs = "".join(to_string(d, xml_declaration=False, pretty=False, plain=True) for d in _definitions(element))
 
     def wrap(body: str) -> str:
         return (
