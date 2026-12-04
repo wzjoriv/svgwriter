@@ -17,7 +17,7 @@ from svgwriter.model.color import (
 
 
 def test_named_color_count() -> None:
-    assert len(NAMED_COLORS) == 147
+    assert len(NAMED_COLORS) == 148  # the 147 SVG 1.1 keywords and rebeccapurple
     assert NAMED_COLORS["purple"] == (128, 0, 128)
 
 

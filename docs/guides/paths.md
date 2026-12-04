@@ -19,6 +19,10 @@ Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to
 Each takes `relative=True` for the lowercase command. Path data text works too: `svg.path("M0 0 H10")`.
 `svg.path()` is the one way to build path data step by step; `doc.path(...)` does the same inside a document.
 
+Every coordinate pair can be a point (a `svg.Point` or an `(x, y)` tuple): `.move_to(start).curve_to(c1, c2, end)`, and the shapes take one too: `svg.line(a, b)`, `svg.circle(center, 5)`, `svg.ellipse(center, 8, 3)`, `svg.rect(corner, 20, 10)`, `svg.text("a", at)`. Plain numbers work as always.
+
+A line, polyline or open path that nothing strokes (no `stroke` on it or a group above, no theme role or style rule giving one) is drawn in the theme's foreground colour when the document is written, so `doc.line(a, b)` is visible; the stroke is 1 wide unless a width is set or inherited. Set a stroke, or `stroke="none"`, and nothing is added. Filled shapes keep SVG's default.
+
 ## Several shapes in one path
 
 Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,

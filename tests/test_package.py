@@ -110,7 +110,7 @@ class TestCli:
         assert svg.__version__ in result.stdout
 
 
-EXAMPLES = sorted((ROOT / "examples").glob("*/*.py"))
+EXAMPLES = sorted((ROOT / "tutorial").glob("*/*.py"))
 
 
 def test_examples_exist() -> None:
