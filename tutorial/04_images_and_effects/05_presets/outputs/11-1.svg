@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" version="1.1">
+  <style id="s8a7a63-svgwriter-theme" type="text/css">.s8a7a63-role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <defs>
+    <marker id="s8a7a63-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s8a7a63-marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <rect x="4" y="0" width="2" height="10" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s8a7a63-marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s8a7a63-marker4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <circle cx="5" cy="5" r="5" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s8a7a63-marker5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s8a7a63-marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <rect x="0" y="0" width="10" height="10" fill="#1f2933" class="s8a7a63-role-arrow-head" stroke="none"/>
+    </marker>
+  </defs>
+  <text x="10" y="29" fill="#475569" font-size="12">arrow</text>
+  <path d="M100 25 L250 13 L400 25" marker-end="url(#s8a7a63-marker1)" marker-mid="url(#s8a7a63-marker1)" marker-start="url(#s8a7a63-marker1)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="69" fill="#475569" font-size="12">bar</text>
+  <path d="M100 65 L250 53 L400 65" marker-end="url(#s8a7a63-marker2)" marker-mid="url(#s8a7a63-marker2)" marker-start="url(#s8a7a63-marker2)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="109" fill="#475569" font-size="12">diamond</text>
+  <path d="M100 105 L250 93 L400 105" marker-end="url(#s8a7a63-marker3)" marker-mid="url(#s8a7a63-marker3)" marker-start="url(#s8a7a63-marker3)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="149" fill="#475569" font-size="12">dot</text>
+  <path d="M100 145 L250 133 L400 145" marker-end="url(#s8a7a63-marker4)" marker-mid="url(#s8a7a63-marker4)" marker-start="url(#s8a7a63-marker4)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="189" fill="#475569" font-size="12">open_arrow</text>
+  <path d="M100 185 L250 173 L400 185" marker-end="url(#s8a7a63-marker5)" marker-mid="url(#s8a7a63-marker5)" marker-start="url(#s8a7a63-marker5)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="229" fill="#475569" font-size="12">square</text>
+  <path d="M100 225 L250 213 L400 225" marker-end="url(#s8a7a63-marker6)" marker-mid="url(#s8a7a63-marker6)" marker-start="url(#s8a7a63-marker6)" fill="none" stroke="#334155" stroke-width="2"/>
+</svg>
