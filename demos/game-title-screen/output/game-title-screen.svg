@@ -90,32 +90,6 @@
         <feMergeNode in="feColorMatrix1-out"/>
       </feMerge>
     </filter>
-    <filter id="filter5" x="-32.4" y="-32.4" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="feFlood4" flood-color="#b45309" flood-opacity="1" result="feFlood4-out"/>
-      <feComposite id="feComposite6" in="feFlood4-out" in2="SourceAlpha" operator="in" result="feComposite6-out"/>
-      <feGaussianBlur id="feGaussianBlur6" in="feComposite6-out" stdDeviation="10.125" result="feGaussianBlur6-out"/>
-      <feGaussianBlur id="feGaussianBlur7" in="feComposite6-out" stdDeviation="3.375" result="feGaussianBlur7-out"/>
-      <feColorMatrix id="feColorMatrix2" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix2-out"/>
-      <feMerge>
-        <feMergeNode in="feGaussianBlur6-out"/>
-        <feMergeNode in="feGaussianBlur7-out"/>
-        <feMergeNode in="feGaussianBlur7-out"/>
-        <feMergeNode in="feColorMatrix2-out"/>
-      </feMerge>
-    </filter>
-    <filter id="filter6" x="-32.4" y="-32.4" width="284.8" height="100.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="feFlood5" flood-color="#b45309" flood-opacity="1" result="feFlood5-out"/>
-      <feComposite id="feComposite7" in="feFlood5-out" in2="SourceAlpha" operator="in" result="feComposite7-out"/>
-      <feGaussianBlur id="feGaussianBlur8" in="feComposite7-out" stdDeviation="10.125" result="feGaussianBlur8-out"/>
-      <feGaussianBlur id="feGaussianBlur9" in="feComposite7-out" stdDeviation="3.375" result="feGaussianBlur9-out"/>
-      <feColorMatrix id="feColorMatrix3" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix3-out"/>
-      <feMerge>
-        <feMergeNode in="feGaussianBlur8-out"/>
-        <feMergeNode in="feGaussianBlur9-out"/>
-        <feMergeNode in="feGaussianBlur9-out"/>
-        <feMergeNode in="feColorMatrix3-out"/>
-      </feMerge>
-    </filter>
   </defs>
   <g>
     <rect x="0" y="0" width="960" height="540" class="role-background"/>
@@ -263,14 +237,14 @@
         <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
       </g>
       <g id="g2" transform="translate(0 48)">
-        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter5)">
+        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
           <animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/>
         </rect>
         <text x="110" y="24" style="font-size:18;text-anchor:middle" class="role-label">Continue</text>
         <animate attributeName="opacity" from="1" to="0.6" begin="g2.mousedown" dur="0.15s"/>
       </g>
       <g id="g3" transform="translate(0 96)">
-        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter6)">
+        <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
           <animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/>
         </rect>
         <text x="110" y="24" style="font-size:18;text-anchor:middle" class="role-label">Options</text>
