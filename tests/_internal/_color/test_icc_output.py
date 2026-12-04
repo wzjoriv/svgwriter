@@ -142,3 +142,11 @@ def test_pdf_refuses_rgb_profiles_other_than_srgb():
 
 def test_profiles_are_parsed_once():
     assert output_profile("display-p3") is output_profile("display-p3")
+
+
+def test_tiff_takes_a_rendering_intent(cmyk_profile):
+    relative = np.asarray(opened(red().export("tiff", icc=cmyk_profile)))
+    perceptual = np.asarray(opened(red().export("tiff", icc=cmyk_profile, intent="perceptual")))
+    assert relative.shape == perceptual.shape
+    with pytest.raises(ValueError, match="unknown rendering intent"):
+        red().export("tiff", icc=cmyk_profile, intent="vivid")

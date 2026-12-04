@@ -13,6 +13,22 @@ doc += svg.circle(170, 50, 10)                         # or add elements directl
 doc += [svg.line(0, 99, 200, 99, stroke="gray")]
 ```
 
+### Short forms
+
+The number of positional numbers decides what they mean, and a shape without a position sits at the origin:
+`rect(s)` is an `s` by `s` square and `rect(w, h)` a `w` by `h` rectangle, both with the corner at 0, 0;
+`circle(r)` and `ellipse(rx, ry)` are centered at 0, 0. The full forms are unchanged
+(`rect(x, y, w, h)`, `circle(cx, cy, r)`, `ellipse(cx, cy, rx, ry)`), a point can replace the position
+(`circle((50, 50), 20)`), and a keyword size keeps the positionals as the position
+(`rect(5, 5, width=10, height=10)`). The same forms work on `svg.rect`, `doc.rect`, `group.rect` and the
+other containers; a wrong count raises a `TypeError` that lists them.
+
+```python
+doc.rect(40, 20, fill="tomato")           # 0, 0, 40, 20
+doc.circle(8, fill="navy")                # centered at 0, 0
+doc.ellipse((60, 40), 12, 6)              # a point for the center
+```
+
 ## Access
 
 ```python

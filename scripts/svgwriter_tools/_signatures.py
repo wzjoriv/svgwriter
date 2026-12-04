@@ -102,11 +102,22 @@ def _class_node(cls: type) -> ast.ClassDef:
     raise LookupError(f"{cls.__module__}.{cls.__name__} not found at module level")
 
 
+def _is_overload(node: ast.FunctionDef) -> bool:
+    return any(isinstance(d, ast.Name) and d.id == "overload" or isinstance(d, ast.Attribute) and d.attr == "overload"
+               for d in node.decorator_list)
+
+
 def _init_node(cls: type) -> ast.FunctionDef | None:
     for node in _class_node(cls).body:
-        if isinstance(node, ast.FunctionDef) and node.name == "__init__":
+        if isinstance(node, ast.FunctionDef) and node.name == "__init__" and not _is_overload(node):
             return node
     return None
+
+
+def _init_overloads(cls: type) -> list[ast.FunctionDef]:
+    """The ``@overload`` signatures of *cls*'s ``__init__``: hand-written forms whose keywords are generated."""
+    return [n for n in _class_node(cls).body
+            if isinstance(n, ast.FunctionDef) and n.name == "__init__" and _is_overload(n)]
 
 
 def _param(arg: ast.arg, default: ast.expr | None, source: str, home: str) -> Param:
@@ -565,6 +576,35 @@ def _annotation_names(text: str) -> set[str]:
 # ---- module rewriting ----------------------------------------------------------------------------------------
 
 
+def render_overload(p: Plan, node: ast.FunctionDef, source: str) -> list[str]:
+    """One ``@overload`` of ``__init__``: the written positional form, then every keyword of the class.
+
+    The source keeps the form's own parameters (a keyword is the form's own when no attribute group provides it)
+    and ``**kwargs``; the inherited keywords are listed after them, as in the generated ``__init__``.
+    """
+    i1, i2 = INDENT, INDENT * 2
+    forwarded = {q.name for q in p.forwarded}
+    args = node.args
+    home = p.cls.__module__
+    plain = args.posonlyargs + args.args
+    defaults: list[ast.expr | None] = [None] * (len(plain) - len(args.defaults)) + list(args.defaults)
+    given = [_param(a, d, source, home) for a, d in zip(plain, defaults, strict=True)][1:]
+    cut = len(args.posonlyargs) - 2  # the index of the last positional-only form parameter (self is first)
+    lines = [f"{i1}@overload", f"{i1}def __init__(", f"{i2}self,"]
+    for index, param in enumerate(given):
+        lines.append(f"{i2}{param.render()},")
+        if index == cut:
+            lines.append(f"{i2}/,")
+    own = [_param(a, d, source, home) for a, d in zip(args.kwonlyargs, args.kw_defaults, strict=True)
+           if a.arg not in forwarded]
+    lines.append(f"{i2}*,")
+    lines += [f"{i2}{param.render()}," for param in own]
+    lines += [f"{i2}{param.render()}," for param in p.forwarded]
+    kwarg = args.kwarg
+    lines += [f"{i2}**{_param(kwarg, None, source, home).render() if kwarg else 'kwargs: Any'},", f"{i1}) -> None: ..."]
+    return lines
+
+
 def rewrite_module(module: str, plans: list[Plan]) -> str:
     """The new source of *module* with every class's region and the import region regenerated."""
     path = _module_path(module)
@@ -575,6 +615,9 @@ def rewrite_module(module: str, plans: list[Plan]) -> str:
         cls_node = _class_node(p.cls)
         init = _init_node(p.cls)
         new = render_init(p)
+        for form in _init_overloads(p.cls):
+            edits.append((form.decorator_list[0].lineno - 1, form.end_lineno or form.lineno,
+                          render_overload(p, form, source)))
         if init is not None:
             start = (init.decorator_list[0].lineno if init.decorator_list else init.lineno) - 1
             bounds = _region_bounds(lines, cls_node.lineno, init.end_lineno or init.lineno)

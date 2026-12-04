@@ -21,7 +21,7 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    from ...types import NumbersLike
+    from ...types import NumbersLike, PointLike
 
 __all__ = ["grid", "spiral", "wave"]
 
@@ -136,15 +136,11 @@ def grid(
 
 
 @overload
-def spiral(
-    cx: float,
-    cy: float,
-    *,
-    turns: float,
-    start_radius: float,
-    end_radius: float,
-    **kwargs: Any,
-) -> Path: ...
+def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path: ...
+@overload
+def spiral(center: PointLike, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path: ...
+@overload
+def spiral(*, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path: ...
 @overload
 def spiral(
     cx: NumbersLike,
@@ -155,7 +151,9 @@ def spiral(
     end_radius: NumbersLike,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="line")
+@overload
+def spiral(*, turns: NumbersLike, start_radius: NumbersLike, end_radius: NumbersLike, **kwargs: Any) -> Path: ...
+@shape(role="line", centered=())
 def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path:
     """Build an Archimedean spiral from smooth cubic segments.
 
@@ -164,8 +162,8 @@ def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radiu
 
     Parameters
     ----------
-    cx, cy : float
-        Center.
+    cx, cy : float or point, optional
+        Center; leave it out for the origin.
     turns : float
         Number of revolutions; fractions are allowed.
     start_radius, end_radius : float
@@ -190,6 +188,10 @@ def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radiu
 
     Notes
     -----
+    The number of positional numbers decides their meaning.
+    Without a center the spiral winds around the origin.
+    A point may replace ``cx, cy`` (``spiral((5, 5), turns=2, start_radius=0, end_radius=20)``), and a keyword size keeps the positionals as ``cx, cy``.
+
     Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
     :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.spiral(0, 0, turns=[2, 3], start_radius=1, end_radius=20)``.
 
@@ -197,6 +199,8 @@ def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radiu
     --------
     >>> from svgwriter.library.paths import spiral
     >>> round(spiral(0, 0, turns=2, start_radius=0, end_radius=20).bbox.width)
+    35
+    >>> round(spiral(turns=2, start_radius=0, end_radius=20).bbox.width)
     35
     """
     if turns <= 0:
