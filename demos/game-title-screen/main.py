@@ -32,7 +32,7 @@ def effect_choice(label: str) -> svg.widgets.Dropdown:
 
 def heading(title: str, first: str, second: str) -> svg.Group:
     """The title line, its first word carrying *first* and the rest *second*."""
-    line = svg.text(title, font_size=96, font_weight="bold", letter_spacing=4).as_role("text")
+    line = svg.text(title, font_size=96, font_weight="bold", letter_spacing=4, text_anchor="middle").as_role("text")
     block = svg.Group(line)          # the effect copies land beside the line, inside this group
     words = title.split(" ", 1)
     line[0:len(words[0])].effect(first)
@@ -51,8 +51,8 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
                                 link=PROJECT_URL)
     doc += backdrop
     stars.animate.stagger("twinkle", step=0.15)
-    tagline = svg.text("A journey past the last lighthouse", font_size=20).as_role("caption")
-    prompt = svg.text("PRESS START", font_size=22, letter_spacing=6, font_weight="bold").as_role("prompt")
+    tagline = svg.text("A journey past the last lighthouse", font_size=20, text_anchor="middle").as_role("caption")
+    prompt = svg.text("PRESS START", font_size=22, letter_spacing=6, font_weight="bold", text_anchor="middle").as_role("prompt")
     prompt.effect.glow(3)
     prompt.animate.twinkle(low=0.0, dur=1.2)
     block = svg.VStack(heading(title, first, second), tagline, prompt, menu(MENU, effect=buttons), gap=28,
