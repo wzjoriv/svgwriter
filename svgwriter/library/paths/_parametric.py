@@ -8,10 +8,12 @@ file opens as a :class:`Star` or :class:`Arc` again.
 
 from __future__ import annotations
 
+import inspect
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._numbers import format_number
+from ..._internal._points import center_call
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path
 from ._constants import (
@@ -29,6 +31,9 @@ from ._constants import (
     XML_TRUE,
 )
 from ._outlines import arc_outline, star_outline
+
+if TYPE_CHECKING:
+    from ...types import PointLike
 
 __all__ = ["Arc", "Star", "parametric"]
 
@@ -117,11 +122,74 @@ class Star(_Shape, smart="star"):
     >>> star.sides = 6
     >>> star.get("sodipodi:sides"), len(star.d)
     (6, 13)
+    >>> svg.paths.Star(40).get("sodipodi:cx"), svg.paths.Star((5, 5), 40, 20).get("sodipodi:cx")
+    (0.0, 5.0)
     """
 
     shape_type = "star"
 
-    def __init__(self, cx: float, cy: float, outer: float, inner: float | None = None, sides: int = 5, *,
+    @overload
+    def __init__(
+        self,
+        cx: float,
+        cy: float,
+        outer: float,
+        inner: float | None = ...,
+        sides: int = ...,
+        *,
+        angle: float = ...,
+        twist: float = ...,
+        flatsided: bool = ...,
+        rounded: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        center: PointLike,
+        outer: float,
+        inner: float | None = ...,
+        sides: int = ...,
+        /,
+        *,
+        angle: float = ...,
+        twist: float = ...,
+        flatsided: bool = ...,
+        rounded: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        outer: float,
+        inner: float | None = ...,
+        /,
+        *,
+        sides: int = ...,
+        angle: float = ...,
+        twist: float = ...,
+        flatsided: bool = ...,
+        rounded: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        outer: float,
+        /,
+        *,
+        inner: float | None = ...,
+        sides: int = ...,
+        angle: float = ...,
+        twist: float = ...,
+        flatsided: bool = ...,
+        rounded: float = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("outer",)), **kwargs)
+
+    def _construct(self, cx: float, cy: float, outer: float, inner: float | None = None, sides: int = 5, *,
                  angle: float = -QUARTER_TURN, twist: float = 0.0, flatsided: bool = False, rounded: float = 0.0,
                  **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -134,6 +202,8 @@ class Star(_Shape, smart="star"):
             STAR_FLATSIDED: XML_TRUE if flatsided else XML_FALSE, STAR_ROUNDED: float(rounded), STAR_RANDOMIZED: 0,
         })
         self.redraw()
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
     def to_params(self) -> dict[str, Any]:
         """The current parameters, as the constructor takes them (saved in files).
@@ -285,7 +355,60 @@ class Arc(_Shape, smart="arc"):
 
     shape_type = "arc"
 
-    def __init__(self, cx: float, cy: float, rx: float, ry: float, *, start: float = 0.0, end: float = 0.0,
+    @overload
+    def __init__(
+        self,
+        cx: float,
+        cy: float,
+        rx: float,
+        ry: float,
+        *,
+        start: float = ...,
+        end: float = ...,
+        kind: str = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        center: PointLike,
+        rx: float,
+        ry: float,
+        /,
+        *,
+        start: float = ...,
+        end: float = ...,
+        kind: str = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        rx: float,
+        ry: float,
+        /,
+        *,
+        start: float = ...,
+        end: float = ...,
+        kind: str = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self,
+        rx: float,
+        /,
+        *,
+        ry: float,
+        start: float = ...,
+        end: float = ...,
+        kind: str = ...,
+        **kwargs: Any,
+    ) -> None: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._construct(*center_call(args, kwargs, ("rx", "ry")), **kwargs)
+
+    def _construct(self, cx: float, cy: float, rx: float, ry: float, *, start: float = 0.0, end: float = 0.0,
                  kind: str = ARC_KINDS[0], **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self.attributes.update({
@@ -296,6 +419,8 @@ class Arc(_Shape, smart="arc"):
             self.attributes.update({ARC_ATTRIBUTES["start"]: _angle(math.radians(start)),
                                     ARC_ATTRIBUTES["end"]: _angle(math.radians(end))})
         self.kind = kind
+
+    __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
     def to_params(self) -> dict[str, Any]:
         """The current parameters, as the constructor takes them (saved in files).

@@ -10,7 +10,7 @@ import builtins
 import functools
 import importlib
 import inspect
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, TypeAlias, TypeVar, overload
 
@@ -22,6 +22,8 @@ from ._constants import (
     INTERPOLATOR_LIBRARY,
     MOTION_HELPERS,
 )
+from ._points import centered as centered_shape
+from ._points import ended
 from ._registry import Registry
 from ._roles import with_role
 from ._typing import P
@@ -198,7 +200,10 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
     move into the inline style so they keep priority over the role. Numeric parameters (annotated ``float``,
     ``int`` or ``NumbersLike``, or not annotated) broadcast: arrays give one ``<path>`` with a subpath per item.
     Every registered shape is also a drawing method of ``svg.path()``. Use bare, or with ``name=``, ``role=``
-    and ``replace=``.
+    and ``replace=``. A shape whose first parameters are ``cx, cy`` also takes the short forms, with
+    ``centered=`` naming its required sizes (``("outer",)``): ``star(10)`` sits at the origin, ``star((5, 5), 10)``
+    takes a point, and ``star(0, 0, 10)`` is unchanged; ``ends=True`` lets a shape of ``x1, y1, x2, y2`` take its ends
+    as points.
 
     Examples
     --------
@@ -221,14 +226,16 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
 
     @overload
     def register(self, item: Callable[P, E], /, *, name: str | None = None, role: str | None = "shape",
-                 replace: bool = False) -> Callable[P, E]: ...
+                 replace: bool = False, centered: Sequence[str] | None = None,
+                 ends: bool = False) -> Callable[P, E]: ...
 
     @overload
-    def register(self, /, *, name: str | None = None, role: str | None = "shape",
-                 replace: bool = False) -> Callable[[Callable[P, E]], Callable[P, E]]: ...
+    def register(self, /, *, name: str | None = None, role: str | None = "shape", replace: bool = False,
+                 centered: Sequence[str] | None = None, ends: bool = False) -> Callable[[Callable[P, E]], Callable[P, E]]: ...
 
     def register(self, item: Callable[P, E] | None = None, /, *, name: str | None = None,
-                 role: str | None = "shape", replace: bool = False) -> Any:
+                 role: str | None = "shape", replace: bool = False, centered: Sequence[str] | None = None,
+                 ends: bool = False) -> Any:
         def decorate(function: Callable[P, E]) -> Callable[P, E]:
             from ..model.elements.core import Element
 
@@ -241,7 +248,11 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
                     raise TypeError(f"shape {label!r} returned {type(result).__name__}")
                 return with_role(result, role, kwargs)
 
-            return self.add(label, broadcast_shape(wrapper), replace=replace)  # type: ignore[return-value]
+            built = broadcast_shape(wrapper)
+            if ends:
+                built = ended(built)
+            return self.add(label, built if centered is None else centered_shape(centered)(built),  # type: ignore[return-value]
+                            replace=replace)
 
         return decorate if item is None else decorate(item)
 
