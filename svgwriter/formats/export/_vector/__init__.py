@@ -25,12 +25,13 @@ from .._fallback import FALLBACK_DPI, Fallback
 from ._constants import PDF_LINK_KEY
 
 if TYPE_CHECKING:
-    from ...._internal._color._icc_output import IccLike
+    from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
 
 
 def pdf(document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
-        text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None) -> bytes:
+        text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
+        intent: RenderingIntent | None = None) -> bytes:
     """Vector PDF drawn by skia: shapes stay vector, text stays selectable, images are embedded.
 
     Pages have the document's physical size: a user unit (CSS pixel) is 3/4 of a point, 96 per
@@ -55,10 +56,16 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         User units per inch of a document sized in pixels or plain numbers: 72 prints one unit as
         one point. Sizes in ``mm``, ``cm``, ``in``, ``pt`` or ``pc`` are kept. Defaults to 96 (CSS).
     icc : {"srgb"} or bytes, optional
-        An output intent with this ICC profile: ``"srgb"`` declares the page colours sRGB
-        (as PDF/A expects), CMYK profile bytes name the printing condition (as PDF/X expects).
-        The colours stay sRGB, since skia writes only DeviceRGB, so other RGB profiles are refused.
-        Defaults to None.
+        The colour of the pages. ``"srgb"`` keeps sRGB colours and declares them (as PDF/A
+        expects). The bytes of a CMYK printing profile (from your print shop, or a standard such as
+        FOGRA39 or GRACoL) make a print-ready file: every fill, stroke, gradient and image is
+        converted to the CMYK ink of that press, and the profile is attached as the output intent
+        (as PDF/X expects). Text stays text and links stay links. Other RGB profiles are refused.
+        Defaults to None, untagged sRGB.
+    intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
+        How colours the press cannot print are brought into its range, for a CMYK `icc`.
+        Defaults to None, relative colorimetric with black point compensation: printable
+        colours stay exact and the darkest black becomes the press's darkest ink.
 
     Returns
     -------
@@ -68,7 +75,14 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     Raises
     ------
     ValueError
-        If `units_per_inch` is not above 0 or `icc` is not sRGB or a CMYK profile.
+        If `units_per_inch` is not above 0, `icc` is not sRGB or a CMYK profile, or `intent`
+        is unknown.
+
+    Notes
+    -----
+    An image opened from a CMYK JPEG and left unedited is embedded as that file, so its ink
+    values reach the press unchanged; an unedited JPEG with its own RGB profile is converted
+    from that profile, not through sRGB.
 
     See Also
     --------
@@ -79,6 +93,15 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     >>> import svgwriter as svg
     >>> svg.export.export(svg.Document(4, 4), "pdf", title="demo")[:5]
     b'%PDF-'
+
+    A print-ready CMYK file (here with a generated profile; use your printer's):
+
+    >>> from lcms2 import Profile, spaces
+    >>> press = Profile.from_space(spaces.cmyk).to_bytes()
+    >>> doc = svg.Document("50mm", "30mm")
+    >>> _ = doc.rect(0, 0, "50mm", "30mm", fill="teal")
+    >>> b"/GTS_PDFX" in svg.export.export(doc, "pdf", icc=press, intent="perceptual")
+    True
     """
     from ...._internal._render._rendering import view_matrix
     from ...._internal._typography._font_match import static_fonts
@@ -107,12 +130,20 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         pdf_document.endPage()
     pdf_document.close()
     data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
+    from ...._internal._color._icc_output import output_profile, print_intent
+
+    print_intent(intent)
     if icc is None:
         return data
-    from ...._internal._color._icc_output import output_profile
     from ._pdf_intent import with_output_intent
 
-    return with_output_intent(data, output_profile(icc))
+    target = output_profile(icc)
+    if target.space == "CMYK":
+        from ._pdf_cmyk import kept_images, to_cmyk
+
+        pages = document if isinstance(document, Sequence) else [document]
+        data = to_cmyk(data, target, intent=intent, kept=kept_images(pages))
+    return with_output_intent(data, target)
 
 
 def _links(canvas: skia.Canvas, page: Document) -> None:
@@ -347,9 +378,10 @@ def read_eps(data: bytes) -> Document:
 class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
               text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
-              **options: Any) -> bytes:
+              intent: RenderingIntent | None = None, **options: Any) -> bytes:
         """Vector PDF drawn by skia: shapes stay vector, text stays selectable, images are embedded."""
-        return pdf(document, title=title, author=author, text=text, units_per_inch=units_per_inch, icc=icc, **options)
+        return pdf(document, title=title, author=author, text=text, units_per_inch=units_per_inch, icc=icc,
+                   intent=intent, **options)
 
     def read(self, data: bytes, *, page: int | None = 0, **options: Any) -> Document | list[Document]:
         """The paths, images, clips and text of a PDF page as elements."""

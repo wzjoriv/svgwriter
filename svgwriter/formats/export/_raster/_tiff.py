@@ -12,7 +12,7 @@ from ..._format import Format
 from .._units import dpi_scale
 
 if TYPE_CHECKING:
-    from ...._internal._color._icc_output import IccLike
+    from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
     from ....types import ColorLike
 
@@ -21,7 +21,8 @@ __all__ = ["tiff"]
 
 def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
          background: ColorLike | None = None, dpi: float | None = None,
-         units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None) -> bytes:
+         units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
+         intent: RenderingIntent | None = None) -> bytes:
     """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile.
 
     Parameters
@@ -39,6 +40,9 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
         Output profile, embedded in the file: ``"srgb"`` tags the pixels as sRGB,
         ``"display-p3"`` or RGB profile bytes convert them, and CMYK profile bytes (a press or
         printer profile) write CMYK ink. Defaults to None, untagged sRGB.
+    intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
+        How colours outside the profile's range are brought in. Defaults to None, relative
+        colorimetric with black point compensation.
 
     Returns
     -------
@@ -48,7 +52,7 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     Raises
     ------
     ValueError
-        If `icc` is not a readable RGB or CMYK profile.
+        If `icc` is not a readable RGB or CMYK profile, or `intent` is unknown.
 
     Examples
     --------
@@ -65,6 +69,9 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
         scale = dpi_scale(document, dpi, units_per_inch)
     if isinstance(pixels, int):
         pixels = (pixels, pixels)
+    from ...._internal._color._icc_output import print_intent
+
+    print_intent(intent)
     target = None
     if icc is not None:
         from ...._internal._color._icc_output import output_profile
@@ -77,7 +84,7 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     if target is not None:
         from ...._internal._color._icc_output import to_profile
 
-        image = to_profile(image, target)
+        image = to_profile(image, target, intent)
     return encode_tiff(image, "CMYK" if cmyk else "RGB", dpi=dpi if dpi is not None else scale * PX_PER_INCH,
                        profile=None if target is None else target.data)
 
@@ -111,9 +118,11 @@ def read_tiff(data: bytes) -> Document:
 class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY):
     def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
               padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
-              units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None, **options: Any) -> bytes:
+              units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
+              intent: RenderingIntent | None = None, **options: Any) -> bytes:
         """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile."""
-        return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi, units_per_inch=units_per_inch, icc=icc, **options)
+        return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi,
+                    units_per_inch=units_per_inch, icc=icc, intent=intent, **options)
 
     def read(self, data: bytes, **options: Any) -> Document:
         """A TIFF image as a document holding one embedded ``<image>`` at its pixel size."""

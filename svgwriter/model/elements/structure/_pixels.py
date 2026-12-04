@@ -368,6 +368,12 @@ class Pixels(PixelCompositing, Drawable):
         self._embed = None if name == "png" else int(quality)
         return self
 
+    def _unedited_source(self) -> bytes | None:
+        """The JPEG file from :meth:`keep_source` while the pixels are opaque and exactly as decoded."""
+        if self._original is not None and self._opaque() and self._fingerprint() == self._digest:
+            return self._original
+        return None
+
     def _fingerprint(self) -> bytes:
         return hashlib.blake2b(np.ascontiguousarray(self.color).data, digest_size=16).digest()
 
@@ -558,8 +564,8 @@ class Pixels(PixelCompositing, Drawable):
             return self._source
         if self._embed is not None and self._opaque():
             return _data_uri("image/jpeg", self.encode("jpeg", quality=self._embed))
-        if self._original is not None and self._opaque() and self._fingerprint() == self._digest:
-            return _data_uri("image/jpeg", self._original)
+        if (original := self._unedited_source()) is not None:
+            return _data_uri("image/jpeg", original)
         return _data_uri("image/png", self.encode("png"))
 
     def __repr__(self) -> str:

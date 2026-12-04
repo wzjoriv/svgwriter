@@ -49,3 +49,33 @@ ALL_TAGS = sorted(svg.Element.registered())
 @pytest.fixture(params=ALL_TAGS)
 def any_tag(request: pytest.FixtureRequest) -> str:
     return request.param
+
+
+@pytest.fixture(scope="session")
+def cmyk_press() -> bytes:
+    """A CMYK printing profile with a narrower gamut than sRGB, generated offline.
+
+    Its inks print each colour at 60% of the sRGB saturation, so vivid sRGB colours are out of
+    gamut while greys, black and white are not.
+    """
+    import numpy as np
+    from lcms2 import Profile, spaces
+    from lcms2.spaces._cmyk import CMYKSpace
+
+    saturation = 0.6
+
+    class Press(CMYKSpace):
+        name = "svgwriter-test-press"
+
+        def to_xyz(self, cmyk: np.ndarray) -> np.ndarray:
+            ink = np.asarray(cmyk, dtype=np.float64) / 100.0
+            rgb = np.stack([(1.0 - ink[..., i]) * (1.0 - ink[..., 3]) for i in range(3)], axis=-1)
+            grey = rgb.mean(axis=-1, keepdims=True)
+            return spaces.srgb.to_xyz(grey + saturation * (rgb - grey))
+
+        def from_xyz(self, xyz: np.ndarray) -> np.ndarray:
+            rgb = spaces.srgb.from_xyz(xyz)
+            grey = rgb.mean(axis=-1, keepdims=True)
+            return super().from_xyz(spaces.srgb.to_xyz(np.clip(grey + (rgb - grey) / saturation, 0.0, 1.0)))
+
+    return Profile.from_space(Press()).to_bytes()

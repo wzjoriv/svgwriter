@@ -9,12 +9,17 @@ from typing import Final
 
 __all__ = [
     "AUTO_PROFILE",
+    "BPC_INTENTS",
     "CMYK_SCALE",
     "COLOR_PROFILE",
     "DEFAULT_INTENT",
     "OUTPUT_INTENT",
+    "OUTPUT_INTENTS",
     "ICC_COLOR_RE",
+    "GAMUT_TOLERANCE",
+    "GAMUT_WARNING",
     "ICC_PAINTS",
+    "LIGHTNESS_IGNORED",
     "INTENTS",
     "JPEG_APP0",
     "JPEG_APP2",
@@ -34,6 +39,7 @@ __all__ = [
     "PNG_IMAGE_DATA",
     "PNG_SIGNATURE",
     "PROFILE_CACHE",
+    "PROOF_LAB",
     "SRGB_PROFILE",
     "SPACE_SCALES",
 ]
@@ -48,6 +54,15 @@ ICC_COLOR_RE: Final = re.compile(r"^(?P<head>url\([^)]*\)\s*)?(?P<color>.*?)\s*i
 DEFAULT_INTENT: Final = "perceptual"
 OUTPUT_INTENT: Final = "relative"
 """Intent for writing output files: paper white stays unprinted, with black point compensation."""
+OUTPUT_INTENTS: Final = {
+    "relative-colorimetric": "relative",
+    "perceptual": "perceptual",
+    "saturation": "saturation",
+    "absolute-colorimetric": "absolute",
+}
+"""The ``intent=`` names exports and proofs take, and the LittleCMS intent each names."""
+BPC_INTENTS: Final = frozenset({"relative", "perceptual", "saturation"})
+"""Intents that map the darkest source black to the darkest ink (black point compensation)."""
 INTENTS: Final = {
     "auto": "perceptual",
     "perceptual": "perceptual",
@@ -57,6 +72,14 @@ INTENTS: Final = {
 }
 
 CMYK_SCALE: Final = 100.0
+GAMUT_TOLERANCE: Final = 2.0
+"""CIEDE2000 difference above which a proof marks a colour as out of gamut: a just-visible difference."""
+GAMUT_WARNING: Final = "magenta"
+"""The colour ``gamut_warning=True`` paints over colours a printer cannot reproduce."""
+LIGHTNESS_IGNORED: Final = 1e6
+"""CIEDE2000 lightness weight that leaves lightness out of the gamut check."""
+PROOF_LAB: Final = "Lab"
+"""The LittleCMS built-in profile gamut checks compare colours in."""
 SPACE_SCALES: Final = {"CMYK": CMYK_SCALE, "CMY": CMYK_SCALE}
 PROFILE_CACHE: Final = 64
 
