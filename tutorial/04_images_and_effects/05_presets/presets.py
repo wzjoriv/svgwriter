@@ -32,7 +32,7 @@ def sheet(names: list[str], columns: int, background: str = "white") -> tuple[sv
 patterns, corners = sheet(svg.patterns.__all__, 5)
 for name, (x, y) in zip(svg.patterns.__all__, corners, strict=True):
     patterns.rect(x, y, CELL, CELL, rx=10, fill=getattr(svg.patterns, name)(), stroke="#cbd5e1")
-patterns.save("04_patterns.svg")
+patterns.save("05_patterns.svg")
 patterns
 
 # %% [markdown]
@@ -42,7 +42,7 @@ patterns
 gradients, corners = sheet(svg.gradients.__all__, 7)
 for name, (x, y) in zip(svg.gradients.__all__, corners, strict=True):
     gradients.rect(x, y, CELL, CELL, rx=10, fill=getattr(svg.gradients, name)())
-gradients.save("04_gradients.svg")
+gradients.save("05_gradients.svg")
 gradients
 
 # %% [markdown]
@@ -59,7 +59,7 @@ for name, (x, y) in zip(svg.filters.__all__, corners, strict=True):
         continue
     card = filters.rect(x + 18, y + 18, CELL - 36, CELL - 36, rx=8, fill="#f59e0b", stroke="#78350f")
     card.filter = getattr(svg.filters, name)()
-filters.save("04_filters.svg")
+filters.save("05_filters.svg")
 filters
 
 # %% [markdown]
@@ -95,7 +95,7 @@ for index, name in enumerate(names):
     if name != "none":
         tile.filter = getattr(svg.filters, name)(**options.get(name, {}))
     gallery.text(name, x=x + TILE / 2, y=y + TILE + LABEL - 2, font_size=12, text_anchor="middle", fill="#475569")
-gallery.save("04_filter_gallery.svg")
+gallery.save("05_filter_gallery.svg")
 gallery
 
 # %% [markdown]
@@ -109,5 +109,5 @@ for index, name in enumerate(svg.markers.__all__):
     markers.text(name, x=10, y=y + 4, font_size=12, fill="#475569")
     markers.path(f"M100 {y} L250 {y - 12} L400 {y}", fill="none", stroke="#334155", stroke_width=2,
                  marker_start=head, marker_mid=head, marker_end=head)
-markers.save("04_markers.svg")
+markers.save("05_markers.svg")
 markers

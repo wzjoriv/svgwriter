@@ -6,8 +6,8 @@ and a word that snows.
 Run it from this folder with ``python photo_poster.py``, or open ``photo_poster.ipynb``. The photo is public
 domain (CC0): "Mount Fuji from Mount Tonmaku" by Alpsdake on Wikimedia Commons.
 
-Skills from this module: pixel arrays (lesson 1), photos (lesson 2), filters (lesson 3), ready-made patterns
-(lesson 4) and effects (lesson 5).
+Skills from this module: pixel arrays (lesson 1), photos (lesson 2), filters (lesson 4), ready-made patterns
+(lesson 5) and effects (lesson 6).
 """
 
 import numpy as np
@@ -80,5 +80,5 @@ poster
 # Next: [5.1 Typography](../../05_text/01_typography/typography.py) styles text.
 
 # %%
-poster.save("06_poster.svg")
-poster.save("06_poster.png", scale=2, seconds=4)
+poster.save("07_poster.svg")
+poster.save("07_poster.png", scale=2, seconds=4)

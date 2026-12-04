@@ -71,4 +71,4 @@ doc
 # Save it. Next: [10 Pixels](../10_pixels/pixels.py) mixes images with shapes.
 
 # %%
-doc.save("03_filters.svg")
+doc.save("04_filters.svg")
