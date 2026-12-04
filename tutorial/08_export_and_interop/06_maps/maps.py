@@ -67,4 +67,4 @@ back = svg.Document.open("06_towns.geojson")
 print(len(list(back)), "features read back")
 
 # %% [markdown]
-# Next: [8.7 Project: slide deck](../07_project_slide_deck/slide_deck.py) puts a talk together.
+# Next: [8.7 Project: slide deck](../07_project_slide_deck/slide_deck.py) puts this module together in a slide deck.

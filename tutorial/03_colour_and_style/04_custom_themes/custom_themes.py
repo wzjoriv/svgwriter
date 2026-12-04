@@ -9,7 +9,7 @@ Run it from this folder with ``python custom_themes.py``, or open ``custom_theme
 import svgwriter as svg
 
 # %% [markdown]
-# The diagram from the previous example, drawn only with roles.
+# the diagram from the previous lesson, drawn only with roles.
 
 # %%
 WIDTH, HEIGHT = 320, 190
@@ -91,7 +91,8 @@ with svg.themes.get("paper"):
 default.theme.name
 
 # %% [markdown]
-# Save the brand theme as TOML and the drawing in it. Next: [20 Logo](../20_logo/logo.py).
+# Save the brand theme as TOML and the drawing in it. Next: [3.5 Project: themed
+# card](../05_project_themed_card/themed_card.py) puts this module together in a themed card.
 
 # %%
 if __name__ == "__main__":

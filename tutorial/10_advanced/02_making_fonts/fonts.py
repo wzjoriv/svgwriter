@@ -81,7 +81,7 @@ row
 
 # %% [markdown]
 # The cheatsheet lists every icon with its name. A picture of the handwriting above it makes one wide sheet
-# of both fonts. Next: [27 Batches](../27_batches/batches.py).
+# of both fonts. Next: [10.3 Path effects](../03_path_effects/path_effects.py) makes outlines wobble, dash and taper.
 
 # %%
 sheet = icons.cheatsheet(columns=4)

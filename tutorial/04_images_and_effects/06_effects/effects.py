@@ -110,3 +110,7 @@ title = embers.text("still warm", x=20, y=42, font_size=32, font_weight="bold", 
 title[6:].effect("ember")
 embers
 embers.save("06_ember.svg")
+
+# %% [markdown]
+# Next: [4.7 Project: photo poster](../07_project_photo_poster/photo_poster.py) puts this module together in a photo
+# poster.

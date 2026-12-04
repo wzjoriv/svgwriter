@@ -80,7 +80,7 @@ doc2 += svg.Image(screened.rgba(), TILE + 24, 12, TILE, TILE)
 doc2
 
 # %% [markdown]
-# Save them. Next: [11 Formats](../11_formats/formats.py) exports to PNG, PDF, PowerPoint and more.
+# Save them. Next: [4.2 Photos](../02_photos/photos.py) fills words with photos and turns one into a halftone.
 
 # %%
 doc.save("01_pixels.svg")

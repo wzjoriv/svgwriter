@@ -77,7 +77,7 @@ blocks
 
 # %% [markdown]
 # Save the animated SVG and a small GIF (`fps` and `duration` keep it light).
-# Next: [16 Scenes](../16_scenes/scenes.py) moves shapes frame by frame from Python.
+# Next: [7.2 Behaviors](../02_behaviors/behaviors.py) gives shapes motion written in Python.
 
 # %%
 doc.save("01_animation.svg")

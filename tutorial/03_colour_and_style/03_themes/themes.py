@@ -75,7 +75,8 @@ def sheet(names: list[str] | None = None) -> svg.Document:
 sheet()
 
 # %% [markdown]
-# Save the sheet and one file per theme. Next: [19 Custom themes](../19_custom_themes/custom_themes.py).
+# Save the sheet and one file per theme. Next: [3.4 Custom themes](../04_custom_themes/custom_themes.py) makes a theme
+# of your own.
 
 # %%
 if __name__ == "__main__":

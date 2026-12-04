@@ -45,7 +45,7 @@ sketch = svg.Document.open("sketch.excalidraw")
 sketch
 
 # %% [markdown]
-# Save all three. Next: [14 Interop](../14_interop/interop.py) adds charts from other libraries.
+# Save all three. Next: [8.5 Charts and graphs](../05_charts/charts.py) mixes in matplotlib charts and graphs.
 
 # %%
 formulas.save("04_math.svg")

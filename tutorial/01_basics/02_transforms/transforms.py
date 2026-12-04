@@ -60,7 +60,8 @@ doc.text("bloom", x=WIDTH / 2, y=HEIGHT - 25, font_size=15, text_anchor="middle"
 doc
 
 # %% [markdown]
-# Save an SVG and a PNG at twice the size. Next: [03 Alignment](../03_alignment/alignment.py).
+# Save an SVG and a PNG at twice the size. Next: [1.3 Alignment and points](../03_alignment/alignment.py) lines shapes
+# up with each other.
 
 # %%
 doc.save("02_transforms.svg")

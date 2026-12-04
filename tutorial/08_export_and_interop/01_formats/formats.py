@@ -82,7 +82,8 @@ for name, texts, shapes, images in rows:
     print(f"{name:14} text={texts:<3} shapes={shapes:<4} images={images}")
 
 # %% [markdown]
-# The PDF opens as a drawing again, ready to edit. Next: [12 Print sizes](../12_print_sizes/print_sizes.py).
+# The PDF opens as a drawing again, ready to edit. Next: [8.2 Print sizes and units](../02_print_sizes/print_sizes.py)
+# measures in millimetres for print.
 
 # %%
 svg.Document.open(formats / "drawing.pdf")

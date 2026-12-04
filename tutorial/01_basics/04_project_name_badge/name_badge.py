@@ -82,7 +82,8 @@ doc
 
 # %% [markdown]
 # Save the badge. Try your own name, role and colours at the top and run it again.
-# Next: [2.1 Paths](../../02_shapes_and_paths/01_paths/paths.py) draws your own shapes, line by line and curve by curve.
+# Next: [2.1 Paths](../../02_shapes_and_paths/01_paths/paths.py) draws your own shapes, line by line and curve by
+# curve.
 
 # %%
 doc.save("04_name_badge.svg")

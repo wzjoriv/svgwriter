@@ -58,7 +58,7 @@ doc.ellipse(MIDDLE, HEIGHT / 2, 230, 140, fill="none", stroke="#1e293b", stroke_
 doc
 
 # %% [markdown]
-# Save it. Next: [09 Filters](../09_filters/filters.py) adds shadows and glows.
+# Save it. Next: [3.2 Colours](../02_colours/colours.py) names, mixes and checks colours.
 
 # %%
 doc.save("01_paint.svg")

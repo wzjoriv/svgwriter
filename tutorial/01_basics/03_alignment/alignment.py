@@ -78,7 +78,8 @@ parts.line(bulb.center_right, chip.center_left, stroke="#94a3b8", stroke_width=2
 parts
 
 # %% [markdown]
-# Save both. Next: [04 Paths](../04_paths/paths.py) draws your own shapes.
+# Save both. Next: [1.4 Project: name badge](../04_project_name_badge/name_badge.py) puts this module together in a
+# name badge.
 
 # %%
 doc.save("03_alignment.svg")

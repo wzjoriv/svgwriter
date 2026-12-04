@@ -70,7 +70,7 @@ svg.Image(field.rasterize(scale=0.4))
 # %% [markdown]
 # Reading an item turns the batch into real elements, which then edit and animate like any other. Here
 # 30 large particles on the outer turn fade in one after another with a staggered preset; the SVG plays it.
-# Next: [28 Photos](../28_photos/photos.py) fills words with photos and turns one into a halftone.
+# Next: [10.2 Making fonts](../02_making_fonts/fonts.py) makes fonts of your own.
 
 # %%
 tail = svg.batch.instances(arrow, 250 + radius[-30:] * np.cos(turn[-30:]), 250 + radius[-30:] * np.sin(turn[-30:]),

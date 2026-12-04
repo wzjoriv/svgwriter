@@ -80,8 +80,8 @@ baked = title.bake()
 baked
 
 # %% [markdown]
-# Save an animated SVG and a small GIF. Next: [8.1 Formats](../../08_export_and_interop/01_formats/formats.py)
-# saves drawings as PNG, PDF, PowerPoint and more.
+# Save an animated SVG and a small GIF. Next: [8.1 Formats](../../08_export_and_interop/01_formats/formats.py) saves
+# drawings as PNG, PDF, PowerPoint and more.
 
 # %%
 if __name__ == "__main__":

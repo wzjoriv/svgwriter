@@ -54,7 +54,8 @@ workshop
 
 # %% [markdown]
 # `bake()` turns the Python motion into animation a browser can play on its own, and saving the scene
-# as `.svg` or `.pptx` does the same. Next: [18 Themes](../18_themes/themes.py).
+# as `.svg` or `.pptx` does the same. Next: [7.3 Scenes and video](../03_scenes/scenes.py) moves shapes frame by frame
+# and renders video.
 
 # %%
 baked = workshop.bake()

@@ -93,8 +93,8 @@ specimen += svg.Image(ramp.rasterize(scale=2), 20, 400, 420, 60)
 specimen
 
 # %% [markdown]
-# Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/book_cover.py) puts the text skills
-# together.
+# Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/book_cover.py) puts this module together
+# in a book cover.
 
 # %%
 specimen.save("03_specimen.svg")

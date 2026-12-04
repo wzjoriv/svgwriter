@@ -72,7 +72,7 @@ logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#
 
 # %% [markdown]
 # Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
-# and app icons. Next: [21 PowerPoint](../21_powerpoint/powerpoint.py).
+# and app icons. Next: [9.3 Widgets and explore](../03_widgets/widgets.py) adds sliders and buttons to a drawing.
 
 # %%
 if __name__ == "__main__":

@@ -102,8 +102,8 @@ board.add(opened[2].clone()).place(320, 15, at="top_left")
 board
 
 # %% [markdown]
-# Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/shared_definitions.py) writes
-# arrows and gradients once and reuses them.
+# Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/shared_definitions.py) writes arrows and
+# gradients once and reuses them.
 
 # %%
 board.save("02_board.svg")

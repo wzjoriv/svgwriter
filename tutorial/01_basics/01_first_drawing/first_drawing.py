@@ -38,7 +38,7 @@ doc.text("Home", x=WIDTH / 2, y=30, text_anchor="middle", font_family="Georgia, 
 doc
 
 # %% [markdown]
-# Save it. Next: [02 Transforms](../02_transforms/transforms.py) turns, flips and moves shapes.
+# Save it. Next: [1.2 Transforms](../02_transforms/transforms.py) turns, flips and moves shapes.
 
 # %%
 doc.save("01_first_drawing.svg")

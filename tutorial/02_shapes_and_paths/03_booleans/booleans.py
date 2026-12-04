@@ -54,7 +54,7 @@ doc += svg.Circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
 doc
 
 # %% [markdown]
-# Save it. Next: [06 Measuring](../06_measuring/measuring.py) measures paths and finds points on them.
+# Save it. Next: [2.4 Project: icon set](../04_project_icon_set/icon_set.py) puts this module together in an icon set.
 
 # %%
 doc.save("03_booleans.svg")

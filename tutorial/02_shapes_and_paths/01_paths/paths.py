@@ -81,7 +81,7 @@ for row, (name, (share, color)) in enumerate(SHARES.items()):
 pie
 
 # %% [markdown]
-# Save both. Next: [05 Booleans](../05_booleans/booleans.py) combines shapes into new ones.
+# Save both. Next: [2.2 Measuring](../02_measuring/measuring.py) measures paths and finds points on them.
 
 # %%
 trail.save("01_trail.svg")

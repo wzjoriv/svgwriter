@@ -96,7 +96,7 @@ sheet(hue=150)
 
 # %% [markdown]
 # Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
-# Next: [10.1 Batches](../../10_advanced/01_batches/batches.py), the optional advanced lessons.
+# Next: [10.1 Batches](../../10_advanced/01_batches/batches.py) draws thousands of shapes fast.
 
 # %%
 if __name__ == "__main__":

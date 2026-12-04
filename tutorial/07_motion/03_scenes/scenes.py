@@ -70,7 +70,7 @@ class _Card(svg.Scene):
 
 
 # %% [markdown]
-# `Title` needs no `update`: the ready-made animations from the previous example are enough.
+# `Title` needs no `update`: the ready-made animations from lesson 7.1 are enough.
 
 # %%
 class Title(_Card):
@@ -118,7 +118,8 @@ bars
 # %% [markdown]
 # `scene.save("clip.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
 # the same for every scene in the file. Here each scene is saved as an SVG still.
-# Next: [17 Behaviors](../17_behaviors/behaviors.py).
+# Next: [7.4 Project: animated title](../04_project_animated_title/animated_title.py) puts this module together in an
+# animated title.
 
 # %%
 if __name__ == "__main__":

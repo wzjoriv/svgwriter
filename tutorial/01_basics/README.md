@@ -1,0 +1,20 @@
+# Module 1: Basics
+
+After this module you can:
+
+- draw shapes and text on a canvas and save the picture
+- turn, flip, scale and move shapes
+- line shapes up by their centres, edges and corners
+
+| # | Lesson | You will build |
+|--:|---|---|
+| 1.1 | [Your first drawing](01_first_drawing/) | A little house under a sunny sky |
+| 1.2 | [Transforms](02_transforms/) | A flower badge from one petal turned, mirrored and moved |
+| 1.3 | [Alignment and points](03_alignment/) | A product card whose tab, price tag and icon snap into place |
+| 1.4 | [Project: name badge](04_project_name_badge/) | A conference name badge |
+
+**Needs:** Nothing extra. Builds on nothing: start here.
+
+Next module: [2 Shapes and paths](../02_shapes_and_paths/).
+
+Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python first_drawing.py`.

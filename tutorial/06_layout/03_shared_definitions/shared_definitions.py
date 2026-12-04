@@ -73,8 +73,8 @@ print(text.count("<linearGradient"), "gradient and", text.count("<marker"), "arr
 chart
 
 # %% [markdown]
-# Save the chart. Next: [6.4 Project: dashboard card](../04_project_dashboard/dashboard.py) builds a card
-# that lays itself out.
+# Save the chart. Next: [6.4 Project: dashboard card](../04_project_dashboard/dashboard.py) puts this module together
+# in a dashboard card.
 
 # %%
 chart.save("03_flowchart.svg")

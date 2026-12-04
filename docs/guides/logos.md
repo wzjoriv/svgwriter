@@ -26,7 +26,7 @@ logo("dark").save("logo-dark.svg")
 ```
 
 Variants are themes ([Themes](themes.md)): `logo("dark")`, `logo("mono")`, or any
-`svg.themes.get("light").replace(palette={...})`. `tutorial/20_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
+`svg.themes.get("light").replace(palette={...})`. `tutorial/09_capstone/02_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
 asset set.
 
 As a project, `svgwriter new brand --preset logo` starts the same idea: `logo(doc)` draws the mark once, and

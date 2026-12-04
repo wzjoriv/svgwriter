@@ -100,7 +100,7 @@ faces.text("Hxg", x=20, y=110, font_family=sans, font_size=44, font_weight=700, 
 faces
 
 # %% [markdown]
-# Save them. Next: [08 Paint](../08_paint/paint.py) fills shapes with gradients and patterns.
+# Save them. Next: [5.2 Text blocks](../02_text_blocks/text_blocks.py) wraps text into blocks and columns.
 
 # %%
 doc.save("01_typography.svg")

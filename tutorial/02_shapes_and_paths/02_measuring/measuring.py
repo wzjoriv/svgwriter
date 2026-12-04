@@ -52,7 +52,7 @@ print(f"{wet.sum()} of {len(camps)} campsites are in the lake")
 doc
 
 # %% [markdown]
-# Save it. Next: [07 Typography](../07_typography/typography.py) styles text.
+# Save it. Next: [2.3 Booleans](../03_booleans/booleans.py) merges and cuts shapes.
 
 # %%
 doc.save("02_measuring.svg")

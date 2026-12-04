@@ -157,7 +157,7 @@ The effects are in the [Presets guide](presets.md#effects).
 `svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
 keyword options; patterns, gradients, markers and effects sit beside them in the [Presets guide](presets.md).
 The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
-text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/24_presets/presets.py) builds it):
+text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/05_presets/presets.py) builds it):
 
 ```{svg-figure} filter_gallery
 :alt: Every filter on the same sample

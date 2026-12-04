@@ -68,7 +68,7 @@ doc.circle(50, 170, 30, fill="darkorange", filter=svg.Filter(bump, light, shine,
 doc
 
 # %% [markdown]
-# Save it. Next: [10 Pixels](../10_pixels/pixels.py) mixes images with shapes.
+# Save it. Next: [4.5 Presets](../05_presets/presets.py) shows every ready-made pattern, gradient, filter and marker.
 
 # %%
 doc.save("04_filters.svg")

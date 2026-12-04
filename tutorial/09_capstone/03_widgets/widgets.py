@@ -107,9 +107,10 @@ svg.sweep(hand, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=
 hand()
 
 # %% [markdown]
-# **Explore the layout from step 22.** The calculator there is a stack of stacks, so it too is a function of
+# **Explore the layout from lesson 6.1.** The calculator there is a stack of stacks, so it too is a function of
 # its settings: the card width, the padding, the gap between keys and the display text. The controls change
-# those numbers and the layout reflows on every change. Next: [24 Presets](../24_presets/presets.py).
+# those numbers and the layout reflows on every change. Next: [9.4 Project: brand
+# kit](../04_project_brand_kit/brand_kit.py) puts the whole course together in a brand kit.
 
 # %%
 OPERATORS = "÷×−+="
@@ -123,7 +124,7 @@ LABELS = ["C", "±", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", 
     number=svg.widgets.Text(),
 )
 def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: str = "1,234.5") -> svg.Document:
-    """The step 22 calculator, sized by *width* and spaced by *padding* and *gap*."""
+    """The lesson 6.1 calculator, sized by *width* and spaced by *padding* and *gap*."""
     keys = []
     for label in LABELS:
         role = "accent" if label in OPERATORS else "box"

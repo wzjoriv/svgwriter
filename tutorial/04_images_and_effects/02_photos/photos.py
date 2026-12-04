@@ -89,7 +89,7 @@ print(len(halftone[-1]), "circles")
 svg.Image(halftone.rasterize(scale=0.5))
 
 # %% [markdown]
-# Save them. This is the last step of the learning path; the [demos](../../demos/) show whole projects.
+# Save them. Next: [4.3 Photo colours](../03_photo_colours/photo_colours.py) changes a photo's colours in OKLCH.
 
 # %%
 filled.save("02_filled.svg")

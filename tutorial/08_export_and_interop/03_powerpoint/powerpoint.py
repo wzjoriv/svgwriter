@@ -81,7 +81,7 @@ def compare(slides: list[svg.Document], read_back: list[svg.Document]) -> svg.Do
 # ## A deck made in PowerPoint
 #
 # `quarterly.pptx`, beside this example, was made in PowerPoint. Each slide opens as a drawing you can edit.
-# Next: [22 Layout](../22_layout/layout.py).
+# Next: [8.4 Math and diagrams](../04_math_and_diagrams/math_and_diagrams.py) adds formulas and diagrams.
 
 # %%
 quarterly = svg.Document.open_all("quarterly.pptx")

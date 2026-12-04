@@ -68,7 +68,7 @@ if importlib.util.find_spec("matplotlib") is not None:
     seen.add(fig).place(WIDTH / 2, 160)
     plt.close(fig)
 else:
-    for index, (name, count) in enumerate(BIRDS.items()):
+    for index, count in enumerate(BIRDS.values()):
         seen.rect(60 + index * 100, 240 - 4 * count, 60, 4 * count).as_role("box")
 seen
 
@@ -98,8 +98,7 @@ sheet
 
 # %% [markdown]
 # Save the deck: one PDF page and one PowerPoint slide per document, every shape still editable.
-# Next: [9.1 Projects](../../09_capstone/01_projects/projects.py) starts a whole design project from the
-# command line.
+# Next: [9.1 Projects](../../09_capstone/01_projects/projects.py) starts a whole design project from the command line.
 
 # %%
 if __name__ == "__main__":

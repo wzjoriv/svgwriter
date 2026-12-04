@@ -99,7 +99,8 @@ gallery.save("05_filter_gallery.svg")
 gallery
 
 # %% [markdown]
-# Markers go on line ends and corners, and turn with the line. Next: [25 Effects](../25_effects/effects.py).
+# Markers go on line ends and corners, and turn with the line. Next: [4.6 Effects](../06_effects/effects.py) makes
+# words burn, smoke and snow.
 
 # %%
 markers = svg.Document(420, 40 * len(svg.markers.__all__) + 10)

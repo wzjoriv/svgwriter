@@ -89,8 +89,8 @@ magazine.add(svg.TextBlock(QUOTE, width=2 * COLUMN + GAP, align="center", font_s
 magazine
 
 # %% [markdown]
-# Save the page. Next: [5.3 Variable fonts](../03_variable_fonts/variable_fonts.py) bends one font from thin to
-# bold and from narrow to wide.
+# Save the page. Next: [5.3 Fonts and variable fonts](../03_variable_fonts/variable_fonts.py) bends one font from thin
+# to bold and from narrow to wide.
 
 # %%
 magazine.save("02_magazine.svg")
