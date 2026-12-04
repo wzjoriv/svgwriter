@@ -98,6 +98,8 @@ doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
          marker_start=svg.markers.dot(), marker_mid=svg.markers.diamond(), marker_end=svg.markers.arrow())
 ```
 
+A marker can be given by its preset name (`marker_end="arrow"`; an unknown name suggests the closest), and equal definitions are written once: three lines with `marker_end=svg.markers.arrow()` share one `<marker>`. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an `id=`, stay separate.
+
 ```{svg-figure} marker_catalogue
 :alt: Every built-in marker
 ```

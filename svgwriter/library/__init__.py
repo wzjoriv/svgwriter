@@ -1,5 +1,5 @@
 """
-Ready-made content: composite shapes, graph diagrams, paints, filters, markers, effects, interactions, registries and fonts.
+Ready-made content: composite shapes, graph diagrams, paints, filters, markers, named colors, effects, interactions, registries and fonts.
 
 Sub-packages
 ------------
@@ -11,6 +11,8 @@ graphs
     Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects
     Ready-made paints, filters, line markers and effects for any element.
+colors
+    Every CSS named color as a ``Color`` (``svg.colors.tomato``).
 interactions
     Ready-made hover and click responses (``el.interact.button()``).
 interpolators

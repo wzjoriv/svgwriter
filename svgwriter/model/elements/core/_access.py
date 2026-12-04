@@ -51,6 +51,28 @@ def _color_column(value: Any) -> list[Color]:
     return [as_color(item) for item in items]
 
 
+_MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
+
+
+def _marker_preset(text: str) -> Any:
+    """The marker a preset name stands for (``marker_end="arrow"``); other values (``url(#id)``, ``none``) as given.
+
+    Raises
+    ------
+    UnknownNameError
+        If *text* is neither a reference, a keyword nor a registered marker; the message suggests names.
+    """
+    word = text.strip()
+    if not word or word.startswith("url(") or word.lower() in {"none", "inherit", "initial", "unset"}:
+        return text
+    from ...._internal._presets import MARKERS
+
+    found = MARKERS.find(word)
+    if found is None:
+        raise MARKERS.missing(word)
+    return found()
+
+
 def _standard_name(text: str) -> str:
     """An svgwriter color alias (``"masooma"``) as the SVG keyword it stands for; other text unchanged."""
     from ...._internal._constants import COLOR_ALIASES
@@ -275,6 +297,8 @@ class AttributeAccess(_Host):
 
             value = variation_css(value)
         check_dimension(key, value)
+        if key in _MARKER_KEYS and isinstance(value, str):
+            value = _marker_preset(value)
         value = self._page_value(key, value)
         if key in COLOR_ATTRIBUTES and isinstance(value, str):
             if not (key == "fill" and self.category is Category.ANIMATION):

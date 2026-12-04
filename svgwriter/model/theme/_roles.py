@@ -72,6 +72,7 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "pattern": _fill("{palette.primary}"),
     "filter.shadow": {"flood-color": "{palette.shadow}"},
     "filter.ink": {"flood-color": "{palette.foreground}"},
+    "ink": {"stroke": "{palette.foreground}"},
     "arrow.line": _stroke("{palette.foreground}"),
     "arrow.head": _fill("{palette.foreground}"),
     "text": _text("{palette.foreground}", "text"),

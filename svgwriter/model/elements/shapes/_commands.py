@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._points import flatten_coordinates
 from ...._internal._typing import Self
 from ...pathdata.commands import (
     ArcTo,
@@ -23,7 +24,7 @@ from ...pathdata.commands import (
 from ...pathdata.data import PathData
 
 if TYPE_CHECKING:
-    from ....types import PathDataLike
+    from ....types import PathDataLike, PointLike
 
 __all__ = ["PathCommands"]
 
@@ -54,13 +55,13 @@ class PathCommands(_Host):
         self.attributes["d"] = PathData((*data, command))
         return self
 
-    def move_to(self, x: float, y: float, *, relative: bool = False) -> Self:
+    def move_to(self, x: float | PointLike, y: float | None = None, *, relative: bool = False) -> Self:
         """Start a new subpath.
 
         Parameters
         ----------
-        x, y : float
-            The new current point.
+        x, y : float or point
+            The new current point; a point (``move_to(corner)``) gives both.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -75,15 +76,16 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(1, 2).d)
         'M1 2'
         """
+        x, y = flatten_coordinates((x, y), 2, "move_to")
         return self._push(MoveTo(x, y, relative=relative))
 
-    def line_to(self, x: float, y: float, *, relative: bool = False) -> Self:
+    def line_to(self, x: float | PointLike, y: float | None = None, *, relative: bool = False) -> Self:
         """Draw a straight line to a point.
 
         Parameters
         ----------
-        x, y : float
-            The end point.
+        x, y : float or point
+            The end point; a point (``line_to(corner)``) gives both.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -97,7 +99,10 @@ class PathCommands(_Host):
         >>> import svgwriter as svg
         >>> str(svg.Path().move_to(0, 0).line_to(1, 2).d)
         'M0 0 L1 2'
+        >>> str(svg.Path().move_to((0, 0)).line_to(svg.Point(1, 2)).d)
+        'M0 0 L1 2'
         """
+        x, y = flatten_coordinates((x, y), 2, "line_to")
         return self._push(LineTo(x, y, relative=relative))
 
     def horizontal_to(self, x: float, *, relative: bool = False) -> Self:
@@ -147,18 +152,19 @@ class PathCommands(_Host):
         return self._push(VLineTo(y, relative=relative))
 
     def curve_to(
-        self, x1: float, y1: float, x2: float, y2: float, x: float, y: float, *, relative: bool = False
+        self, x1: float | PointLike, y1: float | PointLike | None = None, x2: float | PointLike | None = None,
+        y2: float | None = None, x: float | PointLike | None = None, y: float | None = None, *, relative: bool = False,
     ) -> Self:
         """Draw a cubic Bézier curve.
 
         Parameters
         ----------
-        x1, y1 : float
+        x1, y1 : float or point
             First control point.
-        x2, y2 : float
+        x2, y2 : float or point
             Second control point.
-        x, y : float
-            End point.
+        x, y : float or point
+            End point. Each pair can be one point: ``curve_to(c1, c2, end)``.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -177,17 +183,21 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).curve_to(1, 2, 3, 4, 5, 6).d)
         'M0 0 C1 2 3 4 5 6'
         """
+        x1, y1, x2, y2, x, y = flatten_coordinates((x1, y1, x2, y2, x, y), 6, "curve_to")
         return self._push(CurveTo(x1, y1, x2, y2, x, y, relative=relative))
 
-    def smooth_curve_to(self, x2: float, y2: float, x: float, y: float, *, relative: bool = False) -> Self:
+    def smooth_curve_to(
+        self, x2: float | PointLike, y2: float | PointLike | None = None, x: float | PointLike | None = None,
+        y: float | None = None, *, relative: bool = False,
+    ) -> Self:
         """Draw a cubic Bézier whose first control point mirrors the previous one.
 
         Parameters
         ----------
-        x2, y2 : float
+        x2, y2 : float or point
             Second control point.
-        x, y : float
-            End point.
+        x, y : float or point
+            End point. Each pair can be one point.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -206,17 +216,21 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).curve_to(1, 2, 3, 4, 5, 6).smooth_curve_to(7, 8, 9, 10).d)
         'M0 0 C1 2 3 4 5 6 S7 8 9 10'
         """
+        x2, y2, x, y = flatten_coordinates((x2, y2, x, y), 4, "smooth_curve_to")
         return self._push(SmoothCurveTo(x2, y2, x, y, relative=relative))
 
-    def quad_to(self, x1: float, y1: float, x: float, y: float, *, relative: bool = False) -> Self:
+    def quad_to(
+        self, x1: float | PointLike, y1: float | PointLike | None = None, x: float | PointLike | None = None,
+        y: float | None = None, *, relative: bool = False,
+    ) -> Self:
         """Draw a quadratic Bézier curve.
 
         Parameters
         ----------
-        x1, y1 : float
+        x1, y1 : float or point
             Control point.
-        x, y : float
-            End point.
+        x, y : float or point
+            End point. Each pair can be one point.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -235,15 +249,16 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).quad_to(1, 2, 3, 4).d)
         'M0 0 Q1 2 3 4'
         """
+        x1, y1, x, y = flatten_coordinates((x1, y1, x, y), 4, "quad_to")
         return self._push(QuadTo(x1, y1, x, y, relative=relative))
 
-    def smooth_quad_to(self, x: float, y: float, *, relative: bool = False) -> Self:
+    def smooth_quad_to(self, x: float | PointLike, y: float | None = None, *, relative: bool = False) -> Self:
         """Draw a quadratic Bézier whose control point mirrors the previous one.
 
         Parameters
         ----------
-        x, y : float
-            End point.
+        x, y : float or point
+            End point; a point gives both.
         relative : bool, optional
             Use the lowercase, relative form of the command. Defaults to False.
 
@@ -262,10 +277,11 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).quad_to(1, 2, 3, 4).smooth_quad_to(5, 6).d)
         'M0 0 Q1 2 3 4 T5 6'
         """
+        x, y = flatten_coordinates((x, y), 2, "smooth_quad_to")
         return self._push(SmoothQuadTo(x, y, relative=relative))
 
     def arc_to(
-        self, rx: float, ry: float, x: float, y: float, *, rotation: float = 0.0, large: bool = False,
+        self, rx: float, ry: float, x: float | PointLike, y: float | None = None, *, rotation: float = 0.0, large: bool = False,
         clockwise: bool = True, relative: bool = False,
     ) -> Self:
         """Draw an elliptical arc.
@@ -277,8 +293,8 @@ class PathCommands(_Host):
         ----------
         rx, ry : float
             Ellipse radii.
-        x, y : float
-            End point.
+        x, y : float or point
+            End point; a point gives both.
         rotation : float, optional
             Angle of the ellipse's x-axis in degrees. Defaults to 0.0.
         large : bool, optional
@@ -299,6 +315,7 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).arc_to(5, 5, 10, 10, large=True).d)
         'M0 0 A5 5 0 1 1 10 10'
         """
+        x, y = flatten_coordinates((x, y), 2, "arc_to")
         return self._push(ArcTo(rx, ry, rotation, large, clockwise, x, y, relative=relative))
 
     def close(self) -> Self:

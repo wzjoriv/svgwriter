@@ -7,11 +7,12 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._points import take_position
 from ...._internal._typing import LengthAdjust
 from ..core import Element
 
 if TYPE_CHECKING:
-    from ....types import Child, Coordinates, LengthLike
+    from ....types import Child, Coordinates, LengthLike, PointLike
     from ._text import TextDecoration
 
 __all__: list[str] = []
@@ -28,7 +29,7 @@ class _TextPositioning(Element):
 
     def __init__(
         self,
-        *args: Child,
+        *args: Child | PointLike | float,
         x: Coordinates | None = None,
         y: Coordinates | None = None,
         dx: Coordinates | None = None,
@@ -37,7 +38,12 @@ class _TextPositioning(Element):
         decoration: TextDecoration | str | None = None,
         **kwargs: Any,
     ) -> None:
-        super().__init__(*args, **kwargs)
+        args, at = take_position(args)
+        if at is not None:
+            if x is not None or y is not None:
+                raise TypeError("a position was given twice: as a point or numbers after the text, and as x= or y=")
+            x, y = at
+        super().__init__(*args, **kwargs)  # type: ignore[arg-type]
         self._assign(x=_coords(x), y=_coords(y), dx=_coords(dx), dy=_coords(dy), rotate=_coords(rotate))
         if decoration is not None:
             self.set("text-decoration", decoration)
@@ -75,12 +81,12 @@ class _TextPositioning(Element):
 class _TextLength(Element):
     def __init__(
         self,
-        *args: Child,
+        *args: Child | PointLike | float,
         text_length: LengthLike | None = None,
         length_adjust: LengthAdjust | None = None,
         **kwargs: Any,
     ) -> None:
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)  # type: ignore[arg-type]
         self._assign(text_length=text_length, length_adjust=length_adjust)
 
 
