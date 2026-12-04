@@ -1,0 +1,91 @@
+"""# Project: a dashboard card
+
+You will build: a weather station dashboard card made of stacks and a grid that size themselves, with a
+reusable `Meter` smart object, saved and opened again with its meters intact.
+
+Run it from this folder with ``python dashboard.py``, or open ``dashboard.ipynb``.
+
+Skills from this module: stacks, grids and spacers (lesson 1), smart objects (lesson 2) and shared
+definitions (lesson 3).
+"""
+
+import svgwriter as svg
+
+# %% [markdown]
+# The data the card shows. Change a number and the whole card redraws.
+
+# %%
+READINGS = [("Temperature", "21 °C", 0.55), ("Humidity", "64 %", 0.64), ("Wind", "12 km/h", 0.3),
+            ("Sunshine", "7 h", 0.7)]
+FONT = "Arial, Helvetica, sans-serif"
+INK, MUTED, ACCENT = "#0f172a", "#64748b", "#0284c7"
+
+# %% [markdown]
+# A `Meter` is a smart object: a bar with a filled part. Every meter shares one gradient definition.
+
+# %%
+class Meter(svg.Group):
+    """A horizontal meter filled to *value* (0 to 1)."""
+
+    def __init__(self, value: float, *, width: float = 120, **kwargs: object) -> None:
+        super().__init__(**kwargs)
+        self.add(svg.rect(0, 0, width, 8, rx=4, fill="#e2e8f0"))
+        self.add(svg.rect(0, 0, width * value, 8, rx=4,
+                          fill=svg.LinearGradient.horizontal("#38bdf8", ACCENT)))
+
+
+Meter(0.6)
+
+# %% [markdown]
+# One tile per reading: a `VStack` of a label, a big value and a meter, on a rounded background.
+
+# %%
+def tile(label: str, value: str, level: float) -> svg.VStack:
+    """A reading tile."""
+    return svg.VStack(
+        svg.text(label, font_size=12, fill=MUTED, font_family=FONT),
+        svg.text(value, font_size=26, font_weight="bold", fill=INK, font_family=FONT),
+        Meter(level),
+        gap=8, padding=14,
+        background=svg.rect(0, 0, 1, 1, rx=12, fill="white", stroke="#e2e8f0"),
+    )
+
+
+tile(*READINGS[0])
+
+# %% [markdown]
+# A `Grid` of two columns holds the tiles; a header `HStack` puts the title on the left and the time on the
+# right with a `Spacer` between them.
+
+# %%
+header = svg.HStack(svg.text("Station Lakeside", font_size=20, font_weight="bold", fill=INK, font_family=FONT),
+                    svg.Spacer(),
+                    svg.text("updated 09:41", font_size=12, fill=MUTED, font_family=FONT),
+                    align="center")
+grid = svg.Grid(*(tile(*reading) for reading in READINGS), columns=2, gap=12)
+card = svg.VStack(header, grid, gap=16, padding=20, align="stretch",
+                  background=svg.rect(0, 0, 1, 1, rx=20, fill="#f1f5f9"))
+dashboard = svg.Document()
+dashboard += card
+dashboard
+
+# %% [markdown]
+# One change re-lays out the card: a wider gap moves every tile and grows the card around them.
+
+# %%
+grid.gap = 20
+dashboard
+
+# %% [markdown]
+# Save it, then open the file again: the meters come back as `Meter` objects, and the four meters share a
+# single gradient in the file.
+
+# %%
+dashboard.save("04_dashboard.svg")
+again = svg.Document.open("04_dashboard.svg")
+meters = [element for element in again.root.iter() if isinstance(element, Meter)]
+print(len(meters), "meters;", dashboard.to_string().count("<linearGradient"), "gradient definition")
+again
+
+# %% [markdown]
+# Next: [7.1 Animation](../../07_motion/01_animation/animation.py) makes things move.
