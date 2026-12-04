@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80" version="1.1">
+  <style id="se6df9b-svgwriter-theme" type="text/css">.se6df9b-role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <defs>
+    <marker id="se6df9b-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="se6df9b-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="se6df9b-marker2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#1f2933" class="se6df9b-role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="se6df9b-marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <circle cx="5" cy="5" r="5" fill="#1f2933" class="se6df9b-role-arrow-head" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="300" height="80" fill="#f8fafc"/>
+  <line x1="20" y1="40" x2="140" y2="40" marker-end="url(#se6df9b-marker1)" stroke="#334155" stroke-width="2"/>
+  <line x1="160" y1="40" x2="280" y2="40" marker-end="url(#se6df9b-marker2)" marker-start="url(#se6df9b-marker3)" stroke="#334155" stroke-width="2"/>
+</svg>
