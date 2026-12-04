@@ -110,8 +110,10 @@ def composite_rgba(
 ) -> np.ndarray:
     """Composite *source* onto *backdrop*.
 
-    Both are straight (unpremultiplied) RGBA in ``0..1`` and broadcast
-    against each other, so a ``(1, 1, 4)`` color composites onto a whole image.
+    Both are straight (unpremultiplied) RGBA and broadcast against each
+    other, so a ``(1, 1, 4)`` color composites onto a whole image. Alpha is
+    in ``0..1``; color may leave it (wide-gamut sRGB) and is not clipped,
+    except by ``arithmetic``, which clamps as ``feComposite`` does.
 
     Parameters
     ----------
@@ -163,5 +165,5 @@ def composite_rgba(
     alpha = np.clip(alpha, 0, 1)
     straight = np.divide(color, alpha, out=np.zeros(np.broadcast_shapes(color.shape, alpha.shape), np.float32),
                          where=alpha > 0)
-    return np.concatenate([np.clip(straight, 0, 1), np.broadcast_to(alpha, straight.shape[:-1] + (1,))],
+    return np.concatenate([straight, np.broadcast_to(alpha, straight.shape[:-1] + (1,))],
                           axis=-1).astype(np.float32)

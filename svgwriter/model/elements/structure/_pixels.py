@@ -7,34 +7,38 @@ from __future__ import annotations
 import base64
 import hashlib
 import struct
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
 import numpy as np
 import skia
 
 from ...._internal._constants import DEFAULT_PRECISION
 from ...._internal._drawable import Drawable, pixels_picture
-from ._constants import CHANNEL_MAX, DATA_URI_PREFIX, JPEG_MAGIC
+from ._constants import CHANNEL_MAX, DATA_URI_PREFIX, JPEG_MAGIC, SRGB_SPACE
 from ._pixel_compositing import PixelCompositing
 
 if TYPE_CHECKING:
-    from ....types import AlphaLike, ArrayLike
+    from ....types import AlphaLike, ArrayLike, ColorSpaceName
+
+    PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
 
 __all__ = ["Pixels"]
 
 
-def _normalize(array: np.ndarray) -> np.ndarray:
+def _normalize(array: np.ndarray, *, bounded: bool = False) -> np.ndarray:
     data = np.asarray(array)
     if data.dtype == np.uint8:
         return data.astype(np.float32) / CHANNEL_MAX
     if data.dtype.kind not in "fiub":
         raise TypeError(f"pixels must be numeric, got dtype {data.dtype}")
     if data.dtype.kind in "iu" and data.size and (data.min() < 0 or data.max() > 1):
-        raise ValueError(f"{data.dtype} pixels must be 0/1 masks, uint8 (0..255) or floats in 0..1; "
-                         "convert with array.astype(np.uint8) or scale to 0..1")
+        raise ValueError(f"{data.dtype} pixels must be 0/1 masks, uint8 (0..255) or floats; "
+                         "convert with array.astype(np.uint8) or scale to floats")
     data = data.astype(np.float32)
-    if data.size and (data.min() < 0.0 or data.max() > 1.0):
-        raise ValueError("float pixels must be in 0..1; pass uint8 arrays for 0..255 values")
+    if data.size and not np.isfinite(data).all():
+        raise ValueError("pixels must be finite; found NaN or infinity")
+    if bounded and data.size and (data.min() < 0.0 or data.max() > 1.0):
+        raise ValueError("alpha must be in 0..1; pass uint8 arrays for 0..255 values")
     return data
 
 
@@ -82,34 +86,58 @@ class Pixels(PixelCompositing, Drawable):
         self._embed: int | None = None
 
     @classmethod
-    def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None) -> Pixels:
+    def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None, *, space: PixelSpace = "srgb",
+                   profile: bytes | None = None) -> Pixels:
         """Create pixels from an array, splitting off any embedded alpha channel.
 
         Parameters
         ----------
         array : array-like or Pixels
-            ``(H, W)`` or ``(H, W, 1|2|3|4)`` values, floats in ``0..1`` or
-            ``uint8``. Two and four channels carry alpha last. Pixels are
-            copied, keeping their alpha unless `alpha` replaces it.
+            ``(H, W)`` or ``(H, W, 1|2|3|4)`` sRGB values, floats or ``uint8``
+            (``0..255``). Two and four channels carry alpha last. Floats may
+            leave ``0..1`` (colours outside the sRGB gamut); they are kept
+            and only clipped when encoded. Pixels are copied, keeping their
+            alpha unless `alpha` replaces it. In another `space` the array is
+            ``(H, W, n)`` or ``(H, W, n + 1)`` with alpha last.
         alpha : array-like or float, optional
-            Separate alpha: a scalar, an array of up to two dimensions that
-            broadcasts against ``(H, W)`` (a row ``(W,)``, a column
-            ``(H, 1)`` or the full grid), or a 3-D array that broadcasts
-            against ``(H, W, 1)``. Kept in the shape given. Defaults to None.
+            Separate alpha in ``0..1``: a scalar, an array of up to two
+            dimensions that broadcasts against ``(H, W)`` (a row ``(W,)``, a
+            column ``(H, 1)`` or the full grid), or a 3-D array that
+            broadcasts against ``(H, W, 1)``. Kept in the shape given.
+            Defaults to None.
+        space : str, optional
+            The colour space of the array: a CSS space (``"srgb"``,
+            ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,
+            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"``,
+            ``"hwb"``, ``"xyz"``, ``"xyz-d65"``, ``"xyz-d50"``) in its CSS
+            units, or ``"cmyk"`` (four channels, ``1`` is full ink).
+            Defaults to ``"srgb"``.
+        profile : bytes, optional
+            An ICC profile describing the array instead of `space`, such as a
+            printer's CMYK profile; converted with LittleCMS
+            (``python-lcms2``). Defaults to None.
 
         Returns
         -------
         Pixels
-            The color and alpha as ``float32`` arrays.
+            The color, converted to sRGB, and alpha as ``float32`` arrays.
 
         Raises
         ------
         ValueError
-            If the shape is unsupported, `alpha` does not broadcast against
-            the pixels, float values leave ``0..1``, or alpha is given both
-            in `array` and as `alpha`.
+            If the shape does not fit the space, `alpha` does not broadcast
+            against the pixels, alpha leaves ``0..1``, values are not finite,
+            the space or profile is unknown, or alpha is given both in
+            `array` and as `alpha`.
         TypeError
             If the array is not numeric.
+
+        Notes
+        -----
+        Without a profile, ``"cmyk"`` is the naive ``device-cmyk()``
+        conversion of CSS Color 5: no ink limits or paper colour, so it suits
+        made-up colours, not print separations; pass the printer's profile
+        for those.
 
         Examples
         --------
@@ -120,20 +148,108 @@ class Pixels(PixelCompositing, Drawable):
         ((1, 2, 3), (1, 2, 1))
         >>> Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
         (1, 5, 1)
+        >>> Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").color.tolist()
+        [[[1.0, 0.0, 0.0]]]
+        >>> print(Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").color.round(2))
+        [[[0.83 0.54 0.43]]]
         """
         if isinstance(array, Pixels):
+            if space != SRGB_SPACE or profile is not None:
+                raise ValueError("Pixels are already sRGB; pass an array to convert from another space")
             return array.clone() if alpha is None else cls.from_array(array.color, alpha)
+        if space != SRGB_SPACE or profile is not None:
+            from ._pixel_spaces import split_space, to_srgb
+
+            values, embedded, key, parsed = split_space(np.asarray(array), space, profile)
+            if parsed is not None or key != SRGB_SPACE:
+                rgb = to_srgb(values, key, parsed)
+                if embedded is not None:
+                    rgb = np.concatenate([rgb, embedded.astype(np.float32)], axis=2)
+                return cls.from_array(rgb, alpha)
         data = _normalize(np.asarray(array))
         if data.ndim == 2:
             data = data[..., None]
         if data.ndim != 3 or data.shape[2] not in (1, 2, 3, 4):
             raise ValueError(f"expected (H, W) or (H, W, 1-4) pixels, got shape {data.shape}")
         color, embedded = (data[..., :-1], data[..., -1:]) if data.shape[2] in (2, 4) else (data, None)
+        if embedded is not None:
+            embedded = _normalize(embedded, bounded=True)
         if alpha is not None:
             if embedded is not None:
                 raise ValueError("alpha given twice: in the array and as alpha=")
-            embedded = _shaped_alpha(_normalize(np.asarray(alpha)), color.shape[:2])
+            embedded = _shaped_alpha(_normalize(np.asarray(alpha), bounded=True), color.shape[:2])
         return cls(np.ascontiguousarray(color), _compact_alpha(embedded))
+
+    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None) -> np.ndarray:
+        """Read the pixels back as an array in a colour space.
+
+        Parameters
+        ----------
+        space : str, optional
+            A CSS colour space or ``"cmyk"``, as in :meth:`from_array`. Defaults to ``"srgb"``,
+            which returns the stored channels (one for grayscale, else three); other spaces always
+            give three channels (CMYK four).
+        alpha : bool, optional
+            Append alpha as the last channel, spread over the full grid. Defaults to False.
+        profile : bytes, optional
+            An ICC profile to convert into instead of `space`. Defaults to None.
+
+        Returns
+        -------
+        numpy.ndarray
+            A new ``float32`` ``(H, W, C)`` array in the space's units. Nothing is clipped, so
+            wide-gamut colours survive a round trip through :meth:`from_array`.
+
+        Raises
+        ------
+        ValueError
+            If the space or profile is unknown.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from svgwriter.model.elements.structure import Pixels
+        >>> px = Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)
+        >>> print(px.to_array("oklch").round(3))
+        [[[ 0.628  0.258 29.234]]]
+        >>> print(px.to_array("cmyk", alpha=True))
+        [[[0.  1.  1.  0.  0.5]]]
+        """
+        if space == SRGB_SPACE and profile is None:
+            values = np.array(self.color)
+        else:
+            from ._pixel_spaces import from_srgb
+
+            values = from_srgb(self.rgba()[..., :3], space, profile)
+        if not alpha:
+            return values
+        plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), values.shape[:2] + (1,))
+        return np.concatenate([values, plane], axis=2)
+
+    def grayscale(self) -> Pixels:
+        """The grey of the same perceived lightness, pixel by pixel, as one channel.
+
+        Each pixel keeps its OKLab lightness and loses its chroma, as in
+        :meth:`Color.grayscale`; alpha is kept.
+
+        Returns
+        -------
+        Pixels
+            New ``(H, W, 1)`` pixels; these stay unchanged.
+
+        Examples
+        --------
+        >>> from svgwriter.model.elements.structure import Pixels
+        >>> grey = Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()
+        >>> grey.color.shape, round(float(grey.color[0, 0, 0]), 3)
+        ((1, 1, 1), 0.958)
+        """
+        from ._pixel_spaces import from_srgb, to_srgb
+
+        oklab = from_srgb(self.rgba()[..., :3], "oklab")
+        oklab[..., 1:] = 0.0
+        alpha = self.alpha if np.isscalar(self.alpha) else np.array(self.alpha)
+        return Pixels(np.ascontiguousarray(to_srgb(oklab, "oklab")[..., :1]), alpha)
 
     @classmethod
     def decode(cls, data: bytes, *, profile: bytes | str | None = None, intent: str | None = None) -> Pixels:
@@ -266,7 +382,7 @@ class Pixels(PixelCompositing, Drawable):
 
     @property
     def color(self) -> np.ndarray:
-        """Color channels, ``float32`` ``(H, W, 1|3)`` in ``0..1``; editable in place.
+        """Color channels, ``float32`` ``(H, W, 1|3)`` sRGB, ``0..1`` within its gamut; editable in place.
 
         Examples
         --------

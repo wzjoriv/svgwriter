@@ -86,7 +86,8 @@ def test_color_with_icc_integrates() -> None:
 
 def test_embedded_png_profile_is_applied() -> None:
     decoded = Pixels.decode(png_with_profile(adobe()))
-    assert np.allclose(decoded.color[0, 0], expected(adobe(), SWATCH), atol=0.02)
+    assert np.allclose(np.clip(decoded.color[0, 0], 0, 1), expected(adobe(), SWATCH), atol=0.02)
+    assert decoded.color[0, 0, 0] < 0
 
 
 def test_image_color_profile_property(tmp_path) -> None:
