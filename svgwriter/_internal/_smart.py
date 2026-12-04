@@ -25,7 +25,7 @@ CALL = "_smart_call"
 _NAME = "_smart_name"
 _OFF = "_smart_off"
 _RECORDS = "_smart_records"
-_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.model.layout")
+_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.model.layout", "svgwriter.formats.export._office._pptx_text")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
 """Python-side state of an element that a smart object's parameters carry with it, by name: a reader returning
 the state (or None when there is none) and a writer applying it. Layout item options register here."""

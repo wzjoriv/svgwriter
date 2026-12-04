@@ -192,7 +192,7 @@ class TestRoundTrip:
         doc, notes = reopen(text)
         assert type(doc[0]) is svg.Group
         assert type(doc[0].children[0].children[1]) is svg.paths.Star
-        assert doc.to_string(plain=True) == svg.Document.from_string(text, plain=True).to_string()
+        assert doc.to_string(plain=True) == svg.Document.from_string(text, plain=True).to_string(plain=True)
         assert any("draws differently" in note for note in notes)
 
     def test_moved_and_restyled_objects_stay_smart(self) -> None:
@@ -456,7 +456,7 @@ class TestPlain:
         doc.save(tmp_path / "plain.svg", plain=True)
         text = (tmp_path / "plain.svg").read_text(encoding="utf-8")
         assert "svgwriter:" not in text and SMART_NS not in text
-        assert doc.plain().to_string() == text
+        assert doc.plain().to_string(plain=True) == text
         assert type(svg.Document.open(tmp_path / "plain.svg")[0]) is svg.Group
 
     def test_open_plain(self, tmp_path: Path) -> None:
@@ -474,7 +474,7 @@ class TestPlain:
         assert all(svg.Element.lookup(node.tag) is type(node) for node in flat.iter())
         assert type(flat) is svg.Group and [type(child) for child in flat] == [svg.Path, svg.Group]
         assert type(column) is svg.VStack
-        assert flat.to_string() == column.to_string(plain=True)
+        assert flat.to_string(plain=True) == column.to_string(plain=True)
 
 
 class TestSafety:
@@ -527,3 +527,16 @@ class TestSafety:
                 assert not any(str(key).startswith("svgwriter:") for key in element.attributes)
             assert type(doc[0]) in (svg.Path, svg.paths.Star)
             assert type(doc[1]) in (svg.Group, svg.VStack)
+
+
+def test_pptx_text_boxes_reopen_as_themselves() -> None:
+    from svgwriter.formats.export._office._pptx_text import BoxSettings, PptxText, TextParagraph, TextRun
+
+    box = PptxText((TextParagraph((TextRun("Hello ", 16, bold=True, fill=svg.Color(1, 0, 0)), TextRun("world", 16)),
+                                  align="ctr"),), BoxSettings(anchor="ctr"), width=80, height=40)
+    text = save(box)
+    doc, notes = reopen(text)
+    back = doc[0]
+    assert type(back) is PptxText and not notes
+    assert back.paragraphs == box.paragraphs and back.settings == box.settings
+    assert doc.to_string() == text

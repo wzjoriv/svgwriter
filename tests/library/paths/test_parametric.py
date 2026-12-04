@@ -33,7 +33,7 @@ class TestStar:
     def test_inkscape_path_becomes_a_star_in_place(self) -> None:
         doc = svg.Document(100, 100)
         doc.add(Star(50, 50, 40, sides=7, id="s"))
-        back = svg.Document.from_string(doc.to_string(plain=True))
+        back = svg.Document.from_string(doc.plain().to_string())
         path = back["s"]
         assert type(path) is svg.Path
         assert parametric(path) is path and isinstance(path, Star) and path.sides == 7

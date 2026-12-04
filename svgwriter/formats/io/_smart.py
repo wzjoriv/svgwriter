@@ -239,7 +239,7 @@ class _Encoder:
         if isinstance(value, Color):
             if value.icc is not None:
                 raise _Unsupported("ICC colours aren't data")
-            return {"$color": [value.r, value.g, value.b, value.a], "name": value.name}
+            return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
         if isinstance(value, Length):
             return {"$length": [value.value, value.unit.value]}
         raise _Unsupported(_describe(value))
