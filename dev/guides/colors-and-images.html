@@ -361,6 +361,14 @@ in colors, so a translucent <code class="docutils literal notranslate"><span cla
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)))</span>     <span class="c1"># fill="#ff0000" fill-opacity="0.5"</span>
 </pre></div>
 </div>
+<section id="named-colors">
+<h3>Named colors<a class="headerlink" href="#named-colors" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">svg.colors</span></code> is the catalogue of every CSS color name as a <code class="docutils literal notranslate"><span class="pre">Color</span></code>, so an editor completes them and they can be
+adjusted like any color: <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.rebeccapurple</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato.lighten(0.2)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.colors.list()</span></code> gives the names, <code class="docutils literal notranslate"><span class="pre">svg.colors.get(name)</span></code> looks one up from a variable (an unknown name suggests
+the closest) and <code class="docutils literal notranslate"><span class="pre">svg.colors.swatches()</span></code> is a sheet of them all. Strings keep working: <code class="docutils literal notranslate"><span class="pre">fill=&quot;tomato&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fill=svg.colors.tomato</span></code> write the same file.</p>
+</section>
 <section id="css-color-4-text">
 <h3>CSS Color 4 text<a class="headerlink" href="#css-color-4-text" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Color.parse</span></code> (and every color argument) reads the CSS Color 4 functions and converts them to sRGB:</p>
@@ -659,6 +667,7 @@ composites onto a whole image.</p>
             <ul>
 <li><a class="reference internal" href="#">Colors and images</a><ul>
 <li><a class="reference internal" href="#colors">Colors</a><ul>
+<li><a class="reference internal" href="#named-colors">Named colors</a></li>
 <li><a class="reference internal" href="#css-color-4-text">CSS Color 4 text</a></li>
 <li><a class="reference internal" href="#wide-gamut-colors-keep-their-space">Wide-gamut colors keep their space</a></li>
 <li><a class="reference internal" href="#adjusting-colors">Adjusting colors</a></li>

@@ -1,17 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="83.3564" viewBox="-2.7631 4.1364 80.78 33.6676" version="1.1">
-  <style type="text/css">.sbfedad-filtered-1{filter:url(#sbfedad-filter1)}</style>
-  <style id="sbfedad-svgwriter-theme" type="text/css">.sbfedad-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="77.0794" viewBox="-9.2427 -2.3433 112.1993 43.2413" version="1.1">
+  <style type="text/css">.s1e3982-filtered-1{filter:url(#s1e3982-filter1)}</style>
   <defs>
-    <filter id="sbfedad-filter1" x="-0.2742" y="-0.9" width="1.5483" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sbfedad-feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
-      <feOffset id="sbfedad-feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
-      <feFlood id="sbfedad-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sbfedad-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sbfedad-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s1e3982-filter1" x="-0.2179" y="-0.9" width="1.4358" height="2.8" color-interpolation-filters="sRGB">
+      <feTurbulence id="s1e3982-feTurbulence1" baseFrequency="0.0174 0.0726" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out">
+        <animate attributeName="baseFrequency" values="0.0174 0.0726;0.0261 0.1017;0.0174 0.0726" dur="4s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="s1e3982-feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.442" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out">
+        <animate attributeName="scale" values="3.442;6.196;3.442" dur="4s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+      <feGaussianBlur id="s1e3982-feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="0.413" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="s1e3982-feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="3.442" result="feGaussianBlur2-out"/>
+      <feFlood id="s1e3982-feFlood1" flood-color="#8d939b" flood-opacity="0.45" result="feFlood1-out"/>
+      <feComposite id="s1e3982-feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="feGaussianBlur1-out"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="sbfedad-filtered-1">NEW</text>
+  <text x="0" y="30" font-size="30" fill="#8d939b" class="s1e3982-filtered-1">Smoke</text>
 </svg>
