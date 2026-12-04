@@ -63,7 +63,8 @@ forms. The point probe has an empty prefix: `at(t)` and `at_length(d)`, next to 
 
 Every extension point is a `Registry` reached as `svg.registry.<kind>`, with the entry-point group
 `svgwriter.<kind>`. Register with `@svg.registry.<kind>` or `svg.registry.<kind>(item, name=...)`; formats
-register by subclassing `Format`. There are no ad-hoc `register_x` functions. The plural catalogues
+register by subclassing `Format`, and smart objects (`svg.registry.smart`) by subclassing an element class,
+with `smart="name"` or `smart=False` on the class line. There are no ad-hoc `register_x` functions. The plural catalogues
 (`svg.filters`, `svg.effects`, `svg.themes`, ...) are for browsing, registries for extending. See
 {doc}`architecture`.
 

@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from typing import IO, TYPE_CHECKING, Any
 
 from ..._internal._constants import SVG_NS, XLINK_NS
+from ..._internal._smart import smart_class
 from ...model.elements.core import Category, Element
 from ._constants import NAMESPACE_DECLARATION, RANK
 
@@ -34,12 +35,17 @@ def inline_content(element: Element) -> bool:
     return element.category is Category.TEXT_CONTENT or any(isinstance(c, str) for c in element.children)
 
 
-def used_namespaces(element: Element) -> tuple[set[str], set[str], set[str]]:
-    """Prefixes of ``prefix:name`` attributes, URIs of ``{uri}name`` attributes and foreign element URIs in the tree."""
+def used_namespaces(element: Element, smart: list[Element] | None = None) -> tuple[set[str], set[str], set[str]]:
+    """Prefixes of ``prefix:name`` attributes, URIs of ``{uri}name`` attributes and foreign element URIs in the tree.
+
+    Smart objects met on the way are appended to *smart* when it is given.
+    """
     prefixes: set[str] = set()
     attribute_uris: set[str] = set()
     element_uris: set[str] = set()
     for node in element.iter():
+        if smart is not None and smart_class(type(node)) is not None:
+            smart.append(node)
         namespace = getattr(node, "namespace", None)
         if namespace and namespace != SVG_NS:
             element_uris.add(namespace)

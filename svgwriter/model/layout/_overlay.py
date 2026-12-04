@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..elements.core import Element
 from ._constants import OVERLAY_ALIGN, POINTS, VISUAL
@@ -27,7 +27,7 @@ def _relative(child: Element) -> tuple[bool, bool]:
     return (is_percent(own.width) or is_percent(frame[0]), is_percent(own.height) or is_percent(frame[1]))
 
 
-class Overlay(Frame):
+class Overlay(Frame, smart="overlay"):
     """Children on top of each other, later ones painted over earlier ones, aligned within the box.
 
     The overlay is as large as its largest child (plus padding) unless `width` or `height` fix
@@ -62,6 +62,8 @@ class Overlay(Frame):
     >>> tag.bbox.width, dot.bbox.center
     (60.0, Point(x=30.0, y=15.0))
     """
+
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {"align": ("align_items", OVERLAY_ALIGN)}
 
     def __init__(self, *children: Child, align: str = OVERLAY_ALIGN, **kwargs: Any) -> None:
         self.align_items = align

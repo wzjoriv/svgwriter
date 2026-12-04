@@ -177,7 +177,7 @@ def paint_mask(canvas: skia.Canvas, mask: Element, paint_svg: Callable[[skia.Can
     """Draw *mask*'s content as a luminance layer that keeps only the masked part of what is under it."""
     from ...formats.io.writer import to_string
 
-    body = "".join(to_string(child, xml_declaration=False, pretty=False) for child in mask)
+    body = "".join(to_string(child, xml_declaration=False, pretty=False, plain=True) for child in mask)
     text = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{MASK_CANVAS}" height="{MASK_CANVAS}">{body}</svg>')
     layer = skia.Paint(BlendMode=skia.BlendMode.kDstIn, ColorFilter=skia.LumaColorFilter.Make())

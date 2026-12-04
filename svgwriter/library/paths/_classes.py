@@ -1,0 +1,371 @@
+"""
+Shape classes that keep their parameters: assigning one redraws the shape, and saved files open as the class.
+
+Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draws) and is a smart object.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any, ClassVar
+
+from ...model.elements.core import Element
+from ...model.elements.shapes import Path, Polygon
+from ._constants import DEFAULT_HEAD_SIZE, DEFAULT_TEETH
+from ._lines import spiral, wave
+from ._shapes import arrow, gear, regular_polygon
+from ._symbols import callout, cross, heart
+
+__all__ = ["Arrow", "Callout", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
+
+_PARAMS = "_shape_params"
+
+
+def _parameter(name: str, doc: str) -> Any:
+    def read(self: _Parametric) -> Any:
+        return self.__dict__[_PARAMS][name]
+
+    def write(self: _Parametric, value: Any) -> None:
+        params = dict(self.__dict__[_PARAMS])
+        params[name] = value
+        self._draw_from(params)
+
+    return property(read, write, doc=doc)
+
+
+class _Parametric:
+    """A shape drawn by a builder from parameters it keeps."""
+
+    __slots__ = ()
+    _builder: ClassVar[Callable[..., Element]]
+
+    def _draw_from(self, params: dict[str, Any]) -> None:
+        drawn = type(self)._builder(**params)
+        if isinstance(self, Polygon):
+            self.points = drawn.points  # type: ignore[attr-defined]
+        else:
+            self.d = (drawn if isinstance(drawn, Path) else drawn.to_path()).d  # type: ignore[attr-defined]
+        object.__setattr__(self, _PARAMS, params)
+
+    def to_params(self) -> dict[str, Any]:
+        """The current parameters, as the constructor takes them (saved in files).
+
+        Returns
+        -------
+        dict
+            Parameter names and values.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.paths.Gear(0, 0, 10, teeth=8).to_params()
+        {'cx': 0, 'cy': 0, 'radius': 10, 'teeth': 8}
+        """
+        return dict(self.__dict__[_PARAMS])
+
+    def redraw(self) -> None:
+        """Draw the outline again from the parameters.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> heart = svg.paths.Heart(0, 0, 10)
+        >>> heart.d = "M0 0"
+        >>> heart.redraw()
+        >>> len(heart.d) > 1
+        True
+        """
+        self._draw_from(dict(self.__dict__[_PARAMS]))
+
+
+class RegularPolygon(_Parametric, Path, smart="regular_polygon"):
+    """A regular polygon that keeps its parameters; see :func:`regular_polygon`.
+
+    Parameters
+    ----------
+    cx, cy : float
+        Centre.
+    r : float
+        Distance from the centre to each corner before rounding.
+    sides : int
+        Number of sides, at least 3.
+    rotation : float, optional
+        Clockwise rotation in degrees; the first corner is at the top when 0. Defaults to 0.
+    corner_radius : float, optional
+        Radius of the fillet at every corner. Defaults to 0.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> hexagon = svg.paths.RegularPolygon(0, 0, 10, 6)
+    >>> hexagon.sides = 4
+    >>> round(hexagon.bbox.width, 2)
+    20.0
+    """
+
+    _builder = staticmethod(regular_polygon)
+    cx = _parameter("cx", "Horizontal centre.")
+    cy = _parameter("cy", "Vertical centre.")
+    r = _parameter("r", "Distance from the centre to each corner.")
+    sides = _parameter("sides", "Number of sides.")
+    rotation = _parameter("rotation", "Clockwise rotation in degrees.")
+    corner_radius = _parameter("corner_radius", "Radius of the fillet at every corner.")
+
+    def __init__(self, cx: float, cy: float, r: float, sides: int, *, rotation: float = 0,
+                 corner_radius: float = 0, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"cx": cx, "cy": cy, "r": r, "sides": sides, "rotation": rotation,
+                         "corner_radius": corner_radius})
+
+
+class Gear(_Parametric, Polygon, smart="gear"):
+    """A gear that keeps its parameters; see :func:`gear`.
+
+    Parameters
+    ----------
+    cx, cy : float
+        Centre.
+    radius : float
+        Outer radius of the teeth.
+    teeth : int, optional
+        Number of teeth. Defaults to 12.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> wheel = svg.paths.Gear(0, 0, 10)
+    >>> wheel.teeth = 6
+    >>> len(wheel.points)
+    24
+    """
+
+    _builder = staticmethod(gear)
+    cx = _parameter("cx", "Horizontal centre.")
+    cy = _parameter("cy", "Vertical centre.")
+    radius = _parameter("radius", "Outer radius of the teeth.")
+    teeth = _parameter("teeth", "Number of teeth.")
+
+    def __init__(self, cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"cx": cx, "cy": cy, "radius": radius, "teeth": teeth})
+
+
+class Arrow(_Parametric, Path, smart="arrow"):
+    """An arrow that keeps its end points and head size; see :func:`arrow`.
+
+    Parameters
+    ----------
+    x1, y1 : float
+        Tail.
+    x2, y2 : float
+        Tip.
+    head : float, optional
+        Length of the head. Defaults to 10.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> pointer = svg.paths.Arrow(0, 0, 40, 0, stroke="black")
+    >>> pointer.x2 = 60
+    >>> round(pointer.bbox.width)
+    60
+    """
+
+    _builder = staticmethod(arrow)
+    x1 = _parameter("x1", "Tail x.")
+    y1 = _parameter("y1", "Tail y.")
+    x2 = _parameter("x2", "Tip x.")
+    y2 = _parameter("y2", "Tip y.")
+    head = _parameter("head", "Length of the head.")
+
+    def __init__(self, x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE,
+                 **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "head": head})
+
+
+class Heart(_Parametric, Path, smart="heart"):
+    """A heart that keeps its centre and size; see :func:`heart`.
+
+    Parameters
+    ----------
+    cx, cy : float
+        Centre.
+    size : float
+        Width and height.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> love = svg.paths.Heart(0, 0, 10)
+    >>> love.size = 20
+    >>> round(love.bbox.width)
+    20
+    """
+
+    _builder = staticmethod(heart)
+    cx = _parameter("cx", "Horizontal centre.")
+    cy = _parameter("cy", "Vertical centre.")
+    size = _parameter("size", "Width and height.")
+
+    def __init__(self, cx: float, cy: float, size: float, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"cx": cx, "cy": cy, "size": size})
+
+
+class Spiral(_Parametric, Path, smart="spiral"):
+    """A spiral that keeps its turns and radii; see :func:`spiral`.
+
+    Parameters
+    ----------
+    cx, cy : float
+        Centre.
+    turns : float
+        Number of turns.
+    start_radius, end_radius : float
+        Radius at the start and at the end.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> coil = svg.paths.Spiral(0, 0, turns=3, start_radius=0, end_radius=10, stroke="black")
+    >>> coil.turns
+    3
+    """
+
+    _builder = staticmethod(spiral)
+    cx = _parameter("cx", "Horizontal centre.")
+    cy = _parameter("cy", "Vertical centre.")
+    turns = _parameter("turns", "Number of turns.")
+    start_radius = _parameter("start_radius", "Radius at the start.")
+    end_radius = _parameter("end_radius", "Radius at the end.")
+
+    def __init__(self, cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float,
+                 **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"cx": cx, "cy": cy, "turns": turns, "start_radius": start_radius,
+                         "end_radius": end_radius})
+
+
+class Wave(_Parametric, Path, smart="wave"):
+    """A wave line that keeps its parameters; see :func:`wave`.
+
+    Parameters
+    ----------
+    x, y : float
+        Start of the centre line.
+    width : float
+        Length along x.
+    amplitude : float
+        Height of the crests above the centre line.
+    wavelength : float
+        Length of one cycle.
+    kind : str, optional
+        The cycle shape (``"sine"``, ``"square"``, ...). Defaults to ``"sine"``.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> ripple = svg.paths.Wave(0, 0, 100, amplitude=5, wavelength=20, stroke="black")
+    >>> ripple.amplitude = 8
+    >>> round(ripple.bbox.height)
+    16
+    """
+
+    _builder = staticmethod(wave)
+    x = _parameter("x", "Start x.")
+    y = _parameter("y", "Start y.")
+    width = _parameter("width", "Length along x.")
+    amplitude = _parameter("amplitude", "Height of the crests.")
+    wavelength = _parameter("wavelength", "Length of one cycle.")
+    kind = _parameter("kind", "The cycle shape.")
+
+    def __init__(self, x: float, y: float, width: float, *, amplitude: float, wavelength: float,
+                 kind: str = "sine", **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"x": x, "y": y, "width": width, "amplitude": amplitude, "wavelength": wavelength,
+                         "kind": kind})
+
+
+class Callout(_Parametric, Path, smart="callout"):
+    """A speech bubble that keeps its box and tail; see :func:`callout`.
+
+    Parameters
+    ----------
+    x, y, width, height : float
+        The bubble's box.
+    tail : (float, float)
+        Point the tail reaches.
+    corner_radius : float, optional
+        Rounding of the box corners. Defaults to 8.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> bubble = svg.paths.Callout(0, 0, 60, 30, tail=(10, 45))
+    >>> bubble.tail = (10, 60)
+    >>> round(bubble.bbox.height)
+    60
+    """
+
+    _builder = staticmethod(callout)
+    x = _parameter("x", "Box left.")
+    y = _parameter("y", "Box top.")
+    width = _parameter("width", "Box width.")
+    height = _parameter("height", "Box height.")
+    tail = _parameter("tail", "Point the tail reaches.")
+    corner_radius = _parameter("corner_radius", "Rounding of the box corners.")
+
+    def __init__(self, x: float, y: float, width: float, height: float, *, tail: tuple[float, float],
+                 corner_radius: float = 8.0, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"x": x, "y": y, "width": width, "height": height, "tail": tuple(tail),
+                         "corner_radius": corner_radius})
+
+
+class Cross(_Parametric, Polygon, smart="cross"):
+    """A plus-shaped cross that keeps its size; see :func:`cross`.
+
+    Parameters
+    ----------
+    cx, cy : float
+        Centre.
+    size : float
+        Width and height.
+    thickness : float, optional
+        Width of the bars. Defaults to None, a third of `size`.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> plus = svg.paths.Cross(0, 0, 9)
+    >>> plus.size = 12
+    >>> round(plus.bbox.width)
+    12
+    """
+
+    _builder = staticmethod(cross)
+    cx = _parameter("cx", "Horizontal centre.")
+    cy = _parameter("cy", "Vertical centre.")
+    size = _parameter("size", "Width and height.")
+    thickness = _parameter("thickness", "Width of the bars, or None for a third of the size.")
+
+    def __init__(self, cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"cx": cx, "cy": cy, "size": size, "thickness": thickness})

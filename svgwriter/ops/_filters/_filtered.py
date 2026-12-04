@@ -68,7 +68,7 @@ def _painted(root: Element, wrap: Callable[[str], str], others: list[Element], e
         root.add(extra)
     try:
         with concealed(others):
-            return wrap(to_string(root, xml_declaration=False, pretty=False))
+            return wrap(to_string(root, xml_declaration=False, pretty=False, plain=True))
     finally:
         if extra is not None:
             root.remove(extra)

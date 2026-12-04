@@ -15,6 +15,8 @@ from ..._internal._constants import (
     DOCTYPE,
     INKSCAPE_NS,
     KNOWN_NAMESPACES,
+    SMART_NS,
+    SMART_PREFIX,
     SVG_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
@@ -29,6 +31,7 @@ from ...model.transform.matrix import Matrix
 from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, NAMESPACE_DECLARATION
 from ._inkscape import transform_center
 from ._markup import default_namespaces, inline_content, open_text, ordered, used_namespaces
+from ._smart import save_data
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -64,6 +67,9 @@ class SerializeOptions:
         Namespace declarations put on a root ``<svg>``. Defaults to the SVG and
         XLink namespaces. Other prefixes in use (``inkscape:``, ``sodipodi:``,
         prefixes declared by a parsed file) are declared once on the root too.
+    plain : bool, optional
+        Write plain SVG only: smart objects (subclasses of element classes) are written as the elements
+        they draw, without the ``svgwriter:`` data that rebuilds them on opening. Defaults to False.
 
     See Also
     --------
@@ -86,6 +92,7 @@ class SerializeOptions:
     encoding: str = DEFAULT_ENCODING
     compact_paths: bool = False
     namespaces: dict[str, str] = field(default_factory=default_namespaces)
+    plain: bool = False
     newline: str = field(init=False, default="\n")
 
     def __post_init__(self, pretty: bool) -> None:
@@ -119,6 +126,7 @@ class Writer:
 
     def __init__(self, options: SerializeOptions | None = None, **kwargs: Any) -> None:
         self.options = options if options is not None else SerializeOptions(**kwargs)
+        self._smart: dict[int, list[tuple[str, str]]] = {}
 
     def _value(self, name: str, value: Any) -> str:
         if self.options.compact_paths and isinstance(value, PathData):
@@ -143,6 +151,9 @@ class Writer:
             attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
         if INKSCAPE_NS in names:
             attributes.update({key: self._value(key, value) for key, value in transform_center(element).items()})
+        smart = self._smart.get(id(element))
+        if smart:
+            attributes.update({f"{names[SMART_NS]}:{key}": value for key, value in smart})
         parts = [tag] + [f'{k}="{escape_attribute(v)}"' for k, v in attributes.items()]
         return "<" + " ".join(parts)
 
@@ -151,7 +162,11 @@ class Writer:
         declared: dict[str, str] = {}
         if element.tag == "svg" and not isinstance(element, UnknownElement):
             declared.update(self.options.namespaces)
-        prefixes, attribute_uris, element_uris = used_namespaces(element)
+        found: list[Element] | None = None if self.options.plain else []
+        prefixes, attribute_uris, element_uris = used_namespaces(element, found)
+        self._smart = save_data(found, self.options.precision) if found else {}
+        if self._smart:
+            declared.setdefault(f"xmlns:{SMART_PREFIX}", SMART_NS)
         scope: Element | None = element
         while scope is not None:
             for key, value in scope.attributes.items():

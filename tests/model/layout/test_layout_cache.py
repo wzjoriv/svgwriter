@@ -38,7 +38,8 @@ def test_reading_every_child_arranges_each_group_once(arranged):
     assert len(arranged) <= len(keys) + 1
     arranged.clear()
     _ = [key.bbox for key in keys], grid.bbox, str(grid)
-    assert arranged == []
+    tree = {id(node) for node in grid.iter()}
+    assert [frame for frame in arranged if id(frame) in tree] == []
     assert boxes == fresh_boxes(grid)
 
 

@@ -74,7 +74,7 @@ def rasterize_many(documents: Iterable[Document], *, processes: int | None = Non
     [(4, 4, 4), (4, 4, 4)]
     """
     small = np.dtype(dtype) == np.uint8
-    jobs = [(document.to_string(), document.root.__dict__.get("_source_path"), options, small)
+    jobs = [(document.to_string(plain=True), document.root.__dict__.get("_source_path"), options, small)
             for document in documents]
     workers = processes if processes is not None else os.cpu_count() or 1
     if workers <= 1 or len(jobs) <= SERIAL_LIMIT:

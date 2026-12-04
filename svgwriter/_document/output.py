@@ -69,6 +69,36 @@ class Output:
     def __str__(self) -> str:
         return self.to_string(xml_declaration=False)
 
+    def plain(self) -> Document:
+        """A copy of the document made of SVG element classes only (see :meth:`Element.plain`).
+
+        Smart objects (layouts, shape classes, your own element subclasses) become the elements they
+        draw, so the copy has the same drawing and saves without ``svgwriter:`` data.
+
+        Returns
+        -------
+        Document
+            The plain copy, with the same theme.
+
+        See Also
+        --------
+        to_string : ``plain=True`` writes plain SVG without making a copy.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> _ = doc.add(svg.paths.Gear(20, 20, 15))
+        >>> flat = doc.plain()
+        >>> type(flat[0]).__name__, "svgwriter:" in flat.to_string()
+        ('Polygon', False)
+        """
+        from ..document import Document
+
+        with self._prepared():
+            root = self.root.plain()
+        return Document(root=root, theme=self.theme)  # type: ignore[arg-type]
+
     def wireframe(self, *, stroke: str = "#0ea5e9", stroke_width: float | None = None,
                   bounds: bool = False) -> Any:
         """A copy drawn as thin outlines, to see the geometry under the paint (for debugging).

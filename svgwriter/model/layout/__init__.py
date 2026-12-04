@@ -21,12 +21,15 @@ True
 
 from __future__ import annotations
 
+from ..._internal._smart import SMART
 from ._frame import Frame, settle, settled
 from ._grid import Grid
 from ._items import item
 from ._overlay import Overlay
 from ._stack import HStack, Spacer, Stack, VStack
 from ._text import TextBlock
+
+SMART.seal()
 
 __all__ = ["Frame", "Grid", "HStack", "Overlay", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",
            "settled"]

@@ -16,6 +16,7 @@ __all__ = [
     "LEADING_ATTRIBUTES",
     "NAMESPACE_DECLARATION",
     "RANK",
+    "SMART_SAVED",
 ]
 
 CHUNKS_PER_YIELD: Final = 64
@@ -32,3 +33,5 @@ CENTER_X: Final = "inkscape:transform-center-x"
 CENTER_Y: Final = "inkscape:transform-center-y"
 CENTER_TOLERANCE: Final = 1e-9
 NAMESPACE_DECLARATION: Final = "xmlns"
+SMART_SAVED: Final = "_smart_saved"
+"""The instance field caching whether a smart object rebuilt the same, with what it was checked against."""

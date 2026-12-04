@@ -83,10 +83,10 @@ print(moved.tag)
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
 `star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
 (sine, triangle, square), `callout` (a speech bubble), `arrow`, `cross`, `grid` (graph paper), plus the
-themed `dot`, `dashed_line` and `outline`. With `parametric=True`, `star` and `regular_polygon` stay
-editable: `svg.paths.parametric(el)` returns the `Star` behind one (`sides`, `outer`, `inner`, `rounded`, `angle`;
-assign, then `redraw()`), and `Arc` does the same for ellipses, arcs and pie slices. Add shapes of your
-own with `@svg.registry.shape`.
+themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
+`Heart`, `Spiral`, `Wave`, `Callout`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
+their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
+again ([smart objects](smart-objects.md)). Add shapes of your own with `@svg.registry.shape`.
 
 ```python
 row = svg.Document()
@@ -98,8 +98,9 @@ row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="n
 row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
 row.fit(padding=6)
-star = svg.paths.star(0, 0, 10, parametric=True)
-print(svg.paths.parametric(star).sides)   # the editable parameters behind the path
+star = svg.paths.Star(0, 0, 10)
+star.sides = 6                            # redrawn with six tips
+print(star.sides)
 ```
 
 ## Nodes as arrays

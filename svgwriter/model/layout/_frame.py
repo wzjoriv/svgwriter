@@ -10,6 +10,7 @@ from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 from ..._internal._generation import generation
+from ..._internal._smart import keeps_constructor
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
@@ -234,6 +235,13 @@ class Frame(Group):
     _aspect_ratio: float | None = None
     _clip: bool = False
     _clip_box: Rect | None = None
+    _takes_children: ClassVar[bool] = True
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
+        "padding": ("padding", 0), "width": ("width", None), "height": ("height", None),
+        "min_width": ("min_width", None), "max_width": ("max_width", None), "min_height": ("min_height", None),
+        "max_height": ("max_height", None), "aspect_ratio": ("aspect_ratio", None), "clip": ("clipped", False),
+        "background": ("background", None), "measure": ("measure", VISUAL)}
+    """Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""
 
     def __init__(
         self,
@@ -271,6 +279,38 @@ class Frame(Group):
         if clip:
             self.clipped = True
         self.background = background
+
+    def to_params(self) -> dict[str, Any] | None:
+        """The current options and children in layout order, as the constructor takes them (saved in files).
+
+        Item options (:func:`~svgwriter.layout.item`) travel with the children.
+
+        Returns
+        -------
+        dict or None
+            Argument names and values, defaults left out; None for a subclass with its own constructor,
+            which is saved by its own arguments.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> column = svg.VStack(svg.rect(0, 0, 4, 4), gap=3)
+        >>> column.gap = 5
+        >>> params = column.to_params()
+        >>> params["gap"], len(params["children"])
+        (5, 1)
+        """
+        if not keeps_constructor(self):
+            return None
+        params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
+        for klass in reversed(type(self).__mro__):
+            for name, (attribute, default) in klass.__dict__.get("_parameters", {}).items():
+                value = getattr(self, attribute)
+                if value is default or (type(value) is type(default) and value == default):
+                    params.pop(name, None)
+                else:
+                    params[name] = value
+        return params
 
     @property
     def padding(self) -> PaddingLike:
