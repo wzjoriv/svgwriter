@@ -147,10 +147,15 @@ def outlined(text: Text) -> Element:
     """*text* as a ``<g>`` of per-run outline paths (keeps its transform, clip and opacity)."""
     from ...model.elements.structure import Group
 
-    group = Group(*text.runs(), id=text.id, transform=text.matrix)
+    runs = text.runs()
+    group = Group(*runs, id=text.id, transform=text.matrix)
     for name in ("clip-path", "mask", "filter", "opacity", "display", "visibility"):
         if text.has(name):
             group.attributes[name] = text.attributes[name]
+    for run in runs:  # the group applies these once, over every run (and the whole text's box)
+        for name in ("clip-path", "mask", "filter", "opacity"):
+            if text.has(name):
+                run.attributes.pop(name, None)
     return group
 
 
