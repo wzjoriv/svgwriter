@@ -165,8 +165,8 @@ doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
 
 ## Images are numpy arrays
 
-`svg.Image(array)` embeds pixels. They are stored as `color`, a float32 `(H, W, 3)` array (or
-`(H, W, 1)` for grayscale) in `0..1`, and `alpha`, which is the scalar `1.0` when the image is opaque,
+`svg.Image(array)` embeds pixels. They are stored as `color`, a float32 sRGB `(H, W, 3)` array (or
+`(H, W, 1)` for grayscale), and `alpha`, which is the scalar `1.0` when the image is opaque,
 a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
 shape given (a row, column or full grid) with a trailing axis, so `color * alpha` always broadcasts.
 
@@ -202,6 +202,32 @@ links to it instead (linked local files are drawn when rendering). Images are wr
 
 Any element can become an image: `el.to_image(scale=2)` rasterizes it and places the result where the
 element was.
+
+### Colour spaces and channels
+
+Arrays can come in any CSS colour space or as CMYK: `svg.Image(array, space="oklch")` converts them to
+sRGB, and `img.to_array("oklch")` reads them back. Channels use their CSS units (Lab lightness `0..100`,
+OKLab/OKLCH lightness `0..1`, hues in degrees, HSL and HWB `0..1`), and an extra last channel is alpha.
+Colours outside the sRGB gamut (a vivid Display P3 red, a boosted chroma) are kept as values below 0 or
+above 1 and only clipped when the image is encoded, so a round trip through another space loses nothing:
+
+```python
+import numpy as np
+
+y, x = np.mgrid[0:64, 0:64] / 63
+img = svg.Image(np.dstack([x, y, 1 - x]) * 0.6 + 0.2)
+lch = img.to_array("oklch")               # (64, 64, 3): lightness, chroma, hue
+lch[..., 1] *= 1.8                        # more vivid, same lightness
+vivid = svg.Image(lch, space="oklch")
+grey = vivid.grayscale()                  # one channel, alpha kept
+print(vivid.channels, grey.channels, img.to_array("cmyk", alpha=True).shape)
+```
+
+`space="cmyk"` takes four channels with `1` as full ink and uses the naive `device-cmyk()` formula of
+CSS Color 5. For real print data pass the printer's ICC profile instead, which goes through LittleCMS:
+`svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. Add alpha by
+assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
+"lab")` converts any `(..., 3)` array between the CSS spaces.
 
 ## Patterns
 

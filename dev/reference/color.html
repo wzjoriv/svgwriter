@@ -492,6 +492,51 @@
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.color.convert_array">
+<span class="sig-name descname"><span class="pre">convert_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ArrayLike" title="svgwriter.types.ArrayLike"><span class="pre">ArrayLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorSpaceName" title="svgwriter.types.ColorSpaceName"><span class="pre">ColorSpaceName</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorSpaceName" title="svgwriter.types.ColorSpaceName"><span class="pre">ColorSpaceName</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span></span></span><a class="reference internal" href="../_modules/svgwriter/model/color/_space_arrays.html#convert_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.color.convert_array" title="Link to this definition">¶</a></dt>
+<dd><p>Convert many colours between two CSS colour spaces at once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<em>array-like</em>) – Shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code>: channels in <cite>source</cite>, in their CSS units (Lab and LCH lightness
+<code class="docutils literal notranslate"><span class="pre">0..100</span></code>, OKLab and OKLCH lightness <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, hues in degrees, HSL and HWB percentages
+as <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, RGB spaces <code class="docutils literal notranslate"><span class="pre">0..1</span></code>).</p></li>
+<li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – CSS colour space names, as in <a class="reference internal" href="#svgwriter.model.color.Color.mix" title="svgwriter.model.color.Color.mix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Color.mix()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hsl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hwb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d65&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d50&quot;</span></code>.</p></li>
+<li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – CSS colour space names, as in <a class="reference internal" href="#svgwriter.model.color.Color.mix" title="svgwriter.model.color.Color.mix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Color.mix()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hsl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hwb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d65&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d50&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>numpy.ndarray</em> – The same shape in <cite>target</cite>, <code class="docutils literal notranslate"><span class="pre">float32</span></code> for <code class="docutils literal notranslate"><span class="pre">float32</span></code> input and <code class="docutils literal notranslate"><span class="pre">float64</span></code> otherwise.
+Nothing is clipped, so out-of-gamut values survive.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a space is unknown or the last axis is not 3.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">Color.to_space</span></code></dt><dd><p>The same conversion for one colour.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">convert_array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]],</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"oklab"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">[[ 0.628  0.225  0.126]</span>
+<span class="go"> [ 0.452 -0.032 -0.312]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="s2">"lab"</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 2, 3)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.color.parse_color">
 <span class="sig-name descname"><span class="pre">parse_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.color.Color" title="svgwriter.model.color.color.Color"><span class="pre">Color</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/color/color.html#parse_color"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.color.parse_color" title="Link to this definition">¶</a></dt>
 <dd><p>Parse a color keyword, hex or CSS Color 4 function into sRGB.</p>
@@ -1626,6 +1671,7 @@ sRGB gamut. <code class="docutils literal notranslate"><span class="pre">&quot;h
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.color.clamp"><code class="docutils literal notranslate"><span class="pre">clamp()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.color.convert_array"><code class="docutils literal notranslate"><span class="pre">convert_array()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.color.parse_color"><code class="docutils literal notranslate"><span class="pre">parse_color()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.color.parse_paint"><code class="docutils literal notranslate"><span class="pre">parse_paint()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.color.Color"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a><ul>

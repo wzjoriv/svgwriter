@@ -516,8 +516,8 @@ before <code class="docutils literal notranslate"><span class="pre">icc-color</s
 </section>
 <section id="images-are-numpy-arrays">
 <h2>Images are numpy arrays<a class="headerlink" href="#images-are-numpy-arrays" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.Image(array)</span></code> embeds pixels. They are stored as <code class="docutils literal notranslate"><span class="pre">color</span></code>, a float32 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">3)</span></code> array (or
-<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> for grayscale) in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, which is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when the image is opaque,
+<p><code class="docutils literal notranslate"><span class="pre">svg.Image(array)</span></code> embeds pixels. They are stored as <code class="docutils literal notranslate"><span class="pre">color</span></code>, a float32 sRGB <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">3)</span></code> array (or
+<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">1)</span></code> for grayscale), and <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, which is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when the image is opaque,
 a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
 shape given (a row, column or full grid) with a trailing axis, so <code class="docutils literal notranslate"><span class="pre">color</span> <span class="pre">*</span> <span class="pre">alpha</span></code> always broadcasts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -554,6 +554,38 @@ shape given (a row, column or full grid) with a trailing axis, so <code class="d
 links to it instead (linked local files are drawn when rendering). Images are written as PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URIs.</p>
 <p>Any element can become an image: <code class="docutils literal notranslate"><span class="pre">el.to_image(scale=2)</span></code> rasterizes it and places the result where the
 element was.</p>
+<section id="colour-spaces-and-channels">
+<h3>Colour spaces and channels<a class="headerlink" href="#colour-spaces-and-channels" title="Link to this heading">¶</a></h3>
+<p>Arrays can come in any CSS colour space or as CMYK: <code class="docutils literal notranslate"><span class="pre">svg.Image(array,</span> <span class="pre">space=&quot;oklch&quot;)</span></code> converts them to
+sRGB, and <code class="docutils literal notranslate"><span class="pre">img.to_array(&quot;oklch&quot;)</span></code> reads them back. Channels use their CSS units (Lab lightness <code class="docutils literal notranslate"><span class="pre">0..100</span></code>,
+OKLab/OKLCH lightness <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, hues in degrees, HSL and HWB <code class="docutils literal notranslate"><span class="pre">0..1</span></code>), and an extra last channel is alpha.
+Colours outside the sRGB gamut (a vivid Display P3 red, a boosted chroma) are kept as values below 0 or
+above 1 and only clipped when the image is encoded, so a round trip through another space loses nothing:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">]</span> <span class="o">/</span> <span class="mi">63</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.6</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="n">lch</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>               <span class="c1"># (64, 64, 3): lightness, chroma, hue</span>
+<span class="n">lch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*=</span> <span class="mf">1.8</span>                        <span class="c1"># more vivid, same lightness</span>
+<span class="n">vivid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">lch</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+<span class="n">grey</span> <span class="o">=</span> <span class="n">vivid</span><span class="o">.</span><span class="n">grayscale</span><span class="p">()</span>                  <span class="c1"># one channel, alpha kept</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vivid</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">grey</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-11-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-11-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-11-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-11-1.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-11-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-11-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> takes four channels with <code class="docutils literal notranslate"><span class="pre">1</span></code> as full ink and uses the naive <code class="docutils literal notranslate"><span class="pre">device-cmyk()</span></code> formula of
+CSS Color 5. For real print data pass the printer’s ICC profile instead, which goes through LittleCMS:
+<code class="docutils literal notranslate"><span class="pre">svg.Image(ink,</span> <span class="pre">profile=open(&quot;press.icc&quot;,</span> <span class="pre">&quot;rb&quot;).read())</span></code> and <code class="docutils literal notranslate"><span class="pre">img.to_array(profile=...)</span></code>. Add alpha by
+assigning <code class="docutils literal notranslate"><span class="pre">img.alpha</span></code>, and remove it with <code class="docutils literal notranslate"><span class="pre">img.alpha</span> <span class="pre">=</span> <span class="pre">1.0</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.color.convert_array(values,</span> <span class="pre">&quot;srgb&quot;,</span> <span class="pre">&quot;lab&quot;)</span></code> converts any <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> array between the CSS spaces.</p>
+</section>
 </section>
 <section id="patterns">
 <h2>Patterns<a class="headerlink" href="#patterns" title="Link to this heading">¶</a></h2>
@@ -569,10 +601,10 @@ element was.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-11-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-11-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-11-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-12-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-12-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">expand_pattern()</span></code> is for targets without pattern support (plotters, cutters, some editors);
@@ -598,7 +630,7 @@ keeps whatever is not shared. <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-12-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-12-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-13-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-13-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
@@ -676,7 +708,10 @@ composites onto a whole image.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
-<li><a class="reference internal" href="#images-are-numpy-arrays">Images are numpy arrays</a></li>
+<li><a class="reference internal" href="#images-are-numpy-arrays">Images are numpy arrays</a><ul>
+<li><a class="reference internal" href="#colour-spaces-and-channels">Colour spaces and channels</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#patterns">Patterns</a></li>
 <li><a class="reference internal" href="#compositing-images">Compositing images</a></li>
 </ul>
