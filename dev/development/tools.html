@@ -214,6 +214,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
@@ -386,7 +387,7 @@ configured in the <code class="docutils literal notranslate"><span class="pre">[
 <td><p>The whole suite on every core.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fast</span></code></p></td>
-<td><p>Everything except tests marked <code class="docutils literal notranslate"><span class="pre">slow</span></code> (examples, notebook kernels, full builds).</p></td>
+<td><p>Everything except tests marked <code class="docutils literal notranslate"><span class="pre">slow</span></code> (tutorial steps, notebook kernels, full builds).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cov</span></code></p></td>
 <td><p>The whole suite with a coverage report.</p></td>
@@ -409,7 +410,7 @@ configured in the <code class="docutils literal notranslate"><span class="pre">[
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">notebooks</span> <span class="pre">build</span></code> / <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-<td><p>Builds the example notebooks from the <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code> cell scripts in <code class="docutils literal notranslate"><span class="pre">examples/</span></code>, run so outputs are saved; <code class="docutils literal notranslate"><span class="pre">check</span></code> fails when a notebook’s cells differ from its script.</p></td>
+<td><p>Builds the tutorial notebooks from the <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code> cell scripts in <code class="docutils literal notranslate"><span class="pre">tutorial/</span></code>, run so outputs are saved; <code class="docutils literal notranslate"><span class="pre">check</span></code> fails when a notebook’s cells differ from its script.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">svgwriter</span> <span class="pre">demo-notebooks</span> <span class="pre">build</span></code> / <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
 <td><p>The same for the demos: <code class="docutils literal notranslate"><span class="pre">demos/&lt;name&gt;/&lt;name&gt;.ipynb</span></code>.</p></td>
@@ -418,7 +419,7 @@ configured in the <code class="docutils literal notranslate"><span class="pre">[
 <td><p>The demos’ committed outputs (SVG, PDF, PNG, PPTX).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">svgwriter</span> <span class="pre">gallery</span></code></p></td>
-<td><p>Renders each example’s picture and each demo’s tile as a PNG (animations as GIF).</p></td>
+<td><p>Renders each tutorial step’s picture and each demo’s tile as a PNG (animations as GIF).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">svgwriter</span> <span class="pre">snippets</span></code></p></td>
 <td><p>Pictures of what the docs’ code snippets draw.</p></td>
