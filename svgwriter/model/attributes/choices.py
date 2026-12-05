@@ -8,6 +8,7 @@ as the exact SVG keyword.
 
 from __future__ import annotations
 
+import enum
 from collections.abc import Iterable
 from typing import Any, Final, NamedTuple
 
@@ -33,7 +34,7 @@ class _Choice(NamedTuple):
         The element tags it applies to; None for every element, ``"fe"`` alone for every filter primitive.
     open : bool
         Other strings are allowed too (``in`` takes result names); only keyword spellings are normalised.
-    source : type or None
+    source : enum type or None
         The enum listing the keywords, if any.
     """
 
@@ -41,7 +42,7 @@ class _Choice(NamedTuple):
     tokens: tuple[str, ...]
     tags: frozenset[str] | None = None
     open: bool = False
-    source: type | None = None
+    source: type[enum.Enum] | None = None
 
     def applies(self, tag: str) -> bool:
         """Whether this choice governs the attribute on an element with *tag*."""
@@ -63,8 +64,8 @@ def _words(key: str, words: Any, tags: Iterable[str] | None = None) -> _Choice:
     from typing import get_args
 
     def flat(value: Any) -> list[str]:
-        args = value if isinstance(value, tuple) else get_args(value)
-        return [value] if not args else [w for arg in args for w in flat(arg)]
+        args: tuple[Any, ...] = value if isinstance(value, tuple) else get_args(value)
+        return [str(value)] if not args else [w for arg in args for w in flat(arg)]
 
     return _Choice(key, tuple(dict.fromkeys(flat(words))), None if tags is None else frozenset(tags))
 
