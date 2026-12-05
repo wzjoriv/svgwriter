@@ -8,13 +8,11 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._typography._fonts import font_size, font_weight
-from ...._internal._typography._variations import run_axes
+from ...._internal._typography._fonts import font_key, font_size
 from ...attributes.cascade import computed
 from ...attributes.rules import Rule, rules_of
 from ...units.lengths import Length, Unit
 from ._constants import (
-    DEFAULT_FONT_FAMILY,
     DEFAULT_FONT_SIZE,
     NORMAL_SPACING,
     PERCENT,
@@ -274,17 +272,9 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
 
 
 def _font_key(source: Element, fonts: dict[int, tuple[Any, ...]], rules: list[Rule]) -> tuple[Any, ...]:
-    """``(family, size, weight, italic, language, axes)`` of *source*: everything that picks its glyphs."""
+    """``(family, size, weight, italic, language, axes)`` of *source*, cached in *fonts*."""
     if id(source) not in fonts:
-        size = font_size(computed(source, "font-size", DEFAULT_FONT_SIZE, rules))
-        fonts[id(source)] = (
-            str(computed(source, "font-family", DEFAULT_FONT_FAMILY, rules)),
-            size,
-            font_weight(computed(source, "font-weight", "normal", rules)),
-            str(computed(source, "font-style", "", rules)) in ("italic", "oblique"),
-            _language(source),
-            run_axes(source, size, rules),
-        )
+        fonts[id(source)] = font_key(source, rules)
     return fonts[id(source)]
 
 
@@ -298,17 +288,6 @@ def _spacing(source: Element, size: float, spacings: dict[int, tuple[float, floa
             values.append(0.0 if value == NORMAL_SPACING else Length.parse(value).to_user_units(font_size=size))
         spacings[id(source)] = (values[0], values[1])
     return spacings[id(source)]
-
-
-def _language(element: Element) -> str | None:
-    """The nearest ``xml:lang`` (or ``lang``) of *element* or its ancestors."""
-    node: Element | None = element
-    while node is not None:
-        value = node.get("xml:lang") or node.get("lang")
-        if value:
-            return str(value)
-        node = node.parent
-    return None
 
 
 def _shaped_runs(chars: list[Char], lists: Any, fonts: dict[int, tuple[Any, ...]],

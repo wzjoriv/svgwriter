@@ -37,7 +37,6 @@ __all__ = [
     "DEFAULT_QUALITY",
     "DEFAULT_STROKE_WIDTH",
     "DISPLAY",
-    "EFFECTS",
     "EVENODD",
     "FORMATS",
     "GLYPH_CACHE",
@@ -49,7 +48,6 @@ __all__ = [
     "CORNER_TOLERANCE",
     "LENGTH_SEARCH_STEPS",
     "OPEN_BOOLEAN_WARNING",
-    "NO_DECORATION",
     "PIXEL_EPSILON",
     "POSITION_TOLERANCE",
     "SEARCHABLE_ALPHA",
@@ -127,8 +125,6 @@ COLOR_MIXING: Final = frozenset({"feBlend", "feComposite", "feMerge", "feGaussia
 
 CHANNEL_MAX: Final = 255
 
-EFFECTS: Final = ("filter", "mask")
-NO_DECORATION: Final = ("", "none")
 DEFAULT_FONT_SIZE: Final = 16.0
 SEARCHABLE_ALPHA: Final = 1 / 255
 MISSING_GLYPH: Final = 0

@@ -37,7 +37,7 @@ from ._variations import Axes, varied
 if TYPE_CHECKING:
     from ...types import FontWeight
 
-__all__ = ["cluster_font", "color_font", "font_for", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
+__all__ = ["cluster_font", "color_font", "font_for", "font_key", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
 
 
 def font_weight(value: object) -> int:
@@ -272,3 +272,40 @@ resolve_font.cache_clear = _resolve_font.cache_clear  # type: ignore[attr-define
 font_for.cache_clear = _font_for.cache_clear  # type: ignore[attr-defined]
 FONTS.on_change(_resolve_font.cache_clear)
 FONTS.on_change(_font_for.cache_clear)
+
+
+def font_key(source: Any, rules: list[Any]) -> tuple[Any, ...]:
+    """``(family, size, weight, italic, language, axes)`` of a text element: everything that picks its glyphs.
+
+    Parameters
+    ----------
+    source : Element
+        A ``<text>`` or ``<tspan>``.
+    rules : list of Rule
+        Style sheet rules of its tree.
+
+    Returns
+    -------
+    tuple
+        The arguments :func:`cluster_font` takes after the cluster.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> font_key(svg.Text("a", font_size=12), [])[:4]
+    ('sans-serif', 12.0, 400, False)
+    """
+    from ...model.attributes.cascade import computed
+    from .._constants import DEFAULT_FONT_SIZE
+    from ._variations import run_axes
+
+    size = font_size(computed(source, "font-size", DEFAULT_FONT_SIZE, rules))
+    language = None
+    node = source
+    while node is not None and language is None:
+        language = node.get("xml:lang") or node.get("lang") or None
+        node = node.parent
+    return (str(computed(source, "font-family", "sans-serif", rules)), size,
+            font_weight(computed(source, "font-weight", "normal", rules)),
+            str(computed(source, "font-style", "", rules)) in ("italic", "oblique"),
+            None if language is None else str(language), run_axes(source, size, rules))

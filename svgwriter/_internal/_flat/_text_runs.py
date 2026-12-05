@@ -197,10 +197,9 @@ def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, co
 
 def _box_font(box: Any, rules: list[Any]) -> Any:
     """The font the renderer picks for *box*'s character."""
-    from ...model.elements.text._textlayout import _font_key
-    from .._typography._fonts import cluster_font
+    from .._typography._fonts import cluster_font, font_key
 
-    return cluster_font(box.char, *_font_key(box.source, {}, rules))
+    return cluster_font(box.char, *font_key(box.source, rules))
 
 
 def _same_font(one: Any, other: Any) -> bool:

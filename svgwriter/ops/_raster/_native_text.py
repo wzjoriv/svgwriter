@@ -14,12 +14,11 @@ from typing import TYPE_CHECKING, Any
 
 import skia
 
+from ..._internal._render._rendering import native_text
 from ...model.transform.matrix import Matrix
 from .._constants import (
     DEFAULT_FONT_SIZE,
-    EFFECTS,
     MISSING_GLYPH,
-    NO_DECORATION,
     POSITION_TOLERANCE,
     SEARCHABLE_ALPHA,
 )
@@ -30,49 +29,6 @@ if TYPE_CHECKING:
     from ...model.elements.text import Text
 
 __all__ = ["draw_text", "native_text"]
-
-
-def native_text(text: Text) -> bool:
-    """Whether *text* can be drawn as real glyphs with the same look as its outlines.
-
-    It can when it and its ancestors carry no filter or mask, and every character is painted with a
-    plain colour (no gradient or pattern) and no decoration.
-
-    Parameters
-    ----------
-    text : Text
-        A ``<text>`` element of a render copy (styles resolved).
-
-    Returns
-    -------
-    bool
-        True when :func:`draw_text` reproduces it.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.ops._raster._native_text import native_text
-    >>> native_text(svg.Text("hi", fill="red"))
-    True
-    >>> native_text(svg.Text("hi", filter="url(#blur)"))
-    False
-    """
-    from ...model.attributes.cascade import computed
-
-    node: Element | None = text
-    while node is not None:
-        if any(node.attributes.get(name) is not None for name in EFFECTS):
-            return False
-        node = node.parent
-    for source in {id(e): e for e in [text, *text.iter()]}.values():
-        for name in ("fill", "stroke"):
-            value = computed(source, name, "black" if name == "fill" else "none", [])
-            svg_value = getattr(value, "svg_value", None)
-            if "url(" in str(svg_value() if svg_value is not None else value):
-                return False
-        if str(computed(source, "text-decoration", "", [])).strip() not in NO_DECORATION:
-            return False
-    return True
 
 
 def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, only_color: bool = False,

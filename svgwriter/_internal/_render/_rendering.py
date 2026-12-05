@@ -9,7 +9,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from .._color._profiles import resolve_profiles
-from .._constants import CONTAINERS, NONE, PRIMITIVE_PREFIX, VISIBILITY
+from .._constants import CONTAINERS, NO_DECORATION, NONE, PRIMITIVE_PREFIX, TEXT_EFFECTS, VISIBILITY
 from .._tree import replace_in_parent
 from ._conditions import apply_conditions
 from ._instances import expand_uses
@@ -33,6 +33,7 @@ if TYPE_CHECKING:
 __all__ = [
     "drop_foreign",
     "leaf_visibility",
+    "native_text",
     "expand_image_patterns",
     "outlined",
     "page_box",
@@ -141,6 +142,49 @@ def leaf_visibility(root: Element) -> None:
         for child in element.children if element.arranges_children else element:  # a layout group's own iteration skips its background
             if not isinstance(child, str):
                 child.attributes.setdefault(VISIBILITY, value)
+
+
+def native_text(text: Text) -> bool:
+    """Whether *text* can be drawn as real glyphs with the same look as its outlines.
+
+    It can when it and its ancestors carry no filter or mask, and every character is painted with a
+    plain colour (no gradient or pattern) and no decoration.
+
+    Parameters
+    ----------
+    text : Text
+        A ``<text>`` element of a render copy (styles resolved).
+
+    Returns
+    -------
+    bool
+        True when real glyphs reproduce it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._rendering import native_text
+    >>> native_text(svg.Text("hi", fill="red"))
+    True
+    >>> native_text(svg.Text("hi", filter="url(#blur)"))
+    False
+    """
+    from ...model.attributes.cascade import computed
+
+    node: Element | None = text
+    while node is not None:
+        if any(node.attributes.get(name) is not None for name in TEXT_EFFECTS):
+            return False
+        node = node.parent
+    for source in {id(e): e for e in [text, *text.iter()]}.values():
+        for name in ("fill", "stroke"):
+            value = computed(source, name, "black" if name == "fill" else "none", [])
+            svg_value = getattr(value, "svg_value", None)
+            if "url(" in str(svg_value() if svg_value is not None else value):
+                return False
+        if str(computed(source, "text-decoration", "", [])).strip() not in NO_DECORATION:
+            return False
+    return True
 
 
 def outlined(text: Text) -> Element:
