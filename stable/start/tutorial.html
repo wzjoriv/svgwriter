@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Tutorial - svgwriter 2.27.0</title>
+        <title>Tutorial - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -332,133 +332,247 @@
         <article role="main" id="furo-main-content">
           <section id="tutorial">
 <h1>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading">¶</a></h1>
-<p>The <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial"><code class="docutils literal notranslate"><span class="pre">tutorial/</span></code></a> folder is a 28-step learning path,
-from a first drawing to paths, paint, formats, animation, themes, PowerPoint, widgets and fonts. Each step is a
-folder with a runnable script, a Jupyter notebook of the same name that shows every result as a picture, and any
-sample files it opens. Run a script from its folder, for example
-<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">tutorial/01_first_drawing</span> <span class="pre">&amp;&amp;</span> <span class="pre">python</span> <span class="pre">first_drawing.py</span></code>; it saves its pictures there.</p>
-<p>Some steps need an extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> for PowerPoint, <code class="docutils literal notranslate"><span class="pre">[math]</span></code> for formulas,
+<p>The <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial"><code class="docutils literal notranslate"><span class="pre">tutorial/</span></code></a> folder is a course: nine modules,
+from a first drawing to shapes, colour, images, text, layout, animation and export, then a capstone and an
+optional advanced module. Each module ends in a small project that uses its skills together, and the
+<a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial#short-path">short path</a> picks ten lessons for people
+in a hurry. Each lesson is a folder with a runnable script, a Jupyter notebook of the same name that shows every
+result as a picture, and any sample files it opens. Run a script from its folder, for example
+<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">tutorial/01_basics/01_first_drawing</span> <span class="pre">&amp;&amp;</span> <span class="pre">python</span> <span class="pre">first_drawing.py</span></code>; it saves its pictures there.</p>
+<p>Some lessons need an extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> for PowerPoint, <code class="docutils literal notranslate"><span class="pre">[math]</span></code> for formulas,
 <code class="docutils literal notranslate"><span class="pre">[widget]</span></code> for notebook controls and <code class="docutils literal notranslate"><span class="pre">[fonts]</span></code> for making fonts.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-right"><p>#</p></th>
-<th class="head"><p>Step</p></th>
+<th class="head"><p>Lesson</p></th>
 <th class="head"><p>You will build</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-right"><p>01</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_first_drawing">Your first drawing</a></p></td>
+<tr class="row-even"><td class="text-right"><p><strong>1</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/">Basics</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/01_first_drawing/">Your first drawing</a></p></td>
 <td><p>A little house under a sunny sky</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>02</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_transforms">Transforms</a></p></td>
+<tr class="row-even"><td class="text-right"><p>1.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/02_transforms/">Transforms</a></p></td>
 <td><p>A flower badge from one petal turned, mirrored and moved</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>03</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_alignment">Alignment</a></p></td>
+<tr class="row-odd"><td class="text-right"><p>1.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/03_alignment/">Alignment and points</a></p></td>
 <td><p>A product card whose tab, price tag and icon snap into place</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>04</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_paths">Paths</a></p></td>
+<tr class="row-even"><td class="text-right"><p>1.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/04_project_name_badge/">Project: name badge</a></p></td>
+<td><p>A conference name badge</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>2</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/">Shapes and paths</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/01_paths/">Paths</a></p></td>
 <td><p>A trail map with an arrow, and a pie chart</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>05</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_booleans">Booleans</a></p></td>
-<td><p>A flower sticker with a hole and a cut-out letter</p></td>
-</tr>
-<tr class="row-odd"><td class="text-right"><p>06</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_measuring">Measuring</a></p></td>
+<tr class="row-odd"><td class="text-right"><p>2.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/02_measuring/">Measuring</a></p></td>
 <td><p>Kilometre markers along a trail, and campsites tested against a lake</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>07</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_typography">Typography</a></p></td>
-<td><p>A type specimen and lines in five languages</p></td>
+<tr class="row-even"><td class="text-right"><p>2.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/03_booleans/">Booleans</a></p></td>
+<td><p>A flower sticker with a hole and a cut-out letter</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>08</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_paint">Paint</a></p></td>
+<tr class="row-odd"><td class="text-right"><p>2.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/04_project_icon_set/">Project: icon set</a></p></td>
+<td><p>Four matching map icons on one sheet</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>3</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/">Colour and style</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/01_paint/">Paint</a></p></td>
 <td><p>A sunset through a round window, with gradients, a pattern, a mask and a clip</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>09</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_filters">Filters</a></p></td>
-<td><p>A button with a shadow and a glow on a paper texture</p></td>
+<tr class="row-even"><td class="text-right"><p>3.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/02_colours/">Colours</a></p></td>
+<td><p>A palette card with tints, OKLCH blends and readable labels</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>10</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_pixels">Pixels</a></p></td>
-<td><p>A plasma picture beside shapes, cut, masked and tinted</p></td>
-</tr>
-<tr class="row-even"><td class="text-right"><p>11</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/11_formats">Formats</a></p></td>
-<td><p>One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back</p></td>
-</tr>
-<tr class="row-odd"><td class="text-right"><p>12</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/12_print_sizes">Print sizes and units</a></p></td>
-<td><p>An A6 postcard in millimetres, printed at 300 dpi</p></td>
-</tr>
-<tr class="row-even"><td class="text-right"><p>13</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/13_math_and_diagrams">Math and diagrams</a></p></td>
-<td><p>Formulas, a Mermaid flowchart and an Excalidraw sketch</p></td>
-</tr>
-<tr class="row-odd"><td class="text-right"><p>14</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/14_interop">Interop</a></p></td>
-<td><p>A board mixing matplotlib, networkx and your own classes</p></td>
-</tr>
-<tr class="row-even"><td class="text-right"><p>15</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/15_animation">Animation</a></p></td>
-<td><p>An animated title card, as SVG and GIF</p></td>
-</tr>
-<tr class="row-odd"><td class="text-right"><p>16</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/16_scenes">Scenes</a></p></td>
-<td><p>An orbiting planet and a growing bar chart, rendered to video</p></td>
-</tr>
-<tr class="row-even"><td class="text-right"><p>17</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/17_behaviors">Behaviors</a></p></td>
-<td><p>Turning gears and a wobbling sign that play in a browser</p></td>
-</tr>
-<tr class="row-odd"><td class="text-right"><p>18</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/18_themes">Themes</a></p></td>
+<tr class="row-odd"><td class="text-right"><p>3.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/03_themes/">Themes</a></p></td>
 <td><p>One diagram in every built-in theme</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>19</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/19_custom_themes">Custom themes</a></p></td>
+<tr class="row-even"><td class="text-right"><p>3.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/04_custom_themes/">Custom themes</a></p></td>
 <td><p>Your own brand theme, and one kept in a TOML file</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>20</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/20_logo">Logo</a></p></td>
-<td><p>An app logo in three versions, with PNGs, favicon and app icons</p></td>
+<tr class="row-odd"><td class="text-right"><p>3.5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_colour_and_style/05_project_themed_card/">Project: themed card</a></p></td>
+<td><p>A recipe card in three themes</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>21</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/21_powerpoint">PowerPoint</a></p></td>
-<td><p>A quarterly review deck with an editable equation</p></td>
+<tr class="row-even"><td class="text-right"><p><strong>4</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/">Images and effects</a></strong></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>22</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/22_layout">Layout</a></p></td>
-<td><p>A calculator that lays itself out</p></td>
+<tr class="row-odd"><td class="text-right"><p>4.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/01_pixels/">Pixels</a></p></td>
+<td><p>A plasma picture beside shapes, cut, masked and tinted</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>23</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/23_widgets">Widgets</a></p></td>
-<td><p>A playing card with sliders and buttons, and an animated sweep</p></td>
+<tr class="row-even"><td class="text-right"><p>4.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/02_photos/">Photos</a></p></td>
+<td><p>A word filled with a city, a knockout poster, a duotone and a halftone</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>24</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/24_presets">Presets</a></p></td>
+<tr class="row-odd"><td class="text-right"><p>4.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/03_photo_colours/">Photo colours</a></p></td>
+<td><p>Five versions of an astronaut’s portrait, recoloured in OKLCH</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/04_filters/">Filters</a></p></td>
+<td><p>A button with a shadow and a glow on a paper texture</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4.5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/05_presets/">Presets</a></p></td>
 <td><p>Sheets of ready-made patterns, gradients, filters and markers</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>25</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/25_effects">Effects</a></p></td>
+<tr class="row-even"><td class="text-right"><p>4.6</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/06_effects/">Effects</a></p></td>
 <td><p>Words that burn, smoke and snow, gooey blobs and an effect of your own</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>26</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/26_fonts">Making fonts</a></p></td>
-<td><p>A handwritten font and an icon font</p></td>
+<tr class="row-odd"><td class="text-right"><p>4.7</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/07_project_photo_poster/">Project: photo poster</a></p></td>
+<td><p>A travel poster of Mount Fuji</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>27</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/27_batches">Batches</a></p></td>
+<tr class="row-even"><td class="text-right"><p><strong>5</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/">Text</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/01_typography/">Typography</a></p></td>
+<td><p>A type specimen and lines in five languages</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/02_text_blocks/">Text blocks</a></p></td>
+<td><p>A magazine page with wrapped columns and a quote</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/03_variable_fonts/">Fonts and variable fonts</a></p></td>
+<td><p>A specimen of one font from thin to bold</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/04_project_book_cover/">Project: book cover</a></p></td>
+<td><p>The front cover of a novel</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>6</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/">Layout</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>6.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/01_layout/">Layout</a></p></td>
+<td><p>A calculator that lays itself out</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/02_smart_objects/">Smart objects</a></p></td>
+<td><p>A dial class saved and opened again as itself</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>6.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/03_shared_definitions/">Shared definitions</a></p></td>
+<td><p>A flowchart whose arrows and gradients are written once</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/04_project_dashboard/">Project: dashboard card</a></p></td>
+<td><p>A weather station dashboard card</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>7</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/">Motion</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>7.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/01_animation/">Animation</a></p></td>
+<td><p>An animated title card, as SVG and GIF</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/02_behaviors/">Behaviors</a></p></td>
+<td><p>Turning gears and a wobbling sign that play in a browser</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>7.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/03_scenes/">Scenes and video</a></p></td>
+<td><p>An orbiting planet and a growing bar chart, rendered to video</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_project_animated_title/">Project: animated title</a></p></td>
+<td><p>The opening title of a video channel</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>8</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/">Export and interop</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>8.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/01_formats/">Formats</a></p></td>
+<td><p>One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/02_print_sizes/">Print sizes and units</a></p></td>
+<td><p>An A6 postcard in millimetres, printed at 300 dpi</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>8.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/03_powerpoint/">PowerPoint</a></p></td>
+<td><p>A quarterly review deck with an editable equation</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/04_math_and_diagrams/">Math and diagrams</a></p></td>
+<td><p>Formulas, a Mermaid flowchart and an Excalidraw sketch</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>8.5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/05_charts/">Charts and graphs</a></p></td>
+<td><p>A board with a matplotlib chart and a network graph, and a badge drawn on a plot</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8.6</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/06_maps/">Maps</a></p></td>
+<td><p>A map of a made-up island from GeoJSON</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>8.7</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/07_project_slide_deck/">Project: slide deck</a></p></td>
+<td><p>A four-slide field trip talk as PowerPoint and PDF</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>9</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/">Capstone</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/01_projects/">Projects</a></p></td>
+<td><p>Social cards for a book club, from svgwriter new to build</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>9.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/02_logo/">Logo</a></p></td>
+<td><p>An app logo in three versions, with PNGs, favicon and app icons</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/03_widgets/">Widgets and explore</a></p></td>
+<td><p>A playing card with sliders and buttons, and an animated sweep</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>9.4</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/04_project_brand_kit/">Project: brand kit</a></p></td>
+<td><p>A bakery’s logo, palette, business card and banner from one hue</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>10</strong></p></td>
+<td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/">Advanced (optional)</a></strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10.1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/01_batches/">Batches</a></p></td>
 <td><p>A 20,000-point scatter plot and a field of 1,500 arrows</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>28</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/28_photos">Photos</a></p></td>
-<td><p>A word filled with a city, a knockout poster, a duotone and a halftone</p></td>
+<tr class="row-even"><td class="text-right"><p>10.2</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/02_making_fonts/">Making fonts</a></p></td>
+<td><p>A handwritten font and an icon font</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10.3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/03_path_effects/">Path effects</a></p></td>
+<td><p>A hand-drawn treasure map</p></td>
 </tr>
 </tbody>
 </table>
@@ -514,7 +628,7 @@ sample files it opens. Run a script from its folder, for example
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

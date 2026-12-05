@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.shapes._base - svgwriter 2.27.0</title>
+        <title>svgwriter.model.elements.shapes._base - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -337,14 +337,28 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._path</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Shape"</span><span class="p">,</span> <span class="s2">"parse_points"</span><span class="p">,</span> <span class="s2">"require_sizes"</span><span class="p">,</span> <span class="s2">"user_units"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"UNSET"</span><span class="p">,</span> <span class="s2">"Shape"</span><span class="p">,</span> <span class="s2">"parse_points"</span><span class="p">,</span> <span class="s2">"require_sizes"</span><span class="p">,</span> <span class="s2">"user_units"</span><span class="p">]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">require_sizes</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">sizes</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Raise TypeError naming the sizes of a ``&lt;tag&gt;`` that were not given, such as ``circle needs r``."""</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Unset</span><span class="p">(</span><span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The default of a position that was not passed: equal to 0, so ``rect(5, 0)`` and ``rect(5)`` differ."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"0"</span>
+
+
+<span class="n">UNSET</span> <span class="o">=</span> <span class="n">_Unset</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">require_sizes</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">forms</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="o">**</span><span class="n">sizes</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise TypeError naming the sizes of a ``&lt;tag&gt;`` that were not given, such as ``circle needs r``.</span>
+
+<span class="sd">    *forms* lists the accepted calls (``"circle(r), circle(cx, cy, r) or circle(point, r)"``) and ends the message.</span>
+<span class="sd">    """</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">sizes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="s1">' and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">: give </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">='</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">give</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">="</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">missing</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="s1">' and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">: give </span><span class="si">{</span><span class="n">give</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"; accepted forms: </span><span class="si">{</span><span class="n">forms</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">forms</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_points</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
@@ -405,7 +419,7 @@
 <span class="sd">    &gt;&gt;&gt; str(svg.Rect(0, 0, 10, 5).to_path())</span>
 <span class="sd">    '&lt;path d="M0 0 H10 V5 H0 Z"/&gt;'</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2))</span>
-<span class="sd">    '&lt;path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/&gt;'</span>
+<span class="sd">    '&lt;path d="M0 0 H4 V4 H0 Z M12 2 A2 2 0 0 1 8 2 A2 2 0 0 1 12 2 Z" fill="red"/&gt;'</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_joinable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Shape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
@@ -482,7 +496,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

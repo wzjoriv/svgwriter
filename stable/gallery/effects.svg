@@ -8,13 +8,13 @@
       <feDisplacementMap id="feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.078" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out">
         <animate attributeName="scale" values="3.078;5.541;3.078" dur="4s" repeatCount="indefinite"/>
       </feDisplacementMap>
-      <feGaussianBlur id="feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="0.369" result="feGaussianBlur2-out"/>
-      <feGaussianBlur id="feGaussianBlur3" in="feDisplacementMap1-out" stdDeviation="3.078" result="feGaussianBlur3-out"/>
+      <feGaussianBlur id="feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="0.369" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="3.078" result="feGaussianBlur2-out"/>
       <feFlood id="feFlood1" flood-color="#8d939b" flood-opacity="0.45" result="feFlood1-out"/>
-      <feComposite id="feComposite1" in="feFlood1-out" in2="feGaussianBlur3-out" operator="in" result="feComposite1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feGaussianBlur1-out"/>
       </feMerge>
     </filter>
     <linearGradient id="linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
@@ -26,20 +26,20 @@
       <stop offset="1" stop-color="#4e545c"/>
     </linearGradient>
     <filter id="filter2" x="0.7756" y="-0.6961" width="0.1386" height="2.1658" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="feGaussianBlur4" in="SourceAlpha" stdDeviation="0.616" result="feGaussianBlur4-out"/>
-      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur4-out" surfaceScale="1.539" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
+      <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="0.616" result="feGaussianBlur3-out"/>
+      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur3-out" surfaceScale="1.539" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
         <feDistantLight azimuth="200" elevation="40">
           <animate attributeName="azimuth" values="200;250;200" dur="3s" repeatCount="indefinite"/>
         </feDistantLight>
       </feSpecularLighting>
       <feComposite id="feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feComposite id="feComposite4" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite4-out"/>
-      <feOffset id="feOffset1" in="feGaussianBlur4-out" dx="0.616" dy="0.616" result="feOffset1-out"/>
+      <feComposite id="feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur3-out" dx="0.616" dy="0.616" result="feOffset1-out"/>
       <feFlood id="feFlood2" flood-color="black" flood-opacity="0.4" result="feFlood2-out"/>
-      <feComposite id="feComposite5" in="feFlood2-out" in2="feOffset1-out" operator="in" result="feComposite5-out"/>
+      <feComposite id="feComposite4" in="feFlood2-out" in2="feOffset1-out" operator="in" result="feComposite4-out"/>
       <feMerge>
-        <feMergeNode in="feComposite5-out"/>
         <feMergeNode in="feComposite4-out"/>
+        <feMergeNode in="feComposite3-out"/>
       </feMerge>
     </filter>
     <linearGradient id="linearGradient2" x1="0.5" y1="0" x2="0.5" y2="1">
@@ -56,8 +56,8 @@
       <stop offset="1" stop-color="#5c8fb0"/>
     </linearGradient>
     <filter id="filter3" x="0.1255" y="-0.7037" width="0.1631" height="2.1893" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="feGaussianBlur5" in="SourceGraphic" stdDeviation="4.963 0" result="feGaussianBlur5-out"/>
-      <feOffset id="feOffset2" in="feGaussianBlur5-out" dx="-6.204" dy="0" result="feOffset2-out">
+      <feGaussianBlur id="feGaussianBlur4" in="SourceGraphic" stdDeviation="4.963 0" result="feGaussianBlur4-out"/>
+      <feOffset id="feOffset2" in="feGaussianBlur4-out" dx="-6.204" dy="0" result="feOffset2-out">
         <animate attributeName="dx" values="-3.722;-9.926;-3.722" dur="1.6s" repeatCount="indefinite"/>
       </feOffset>
       <feColorMatrix id="feColorMatrix1" in="feOffset2-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
@@ -94,11 +94,11 @@
         <animate attributeName="baseFrequency" values="0.0315 0.0882;0.0378 0.126;0.0277 0.1071;0.0315 0.0882" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
       <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="3.967" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
-      <feGaussianBlur id="feGaussianBlur6" in="feDisplacementMap2-out" stdDeviation="3.174" result="feGaussianBlur6-out"/>
+      <feGaussianBlur id="feGaussianBlur5" in="feDisplacementMap2-out" stdDeviation="3.174" result="feGaussianBlur5-out"/>
       <feFlood id="feFlood3" flood-color="#ff7b00" flood-opacity="1" result="feFlood3-out"/>
-      <feComposite id="feComposite6" in="feFlood3-out" in2="feGaussianBlur6-out" operator="in" result="feComposite6-out"/>
+      <feComposite id="feComposite5" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite5-out"/>
       <feMerge>
-        <feMergeNode in="feComposite6-out"/>
+        <feMergeNode in="feComposite5-out"/>
         <feMergeNode in="feDisplacementMap2-out"/>
       </feMerge>
     </filter>
@@ -121,11 +121,11 @@
       <feOffset id="feOffset3" in="feColorMatrix2-out" dx="0" dy="0" result="feOffset3-out">
         <animate attributeName="dy" values="0;35.273" dur="3s" repeatCount="indefinite"/>
       </feOffset>
-      <feGaussianBlur id="feGaussianBlur7" in="SourceAlpha" stdDeviation="0.882" result="feGaussianBlur7-out"/>
+      <feGaussianBlur id="feGaussianBlur6" in="SourceAlpha" stdDeviation="0.882" result="feGaussianBlur6-out"/>
       <feFlood id="feFlood4" flood-color="white" flood-opacity="0.6" result="feFlood4-out"/>
-      <feComposite id="feComposite7" in="feFlood4-out" in2="feGaussianBlur7-out" operator="in" result="feComposite7-out"/>
+      <feComposite id="feComposite6" in="feFlood4-out" in2="feGaussianBlur6-out" operator="in" result="feComposite6-out"/>
       <feMerge>
-        <feMergeNode in="feComposite7-out"/>
+        <feMergeNode in="feComposite6-out"/>
         <feMergeNode in="SourceGraphic"/>
         <feMergeNode in="feOffset3-out"/>
       </feMerge>

@@ -31,10 +31,10 @@ print(svg.formats.writers(), svg.formats.readers())
 | APNG | `.png` | ✓ | ✓ | `animate=True` plays the SMIL animation; import is the first frame |
 | Animated WebP | `.webp` | ✓ | ✓ | `animate=True`; import is the first frame |
 | PPM / PGM / PNM | `.ppm` `.pgm` `.pnm` | ✓ | ✓ | import also reads `.pbm` |
-| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
+| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
-| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc` output intent; `units_per_inch` |
+| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent ([Printing](print-and-colour.md#printing)); `units_per_inch` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per colour); import reads lines, polylines, circles, arcs, ellipses and layers |

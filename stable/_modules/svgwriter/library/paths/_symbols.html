@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._symbols - svgwriter 2.27.0</title>
+        <title>svgwriter.library.paths._symbols - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -342,7 +342,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._rounded</span><span class="w"> </span><span class="kn">import</span> <span class="n">rounded_outline</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"callout"</span><span class="p">,</span> <span class="s2">"cross"</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">]</span>
 
@@ -350,17 +350,23 @@
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="heart">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.heart">[docs]</a>
-<span class="nd">@shape</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">centered</span><span class="o">=</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">heart</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a heart made of cubic curves, point down.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cx, cy : float</span>
-<span class="sd">        Center of the bounding box.</span>
+<span class="sd">    cx, cy : float or point, optional</span>
+<span class="sd">        Center of the bounding box; leave it out for the origin.</span>
 <span class="sd">    size : float</span>
 <span class="sd">        Width of the heart; its height is 95% of that.</span>
 <span class="sd">    **kwargs</span>
@@ -377,6 +383,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The number of positional numbers decides their meaning.</span>
+<span class="sd">    ``heart(size)`` leaves the center out: the heart sits at the origin.</span>
+<span class="sd">    A point may replace ``cx, cy`` (``heart((5, 5), 10)``), and a keyword size keeps the positionals as ``cx, cy``.</span>
+
 <span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
 <span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.heart([0, 40], 0, 30)``.</span>
 
@@ -386,6 +396,8 @@
 <span class="sd">    &gt;&gt;&gt; box = heart(50, 50, 40).bbox</span>
 <span class="sd">    &gt;&gt;&gt; round(box.width, 1), round(box.height, 1)</span>
 <span class="sd">    (40.0, 38.0)</span>
+<span class="sd">    &gt;&gt;&gt; heart(10).bbox.center.x == 0</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">side</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
@@ -502,6 +514,10 @@
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
@@ -510,16 +526,18 @@
     <span class="n">thickness</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="cross">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.cross">[docs]</a>
-<span class="nd">@shape</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">centered</span><span class="o">=</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a plus sign.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cx, cy : float</span>
-<span class="sd">        Center.</span>
+<span class="sd">    cx, cy : float or point, optional</span>
+<span class="sd">        Center; leave it out for the origin.</span>
 <span class="sd">    size : float</span>
 <span class="sd">        Full width and height of the sign.</span>
 <span class="sd">    thickness : float, optional</span>
@@ -543,6 +561,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The number of positional numbers decides their meaning.</span>
+<span class="sd">    ``cross(size)`` leaves the center out: the sign sits at the origin.</span>
+<span class="sd">    A point may replace ``cx, cy`` (``cross((5, 5), 10)``), and a keyword size keeps the positionals as ``cx, cy``.</span>
+
 <span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
 <span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.cross([0, 20], 0, 10)``.</span>
 
@@ -552,6 +574,8 @@
 <span class="sd">    &gt;&gt;&gt; len(cross(0, 0, 30).points)</span>
 <span class="sd">    12</span>
 <span class="sd">    &gt;&gt;&gt; cross(0, 0, 30, thickness=6).bbox.width</span>
+<span class="sd">    30.0</span>
+<span class="sd">    &gt;&gt;&gt; cross(30).bbox.width</span>
 <span class="sd">    30.0</span>
 <span class="sd">    """</span>
     <span class="n">thickness</span> <span class="o">=</span> <span class="n">size</span> <span class="o">*</span> <span class="n">CROSS_THICKNESS_RATIO</span> <span class="k">if</span> <span class="n">thickness</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">thickness</span>
@@ -593,7 +617,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

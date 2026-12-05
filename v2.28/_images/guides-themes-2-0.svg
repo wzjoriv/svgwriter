@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250" version="1.1">
+  <style id="s50c578-svgwriter-theme" type="text/css">.s50c578-role-background { fill:#ffffff;stroke:none }
+.s50c578-role-body { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }
+.s50c578-role-heading-1 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:34.1797px;font-weight:700 }
+.s50c578-role-heading-2 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:27.3438px;font-weight:700 }
+.s50c578-role-heading-3 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:21.875px;font-weight:700 }
+.s50c578-role-heading-4 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:17.5px;font-weight:700 }
+.s50c578-role-heading-5 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700 }
+.s50c578-role-heading-6 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11.2px;font-weight:700 }
+.s50c578-role-quote { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400;font-style:italic }
+.s50c578-role-footnote { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11.2px;font-weight:400 }</style>
+  <rect x="0" y="0" width="360" height="250" class="s50c578-role-background" fill="#ffffff" stroke="none"/>
+  <text x="12" y="42" class="s50c578-role-heading-1" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="34.1797px" font-weight="700">Heading 1</text>
+  <text x="12" y="80" class="s50c578-role-heading-2" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="27.3438px" font-weight="700">Heading 2</text>
+  <text x="12" y="110" class="s50c578-role-heading-3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="21.875px" font-weight="700">Heading 3</text>
+  <text x="12" y="136" class="s50c578-role-heading-4" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="17.5px" font-weight="700">Heading 4</text>
+  <text x="12" y="157" class="s50c578-role-heading-5" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700">Heading 5</text>
+  <text x="12" y="175" class="s50c578-role-heading-6" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11.2px" font-weight="700">Heading 6</text>
+  <text x="12" y="200" class="s50c578-role-body" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400">Body text at the base size</text>
+  <text x="12" y="220" class="s50c578-role-quote" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400" font-style="italic">A quote, muted and italic</text>
+  <text x="12" y="238" class="s50c578-role-footnote" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11.2px" font-weight="400">A footnote</text>
+</svg>

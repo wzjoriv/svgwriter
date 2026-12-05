@@ -329,7 +329,7 @@ stagger = 0.1
 
 Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both `background`
 and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns one;
-`svg.themes.list()` lists them, `svg.registry.theme.register(theme)` registers your own under its name, and
+`svg.themes.list()` lists them, `svg.themes.swatches()` shows them side by side, `svg.registry.theme.register(theme)` registers your own under its name, and
 `svg.registry.theme.unregister(name)` removes it again. A package can ship themes through the `svgwriter.theme`
 entry-point group (see [Extending svgwriter](extending.md)).
 

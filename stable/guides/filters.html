@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Filters - svgwriter 2.27.0</title>
+        <title>Filters - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -336,6 +336,9 @@
 <p>A filter is a small graph of <code class="docutils literal notranslate"><span class="pre">fe*</span></code> primitives. Each primitive reads an input (<code class="docutils literal notranslate"><span class="pre">in_=</span></code>, and <code class="docutils literal notranslate"><span class="pre">in2=</span></code> for
 the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
 the results for you; keywords such as <code class="docutils literal notranslate"><span class="pre">&quot;SourceAlpha&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;SourceGraphic&quot;</span></code> work too.</p>
+<p>Keyword choices (<code class="docutils literal notranslate"><span class="pre">in_=</span></code>, <code class="docutils literal notranslate"><span class="pre">type=</span></code>, <code class="docutils literal notranslate"><span class="pre">mode=</span></code>, <code class="docutils literal notranslate"><span class="pre">operator=</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_mode=</span></code>, channel selectors, …) take the Python
+spelling or the SVG one, and the file gets the SVG keyword: <code class="docutils literal notranslate"><span class="pre">in_=&quot;source_alpha&quot;</span></code> writes <code class="docutils literal notranslate"><span class="pre">in=&quot;SourceAlpha&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">type=&quot;fractal_noise&quot;</span></code> writes <code class="docutils literal notranslate"><span class="pre">type=&quot;fractalNoise&quot;</span></code>. An unknown keyword raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> listing the choices.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">blur</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="s2">"SourceAlpha"</span><span class="p">)</span>
@@ -543,7 +546,7 @@ The effects are in the <a class="reference internal" href="presets.html#effects"
 <p><code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> holds ready-made filters, each callable with no arguments and tuned by a leading amount and
 keyword options; patterns, gradients, markers and effects sit beside them in the <a class="reference internal" href="presets.html"><span class="std std-doc">Presets guide</span></a>.
 The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
-text on it (<a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/24_presets/presets.py">24 Presets</a> builds it):</p>
+text on it (<a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/05_presets/presets.py">24 Presets</a> builds it):</p>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/filter_gallery.svg" alt="Every filter on the same sample" style="aspect-ratio:1332/752;width:100%;max-width:800px"></p><div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -675,7 +678,7 @@ little with zoom.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

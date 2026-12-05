@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="157.0732" viewBox="-2 -2 164 128.8" version="1.1">
+  <style id="s8676ba-svgwriter-theme" type="text/css">.s8676ba-role-accent { fill:#fbbf24;stroke:none }</style>
+  <g svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:160,&quot;gap&quot;:6}" svgwriter:hash="7b57955c99b9a5d9">
+    <rect x="0" y="0" width="160" height="90" class="s8676ba-role-accent" fill="#fbbf24" stroke="none"/>
+    <g font-size="12" transform="translate(0 96)" svgwriter:smart="text_block" svgwriter:params="{&quot;text&quot;:&quot;Reef fish gather where the current brings plankton past the coral heads.&quot;,&quot;max_lines&quot;:2}" svgwriter:hash="02dc2a0fa522bd1b">
+      <text><tspan x="0" y="11.3602">Reef fish gather where the</tspan><tspan x="0" y="25.7602">current brings plankton pas&#8230;</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._behavior._convert - svgwriter 2.27.0</title>
+        <title>svgwriter.model.elements._behavior._convert - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -329,6 +329,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG_NS</span><span class="p">,</span> <span class="n">XLINK_NS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaced_box</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">references_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._transformable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformable</span>
 
@@ -628,7 +629,7 @@
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_box</span>
 
-        <span class="k">return</span> <span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"visual"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_visual_bbox</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">spaced_box</span><span class="p">(</span><span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"visual"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_visual_bbox</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_visual_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Compute :attr:`visual_bbox`; layout frames override this."""</span>
@@ -747,18 +748,19 @@
 <span class="sd">    &gt;&gt;&gt; render_box(svg.rect(0, 0, 4, 4, fill="red"), svg.BBox(0, 0, 8, 4), 1.0).shape</span>
 <span class="sd">    (4, 8, 4)</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....formats.io.writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_string</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....ops.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_tree</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span>
-    <span class="n">defs</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">to_string</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">pretty</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">_definitions</span><span class="p">(</span><span class="n">element</span><span class="p">))</span>
+    <span class="n">definitions</span> <span class="o">=</span> <span class="n">_definitions</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">definitions</span><span class="p">:</span>  <span class="c1"># alongside the element, so references by id (``url(#f)``) resolve while preparing the tree</span>
+        <span class="n">element</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">definitions</span><span class="p">),</span> <span class="n">element</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">wrap</span><span class="p">(</span><span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="sa">f</span><span class="s1">'&lt;svg xmlns="</span><span class="si">{</span><span class="n">SVG_NS</span><span class="si">}</span><span class="s1">" xmlns:xlink="</span><span class="si">{</span><span class="n">XLINK_NS</span><span class="si">}</span><span class="s1">" '</span>
-            <span class="sa">f</span><span class="s1">'viewBox="</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s1">" width="</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1">" height="</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s1">"&gt;'</span>
-            <span class="sa">f</span><span class="s2">"&lt;defs&gt;</span><span class="si">{</span><span class="n">defs</span><span class="si">}</span><span class="s2">&lt;/defs&gt;</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">&lt;/svg&gt;"</span>
+            <span class="sa">f</span><span class="s1">'viewBox="</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s1">" width="</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1">" height="</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s1">&lt;/svg&gt;'</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">render_tree</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">wrap</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">y</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span>
@@ -822,7 +824,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

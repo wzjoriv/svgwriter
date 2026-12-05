@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Presets - svgwriter 2.27.0</title>
+        <title>Presets - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -370,6 +370,10 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 <p>Every definition goes into the document’s <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when an element refers to it; you never add it there
 yourself. The singular names (<code class="docutils literal notranslate"><span class="pre">svg.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filter</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.marker</span></code>) stay the element classes; the
 plural catalogues are what you browse and use, and <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code> is what you add your own to.</p>
+<p>Every catalogue browses the same way as <code class="docutils literal notranslate"><span class="pre">svg.colors</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>: <code class="docutils literal notranslate"><span class="pre">svg.filters.list()</span></code> names the
+entries, <code class="docutils literal notranslate"><span class="pre">svg.filters.get(name)</span></code> looks one up from a variable (an unknown name suggests the closest) and
+<code class="docutils literal notranslate"><span class="pre">svg.filters.swatches()</span></code> is a sheet of them all, shown in a notebook. <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code> do
+the same; <code class="docutils literal notranslate"><span class="pre">svg.interactions</span></code> has <code class="docutils literal notranslate"><span class="pre">list()</span></code> and <code class="docutils literal notranslate"><span class="pre">get()</span></code>.</p>
 <section id="patterns">
 <h2>Patterns<a class="headerlink" href="#patterns" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -446,7 +450,11 @@ distortions and the gallery of every filter on one sample are in the <a class="r
 </figure>
 <p>A marker can be given by its preset name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>; an unknown name suggests the closest), and equal definitions are written once: three lines with <code class="docutils literal notranslate"><span class="pre">marker_end=svg.markers.arrow()</span></code> share one <code class="docutils literal notranslate"><span class="pre">&lt;marker&gt;</span></code>. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an <code class="docutils literal notranslate"><span class="pre">id=</span></code>, stay separate.</p>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/marker_catalogue.svg" alt="Every built-in marker" style="aspect-ratio:420/250;width:100%;max-width:420px"></p><p>Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
-(<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>.</p>
+(<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>. An arrowhead covers
+the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
+about one stroke width past the line’s end. At the start of a line the arrowheads point backwards,
+away from the line. A marker given by name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>) is drawn in the line’s stroke colour
+as it is when the document is written, so a stroke changed later, or by an effect, is followed.</p>
 </section>
 <section id="effects">
 <h2>Effects<a class="headerlink" href="#effects" title="Link to this heading">¶</a></h2>
@@ -637,7 +645,7 @@ by name. The functions are documented in the <a class="reference internal" href=
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

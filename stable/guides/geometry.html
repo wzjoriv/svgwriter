@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry and transforms - svgwriter 2.27.0</title>
+        <title>Geometry and transforms - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -494,7 +494,8 @@ same names to move by their bounds:</p>
 <a class="reference internal image-reference" href="../_images/guides-geometry-5-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate; <code class="docutils literal notranslate"><span class="pre">align(target,</span> <span class="pre">at,</span> <span class="pre">to=...)</span></code> moves it onto a
+<p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate (or a point: <code class="docutils literal notranslate"><span class="pre">place(a.center)</span></code>, which
+converts from <code class="docutils literal notranslate"><span class="pre">a</span></code>’s coordinate space like the setters below); <code class="docutils literal notranslate"><span class="pre">align(target,</span> <span class="pre">at,</span> <span class="pre">to=...)</span></code> moves it onto a
 point of another element, box or <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, so <code class="docutils literal notranslate"><span class="pre">a.align(b,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">to=&quot;bottom&quot;)</span></code> stacks <code class="docutils literal notranslate"><span class="pre">a</span></code> under <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
 <p>Elements also have the box’s edges and points as attributes. Reading one gives the edge (a number) or
 point of the element’s bounds; assigning one moves the element so that edge or point lands there:</p>
@@ -513,6 +514,77 @@ point of the element’s bounds; assigning one moves the element so that edge or
 <a class="reference internal image-reference" href="../_images/guides-geometry-6-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
+</section>
+<section id="coordinate-spaces">
+<h2>Coordinate spaces<a class="headerlink" href="#coordinate-spaces" title="Link to this heading">¶</a></h2>
+<p>Every group, transform and nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> starts a coordinate space of its own: an element’s <code class="docutils literal notranslate"><span class="pre">center</span></code>,
+edges and <code class="docutils literal notranslate"><span class="pre">bbox</span></code> are measured in its parent’s space. Points and edges read from an element remember
+that space, and assigning them to another element converts them, so things line up on the page even
+when they sit in differently transformed groups:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">g1</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">())</span>
+<span class="n">g1</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">g2</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">())</span>
+<span class="n">g2</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">g1</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">g2</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">))</span>
+<span class="n">b</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">center</span>             <span class="c1"># on a's centre, page (60, 10)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">g2</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">))</span>
+<span class="n">label</span><span class="o">.</span><span class="n">top</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="mi">4</span>        <span class="c1"># 4 units of a's space below a (8 on the page, since g1 doubles)</span>
+<span class="n">link</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">center_right</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">center_left</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">to_page</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">center</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">to_page</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">center</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" />
+</figure>
+<ul class="simple">
+<li><p>Arithmetic keeps the space: <code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">+</span> <span class="pre">(0,</span> <span class="pre">8)</span></code> and <code class="docutils literal notranslate"><span class="pre">a.bottom</span> <span class="pre">+</span> <span class="pre">4</span></code> still convert, with the offset
+measured in the space the value was read in. Mixing two spaces (<code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">-</span> <span class="pre">b.center</span></code>) gives a plain
+value.</p></li>
+<li><p>Plain tuples and numbers have no space: <code class="docutils literal notranslate"><span class="pre">b.center</span> <span class="pre">=</span> <span class="pre">(5,</span> <span class="pre">5)</span></code> is in <code class="docutils literal notranslate"><span class="pre">b</span></code>’s parent’s coordinates, as it
+always was.</p></li>
+<li><p>Points read from an element still print, compare and unpack as <code class="docutils literal notranslate"><span class="pre">Point(x,</span> <span class="pre">y)</span></code>, and edges are floats.
+The numbers are those of the space they were read in (<code class="docutils literal notranslate"><span class="pre">b.center</span></code> above prints <code class="docutils literal notranslate"><span class="pre">(60,</span> <span class="pre">-90)</span></code>).</p></li>
+<li><p>Shapes built from such points convert too: <code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code>, <code class="docutils literal notranslate"><span class="pre">ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">rect</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code>,
+<code class="docutils literal notranslate"><span class="pre">polyline</span></code> and <code class="docutils literal notranslate"><span class="pre">polygon</span></code> points, path commands (<code class="docutils literal notranslate"><span class="pre">path.move_to(a.center).line_to(b.top_left)</span></code>), and the
+<code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes and functions given a point. A shape that already has a parent converts each point
+at once; one still being built converts when it is added, and then plain numbers and relative
+offsets (<code class="docutils literal notranslate"><span class="pre">relative=True</span></code>) in it count as being in the same space as its points. Shapes keep their sizes (a circle’s radius) in the units they
+were given in.</p></li>
+<li><p>Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
+edge line is crossed at the element’s centre.</p></li>
+<li><p>Boxes measured on an element (<code class="docutils literal notranslate"><span class="pre">bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">exact_bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">visual_bbox</span></code>) remember the space as well, so
+<code class="docutils literal notranslate"><span class="pre">b.center</span> <span class="pre">=</span> <span class="pre">a.bbox.center</span></code> and <code class="docutils literal notranslate"><span class="pre">b.top</span> <span class="pre">=</span> <span class="pre">a.bbox.bottom</span></code> line up too. A box derived from one (<code class="docutils literal notranslate"><span class="pre">union</span></code>)
+and a <code class="docutils literal notranslate"><span class="pre">BBox</span></code> you make yourself have no space.</p></li>
+</ul>
+<p>When you need the numbers, convert explicitly. The page is the document’s user space (its <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>
+units):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>call</p></th>
+<th class="head"><p>gives</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">el.to_page(p)</span></code></p></td>
+<td><p><em>p</em> on the page; a plain <em>p</em> is in <code class="docutils literal notranslate"><span class="pre">el</span></code>’s own coordinates (before its <code class="docutils literal notranslate"><span class="pre">t</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">el.from_page(p)</span></code></p></td>
+<td><p>a page point in <code class="docutils literal notranslate"><span class="pre">el</span></code>’s own coordinates</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">el.page_matrix</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">Matrix</span></code> from <code class="docutils literal notranslate"><span class="pre">el</span></code>’s own coordinates to the page</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">corner</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">to_page</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>            <span class="c1"># a's local origin on the page: (50, 0)</span>
+<span class="n">inside</span> <span class="o">=</span> <span class="n">g2</span><span class="o">.</span><span class="n">from_page</span><span class="p">(</span><span class="n">corner</span><span class="p">)</span>         <span class="c1"># the same spot in g2's coordinates: (50, -100)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">corner</span><span class="p">,</span> <span class="n">inside</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">page_matrix</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="typing-your-own-helpers">
 <h2>Typing your own helpers<a class="headerlink" href="#typing-your-own-helpers" title="Link to this heading">¶</a></h2>
@@ -537,7 +609,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-9-0.svg" />
 </figure>
 </section>
 <section id="matrices-and-numpy">
@@ -617,6 +689,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
 <li><a class="reference internal" href="#operators">Operators</a></li>
 <li><a class="reference internal" href="#bounds">Bounds</a></li>
 <li><a class="reference internal" href="#placing-and-aligning">Placing and aligning</a></li>
+<li><a class="reference internal" href="#coordinate-spaces">Coordinate spaces</a></li>
 <li><a class="reference internal" href="#typing-your-own-helpers">Typing your own helpers</a></li>
 <li><a class="reference internal" href="#units-and-angles">Units and angles</a></li>
 <li><a class="reference internal" href="#many-elements-from-arrays">Many elements from arrays</a></li>
@@ -632,7 +705,7 @@ value each, like numpy broadcasting. Colors can be names, one color, or an <code
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

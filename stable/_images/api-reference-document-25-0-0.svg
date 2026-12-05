@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <style id="saa4185-svgwriter-theme" type="text/css">.saa4185-role-heading-2 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:27.3438px;font-weight:700 }</style>
-  <text x="10" y="30" class="saa4185-role-heading-2" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="27.3438px" font-weight="700">Results</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="100" height="100" viewBox="0 0 100 100" version="1.1">
+  <sodipodi:namedview>
+    <sodipodi:guide position="50,100" orientation="1,0" inkscape:locked="false"/>
+    <sodipodi:guide position="50,50" orientation="0.707106781,0.707106781" inkscape:locked="false"/>
+  </sodipodi:namedview>
 </svg>

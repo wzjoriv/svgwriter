@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="304" height="26.4062" viewBox="-2 -2 304 26.4062" version="1.1">
-  <style id="sd07c8b-svgwriter-theme" type="text/css">.sd07c8b-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:300,&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ef11bc25d64d6300">
-    <g transform="translate(0.5 0.5)" svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:{&quot;$child&quot;:[0]}}" svgwriter:hash="dc401283471b3f4d">
-      <rect x="0" y="0" width="47" height="21.4062" class="sd07c8b-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+  <style id="scb3130-svgwriter-theme" type="text/css">.scb3130-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="47" height="21.4062" class="scb3130-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Back</text>
     </g>
     <g svgwriter:smart="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-    <g transform="translate(191.5 0.5)" svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:{&quot;$child&quot;:[0]}}" svgwriter:hash="f6ce499489e855bb">
-      <rect x="0" y="0" width="48" height="21.4062" class="sd07c8b-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <g transform="translate(191.5 0.5)">
+      <rect x="0" y="0" width="48" height="21.4062" class="scb3130-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Save</text>
     </g>
-    <g transform="translate(246.5 0.5)" svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:{&quot;$child&quot;:[0]}}" svgwriter:hash="222c919b6d721271">
-      <rect x="0" y="0" width="53" height="21.4062" class="sd07c8b-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <g transform="translate(246.5 0.5)">
+      <rect x="0" y="0" width="53" height="21.4062" class="scb3130-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Share</text>
     </g>
   </g>

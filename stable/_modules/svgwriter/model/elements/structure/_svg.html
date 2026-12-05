@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.structure._svg - svgwriter 2.27.0</title>
+        <title>svgwriter.model.elements.structure._svg - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -603,15 +603,71 @@
 <span class="sd">        BBox(x=5.0, y=5.0, width=20.0, height=10.0)</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_box</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaced_box</span>
 
-        <span class="k">return</span> <span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"bbox"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">spaced_box</span><span class="p">(</span><span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"bbox"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.._behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">children_bbox</span><span class="p">,</span> <span class="n">positioned_bbox</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">settle_parent</span>
+
+            <span class="n">settle_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>  <span class="c1"># a layout group places a nested viewport by its x and y</span>
             <span class="k">return</span> <span class="n">positioned_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">children_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Svg.fit">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Svg.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">BBox</span> <span class="o">|</span> <span class="n">Element</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"contain"</span><span class="p">,</span> <span class="s2">"cover"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span>
+            <span class="n">at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"center"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Size and place this nested viewport in *box*, as ``Transformable.fit`` does for shapes.</span>
+
+<span class="sd">        A nested ``&lt;svg&gt;`` takes no transform in SVG 1.1, so its ``x``, ``y``, ``width`` and</span>
+<span class="sd">        ``height`` change instead; a viewport without a ``viewBox`` gets one of its current size</span>
+<span class="sd">        first, so the content scales with it. ``"contain"`` keeps the aspect inside the box;</span>
+<span class="sd">        ``"cover"`` and ``"fill"`` fill it (the viewBox's own ``preserveAspectRatio`` still</span>
+<span class="sd">        applies to the content).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        box : BBox, Element or (width, height)</span>
+<span class="sd">            The box to fill, in parent coordinates; a ``(width, height)`` pair keeps the corner.</span>
+<span class="sd">        mode : {"contain", "cover", "fill"}, optional</span>
+<span class="sd">            Defaults to ``"contain"``.</span>
+<span class="sd">        at : str, optional</span>
+<span class="sd">            The point of *box* to line up with. Defaults to ``"center"``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Svg</span>
+<span class="sd">            This element.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If the viewport has no size in user units.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; view = svg.group(svg.Svg(width=40, height=20))[0]</span>
+<span class="sd">        &gt;&gt;&gt; view.fit(svg.BBox(0, 0, 100, 100)).bbox</span>
+<span class="sd">        BBox(x=0.0, y=25.0, width=100.0, height=50.0)</span>
+<span class="sd">        &gt;&gt;&gt; view.view_box</span>
+<span class="sd">        ViewBox(min_x=0.0, min_y=0.0, width=40.0, height=20.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.._behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">fitted_box</span>
+
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"the &lt;svg&gt; has no width and height in user units to fit"</span><span class="p">)</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">fitted_box</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">view_box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">view_box</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">new</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">new</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">new</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">new</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
 
 <div class="viewcode-block" id="Svg.defs">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Svg.defs">[docs]</a>
@@ -672,7 +728,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

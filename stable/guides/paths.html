@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Paths, boolean operations and measurement - svgwriter 2.27.0</title>
+        <title>Paths, boolean operations and measurement - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -434,6 +434,10 @@ themed <code class="docutils literal notranslate"><span class="pre">dot</span></
 <code class="docutils literal notranslate"><span class="pre">Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">Wave</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>, <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">Cross</span></code>, and <code class="docutils literal notranslate"><span class="pre">Arc</span></code> for ellipses, arcs and pie slices) keep
 their parameters: assign one (<code class="docutils literal notranslate"><span class="pre">star.sides</span> <span class="pre">=</span> <span class="pre">7</span></code>) and the shape redraws, and a saved file opens as the class
 again (<a class="reference internal" href="smart-objects.html"><span class="std std-doc">smart objects</span></a>). Add shapes of your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code>.</p>
+<p>Shapes with a center take short forms: without <code class="docutils literal notranslate"><span class="pre">cx,</span> <span class="pre">cy</span></code> they sit at the origin (<code class="docutils literal notranslate"><span class="pre">star(10)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">star(10,</span> <span class="pre">4)</span></code>, <code class="docutils literal notranslate"><span class="pre">gear(20,</span> <span class="pre">teeth=8)</span></code>, <code class="docutils literal notranslate"><span class="pre">regular_polygon(10,</span> <span class="pre">6)</span></code>, <code class="docutils literal notranslate"><span class="pre">heart(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">dot()</span></code>), and a point
+can replace them (<code class="docutils literal notranslate"><span class="pre">star((30,</span> <span class="pre">30),</span> <span class="pre">24)</span></code>). The count of positional numbers decides: <code class="docutils literal notranslate"><span class="pre">star(0,</span> <span class="pre">0,</span> <span class="pre">10)</span></code> is
+unchanged; in the short form pass optional parameters beyond the second number (<code class="docutils literal notranslate"><span class="pre">points=</span></code> of a star) by keyword. <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(40,</span> <span class="pre">10))</span></code> takes its ends as points.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
@@ -766,7 +770,7 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

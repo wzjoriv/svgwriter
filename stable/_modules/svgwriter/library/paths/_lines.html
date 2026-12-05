@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._lines - svgwriter 2.27.0</title>
+        <title>svgwriter.library.paths._lines - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -343,7 +343,7 @@
 <span class="p">)</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"grid"</span><span class="p">,</span> <span class="s2">"spiral"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">]</span>
 
@@ -461,15 +461,11 @@
 
 
 <span class="nd">@overload</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
-    <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
@@ -480,9 +476,11 @@
     <span class="n">end_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="spiral">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.spiral">[docs]</a>
-<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">)</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span> <span class="n">centered</span><span class="o">=</span><span class="p">())</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">turns</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">start_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build an Archimedean spiral from smooth cubic segments.</span>
 
@@ -491,8 +489,8 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cx, cy : float</span>
-<span class="sd">        Center.</span>
+<span class="sd">    cx, cy : float or point, optional</span>
+<span class="sd">        Center; leave it out for the origin.</span>
 <span class="sd">    turns : float</span>
 <span class="sd">        Number of revolutions; fractions are allowed.</span>
 <span class="sd">    start_radius, end_radius : float</span>
@@ -517,6 +515,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The number of positional numbers decides their meaning.</span>
+<span class="sd">    Without a center the spiral winds around the origin.</span>
+<span class="sd">    A point may replace ``cx, cy`` (``spiral((5, 5), turns=2, start_radius=0, end_radius=20)``), and a keyword size keeps the positionals as ``cx, cy``.</span>
+
 <span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
 <span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.spiral(0, 0, turns=[2, 3], start_radius=1, end_radius=20)``.</span>
 
@@ -524,6 +526,8 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import spiral</span>
 <span class="sd">    &gt;&gt;&gt; round(spiral(0, 0, turns=2, start_radius=0, end_radius=20).bbox.width)</span>
+<span class="sd">    35</span>
+<span class="sd">    &gt;&gt;&gt; round(spiral(turns=2, start_radius=0, end_radius=20).bbox.width)</span>
 <span class="sd">    35</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">turns</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
@@ -753,7 +757,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

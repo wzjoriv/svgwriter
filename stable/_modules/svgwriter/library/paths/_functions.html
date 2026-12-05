@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._functions - svgwriter 2.27.0</title>
+        <title>svgwriter.library.paths._functions - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -329,12 +329,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._broadcast</span><span class="w"> </span><span class="kn">import</span> <span class="n">broadcast_shape</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._points</span><span class="w"> </span><span class="kn">import</span> <span class="n">centered</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">with_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DASH_PATTERN</span><span class="p">,</span> <span class="n">DOT_RADIUS</span><span class="p">,</span> <span class="n">FALLBACK_INK</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"dashed_line"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"outline"</span><span class="p">]</span>
 
@@ -434,17 +435,24 @@
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="dot">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.dot">[docs]</a>
+<span class="nd">@centered</span><span class="p">(())</span>
 <span class="nd">@broadcast_shape</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DOT_RADIUS</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Circle</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A small filled circle with the theme role ``"dot"``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cx, cy : float</span>
-<span class="sd">        Center.</span>
+<span class="sd">    cx, cy : float or point, optional</span>
+<span class="sd">        Center; leave it out for the origin.</span>
 <span class="sd">    r : float, optional</span>
 <span class="sd">        Radius. Defaults to 2.</span>
 <span class="sd">    **kwargs</span>
@@ -457,6 +465,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The number of positional numbers decides their meaning.</span>
+<span class="sd">    ``dot()`` and ``dot(r)`` sit at the origin.</span>
+<span class="sd">    A point may replace ``cx, cy`` (``dot((5, 5))``), and a keyword size keeps the positionals as ``cx, cy``.</span>
+
 <span class="sd">    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single</span>
 <span class="sd">    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.dot([0, 10, 20], 0)``.</span>
 
@@ -467,6 +479,8 @@
 <span class="sd">    &gt;&gt;&gt; doc += svg.paths.dot(5, 5)</span>
 <span class="sd">    &gt;&gt;&gt; ".role-dot { fill:#b45309" in doc.to_string()</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; svg.paths.dot(r=3).get("r")</span>
+<span class="sd">    3</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">with_role</span><span class="p">(</span><span class="n">Circle</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
 
@@ -502,7 +516,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../../../../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

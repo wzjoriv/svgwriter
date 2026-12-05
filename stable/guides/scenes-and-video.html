@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Scenes and video - svgwriter 2.27.0</title>
+        <title>Scenes and video - svgwriter 2.28.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.27.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.27.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.27.0</span>
+  <span class="sidebar-versions-label">2.28.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -428,7 +428,9 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 <p><code class="docutils literal notranslate"><span class="pre">build</span></code> receives the document rather than returning one, so the size is declared once, as class
 attributes, and <code class="docutils literal notranslate"><span class="pre">build</span></code> holds only drawing code. It runs when the scene is created; keep the elements
 that <code class="docutils literal notranslate"><span class="pre">update</span></code> changes on <code class="docutils literal notranslate"><span class="pre">self</span></code>. <code class="docutils literal notranslate"><span class="pre">update</span></code> gets absolute time, so frames can be drawn in any order. In a
-notebook a scene displays as its animated SVG. <code class="docutils literal notranslate"><span class="pre">svg.Scene(doc)</span></code> animates an existing document as it is.</p>
+notebook a scene displays as its animated SVG; once you move it yourself (<code class="docutils literal notranslate"><span class="pre">scene.update(t)</span></code>, <code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">t</span></code>) it shows that moment as a still, and <code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">None</span></code> plays it again. <code class="docutils literal notranslate"><span class="pre">svg.Scene(doc)</span></code>
+animates an existing document as it is.</p>
 <p>A file can hold any number of scenes. A class whose name starts with <code class="docutils literal notranslate"><span class="pre">_</span></code> is skipped, so a shared base
 class stays out of the list. <code class="docutils literal notranslate"><span class="pre">svg.video.load_scenes</span></code> returns them, and the command line renders them:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>--list<span class="w">            </span><span class="c1"># print the scene names</span>
@@ -440,7 +442,7 @@ class stays out of the list. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">--fps</span></code>, <code class="docutils literal notranslate"><span class="pre">--duration</span></code> and <code class="docutils literal notranslate"><span class="pre">--renderer</span></code> override the scene’s settings. An <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file is accepted too and
-plays its SMIL. See <code class="docutils literal notranslate"><span class="pre">tutorial/16_scenes/scenes.py</span></code>.</p>
+plays its SMIL. See <code class="docutils literal notranslate"><span class="pre">tutorial/07_motion/03_scenes/scenes.py</span></code>.</p>
 </section>
 <section id="behaviours">
 <h2>Behaviours<a class="headerlink" href="#behaviours" title="Link to this heading">¶</a></h2>
@@ -637,7 +639,7 @@ numpy array. Mix footage with vector animation in <code class="docutils literal 
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=28a45fd4"></script>
+</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
