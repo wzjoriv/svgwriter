@@ -10,6 +10,7 @@ from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS, HOVER_STYLE
+from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
@@ -344,6 +345,8 @@ class TreeEditing(_Host):
             from ...._internal._page import adopt_page_lengths, page_unit
 
             adopt_page_lengths(child, page_unit(cast("Element", self)))
+            if PENDING_SPACE in child.__dict__:  # made from points of another element (see _frames)
+                settle_space(child)
         else:
             raise TypeError(f"cannot append {type(child).__name__}")
         _append(self.children, child)  # the tracked list's append, without its extra call
