@@ -82,7 +82,7 @@ def follow_stroke(marker: Element, element: Element) -> None:
     markers are then still written once (every red line shares one red head). A stroke that is no plain
     colour (a gradient, ``none``, a theme role) leaves the marker's theme colour.
     """
-    from ....library.markers._constants import ROLE
+    from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
     from ...theme.theme import Theme
 
     if not getattr(marker, "_follows_stroke", False):

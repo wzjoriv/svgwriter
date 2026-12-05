@@ -65,7 +65,7 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
                    size: tuple[float, float], view: Matrix, others: list[Element]) -> None:
     """Paint *element* alone (its filter lifted, *others* hidden), its embedded images drawn in paint order."""
     from ...model.elements.structure import Image
-    from .._raster._layers import layers
+    from .._raster import layers
 
     width, height = size
     if not _embeds_image(element):
