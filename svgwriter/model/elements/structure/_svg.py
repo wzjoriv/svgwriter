@@ -283,6 +283,9 @@ class Svg(
         from .._behavior import children_bbox, positioned_bbox
 
         if self.parent is not None:
+            from ...._internal._tree import settle_parent
+
+            settle_parent(self)  # a layout group places a nested viewport by its x and y
             return positioned_bbox(self)
         return children_bbox(self)
 

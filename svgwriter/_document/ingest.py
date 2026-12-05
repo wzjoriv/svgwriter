@@ -63,7 +63,7 @@ def to_element(item: Any) -> Any:
             raise TypeError(f"{type(item).__name__}.__svgwriter__() must return an element, document or drawable")
         return to_element(result)
     if isinstance(item, Document):
-        return _nested(item.root.clone())
+        return _nested(_sized_root(item))
     if isinstance(item, str):
         raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.parse('<rect .../>'))")
     converter = CONVERTERS.reader(item)
@@ -104,6 +104,23 @@ def from_object(item: Any) -> Any:
     document = Document()
     document.add(element)
     return document.fit()
+
+
+def _sized_root(document: Any) -> Svg:
+    """A copy of *document*'s root with a ``width`` and ``height``, so it nests at its page size.
+
+    An auto-sized document is fitted to its content; a root with only a ``viewBox`` takes its size.
+    """
+    from ..document import Document
+
+    root = document.root.clone()
+    copy = Document(root=root)
+    if copy.auto_size:
+        copy.fit()
+    elif (root.get("width") is None or root.get("height") is None) and root.view_box is not None:
+        box = root.view_box
+        root.update(width=root.get("width") or box.width, height=root.get("height") or box.height)
+    return root
 
 
 def _nested(root: Element) -> Element:

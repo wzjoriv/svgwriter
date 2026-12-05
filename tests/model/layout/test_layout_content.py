@@ -1,0 +1,81 @@
+"""What layouts hold: foreign objects converted like ``doc.add``, nested ``<svg>`` viewports and documents."""
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+
+
+class Drawing:
+    def _repr_svg_(self):
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><rect width="12" height="8"/></svg>'
+
+
+def test_stack_converts_what_document_add_accepts():
+    pixels = np.zeros((10, 20, 3))
+    row = svg.HStack(Drawing(), pixels, gap=5)
+    first, second = row
+    assert (first.tag, second.tag) == ("g", "image")
+    assert first.bbox == svg.BBox(0, 0, 12, 8)
+    assert second.bbox.x == 17
+
+
+@pytest.mark.parametrize("layout", [svg.VStack, svg.HStack, svg.Overlay, lambda *c: svg.Grid(*c, columns=2)])
+def test_every_layout_converts_on_append_and_insert(layout):
+    frame = layout(svg.rect(0, 0, 4, 4))
+    added = frame.append(Drawing())
+    inserted = frame.insert(0, np.ones((2, 2, 3)))
+    assert added.tag == "g" and inserted.tag == "image"
+    assert frame.slots[0] is inserted and frame.slots[-1] is added
+
+
+def test_plain_group_converts_too():
+    group = svg.group(Drawing())
+    assert group[0].tag == "g" and group[0][0].tag == "svg"
+
+
+def test_unreadable_object_still_raises():
+    with pytest.raises(TypeError, match="cannot append object"):
+        svg.HStack(object())
+
+
+def test_matplotlib_figure_in_a_stack():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("agg")
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(figsize=(1, 1))
+    axes.plot([0, 1])
+    column = svg.VStack(figure, svg.rect(0, 0, 10, 10), gap=4)
+    plt.close(figure)
+    height = column[0].bbox.height
+    assert height > 0
+    assert column[1].bbox.y == pytest.approx(height + 4)
+
+
+def test_graph_in_a_stack():
+    networkx = pytest.importorskip("networkx")
+    row = svg.HStack(svg.rect(0, 0, 10, 10), networkx.path_graph(3), gap=2)
+    assert row[1].visual_bbox.x == pytest.approx(12)
+
+
+def test_documents_nest_at_their_page_size():
+    sized = svg.Document(30, 20)
+    sized += svg.circle(10, 10, 5)
+    automatic = svg.Document()
+    automatic += svg.rect(5, 5, 40, 10)
+    viewed = svg.Document(view_box=(0, 0, 50, 25))
+    row = svg.HStack(sized, automatic, viewed, gap=5)
+    assert [child.bbox for child in row] == [svg.BBox(0, 0, 30, 20), svg.BBox(35, 0, 40, 10),
+                                             svg.BBox(80, 0, 50, 25)]
+    assert automatic.auto_size  # the original is untouched
+
+
+def test_nested_svg_is_placed_by_x_and_y():
+    first = svg.Svg(svg.circle(5, 5, 5), width=10, height=10)
+    second = svg.Svg(svg.circle(5, 5, 5), width=20, height=10)
+    column = svg.VStack(first, second, gap=3, align="center")
+    assert second.bbox == svg.BBox(0, 13, 20, 10)
+    assert first.bbox == svg.BBox(5, 0, 10, 10)
+    assert 'x="5"' in str(first) and "transform" not in str(column)
+    assert column.bbox == svg.BBox(0, 0, 20, 23)
