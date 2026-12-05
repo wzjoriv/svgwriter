@@ -5,10 +5,10 @@ Animation presets: show/hide, fades, draw-on, create/write, wipes, typewriter, c
 from __future__ import annotations
 
 import difflib
-from copy import copy
 import functools
 import inspect
 from collections.abc import Callable
+from copy import copy
 from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 
 from ..._internal._animation._scenes import scene_of
