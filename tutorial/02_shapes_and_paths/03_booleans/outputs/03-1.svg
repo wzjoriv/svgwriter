@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250" version="1.1">
   <rect x="0" y="0" width="400" height="250" fill="ivory"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" fill="none" stroke="orchid"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" transform="rotate(60 200 125)" fill="none" stroke="orchid"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" transform="rotate(120 200 125)" fill="none" stroke="orchid"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" transform="rotate(180 200 125)" fill="none" stroke="orchid"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" transform="translate(-43.3013 75) rotate(-120 200 75)" fill="none" stroke="orchid"/>
+  <ellipse cx="200" cy="75" rx="22" ry="50" transform="rotate(-60 200 125)" fill="none" stroke="orchid"/>
 </svg>
