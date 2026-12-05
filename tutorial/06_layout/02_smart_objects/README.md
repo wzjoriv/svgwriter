@@ -91,7 +91,7 @@ class Thermometer:
 ```
 
 Objects that show themselves in Jupyter with `_repr_svg_` or `_repr_png_` work too, and so does a plain
-numpy array of colours. The last item is a dial taken from the opened file: `opened[2]` is its first
+numpy array of colours. The last item is a dial taken from the opened file: `opened[1]` is its first
 `Dial`, after the background rect.
 
 ```python
@@ -112,7 +112,7 @@ board.rect(0, 0, 440, 130, fill="#f8fafc")
 board.add(Thermometer(28)).place(20, 10, at="top_left")
 board.add(Swatch()).place(90, 15, at="top_left")
 board.add(heat).scale(1.5).place(210, 15, at="top_left")
-board.add(opened[2].clone()).place(320, 15, at="top_left")
+board.add(opened[1].clone()).place(320, 15, at="top_left")
 board
 ```
 
