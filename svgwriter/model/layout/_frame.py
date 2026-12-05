@@ -538,7 +538,7 @@ class Frame(Group):
         >>> late.bbox.x
         4.0
         """
-        super().append(child)
+        child = super().append(child)
         if isinstance(child, Element) and child is not self._background_child:
             slots = self._slot_list()
             if any(item is child for item in slots):
@@ -569,7 +569,7 @@ class Frame(Group):
         >>> row[1].bbox.x
         2.0
         """
-        super().insert(index, child)
+        child = super().insert(index, child)
         if isinstance(child, Element) and child is not self._background_child:
             slots = [item for item in self._slot_list() if item is not child]
             position = next(i for i, item in enumerate(self.children) if item is child)
