@@ -111,7 +111,7 @@ card.text("Palette", x=32, y=52, font_size=22, font_weight="bold", fill=palette.
 for index in range(6):
     tone = palette.primary.tint(0.15 * index)
     card.rect(16 + index * 56, 84, 48, 40, rx=8, fill=tone)
-    card.text(tone.hex, x=40 + index * 56, y=108, font_size=8, text_anchor="middle", fill=tone.readable(),
+    card.text(tone.hex, x=40 + index * 56, y=108, font_size=9, text_anchor="middle", fill=tone.readable(),
               font_family=FONT)
 for column in range(41):
     card.rect(16 + column * 8, 140, 8, 40, fill=palette.primary.mix(svg.colors.gold, column / 40, space="oklch"))

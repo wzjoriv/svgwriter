@@ -68,7 +68,8 @@ card("brutalist")
 
 <p align="center"><img src="outputs/08-1.svg" alt="Output of cell 8" width="320"></p>
 
-Every theme side by side.
+Every theme side by side. `svg.themes.list()` names them all; each card is turned into a picture with
+`rasterize` and laid on a grid.
 
 ```python
 COLUMNS, GAP, SCALE = 4, 12, 2
@@ -94,8 +95,7 @@ Save the sheet and one file per theme. Next: [3.4 Custom themes](../04_custom_th
 of your own.
 
 ```python
-if __name__ == "__main__":
-    sheet().save("03_themes.svg")
-    for name in svg.themes.list():
-        card(name).save(f"03_theme_{name}.svg")
+sheet().save("03_themes.svg")
+for name in svg.themes.list():
+    card(name).save(f"03_theme_{name}.svg")
 ```

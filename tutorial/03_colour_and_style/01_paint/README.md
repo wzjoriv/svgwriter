@@ -9,22 +9,23 @@ Run it from this folder with ``python paint.py``, or open ``paint.ipynb``.
 import svgwriter as svg
 ```
 
-A gradient is a fill: the sky blends from yellow through pink to purple.
+A gradient is a fill that blends colours. `LinearGradient.vertical` runs top to bottom: the sky goes from
+purple through pink to yellow at the horizon. The `view` group will hold the whole scene.
 
 ```python
 WIDTH, HEIGHT = 480, 300
 MIDDLE = WIDTH / 2
 doc = svg.Document(WIDTH, HEIGHT)
 view = doc.group()
-sky = svg.LinearGradient(svg.Stop(0, "#7c3aed"), svg.Stop(0.6, "#fb7185"), svg.Stop(1, "#fde047"),
-                         x1=0, y1=0, x2=0, y2=1)
+sky = svg.LinearGradient.vertical("#7c3aed", "#fb7185", "#fde047")
 view.add(svg.rect(0, 0, WIDTH, 200, fill=sky))
 doc
 ```
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
 
-A radial gradient spreads out from a centre: a glowing sun.
+A radial gradient spreads out in rings from a centre. Each `Stop` sets a colour at a distance from 0 (the
+centre) to 1 (the edge): a sun glowing white in the middle.
 
 ```python
 sun = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(0.4, "#fef08a"), svg.Stop(1, "#f97316"))
@@ -34,7 +35,8 @@ doc
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
 
-A `Pattern` repeats a small tile: little wave lines fill the sea.
+A `Pattern` repeats a small tile, here 20 by 12 units with one wave line in it. `doc.define` stores it in the
+document so a fill can use it. The sea is a blue rectangle with the waves laid over it.
 
 ```python
 wave = svg.path("M0 6 Q5 0 10 6 T20 6", fill="none", stroke="#bae6fd", stroke_width=1.5)
@@ -46,18 +48,21 @@ doc
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
-A `Mask` fades a shape: white keeps it, black hides it. The sun's reflection fades out toward the bottom.
+A `Mask` fades a shape: where the mask is white the shape shows, where it is black the shape is hidden. A
+tall yellow oval on the horizon, masked by a white-to-black box below the horizon, becomes the sun's
+reflection fading into the sea.
 
 ```python
 fade = svg.LinearGradient.vertical("white", "black")
-veil = doc.define(svg.Mask(svg.rect(MIDDLE - 50, 200, 100, 60, fill=fade)))
-view.add(svg.ellipse(MIDDLE, 230, 45, 28, fill="#fde047", opacity=0.7, mask=veil))
+veil = doc.define(svg.Mask(svg.rect(MIDDLE - 50, 200, 100, 80, fill=fade)))
+view.add(svg.ellipse(MIDDLE, 200, 40, 80, fill="#fde68a", mask=veil))
 doc
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
-A `ClipPath` keeps only what lies inside it: the whole view becomes a wide oval window.
+A `ClipPath` keeps only what lies inside its shape. Clipping the `view` group to an oval turns the whole scene
+into a view through an oval window, and a thick dark ring makes the frame.
 
 ```python
 window = doc.define(svg.ClipPath(svg.ellipse(MIDDLE, HEIGHT / 2, 230, 140)))

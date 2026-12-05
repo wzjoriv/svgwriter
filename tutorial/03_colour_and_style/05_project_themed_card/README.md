@@ -57,13 +57,14 @@ recipe("dark")
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="260"></p>
 
-A theme of your own: the light theme with a tomato red, an accent mixed in OKLCH and a serif font.
+A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
+OKLCH and a serif font.
 
 ```python
 tomato = svg.themes.get("light").replace(
     name="tomato",
     palette={
-        "primary": svg.colors.tomato.shade(0.1).hex,
+        "primary": svg.colors.tomato.shade(0.25).hex,
         "on_primary": "=readable({palette.primary})",
         "background": "#fff7ed",
         "accent": "=mix({palette.primary}, gold, 0.5, 'oklch')",
