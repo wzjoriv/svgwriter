@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <style id="sf02ce3-svgwriter-theme" type="text/css">.sf02ce3-role-background { fill:#ffffff;stroke:none }
+.sf02ce3-role-shape { fill:#0f766e;stroke:none }
+.sf02ce3-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+.sf02ce3-role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <rect x="0" y="0" width="480" height="270" class="sf02ce3-role-background" fill="#ffffff" stroke="none"/>
+  <rect x="0" y="0" width="8" height="270" class="sf02ce3-role-shape" fill="#0f766e" stroke="none"/>
+  <text x="32" y="52" class="sf02ce3-role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Our trip to Pebble Island</text>
+  <text x="32" y="76" class="sf02ce3-role-caption" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">Class 4B, spring field trip</text>
+  <polygon points="410,150 420.5801,175.4377 448.0423,177.6393 427.119,195.5623 433.5114,222.3607 410,208 386.4886,222.3607 392.881,195.5623 371.9577,177.6393 399.4199,175.4377" class="sf02ce3-role-shape" fill="#0f766e" stroke="none"/>
+</svg>

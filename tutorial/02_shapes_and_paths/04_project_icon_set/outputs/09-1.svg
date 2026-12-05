@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" version="1.1">
+  <rect x="0" y="0" width="96" height="96" rx="16" fill="#eff6ff"/>
+  <g transform="matrix(1.5 0 0 1.5 13.1048 9.375)">
+    <path d="M6 40 Q6 32.4988 11.5706 28.229 Q14.7111 25.8219 22.7795 23.0544 Q30.6898 20.3411 33.54 18.0773 Q38 14.5349 38 8 L42 8 Q42 16.4661 36.0278 21.2096 Q32.6387 23.9014 24.0773 26.838 Q16.6264 29.3937 14.004 31.4037 Q10 34.4727 10 40 L6 40 Z" fill="#1e3a8a"/>
+    <circle cx="8" cy="40" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="14.7015" cy="28.5462" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="27.7183" cy="23.4135" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="38.5269" cy="15.076" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+  </g>
+</svg>

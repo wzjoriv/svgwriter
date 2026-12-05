@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "BAKE_DIGITS",
+    "GIF_SUFFIX",
     "BAKE_DISCRETE",
     "BAKE_DOCUMENTS",
     "BAKE_HIDDEN",
@@ -97,6 +98,8 @@ SCENE_RUN_NAME: Final = "__scene__"
 SCENE_SCRIPT: Final = ".py"
 SCENE_SVG: Final = ".svg"
 FRAME_SUFFIX: Final = ".png"
+GIF_SUFFIX: Final = ".gif"
+"""Animations saved under this suffix use the built-in encoder when ffmpeg is missing."""
 FRAME_PATTERN: Final = "{stem}_%04d{suffix}"
 WIGGLE_ANGLE: Final = 6.0
 WIGGLE_PERIOD: Final = 0.5

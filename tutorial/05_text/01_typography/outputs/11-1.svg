@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260" version="1.1">
+  <rect x="0" y="0" width="420" height="260" fill="#fffbeb"/>
+  <text x="20" y="50" fill="#78716c" font-family="Arial, Helvetica, sans-serif" font-size="13">Hindi</text>
+  <text x="130" y="50" fill="#1c1917" font-family="Arial, Helvetica, sans-serif" font-size="26">&#2344;&#2350;&#2360;&#2381;&#2340;&#2375; &#2342;&#2369;&#2344;&#2367;&#2351;&#2366;</text>
+  <text x="20" y="94" fill="#78716c" font-family="Arial, Helvetica, sans-serif" font-size="13">Bengali</text>
+  <text x="130" y="94" fill="#1c1917" font-family="Arial, Helvetica, sans-serif" font-size="26">&#2451;&#2489;&#2503; &#2476;&#2495;&#2486;&#2509;&#2476;, &#2453;&#2503;&#2478;&#2472; &#2438;&#2459;&#2507;</text>
+  <text x="20" y="138" fill="#78716c" font-family="Arial, Helvetica, sans-serif" font-size="13">Urdu</text>
+  <text x="380" y="138" direction="rtl" fill="#1c1917" font-family="Arial, Helvetica, sans-serif" font-size="26">&#1729;&#1740;&#1604;&#1608; &#1583;&#1606;&#1740;&#1575;</text>
+  <text x="20" y="182" fill="#78716c" font-family="Arial, Helvetica, sans-serif" font-size="13">Japanese</text>
+  <text x="130" y="182" xml:lang="ja" fill="#1c1917" font-family="Arial, Helvetica, sans-serif" font-size="26">&#12371;&#12435;&#12395;&#12385;&#12399;&#12289;&#19990;&#30028;</text>
+  <text x="20" y="226" fill="#78716c" font-family="Arial, Helvetica, sans-serif" font-size="13">Chinese</text>
+  <text x="130" y="226" xml:lang="zh" fill="#1c1917" font-family="Arial, Helvetica, sans-serif" font-size="26">&#20320;&#22909;&#65292;&#19990;&#30028;</text>
+</svg>

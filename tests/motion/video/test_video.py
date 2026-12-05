@@ -309,3 +309,26 @@ def test_scene_at_combines_behaviors_update_and_smil() -> None:
     moment = Mixed().at(1)
     box, dot, spun = moment.root[-3:]
     assert (box.get("width"), float(dot.get("cx")), spun.get("x")) == (2, 5.0, 6)
+
+
+def test_gif_without_ffmpeg_uses_the_built_in_encoder(tmp_path, monkeypatch) -> None:
+    import svgwriter as svg
+    from svgwriter.motion.video import render_animation
+
+    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+    doc = svg.Document(20, 10)
+    doc.rect(0, 0, 5, 5).animate.fade_in(dur=0.5)
+    out = render_animation(doc, tmp_path / "clip.gif", fps=4, duration=0.5, renderer="skia")
+    assert out.read_bytes()[:6] == b"GIF89a"
+
+
+def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
+    import pytest
+
+    import svgwriter as svg
+    from svgwriter.errors import FFmpegNotFoundError
+    from svgwriter.motion.video import render_animation
+
+    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+    with pytest.raises(FFmpegNotFoundError):
+        render_animation(svg.Document(20, 10), tmp_path / "clip.mp4", fps=4, duration=0.5, renderer="skia")

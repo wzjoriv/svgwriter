@@ -1,0 +1,96 @@
+"""# Text blocks
+
+You will build: a magazine page with a headline, a three-column story that wraps on its own, a centred quote
+and captions cut short with an ellipsis.
+
+Run it from this folder with ``python text_blocks.py``, or open ``text_blocks.ipynb``.
+"""
+
+import svgwriter as svg
+
+# %% [markdown]
+# Plain `text` stays on one line. A `TextBlock` breaks its words into lines that fit a `width`, and stays real
+# text you can select and search. `lines` shows where it broke.
+
+# %%
+FONT = "Georgia, serif"
+STORY = ("Every spring the river wakes up. Snow melts on the hills, streams join one by one, and the water "
+         "rises over the old stepping stones. Herons wait on the bank and the first swallows skim the surface. "
+         "By June the river is calm again, warm enough for children to wade in up to their knees.")
+
+block = svg.TextBlock(STORY, width=220, font_size=13, font_family=FONT)
+print(block.lines[:3])
+page = svg.Document(260, 220)
+page.rect(0, 0, 260, 220, fill="#fffbeb")
+page.add(block).place(20, 20, at="top_left")
+page
+
+# %% [markdown]
+# `align` lines each line up at the `"start"`, `"center"` or `"end"`, and `line_height` sets the space between
+# lines as a multiple of the font size.
+
+# %%
+QUOTE = "The river does not hurry, yet it always arrives."
+quotes = svg.Document(540, 120)
+quotes.rect(0, 0, 540, 120, fill="#fffbeb")
+for column, align in enumerate(("start", "center", "end")):
+    x = 20 + column * 175
+    quotes.rect(x, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
+    quote = svg.TextBlock(QUOTE, width=150, align=align, line_height=1.5, font_size=14, font_style="italic",
+                          font_family=FONT, fill="#78350f")
+    quotes.add(quote).place(x, 24, at="top_left")
+quotes
+
+# %% [markdown]
+# `max_lines` stops after a number of lines and ends the last one with an ellipsis (…), so a caption never
+# runs out of its box.
+
+# %%
+caption = svg.TextBlock(STORY, width=220, max_lines=2, font_size=12, font_family=FONT, fill="#57534e")
+print(caption.lines)
+short = svg.Document(260, 60)
+short.rect(0, 0, 260, 60, fill="#fffbeb")
+short.add(caption).place(20, 14, at="top_left")
+short
+
+# %% [markdown]
+# Blocks fit into stacks too. In a `VStack` with a width, the block wraps to that width, so a card keeps its
+# size whatever the words.
+
+# %%
+card = svg.VStack(
+    svg.rect(0, 0, 160, 90, rx=6, fill=svg.LinearGradient.vertical("#7dd3fc", "#0369a1")),
+    svg.TextBlock("Herons wait on the bank while the water rises over the stepping stones.", max_lines=2,
+                  font_size=12, font_family=FONT, fill="#1c1917"),
+    width=180, gap=8, padding=10, background=svg.rect(0, 0, 1, 1, rx=10, fill="white", stroke="#d6d3d1"),
+)
+card
+
+# %% [markdown]
+# The whole page: a headline, the story split into two columns, the card beside them and the quote under them.
+
+# %%
+WIDTH, HEIGHT, COLUMN, GAP = 640, 330, 190, 20
+words = STORY.split()
+half = -(-len(words) // 2)
+magazine = svg.Document(WIDTH, HEIGHT)
+magazine.rect(0, 0, WIDTH, HEIGHT, fill="#fffbeb")
+headline = svg.TextBlock("Spring on the river", width=WIDTH - 40, font_size=40, font_weight="bold",
+                         font_family=FONT, fill="#1c1917")
+magazine.add(headline).place(20, 20, at="top_left")
+for index in range(2):
+    part = " ".join(words[index * half:(index + 1) * half])
+    column = svg.TextBlock(part, width=COLUMN, font_size=13, line_height=1.45, font_family=FONT, fill="#292524")
+    magazine.add(column).place(20 + index * (COLUMN + GAP), 90, at="top_left")
+magazine.add(card.clone()).place(WIDTH - 20, 90, at="top_right")
+magazine.line(20, 262, 20 + 2 * COLUMN + GAP, 262, stroke="#d6d3d1")
+magazine.add(svg.TextBlock(QUOTE, width=2 * COLUMN + GAP, align="center", font_size=16, font_style="italic",
+                           font_family=FONT, fill="#78350f")).place(20, 276, at="top_left")
+magazine
+
+# %% [markdown]
+# Save the page. Next: [5.3 Fonts and variable fonts](../03_variable_fonts/variable_fonts.py) bends one font from thin
+# to bold and from narrow to wide.
+
+# %%
+magazine.save("02_magazine.svg")

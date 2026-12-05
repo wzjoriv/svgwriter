@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" version="1.1">
+  <rect x="0" y="0" width="360" height="240" rx="16" fill="#ecfccb"/>
+  <ellipse cx="250" cy="70" rx="80" ry="42" fill="#7dd3fc"/>
+  <path d="M30 200 C90 220 110 130 170 150 S250 230 330 180" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="85.7156" cy="187.0231" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="85.7156" y="191.0231" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">1</text>
+  <circle cx="133.5426" cy="151.161" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="133.5426" y="155.161" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">2</text>
+  <circle cx="190.7499" cy="159.0443" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="190.7499" y="163.0443" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">3</text>
+  <circle cx="241.6167" cy="190.8032" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="241.6167" y="194.8032" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">4</text>
+  <circle cx="299.6595" cy="194.9416" r="9" fill="white" stroke="#b45309" stroke-width="2"/>
+  <text x="299.6595" y="198.9416" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle">5</text>
+  <circle cx="175.4169" cy="43.6811" r="3" fill="#15803d"/>
+  <circle cx="304.2294" cy="78.2162" r="3" fill="#64748b"/>
+  <circle cx="176.9432" cy="63.3127" r="3" fill="#64748b"/>
+  <circle cx="246.2292" cy="35.9739" r="3" fill="#64748b"/>
+  <circle cx="292.2239" cy="31.3672" r="3" fill="#15803d"/>
+  <circle cx="230.4211" cy="71.674" r="3" fill="#64748b"/>
+  <circle cx="237.513" cy="78.6799" r="3" fill="#64748b"/>
+  <circle cx="292.8108" cy="115.6267" r="3" fill="#15803d"/>
+  <circle cx="211.1562" cy="84.8547" r="3" fill="#64748b"/>
+  <circle cx="285.3189" cy="49.2721" r="3" fill="#64748b"/>
+  <circle cx="160.2682" cy="117.346" r="3" fill="#15803d"/>
+  <circle cx="213.7122" cy="51.3986" r="3" fill="#64748b"/>
+  <circle cx="320.508" cy="78.5163" r="3" fill="#64748b"/>
+  <circle cx="244.8357" cy="97.3277" r="3" fill="#64748b"/>
+  <circle cx="165.4623" cy="90.6965" r="3" fill="#15803d"/>
+  <circle cx="227.3639" cy="29.0853" r="3" fill="#15803d"/>
+  <circle cx="278.89" cy="113.1464" r="3" fill="#15803d"/>
+  <circle cx="197.2944" cy="83.009" r="3" fill="#64748b"/>
+  <circle cx="213.6694" cy="94.1757" r="3" fill="#64748b"/>
+  <circle cx="289.9897" cy="41.8715" r="3" fill="#64748b"/>
+  <circle cx="309.3796" cy="85.7652" r="3" fill="#64748b"/>
+  <circle cx="282.9038" cy="102.0076" r="3" fill="#64748b"/>
+  <circle cx="237.1431" cy="95.8705" r="3" fill="#64748b"/>
+  <circle cx="318.1264" cy="30.232" r="3" fill="#15803d"/>
+  <circle cx="312.9583" cy="59.3927" r="3" fill="#64748b"/>
+  <circle cx="246.3431" cy="34.6335" r="3" fill="#64748b"/>
+  <circle cx="285.7167" cy="49.1979" r="3" fill="#64748b"/>
+  <circle cx="316.805" cy="47.5374" r="3" fill="#64748b"/>
+  <circle cx="261.1257" cy="59.9656" r="3" fill="#64748b"/>
+  <circle cx="270.3237" cy="39.6639" r="3" fill="#64748b"/>
+  <circle cx="192.4518" cy="94.686" r="3" fill="#64748b"/>
+  <circle cx="295.4002" cy="76.6978" r="3" fill="#64748b"/>
+  <circle cx="325.7943" cy="40.5775" r="3" fill="#15803d"/>
+  <circle cx="313.1622" cy="36.8987" r="3" fill="#15803d"/>
+  <circle cx="333.5844" cy="82.3693" r="3" fill="#15803d"/>
+  <circle cx="269.2391" cy="117.0559" r="3" fill="#15803d"/>
+  <circle cx="301.6659" cy="98.9917" r="3" fill="#64748b"/>
+  <circle cx="169.7369" cy="56.9286" r="3" fill="#15803d"/>
+  <circle cx="175.2811" cy="39.3528" r="3" fill="#15803d"/>
+  <circle cx="198.4961" cy="105.8642" r="3" fill="#15803d"/>
+</svg>

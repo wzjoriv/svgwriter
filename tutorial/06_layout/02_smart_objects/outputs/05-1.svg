@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="340" height="120" viewBox="0 0 340 120" version="1.1">
+  <rect x="0" y="0" width="340" height="120" fill="#f8fafc"/>
+  <g transform="translate(10 10)" svgwriter:smart="__main__.Dial" svgwriter:params="{&quot;value&quot;:0.25,&quot;color&quot;:&quot;#f43f5e&quot;}" svgwriter:hash="3b96a9fc3051e6a7">
+    <circle cx="50" cy="50" r="42" fill="#e2e8f0"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="10" stroke-dasharray="66 264" transform="rotate(-90 50 50)"/>
+    <text x="50" y="58" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">25%</text>
+  </g>
+  <g transform="translate(120 10)" svgwriter:smart="__main__.Dial" svgwriter:params="{&quot;value&quot;:0.6,&quot;color&quot;:&quot;#f59e0b&quot;}" svgwriter:hash="d5e5d4616a724207">
+    <circle cx="50" cy="50" r="42" fill="#e2e8f0"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="10" stroke-dasharray="158.4 264" transform="rotate(-90 50 50)"/>
+    <text x="50" y="58" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">60%</text>
+  </g>
+  <g transform="translate(230 10)" svgwriter:smart="__main__.Dial" svgwriter:params="{&quot;value&quot;:0.9,&quot;color&quot;:&quot;#10b981&quot;}" svgwriter:hash="c959e05c2e3b23ef">
+    <circle cx="50" cy="50" r="42" fill="#e2e8f0"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="10" stroke-dasharray="237.6 264" transform="rotate(-90 50 50)"/>
+    <text x="50" y="58" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">90%</text>
+  </g>
+</svg>

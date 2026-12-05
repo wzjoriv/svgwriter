@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="130.0041" viewBox="-2.5 -2.5 153 99.4531" version="1.1">
+  <defs>
+    <linearGradient id="s321beb-linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <g svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;background&quot;:{&quot;$child&quot;:[0]},&quot;gap&quot;:8}" svgwriter:hash="9cd8ae10e58cdcbc">
+    <rect x="0" y="0" width="148" height="94.4531" rx="12" fill="white" stroke="#e2e8f0"/>
+    <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Temperature</text>
+    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">21 &#176;C</text>
+    <g transform="translate(14 72.4531)" svgwriter:smart="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.55}" svgwriter:hash="171b3abc9249f446">
+      <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+      <rect x="0" y="0" width="66" height="8" rx="4" fill="url(#linearGradient16)"/>
+    </g>
+  </g>
+</svg>
