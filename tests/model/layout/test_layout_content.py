@@ -125,3 +125,40 @@ def test_shorthands_round_trip_as_parameters():
     reopened = svg.Document.from_string(str(doc))
     stack = next(element for element in reopened.root.iter() if isinstance(element, svg.VStack))
     assert stack.radius == 4 and stack.background.rx == 4
+
+
+@pytest.mark.parametrize(("mode", "expected"), [("contain", svg.BBox(0, 25, 100, 50)),
+                                                 ("cover", svg.BBox(-50, 0, 200, 100)),
+                                                 ("fill", svg.BBox(0, 0, 100, 100))])
+def test_fit_modes(mode, expected):
+    assert svg.rect(0, 0, 40, 20).fit(svg.BBox(0, 0, 100, 100), mode=mode).bbox == expected
+
+
+def test_fit_into_an_element_at_a_corner_and_groups():
+    frame = svg.rect(10, 10, 50, 50)
+    group = svg.group(svg.circle(0, 0, 5), svg.circle(20, 0, 5)).rotate(10)
+    group.fit(frame, at="top_left")
+    box = group.bbox
+    assert (round(box.x, 6), round(box.y, 6), round(box.width, 6)) == (10, 10, 50)
+
+
+def test_fit_size_pair_keeps_the_corner_and_images_fit():
+    image = svg.Image(np.zeros((4, 8, 3)), x=3, y=4).fit((16, 16))
+    assert image.bbox == svg.BBox(3, 8, 16, 8)
+
+
+def test_fit_rejects_bad_input():
+    with pytest.raises(ValueError, match="mode"):
+        svg.rect(0, 0, 1, 1).fit((2, 2), mode="stretch")
+    with pytest.raises(TypeError):
+        svg.group().fit((2, 2))
+
+
+def test_nested_document_fits_by_its_viewport():
+    page = svg.Document(40, 20)
+    page += svg.rect(0, 0, 40, 20)
+    holder = svg.group(page)
+    holder.fit(svg.BBox(0, 0, 10, 10))
+    assert holder.bbox == svg.BBox(0, 2.5, 10, 5)
+    view = holder[0].fit(svg.BBox(0, 0, 80, 80))
+    assert view.bbox == svg.BBox(0, 20, 80, 40) and 'viewBox="0 0 40 20"' in str(view)
