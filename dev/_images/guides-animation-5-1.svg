@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120" version="1.1">
+  <text x="10" y="40" font-size="28"><tspan visibility="hidden">H</tspan><tspan visibility="hidden">e</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">o</tspan> <tspan visibility="hidden">t</tspan><tspan visibility="hidden">h</tspan><tspan visibility="hidden">e</tspan><tspan visibility="hidden">r</tspan><tspan visibility="hidden">e</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="1">H<tspan visibility="hidden">ello there</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="1"><tspan visibility="hidden">H</tspan>e<tspan visibility="hidden">llo there</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0.85"><tspan visibility="hidden">He</tspan>l<tspan visibility="hidden">lo there</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0.65"><tspan visibility="hidden">Hel</tspan>l<tspan visibility="hidden">o there</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0.45"><tspan visibility="hidden">Hell</tspan>o<tspan visibility="hidden"> there</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0.25"><tspan visibility="hidden">Hello </tspan>t<tspan visibility="hidden">here</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0.05"><tspan visibility="hidden">Hello t</tspan>h<tspan visibility="hidden">ere</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0"><tspan visibility="hidden">Hello th</tspan>e<tspan visibility="hidden">re</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0"><tspan visibility="hidden">Hello the</tspan>r<tspan visibility="hidden">e</tspan></text>
+  <text x="10" y="40" font-size="28" opacity="0"><tspan visibility="hidden">Hello ther</tspan>e</text>
+  <text x="10" y="90" font-size="28"><tspan visibility="visible">T</tspan><tspan visibility="visible">y</tspan><tspan visibility="visible">p</tspan><tspan visibility="visible">e</tspan><tspan visibility="visible">d</tspan> <tspan visibility="hidden">i</tspan><tspan visibility="hidden">n</tspan> <tspan fill="tomato"><tspan visibility="hidden">p</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">a</tspan><tspan visibility="hidden">c</tspan><tspan visibility="hidden">e</tspan></tspan></text>
+</svg>

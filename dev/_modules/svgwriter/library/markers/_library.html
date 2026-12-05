@@ -330,13 +330,14 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">with_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Marker</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">marker</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BAR_WIDTH</span><span class="p">,</span> <span class="n">BOX</span><span class="p">,</span> <span class="n">CHEVRON_WIDTH</span><span class="p">,</span> <span class="n">FALLBACK_INK</span><span class="p">,</span> <span class="n">MARKER_SIZE</span><span class="p">,</span> <span class="n">ROLE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BAR_WIDTH</span><span class="p">,</span> <span class="n">BOX</span><span class="p">,</span> <span class="n">CHEVRON_WIDTH</span><span class="p">,</span> <span class="n">FALLBACK_INK</span><span class="p">,</span> <span class="n">MARKER_SIZE</span><span class="p">,</span> <span class="n">REF_DIGITS</span><span class="p">,</span> <span class="n">ROLE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
@@ -358,12 +359,30 @@
                   <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_line_end</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Where a head pointing right meets the line's end: far enough back from its tip to cover that end.</span>
+
+<span class="sd">    The head narrows to nothing at the tip, so a line ending there pokes out beside it. The line is</span>
+<span class="sd">    ``BOX / size`` wide in the drawing box (the marker is *size* stroke widths across); its end, butt or</span>
+<span class="sd">    round, is covered where a circle that wide fits between the head's two edges. The tip then reaches</span>
+<span class="sd">    about one stroke width (1.12) past the line's end.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">BOX</span>
+    <span class="n">half_stroke</span> <span class="o">=</span> <span class="n">BOX</span> <span class="o">/</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">BOX</span> <span class="o">-</span> <span class="n">half_stroke</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">)</span> <span class="o">/</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="n">REF_DIGITS</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="arrow">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.markers.arrow">[docs]</a>
 <span class="nd">@marker</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">arrow</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MARKER_SIZE</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span>
           <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Marker</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A filled triangular arrowhead whose tip sits on the line's end.</span>
+<span class="w">    </span><span class="sd">"""A filled triangular arrowhead pointing past the line's end.</span>
+
+<span class="sd">    The head covers the end of the line (butt or round), so a thick line does not show beside its</span>
+<span class="sd">    narrowing tip: the tip reaches about one stroke width past the line's end. At the start of a line</span>
+<span class="sd">    (``marker_start``) the head points backwards, away from the line (``orient="auto-start-reverse"``).</span>
 
 <span class="sd">    Every marker is sized in stroke widths, so a thicker line gets a proportionally larger head, and</span>
 <span class="sd">    turns with the line (``orient="auto"``).</span>
@@ -391,9 +410,10 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; head = svg.markers.arrow(color="red")</span>
 <span class="sd">    &gt;&gt;&gt; head.get("orient"), head.get("refX"), head[0].get("fill")</span>
-<span class="sd">    ('auto', 10.0, 'red')</span>
+<span class="sd">    ('auto-start-reverse', 7.7639, 'red')</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">)]),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">BOX</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"orient"</span><span class="p">,</span> <span class="s2">"auto-start-reverse"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">)]),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">_line_end</span><span class="p">(</span><span class="n">size</span><span class="p">),</span> <span class="n">kwargs</span><span class="p">)</span></div>
 
 
 
@@ -402,7 +422,7 @@
 <span class="nd">@marker</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">open_arrow</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">MARKER_SIZE</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span>
                <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Marker</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""An open chevron arrowhead (``&gt;``) whose point sits on the line's end.</span>
+<span class="w">    </span><span class="sd">"""An open chevron arrowhead (``&gt;``) pointing past the line's end, which it covers as :func:`arrow` does.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -422,7 +442,8 @@
 <span class="sd">    """</span>
     <span class="n">chevron</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span> <span class="o">-</span> <span class="n">CHEVRON_WIDTH</span><span class="p">),</span>
                        <span class="p">(</span><span class="n">BOX</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">CHEVRON_WIDTH</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">CHEVRON_WIDTH</span><span class="p">)])</span>
-    <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">chevron</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">BOX</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"orient"</span><span class="p">,</span> <span class="s2">"auto-start-reverse"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">chevron</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">_line_end</span><span class="p">(</span><span class="n">size</span><span class="p">),</span> <span class="n">kwargs</span><span class="p">)</span></div>
 
 
 

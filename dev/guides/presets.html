@@ -450,7 +450,11 @@ distortions and the gallery of every filter on one sample are in the <a class="r
 </figure>
 <p>A marker can be given by its preset name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>; an unknown name suggests the closest), and equal definitions are written once: three lines with <code class="docutils literal notranslate"><span class="pre">marker_end=svg.markers.arrow()</span></code> share one <code class="docutils literal notranslate"><span class="pre">&lt;marker&gt;</span></code>. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an <code class="docutils literal notranslate"><span class="pre">id=</span></code>, stay separate.</p>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/marker_catalogue.svg" alt="Every built-in marker" style="aspect-ratio:420/250;width:100%;max-width:420px"></p><p>Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
-(<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>.</p>
+(<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>. An arrowhead covers
+the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
+about one stroke width past the line’s end. At the start of a line the arrowheads point backwards,
+away from the line. A marker given by name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>) is drawn in the line’s stroke colour
+as it is when the document is written, so a stroke changed later, or by an effect, is followed.</p>
 </section>
 <section id="effects">
 <h2>Effects<a class="headerlink" href="#effects" title="Link to this heading">¶</a></h2>
