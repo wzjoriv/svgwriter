@@ -11,6 +11,7 @@ __all__ = [
     "MULTI_ROWS",
     "FOLLOWERS",
     "ISOLATED_LAYERS",
+    "PART_LAYER",
     "ROLE_CLASS_RE",
     "EFFECT_FREE",
     "HOVER_SHEET_ID",
@@ -127,6 +128,9 @@ __all__ = [
     "MARKER_SHORTHAND",
     "MOTION_HELPERS",
     "STAGGER_UNITS",
+    "WIPE_MASK",
+    "WIPE_PAD",
+    "WIPE_SIDES",
     "MARKER_CLIP_ID",
     "MARKABLE",
     "MARKER_FREE",
@@ -480,8 +484,15 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
-STAGGER_UNITS: Final = ("child", "letter", "word", "line")
-"""What ``Motion.stagger(by=)`` steps through: child elements, or the letters, words or lines of text."""
+WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
+"""Where ``Motion.wipe`` starts its reveal: a side, or the centre (a growing circle)."""
+WIPE_PAD: Final = 0.01
+WIPE_MASK: Final = "_wipe_mask"
+"""Set on the mask of a soft wipe, so a later wipe of the same element narrows it instead of replacing it."""
+"""Share of its size a soft wipe reaches past the element, so anti-aliased edges are covered."""
+STAGGER_UNITS: Final = ("child", "letter", "word", "line", "subpath")
+"""What ``Motion.stagger(by=)`` steps through: child elements, the letters, words or lines of text, or the
+subpaths of paths."""
 
 PAGE_LENGTH_DIGITS: Final = 9
 """Decimal places kept when a length converts to user units of a physically sized page."""
@@ -494,6 +505,8 @@ TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
+PART_LAYER: Final = "_part_layer"
+"""Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
 ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})

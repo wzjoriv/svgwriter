@@ -8,6 +8,7 @@ import difflib
 import functools
 import inspect
 from collections.abc import Callable
+from copy import copy
 from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 
 from ..._internal._animation._scenes import scene_of
@@ -15,11 +16,16 @@ from ..._internal._constants import (
     BLINK_VALUES,
     CONTAINERS,
     CREATE_DRAW_SHARE,
+    FOLLOWERS,
     FOREVER,
     ISOLATED_LAYERS,
     MOTION_HELPERS,
+    PART_LAYER,
     STAGGER_UNITS,
     SUGGESTIONS,
+    WIPE_MASK,
+    WIPE_PAD,
+    WIPE_SIDES,
     WRITE_LAG,
 )
 from ..._internal._errors import UnknownNameError
@@ -90,7 +96,93 @@ def _texts(element: Element) -> list[Text]:
     settle(element)
     texts =[node for node in element.iter() if node.tag == "text"]
     layers = {id(layer) for text in texts for layer in text.__dict__.get(ISOLATED_LAYERS, {}).values()}
-    return [cast("Text", text) for text in texts if id(text) not in layers]
+    return [cast("Text", text) for text in texts if id(text) not in layers and not text.__dict__.get(PART_LAYER)]
+
+
+def _paths(element: Element) -> list[Element]:
+    """The ``<path>`` elements in *element* (itself included), without the layers a stagger made of them."""
+    return [node for node in element.iter() if node.tag == "path" and not node.__dict__.get(PART_LAYER)]
+
+
+def _subpath_layers(path: Element) -> list[Element]:
+    """Move each subpath of *path* onto a ``<path>`` of its own with the same style, placed right after it.
+
+    *path* stays, hidden, so its geometry and id still answer; the layers draw it piece by piece.
+    """
+    from .shapes import Path
+
+    pieces = path.local_outline().subpaths()  # type: ignore[attr-defined]
+    keep = {key: value if isinstance(value, str) else copy(value) for key, value in path.attributes.items()
+            if key not in ("id", "d")}
+    layers = []
+    for piece in pieces:
+        layer = Path(str(piece), attrs=keep)
+        vars(layer)[PART_LAYER] = True
+        layers.append(layer)
+    path.set("visibility", "hidden")
+    parent = path.parent
+    if parent is None:
+        path.__dict__.setdefault(FOLLOWERS, []).extend(layers)
+    else:
+        at = parent.children.index(path) + 1
+        for offset, layer in enumerate(layers):
+            parent.insert(at + offset, layer)
+    return layers
+
+
+def _accepted(element: Element) -> str:
+    """How *element* can be staggered, for an error message."""
+    kinds = ["'child'"]
+    if any(True for _ in _paths(element)):
+        kinds.append("'subpath'")
+    if any(node.tag == "text" for node in element.iter()):
+        kinds += ["'letter'", "'word'", "'line'"]
+    return f"<{element.tag}> staggers by {' or '.join(kinds)}"
+
+
+def _soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, Any]) -> Element:
+    """A ``<mask>`` over *box* whose gradient-painted shape sweeps in from *side* (grows, for the centre).
+
+    The shape carries an opaque part as large as the box and a fading edge *soft* times the box's size;
+    its gradient is in its own bounding box, so moving the shape (or growing the circle) moves the edge.
+    """
+    import math
+
+    from .paint import LinearGradient, Mask, RadialGradient, Stop
+    from .shapes import Circle, Rect
+
+    def stops(solid: float) -> list[Stop]:
+        return [Stop(offset=0, stop_color="white"), Stop(offset=round(solid, 6), stop_color="white"),
+                Stop(offset=1, stop_color="white", stop_opacity=0)]
+
+    def sweep(shape: Element, name: str, start: float, end: float) -> None:
+        first, last = (end, start) if out else (start, end)
+        shape.set(name, first)
+        shape.append(Animate(attribute_name=name, from_=first, to=last, **clock))
+
+    pad = max(box.width, box.height) * WIPE_PAD
+    if side == "center":
+        reach = math.hypot(box.width, box.height) / 2 + pad
+        shape: Element = Circle(box.x + box.width / 2, box.y + box.height / 2, 0,
+                                fill=RadialGradient(*stops(1 / (1 + soft))))
+        sweep(shape, "r", 0, reach * (1 + soft))
+    else:
+        horizontal = side in ("left", "right")
+        size = box.width if horizontal else box.height
+        span, edge = size + 2 * pad, size * soft
+        forward = side in ("left", "top")
+        far = (1, 0) if horizontal else (0, 1)
+        (x1, y1), (x2, y2) = ((0, 0), far) if forward else (far, (0, 0))
+        paint = LinearGradient(*stops(span / (span + edge)), x1=x1, y1=y1, x2=x2, y2=y2)
+        low = (box.x if horizontal else box.y) - pad
+        if horizontal:
+            shape = Rect(0, box.y - pad, span + edge, box.height + 2 * pad, fill=paint)
+        else:
+            shape = Rect(box.x - pad, 0, box.width + 2 * pad, span + edge, fill=paint)
+        hidden, shown = (low - span - edge, low) if forward else (low + span, low - edge)
+        sweep(shape, "x" if horizontal else "y", hidden, shown)
+    return Mask(shape, mask_units="userSpaceOnUse", x=box.x - pad, y=box.y - pad,
+                width=box.width + 2 * pad, height=box.height + 2 * pad)
 
 
 def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
@@ -409,25 +501,99 @@ class Motion(TransformPresets):
             _create(piece, length, paint, run, start, freeze, ease=ease)
         return self
 
-    def wipe(self, side: str = "left", dur: float | None = None, *, begin: float = 0.0,
-             repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Reveal the element from one side (``left``, ``right``, ``top``, ``bottom``) with a growing clip."""
+    def wipe(self, side: str = "left", dur: float | None = None, *, soft: float = 0.0, out: bool = False,
+             begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+             ease: EaseLike | None = None) -> Motion:
+        """Reveal the element from one side, or from its centre, behind a moving edge.
+
+        Parameters
+        ----------
+        side : str, optional
+            Where the reveal starts: ``"left"``, ``"right"``, ``"top"``, ``"bottom"``, or ``"center"``
+            for a circle growing from the middle. Defaults to ``"left"``.
+        dur : float, optional
+            Seconds the reveal takes. Defaults to None, the theme's motion duration (1 s unless set).
+        soft : float, optional
+            Width of a feathered edge, as a share of the element's size: the element fades in across
+            its pixels behind the edge instead of appearing under a hard one. ``0`` is a hard edge.
+            Defaults to 0.0.
+        out : bool, optional
+            Run backwards, so the element disappears towards *side*. Defaults to False.
+        begin : float, optional
+            Seconds before it starts. Defaults to 0.0.
+        repeat : float or str, optional
+            ``repeatCount``: a number or ``"indefinite"``. Defaults to None (once).
+        freeze : bool, optional
+            Keep the end state. Defaults to True.
+        ease : str or callable, optional
+            Easing name or curve. Defaults to None, the theme's motion easing (linear unless set).
+
+        Returns
+        -------
+        Motion
+            This object, for chaining.
+
+        Raises
+        ------
+        ValueError
+            If *side* is not one of the names above, or *soft* is negative.
+        TypeError
+            If the element has no size.
+
+        Notes
+        -----
+        A hard edge is a growing clip. A soft edge, and the centre, are a ``<mask>`` holding a shape
+        painted with a gradient (white behind the edge, fading to transparent across it); the shape
+        moves, or the circle grows, by animating its plain position or radius, which every SVG viewer
+        plays. Equal gradients are written once.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 100, 40)
+        >>> _ = card.animate.wipe("left", 1, soft=0.25)
+        >>> card.get("mask") is not None, card.get("clip-path") is None
+        (True, True)
+        >>> _ = svg.circle(0, 0, 10).animate.wipe("center", 0.5, soft=0.5, out=True)
+        """
         dur, ease = motion_defaults(self.element, dur, ease)
         from .shapes import Rect
 
+        if side not in WIPE_SIDES:
+            raise ValueError(f"wipe side {side!r}: use one of {', '.join(map(repr, WIPE_SIDES))}")
+        if soft < 0:
+            raise ValueError(f"soft is a share of the element's size, 0 or more; got {soft}")
         box = self.element.local_bbox  # type: ignore[attr-defined]
         if box is None:
             raise TypeError(f"<{self.element.tag}> has no size to wipe")
+        clock = timing(dur, begin, repeat, freeze, ease)
+        if soft > 0 or side == "center":
+            window = _soft_window(box, side, soft, out, clock)
+            window.__dict__[WIPE_MASK] = True
+            earlier = getattr(self.element.attributes.get("mask"), "element", None)
+            if earlier is not None and earlier.__dict__.get(WIPE_MASK):  # a later wipe narrows the earlier one
+                from .structure import Group
+
+                inner = Group()
+                for child in list(earlier.children):
+                    earlier.remove(child)
+                    inner.add(child)
+                inner.mask = window  # type: ignore[attr-defined]
+                earlier.add(inner)
+            else:
+                self.element.mask = window  # type: ignore[attr-defined]
+            return self
         horizontal = side in ("left", "right")
         window = Rect(box.x, box.y, 0 if horizontal else box.width, box.height if horizontal else 0)
         size_name, full = ("width", box.width) if horizontal else ("height", box.height)
-        window.append(Animate(attribute_name=size_name, from_=0, to=full,
-                              **timing(dur, begin, repeat, freeze, ease)))
+        window.set(size_name, full if out else 0)
+        window.append(Animate(attribute_name=size_name, from_=full if out else 0, to=0 if out else full, **clock))
         if side in ("right", "bottom"):
             position, start = ("x", box.x + box.width) if horizontal else ("y", box.y + box.height)
-            window.set(position, start)
-            window.append(Animate(attribute_name=position, from_=start, to=box.x if horizontal else box.y,
-                                  **timing(dur, begin, repeat, freeze, ease)))
+            end = box.x if horizontal else box.y
+            window.set(position, end if out else start)
+            window.append(Animate(attribute_name=position, from_=end if out else start, to=start if out else end,
+                                  **clock))
         self.element.clip(window)  # type: ignore[attr-defined]
         return self
 
@@ -438,7 +604,8 @@ class Motion(TransformPresets):
         Each character appears at once (like ``show``) in turn; spaces take a turn too, like a key
         press, and *ease* spaces the turns over *dur*. The text stays as written: each character is
         wrapped in place in a hidden ``<tspan>``, so styled ranges and range effects made earlier
-        keep working and type along. On a group, its texts type one after another.
+        keep working and type along. On a group, its texts type one after another. Only text types;
+        to draw a path piece by piece, use ``stagger("draw", by="subpath")``.
 
         Parameters
         ----------
@@ -569,9 +736,11 @@ class Motion(TransformPresets):
     def stagger(self, preset: str, step: float | None = None, *, by: str = "child", **options: Any) -> Motion:
         """Run *preset* on each part of the element in turn, each starting *step* seconds after the last.
 
-        The parts are the child elements, or with *by* the letters, words or lines of the text. These
-        stay live text: each part moves onto a layer of its own, as with ``text[a:b].animate``. Spaces
-        are not parts and take no turn.
+        The parts are the child elements, or with *by* the letters, words or lines of the text, or the
+        subpaths of a path. Each part moves onto a small element of its own placed right after the
+        original, which stays hidden: text parts stay live text, in their styles and places, and a
+        subpath keeps the path's style (on its own, so a hole drawn as a subpath fills in). Spaces are
+        not parts and take no turn.
 
         Parameters
         ----------
@@ -582,8 +751,9 @@ class Motion(TransformPresets):
             (0.2 s unless set).
         by : str, optional
             ``"child"`` (each child element), ``"letter"``, ``"word"`` or ``"line"`` (the lines of a
-            text block: spans placed with their own ``x`` or ``y``). On a group, every text in it takes
-            part, one after another. Defaults to ``"child"``.
+            text block: spans placed with their own ``x`` or ``y``), or ``"subpath"`` (each piece of a
+            ``<path>`` that starts with a move, such as the strokes of a handwritten word). On a group,
+            every text or path in it takes part, one after another. Defaults to ``"child"``.
         **options
             The preset's options. ``begin`` (``at`` for ``show`` and ``hide``) is when the first part
             starts.
@@ -598,7 +768,8 @@ class Motion(TransformPresets):
         ValueError
             If *by* is not one of the parts above.
         TypeError
-            If *by* asks for letters, words or lines of an element that holds no text.
+            If *by* asks for letters, words or lines of an element that holds no text, or subpaths of
+            one that holds no path; the message names what that element staggers by.
 
         See Also
         --------
@@ -615,6 +786,11 @@ class Motion(TransformPresets):
         >>> _ = words.text("one two", x=0, y=10).animate.stagger("show", 0.5, by="word")
         >>> [str(layer.children[-1].get("begin")) for layer in words.children[1:]]
         ['0s', '0.5s']
+        >>> strokes = svg.group()
+        >>> word = strokes.path("M0 0 L10 0 M0 5 L10 5", stroke="black")
+        >>> _ = word.animate.stagger("draw", 0.5, by="subpath", dur=0.4)
+        >>> [str(piece.get("d")) for piece in strokes.children[1:]], word.get("visibility")
+        (['M0 0 L10 0', 'M0 5 L10 5'], 'hidden')
         """
         if by not in STAGGER_UNITS:
             raise ValueError(f"stagger by {by!r}: use one of {', '.join(map(repr, STAGGER_UNITS))}")
@@ -631,14 +807,26 @@ class Motion(TransformPresets):
             return self
         from .text import CharacterRange
 
+        if by == "subpath":
+            paths = _paths(self.element)
+            if not paths:
+                raise TypeError(f"stagger by 'subpath' needs a <path>; {_accepted(self.element)}")
+            layers = [layer for path in paths for layer in _subpath_layers(path)]
+            for index, layer in enumerate(layers):
+                _start(getattr(Motion(layer), preset), begin + index * gap, options)
+            return self
         texts = _texts(self.element)
         if not texts:
-            raise TypeError(f"stagger by {by!r} needs text; <{self.element.tag}> holds none")
-        ranges = [(text, unit) for text in texts for unit in text._parts(by)]
-        for index in reversed(range(len(ranges))):  # each layer goes right after its text: last first
-            text, (start, stop) = ranges[index]
-            part = CharacterRange(text, start, stop).animate
-            _start(getattr(part, preset), begin + index * gap, options)
+            raise TypeError(f"stagger by {by!r} needs text; {_accepted(self.element)}")
+        index = 0
+        for text in texts:
+            units = text._parts(by)
+            layers = text._part_layers(units)
+            if layers is None:  # text on a path: each part on a full copy of the text
+                layers = [CharacterRange(text, start, stop).isolate() for start, stop in reversed(units)][::-1]
+            for layer in layers:
+                _start(getattr(Motion(layer), preset), begin + index * gap, options)
+                index += 1
         return self
 
 
