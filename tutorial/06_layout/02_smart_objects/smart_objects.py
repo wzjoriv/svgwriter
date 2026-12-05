@@ -12,10 +12,12 @@ import svgwriter as svg
 
 # %% [markdown]
 # Make your own shape by subclassing `svg.Group`: the constructor takes the settings and adds the parts.
-# That is all a smart object needs.
+# That is all a smart object needs. The coloured arc is a dashed ring: one dash as long as *value* of the
+# ring's length, then a gap for the rest.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
+RING = 2 * np.pi * 42  # the length of a ring of radius 42
 
 
 class Dial(svg.Group):
@@ -23,9 +25,9 @@ class Dial(svg.Group):
 
     def __init__(self, value: float, *, color: str = "#0ea5e9", **kwargs: object) -> None:
         super().__init__(**kwargs)
-        self.add(svg.circle(50, 50, 42, fill="#e2e8f0"))
+        self.add(svg.circle(50, 50, 42, fill="none", stroke="#e2e8f0", stroke_width=10))
         self.add(svg.circle(50, 50, 42, fill="none", stroke=color, stroke_width=10,
-                            stroke_dasharray=(264 * value, 264), transform="rotate(-90 50 50)"))
+                            stroke_dasharray=(RING * value, RING), transform="rotate(-90 50 50)"))
         self.add(svg.text(f"{value:.0%}", x=50, y=58, font_size=22, text_anchor="middle", fill="#0f172a",
                           font_family=FONT))
 
@@ -78,7 +80,8 @@ class Thermometer:
 
 # %% [markdown]
 # Objects that show themselves in Jupyter with `_repr_svg_` or `_repr_png_` work too, and so does a plain
-# numpy array of colours.
+# numpy array of colours. The last item is a dial taken from the opened file: `opened[1]` is its first
+# `Dial`, after the background rect.
 
 # %%
 class Swatch:
@@ -98,7 +101,7 @@ board.rect(0, 0, 440, 130, fill="#f8fafc")
 board.add(Thermometer(28)).place(20, 10, at="top_left")
 board.add(Swatch()).place(90, 15, at="top_left")
 board.add(heat).scale(1.5).place(210, 15, at="top_left")
-board.add(opened[2].clone()).place(320, 15, at="top_left")
+board.add(opened[1].clone()).place(320, 15, at="top_left")
 board
 
 # %% [markdown]

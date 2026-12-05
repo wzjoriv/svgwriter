@@ -95,14 +95,14 @@ svg.Document.open(next(path for path in cards if path.name.endswith("link.svg"))
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 Both cards, the wide link preview and the square post, come from one component that lays itself out from
-the page size. Here they are side by side.
+the page size. Here they are side by side in an `HStack`, each shown 315 units tall.
 
 ```python
 wide = svg.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
 square = svg.Document.open(next(path for path in cards if path.name.endswith("square.svg")))
-both = svg.Document(600 + 20 + 315, 315)
-both += svg.Image(wide.rasterize(scale=0.5), 0, 0, 600, 315)
-both += svg.Image(square.rasterize(scale=315 / 1080), 620, 0, 315, 315)
+both = svg.Document()
+both += svg.HStack(svg.Image(wide.rasterize(scale=0.5), width=600, height=315),
+                   svg.Image(square.rasterize(scale=315 / 1080), width=315, height=315), gap=20)
 both
 ```
 
