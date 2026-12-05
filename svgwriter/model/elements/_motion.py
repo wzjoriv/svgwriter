@@ -117,7 +117,7 @@ def _subpath_layers(path: Element) -> list[Element]:
     layers = []
     for piece in pieces:
         layer = Path(str(piece), attrs=keep)
-        layer.__dict__[PART_LAYER] = True
+        vars(layer)[PART_LAYER] = True
         layers.append(layer)
     path.set("visibility", "hidden")
     parent = path.parent
@@ -171,9 +171,9 @@ def _soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, A
         size = box.width if horizontal else box.height
         span, edge = size + 2 * pad, size * soft
         forward = side in ("left", "top")
-        far = {"x2": 1, "y2": 0} if horizontal else {"x2": 0, "y2": 1}
-        ends = {"x1": 0, "y1": 0, **far} if forward else {"x1": far["x2"], "y1": far["y2"], "x2": 0, "y2": 0}
-        paint = LinearGradient(*stops(span / (span + edge)), **ends)
+        far = (1, 0) if horizontal else (0, 1)
+        (x1, y1), (x2, y2) = ((0, 0), far) if forward else (far, (0, 0))
+        paint = LinearGradient(*stops(span / (span + edge)), x1=x1, y1=y1, x2=x2, y2=y2)
         low = (box.x if horizontal else box.y) - pad
         if horizontal:
             shape = Rect(0, box.y - pad, span + edge, box.height + 2 * pad, fill=paint)

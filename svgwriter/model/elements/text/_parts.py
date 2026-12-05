@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from copy import copy as shallow
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, PART_LAYER
 from ...._internal._numbers import format_number
@@ -78,7 +78,7 @@ _PLACEMENT = frozenset({"x", "y", "dx", "dy", "rotate", "textLength", "lengthAdj
 """Attributes a part's layer does not copy: it places every character itself."""
 
 
-def _own(element: Element) -> dict[str, object]:
+def _own(element: Element) -> dict[str, Any]:
     """*element*'s attributes a part's layer keeps: its style, not where it placed the characters."""
     kept = {key: value if isinstance(value, str) else shallow(value) for key, value in element.attributes.items()
             if key not in _PLACEMENT}
