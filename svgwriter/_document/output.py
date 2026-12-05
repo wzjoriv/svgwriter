@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from .._internal._color._icc_output import IccLike, RenderingIntent
     from ..document import Document
     from ..model.attributes.protocols import TextSink
-    from ..model.elements.structure import Svg
+    from ..model.elements.structure import Image, Svg
     from ..types import ColorLike, PathLike, Renderer, Update
 
 
@@ -227,6 +227,46 @@ class Output:
         with self._prepared():
             return rasterize_prepared(cast("Document", self), scale=scale, pixels=pixels, padding=padding, background=background,
                                       snapshot=snapshot)
+
+    def to_image(self, *, scale: float = 1.0, padding: float = 0.0, background: ColorLike | None = None) -> Image:
+        """A picture of the page: an ``<image>`` rendered at *scale* and sized to the page in user units.
+
+        Adding the document itself (``doc.add(other)``, ``svg.HStack(other, ...)``) keeps it vector;
+        a picture is for when pixels are wanted (heavy content, effects to bake, raster-only targets).
+
+        Parameters
+        ----------
+        scale : float, optional
+            Pixels per user unit; 2 or more keeps it sharp on high-density screens. Defaults to 1.0.
+        padding : float, optional
+            Margin around the content, in user units. Defaults to 0.0.
+        background : str or Color, optional
+            Background colour. Defaults to None (transparent).
+
+        Returns
+        -------
+        Image
+            The picture at ``(0, 0)``, as wide and tall as the page in user units.
+
+        See Also
+        --------
+        rasterize : The pixels as an array.
+        svgwriter.Rect.to_image : The same for one element.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 20)
+        >>> _ = doc.circle(10, 10, 8)
+        >>> picture = doc.to_image(scale=3)
+        >>> picture.bbox, picture.pixels.color.shape[:2]
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), (60, 120))
+        """
+        from ..model.elements.structure import Image
+
+        pixels = self.rasterize(scale=scale, padding=padding, background=background)
+        height, width = pixels.shape[:2]
+        return Image(pixels, 0, 0, width / scale, height / scale)
 
     def proof(self, icc: IccLike, *, intent: RenderingIntent | None = None,
               gamut_warning: bool | ColorLike = False, scale: float = 1.0, dpi: float | None = None) -> Document:

@@ -162,3 +162,12 @@ def test_nested_document_fits_by_its_viewport():
     assert holder.bbox == svg.BBox(0, 2.5, 10, 5)
     view = holder[0].fit(svg.BBox(0, 0, 80, 80))
     assert view.bbox == svg.BBox(0, 20, 80, 40) and 'viewBox="0 0 40 20"' in str(view)
+
+
+def test_document_picture_is_page_sized():
+    doc = svg.Document(40, 20)
+    doc += svg.circle(10, 10, 8)
+    picture = doc.to_image(scale=2)
+    assert picture.bbox == svg.BBox(0, 0, 40, 20)
+    assert picture.pixels.color.shape[:2] == (40, 80)
+    assert svg.HStack(picture, doc.to_image())[1].bbox.x == 40
