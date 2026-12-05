@@ -511,10 +511,10 @@ class Placement(_Host):
         return spaced(space_matrix(self).inverse().map(float(point[0]), float(point[1])), self)  # type: ignore[arg-type]
 
     def _named_point(self, name: str) -> Point:
-        box = self.bbox
+        box = cached_box(self, "bbox", self._bbox)  # type: ignore[arg-type]  # unmarked: the hot path
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
-        return BBox.point(box, name)  # the plain point: callers mark or convert it themselves
+        return box.point(name)  # type: ignore[no-any-return]
 
     @property
     def bbox(self) -> BBox | None:
