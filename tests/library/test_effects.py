@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import BROWSING
 
 
 def _line() -> tuple[svg.Document, svg.Text]:
@@ -82,7 +83,7 @@ class TestRanges:
 
 
 class TestAnimation:
-    @pytest.mark.parametrize("name", svg.effects.__all__)
+    @pytest.mark.parametrize("name", [n for n in svg.effects.__all__ if n not in BROWSING])
     def test_animates_unless_asked_not_to(self, name: str) -> None:
         still_doc, still = _line()
         moving_doc, moving = _line()
@@ -156,7 +157,7 @@ def _filter_tags(element: svg.Element) -> list[str]:
 
 
 class TestFiltersAsEffects:
-    @pytest.mark.parametrize("name", [name for name in svg.filters.__all__ if name not in svg.effects.__all__])
+    @pytest.mark.parametrize("name", [name for name in svg.filters.__all__ if name not in svg.effects.__all__ and name not in BROWSING])
     def test_every_filter_is_an_effect_setting_it(self, name: str) -> None:
         by_effect = svg.Document(60, 40)
         dot = by_effect.circle(20, 20, 10, fill="teal")

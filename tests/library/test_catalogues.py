@@ -6,11 +6,13 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import BROWSING
 from tests.conftest import wellformed
 
 CATALOGUES = {"pattern": svg.patterns, "filter": svg.filters, "gradient": svg.gradients, "marker": svg.markers,
               "effect": svg.effects}
-ENTRIES = [(kind, name) for kind, module in CATALOGUES.items() for name in module.__all__]
+ENTRIES = [(kind, name) for kind, module in CATALOGUES.items() for name in module.__all__
+           if name not in BROWSING]
 
 
 def _drawing(kind: str, name: str) -> svg.Document:

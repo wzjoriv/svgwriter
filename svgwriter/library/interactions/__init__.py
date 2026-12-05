@@ -11,14 +11,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._hover import add_hover_style
-from ..._internal._presets import INTERACTIONS
+from ..._internal._presets import INTERACTIONS, browsing
 from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_SECONDS
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...types import ColorLike, LengthLike
 
-__all__ = ["button", "highlight", "hover"]
+__all__ = ["button", "get", "highlight", "hover", "list"]
 
 
 @INTERACTIONS
@@ -115,6 +115,8 @@ def highlight(element: Element, *, color: str = "#f59e0b", width: float = HOVER_
     """
     add_hover_style(element, stroke=color, stroke_width=width)
 
+
+list, get = browsing(INTERACTIONS, __name__)[:2]  # pointer behaviour has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 

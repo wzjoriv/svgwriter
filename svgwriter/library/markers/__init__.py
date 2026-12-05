@@ -18,13 +18,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import MARKERS, catalogue
+from ..._internal._presets import MARKERS, browsing, catalogue
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
     from ._library import arrow, bar, diamond, dot, open_arrow, square
 
-__all__ = ["arrow", "bar", "diamond", "dot", "open_arrow", "square"]
+__all__ = ["get", "list", "swatches", "arrow", "bar", "diamond", "dot", "open_arrow", "square"]
 
 MARKERS.seal()
 __getattr__, __dir__ = catalogue(MARKERS, __name__)
+list, get, swatches = browsing(MARKERS, __name__)

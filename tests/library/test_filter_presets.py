@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import BROWSING
 
 ADDED = {
     "grayscale": ["feColorMatrix"],
@@ -245,7 +246,7 @@ def _landscape(look: svg.Filter) -> svg.Document:
     return doc
 
 
-@pytest.mark.parametrize("name", svg.filters.__all__)
+@pytest.mark.parametrize("name", [n for n in svg.filters.__all__ if n not in BROWSING])
 def test_preset_renders_the_same_after_a_write_and_read(name: str) -> None:
     doc = _landscape(getattr(svg.filters, name)())
     memory = doc.rasterize()

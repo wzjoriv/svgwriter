@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from ..types import EffectFunction, InterpolatorFunction, LengthLike, StylerFunction
 
 __all__ = [
+    "BROWSING",
     "ANIMATIONS",
     "BEHAVIORS",
     "CONVERTERS",
@@ -69,7 +70,9 @@ __all__ = [
     "FontPresets",
     "ShapePresets",
     "SizePresets",
+    "browsing",
     "catalogue",
+    "catalogue_sheet",
 ]
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -501,9 +504,105 @@ def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any
         return found
 
     def names() -> list[str]:
-        return sorted(registry.list())
+        return sorted({*registry.list(), *BROWSING})
 
     return lookup, names
+
+
+BROWSING: Final = ("get", "list", "swatches")
+"""The browsing functions every catalogue module has: ``list()``, ``get(name)`` and ``swatches()``."""
+
+
+def catalogue_sheet(registry: Registry[Any]) -> Document:
+    """A document showing each entry of *registry* under its name, sized to fit."""
+    from ..document import Document
+    from ._previews import registry_picture
+
+    picture = registry_picture(registry)
+    box = picture.visual_bbox
+    margin = 8
+    doc = Document(box.width + 2 * margin, box.height + 2 * margin)
+    doc.add(picture)
+    picture.translate(margin - box.x, margin - box.y)
+    return doc
+
+
+def browsing(registry: Registry[Any], module: str) -> tuple[
+        Callable[[], list[str]], Callable[[str], Any], Callable[[], Document]]:
+    """``list``, ``get`` and ``swatches`` for the catalogue module *module* over *registry*.
+
+    Every catalogue module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
+    ``svg.colors`` and ``svg.themes``: ``list()`` names the entries, ``get(name)`` looks one up from a variable
+    and ``swatches()`` is a sheet of them all.
+    """
+    short = module.rsplit(".", 1)[-1]
+    kind = registry.kind.replace("_", " ")
+
+    def list_() -> builtins.list[str]:
+        return sorted(registry.list())
+
+    def get(name: str) -> Any:
+        return registry.get(name)
+
+    def swatches() -> Document:
+        return catalogue_sheet(registry)
+
+    list_.__doc__ = f"""Every {kind} name, built-in and registered, alphabetically.
+
+    Returns
+    -------
+    list of str
+        The names.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> names = svg.{short}.list()
+    >>> names == sorted(names)
+    True
+    """
+    get.__doc__ = f"""The {kind} called *name*; the lookup behind ``svg.{short}.<name>``, for names held in a variable.
+
+    Parameters
+    ----------
+    name : str
+        A {kind} name, as ``list()`` gives it.
+
+    Returns
+    -------
+    object
+        The entry, as ``svg.{short}.<name>`` gives it.
+
+    Raises
+    ------
+    UnknownNameError
+        If there is no such {kind}; the message suggests the closest names.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> first = svg.{short}.list()[0]
+    >>> svg.{short}.get(first) is getattr(svg.{short}, first)
+    True
+    """
+    swatches.__doc__ = f"""A sheet of every {kind} with its name, as a document (``doc.add(svg.{short}.swatches())``).
+
+    Returns
+    -------
+    Document
+        The sheet; a notebook shows it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> sheet = svg.{short}.swatches()
+    >>> sheet.width > 0
+    True
+    """
+    for function, name in ((list_, "list"), (get, "get"), (swatches, "swatches")):
+        function.__name__ = function.__qualname__ = name
+        function.__module__ = module
+    return list_, get, swatches
 
 
 class InteractionPresets(Registry[Callable[..., None]]):

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import FILTERS, catalogue
+from ..._internal._presets import FILTERS, browsing, catalogue
 from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _surface  # noqa: F401
 
 if TYPE_CHECKING:
@@ -36,6 +36,9 @@ if TYPE_CHECKING:
     from ._surface import bevel, duotone, grain, relief
 
 __all__ = [
+    "get",
+    "list",
+    "swatches",
     "bevel",
     "blur",
     "brightness",
@@ -84,3 +87,4 @@ __all__ = [
 
 FILTERS.seal()
 __getattr__, __dir__ = catalogue(FILTERS, __name__)
+list, get, swatches = browsing(FILTERS, __name__)

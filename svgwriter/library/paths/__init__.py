@@ -8,7 +8,7 @@ saved file opens as the class again.
 
 from __future__ import annotations
 
-from ..._internal._presets import SHAPES
+from ..._internal._presets import SHAPES, browsing
 from ..._internal._smart import SMART
 from ._classes import Arrow, Callout, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
 from ._drawing import drawing
@@ -36,18 +36,22 @@ __all__ = [
     "dot",
     "drawing",
     "gear",
+    "get",
     "grid",
     "heart",
+    "list",
     "outline",
     "parametric",
     "regular_polygon",
     "spiral",
     "star",
+    "swatches",
     "wave",
 ]
 
 SHAPES.seal()
 SMART.seal()
+list, get, swatches = browsing(SHAPES, __name__)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
