@@ -498,7 +498,8 @@ same names to move by their bounds:</p>
 <a class="reference internal image-reference" href="../_images/guides-geometry-5-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate; <code class="docutils literal notranslate"><span class="pre">align(target,</span> <span class="pre">at,</span> <span class="pre">to=...)</span></code> moves it onto a
+<p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate (or a point: <code class="docutils literal notranslate"><span class="pre">place(a.center)</span></code>, which
+converts from <code class="docutils literal notranslate"><span class="pre">a</span></code>’s coordinate space like the setters below); <code class="docutils literal notranslate"><span class="pre">align(target,</span> <span class="pre">at,</span> <span class="pre">to=...)</span></code> moves it onto a
 point of another element, box or <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, so <code class="docutils literal notranslate"><span class="pre">a.align(b,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">to=&quot;bottom&quot;)</span></code> stacks <code class="docutils literal notranslate"><span class="pre">a</span></code> under <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
 <p>Elements also have the box’s edges and points as attributes. Reading one gives the edge (a number) or
 point of the element’s bounds; assigning one moves the element so that edge or point lands there:</p>
@@ -549,12 +550,17 @@ value.</p></li>
 always was.</p></li>
 <li><p>Points read from an element still print, compare and unpack as <code class="docutils literal notranslate"><span class="pre">Point(x,</span> <span class="pre">y)</span></code>, and edges are floats.
 The numbers are those of the space they were read in (<code class="docutils literal notranslate"><span class="pre">b.center</span></code> above prints <code class="docutils literal notranslate"><span class="pre">(60,</span> <span class="pre">-90)</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code>, <code class="docutils literal notranslate"><span class="pre">ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">rect</span></code> and <code class="docutils literal notranslate"><span class="pre">image</span></code> made from such points convert when they are added to a
-parent. Path commands (<code class="docutils literal notranslate"><span class="pre">path.line_to(a.center)</span></code>) and other constructors take the numbers as given;
-pass <code class="docutils literal notranslate"><span class="pre">path.from_page(a.to_page(a.center))</span></code> there.</p></li>
+<li><p>Shapes built from such points convert too: <code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code>, <code class="docutils literal notranslate"><span class="pre">ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">rect</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code>,
+<code class="docutils literal notranslate"><span class="pre">polyline</span></code> and <code class="docutils literal notranslate"><span class="pre">polygon</span></code> points, path commands (<code class="docutils literal notranslate"><span class="pre">path.move_to(a.center).line_to(b.top_left)</span></code>), and the
+<code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes and functions given a point. A shape that already has a parent converts each point
+at once; one still being built converts when it is added, and then plain numbers and relative
+offsets (<code class="docutils literal notranslate"><span class="pre">relative=True</span></code>) in it count as being in the same space as its points. Shapes keep their sizes (a circle’s radius) in the units they
+were given in.</p></li>
 <li><p>Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
 edge line is crossed at the element’s centre.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bbox</span></code> and <code class="docutils literal notranslate"><span class="pre">BBox</span></code> values have no space.</p></li>
+<li><p>Boxes measured on an element (<code class="docutils literal notranslate"><span class="pre">bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">exact_bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">visual_bbox</span></code>) remember the space as well, so
+<code class="docutils literal notranslate"><span class="pre">b.center</span> <span class="pre">=</span> <span class="pre">a.bbox.center</span></code> and <code class="docutils literal notranslate"><span class="pre">b.top</span> <span class="pre">=</span> <span class="pre">a.bbox.bottom</span></code> line up too. A box derived from one (<code class="docutils literal notranslate"><span class="pre">union</span></code>)
+and a <code class="docutils literal notranslate"><span class="pre">BBox</span></code> you make yourself have no space.</p></li>
 </ul>
 <p>When you need the numbers, convert explicitly. The page is the document’s user space (its <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>
 units):</p>
