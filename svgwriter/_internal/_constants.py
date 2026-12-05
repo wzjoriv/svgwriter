@@ -127,6 +127,7 @@ __all__ = [
     "MARKER_CLIP_ID",
     "MARKABLE",
     "MARKER_FREE",
+    "MARKED_TOGETHER",
     "URL_OPEN",
     "COLOR_PROPERTIES",
     "COLOR_OPACITIES",
@@ -361,6 +362,8 @@ MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
 MARKABLE: Final = frozenset({"path", "line", "polyline", "polygon"})
 MARKER_FREE: Final = frozenset({"marker", "defs", "clipPath", "mask", "pattern", "symbol"})
+MARKED_TOGETHER: Final = ("filter", "opacity", "mask", "clip-path")
+"""Properties that act on a shape and its markers as one picture, so they move to a group around both."""
 URL_OPEN: Final = "url(#"
 CURRENT_COLOR: Final = "currentColor"
 INHERIT: Final = "inherit"
