@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" version="1.1">
-  <defs>
-    <linearGradient id="sb1525e-linearGradient1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f472b6"/>
-      <stop offset="1" stop-color="#7c3aed"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="480" height="300" rx="24" fill="#0f172a"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#sb1525e-linearGradient1) #b856d2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360" version="1.1">
+  <rect x="0" y="0" width="320" height="360" rx="24" fill="#f0fdf4"/>
+  <line x1="160" y1="110" x2="160" y2="290" stroke="#15803d" stroke-width="6"/>
+  <ellipse cx="190" cy="230" rx="30" ry="11" fill="#22c55e" transform="translate(-4.0192 -15) rotate(-30 190 230)"/>
 </svg>

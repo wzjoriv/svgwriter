@@ -1,26 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360" version="1.1">
   <defs>
-    <linearGradient id="s79dd85-linearGradient1" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="s01a4a6-linearGradient1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f472b6"/>
       <stop offset="1" stop-color="#7c3aed"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="480" height="300" rx="24" fill="#0f172a"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(30 8.0385) rotate(30 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(51.9615 30) rotate(60 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(60 60) rotate(90 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(51.9615 90) rotate(120 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(30 111.9615) rotate(150 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(0 120) rotate(180 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(-30 111.9615) rotate(-150 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(-51.9615 90) rotate(-120 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(-60 60) rotate(-90 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(-51.9615 30) rotate(-60 240 74)"/>
-  <ellipse cx="240" cy="74" rx="16" ry="50" fill="url(#s79dd85-linearGradient1) #b856d2" transform="translate(-30 8.0385) rotate(-30 240 74)"/>
-  <circle cx="240" cy="134" r="30" fill="#fde047"/>
-  <polyline points="24,64 24,24 64,24" fill="none" stroke="#38bdf8" stroke-width="4"/>
-  <polyline points="24,64 24,24 64,24" fill="none" stroke="#38bdf8" stroke-width="4" transform="matrix(-1 0 0 1 480 0)"/>
-  <polyline points="24,64 24,24 64,24" fill="none" stroke="#38bdf8" stroke-width="4" transform="matrix(1 0 0 -1 0 300)"/>
-  <polyline points="24,64 24,24 64,24" fill="none" stroke="#38bdf8" stroke-width="4" transform="translate(392 212) rotate(-180 44 44)"/>
+  <rect x="0" y="0" width="320" height="360" rx="24" fill="#f0fdf4"/>
+  <line x1="160" y1="110" x2="160" y2="290" stroke="#15803d" stroke-width="6"/>
+  <ellipse cx="190" cy="230" rx="30" ry="11" fill="#22c55e" transform="translate(-4.0192 -15) rotate(-30 190 230)"/>
+  <ellipse cx="190" cy="230" rx="30" ry="11" fill="#22c55e" transform="matrix(-0.866 -0.5 -0.5 0.866 413.5641 110.8142)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s01a4a6-linearGradient1) #b856d2"/>
 </svg>

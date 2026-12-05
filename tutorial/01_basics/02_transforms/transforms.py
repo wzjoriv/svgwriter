@@ -1,7 +1,7 @@
 """# Transforms
 
-You will build: a flower badge: one petal turned into a ring, one corner mirrored into a frame and a
-name tag moved into place.
+You will build: a potted flower whose petals are one petal turned round the centre, whose two leaves are one
+leaf and its mirror image, and whose pot is drawn once and moved into place.
 
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 """
@@ -9,60 +9,71 @@ Run it from this folder with ``python transforms.py``, or open ``transforms.ipyn
 import svgwriter as svg
 
 # %% [markdown]
-# Start with a dark rounded tile.
+# Start with a light tile and a green stem. `FLOWER` is the point the petals will turn around.
 
 # %%
-WIDTH, HEIGHT = 480, 300
-CENTER = (WIDTH / 2, HEIGHT / 2)
-FLOWER = (WIDTH / 2, HEIGHT / 2 - 16)
+WIDTH, HEIGHT = 320, 360
+FLOWER = (160, 110)
 PETALS = 12
 
 doc = svg.Document(WIDTH, HEIGHT)
-doc.rect(0, 0, WIDTH, HEIGHT, rx=24, fill="#0f172a")
+doc.rect(0, 0, WIDTH, HEIGHT, rx=24, fill="#f0fdf4")
+doc.line(FLOWER, (160, 290), stroke="#15803d", stroke_width=6)
 doc
 
 # %% [markdown]
-# Draw one petal above the flower's centre. `svg.ellipse` makes a shape without drawing it; `doc.add` puts a copy
-# (`clone()`) on the page, so the original stays free to copy again.
+# One leaf: an ellipse to the right of the stem, tilted up with `rotate(angle, about=point)`. A negative angle
+# turns anticlockwise; `about` is the point it turns around, here where the leaf meets the stem.
 
 # %%
-petal = svg.ellipse(FLOWER[0], FLOWER[1] - 60, 16, 50, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
+leaf = svg.ellipse(190, 230, 30, 11, fill="#22c55e")
+leaf.rotate(-30, about=(160, 230))
+doc.add(leaf)
+doc
+
+# %% [markdown]
+# `flip_x(about=point)` mirrors a shape left to right across a point. A mirrored copy (`clone()`) of the leaf
+# gives the other side of the stem.
+
+# %%
+doc.add(leaf.clone().flip_x(about=(160, 230)))
+doc
+
+# %% [markdown]
+# Draw one petal straight above the flower's centre. `svg.ellipse` makes a shape without drawing it, so it can
+# be copied as often as needed.
+
+# %%
+petal = svg.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc.add(petal.clone())
 doc
 
 # %% [markdown]
-# `rotate(angle, about=point)` turns a shape around a point. Eleven more copies, each
-# turned a further 30 degrees, make a ring of twelve.
+# Eleven more copies, each turned a further 30 degrees about the centre, make a ring of twelve. A yellow disc
+# covers the middle.
 
 # %%
 for i in range(1, PETALS):
     doc.add(petal.clone()).rotate(360 * i / PETALS, about=FLOWER)
-doc.circle(FLOWER, r=30, fill="#fde047")
+doc.circle(FLOWER, r=24, fill="#fde047")
 doc
 
 # %% [markdown]
-# `flip_x` and `flip_y` mirror a shape across a point, here the middle of the page: one corner bracket
-# becomes a frame of four.
+# `place(x, y)` moves a shape so its centre lands on a point. The pot is drawn around (0, 0), where it is easy
+# to think about, then placed at the foot of the stem.
 
 # %%
-corner = svg.polyline([(24, 64), (24, 24), (64, 24)], fill="none", stroke="#38bdf8", stroke_width=4)
-doc += [
-    corner,
-    corner.clone().flip_x(about=CENTER),
-    corner.clone().flip_y(about=CENTER),
-    corner.clone().flip_x(about=CENTER).flip_y(about=CENTER),
-]
+pot = svg.polygon([(-40, -25), (40, -25), (30, 25), (-30, 25)], fill="#c2410c")
+doc.add(pot.place(160, 295))
 doc
 
 # %% [markdown]
-# `place(x, y)` moves a shape so its centre lands on a point. `svg.rect(110, 28)` is a 110 by 28 box at (0, 0);
-# placed, it becomes a name tag at the bottom.
+# A label 8 units under the pot. Setting a shape's `top` like this is the subject of the next lesson.
 
 # %%
-tag = svg.rect(110, 28, rx=14, fill="#f8fafc")
-doc += tag.place(WIDTH / 2, HEIGHT - 34)
-doc.text("bloom", x=WIDTH / 2, y=HEIGHT - 29, font_size=15, text_anchor="middle", fill="#0f172a",
-         font_family="Arial, Helvetica, sans-serif")
+label = doc.text("bloom", x=WIDTH / 2, text_anchor="middle", font_size=18, fill="#166534",
+                 font_family="Arial, Helvetica, sans-serif")
+label.top = pot.bottom + 8
 doc
 
 # %% [markdown]
