@@ -73,7 +73,7 @@ def test_a_preset_name_stands_for_the_marker(name):
     by_name = svg.Document(40, 10)
     by_name.line(0, 5, 10, 5, stroke="black", marker_end=name)
     by_call = svg.Document(40, 10)
-    by_call.line(0, 5, 10, 5, stroke="black", marker_end=getattr(svg.markers, name)())
+    by_call.line(0, 5, 10, 5, stroke="black", marker_end=getattr(svg.markers, name)(color="black"))
     assert by_name.to_string() == by_call.to_string()
 
 
@@ -93,3 +93,22 @@ def test_references_and_keywords_are_kept():
 def test_an_unknown_marker_name_suggests_the_closest():
     with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'arrow'"):
         svg.line(0, 0, 1, 1, marker_end="arow")
+
+
+def test_a_marker_preset_name_takes_the_line_stroke_and_still_shares():
+    doc = svg.Document(100, 30)
+    for y, color in ((2, "red"), (5, "blue"), (8, "red")):
+        doc.line(0, y, 90, y, stroke=color, stroke_width=4, marker_end="arrow")
+    heads = [marker[0] for marker in doc.root.find_all(svg.Marker)]
+    assert [head.fill.hex for head in heads] == ["#ff0000", "#0000ff"]
+    pixels = doc.rasterize(background="white")
+    assert pixels[5, 88][2] > 0.8 > pixels[5, 88][0] and pixels[2, 88][0] > 0.8 > pixels[2, 88][2]
+
+
+def test_a_marker_preset_keeps_its_theme_colour_without_a_plain_stroke():
+    doc = svg.Document(100, 20)
+    doc.line(0, 5, 90, 5, marker_end="arrow")
+    doc.line(0, 9, 90, 9, stroke="none", marker_end="arrow", stroke_width=2)
+    doc.line(0, 2, 10, 2, stroke="red", marker_end=svg.markers.arrow(color="green"))
+    assert _count(doc, "marker") == 2
+    assert doc.root.find_all(svg.Marker)[0][0].classes == ["role-arrow-head"]

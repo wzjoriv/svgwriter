@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from ._exchange import export, load, save
 from ._exchange import read_file as read_file  # plumbing for Document.open_all, kept out of __all__
+from ._units import dpi_scale as dpi_scale  # plumbing for Document.proof, kept out of __all__
 
 __all__ = ["export", "load", "save"]
 

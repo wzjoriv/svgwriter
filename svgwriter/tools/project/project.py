@@ -312,7 +312,8 @@ class Project:
         name : str, optional
             The project name. Defaults to the folder name.
         theme : str, optional
-            A built-in theme name that ``theme.toml`` extends. Defaults to None, the preset's own.
+            A built-in theme name that ``theme.toml`` extends. Defaults to None, the preset's own. Another
+            theme replaces the preset's palette too, so its colours stay readable together.
         size : str or sequence of (float or str), optional
             A size name (``"a4"``) or ``[width, height]``, written to ``svgwriter.toml``. Defaults to
             None, the preset's own.

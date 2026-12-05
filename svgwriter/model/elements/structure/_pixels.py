@@ -10,8 +10,8 @@ import struct
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
 import numpy as np
-import skia
 
+from ...._internal._codecs._skia import skia_rgba
 from ...._internal._constants import DEFAULT_PRECISION
 from ...._internal._drawable import Drawable, pixels_picture
 from ._constants import CHANNEL_MAX, DATA_URI_PREFIX, JPEG_MAGIC, SRGB_SPACE
@@ -603,23 +603,6 @@ def _jpeg_orientation(data: bytes) -> int:
     return 1
 
 
-def _skia_rgba(data: bytes, *, managed: bool) -> np.ndarray:
-    encoded = skia.Data.MakeWithCopy(data)
-    try:
-        codec = skia.Codec.MakeFromData(encoded)
-    except RuntimeError:
-        codec = None
-    if codec is None:
-        raise ValueError("could not decode the image data: unknown or damaged format")
-    size = codec.getInfo()
-    info = skia.ImageInfo.Make(size.width(), size.height(), skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType,
-                               skia.ColorSpace.MakeSRGB() if managed else None)
-    rgba = np.zeros((size.height(), size.width(), 4), np.uint8)
-    if codec.getPixels(info, rgba, info.minRowBytes()) != skia.Codec.Result.kSuccess:
-        raise ValueError("could not decode the image data")
-    return rgba
-
-
 def _profiled_rgba(data: bytes, profile: bytes | str | None, intent: str | None) -> np.ndarray:
     from ...._internal._color._icc import load_profile, pixels_to_srgb
     from ...._internal._color._icc_constants import AUTO_PROFILE, SRGB_PROFILE
@@ -627,16 +610,16 @@ def _profiled_rgba(data: bytes, profile: bytes | str | None, intent: str | None)
 
     if isinstance(profile, str):
         if profile.strip().lower() == SRGB_PROFILE:
-            return _skia_rgba(data, managed=False)
+            return skia_rgba(data, managed=False)
         if profile.strip().lower() != AUTO_PROFILE:
             raise ValueError(f"profile must be ICC bytes, 'sRGB' or 'auto', got {profile!r}")
         profile = None
     source = profile if profile is not None else embedded_profile(data)
     parsed = load_profile(source) if source is not None else None
     if parsed is None:
-        return _skia_rgba(data, managed=True)
-    converted = pixels_to_srgb(parsed, _skia_rgba(data, managed=False), intent)
-    return converted if converted is not None else _skia_rgba(data, managed=True)
+        return skia_rgba(data, managed=True)
+    converted = pixels_to_srgb(parsed, skia_rgba(data, managed=False), intent)
+    return converted if converted is not None else skia_rgba(data, managed=True)
 
 
 def _shaped_alpha(alpha: np.ndarray, grid: tuple[int, ...]) -> np.ndarray:

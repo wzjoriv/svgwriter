@@ -85,6 +85,23 @@ def test_filtered_image_runs_through_the_engine() -> None:
     assert np.allclose(pixels[50, 50], LIME, atol=0.02)
 
 
+def test_filtered_group_draws_its_images_in_paint_order() -> None:
+    # A filter on a group holding an embedded image used to drop the image, which skia cannot load.
+    pixels = draw('<filter id="f" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">'
+                  '<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0  0 0 0 1 0"/></filter>'
+                  '<g filter="url(#f)"><rect width="100" height="100" fill="white"/>'
+                  f'<image width="100" height="50" xlink:href="{png_uri((1, 0, 0))}"/></g>')
+    assert np.allclose(pixels[30, 50], LIME, atol=0.02)
+
+
+def test_natively_filtered_group_filters_its_images() -> None:
+    pixels = draw('<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feOffset dx="50"/></filter>'
+                  f'<g filter="url(#f)"><image width="50" height="50" xlink:href="{png_uri((1, 0, 0))}"/>'
+                  '<rect y="50" width="50" height="50" fill="#00ff00"/></g>')
+    assert np.allclose(pixels[25, 75], RED, atol=0.02) and np.allclose(pixels[25, 25], WHITE, atol=0.02)
+    assert np.allclose(pixels[75, 75], LIME, atol=0.02)
+
+
 @pytest.mark.parametrize("primitive, lime, white", [
     ('<feOffset dx="0.25" dy="0.25"/>', (65, 65), (25, 25)),
     ('<feMorphology operator="dilate" radius="0.25"/>', (15, 15), (5, 5)),

@@ -353,6 +353,8 @@ DROPPED_EFFECTS: Final = {"mask": ("mask",), "filter": ("filter",)}
 EFFECT_FREE: Final = frozenset({"defs", "pattern", "clipPath", "mask", "marker", "symbol", "filter"})
 """Containers whose children are not drawn in place, so an effect inside them is not turned into a picture."""
 MARKER_PROPERTIES: Final = ("marker-start", "marker-mid", "marker-end")
+ARROW_HEAD_ROLE: Final = "arrow.head"
+"""The theme role of the arrow marker presets' heads."""
 MARKER_DEFAULT_SIZE: Final = 3.0
 MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
