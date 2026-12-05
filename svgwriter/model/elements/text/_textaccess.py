@@ -14,7 +14,7 @@ from ...transform.matrix import Point
 from ..core import Element
 from ._character import Character, CharacterRange
 from ._clusters import cluster_bounds
-from ._parts import parts, type_out
+from ._parts import part_layers, parts, type_out
 from ._selection import CharacterSelection
 from ._textlayout import collect, layout
 
@@ -191,6 +191,10 @@ class TextAccess(_Host):
     def _parts(self, by: str) -> list[tuple[int, int]]:
         """Character ranges, one per ``"letter"``, ``"word"`` or ``"line"`` (for ``Motion.stagger``)."""
         return parts(self, by)
+
+    def _part_layers(self, ranges: Sequence[tuple[int, int]]) -> list[Element] | None:
+        """One small ``<text>`` per character range, placed after this one (for ``Motion.stagger``)."""
+        return part_layers(self, ranges)
 
     @staticmethod
     def _type_out(texts: Sequence[Element], shown: Callable[[float], float]) -> None:

@@ -4,20 +4,22 @@ The letters, words and lines of a ``<text>``, and typing them out in place.
 
 from __future__ import annotations
 
+from copy import copy as shallow
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING
 
-from ...._internal._constants import ISOLATED_LAYERS
+from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, PART_LAYER
+from ...._internal._numbers import format_number
 from ..animation import Set
 from ._character import CharacterRange
 from ._clusters import cluster_bounds
-from ._isolate import HIDDEN, hidden
+from ._isolate import HIDDEN, ISOLATION_HIDE, hidden, hide
 from ._textlayout import Char, collect
 
 if TYPE_CHECKING:
     from ..core import Element
 
-__all__ = ["parts", "type_out"]
+__all__ = ["part_layers", "parts", "type_out"]
 
 
 def _starts_line(char: Char) -> bool:
@@ -70,3 +72,86 @@ def type_out(texts: Sequence[Element], shown: Callable[[float], float]) -> None:
                 span.append(Set(attribute_name="visibility", to="visible", begin=shown((first + start) / total),
                                 fill="freeze"))
         first += count
+
+
+_PLACEMENT = frozenset({"x", "y", "dx", "dy", "rotate", "textLength", "lengthAdjust", "id", "text-anchor"})
+"""Attributes a part's layer does not copy: it places every character itself."""
+
+
+def _own(element: Element) -> dict[str, object]:
+    """*element*'s attributes a part's layer keeps: its style, not where it placed the characters."""
+    kept = {key: value if isinstance(value, str) else shallow(value) for key, value in element.attributes.items()
+            if key not in _PLACEMENT}
+    if element.__dict__.get(ISOLATION_HIDE):
+        kept.pop("visibility", None)  # hidden for another range's layer, not by the author
+    return kept
+
+
+def part_layers(text: Element, ranges: Sequence[tuple[int, int]]) -> list[Element] | None:
+    """Move each character range of *text* onto a small ``<text>`` of its own, placed right after *text*.
+
+    Each layer holds only its characters, each at its laid-out position (explicit ``x``/``y``), in spans
+    carrying the styles of the spans they came from, so the layers together look like the text and their
+    size grows with the part, not the whole text. *text* keeps every character, hidden, so nothing moves.
+
+    Returns
+    -------
+    list of Element or None
+        One layer per range, in order; None when the text follows a path, which these layers cannot.
+    """
+    from ._spans import TSpan
+    from ._text import Text
+
+    chars = collect(text)
+    if any(node.tag == "textPath" for char in chars for node in char.chain) or not ranges:
+        return None
+    boxes = text.layout()  # type: ignore[attr-defined]
+    layers: list[Element] = []
+    for start, stop in ranges:
+        layer = Text("", attrs=_own(text))
+        layer.__dict__[PART_LAYER] = True
+        run: TSpan | None = None
+        chain: tuple[Element, ...] = ()
+        xs: list[str] = []
+        ys: list[str] = []
+        angles: list[str] = []
+        for char, box in zip(chars[start:stop], boxes[start:stop], strict=True):
+            if run is None or char.chain != chain:
+                if run is not None:
+                    _place(run, xs, ys, angles)
+                chain = char.chain
+                style: dict[str, object] = {}
+                for node in reversed(chain[:-1]):  # outermost span first, so inner ones win
+                    style.update(_own(node))
+                run = TSpan("", attrs=style)
+                layer.append(run)
+                xs, ys, angles = [], [], []
+            run.children[0] = str(run.children[0]) + char.char if run.children else char.char
+            xs.append(format_number(box.x))
+            ys.append(format_number(box.y))
+            angles.append(format_number(box.angle))
+        if run is not None:
+            _place(run, xs, ys, angles)
+        layers.append(layer)
+    first, last = min(start for start, _ in ranges), max(stop for _, stop in ranges)
+    for (low, high), earlier in text.__dict__.get(ISOLATED_LAYERS, {}).items():  # a part wins over a range
+        if max(low, first) < min(high, last):
+            hide(earlier, max(low, first), min(high, last))
+    hide(text, first, last)  # type: ignore[arg-type]
+    parent = text.parent
+    if parent is None:
+        text.__dict__.setdefault(FOLLOWERS, []).extend(layers)
+    else:
+        at = parent.children.index(text) + 1
+        parent.children[at:at] = layers
+        for layer in layers:
+            layer.parent = parent
+    return layers
+
+
+def _place(run: Element, xs: list[str], ys: list[str], angles: list[str]) -> None:
+    """Pin each character of *run* where the text laid it out."""
+    run.attributes["x"] = " ".join(xs)
+    run.attributes["y"] = ys[0] if len(set(ys)) == 1 else " ".join(ys)
+    if any(angle != "0" for angle in angles):
+        run.attributes["rotate"] = " ".join(angles)

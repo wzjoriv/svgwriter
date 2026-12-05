@@ -18,6 +18,7 @@ from ..._internal._constants import (
     FOREVER,
     ISOLATED_LAYERS,
     MOTION_HELPERS,
+    PART_LAYER,
     STAGGER_UNITS,
     SUGGESTIONS,
     WRITE_LAG,
@@ -90,7 +91,7 @@ def _texts(element: Element) -> list[Text]:
     settle(element)
     texts =[node for node in element.iter() if node.tag == "text"]
     layers = {id(layer) for text in texts for layer in text.__dict__.get(ISOLATED_LAYERS, {}).values()}
-    return [cast("Text", text) for text in texts if id(text) not in layers]
+    return [cast("Text", text) for text in texts if id(text) not in layers and not text.__dict__.get(PART_LAYER)]
 
 
 def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
@@ -634,11 +635,15 @@ class Motion(TransformPresets):
         texts = _texts(self.element)
         if not texts:
             raise TypeError(f"stagger by {by!r} needs text; <{self.element.tag}> holds none")
-        ranges = [(text, unit) for text in texts for unit in text._parts(by)]
-        for index in reversed(range(len(ranges))):  # each layer goes right after its text: last first
-            text, (start, stop) = ranges[index]
-            part = CharacterRange(text, start, stop).animate
-            _start(getattr(part, preset), begin + index * gap, options)
+        index = 0
+        for text in texts:
+            units = text._parts(by)
+            layers = text._part_layers(units)
+            if layers is None:  # text on a path: each part on a full copy of the text
+                layers = [CharacterRange(text, start, stop).isolate() for start, stop in reversed(units)][::-1]
+            for layer in layers:
+                _start(getattr(Motion(layer), preset), begin + index * gap, options)
+                index += 1
         return self
 
 
