@@ -53,7 +53,8 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     """A filled triangular arrowhead pointing past the line's end.
 
     The head covers the end of the line (butt or round), so a thick line does not show beside its
-    narrowing tip: the tip reaches about one stroke width past the line's end.
+    narrowing tip: the tip reaches about one stroke width past the line's end. At the start of a line
+    (``marker_start``) the head points backwards, away from the line (``orient="auto-start-reverse"``).
 
     Every marker is sized in stroke widths, so a thicker line gets a proportionally larger head, and
     turns with the line (``orient="auto"``).
@@ -81,8 +82,9 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     >>> import svgwriter as svg
     >>> head = svg.markers.arrow(color="red")
     >>> head.get("orient"), head.get("refX"), head[0].get("fill")
-    ('auto', 7.7639, 'red')
+    ('auto-start-reverse', 7.7639, 'red')
     """
+    kwargs.setdefault("orient", "auto-start-reverse")
     return _marker(Polygon([(0, 0), (BOX, MIDDLE), (0, BOX)]), size, color, role, _line_end(size), kwargs)
 
 
@@ -109,6 +111,7 @@ def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, rol
     """
     chevron = Polygon([(0, 0), (BOX, MIDDLE), (0, BOX), (0, BOX - CHEVRON_WIDTH),
                        (BOX - 2 * CHEVRON_WIDTH, MIDDLE), (0, CHEVRON_WIDTH)])
+    kwargs.setdefault("orient", "auto-start-reverse")
     return _marker(chevron, size, color, role, _line_end(size), kwargs)
 
 

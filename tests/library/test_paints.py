@@ -57,7 +57,9 @@ class TestMarkers:
     @pytest.mark.parametrize("name", svg.markers.__all__)
     def test_sized_by_stroke_and_oriented(self, name: str) -> None:
         marker = getattr(svg.markers, name)(3)
-        assert marker.get("orient") == "auto" and marker.get("markerWidth") == 3
+        heads = ("arrow", "open_arrow")
+        assert marker.get("orient") == ("auto-start-reverse" if name in heads else "auto")
+        assert marker.get("markerWidth") == 3
         assert marker.get("markerUnits") is None
 
     def test_head_follows_the_theme(self) -> None:
@@ -72,7 +74,7 @@ class TestMarkers:
     @pytest.mark.parametrize("start", [False, True])
     def test_head_hides_the_end_of_a_thick_line(self, name: str, cap: str, start: bool) -> None:
         doc = svg.Document(140, 40)
-        head = getattr(svg.markers, name)(color="red", orient="auto-start-reverse")
+        head = getattr(svg.markers, name)(color="red")
         ends = {"marker_start": head} if start else {"marker_end": head}
         doc.line(*((120, 20, 20, 20) if start else (20, 20, 120, 20)), stroke="blue", stroke_width=8,
                  stroke_linecap=cap, **ends)

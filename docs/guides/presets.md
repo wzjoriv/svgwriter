@@ -107,8 +107,9 @@ A marker can be given by its preset name (`marker_end="arrow"`; an unknown name 
 Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
 (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
 the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
-about one stroke width past the line's end. `orient="auto-start-reverse"` turns a head at the start
-to point backwards.
+about one stroke width past the line's end. At the start of a line the arrowheads point backwards,
+away from the line. A marker given by name (`marker_end="arrow"`) is drawn in the line's stroke colour
+as it is when the document is written, so a stroke changed later, or by an effect, is followed.
 
 ## Effects
 
