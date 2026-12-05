@@ -110,7 +110,7 @@ class TestCli:
         assert svg.__version__ in result.stdout
 
 
-EXAMPLES = sorted((ROOT / "tutorial").glob("*/*.py"))
+EXAMPLES = sorted((ROOT / "tutorial").glob("*/*/*.py"))
 
 
 def test_examples_exist() -> None:
@@ -118,7 +118,7 @@ def test_examples_exist() -> None:
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: script.parent.name)
+@pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: f"{script.parent.parent.name}/{script.parent.name}")
 def test_example_runs(script: Path, tmp_path: Path) -> None:
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     work = tmp_path / script.parent.name

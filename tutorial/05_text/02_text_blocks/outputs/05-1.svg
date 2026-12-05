@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="540" height="120" viewBox="0 0 540 120" version="1.1">
+  <rect x="0" y="0" width="540" height="120" fill="#fffbeb"/>
+  <rect x="20" y="16" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3"/>
+  <g font-style="italic" fill="#78350f" font-family="Georgia, serif" font-size="14" transform="translate(20 24)" svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="699b02c50b9eec0f">
+    <text><tspan x="0" y="15.3843">The river does not</tspan><tspan x="0" y="36.3843">hurry, yet it always</tspan><tspan x="0" y="57.3843">arrives.</tspan></text>
+  </g>
+  <rect x="195" y="16" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3"/>
+  <g font-style="italic" fill="#78350f" font-family="Georgia, serif" font-size="14" transform="translate(195 24)" svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3eda8fc5c508837c">
+    <text text-anchor="middle"><tspan x="75" y="15.3843">The river does not</tspan><tspan x="75" y="36.3843">hurry, yet it always</tspan><tspan x="75" y="57.3843">arrives.</tspan></text>
+  </g>
+  <rect x="370" y="16" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3"/>
+  <g font-style="italic" fill="#78350f" font-family="Georgia, serif" font-size="14" transform="translate(370 24)" svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="699d1680f229c8ac">
+    <text text-anchor="end"><tspan x="150" y="15.3843">The river does not</tspan><tspan x="150" y="36.3843">hurry, yet it always</tspan><tspan x="150" y="57.3843">arrives.</tspan></text>
+  </g>
+</svg>

@@ -42,30 +42,30 @@ class Picture(NamedTuple):
 
 
 GALLERY = {
-    "basic_shapes": Picture("01_first_drawing", "01_first_drawing.svg"),
-    "transforms": Picture("02_transforms", "02_transforms.svg"),
-    "alignment": Picture("03_alignment", "03_alignment.svg"),
-    "boolean_ops": Picture("05_booleans", "05_booleans.svg"),
-    "typography": Picture("07_typography", "07_typography.svg"),
-    "fonts": Picture("26_fonts", "26_fonts.svg"),
-    "layout": Picture("22_layout", "22_layout.svg"),
-    "widgets": Picture("23_widgets", "23_hand_sweep.gif"),
-    "paths_and_markers": Picture("04_paths", "04_trail.svg"),
-    "animation": Picture("15_animation", "15_animation.gif"),
-    "math": Picture("13_math_and_diagrams", "13_math.svg", optional="LaTeX"),
-    "paint": Picture("08_paint", "08_paint.svg"),
-    "scenes": Picture("16_scenes", scenes=("Title", "Bars")),
-    "themes": Picture("18_themes", "18_themes.svg"),
-    "powerpoint": Picture("21_powerpoint", "21_powerpoint.svg"),
-    "effects": Picture("25_effects", "25_sentence.gif"),
-    "goo": Picture("25_effects", "25_goo.gif"),
-    "effect_looks": Picture("25_effects", "25_looks.gif"),
-    "pattern_catalogue": Picture("24_presets", "24_patterns.svg"),
-    "gradient_catalogue": Picture("24_presets", "24_gradients.svg"),
-    "filter_catalogue": Picture("24_presets", "24_filters.svg"),
-    "filter_gallery": Picture("24_presets", "24_filter_gallery.svg"),
-    "marker_catalogue": Picture("24_presets", "24_markers.svg", background="white"),
-    "photo_poster": Picture("28_photos", "28_poster.svg"),
+    "basic_shapes": Picture("01_basics/01_first_drawing", "01_first_drawing.svg"),
+    "transforms": Picture("01_basics/02_transforms", "02_transforms.svg"),
+    "alignment": Picture("01_basics/03_alignment", "03_alignment.svg"),
+    "boolean_ops": Picture("02_shapes_and_paths/03_booleans", "03_booleans.svg"),
+    "typography": Picture("05_text/01_typography", "01_typography.svg"),
+    "fonts": Picture("10_advanced/02_making_fonts", "02_fonts.svg"),
+    "layout": Picture("06_layout/01_layout", "01_layout.svg"),
+    "widgets": Picture("09_capstone/03_widgets", "03_hand_sweep.gif"),
+    "paths_and_markers": Picture("02_shapes_and_paths/01_paths", "01_trail.svg"),
+    "animation": Picture("07_motion/01_animation", "01_animation.gif"),
+    "math": Picture("08_export_and_interop/04_math_and_diagrams", "04_math.svg", optional="LaTeX"),
+    "paint": Picture("03_colour_and_style/01_paint", "01_paint.svg"),
+    "scenes": Picture("07_motion/03_scenes", scenes=("Title", "Bars")),
+    "themes": Picture("03_colour_and_style/03_themes", "03_themes.svg"),
+    "powerpoint": Picture("08_export_and_interop/03_powerpoint", "03_powerpoint.svg"),
+    "effects": Picture("04_images_and_effects/06_effects", "06_sentence.gif"),
+    "goo": Picture("04_images_and_effects/06_effects", "06_goo.gif"),
+    "effect_looks": Picture("04_images_and_effects/06_effects", "06_looks.gif"),
+    "pattern_catalogue": Picture("04_images_and_effects/05_presets", "05_patterns.svg"),
+    "gradient_catalogue": Picture("04_images_and_effects/05_presets", "05_gradients.svg"),
+    "filter_catalogue": Picture("04_images_and_effects/05_presets", "05_filters.svg"),
+    "filter_gallery": Picture("04_images_and_effects/05_presets", "05_filter_gallery.svg"),
+    "marker_catalogue": Picture("04_images_and_effects/05_presets", "05_markers.svg", background="white"),
+    "photo_poster": Picture("04_images_and_effects/02_photos", "02_poster.svg"),
 }
 
 
@@ -195,8 +195,8 @@ def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 2
 
 
 def example_script(name: str) -> Path:
-    """The script of example *name* (``NN_topic``): ``tutorial/NN_topic/topic.py``."""
-    return ROOT / "tutorial" / name / f"{name.split('_', 1)[1]}.py"
+    """The script of lesson *name* (``NN_module/NN_lesson``): the one ``.py`` in ``tutorial/NN_module/NN_lesson``."""
+    return next((ROOT / "tutorial" / name).glob("[!_]*.py"))
 
 
 def _run_example(picture: Picture, folder: Path, env: dict[str, str]) -> bool:

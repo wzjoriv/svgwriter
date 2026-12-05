@@ -28,7 +28,7 @@ def test_failing_optional_example_is_skipped_with_a_one_line_note(gallery, monke
     ran = gallery._run_example(gallery.GALLERY["math"], tmp_path / "x", {})
     assert ran is False
     err = capsys.readouterr().err
-    assert err.count("\n") == 1 and "13_math_and_diagrams" in err and "LaTeX" in err
+    assert err.count("\n") == 1 and "04_math_and_diagrams" in err and "LaTeX" in err
 
 
 def test_failing_required_example_still_raises(gallery, monkeypatch, tmp_path):

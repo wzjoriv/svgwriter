@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="224" viewBox="0 0 360 224" version="1.1">
+  <style id="sd1ea2e-svgwriter-theme" type="text/css">.sd1ea2e-role-shape { fill:#0f766e;stroke:none }</style>
+  <rect x="0" y="0" width="360" height="224" rx="16" fill="#ecfccb"/>
+  <ellipse cx="260" cy="55" rx="60" ry="30" fill="#7dd3fc"/>
+  <polygon points="60,48 70.3923,66 49.6077,66" style="fill:#4d7c0f" class="sd1ea2e-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="90,33 100.3923,51 79.6077,51" style="fill:#4d7c0f" class="sd1ea2e-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="120,58 130.3923,76 109.6077,76" style="fill:#4d7c0f" class="sd1ea2e-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="250,178 260.3923,196 239.6077,196" style="fill:#4d7c0f" class="sd1ea2e-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="290,163 300.3923,181 279.6077,181" style="fill:#4d7c0f" class="sd1ea2e-role-shape" fill="#4d7c0f" stroke="none"/>
+  <path d="M30 200 C90 220 110 130 170 140 S220 70 300 130" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6"/>
+</svg>

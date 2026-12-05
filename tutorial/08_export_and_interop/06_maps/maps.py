@@ -1,0 +1,70 @@
+"""# Maps
+
+You will build: a map of a small made-up island, drawn from GeoJSON map data, with a lake, a river and
+three towns, then saved as GeoJSON and read back.
+
+Run it from this folder with ``python maps.py``, or open ``maps.ipynb``. Nothing extra to install: GeoJSON
+is plain data. Shapely and geopandas shapes work the same way when you have them.
+"""
+
+import svgwriter as svg
+
+# %% [markdown]
+# GeoJSON describes places with coordinates: a `Polygon` is an area (its second ring is a hole), a
+# `LineString` a line and a `Point` a spot. Here the island is a polygon with a lake cut out of it.
+# Coordinates are longitude and latitude, in degrees.
+
+# %%
+ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3, 2.2], [0, 0]]
+LAKE = [[2.2, 1.6], [3.2, 1.4], [3.5, 2.2], [2.6, 2.6], [2.2, 1.6]]
+island = {"type": "Feature", "id": "island", "properties": {"name": "Pebble Island"},
+          "geometry": {"type": "Polygon", "coordinates": [ISLAND, LAKE]}}
+shape = svg.geo.draw(island, scale=60)
+shape.update(fill="#bbf7d0", stroke="#15803d", stroke_width=2)
+svg.Document.from_object(shape)
+
+# %% [markdown]
+# Maps point north up, but SVG's y grows downwards, so `draw` flips y for you. `scale=60` makes one degree
+# 60 units wide, since a map in degrees would be tiny.
+
+# %%
+river = {"type": "Feature", "properties": {"name": "Reed River"},
+         "geometry": {"type": "LineString", "coordinates": [[3.5, 2.2], [4.2, 2.0], [4.6, 1.2], [5.8, 1.4]]}}
+towns = {"type": "FeatureCollection", "features": [
+    {"type": "Feature", "properties": {"name": name}, "geometry": {"type": "Point", "coordinates": spot}}
+    for name, spot in (("Northport", [2.0, 3.5]), ("Mill End", [4.8, 1.3]), ("Saltby", [1.0, 0.6]))]}
+print([feature["properties"]["name"] for feature in towns["features"]])
+
+# %% [markdown]
+# Put everything on one map: sea, island, river and towns. Each drawn feature keeps its `name` as a label
+# you can read back with `element.label`. `fit` sizes the page to the map, and the sea goes in first,
+# behind it.
+
+# %%
+FONT = "Arial, Helvetica, sans-serif"
+world = svg.Document()
+world.add(shape)
+world.add(svg.geo.draw(river, scale=60)).update(fill="none", stroke="#0284c7", stroke_width=3,
+                                                 stroke_linecap="round")
+places = world.add(svg.geo.draw(towns, scale=60, radius=5))
+for town in places:
+    town.update(fill="#b91c1c", stroke="white", stroke_width=1.5)
+    world.text(town.label, x=town.center.x + 8, y=town.center.y + 4, font_size=12, fill="#1f2937",
+               font_family=FONT)
+world.fit(padding=30)
+box = world.root.view_box
+world.root.insert(0, svg.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe"))
+world
+
+# %% [markdown]
+# Save the map as an SVG, and as GeoJSON that other map tools open. Reading the GeoJSON draws each
+# feature again.
+
+# %%
+world.save("06_map.svg")
+svg.Document.from_object(svg.geo.draw(towns, scale=60)).save("06_towns.geojson")
+back = svg.Document.open("06_towns.geojson")
+print(len(list(back)), "features read back")
+
+# %% [markdown]
+# Next: [8.7 Project: slide deck](../07_project_slide_deck/slide_deck.py) puts this module together in a slide deck.

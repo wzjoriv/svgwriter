@@ -67,5 +67,5 @@ tutorial/*.dxf
 tutorial/*.ico
 tutorial/*.icns
 tutorial/*.mmd
-tutorial/*/[0-9][0-9]_*
-tutorial/11_formats/formats/
+tutorial/*/*/[0-9][0-9]_*
+tutorial/08_export_and_interop/01_formats/formats/

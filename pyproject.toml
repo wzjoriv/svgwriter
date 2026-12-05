@@ -268,11 +268,13 @@ args = [
 
 [tool.devkit.notebooks]
 source = "tutorial"
-pattern = "*/*.py"
+pattern = "*/*/*.py"
+readme = true
+readme_index = true
 drop = ["image/png", "text/html"]
 outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
-source = "tutorial.20_logo.logo:logo"
+source = "tutorial.09_capstone.02_logo.logo:logo"
 variants = { dark = { theme = "dark" }, mono = { theme = "mono" } }
 output = "docs/_static/logo"

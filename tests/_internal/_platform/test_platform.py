@@ -82,8 +82,10 @@ def test_capabilities_summary() -> None:
 
 
 def test_executables_follow_the_environment(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
-    monkeypatch.setenv("SVGWRITER_DOT", str(tmp_path))
-    assert _platform.find_executable("dot") == str(tmp_path) and _platform.available("graphviz")
+    program = tmp_path / "dot.exe"
+    program.write_bytes(b"")
+    monkeypatch.setenv("SVGWRITER_DOT", str(program))
+    assert _platform.find_executable("dot") == str(program) and _platform.available("graphviz")
 
 
 INKSCAPE_FOLDERS = {
@@ -132,3 +134,10 @@ def test_doctor_table_and_json(capsys: pytest.CaptureFixture[str]) -> None:
 def test_cache_and_temp_dirs() -> None:
     assert _platform.temp_dir().is_dir()
     assert "svgwriter" in str(_platform.cache_dir())
+
+
+def test_an_override_that_does_not_exist_is_not_found(tmp_path, monkeypatch) -> None:
+    from svgwriter._internal._platform import find_executable
+
+    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing"))
+    assert find_executable("ffmpeg") is None

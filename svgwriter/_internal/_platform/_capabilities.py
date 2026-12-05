@@ -195,7 +195,9 @@ def find_executable(executable: str) -> str | None:
     True
     """
     override = os.environ.get(f"{ENV_PREFIX}{executable.upper()}")
-    return override or shutil.which(executable) or _installed(executable)
+    if override:
+        return shutil.which(override) or (override if os.path.isfile(override) else None)
+    return shutil.which(executable) or _installed(executable)
 
 
 def _installed(executable: str) -> str | None:

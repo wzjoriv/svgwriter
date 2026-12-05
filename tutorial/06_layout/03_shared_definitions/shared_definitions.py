@@ -1,0 +1,80 @@
+"""# Shared definitions
+
+You will build: a small flowchart whose arrows and box gradients are written once in the file and shared by
+every shape that uses them.
+
+Run it from this folder with ``python shared_definitions.py``, or open ``shared_definitions.ipynb``.
+"""
+
+import svgwriter as svg
+
+# %% [markdown]
+# Arrow heads, gradients and patterns are *definitions*: SVG writes them once in a `<defs>` block and shapes
+# point at them. `marker_end="arrow"` puts a ready-made arrow head on the end of a line.
+
+# %%
+FONT = "Arial, Helvetica, sans-serif"
+INK = "#334155"
+doc = svg.Document(300, 80)
+doc.rect(0, 0, 300, 80, fill="#f8fafc")
+doc.line(20, 40, 140, 40, stroke=INK, stroke_width=2, marker_end="arrow")
+doc.line(160, 40, 280, 40, stroke=INK, stroke_width=2, marker_start="dot", marker_end="open_arrow")
+doc
+
+# %% [markdown]
+# Ten lines with the same arrow still write one arrow definition: svgwriter notices they are equal and shares
+# it. `to_string()` shows the file, so you can count.
+
+# %%
+fan = svg.Document(300, 160)
+fan.rect(0, 0, 300, 160, fill="#f8fafc")
+for index in range(10):
+    fan.line(30, 80, 270, 10 + index * 15.5, stroke=INK, stroke_width=1.5, marker_end="arrow")
+print(fan.to_string().count("<marker"), "arrow definition for 10 arrows")
+fan
+
+# %% [markdown]
+# The same goes for gradients: every box below gets its own `LinearGradient`, made fresh each time, but
+# equal gradients are written once.
+
+# %%
+def box(label: str, x: float, y: float) -> svg.Group:
+    """A rounded box with a soft gradient and a centred label."""
+    shape = svg.rect(x, y, 100, 44, rx=10, stroke="#0369a1", stroke_width=1.5,
+                     fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
+    words = svg.text(label, font_size=14, fill="#0c4a6e", font_family=FONT)
+    words.center = shape.center
+    return svg.group(shape, words)
+
+
+STEPS = [("Idea", 20, 20), ("Sketch", 180, 20), ("Draw", 340, 20), ("Review", 180, 110), ("Ship", 340, 110)]
+chart = svg.Document(460, 180)
+chart.rect(0, 0, 460, 180, fill="#f8fafc")
+boxes = {label: chart.add(box(label, x, y))[0] for label, x, y in STEPS}
+chart
+
+# %% [markdown]
+# Join the boxes with arrows from side to side, using the points you met in module 1.
+
+# %%
+def join(start: str, end: str) -> None:
+    """An arrow from box *start* to box *end*."""
+    a, b = boxes[start], boxes[end]
+    if abs(a.center.y - b.center.y) < 1:
+        chart.line(a.center_right, b.center_left, stroke=INK, stroke_width=2, marker_end="arrow")
+    else:
+        chart.line(a.bottom_center, b.top_center, stroke=INK, stroke_width=2, marker_end="arrow")
+
+
+for start, end in (("Idea", "Sketch"), ("Sketch", "Draw"), ("Sketch", "Review"), ("Review", "Ship")):
+    join(start, end)
+text = chart.to_string()
+print(text.count("<linearGradient"), "gradient and", text.count("<marker"), "arrow for 5 boxes and 4 arrows")
+chart
+
+# %% [markdown]
+# Save the chart. Next: [6.4 Project: dashboard card](../04_project_dashboard/dashboard.py) puts this module together
+# in a dashboard card.
+
+# %%
+chart.save("03_flowchart.svg")

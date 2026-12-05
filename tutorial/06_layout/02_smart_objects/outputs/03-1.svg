@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="200" viewBox="1 1 98 98" version="1.1">
+  <g svgwriter:smart="__main__.Dial" svgwriter:params="{&quot;value&quot;:0.72}" svgwriter:hash="6ca7a3bb3715346c">
+    <circle cx="50" cy="50" r="42" fill="#e2e8f0"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ea5e9" stroke-width="10" stroke-dasharray="190.08 264" transform="rotate(-90 50 50)"/>
+    <text x="50" y="58" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">72%</text>
+  </g>
+</svg>

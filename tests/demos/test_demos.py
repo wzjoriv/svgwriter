@@ -113,8 +113,12 @@ def test_every_demo_has_a_readme_and_the_project_layout() -> None:
     assert len(NAMES) >= 6
     for name in NAMES:
         root = DEMOS / name
-        for part in ("README.md", "theme.toml", "components", "animations", "assets", ".gitignore"):
+        for part in ("README.md", "theme.toml", "components", ".gitignore"):
             assert (root / part).exists(), f"{name}: no {part}"
+        for folder in ("animations", "assets", "scenes"):
+            if (root / folder).is_dir():
+                assert any(path.is_file() and path.name not in {"__init__.py", ".gitkeep"}
+                           for path in (root / folder).rglob("*")), f"{name}: {folder}/ holds nothing; remove it"
         assert (root / "main.py").is_file() or (root / "main.ipynb").is_file()
 
 

@@ -1,0 +1,101 @@
+"""# Fonts and variable fonts
+
+You will build: a font specimen that finds a variable font on your computer and shows it from thin to bold and
+from narrow to wide, plus a word whose letters grow heavier one by one.
+
+Run it from this folder with ``python variable_fonts.py``, or open ``variable_fonts.ipynb``.
+"""
+
+import svgwriter as svg
+
+# %% [markdown]
+# `svg.Typeface(name)` opens an installed font family. `face()` gives one face of it, and `face.axes` lists
+# what a variable font can change, each as `(smallest, default, largest)`. Common axes are weight (`wght`),
+# width (`wdth`) and optical size (`opsz`).
+
+# %%
+CANDIDATES = ["Roboto Flex", "Bahnschrift", "Segoe UI Variable Text", "Inter", "Noto Sans", "DejaVu Sans"]
+
+
+def find_variable_font() -> tuple[str, dict[str, tuple[float, float, float]]]:
+    """The first installed family of CANDIDATES with axes, else a plain sans-serif."""
+    for name in CANDIDATES:
+        try:
+            axes = svg.Typeface(name).face().axes
+        except LookupError:
+            continue
+        if axes:
+            return name, axes
+    return "sans-serif", {}
+
+
+FAMILY, AXES = find_variable_font()
+print(FAMILY, AXES)
+
+# %% [markdown]
+# `font_variation_settings` sets axes directly, like the CSS property of the same name. Here the weight goes
+# from the lightest to the heaviest the font allows. A font without the axis simply ignores it.
+
+# %%
+low, _, high = AXES.get("wght", (100, 400, 900))
+weights = svg.Document(420, 200)
+weights.rect(0, 0, 420, 200, fill="white")
+for row in range(5):
+    weight = low + (high - low) * row / 4
+    weights.text(f"River {weight:.0f}", x=16, y=36 + row * 36, font_size=28, font_family=FAMILY,
+                 font_variation_settings={"wght": weight})
+weights
+
+# %% [markdown]
+# Width works the same way when the font has a `wdth` axis: narrow letters fit more words on a line.
+
+# %%
+narrow, _, wide = AXES.get("wdth", (100, 100, 100))
+widths = svg.Document(420, 110)
+widths.rect(0, 0, 420, 110, fill="white")
+for row, width in enumerate((narrow, wide)):
+    widths.text(f"Width {width:.0f}: the quick brown fox", x=16, y=40 + row * 44, font_size=24,
+                font_family=FAMILY, font_variation_settings={"wdth": width, "wght": 600})
+widths
+
+# %% [markdown]
+# Settings work on part of a line too: `text[a:b].wrap(...)` styles some letters. Each letter of "HEAVY" gets
+# a little more weight than the one before.
+
+# %%
+word = "HEAVY"
+ramp = svg.Document(420, 100)
+ramp.rect(0, 0, 420, 100, fill="white")
+heavy = ramp.text(word, x=210, y=70, font_size=64, text_anchor="middle", font_family=FAMILY, fill="#7c2d12")
+for index in range(len(word)):
+    heavy[index:index + 1].wrap(font_variation_settings={"wght": low + (high - low) * index / (len(word) - 1)})
+ramp
+
+# %% [markdown]
+# Measure before you draw: `face.measure(text, size)` gives the width of a line, so you can check it fits.
+
+# %%
+face = svg.Typeface(FAMILY).face() if FAMILY != "sans-serif" else svg.Typeface("sans-serif").face()
+print(f"'River' at 28 is {face.measure('River', 28):.1f} units wide")
+
+# %% [markdown]
+# The specimen: the font's name, its axes and the three pictures above stacked on one page.
+
+# %%
+specimen = svg.Document(460, 470)
+specimen.rect(0, 0, 460, 470, rx=16, fill="#fff7ed")
+specimen.text(FAMILY, x=20, y=42, font_size=28, font_family=FAMILY, font_variation_settings={"wght": high})
+specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) in AXES.items()) or "no axes",
+              x=20, y=64, font_size=12, fill="#9a3412", font_family=FAMILY)
+specimen += svg.Image(weights.rasterize(scale=2), 20, 80, 420, 200)
+specimen += svg.Image(widths.rasterize(scale=2), 20, 290, 420, 110)
+specimen += svg.Image(ramp.rasterize(scale=2), 20, 400, 420, 60)
+specimen
+
+# %% [markdown]
+# Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/book_cover.py) puts this module together
+# in a book cover.
+
+# %%
+specimen.save("03_specimen.svg")
+weights.save("03_weights.svg")

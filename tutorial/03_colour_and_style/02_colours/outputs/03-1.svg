@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" version="1.1">
+  <rect x="0" y="0" width="64" height="64" fill="tomato"/>
+  <rect x="64" y="0" width="64" height="64" fill="gold"/>
+  <rect x="128" y="0" width="64" height="64" fill="seagreen"/>
+  <rect x="192" y="0" width="64" height="64" fill="royalblue"/>
+  <rect x="256" y="0" width="64" height="64" fill="orchid"/>
+</svg>

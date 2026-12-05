@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="259.1328" height="376.6699" viewBox="0 0 259.1328 376.6699" version="1.1">
+  <style id="sa8cd50-svgwriter-theme" type="text/css">.sa8cd50-role-background { fill:#111827;stroke:none }
+.sa8cd50-role-surface { fill:#1f2937;stroke:none }
+.sa8cd50-role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.sa8cd50-role-accent { fill:#b45309;stroke:none }
+.sa8cd50-role-text { fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }
+.sa8cd50-role-title { fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+  <g>
+    <rect x="0" y="0" width="259.1328" height="376.6699" rx="20" class="sa8cd50-role-background" fill="#111827" stroke="none"/>
+    <g transform="translate(16 16)">
+      <rect x="0" y="0" width="227.1328" height="58.1406" rx="10" class="sa8cd50-role-surface" fill="#1f2937" stroke="none"/>
+      <g svgwriter:smart="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <text style="font-size:32" class="sa8cd50-role-title" transform="translate(106.3672 40.7188)" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700">1,234.5</text>
+    </g>
+    <g transform="translate(16 86.1406)">
+      <g transform="translate(0.5 0.5)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(17.6699 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">C</text>
+      </g>
+      <g transform="translate(59.2832 0.5)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.4033 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">&#177;</text>
+      </g>
+      <g transform="translate(118.0664 0.5)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;background&quot;:{&quot;$child&quot;:[0]},&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f83ab3c41ed85f0b">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(16 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">%</text>
+      </g>
+      <g transform="translate(176.3496)">
+        <rect x="0" y="0" width="50.7832" height="48.5059" rx="10" class="sa8cd50-role-accent" fill="#b45309" stroke="none"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.9033 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">&#247;</text>
+      </g>
+      <g transform="translate(0.5 57.0059)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">7</text>
+      </g>
+      <g transform="translate(59.2832 57.0059)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">8</text>
+      </g>
+      <g transform="translate(118.0664 57.0059)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">9</text>
+      </g>
+      <g transform="translate(176.3496 56.5059)">
+        <rect x="0" y="0" width="50.7832" height="48.5059" rx="10" class="sa8cd50-role-accent" fill="#b45309" stroke="none"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.5518 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">&#215;</text>
+      </g>
+      <g transform="translate(0.5 113.5117)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">4</text>
+      </g>
+      <g transform="translate(59.2832 113.5117)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">5</text>
+      </g>
+      <g transform="translate(118.0664 113.5117)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">6</text>
+      </g>
+      <g transform="translate(176.3496 113.0117)">
+        <rect x="0" y="0" width="50.7832" height="48.5059" rx="10" class="sa8cd50-role-accent" fill="#b45309" stroke="none"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.5518 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">&#8722;</text>
+      </g>
+      <g transform="translate(0.5 170.0176)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">1</text>
+      </g>
+      <g transform="translate(59.2832 170.0176)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">2</text>
+      </g>
+      <g transform="translate(118.0664 170.0176)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.3301 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">3</text>
+      </g>
+      <g transform="translate(176.3496 169.5176)">
+        <rect x="0" y="0" width="50.7832" height="48.5059" rx="10" class="sa8cd50-role-accent" fill="#b45309" stroke="none"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.5518 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">+</text>
+      </g>
+      <g transform="translate(0.5 226.5234)">
+        <rect x="0" y="0" width="108.5664" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(48.7217 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">0</text>
+      </g>
+      <g transform="translate(118.0664 226.5234)">
+        <rect x="0" y="0" width="49.7832" height="47.5059" rx="10" class="sa8cd50-role-box" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(22.1133 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">.</text>
+      </g>
+      <g transform="translate(176.3496 226.0234)">
+        <rect x="0" y="0" width="50.7832" height="48.5059" rx="10" class="sa8cd50-role-accent" fill="#b45309" stroke="none"/>
+        <text style="font-size:20" class="sa8cd50-role-text" transform="translate(19.5518 31.0039)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">=</text>
+      </g>
+    </g>
+  </g>
+</svg>

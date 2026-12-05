@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="sae1ae5-link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1">
+  <style id="sae1ae5-svgwriter-theme" type="text/css">.sae1ae5-role-background { fill:#fff7ed;stroke:none }
+.sae1ae5-role-shape { fill:#9a3412;stroke:none }
+.sae1ae5-role-accent { fill:#ea580c;stroke:none }
+.sae1ae5-role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+.sae1ae5-role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
+.sae1ae5-role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sae1ae5-role-eyebrow { fill:#ea580c;font-weight:bold }</style>
+  <g>
+    <rect x="0" y="0" width="1200" height="630" class="sae1ae5-role-background" fill="#fff7ed" stroke="none"/>
+    <rect x="0" y="607.95" width="1200" height="22.05" class="sae1ae5-role-accent" fill="#ea580c" stroke="none"/>
+    <circle cx="1109.6" cy="90.4" r="40" class="sae1ae5-role-shape" fill="#9a3412" stroke="none"/>
+    <text x="50.4" y="80.4" style="letter-spacing:3;font-size:26" class="sae1ae5-role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3" font-size="26">BOOK CLUB</text>
+    <text x="50.4" y="335" style="font-size:96" class="sae1ae5-role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="700">The Quiet River</text>
+    <text x="50.4" y="405" style="font-size:34" class="sae1ae5-role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400">Chapters 1 to 5, Thursday at seven</text>
+    <text x="50.4" y="582.75" style="font-size:26" class="sae1ae5-role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400">@riverside-readers</text>
+  </g>
+</svg>

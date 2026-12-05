@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" version="1.1">
+  <style id="sc48f5e-svgwriter-theme" type="text/css">.sc48f5e-role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <defs>
+    <marker id="sc48f5e-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="sc48f5e-role-arrow-head" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="300" height="160" fill="#f8fafc"/>
+  <line x1="30" y1="80" x2="270" y2="10" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="25.5" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="41" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="56.5" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="72" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="87.5" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="103" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="118.5" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="134" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+  <line x1="30" y1="80" x2="270" y2="149.5" marker-end="url(#sc48f5e-marker1)" stroke="#334155" stroke-width="1.5"/>
+</svg>
