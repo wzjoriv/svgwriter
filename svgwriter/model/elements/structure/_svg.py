@@ -289,7 +289,8 @@ class Svg(
             return positioned_bbox(self)
         return children_bbox(self)
 
-    def fit(self, box: Any, *, mode: str = "contain", at: str = "center") -> Self:
+    def fit(self, box: BBox | Element | tuple[float, float], *, mode: Literal["contain", "cover", "fill"] = "contain",
+            at: str = "center") -> Self:
         """Size and place this nested viewport in *box*, as ``Transformable.fit`` does for shapes.
 
         A nested ``<svg>`` takes no transform in SVG 1.1, so its ``x``, ``y``, ``width`` and

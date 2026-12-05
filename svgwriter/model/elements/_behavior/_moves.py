@@ -17,6 +17,8 @@ from ...units.lengths import Length
 if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....types import Pivot, TransformLike
+    from ...pathdata.data import BBox
+    from ..core import Element
 
 __all__ = ["TransformMethods", "fitted_box"]
 
@@ -326,7 +328,8 @@ class TransformMethods(_Host):
         """
         return self._compose(_as_matrix(transform), local, pivot=False)
 
-    def fit(self, box: Any, *, mode: FitMode = "contain", at: str = "center") -> Self:
+    def fit(self, box: BBox | Element | tuple[float, float], *, mode: FitMode = "contain",
+            at: str = "center") -> Self:
         """Scale the element into *box* (keeping its aspect by default) and place it there.
 
         Parameters
