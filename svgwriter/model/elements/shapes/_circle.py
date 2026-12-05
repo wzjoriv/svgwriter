@@ -36,11 +36,12 @@ FORMS = "circle(r), circle(cx, cy, r) or circle(point, r)"
 
 
 def _ellipse_outline(cx: float, cy: float, rx: float, ry: float) -> PathData:
+    """The outline SVG gives a circle or ellipse: from the rightmost point, clockwise (dashes start there)."""
     return (
         PathBuilder()
-        .move_to(cx - rx, cy)
-        .arc_to(rx, ry, 0, False, True, cx + rx, cy)
+        .move_to(cx + rx, cy)
         .arc_to(rx, ry, 0, False, True, cx - rx, cy)
+        .arc_to(rx, ry, 0, False, True, cx + rx, cy)
         .close()
         .build()
     )

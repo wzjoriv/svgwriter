@@ -95,7 +95,7 @@ class Shape(PathOperand, GraphicsElement, ABC, category=Category.SHAPE):
     >>> str(svg.Rect(0, 0, 10, 5).to_path())
     '<path d="M0 0 H10 V5 H0 Z"/>'
     >>> str(svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2))
-    '<path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/>'
+    '<path d="M0 0 H4 V4 H0 Z M12 2 A2 2 0 0 1 8 2 A2 2 0 0 1 12 2 Z" fill="red"/>'
     """
 
     def _joinable(self, other: Shape) -> PathData:

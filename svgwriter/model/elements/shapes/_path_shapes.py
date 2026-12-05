@@ -98,7 +98,7 @@ class PathShapes:
         --------
         >>> import svgwriter as svg
         >>> str(svg.path().circle(5, 5, 5).d)
-        'M0 5 A5 5 0 0 1 10 5 A5 5 0 0 1 0 5 Z'
+        'M10 5 A5 5 0 0 1 0 5 A5 5 0 0 1 10 5 Z'
         >>> len(svg.path().circle([0, 10, 20], 0, 2).d.subpaths())
         3
         """
@@ -129,7 +129,7 @@ class PathShapes:
         --------
         >>> import svgwriter as svg
         >>> str(svg.path().ellipse(0, 0, 4, 2).d)
-        'M-4 0 A4 2 0 0 1 4 0 A4 2 0 0 1 -4 0 Z'
+        'M4 0 A4 2 0 0 1 -4 0 A4 2 0 0 1 4 0 Z'
         """
         from ._ellipse import Ellipse
 

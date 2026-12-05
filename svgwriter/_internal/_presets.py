@@ -214,9 +214,9 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
     >>> str(disc(0, 0, 2, stroke="red"))
     '<circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/>'
     >>> str(disc([0, 5], 0, 2))
-    '<path d="M-2 0 A2 2 0 0 1 2 0 A2 2 0 0 1 -2 0 Z M3 0 A2 2 0 0 1 7 0 A2 2 0 0 1 3 0 Z" class="role-shape"/>'
+    '<path d="M2 0 A2 2 0 0 1 -2 0 A2 2 0 0 1 2 0 Z M7 0 A2 2 0 0 1 3 0 A2 2 0 0 1 7 0 Z" class="role-shape"/>'
     >>> str(svg.path().disc(0, 0, 1).d)
-    'M-1 0 A1 1 0 0 1 1 0 A1 1 0 0 1 -1 0 Z'
+    'M1 0 A1 1 0 0 1 -1 0 A1 1 0 0 1 1 0 Z'
     >>> svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...

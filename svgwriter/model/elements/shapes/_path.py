@@ -92,7 +92,7 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
     >>> str(a + svg.Path("M0 5 H10"))
     '<path d="M0 0 H10 M0 5 H10" stroke="red"/>'
     >>> str(svg.path(fill="gold").rect(0, 0, 4, 4).circle([10, 20], 2, 2).d)
-    'M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z M18 2 A2 2 0 0 1 22 2 A2 2 0 0 1 18 2 Z'
+    'M0 0 H4 V4 H0 Z M12 2 A2 2 0 0 1 8 2 A2 2 0 0 1 12 2 Z M22 2 A2 2 0 0 1 18 2 A2 2 0 0 1 22 2 Z'
     """
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"d", "pathLength"})

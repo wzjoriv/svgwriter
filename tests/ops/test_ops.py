@@ -89,7 +89,7 @@ class TestMeasurement:
         circle = svg.Circle(0, 0, 10)
         assert math.isclose(circle.length, 2 * math.pi * 10, rel_tol=1e-3)
         start = circle.at_length(0)
-        assert math.isclose(start.x, -10) and math.isclose(start.y, 0, abs_tol=1e-6)
+        assert math.isclose(start.x, 10) and math.isclose(start.y, 0, abs_tol=1e-6)  # SVG starts circles at 3 o'clock
         line = svg.Path("M0 0 H10 M0 5 H10")
         assert line.length == 20
         assert line.at_length(15) == svg.Point(5, 5)
