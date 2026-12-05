@@ -12,7 +12,7 @@ from components import menu, starfield
 
 import svgwriter as svg
 
-EFFECT_NAMES = list(svg.effects.__all__)
+EFFECT_NAMES = list(svg.effects.list())
 PROJECT_URL = "https://wzjoriv.github.io/svgwriter"   # the credit links back to the docs
 INSET = 16              # panel edge to page edge
 TOP = 110               # top of the title block
