@@ -125,7 +125,8 @@ placed = svg.Document(110, 110, view_box=(-5, -5, 110, 110))
 placed += [title, badge, note, logo]
 ```
 
-`place(x, y, at=...)` moves a named point onto a coordinate; `align(target, at, to=...)` moves it onto a
+`place(x, y, at=...)` moves a named point onto a coordinate (or a point: `place(a.center)`, which
+converts from `a`'s coordinate space like the setters below); `align(target, at, to=...)` moves it onto a
 point of another element, box or `(x, y)`, so `a.align(b, "top", to="bottom")` stacks `a` under `b`.
 
 Elements also have the box's edges and points as attributes. Reading one gives the edge (a number) or
@@ -141,6 +142,62 @@ pin.center = card.bottom_right            # on the card's corner
 print(heading.top_left, pin.center)
 sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
+```
+
+## Coordinate spaces
+
+Every group, transform and nested `<svg>` starts a coordinate space of its own: an element's `center`,
+edges and `bbox` are measured in its parent's space. Points and edges read from an element remember
+that space, and assigning them to another element converts them, so things line up on the page even
+when they sit in differently transformed groups:
+
+```python
+doc = svg.Document(200, 200)
+g1 = doc.add(svg.Group())
+g1.translate(50, 0).scale(2)
+g2 = doc.add(svg.Group())
+g2.translate(0, 100)
+a = g1.add(svg.rect(10, 10, fill="steelblue"))
+b = g2.add(svg.circle(3, fill="tomato"))
+b.center = a.center             # on a's centre, page (60, 10)
+label = g2.add(svg.rect(20, 4, fill="gold"))
+label.top = a.bottom + 4        # 4 units of a's space below a (8 on the page, since g1 doubles)
+link = doc.line(a.center_right, b.center_left, stroke="gray")
+print(b.center, a.to_page(a.center), b.to_page(b.center))
+```
+
+- Arithmetic keeps the space: `a.center + (0, 8)` and `a.bottom + 4` still convert, with the offset
+  measured in the space the value was read in. Mixing two spaces (`a.center - b.center`) gives a plain
+  value.
+- Plain tuples and numbers have no space: `b.center = (5, 5)` is in `b`'s parent's coordinates, as it
+  always was.
+- Points read from an element still print, compare and unpack as `Point(x, y)`, and edges are floats.
+  The numbers are those of the space they were read in (`b.center` above prints `(60, -90)`).
+- Shapes built from such points convert too: `line`, `circle`, `ellipse`, `rect`, `image`, `text`,
+  `polyline` and `polygon` points, path commands (`path.move_to(a.center).line_to(b.top_left)`), and the
+  `svg.paths` shapes and functions given a point. A shape that already has a parent converts each point
+  at once; one still being built converts when it is added, and then plain numbers and relative
+  offsets (`relative=True`) in it count as being in the same space as its points. Shapes keep their sizes (a circle's radius) in the units they
+  were given in.
+- Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
+  edge line is crossed at the element's centre.
+- Boxes measured on an element (`bbox`, `exact_bbox`, `visual_bbox`) remember the space as well, so
+  `b.center = a.bbox.center` and `b.top = a.bbox.bottom` line up too. A box derived from one (`union`)
+  and a `BBox` you make yourself have no space.
+
+When you need the numbers, convert explicitly. The page is the document's user space (its `viewBox`
+units):
+
+| call | gives |
+|---|---|
+| `el.to_page(p)` | *p* on the page; a plain *p* is in `el`'s own coordinates (before its `t`) |
+| `el.from_page(p)` | a page point in `el`'s own coordinates |
+| `el.page_matrix` | the `Matrix` from `el`'s own coordinates to the page |
+
+```python
+corner = a.to_page((0, 0))            # a's local origin on the page: (50, 0)
+inside = g2.from_page(corner)         # the same spot in g2's coordinates: (50, -100)
+print(corner, inside, a.page_matrix)
 ```
 
 ## Typing your own helpers

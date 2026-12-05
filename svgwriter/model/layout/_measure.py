@@ -124,7 +124,8 @@ def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
     """The box a layout gives *child*, in the group's coordinates.
 
     Text counts by its line box (:func:`text_box`), everything else by its
-    :attr:`~svgwriter.model.elements.Transformable.bbox`. With *measure* ``"visual"`` the box also takes in
+    :attr:`~svgwriter.model.elements.Transformable.bbox`; a nested ``<svg>`` by its viewport (``x``, ``y``,
+    ``width``, ``height``), which also clips what it paints. With *measure* ``"visual"`` the box also takes in
     what paints outside the geometry (stroke, markers, filter effects such as shadows and glows),
     like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`. A layout group with a background
     or a fixed width or height counts by its own box on those axes, so its children's effects paint
@@ -152,7 +153,11 @@ def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
     >>> ringed = svg.rect(0, 0, 4, 2, stroke="black", stroke_width=2)
     >>> _child_bbox(ringed), _child_bbox(ringed, "geometry")
     (BBox(x=-1.0, y=-1.0, width=6.0, height=4.0), BBox(x=0.0, y=0.0, width=4.0, height=2.0))
+    >>> _child_bbox(svg.group(svg.Svg(x=2, width=8, height=6))[0])
+    BBox(x=2.0, y=0.0, width=8.0, height=6.0)
     """
+    if child.tag == "svg":
+        return child.bbox  # type: ignore[attr-defined]
     if not isinstance(child, Transformable):
         return None
     if child.tag == "text":
@@ -168,6 +173,8 @@ def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:
     """Translate *child*, measured at *box*, so the box's top-left corner lands on ``(x, y)``.
+
+    A nested ``<svg>``, which takes no transform in SVG 1.1, moves by its ``x`` and ``y``.
 
     Parameters
     ----------
@@ -186,10 +193,24 @@ def move(child: Element, box: BBox, x: float, y: float) -> None:
     >>> move(r, r.bbox, 5, 6)
     >>> r.bbox
     BBox(x=5.0, y=6.0, width=4.0, height=2.0)
+    >>> view = svg.group(svg.Svg(width=4, height=2))[0]
+    >>> move(view, view.bbox, 5, 6)
+    >>> view.bbox
+    BBox(x=5.0, y=6.0, width=4.0, height=2.0)
     """
     dx, dy = x - box.x, y - box.y
-    if abs(dx) > TOLERANCE or abs(dy) > TOLERANCE:
+    if abs(dx) <= TOLERANCE and abs(dy) <= TOLERANCE:
+        return
+    if child.tag == "svg":
+        child.update(x=_number(box.x + dx), y=_number(box.y + dy))
+    else:
         child.translate(dx, dy)  # type: ignore[attr-defined]
+
+
+def _number(value: float) -> float | int:
+    """*value* as an int when whole, so positions write without a trailing ``.0``."""
+    rounded = round(value, 9)
+    return int(rounded) if rounded == int(rounded) else rounded
 
 
 def resizable(child: Element) -> bool:

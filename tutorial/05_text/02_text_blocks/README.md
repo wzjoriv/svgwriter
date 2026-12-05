@@ -43,7 +43,7 @@ for column, align in enumerate(("start", "center", "end")):
     x = 20 + column * 175
     quotes.rect(x, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
     quote = svg.TextBlock(QUOTE, width=150, align=align, line_height=1.5, font_size=14, font_style="italic",
-                          font_family=FONT, fill="#78350f")
+                          font_family=FONT, text_fill="#78350f")
     quotes.add(quote).place(x, 24, at="top_left")
 quotes
 ```
@@ -54,7 +54,7 @@ quotes
 runs out of its box.
 
 ```python
-caption = svg.TextBlock(STORY, width=220, max_lines=2, font_size=12, font_family=FONT, fill="#57534e")
+caption = svg.TextBlock(STORY, width=220, max_lines=2, font_size=12, font_family=FONT, text_fill="#57534e")
 print(caption.lines)
 short = svg.Document(260, 60)
 short.rect(0, 0, 260, 60, fill="#fffbeb")
@@ -76,7 +76,7 @@ card = svg.group()
 card += svg.rect(180, 150, rx=10, fill="white", stroke="#d6d3d1")
 picture = card.add(svg.rect(10, 10, 160, 90, rx=6, fill=svg.LinearGradient.vertical("#7dd3fc", "#0369a1")))
 note = card.add(svg.TextBlock("Herons wait on the bank while the water rises over the stepping stones.",
-                              width=160, max_lines=2, font_size=12, font_family=FONT, fill="#1c1917"))
+                              width=160, max_lines=2, font_size=12, font_family=FONT, text_fill="#1c1917"))
 note.top_left = (picture.left, picture.bottom + 8)
 preview = svg.Document(200, 170)
 preview.rect(0, 0, 200, 170, fill="#fffbeb")
@@ -95,16 +95,16 @@ half = -(-len(words) // 2)
 magazine = svg.Document(WIDTH, HEIGHT)
 magazine.rect(0, 0, WIDTH, HEIGHT, fill="#fffbeb")
 headline = svg.TextBlock("Spring on the river", width=WIDTH - 40, font_size=40, font_weight="bold",
-                         font_family=FONT, fill="#1c1917")
+                         font_family=FONT, text_fill="#1c1917")
 magazine.add(headline).place(20, 20, at="top_left")
 for index in range(2):
     part = " ".join(words[index * half:(index + 1) * half])
-    column = svg.TextBlock(part, width=COLUMN, font_size=13, line_height=1.45, font_family=FONT, fill="#292524")
+    column = svg.TextBlock(part, width=COLUMN, font_size=13, line_height=1.45, font_family=FONT, text_fill="#292524")
     magazine.add(column).place(20 + index * (COLUMN + GAP), 90, at="top_left")
 magazine.add(card.clone()).place(WIDTH - 20, 90, at="top_right")
 magazine.line(20, 262, 20 + 2 * COLUMN + GAP, 262, stroke="#d6d3d1")
 magazine.add(svg.TextBlock(QUOTE, width=2 * COLUMN + GAP, align="center", font_size=16, font_style="italic",
-                           font_family=FONT, fill="#78350f")).place(20, 276, at="top_left")
+                           font_family=FONT, text_fill="#78350f")).place(20, 276, at="top_left")
 magazine
 ```
 

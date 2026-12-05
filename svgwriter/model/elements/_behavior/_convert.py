@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ...._internal._constants import SVG_NS, XLINK_NS
+from ...._internal._frames import spaced_box
 from ..core import Element, references_of
 from ._transformable import Transformable
 
@@ -286,7 +287,7 @@ class Convertible(Transformable):
         """
         from ...._internal._boxes import cached_box
 
-        return cached_box(self, "visual", self._visual_bbox)
+        return spaced_box(cached_box(self, "visual", self._visual_bbox), self.parent)  # type: ignore[no-any-return]
 
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""

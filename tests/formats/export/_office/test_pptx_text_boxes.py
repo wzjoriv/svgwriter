@@ -240,7 +240,7 @@ def test_round_trip_keeps_shape_autofit_and_wrap_none(auto, tag):
 def test_a_text_block_exports_as_a_wrapping_text_box():
     doc = svg.Document(400, 200)
     doc.add(svg.TextBlock("one two three four five six", width=120, padding=6, align="center",
-                          font_size=16, fill="red")).translate(20, 30)
+                          font_size=16, text_fill="red")).translate(20, 30)
     (body,) = _body(svg.export.export(doc, "pptx"))
     written, _ = _settings(body)
     assert written["wrap"] == "square" and written["lIns"] == str(6 * 9525)

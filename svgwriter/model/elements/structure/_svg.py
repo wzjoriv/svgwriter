@@ -276,15 +276,68 @@ class Svg(
         BBox(x=5.0, y=5.0, width=20.0, height=10.0)
         """
         from ...._internal._boxes import cached_box
+        from ...._internal._frames import spaced_box
 
-        return cached_box(self, "bbox", self._bbox)
+        return spaced_box(cached_box(self, "bbox", self._bbox), self.parent)  # type: ignore[no-any-return]
 
     def _bbox(self) -> BBox | None:
         from .._behavior import children_bbox, positioned_bbox
 
         if self.parent is not None:
+            from ...._internal._tree import settle_parent
+
+            settle_parent(self)  # a layout group places a nested viewport by its x and y
             return positioned_bbox(self)
         return children_bbox(self)
+
+    def fit(self, box: BBox | Element | tuple[float, float], *, mode: Literal["contain", "cover", "fill"] = "contain",
+            at: str = "center") -> Self:
+        """Size and place this nested viewport in *box*, as ``Transformable.fit`` does for shapes.
+
+        A nested ``<svg>`` takes no transform in SVG 1.1, so its ``x``, ``y``, ``width`` and
+        ``height`` change instead; a viewport without a ``viewBox`` gets one of its current size
+        first, so the content scales with it. ``"contain"`` keeps the aspect inside the box;
+        ``"cover"`` and ``"fill"`` fill it (the viewBox's own ``preserveAspectRatio`` still
+        applies to the content).
+
+        Parameters
+        ----------
+        box : BBox, Element or (width, height)
+            The box to fill, in parent coordinates; a ``(width, height)`` pair keeps the corner.
+        mode : {"contain", "cover", "fill"}, optional
+            Defaults to ``"contain"``.
+        at : str, optional
+            The point of *box* to line up with. Defaults to ``"center"``.
+
+        Returns
+        -------
+        Svg
+            This element.
+
+        Raises
+        ------
+        TypeError
+            If the viewport has no size in user units.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> view = svg.group(svg.Svg(width=40, height=20))[0]
+        >>> view.fit(svg.BBox(0, 0, 100, 100)).bbox
+        BBox(x=0.0, y=25.0, width=100.0, height=50.0)
+        >>> view.view_box
+        ViewBox(min_x=0.0, min_y=0.0, width=40.0, height=20.0)
+        """
+        from .._behavior import fitted_box
+
+        current = self.bbox
+        if current is None:
+            raise TypeError("the <svg> has no width and height in user units to fit")
+        new = fitted_box(box, current, mode, at)
+        if self.view_box is None:
+            self.view_box = (0.0, 0.0, current.width, current.height)
+        self.update(x=new.x, y=new.y, width=new.width, height=new.height)
+        return self
 
     def defs(self) -> Defs:
         """Return the first ``<defs>`` child, creating one if needed.

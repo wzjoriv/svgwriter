@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast, overload
 
+from ...._internal._frames import spaced_box
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
 
@@ -129,7 +130,8 @@ class Measurement(_Host):
         from ...._internal._boxes import cached_box
         from ....ops.measure import exact_bbox
 
-        return cached_box(cast("_Host", self), "exact", lambda: exact_bbox(cast("PathOperand", self)))
+        box = cached_box(cast("_Host", self), "exact", lambda: exact_bbox(cast("PathOperand", self)))
+        return spaced_box(box, self.parent)  # type: ignore[no-any-return]
 
     @overload
     def contains(self, x: float, y: float) -> bool: ...

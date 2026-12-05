@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ...._internal._frames import take_points
 from ...._internal._pathbuilder import PathBuilder
 from ...._internal._points import is_point, line_ends
 from ...attributes.descriptors import LengthAttr
@@ -57,6 +58,7 @@ class Line(Shape, tag="line"):
     """
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"x1", "y1", "x2", "y2"})
+    point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("x1", "y1"), ("x2", "y2"))
     x1 = LengthAttr()
     y1 = LengthAttr()
     x2 = LengthAttr()
@@ -176,6 +178,7 @@ class Line(Shape, tag="line"):
         # endregion
         super().__init__(**kwargs)
         if is_point(x1) or is_point(y1) or is_point(x2):
+            x1, y1, x2 = take_points(self, [x1, y1, x2])
             x1, y1, x2, y2 = line_ends(x1, y1, x2, y2)
         self._assign(x1=x1, y1=y1, x2=x2, y2=y2)
 
