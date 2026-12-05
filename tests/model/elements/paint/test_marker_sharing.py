@@ -97,12 +97,12 @@ def test_an_unknown_marker_name_suggests_the_closest():
 
 def test_a_marker_preset_name_takes_the_line_stroke_and_still_shares():
     doc = svg.Document(100, 30)
-    for y, color in ((2, "red"), (5, "blue"), (8, "red")):
+    for y, color in ((5, "red"), (15, "blue"), (25, "red")):
         doc.line(0, y, 90, y, stroke=color, stroke_width=4, marker_end="arrow")
     heads = [marker[0] for marker in doc.root.find_all(svg.Marker)]
     assert [head.fill.hex for head in heads] == ["#ff0000", "#0000ff"]
     pixels = doc.rasterize(background="white")
-    assert pixels[5, 88][2] > 0.8 > pixels[5, 88][0] and pixels[2, 88][0] > 0.8 > pixels[2, 88][2]
+    assert pixels[15, 88][2] > 0.8 > pixels[15, 88][0] and pixels[5, 88][0] > 0.8 > pixels[5, 88][2]
 
 
 def test_a_marker_preset_keeps_its_theme_colour_without_a_plain_stroke():
