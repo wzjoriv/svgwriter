@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import BROWSING
 
 
 class TestPatterns:
@@ -54,7 +55,7 @@ class TestGradients:
 
 
 class TestMarkers:
-    @pytest.mark.parametrize("name", svg.markers.__all__)
+    @pytest.mark.parametrize("name", [n for n in svg.markers.__all__ if n not in BROWSING])
     def test_sized_by_stroke_and_oriented(self, name: str) -> None:
         marker = getattr(svg.markers, name)(3)
         heads = ("arrow", "open_arrow")

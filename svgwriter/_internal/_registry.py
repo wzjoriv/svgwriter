@@ -332,6 +332,24 @@ class Catalogue(Generic[T], Drawable):
         """Every name, built-in and registered."""
         return self._registry.list()
 
+    def swatches(self) -> Any:
+        """A sheet of every entry with its name, as a document (``doc.add(svg.themes.swatches())``).
+
+        Returns
+        -------
+        Document
+            The sheet; a notebook shows it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.swatches().width > 0
+        True
+        """
+        from ._presets import catalogue_sheet
+
+        return catalogue_sheet(self._registry)
+
     def __getattr__(self, name: str) -> T:
         if name.startswith("_"):
             raise AttributeError(name)

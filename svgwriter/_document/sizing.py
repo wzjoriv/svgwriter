@@ -16,6 +16,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from ..model.elements.structure import Svg
+    from ..model.units.lengths import Length
+    from ..types import LengthLike
 
 
 E = TypeVar("E", bound=Element)
@@ -28,6 +30,70 @@ class Sizing:
 
     if TYPE_CHECKING:
         def __iter__(self) -> Iterator[Element]: ...
+
+    @property
+    def width(self) -> float | Length | None:
+        """The canvas width: ``doc.root.width``, a number in user units or a length with its unit.
+
+        Setting it resizes the canvas: a ``viewBox`` that matched the old size (as ``Document(w, h)`` and
+        ``size=`` make it) follows, so the drawing keeps its scale and the canvas grows or shrinks; any other
+        ``viewBox`` is kept, so the drawing scales. None removes the attribute.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 50)
+        >>> doc.width, doc.height
+        (100.0, 50.0)
+        >>> doc.width = 200
+        >>> doc.root.get("width"), doc.root.view_box
+        (200, ViewBox(min_x=0, min_y=0, width=200.0, height=50))
+        >>> svg.Document(size="a4").width
+        Length(value=210.0, unit=<Unit.MM: 'mm'>)
+        """
+        return self.root.width
+
+    @width.setter
+    def width(self, value: LengthLike | None) -> None:
+        self._resize(0, value)
+
+    @property
+    def height(self) -> float | Length | None:
+        """The canvas height: ``doc.root.height``; setting it works as for :attr:`width`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 50)
+        >>> doc.height = 80
+        >>> doc.height, doc.root.view_box.height
+        (80.0, 80.0)
+        """
+        return self.root.height
+
+    @height.setter
+    def height(self, value: LengthLike | None) -> None:
+        self._resize(1, value)
+
+    def _resize(self, side: int, value: LengthLike | None) -> None:
+        """Set the width (*side* 0) or height (1), moving a ``viewBox`` side that matched the old size."""
+        from ..model.attributes.viewbox import ViewBox
+        from ..model.units.lengths import Length
+
+        root = self.root
+        name = ("width", "height")[side]
+        old, box = getattr(root, name), root.view_box
+        if value is not None and old is not None and box is not None:
+            old_length = old if isinstance(old, Length) else Length(float(old))
+            if box[2 + side] == old_length.value:
+                new = Length.parse(value) if isinstance(value, str) else value
+                new_length = new if isinstance(new, Length) else Length(float(new))
+                if new_length.unit is not old_length.unit and new_length.absolute and old_length.absolute:
+                    new_length = new_length.to(old_length.unit)
+                parts = [*box]
+                parts[2 + side] = new_length.value
+                root.view_box = ViewBox(*parts)
+        root.set(name, value)
 
     @property
     def auto_size(self) -> bool:

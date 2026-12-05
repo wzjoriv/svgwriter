@@ -19,14 +19,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import PATTERNS, catalogue
+from ..._internal._presets import PATTERNS, browsing, catalogue
 from . import _geometric, _organic  # noqa: F401
 
 if TYPE_CHECKING:
     from ._geometric import checker, crosshatch, dots, grid, hatch, stripes
     from ._organic import noise, waves, zigzag
 
-__all__ = ["checker", "crosshatch", "dots", "grid", "hatch", "noise", "stripes", "waves", "zigzag"]
+__all__ = ["get", "list", "swatches", "checker", "crosshatch", "dots", "grid", "hatch", "noise", "stripes", "waves", "zigzag"]
 
 PATTERNS.seal()
 __getattr__, __dir__ = catalogue(PATTERNS, __name__)
+list, get, swatches = browsing(PATTERNS, __name__)

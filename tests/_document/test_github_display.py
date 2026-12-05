@@ -9,6 +9,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._drawable import shows_on_github
+from svgwriter._internal._presets import BROWSING
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
@@ -61,7 +62,7 @@ def test_embedded_raster_is_not_shown_on_github():
     assert 'href="data:' in markup and not shows_on_github(markup) and "data:" not in _github(markup)
 
 
-@pytest.mark.parametrize("name", svg.filters.__all__)
+@pytest.mark.parametrize("name", [n for n in svg.filters.__all__ if n not in BROWSING])
 def test_every_filter_preset_is_emptied_on_github(name):
     doc = _plain()
     doc[0].filter = getattr(svg.filters, name)()

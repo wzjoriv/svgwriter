@@ -13,6 +13,10 @@ doc += svg.circle(170, 50, 10)                         # or add elements directl
 doc += [svg.line(0, 99, 200, 99, stroke="gray")]
 ```
 
+`doc.width` and `doc.height` read and set the canvas size (a `viewBox` that matched the old size follows,
+so the drawing keeps its scale), and `doc.clone()` is an independent copy with its definitions, theme and
+metadata.
+
 ### Short forms
 
 The number of positional numbers decides what they mean, and a shape without a position sits at the origin:

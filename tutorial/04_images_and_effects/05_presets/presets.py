@@ -8,7 +8,7 @@ Run it from this folder with ``python presets.py``, or open ``presets.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# `svg.patterns`, `svg.gradients`, `svg.filters` and `svg.markers` hold ready-made looks; `__all__` lists the
+# `svg.patterns`, `svg.gradients`, `svg.filters` and `svg.markers` hold ready-made looks; `list()` gives the
 # names in each. `sheet` lays out one labelled cell per name. Patterns are fills, such as
 # `fill=svg.patterns.stripes(angle=45, gap=6)`; without a `color=` they follow the theme.
 
@@ -31,9 +31,9 @@ def sheet(names: list[str], columns: int, background: str = "white") -> tuple[sv
     return doc, corners
 
 
-patterns, corners = sheet(svg.patterns.__all__, 5)
-for name, (x, y) in zip(svg.patterns.__all__, corners, strict=True):
-    patterns.rect(x, y, CELL, CELL, rx=10, fill=getattr(svg.patterns, name)(), stroke="#cbd5e1")
+patterns, corners = sheet(svg.patterns.list(), 5)
+for name, (x, y) in zip(svg.patterns.list(), corners, strict=True):
+    patterns.rect(x, y, CELL, CELL, rx=10, fill=svg.patterns.get(name)(), stroke="#cbd5e1")
 patterns.save("05_patterns.svg")
 patterns
 
@@ -41,9 +41,9 @@ patterns
 # Gradients blend colours smoothly, so `blend("red", "blue")` stays vivid through the middle.
 
 # %%
-gradients, corners = sheet(svg.gradients.__all__, 7)
-for name, (x, y) in zip(svg.gradients.__all__, corners, strict=True):
-    gradients.rect(x, y, CELL, CELL, rx=10, fill=getattr(svg.gradients, name)())
+gradients, corners = sheet(svg.gradients.list(), 7)
+for name, (x, y) in zip(svg.gradients.list(), corners, strict=True):
+    gradients.rect(x, y, CELL, CELL, rx=10, fill=svg.gradients.get(name)())
 gradients.save("05_gradients.svg")
 gradients
 
@@ -51,8 +51,8 @@ gradients
 # Filters go straight onto a shape: `card.filter = svg.filters.long_shadow()`.
 
 # %%
-filters, corners = sheet(svg.filters.__all__, 6, background="#eef2ff")
-for name, (x, y) in zip(svg.filters.__all__, corners, strict=True):
+filters, corners = sheet(svg.filters.list(), 6, background="#eef2ff")
+for name, (x, y) in zip(svg.filters.list(), corners, strict=True):
     if name == "goo":
         with filters.group() as blobs:
             for cx in (x + 30, x + 52, x + 70):
@@ -60,7 +60,7 @@ for name, (x, y) in zip(svg.filters.__all__, corners, strict=True):
         blobs.filter = svg.filters.goo()
         continue
     card = filters.rect(x + 18, y + 18, CELL - 36, CELL - 36, rx=8, fill="#f59e0b", stroke="#78350f")
-    card.filter = getattr(svg.filters, name)()
+    card.filter = svg.filters.get(name)()
 filters.save("05_filters.svg")
 filters
 
@@ -83,7 +83,7 @@ def sample(doc: svg.Document, x: float, y: float) -> svg.Group:
     return tile
 
 
-names = ["none", *svg.filters.__all__]
+names = ["none", *svg.filters.list()]
 options = {"long_shadow": {"length": 8}}  # a short sweep, so the shadow stays beside its tile
 columns = 10
 width = columns * (TILE + TILE_GAP) + TILE_GAP
@@ -95,7 +95,7 @@ for index, name in enumerate(names):
     y = TILE_GAP + index // columns * (TILE + TILE_GAP + LABEL)
     tile = sample(gallery, x, y)
     if name != "none":
-        tile.filter = getattr(svg.filters, name)(**options.get(name, {}))
+        tile.filter = svg.filters.get(name)(**options.get(name, {}))
     gallery.text(name, x=x + TILE / 2, y=y + TILE + LABEL - 2, font_size=12, text_anchor="middle", fill="#475569")
 gallery.save("05_filter_gallery.svg")
 gallery
@@ -105,8 +105,8 @@ gallery
 # takes the line's colour.
 
 # %%
-markers = svg.Document(420, 40 * len(svg.markers.__all__) + 10)
-for index, name in enumerate(svg.markers.__all__):
+markers = svg.Document(420, 40 * len(svg.markers.list()) + 10)
+for index, name in enumerate(svg.markers.list()):
     y = 25 + index * 40
     markers.text(name, x=10, y=y + 4, font_size=12, fill="#475569")
     markers.path(f"M100 {y} L250 {y - 12} L400 {y}", fill="none", stroke="#334155", stroke_width=2,
