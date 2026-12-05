@@ -3,7 +3,7 @@
   <defs>
     <linearGradient id="linearGradient1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="0.6" stop-color="#fb7185"/>
+      <stop offset="0.5" stop-color="#fb7185"/>
       <stop offset="1" stop-color="#fde047"/>
     </linearGradient>
     <radialGradient id="radialGradient1">
@@ -15,7 +15,7 @@
       <path d="M0 6 Q5 0 10 6 T20 6" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
     </pattern>
     <mask id="mask1">
-      <rect x="190" y="200" width="100" height="60" fill="url(#linearGradient2)"/>
+      <rect x="190" y="200" width="100" height="80" fill="url(#linearGradient2)"/>
     </mask>
     <linearGradient id="linearGradient2" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="white"/>
@@ -30,7 +30,7 @@
     <circle cx="240" cy="190" r="50" fill="url(#radialGradient1)"/>
     <rect x="0" y="200" width="480" height="100" fill="#0369a1"/>
     <rect x="0" y="200" width="480" height="100" fill="url(#pattern1)" opacity="0.6"/>
-    <ellipse cx="240" cy="230" rx="45" ry="28" fill="#fde047" opacity="0.7" mask="url(#mask1)"/>
+    <ellipse cx="240" cy="200" rx="40" ry="80" fill="#fde68a" mask="url(#mask1)"/>
   </g>
   <ellipse cx="240" cy="150" rx="230" ry="140" fill="none" stroke="#1e293b" stroke-width="10"/>
 </svg>

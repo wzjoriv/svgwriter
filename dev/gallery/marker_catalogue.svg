@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" version="1.1">
-  <style id="svgwriter-theme" type="text/css">.role-arrow-head { fill:#1f2933;stroke:none }</style>
   <defs>
     <marker id="marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <polygon points="0,0 10,5 0,10" fill="black" class="role-arrow-head"/>
+      <polygon points="0,0 10,5 0,10" fill="#334155"/>
     </marker>
     <marker id="marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <rect x="4" y="0" width="2" height="10" fill="black" class="role-arrow-head"/>
+      <rect x="4" y="0" width="2" height="10" fill="#334155"/>
     </marker>
     <marker id="marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="5,0 10,5 5,10 0,5" fill="black" class="role-arrow-head"/>
+      <polygon points="5,0 10,5 5,10 0,5" fill="#334155"/>
     </marker>
     <marker id="marker4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <circle cx="5" cy="5" r="5" fill="black" class="role-arrow-head"/>
+      <circle cx="5" cy="5" r="5" fill="#334155"/>
     </marker>
     <marker id="marker5" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="black" class="role-arrow-head"/>
+      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#334155"/>
     </marker>
     <marker id="marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <rect x="0" y="0" width="10" height="10" fill="black" class="role-arrow-head"/>
+      <rect x="0" y="0" width="10" height="10" fill="#334155"/>
     </marker>
   </defs>
   <text x="10" y="29" fill="#475569" font-size="12">arrow</text>
