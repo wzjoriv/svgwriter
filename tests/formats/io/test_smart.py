@@ -41,6 +41,14 @@ class NotedBadge(Badge):
         self.note = note
 
 
+class Meter(svg.Group):
+    """A bar filled with a gradient it makes itself: the rebuilt copy brings a fresh definition."""
+
+    def __init__(self, value: float) -> None:
+        super().__init__()
+        self.add(svg.rect(0, 0, 100 * value, 8, fill=svg.LinearGradient.horizontal("#38bdf8", "#0284c7")))
+
+
 class Plain(svg.Group, smart=False):
     def __init__(self, size: float) -> None:
         super().__init__()
@@ -194,6 +202,15 @@ class TestRoundTrip:
         assert type(doc[0].children[0].children[1]) is svg.paths.Star
         assert doc.to_string(plain=True) == svg.Document.from_string(text, plain=True).to_string(plain=True)
         assert any("draws differently" in note for note in notes)
+
+    def test_rebuilt_objects_keep_their_gradients(self) -> None:
+        text = save(svg.VStack(Meter(0.5), Meter(0.7)))
+        doc, notes = reopen(text)
+        assert not notes and [type(child) for child in doc[0].slots] == [Meter, Meter]
+        assert doc.to_string() == text
+        shown = doc._repr_svg_()  # rewrites the file's ids, so every reference must name a definition in it
+        targets = set(re.findall(r"url\(#([\w-]+)\)", shown))
+        assert len(targets) == 1 and targets <= set(re.findall(r'id="([\w-]+)"', shown))
 
     def test_moved_and_restyled_objects_stay_smart(self) -> None:
         text = save(svg.paths.Gear(0, 0, 10, fill="red"))
