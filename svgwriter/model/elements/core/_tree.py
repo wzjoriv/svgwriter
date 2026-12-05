@@ -193,6 +193,20 @@ def _rename_copies(subtree: Element, root: Element) -> None:
                 node.attributes[key] = text
 
 
+def _unnumber(subtree: Element, root: Element) -> None:
+    """Park the process-numbered generated ids of *subtree* under names no document uses.
+
+    They are about to be numbered within *root*'s document one by one; a number taken from the process-wide
+    counter could otherwise be held by a sibling not yet renumbered, which made the result (and swaps of two
+    ids) depend on how many ids earlier documents drew.
+    """
+    for position, node in enumerate(subtree.iter()):
+        if node._auto_id and node._id_owner is not root and "id" in node.attributes:
+            old = node.attributes["id"]
+            node.attributes["id"] = f"{old}~{position}"
+            _rename_result(node, old, node.attributes["id"])
+
+
 def _localize(element: Element, root: Element) -> None:
     """Number *element*'s generated id within *root*'s document and collect what it references."""
     if element._auto_id and element._id_owner is not root:
@@ -360,6 +374,7 @@ class TreeEditing(_Host):
         if root.tag != "svg":
             return
         _rename_copies(subtree, root)
+        _unnumber(subtree, root)
         for element in subtree.iter():
             _localize(element, root)
 

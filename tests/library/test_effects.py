@@ -165,6 +165,21 @@ class TestFiltersAsEffects:
         direct.circle(20, 20, 10, fill="teal", filter=getattr(svg.filters, name)())
         assert by_effect.to_string() == direct.to_string()
 
+    def test_numbering_ignores_the_ids_other_documents_drew(self) -> None:
+        from svgwriter._internal._ids import next_id
+
+        def render() -> str:
+            doc = svg.Document(60, 40)
+            doc.circle(20, 20, 10).effect.chromatic_aberration()
+            return doc.to_string()
+
+        next_id.reset()
+        cold = render()
+        for _ in range(7):
+            next_id("feColorMatrix")
+        assert render() == cold
+        assert 'in2="feColorMatrix2-out"' in cold
+
     def test_options_reach_the_filter(self) -> None:
         dot = svg.circle(20, 20, 10).effect.glow(5, color="gold")
         tags = [(child.tag, child.get("stdDeviation"), child.get("flood-color")) for child in dot.get("filter").element]
