@@ -641,6 +641,7 @@ def _swap(old: Element, new: Element) -> Element | None:
     index = next(i for i, child in enumerate(parent.children) if child is old)
     parent.children[index] = new
     object.__setattr__(new, "parent", parent)
+    parent._define_references(new)  # gradients and markers the rebuilt object made join the file's <defs>
     return None
 
 

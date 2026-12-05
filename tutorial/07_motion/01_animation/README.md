@@ -29,7 +29,8 @@ Animations chain: the star fades in, `morph`s into a circle and `tween`s its col
 ```python
 star = svg.Polygon.regular(80, 90, 34, 5, fill=CORAL).to_path()
 doc.add(star)
-star.animate.fade_in(0.4, begin=0.8).morph(svg.circle(80, 90, 30), 1.0, begin=1.4).tween("fill", CORAL, TEAL, 1.0, begin=1.4)
+star.animate.fade_in(0.4, begin=0.8).morph(svg.circle(80, 90, 30), 1.0, begin=1.4).tween(
+    "fill", CORAL, TEAL, 1.0, begin=1.4)
 doc
 ```
 
@@ -52,7 +53,8 @@ doc
 ```python
 spinner = doc.add(svg.Polygon.regular(244, 122, 16, 4, fill=GOLD))
 spinner.animate.fade_in(0.4, begin=1.0).spin(2.4, begin=1.0, repeat="indefinite")
-caption = doc.text("svgwriter", x=160, y=170, font_size=26, font_family="Arial, Helvetica, sans-serif", font_weight="bold", fill="white")
+caption = doc.text("svgwriter", x=160, y=170, font_size=26, font_family="Arial, Helvetica, sans-serif",
+                   font_weight="bold", fill="white")
 caption.animate.typewriter(1.2, begin=1.2)
 doc
 ```
@@ -75,11 +77,11 @@ pulses and hides after a while.
 ```python
 SPEED = 1.0
 blocks = svg.Document(200, 200)
-blade = blocks.add(svg.Rect(95, 20, 10, 80, rx=5, fill="steelblue"))
+blade = blocks.add(svg.rect(95, 20, 10, 80, rx=5, fill="steelblue"))
 blade.append(svg.AnimateTransform.spin(100, 100, dur=SPEED))
 
 track = blocks.define(svg.path().circle(100, 100, 70))
-dot = blocks.add(svg.Circle(0, 0, 8, fill="tomato"))
+dot = blocks.add(svg.circle(8, fill="tomato"))
 dot.append(svg.AnimateMotion(svg.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
 dot.append(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))
 dot.append(svg.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.AnimationFill.FREEZE))

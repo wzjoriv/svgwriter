@@ -137,14 +137,16 @@ def _parts(document: Document, flip: bool, scale: float, tolerance: float) -> di
     from ..._internal._render._rendering import view_matrix
     from ...ops.render import page_size
 
-    unview = view_matrix(document, *page_size(document)).inverse()
+    with document._sized():  # a document sized to its content is flattened onto that size: undo the same view
+        unview = view_matrix(document, *page_size(document)).inverse()
+        items = flatten(document).items
     parts: dict[int, list[dict[str, Any]]] = {}
 
     def geo(point: Point) -> Point:
         x, y = point[0] / scale + 0.0, point[1] / scale + 0.0
         return x, -y + 0.0 if flip else y
 
-    for item in flatten(document).items:
+    for item in items:
         top: Element | None = item.source
         while top is not None and top.parent is not None and top.parent.parent is not None:
             top = top.parent

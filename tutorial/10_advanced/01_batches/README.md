@@ -79,22 +79,24 @@ svg.Image(field.rasterize(scale=0.4))
 <p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="204"></p>
 
 Reading an item turns the batch into real elements, which then edit and animate like any other. Here
-30 large particles on the outer turn fade in one after another with a staggered preset; the SVG plays it.
+30 large particles on the outer turn fade in one after another with a staggered preset, and the first
+turns gold; the SVG plays it.
 Next: [10.2 Making fonts](../02_making_fonts/) makes fonts of your own.
 
 ```python
-tail = svg.batch.instances(arrow, 250 + radius[-30:] * np.cos(turn[-30:]), 250 + radius[-30:] * np.sin(turn[-30:]),
-                           angle=np.degrees(turn[-30:]) + 90, scale=2.5, fill="white")
+outer, far = turn[-30:], radius[-30:]
+tail = svg.batch.instances(arrow, 250 + far * np.cos(outer), 250 + far * np.sin(outer),
+                           angle=np.degrees(outer) + 90, scale=2.5, fill="white")
 tail.animate.fade_in(0.4, stagger=0.05)
 tail[0].fill = "gold"
 field.add(tail)
 field.save("01_field.svg")
-print(tail.compact, len(tail), tail[0].get("fill"))
-tail
+print(len(tail), "arrows; the first is", tail[0].get("fill"))
+field
 ```
 
 ```text
-False 30 gold
+30 arrows; the first is gold
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="106"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>

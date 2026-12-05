@@ -57,9 +57,17 @@ logo(brand(40))
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="100"></p>
 
 The brand sheet: logo, palette swatches, a business card and a web banner, all from `brand(hue)`.
+A logo goes on the sheet as its own `<svg>`, moved by its `x` and `y`, so it stays sharp vector art.
 `@svg.widgets.controls` gives the hue a slider for `svg.explore`.
 
 ```python
+def place(drawing: svg.Document, x: float, y: float) -> svg.Svg:
+    """*drawing* as a nested ``<svg>`` with its top-left corner at (*x*, *y*)."""
+    root = drawing.root
+    root.x, root.y = x, y
+    return root
+
+
 @svg.widgets.controls(hue=svg.widgets.Slider(0, 360, step=1, format="{:.0f}°"))
 def sheet(hue: float = 40) -> svg.Document:
     """The whole brand kit for one hue."""
@@ -67,7 +75,7 @@ def sheet(hue: float = 40) -> svg.Document:
     palette = theme.palette
     doc = svg.Document(560, 300, theme=theme)
     doc.rect(0, 0, 560, 300, fill=palette.background)
-    doc += svg.Image(logo(theme).rasterize(scale=2), 20, 20, 100, 100)
+    doc += place(logo(theme), 20, 20)
     doc.text(NAME, x=140, y=62, font_size=32, font_weight="bold", fill=palette.primary, font_family=FONT)
     doc.text("bread, every morning", x=140, y=90, font_size=15, font_style="italic", fill=palette.muted,
              font_family=FONT)
@@ -77,7 +85,7 @@ def sheet(hue: float = 40) -> svg.Document:
     card = doc.rect(20, 190, 170, 94, rx=8, fill="white", stroke=palette.primary.tint(0.6))
     doc.text("Ada Baker", x=36, y=228, font_size=15, font_weight="bold", fill=palette.primary, font_family=FONT)
     doc.text("head baker", x=36, y=246, font_size=11, fill=palette.muted, font_family=FONT)
-    doc += svg.Image(logo(theme, 40).rasterize(scale=2), card.right - 52, card.top + 12, 40, 40)
+    doc += place(logo(theme, 40), card.right - 52, card.top + 12)
     doc.rect(210, 140, 330, 144, rx=12, fill=palette.primary)
     doc.text("Fresh sourdough", x=232, y=200, font_size=28, font_weight="bold", fill=palette.on_primary,
              font_family=FONT)
@@ -91,7 +99,7 @@ def sheet(hue: float = 40) -> svg.Document:
 sheet()
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
 Explore other hues with the slider (`pip install "pysvgwriter[widget]"`), or try one directly.
 
@@ -105,7 +113,7 @@ sheet(hue=150)
 Controls for hue; they appear while the notebook runs.
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
 Next: [10.1 Batches](../../10_advanced/01_batches/) draws thousands of shapes fast.

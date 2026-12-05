@@ -28,7 +28,7 @@ def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
 
 # %% [markdown]
 # The scene gives each shape its behavior in `build`: the gears turn, and the sign uses the built-in
-# `wiggle`. `update` still runs on every frame for anything else, here the counter.
+# `wiggle`. `update` still runs on every frame for anything else, here a clock showing the time.
 
 # %%
 class Workshop(svg.Scene):
@@ -42,14 +42,14 @@ class Workshop(svg.Scene):
         small.animate.turn(speed=-160)
         sign = doc.rect(244, 40, 32, 32, rx=6, fill=BRASS)
         sign.animate.wiggle(angle=12, period=0.4)
-        self.counter = doc.text("0", x=260, y=140, font_size=28, fill=INK, text_anchor="middle")
+        self.clock = doc.text("0.0 s", x=260, y=140, font_size=24, fill=INK, text_anchor="middle",
+                              font_family="Arial, Helvetica, sans-serif")
 
     def update(self, seconds: float) -> None:
-        self.counter.children[0] = str(int(seconds * 4))
+        self.clock.text_content = f"{seconds:.1f} s"
 
 
 workshop = Workshop()
-workshop.render_png(0.5)
 workshop
 
 # %% [markdown]
