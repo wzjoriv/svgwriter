@@ -43,6 +43,13 @@ __all__ = [
     "Align",
     "AttributeType",
     "BlendModeName",
+    "TurbulenceTypeName",
+    "ColorMatrixTypeName",
+    "TransferTypeName",
+    "CompositeOperatorName",
+    "MorphologyOperatorName",
+    "EdgeModeName",
+    "ChannelName",
     "Cap",
     "ElementId",
     "FillRule",
@@ -98,7 +105,15 @@ SpreadMethod = Literal["pad", "reflect", "repeat"]
 BlendModeName = Literal[
     "normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light",
     "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity",
+    "color_dodge", "color_burn", "hard_light", "soft_light",
 ]
+TurbulenceTypeName = Literal["turbulence", "fractalNoise", "fractal_noise"]
+ColorMatrixTypeName = Literal["matrix", "saturate", "hueRotate", "hue_rotate", "luminanceToAlpha", "luminance_to_alpha"]
+TransferTypeName = Literal["identity", "table", "discrete", "linear", "gamma"]
+CompositeOperatorName = Literal["over", "in", "out", "atop", "xor", "arithmetic"]
+MorphologyOperatorName = Literal["erode", "dilate"]
+EdgeModeName = Literal["duplicate", "wrap", "none"]
+ChannelName = Literal["R", "G", "B", "A", "r", "g", "b", "a"]
 LengthAdjust = Literal["spacing", "spacingAndGlyphs"]
 AttributeType = Literal["CSS", "XML", "auto"]
 Align = Literal[

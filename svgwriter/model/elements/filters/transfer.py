@@ -9,7 +9,7 @@ from typing import Any
 
 from ...._internal._enums import Keyword
 from ...._internal._numbers import number_values
-from ...._internal._typing import Self
+from ...._internal._typing import Self, TransferTypeName
 from .._behavior import CoreAttributes
 from ..core import ContentModel
 
@@ -62,7 +62,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
 
     def __init__(
         self,
-        type: TransferType = TransferType.IDENTITY,
+        type: TransferType | TransferTypeName = TransferType.IDENTITY,
         *,
         table_values: Sequence[float] | None = None,
         slope: float | None = None,

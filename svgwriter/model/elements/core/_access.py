@@ -14,6 +14,7 @@ from ...._internal._ids import next_id
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
 from ...._internal._typing import ElementId, Self
+from ...attributes.choices import choices, normalize_choice
 from ...attributes.dimensions import check_dimension
 from ...attributes.names import (
     CSS_PROPERTIES,
@@ -330,6 +331,8 @@ class AttributeAccess(_Host):
 
             value = variation_css(value)
         check_dimension(key, value)
+        if isinstance(value, str) and key in choices():
+            value = normalize_choice(self.tag, key, value)
         if key in _MARKER_KEYS and isinstance(value, str):
             value = _marker_preset(value)
         value = self._page_value(key, value)

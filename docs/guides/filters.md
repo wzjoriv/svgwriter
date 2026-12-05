@@ -6,6 +6,10 @@ A filter is a small graph of `fe*` primitives. Each primitive reads an input (`i
 the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
 the results for you; keywords such as `"SourceAlpha"` and `"SourceGraphic"` work too.
 
+Keyword choices (`in_=`, `type=`, `mode=`, `operator=`, `edge_mode=`, channel selectors, ...) take the Python
+spelling or the SVG one, and the file gets the SVG keyword: `in_="source_alpha"` writes `in="SourceAlpha"`,
+`type="fractal_noise"` writes `type="fractalNoise"`. An unknown keyword raises a `ValueError` listing the choices.
+
 ```python
 import svgwriter as svg
 
