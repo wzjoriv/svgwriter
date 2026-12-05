@@ -46,11 +46,12 @@ orbit
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="160"></p>
 
-`update(seconds)` moves things for a given moment: a quarter of the way through, the planet is a quarter round.
+Shown in a notebook, a scene plays. `update(seconds)` moves things to one moment, and `scene.document` is
+the drawing as it is now: a quarter of the way through, the planet is a quarter round.
 
 ```python
 orbit.update(Orbit.duration / 4)
-orbit
+orbit.document
 ```
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="160"></p>
@@ -90,7 +91,8 @@ Title()
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
 
-`Bars` grows a chart from Python: `update` sets each bar's height for the moment it is given.
+`Bars` grows a chart from Python: `update` sets each bar's height for the moment it is given. Here it
+is at the end, fully grown.
 
 ```python
 VALUES = (0.4, 0.9, 0.6, 0.75)
@@ -118,7 +120,7 @@ class Bars(_Card):
 
 bars = Bars()
 bars.update(Bars.duration)
-bars
+bars.document
 ```
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>

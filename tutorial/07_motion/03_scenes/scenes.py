@@ -44,11 +44,12 @@ orbit = Orbit()
 orbit
 
 # %% [markdown]
-# `update(seconds)` moves things for a given moment: a quarter of the way through, the planet is a quarter round.
+# Shown in a notebook, a scene plays. `update(seconds)` moves things to one moment, and `scene.document` is
+# the drawing as it is now: a quarter of the way through, the planet is a quarter round.
 
 # %%
 orbit.update(Orbit.duration / 4)
-orbit
+orbit.document
 
 # %% [markdown]
 # ## Several scenes in one file
@@ -85,7 +86,8 @@ class Title(_Card):
 Title()
 
 # %% [markdown]
-# `Bars` grows a chart from Python: `update` sets each bar's height for the moment it is given.
+# `Bars` grows a chart from Python: `update` sets each bar's height for the moment it is given. Here it
+# is at the end, fully grown.
 
 # %%
 VALUES = (0.4, 0.9, 0.6, 0.75)
@@ -113,7 +115,7 @@ class Bars(_Card):
 
 bars = Bars()
 bars.update(Bars.duration)
-bars
+bars.document
 
 # %% [markdown]
 # `scene.save("clip.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
