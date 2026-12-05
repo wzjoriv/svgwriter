@@ -5,6 +5,7 @@ Animation presets: show/hide, fades, draw-on, create/write, wipes, typewriter, c
 from __future__ import annotations
 
 import difflib
+from copy import copy
 import functools
 import inspect
 from collections.abc import Callable
@@ -15,6 +16,7 @@ from ..._internal._constants import (
     BLINK_VALUES,
     CONTAINERS,
     CREATE_DRAW_SHARE,
+    FOLLOWERS,
     FOREVER,
     ISOLATED_LAYERS,
     MOTION_HELPERS,
@@ -92,6 +94,47 @@ def _texts(element: Element) -> list[Text]:
     texts =[node for node in element.iter() if node.tag == "text"]
     layers = {id(layer) for text in texts for layer in text.__dict__.get(ISOLATED_LAYERS, {}).values()}
     return [cast("Text", text) for text in texts if id(text) not in layers and not text.__dict__.get(PART_LAYER)]
+
+
+def _paths(element: Element) -> list[Element]:
+    """The ``<path>`` elements in *element* (itself included), without the layers a stagger made of them."""
+    return [node for node in element.iter() if node.tag == "path" and not node.__dict__.get(PART_LAYER)]
+
+
+def _subpath_layers(path: Element) -> list[Element]:
+    """Move each subpath of *path* onto a ``<path>`` of its own with the same style, placed right after it.
+
+    *path* stays, hidden, so its geometry and id still answer; the layers draw it piece by piece.
+    """
+    from .shapes import Path
+
+    pieces = path.local_outline().subpaths()  # type: ignore[attr-defined]
+    keep = {key: value if isinstance(value, str) else copy(value) for key, value in path.attributes.items()
+            if key not in ("id", "d")}
+    layers = []
+    for piece in pieces:
+        layer = Path(str(piece), attrs=keep)
+        layer.__dict__[PART_LAYER] = True
+        layers.append(layer)
+    path.set("visibility", "hidden")
+    parent = path.parent
+    if parent is None:
+        path.__dict__.setdefault(FOLLOWERS, []).extend(layers)
+    else:
+        at = parent.children.index(path) + 1
+        for offset, layer in enumerate(layers):
+            parent.insert(at + offset, layer)
+    return layers
+
+
+def _accepted(element: Element) -> str:
+    """How *element* can be staggered, for an error message."""
+    kinds = ["'child'"]
+    if any(True for _ in _paths(element)):
+        kinds.append("'subpath'")
+    if any(node.tag == "text" for node in element.iter()):
+        kinds += ["'letter'", "'word'", "'line'"]
+    return f"<{element.tag}> staggers by {' or '.join(kinds)}"
 
 
 def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
@@ -439,7 +482,8 @@ class Motion(TransformPresets):
         Each character appears at once (like ``show``) in turn; spaces take a turn too, like a key
         press, and *ease* spaces the turns over *dur*. The text stays as written: each character is
         wrapped in place in a hidden ``<tspan>``, so styled ranges and range effects made earlier
-        keep working and type along. On a group, its texts type one after another.
+        keep working and type along. On a group, its texts type one after another. Only text types;
+        to draw a path piece by piece, use ``stagger("draw", by="subpath")``.
 
         Parameters
         ----------
@@ -570,9 +614,11 @@ class Motion(TransformPresets):
     def stagger(self, preset: str, step: float | None = None, *, by: str = "child", **options: Any) -> Motion:
         """Run *preset* on each part of the element in turn, each starting *step* seconds after the last.
 
-        The parts are the child elements, or with *by* the letters, words or lines of the text. These
-        stay live text: each part moves onto a layer of its own, as with ``text[a:b].animate``. Spaces
-        are not parts and take no turn.
+        The parts are the child elements, or with *by* the letters, words or lines of the text, or the
+        subpaths of a path. Each part moves onto a small element of its own placed right after the
+        original, which stays hidden: text parts stay live text, in their styles and places, and a
+        subpath keeps the path's style (on its own, so a hole drawn as a subpath fills in). Spaces are
+        not parts and take no turn.
 
         Parameters
         ----------
@@ -583,8 +629,9 @@ class Motion(TransformPresets):
             (0.2 s unless set).
         by : str, optional
             ``"child"`` (each child element), ``"letter"``, ``"word"`` or ``"line"`` (the lines of a
-            text block: spans placed with their own ``x`` or ``y``). On a group, every text in it takes
-            part, one after another. Defaults to ``"child"``.
+            text block: spans placed with their own ``x`` or ``y``), or ``"subpath"`` (each piece of a
+            ``<path>`` that starts with a move, such as the strokes of a handwritten word). On a group,
+            every text or path in it takes part, one after another. Defaults to ``"child"``.
         **options
             The preset's options. ``begin`` (``at`` for ``show`` and ``hide``) is when the first part
             starts.
@@ -599,7 +646,8 @@ class Motion(TransformPresets):
         ValueError
             If *by* is not one of the parts above.
         TypeError
-            If *by* asks for letters, words or lines of an element that holds no text.
+            If *by* asks for letters, words or lines of an element that holds no text, or subpaths of
+            one that holds no path; the message names what that element staggers by.
 
         See Also
         --------
@@ -616,6 +664,11 @@ class Motion(TransformPresets):
         >>> _ = words.text("one two", x=0, y=10).animate.stagger("show", 0.5, by="word")
         >>> [str(layer.children[-1].get("begin")) for layer in words.children[1:]]
         ['0s', '0.5s']
+        >>> strokes = svg.group()
+        >>> word = strokes.path("M0 0 L10 0 M0 5 L10 5", stroke="black")
+        >>> _ = word.animate.stagger("draw", 0.5, by="subpath", dur=0.4)
+        >>> [str(piece.get("d")) for piece in strokes.children[1:]], word.get("visibility")
+        (['M0 0 L10 0', 'M0 5 L10 5'], 'hidden')
         """
         if by not in STAGGER_UNITS:
             raise ValueError(f"stagger by {by!r}: use one of {', '.join(map(repr, STAGGER_UNITS))}")
@@ -632,9 +685,17 @@ class Motion(TransformPresets):
             return self
         from .text import CharacterRange
 
+        if by == "subpath":
+            paths = _paths(self.element)
+            if not paths:
+                raise TypeError(f"stagger by 'subpath' needs a <path>; {_accepted(self.element)}")
+            layers = [layer for path in paths for layer in _subpath_layers(path)]
+            for index, layer in enumerate(layers):
+                _start(getattr(Motion(layer), preset), begin + index * gap, options)
+            return self
         texts = _texts(self.element)
         if not texts:
-            raise TypeError(f"stagger by {by!r} needs text; <{self.element.tag}> holds none")
+            raise TypeError(f"stagger by {by!r} needs text; {_accepted(self.element)}")
         index = 0
         for text in texts:
             units = text._parts(by)

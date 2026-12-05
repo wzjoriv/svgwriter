@@ -41,7 +41,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Turn, scale and skew | `rotate(angle)`, `scale(factor)` (or `(sx, sy)`), `skew(x=, y=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
-| Groups and text | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of the text, starts `step` seconds after the last) |
+| Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
 | Behaviours (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Behaviours](scenes-and-video.md#behaviours)) |
 
 Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
@@ -94,12 +94,15 @@ stage.at(0.6)       # half written; the badge's outline drawn, its fill fading i
 stage.at(1.6)       # written; the badge complete
 ```
 
-### Letters, words and lines
+### Letters, words, lines and strokes
 
 `stagger` runs a preset on each part in turn, `step` seconds apart. The parts are the child elements
-unless `by=` asks for the `"letter"`s, `"word"`s or `"line"`s of a text (the lines of a `TextBlock`).
-Spaces are not parts and take no turn, so the rhythm stays even. The text stays live: each part moves
-onto a layer of its own, like `text[a:b].animate`, so any preset works, transforms included.
+unless `by=` asks for the `"letter"`s, `"word"`s or `"line"`s of a text (the lines of a `TextBlock`),
+or the `"subpath"`s of a path (each piece that starts with a move). Spaces are not parts and take no
+turn, so the rhythm stays even. Each part moves onto a small element of its own right after the
+original, which stays hidden: a text part is live text holding just its characters, in their styles
+and places, so any preset works, transforms included, and a long text stays small. An element that
+cannot be split that way raises `TypeError` naming what it staggers by.
 `typewriter` shows the characters one at a time in place, a space taking its turn like a key press,
 and keeps styled ranges and range effects made before it:
 
@@ -112,6 +115,9 @@ line[9:14].fill = "tomato"
 line.animate.typewriter(1.5)
 stage.at(0.5)       # half the title in; the first words typed
 ```
+
+A handwritten word or an icon drawn as one path comes in stroke by stroke with
+`path.animate.stagger("draw", 0.3, by="subpath")`.
 
 A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in(1, stagger=0.05)`.
 

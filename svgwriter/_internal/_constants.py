@@ -469,8 +469,9 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
-STAGGER_UNITS: Final = ("child", "letter", "word", "line")
-"""What ``Motion.stagger(by=)`` steps through: child elements, or the letters, words or lines of text."""
+STAGGER_UNITS: Final = ("child", "letter", "word", "line", "subpath")
+"""What ``Motion.stagger(by=)`` steps through: child elements, the letters, words or lines of text, or the
+subpaths of paths."""
 
 PAGE_LENGTH_DIGITS: Final = 9
 """Decimal places kept when a length converts to user units of a physically sized page."""

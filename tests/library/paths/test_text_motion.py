@@ -123,3 +123,28 @@ def test_staggered_text_ends_looking_like_the_text(by):
         return np.asarray(doc.at(5).rasterize(scale=2, background="white"))
 
     assert np.abs(draw(True) - draw(False)).max() < 0.15  # anti-aliasing where letters meet
+
+
+def test_stagger_by_subpath_draws_a_path_piece_by_piece():
+    doc = svg.Document(60, 40)
+    word = doc.path("M5 10 L55 10 M5 30 L55 30", stroke="navy", stroke_width=4, id="word")
+    word.animate.stagger("draw", 1, by="subpath", dur=0.5)
+    assert word.get("visibility") == "hidden" and word.parent is doc.root  # still there, still "word"
+    ink = [_ink(doc, t) for t in (0.25, 0.75, 1.25, 2)]
+    assert 0 < ink[0] < ink[1] < ink[2] < ink[3]
+
+
+def test_stagger_by_subpath_reaches_the_paths_of_a_group_and_library_shapes():
+    group = svg.group(svg.path("M0 0 L1 0 M0 1 L1 1"), svg.paths.gear(10, teeth=6).to_path())
+    gear_pieces = len(group.children[1].local_outline().subpaths())
+    group.animate.stagger("fade_in", 0.1, by="subpath")
+    assert len([node for node in group.iter() if node.tag == "path"]) == 2 + 2 + gear_pieces
+
+
+@pytest.mark.parametrize(("element", "named"), [
+    (svg.rect(0, 0, 1, 1), "<rect> staggers by 'child'"),
+    (svg.path("M0 0 L1 1"), "<path> staggers by 'child' or 'subpath'"),
+])
+def test_stagger_names_what_an_element_staggers_by(element, named):
+    with pytest.raises(TypeError, match=named):
+        element.animate.stagger("fade_in", by="word")
