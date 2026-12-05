@@ -208,8 +208,8 @@ print(card.background.rx)
 ```
 
 `radius` also rounds the rect made from a role name or colour (`background="surface", radius=10`); a
-shape given as `background` is drawn as given. On a stack the shorthands paint the box, not the
-children: colour the children themselves, or a `TextBlock`, whose `fill` stays its text colour.
+shape given as `background` is drawn as given. The shorthands paint the box on every layout, not the
+children: colour the children themselves, and give a `TextBlock` its text colour with `text_fill=`.
 
 ## Figures, graphs, pictures and documents
 

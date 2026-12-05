@@ -110,10 +110,18 @@ def test_colour_given_twice_raises():
         svg.VStack(svg.rect(0, 0, 4, 4), background="#eee", fill="white")
 
 
-def test_text_block_fill_stays_the_text_colour():
-    block = svg.TextBlock("Hello", width=80, fill="#333")
-    assert block.background is None and "#333" in str(block.fill)
-    assert "fill" not in (block.to_params() or {})
+def test_text_block_paints_its_box_and_text_apart():
+    block = svg.TextBlock("Hello", width=80, fill="#eee", radius=4, text_fill="#333", text_stroke="white")
+    assert str(block.background.fill) == "#eeeeee" and block.background.rx == 4
+    assert "#333" in str(block.text_fill) and str(block.text_stroke) == "white"
+    params = block.to_params()
+    assert params["fill"] == "#eee" and params["text_fill"] == "#333"
+    doc = svg.Document()
+    doc += block
+    reopened = next(e for e in svg.Document.from_string(str(doc)).root.iter() if isinstance(e, svg.TextBlock))
+    assert "#333" in str(reopened.text_fill) and reopened.radius == 4
+    block.text_fill = None
+    assert block.text_fill is None
 
 
 def test_shorthands_round_trip_as_parameters():

@@ -195,8 +195,8 @@ class Frame(Group):
         Box shorthands: the frame draws its own background rect in this fill and outline
         (``fill="white", stroke="#ddd"``), with no `background` needed. With a role name or
         colour `background` they style the rect it makes (`fill` with a colour `background`
-        raises: give the colour once); an element `background` is drawn as given. On a
-        :class:`~svgwriter.TextBlock` they are the text's paint instead. Defaults to None.
+        raises: give the colour once); an element `background` is drawn as given. They paint
+        the box on every layout, text blocks included (whose text takes `text_fill`). Defaults to None.
     stroke_width : length, optional
         Outline width of the background rect. Defaults to None.
     radius : length, optional
@@ -247,9 +247,6 @@ class Frame(Group):
     """What `background` was given (role name, paint or element), so the box shorthands can rebuild the rect."""
     _box: ClassVar[dict[str, Any]] = {}
     """The box shorthands that are set (`fill`, `stroke`, `stroke_width`, `radius`); replaced, never mutated."""
-    _box_paints: ClassVar[bool] = True
-    """Whether `fill`, `stroke` and `stroke_width` paint the frame's box; False keeps them the group's own
-    presentation attributes (a text block, whose fill is its text colour)."""
     _stretched: tuple[float | None, float | None] = (None, None)
     _referred: tuple[float | None, float | None] = (None, None)
     _min_width: LayoutLength | None = None
@@ -291,11 +288,7 @@ class Frame(Group):
     ) -> None:
         Frame.made = True
         self.measure = measure
-        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width}
-        if not self._box_paints:
-            kwargs.update((name, value) for name, value in box.items() if value is not None)
-            box = {}
-        box["radius"] = radius
+        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius}
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -341,8 +334,6 @@ class Frame(Group):
         params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
         for klass in reversed(type(self).__mro__):
             for name, (attribute, default) in klass.__dict__.get("_parameters", {}).items():
-                if not self._box_paints and name in BOX_PAINTS:
-                    continue
                 value = getattr(self, attribute)
                 if value is default or (type(value) is type(default) and value == default):
                     params.pop(name, None)
@@ -768,13 +759,7 @@ class Frame(Group):
         value = self._background_value
         return value if value is None or isinstance(value, str) else self.background
 
-    def _box_value(self, name: str) -> Any:
-        return self._box.get(name) if self._box_paints else self.get(name)
-
     def _set_box(self, name: str, value: Any) -> None:
-        if name != "radius" and not self._box_paints:
-            self.set(name, value)
-            return
         box = {key: item for key, item in self._box.items() if key != name}
         if value is not None:
             box[name] = value
@@ -802,7 +787,7 @@ class Frame(Group):
     def fill(self) -> Any:  # type: ignore[override]
         """Fill of the frame's background rect (a box shorthand), or None.
 
-        On a :class:`~svgwriter.TextBlock` it is the text colour instead (the ``fill`` attribute).
+        A :class:`~svgwriter.TextBlock`'s text colour is its ``text_fill``.
 
         Examples
         --------
@@ -812,7 +797,7 @@ class Frame(Group):
         >>> str(card.background.fill), card.background.bbox.width
         ('white', 14.0)
         """
-        return self._box_value("fill")
+        return self._box.get("fill")
 
     @fill.setter
     def fill(self, value: Any) -> None:
@@ -829,7 +814,7 @@ class Frame(Group):
         >>> str(card.background.stroke), str(card.background.fill)
         ('#dddddd', 'none')
         """
-        return self._box_value("stroke")
+        return self._box.get("stroke")
 
     @stroke.setter
     def stroke(self, value: Any) -> None:
@@ -845,7 +830,7 @@ class Frame(Group):
         >>> svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).background.stroke_width
         2.0
         """
-        return self._box_value("stroke_width")
+        return self._box.get("stroke_width")
 
     @stroke_width.setter
     def stroke_width(self, value: Any) -> None:
@@ -1207,7 +1192,7 @@ class Frame(Group):
 
 
 BOX_PAINTS = ("fill", "stroke", "stroke_width")
-"""The box shorthands that are paints (a text block keeps them as its own attributes)."""
+"""The box shorthands that make a background rect on their own (`radius` only rounds one)."""
 
 
 def _is_color(value: str) -> bool:

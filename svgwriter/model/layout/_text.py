@@ -18,7 +18,7 @@ from ._measure import _text_box
 from ._stack import check_choice
 
 if TYPE_CHECKING:
-    from ...types import Child
+    from ...types import Child, PaintLike
 
 __all__ = ["TextBlock"]
 
@@ -54,8 +54,9 @@ class TextBlock(Frame, smart="text_block"):
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
     (a :class:`VStack` with a width, a growing or crowded :class:`HStack`); newlines always
     break. Lines are measured with the font that renders them. Font settings (``font_size``,
-    ``font_family``, ``fill``, ...) go on the block and the text inherits them. See
-    :class:`Frame` for `padding`, the size options and `background`.
+    ``font_family``, ...) go on the block and the text inherits them; the text colour is
+    `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See
+    :class:`Frame` for `padding`, the size options, `background` and the box shorthands.
 
     Parameters
     ----------
@@ -70,6 +71,8 @@ class TextBlock(Frame, smart="text_block"):
         Distance between baselines as a multiple of the font size. Defaults to 1.2.
     align : {"start", "center", "end"}, optional
         Placement of each line across the block. Defaults to ``"start"``.
+    text_fill, text_stroke : str, Color or paint, optional
+        Paint of the text itself (its ``fill`` and ``stroke``). Defaults to None (inherited).
     **kwargs
         `padding`, `width`, `min_width`, `max_width`, `background`, ... and ``<g>`` attributes.
 
@@ -88,17 +91,20 @@ class TextBlock(Frame, smart="text_block"):
     ...                     width=80)
     >>> column[0].bbox.width <= 80
     True
+    >>> card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, radius=4)
+    >>> str(card.text_fill), str(card.background.fill)
+    ('#57534e', '#f5f5f4')
     """
 
     wraps: ClassVar[bool] = True
     _takes_children: ClassVar[bool] = False
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
         "text": ("text_content", None), "max_lines": ("max_lines", None), "ellipsis": ("ellipsis", ELLIPSIS),
-        "line_height": ("line_height", LINE_HEIGHT), "align": ("text_align", TEXT_ALIGN)}
+        "line_height": ("line_height", LINE_HEIGHT), "align": ("text_align", TEXT_ALIGN),
+        "text_fill": ("text_fill", None), "text_stroke": ("text_stroke", None)}
     """Layouts may narrow a text block to fit; it wraps its lines."""
     _drawn: tuple[object, ...] | None = None
     _line_boxes: ClassVar[bool] = True
-    _box_paints: ClassVar[bool] = False
     _line_width = staticmethod(_width)
     """Advance width of a line in a style key (shared with exporters laying out text the same way)."""
 
@@ -110,6 +116,8 @@ class TextBlock(Frame, smart="text_block"):
         ellipsis: str = ELLIPSIS,
         line_height: float = LINE_HEIGHT,
         align: str = TEXT_ALIGN,
+        text_fill: PaintLike = None,
+        text_stroke: PaintLike = None,
         **kwargs: Any,
     ) -> None:
         self.text_content = text
@@ -119,6 +127,54 @@ class TextBlock(Frame, smart="text_block"):
         self.text_align = align
         children: tuple[Child, ...] = (Text(),)
         super().__init__(*children, **kwargs)
+        self._text_paint("fill", text_fill)
+        self._text_paint("stroke", text_stroke)
+
+    def _text_paint(self, name: str, value: PaintLike) -> None:
+        """Set the paint the text inherits (on the line ``<text>``, so the box shorthands stay apart)."""
+        text = self._text()
+        if text is None:
+            return
+        if value is None:
+            text.attributes.pop(name, None)
+        else:
+            text.set(name, value)
+
+    @property
+    def text_fill(self) -> Any:
+        """Fill of the text, or None to inherit it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> block = svg.TextBlock("Hi", text_fill="navy")
+        >>> block.text_fill = "teal"
+        >>> str(block.text_fill)
+        'teal'
+        """
+        text = self._text()
+        return None if text is None else text.get("fill")
+
+    @text_fill.setter
+    def text_fill(self, value: PaintLike) -> None:
+        self._text_paint("fill", value)
+
+    @property
+    def text_stroke(self) -> Any:
+        """Stroke of the text, or None to inherit it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.TextBlock("Hi", text_stroke="white").text_stroke)
+        'white'
+        """
+        text = self._text()
+        return None if text is None else text.get("stroke")
+
+    @text_stroke.setter
+    def text_stroke(self, value: PaintLike) -> None:
+        self._text_paint("stroke", value)
 
     @property
     def text_content(self) -> str:
