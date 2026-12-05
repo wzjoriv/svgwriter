@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" version="1.1">
   <defs>
-    <linearGradient id="s09d5a2-linearGradient1" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="s69bf5c-linearGradient1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="0.6" stop-color="#fb7185"/>
+      <stop offset="0.5" stop-color="#fb7185"/>
       <stop offset="1" stop-color="#fde047"/>
     </linearGradient>
-    <radialGradient id="s09d5a2-radialGradient1">
+    <radialGradient id="s69bf5c-radialGradient1">
       <stop offset="0" stop-color="white"/>
       <stop offset="0.4" stop-color="#fef08a"/>
       <stop offset="1" stop-color="#f97316"/>
     </radialGradient>
-    <pattern id="s09d5a2-pattern1" width="20" height="12" patternUnits="userSpaceOnUse">
+    <pattern id="s69bf5c-pattern1" width="20" height="12" patternUnits="userSpaceOnUse">
       <path d="M0 6 Q5 0 10 6 T20 6" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
     </pattern>
   </defs>
   <g>
-    <rect x="0" y="0" width="480" height="200" fill="url(#s09d5a2-linearGradient1) #d57798"/>
-    <circle cx="240" cy="190" r="50" fill="url(#s09d5a2-radialGradient1) #fdce7f"/>
+    <rect x="0" y="0" width="480" height="200" fill="url(#s69bf5c-linearGradient1) #dc7f90"/>
+    <circle cx="240" cy="190" r="50" fill="url(#s69bf5c-radialGradient1) #fdce7f"/>
     <rect x="0" y="200" width="480" height="100" fill="#0369a1"/>
-    <rect x="0" y="200" width="480" height="100" fill="url(#s09d5a2-pattern1)" opacity="0.6"/>
+    <rect x="0" y="200" width="480" height="100" fill="url(#s69bf5c-pattern1)" opacity="0.6"/>
   </g>
 </svg>

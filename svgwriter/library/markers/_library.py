@@ -4,13 +4,14 @@ The built-in markers: arrow, open_arrow, dot, bar, diamond and square.
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._roles import with_role
 from ...model.elements import Circle, Marker, Polygon, Rect
 from ...model.elements.core import Element
 from ..registry import marker
-from ._constants import BAR_WIDTH, BOX, CHEVRON_WIDTH, FALLBACK_INK, MARKER_SIZE, ROLE
+from ._constants import BAR_WIDTH, BOX, CHEVRON_WIDTH, FALLBACK_INK, MARKER_SIZE, REF_DIGITS, ROLE
 
 if TYPE_CHECKING:
     from ...types import ColorLike
@@ -32,10 +33,28 @@ def _marker(shape: Element, size: float, color: ColorLike | None, role: str | No
                   **kwargs)
 
 
+def _line_end(size: float) -> float:
+    """Where a head pointing right meets the line's end: far enough back from its tip to cover that end.
+
+    The head narrows to nothing at the tip, so a line ending there pokes out beside it. The line is
+    ``BOX / size`` wide in the drawing box (the marker is *size* stroke widths across); its end, butt or
+    round, is covered where a circle that wide fits between the head's two edges. The tip then reaches
+    about one stroke width (1.12) past the line's end.
+    """
+    if size <= 0:
+        return BOX
+    half_stroke = BOX / size / 2
+    return round(max(0.0, BOX - half_stroke * math.hypot(BOX, MIDDLE) / MIDDLE), REF_DIGITS)
+
+
 @marker
 def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
           **kwargs: Any) -> Marker:
-    """A filled triangular arrowhead whose tip sits on the line's end.
+    """A filled triangular arrowhead pointing past the line's end.
+
+    The head covers the end of the line (butt or round), so a thick line does not show beside its
+    narrowing tip: the tip reaches about one stroke width past the line's end. At the start of a line
+    (``marker_start``) the head points backwards, away from the line (``orient="auto-start-reverse"``).
 
     Every marker is sized in stroke widths, so a thicker line gets a proportionally larger head, and
     turns with the line (``orient="auto"``).
@@ -63,15 +82,16 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     >>> import svgwriter as svg
     >>> head = svg.markers.arrow(color="red")
     >>> head.get("orient"), head.get("refX"), head[0].get("fill")
-    ('auto', 10.0, 'red')
+    ('auto-start-reverse', 7.7639, 'red')
     """
-    return _marker(Polygon([(0, 0), (BOX, MIDDLE), (0, BOX)]), size, color, role, BOX, kwargs)
+    kwargs.setdefault("orient", "auto-start-reverse")
+    return _marker(Polygon([(0, 0), (BOX, MIDDLE), (0, BOX)]), size, color, role, _line_end(size), kwargs)
 
 
 @marker
 def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
                **kwargs: Any) -> Marker:
-    """An open chevron arrowhead (``>``) whose point sits on the line's end.
+    """An open chevron arrowhead (``>``) pointing past the line's end, which it covers as :func:`arrow` does.
 
     Parameters
     ----------
@@ -91,7 +111,8 @@ def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, rol
     """
     chevron = Polygon([(0, 0), (BOX, MIDDLE), (0, BOX), (0, BOX - CHEVRON_WIDTH),
                        (BOX - 2 * CHEVRON_WIDTH, MIDDLE), (0, CHEVRON_WIDTH)])
-    return _marker(chevron, size, color, role, BOX, kwargs)
+    kwargs.setdefault("orient", "auto-start-reverse")
+    return _marker(chevron, size, color, role, _line_end(size), kwargs)
 
 
 @marker

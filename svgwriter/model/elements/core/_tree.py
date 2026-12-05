@@ -10,8 +10,8 @@ from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS, HOVER_STYLE
+from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
-from ._access import follow_stroke
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 
@@ -194,6 +194,20 @@ def _rename_copies(subtree: Element, root: Element) -> None:
                 node.attributes[key] = text
 
 
+def _unnumber(subtree: Element, root: Element) -> None:
+    """Park the process-numbered generated ids of *subtree* under names no document uses.
+
+    They are about to be numbered within *root*'s document one by one; a number taken from the process-wide
+    counter could otherwise be held by a sibling not yet renumbered, which made the result (and swaps of two
+    ids) depend on how many ids earlier documents drew.
+    """
+    for position, node in enumerate(subtree.iter()):
+        if node._auto_id and node._id_owner is not root and "id" in node.attributes:
+            old = node.attributes["id"]
+            node.attributes["id"] = f"{old}~{position}"
+            _rename_result(node, old, node.attributes["id"])
+
+
 def _localize(element: Element, root: Element) -> None:
     """Number *element*'s generated id within *root*'s document and collect what it references."""
     if element._auto_id and element._id_owner is not root:
@@ -203,7 +217,6 @@ def _localize(element: Element, root: Element) -> None:
         _rename_result(element, old, element.attributes["id"])
     for target in list(references_of(element)):
         if target.parent is None and target is not root:
-            follow_stroke(target, element)
             twin = _equal_definition(target, root)
             if twin is not None and _repoint(element, target, twin):
                 continue
@@ -217,12 +230,16 @@ _SHAREABLE = frozenset({"marker", "linearGradient", "radialGradient", "pattern",
 
 
 def _definition_text(element: Element) -> str:
-    """*element* as text with its generated ids masked, so two equal definitions compare equal."""
+    """*element* as text with its generated ids and its own name masked, so two equal definitions compare equal.
+
+    The definition's own id is a name, not content: a generated one equals a named one that draws the same
+    (a gradient a reopened smart object rebuilds equals the one the file already holds).
+    """
     import re
 
     text = str(element)
-    ids = sorted({str(n.attributes["id"]) for n in element.iter() if n._auto_id and "id" in n.attributes}, key=len,
-                 reverse=True)
+    ids = sorted({str(n.attributes["id"]) for n in element.iter()
+                  if "id" in n.attributes and (n._auto_id or n is element)}, key=len, reverse=True)
     if ids:
         text = re.sub(r"(?<![\w-])(?:" + "|".join(map(re.escape, ids)) + r")(?![\w])", "#id", text)
     return text
@@ -353,6 +370,8 @@ class TreeEditing(_Host):
             from ...._internal._page import adopt_page_lengths, page_unit
 
             adopt_page_lengths(child, page_unit(cast("Element", self)))
+            if PENDING_SPACE in child.__dict__:  # made from points of another element (see _frames)
+                settle_space(child)
         else:
             raise TypeError(f"cannot append {type(child).__name__}")
         _append(self.children, child)  # the tracked list's append, without its extra call
@@ -369,6 +388,7 @@ class TreeEditing(_Host):
         if root.tag != "svg":
             return
         _rename_copies(subtree, root)
+        _unnumber(subtree, root)
         for element in subtree.iter():
             _localize(element, root)
 

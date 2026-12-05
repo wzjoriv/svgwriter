@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from .._internal._hover import hover_sheet
 from .._internal._ink import default_ink
 from ..model.attributes.rules import set_class_rules
-from ..model.elements.core import refresh_shared
+from ..model.elements.core import follow_strokes, refresh_shared
 from ..model.layout import settle
 from ..model.theme.sheet import applied, check_color_scheme, role_rules
 from ..model.theme.theme import Theme, set_document_theme
@@ -80,6 +80,7 @@ class Theming:
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
         refresh_shared(self.root)
+        follow_strokes(self.root)
         scheme = self.color_scheme
         shown = self._theme.dark if scheme == "dark" and self._theme.dark is not None else self._theme
         if shown is not self._theme:

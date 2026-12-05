@@ -54,7 +54,8 @@ doc
 
 ## Building your own
 
-A `Filter` chains small steps. Noise (`FeTurbulence`) turned grey (`FeColorMatrix`) makes a paper texture for the background.
+A `Filter` chains small steps. Noise (`FeTurbulence`) turned grey (`FeColorMatrix`) makes a paper texture
+for the background.
 
 ```python
 noise = svg.FeTurbulence(0.04, 4, seed=7, type=svg.TurbulenceType.FRACTAL_NOISE)
@@ -65,7 +66,8 @@ doc
 
 <p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="360"></p>
 
-Blur, lighting and compositing steps make a shiny, embossed ball.
+Each step can take an earlier step as its input (`in_`). Here the shape's blurred outline is lit like a bump
+(`FeSpecularLighting`), the light is kept inside the shape and added to its colour: a shiny ball.
 
 ```python
 bump = svg.FeGaussianBlur(4, in_=svg.StandardInput.SOURCE_ALPHA)
