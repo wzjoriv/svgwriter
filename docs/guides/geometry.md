@@ -125,7 +125,8 @@ placed = svg.Document(110, 110, view_box=(-5, -5, 110, 110))
 placed += [title, badge, note, logo]
 ```
 
-`place(x, y, at=...)` moves a named point onto a coordinate; `align(target, at, to=...)` moves it onto a
+`place(x, y, at=...)` moves a named point onto a coordinate (or a point: `place(a.center)`, which
+converts from `a`'s coordinate space like the setters below); `align(target, at, to=...)` moves it onto a
 point of another element, box or `(x, y)`, so `a.align(b, "top", to="bottom")` stacks `a` under `b`.
 
 Elements also have the box's edges and points as attributes. Reading one gives the edge (a number) or

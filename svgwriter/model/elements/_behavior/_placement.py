@@ -4,11 +4,12 @@ Placement for transformable elements: anchors, ``place``, ``align`` and ``bbox``
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, overload
 
 from ...._internal._boxes import cached_box
 from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box, spaced_edge
 from ...._internal._page import split_length
+from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
@@ -146,13 +147,20 @@ class Placement(_Host):
         value = convert(value, self.parent)
         self._move_to((value[0], value[1]), self.matrix.map(*self.anchor))
 
-    def place(self, x: float, y: float, *, at: str | None = None) -> Self:
-        """Move the element so its anchor, or the named point of its bounds, lands on ``(x, y)``.
+    @overload
+    def place(self, point: PointLike, /, *, at: str | None = None) -> Self: ...
+    @overload
+    def place(self, x: float, y: float, /, *, at: str | None = None) -> Self: ...
+    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str | None = None) -> Self:
+        """Move the element so its anchor, or the named point of its bounds, lands on a point.
 
         Parameters
         ----------
-        x, y : float
-            Target position in parent coordinates.
+        x, y : float or point
+            Target position in parent coordinates, or one point in their
+            place (``place(a.center)``). A point read from another element
+            converts from that element's coordinate space, as the
+            :attr:`position` and :attr:`center` setters do.
         at : str, optional
             A named point of :attr:`bbox` (``"top_left"``, ``"center"``,
             ``"bottom"``, ...; see :meth:`BBox.point`). Defaults to None, which
@@ -168,7 +176,8 @@ class Placement(_Host):
         ValueError
             If `at` is not a known point name.
         TypeError
-            If `at` is given and the element's size is unknown.
+            If `at` is given and the element's size is unknown, or the target
+            is not one point or two numbers.
 
         See Also
         --------
@@ -181,9 +190,21 @@ class Placement(_Host):
         Point(x=10.0, y=20.0)
         >>> svg.rect(0, 0, 4, 2).place(10, 10, at="bottom_right").bbox
         BBox(x=6.0, y=8.0, width=4.0, height=2.0)
+        >>> doc = svg.Document(100, 100)
+        >>> big = doc.add(svg.Group()).scale(2).add(svg.rect(5, 5))
+        >>> dot = doc.add(svg.circle(1)).place(big.center)
+        >>> dot.position
+        Point(x=5.0, y=5.0)
         """
+        if is_point(x):
+            if y is not None:
+                raise TypeError(f"place() takes one point or two numbers; got a point and {y!r}")
+            point = convert(x, self.parent)
+            x, y = point[0], point[1]  # type: ignore[index]
+        elif y is None:
+            raise TypeError(f"place() takes one point or two numbers; got only {x!r}")
         if at is None:
-            self.position = (x, y)
+            self.position = (x, y)  # type: ignore[assignment]
             return self
         here = self._named_point(at)
         self._move_to((x, y), here)

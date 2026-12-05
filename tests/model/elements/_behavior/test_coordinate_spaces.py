@@ -258,3 +258,20 @@ def test_same_space_paths_and_relative_offsets_write_the_given_numbers() -> None
 
 def test_view_box_in_svg_spelling_is_kept() -> None:
     assert svg.Svg(viewBox="0 0 5 5").view_box == svg.Svg(view_box="0 0 5 5").view_box
+
+
+def test_place_takes_a_point_and_converts_its_space() -> None:
+    _, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    b = g2.add(svg.rect(4, 4))
+    b.place(a.center)
+    assert _close(b.to_page(b.position), (60, 10))
+    b.place(a.top_left, at="top_left")
+    assert _close(b.to_page(b.top_left), (50, 0))
+    assert _close(b.place((1, 2)).position, (1, 2)) and _close(b.place(3, 4).position, (3, 4))
+
+
+@pytest.mark.parametrize("args", [((1, 2), 3), (1,)])
+def test_place_rejects_a_wrong_count(args: tuple[object, ...]) -> None:
+    with pytest.raises(TypeError, match="one point or two numbers"):
+        svg.rect(2, 2).place(*args)  # type: ignore[call-overload]
