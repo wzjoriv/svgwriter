@@ -57,7 +57,9 @@ class TestMarkers:
     @pytest.mark.parametrize("name", svg.markers.__all__)
     def test_sized_by_stroke_and_oriented(self, name: str) -> None:
         marker = getattr(svg.markers, name)(3)
-        assert marker.get("orient") == "auto" and marker.get("markerWidth") == 3
+        heads = ("arrow", "open_arrow")
+        assert marker.get("orient") == ("auto-start-reverse" if name in heads else "auto")
+        assert marker.get("markerWidth") == 3
         assert marker.get("markerUnits") is None
 
     def test_head_follows_the_theme(self) -> None:
@@ -66,6 +68,22 @@ class TestMarkers:
         doc = svg.Document(20, 20, theme="dark")
         doc.path("M0 0 L10 10", stroke="white", marker_end=svg.markers.arrow())
         assert ".role-arrow-head { fill:#e5e7eb" in doc.to_string()
+
+    @pytest.mark.parametrize("name", ["arrow", "open_arrow"])
+    @pytest.mark.parametrize("cap", ["butt", "round"])
+    @pytest.mark.parametrize("start", [False, True])
+    def test_head_hides_the_end_of_a_thick_line(self, name: str, cap: str, start: bool) -> None:
+        doc = svg.Document(140, 40)
+        head = getattr(svg.markers, name)(color="red")
+        ends = {"marker_start": head} if start else {"marker_end": head}
+        doc.line(*((120, 20, 20, 20) if start else (20, 20, 120, 20)), stroke="blue", stroke_width=8,
+                 stroke_linecap=cap, **ends)
+        pixels = np.asarray(doc.rasterize(scale=4))
+        blue = (pixels[..., 2] > 0.5) & (pixels[..., 0] < 0.25) & (pixels[..., 3] > 0.5)
+        assert np.nonzero(blue.any(axis=0))[0].max() < 4 * (120 - 8)  # the line stops well inside the head
+        red = (pixels[..., 0] > 0.5) & (pixels[..., 2] < 0.25) & (pixels[..., 3] > 0.5)
+        tip = np.nonzero(red.any(axis=0))[0].max()
+        assert 4 * 120 < tip <= 4 * (120 + 8 * 1.2)  # the tip reaches about one stroke width past the end
 
 
 class TestFilters:

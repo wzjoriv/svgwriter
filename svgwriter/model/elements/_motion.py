@@ -16,7 +16,9 @@ from ..._internal._constants import (
     CONTAINERS,
     CREATE_DRAW_SHARE,
     FOREVER,
+    ISOLATED_LAYERS,
     MOTION_HELPERS,
+    STAGGER_UNITS,
     SUGGESTIONS,
     WRITE_LAG,
 )
@@ -33,6 +35,7 @@ if TYPE_CHECKING:
     from ...types import EaseLike, EventLike
     from ..pathdata.data import PathData
     from .core import Element
+    from .text import Text
 
 __all__ = ["Motion"]
 
@@ -75,6 +78,28 @@ def _ink(element: Element) -> tuple[bool, float]:
         element.set("stroke", fill if filled and fill is not None else "black")
     opacity = element.get("fill-opacity")
     return filled, 1.0 if opacity is None else float(opacity)
+
+
+def _texts(element: Element) -> list[Text]:
+    """The ``<text>`` elements in *element* (itself included), without the layers their character ranges made.
+
+    Layout groups are arranged first, so a text block has its lines.
+    """
+    from ..layout import settle
+
+    settle(element)
+    texts =[node for node in element.iter() if node.tag == "text"]
+    layers = {id(layer) for text in texts for layer in text.__dict__.get(ISOLATED_LAYERS, {}).values()}
+    return [cast("Text", text) for text in texts if id(text) not in layers]
+
+
+def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
+    """Run *preset* from *at* seconds: through its ``begin``, or ``at`` for ``show`` and ``hide``."""
+    try:
+        names = inspect.signature(preset).parameters
+    except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
+        names = {}  # type: ignore[assignment]
+    preset(**{"at" if "at" in names and "begin" not in names else "begin": at}, **options)
 
 
 def _create(element: Element, length: float, paint: tuple[bool, float], dur: float, begin: float, freeze: bool,
@@ -408,20 +433,48 @@ class Motion(TransformPresets):
 
     def typewriter(self, dur: float | None = None, *, begin: float = 0.0,
                    ease: EaseLike | None = None) -> Motion:
-        """Show a ``<text>`` one character at a time over *dur* seconds (*ease* spaces the characters)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        from .text import TSpan
+        """Show a ``<text>`` one character at a time over *dur* seconds, as if typed.
 
-        text = self.element.text_content
-        if not text:
-            return self
+        Each character appears at once (like ``show``) in turn; spaces take a turn too, like a key
+        press, and *ease* spaces the turns over *dur*. The text stays as written: each character is
+        wrapped in place in a hidden ``<tspan>``, so styled ranges and range effects made earlier
+        keep working and type along. On a group, its texts type one after another.
+
+        Parameters
+        ----------
+        dur : float, optional
+            Seconds the typing takes. Defaults to None, the theme's motion duration (1 s unless set).
+        begin : float, optional
+            Seconds before the first character shows. Defaults to 0.0.
+        ease : str or callable, optional
+            Easing name or curve spacing the characters. Defaults to None, the theme's motion easing
+            (linear unless set).
+
+        Returns
+        -------
+        Motion
+            This object, for chaining.
+
+        See Also
+        --------
+        stagger : Any preset on each letter, word or line in turn (``by="letter"``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> line = svg.text("Hi you", x=0, y=20)
+        >>> line[3:6].fill = "tomato"
+        >>> _ = line.animate.typewriter(1.2)
+        >>> [str(span.children[-1].get("begin")) for span in line.iter() if span.get("visibility") == "hidden"]
+        ['0s', '0.2s', '0.6s', '0.8s', '1s']
+        >>> line.children[-1].get("fill")
+        'tomato'
+        """
+        dur, ease = motion_defaults(self.element, dur, ease)
+        from .text import Text
+
         curve = Ease("linear" if ease is None else ease)
-        self.element.text_content = ""
-        for index, char in enumerate(text):
-            span = TSpan(char, visibility="hidden")
-            shown = begin + dur * curve.time_of(index / len(text))
-            span.append(Set(attribute_name="visibility", to="visible", begin=shown, fill="freeze"))
-            self.element.append(span)
+        Text._type_out(_texts(self.element), lambda fraction: begin + dur * curve.time_of(fraction))
         return self
 
     def follow(self, path: Element | PathData | str, dur: float | None = None, *, begin: float = 0.0,
@@ -513,20 +566,79 @@ class Motion(TransformPresets):
         return self._add(Animate(attribute_name="d", from_=str(start), to=str(end),
                                  **timing(dur, begin, repeat, freeze, ease)))
 
-    def stagger(self, preset: str, step: float | None = None, **options: Any) -> Motion:
-        """Apply *preset* (a method name) to each child element, each starting *step* seconds after the last.
+    def stagger(self, preset: str, step: float | None = None, *, by: str = "child", **options: Any) -> Motion:
+        """Run *preset* on each part of the element in turn, each starting *step* seconds after the last.
 
-        *step* defaults to the theme's motion ``stagger`` (0.2 s unless set).
+        The parts are the child elements, or with *by* the letters, words or lines of the text. These
+        stay live text: each part moves onto a layer of its own, as with ``text[a:b].animate``. Spaces
+        are not parts and take no turn.
+
+        Parameters
+        ----------
+        preset : str
+            An animation preset by name: ``"fade_in"``, ``"rise"``, ``"show"`` or one you registered.
+        step : float, optional
+            Seconds between the starts of two parts. Defaults to None, the theme's motion ``stagger``
+            (0.2 s unless set).
+        by : str, optional
+            ``"child"`` (each child element), ``"letter"``, ``"word"`` or ``"line"`` (the lines of a
+            text block: spans placed with their own ``x`` or ``y``). On a group, every text in it takes
+            part, one after another. Defaults to ``"child"``.
+        **options
+            The preset's options. ``begin`` (``at`` for ``show`` and ``hide``) is when the first part
+            starts.
+
+        Returns
+        -------
+        Motion
+            This object, for chaining.
+
+        Raises
+        ------
+        ValueError
+            If *by* is not one of the parts above.
+        TypeError
+            If *by* asks for letters, words or lines of an element that holds no text.
+
+        See Also
+        --------
+        typewriter : Letters appearing one at a time, in place.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> title = svg.group()
+        >>> _ = title.text("Hi all", x=0, y=30).animate.stagger("fade_in", 0.1, by="letter", dur=0.3)
+        >>> [str(layer.children[-1].get("begin")) for layer in title.children[1:]]
+        ['0s', '0.1s', '0.2s', '0.3s', '0.4s']
+        >>> words = svg.group()
+        >>> _ = words.text("one two", x=0, y=10).animate.stagger("show", 0.5, by="word")
+        >>> [str(layer.children[-1].get("begin")) for layer in words.children[1:]]
+        ['0s', '0.5s']
         """
+        if by not in STAGGER_UNITS:
+            raise ValueError(f"stagger by {by!r}: use one of {', '.join(map(repr, STAGGER_UNITS))}")
         if step is None:
             from ..theme.theme import motion_of
 
             gap: float = motion_of(self.element)["stagger"]
         else:
             gap = step
-        begin = float(options.pop("begin", 0.0))
-        for index, child in enumerate(list(self.element)):
-            getattr(Motion(child), preset)(begin=begin + index * gap, **options)
+        begin = float(options.pop("at" if "at" in options else "begin", 0.0))
+        if by == "child":
+            for index, child in enumerate(list(self.element)):
+                _start(getattr(Motion(child), preset), begin + index * gap, options)
+            return self
+        from .text import CharacterRange
+
+        texts = _texts(self.element)
+        if not texts:
+            raise TypeError(f"stagger by {by!r} needs text; <{self.element.tag}> holds none")
+        ranges = [(text, unit) for text in texts for unit in text._parts(by)]
+        for index in reversed(range(len(ranges))):  # each layer goes right after its text: last first
+            text, (start, stop) = ranges[index]
+            part = CharacterRange(text, start, stop).animate
+            _start(getattr(part, preset), begin + index * gap, options)
         return self
 
 

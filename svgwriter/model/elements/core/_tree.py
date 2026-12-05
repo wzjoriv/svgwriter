@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS, HOVER_STYLE
 from ...._internal._generation import _CURRENT
-from ._access import follow_stroke
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 
@@ -203,7 +202,6 @@ def _localize(element: Element, root: Element) -> None:
         _rename_result(element, old, element.attributes["id"])
     for target in list(references_of(element)):
         if target.parent is None and target is not root:
-            follow_stroke(target, element)
             twin = _equal_definition(target, root)
             if twin is not None and _repoint(element, target, twin):
                 continue

@@ -5,7 +5,7 @@ Layout, indexing and run access for ``<text>``.
 from __future__ import annotations
 
 import operator
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
 from ...._internal._typography._settled import settled_value
@@ -14,6 +14,7 @@ from ...transform.matrix import Point
 from ..core import Element
 from ._character import Character, CharacterRange
 from ._clusters import cluster_bounds
+from ._parts import parts, type_out
 from ._selection import CharacterSelection
 from ._textlayout import collect, layout
 
@@ -186,6 +187,15 @@ class TextAccess(_Host):
             raise IndexError(f"text has {count} characters, index {index} is out of range")
         index %= count
         return Character(cast("Text", self), index, bounds[index], bounds[index + 1])
+
+    def _parts(self, by: str) -> list[tuple[int, int]]:
+        """Character ranges, one per ``"letter"``, ``"word"`` or ``"line"`` (for ``Motion.stagger``)."""
+        return parts(self, by)
+
+    @staticmethod
+    def _type_out(texts: Sequence[Element], shown: Callable[[float], float]) -> None:
+        """Type *texts* out letter by letter in place (for ``Motion.typewriter``); see ``type_out``."""
+        type_out(texts, shown)
 
     def __iter__(self) -> Iterator[Character]:  # type: ignore[override]
         """The characters (grapheme clusters) as :class:`Character` handles; ``children`` holds the runs and spans."""

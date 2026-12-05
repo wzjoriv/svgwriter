@@ -4,6 +4,7 @@ Attribute access for ``Element``: ids, references and ``set``/``get``/``has``/``
 
 from __future__ import annotations
 
+import dataclasses
 import difflib
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
@@ -71,39 +72,98 @@ def _marker_preset(text: str) -> Any:
     if found is None:
         raise MARKERS.missing(word)
     preset = found()
-    object.__setattr__(preset, "_follows_stroke", True)
+    object.__setattr__(preset, FOLLOWS_STROKE, True)
     return preset
 
 
-def follow_stroke(marker: Element, element: Element) -> None:
-    """Paint a preset *marker* (``marker_end="arrow"``) in *element*'s stroke colour where it kept its theme ink.
+FOLLOWS_STROKE = "_follows_stroke"
+"""Set on a marker built from a preset name: written in the stroke colour of each shape using it."""
+STROKE_VARIANTS = "_stroke_markers"
+"""On a document root: the coloured copies of stroke-following markers, by (marker, colour)."""
 
-    Each preset name builds a fresh marker, so it can take the colour of the shape it is placed on; equal
-    markers are then still written once (every red line shares one red head). A stroke that is no plain
-    colour (a gradient, ``none``, a theme role) leaves the marker's theme colour.
-    """
+
+def _stroke_color(element: Element) -> Color | None:
+    """*element*'s own plain stroke colour, or None (no stroke, ``none``, a gradient, a theme role)."""
+    stroke = element.style.get("stroke", element.attributes.get("stroke"))
+    if stroke is None:
+        return None
+    try:
+        return stroke if isinstance(stroke, Color) else as_color(_standard_name(str(stroke)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _colored(marker: Element, color: Color) -> Element:
+    """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``."""
     from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
     from ...theme.theme import Theme
 
-    if not getattr(marker, "_follows_stroke", False):
-        return
-    object.__setattr__(marker, "_follows_stroke", False)
-    stroke = element.style.get("stroke", element.attributes.get("stroke"))
-    if stroke is None:
-        return
-    try:
-        color = stroke if isinstance(stroke, Color) else as_color(_standard_name(str(stroke)))
-    except (TypeError, ValueError):
-        return
+    copy = marker.clone()
+    copy.attributes.pop("id", None)
     themed = Theme.class_name(ROLE)
-    for shape in marker.iter():
+    for shape in copy.iter():
         if not isinstance(shape, str) and themed in shape.classes:
             others = [name for name in shape.classes if name != themed]
             if others:
                 shape.attributes["class"] = " ".join(others)
             else:
                 shape.attributes.pop("class")
-            shape.fill = color  # as ``svg.markers.arrow(color=...)`` writes it
+            shape.fill = color
+    return copy
+
+
+def follow_strokes(root: Element) -> None:
+    """Point every shape using a marker given by preset name (``marker_end="arrow"``) at one in its stroke colour.
+
+    Runs when the document is written or drawn, so a stroke changed after the marker was set (by hand or by
+    an effect) is followed. Shapes of the same colour share one marker; a stroke that is no plain colour
+    keeps the marker's theme colour. A marker no shape uses any more leaves ``<defs>``, and the first
+    colour of a marker takes over its place and id.
+    """
+    owner, variants = root.__dict__.get(STROKE_VARIANTS, (None, {}))
+    if owner is not root:  # a copy of another document starts its own
+        variants = {}
+        root.__dict__[STROKE_VARIANTS] = (root, variants)
+    uses: list[tuple[Element, str, Any, Element, Color | None]] = []
+    for element in root.iter():
+        if isinstance(element, str):
+            continue
+        for key in _MARKER_KEYS:
+            value = element.attributes.get(key)
+            marker = getattr(value, "element", None)
+            if marker is not None and getattr(marker, FOLLOWS_STROKE, False):
+                uses.append((element, key, value, marker.__dict__.get("_stroke_base", marker),
+                             _stroke_color(element)))
+    if not uses:
+        return
+    defs = root.defs()  # type: ignore[attr-defined]
+    plain = {id(base) for *_, base, color in uses if color is None}
+    used: set[int] = set()
+    for element, key, value, base, color in uses:
+        wanted = variants.get((id(base), "" if color is None else color.hex))
+        if wanted is None:
+            wanted = base if color is None else _colored(base, color)
+            if color is None and base.root is not root and base.parent is not None:
+                wanted = base.clone()  # the marker of the document this one was copied from
+            object.__setattr__(wanted, FOLLOWS_STROKE, True)
+            wanted.__dict__["_stroke_base"] = base
+            variants[(id(base), "" if color is None else color.hex)] = wanted
+        if wanted.root is not root:
+            if id(base) not in plain and base.parent is defs and id(base) not in used:
+                at = defs.children.index(base)
+                ident = base.attributes.get("id")
+                defs.remove(base)
+                defs.insert(at, wanted)
+                if ident is not None:
+                    wanted.attributes["id"] = ident
+            else:
+                defs.append(wanted)
+        if wanted is not value.element:
+            element.attributes[key] = dataclasses.replace(value, element=wanted)
+        used.add(id(wanted))
+    for marker in list(defs.children):
+        if getattr(marker, FOLLOWS_STROKE, False) and id(marker) not in used:
+            defs.remove(marker)
 
 
 def _standard_name(text: str) -> str:
