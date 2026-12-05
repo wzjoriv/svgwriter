@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._frames import take_points
 from ...._internal._points import take_position
 from ...._internal._typing import LengthAdjust
 from ..core import Element
@@ -38,7 +39,7 @@ class _TextPositioning(Element):
         decoration: TextDecoration | str | None = None,
         **kwargs: Any,
     ) -> None:
-        args, at = take_position(args)
+        args, at = take_position(tuple(take_points(self, list(args))))
         if at is not None:
             if x is not None or y is not None:
                 raise TypeError("a position was given twice: as a point or numbers after the text, and as x= or y=")

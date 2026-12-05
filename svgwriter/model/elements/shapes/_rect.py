@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
-from ...._internal._frames import adopt_space
+from ...._internal._frames import take_points
 from ...._internal._pathbuilder import PathBuilder
 from ...._internal._points import split_point
 from ...attributes.descriptors import LengthAttr
@@ -640,7 +640,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         )
         # endregion
         super().__init__(**kwargs)
-        x = adopt_space(self, [x])[0]
+        x = take_points(self, [x])[0]
         if (at := split_point(x, (y, width, height), 2, "rect")) is not None:
             x, y, (width, height) = at[0], at[1], [*at[2], None, None][:2]
         elif width is None and height is None and x is not UNSET:
