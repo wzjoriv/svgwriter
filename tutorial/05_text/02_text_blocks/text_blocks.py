@@ -54,17 +54,20 @@ short.add(caption).place(20, 14, at="top_left")
 short
 
 # %% [markdown]
-# Blocks fit into stacks too. In a `VStack` with a width, the block wraps to that width, so a card keeps its
-# size whatever the words.
+# A block has the same points as any shape (lesson 1.3), so it lines up with others: a picture card with a
+# two-line caption 8 units under the picture.
 
 # %%
-card = svg.VStack(
-    svg.rect(0, 0, 160, 90, rx=6, fill=svg.LinearGradient.vertical("#7dd3fc", "#0369a1")),
-    svg.TextBlock("Herons wait on the bank while the water rises over the stepping stones.", max_lines=2,
-                  font_size=12, font_family=FONT, fill="#1c1917"),
-    width=180, gap=8, padding=10, background=svg.rect(0, 0, 1, 1, rx=10, fill="white", stroke="#d6d3d1"),
-)
-card
+card = svg.group()
+card += svg.rect(180, 150, rx=10, fill="white", stroke="#d6d3d1")
+picture = card.add(svg.rect(10, 10, 160, 90, rx=6, fill=svg.LinearGradient.vertical("#7dd3fc", "#0369a1")))
+note = card.add(svg.TextBlock("Herons wait on the bank while the water rises over the stepping stones.",
+                              width=160, max_lines=2, font_size=12, font_family=FONT, fill="#1c1917"))
+note.top_left = (picture.left, picture.bottom + 8)
+preview = svg.Document(200, 170)
+preview.rect(0, 0, 200, 170, fill="#fffbeb")
+preview.add(card.clone()).place(10, 10, at="top_left")
+preview
 
 # %% [markdown]
 # The whole page: a headline, the story split into two columns, the card beside them and the quote under them.

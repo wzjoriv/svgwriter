@@ -67,7 +67,7 @@ cover
 # A line of letters that ride the waves: each letter moves up or down on its own.
 
 # %%
-tagline = cover.text("a novel of high water", x=WIDTH / 2, y=410, font_size=18, text_anchor="middle",
+tagline = cover.text("a novel of high water", x=WIDTH / 2, y=400, font_size=18, text_anchor="middle",
                      font_family=SERIF, font_style="italic", fill=PAPER)
 for index, letter in enumerate(tagline):
     letter.translate(0, 4 * math.sin(index / 1.5))
@@ -79,7 +79,7 @@ cover
 # %%
 blurb = svg.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
                       font_family=SERIF, fill="#a7f3d0")
-cover.add(blurb).place(WIDTH / 2, 432, at="top")
+cover.add(blurb).place(WIDTH / 2, 420, at="top")
 cover
 
 # %% [markdown]
