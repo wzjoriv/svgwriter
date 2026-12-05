@@ -335,7 +335,7 @@ def _effect_texts(root: Element) -> int:
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
             color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False,
-            keep_text: Callable[[Any], bool] | None = None) -> Scene:
+            keep_text: Callable[[Any], bool] | None = None, patterns: bool = True) -> Scene:
     """Reduce *document* to :class:`Item` paths in its user space (``viewBox`` applied).
 
     Parameters
@@ -363,6 +363,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         (:attr:`Scene.text_at`), each with the font the renderer uses; the rest are outlined like
         shapes. Unlike ``text``, text reached through ``<use>`` is placed as drawn and text under a
         filter or mask goes into the effect's picture. Defaults to None.
+    patterns : bool, optional
+        Expand pattern fills into their tiles cut to the outline; False leaves them as one item (for
+        callers that paint patterns themselves from :attr:`Item.source`). Defaults to True.
 
     Returns
     -------
@@ -414,7 +417,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                     element.parent.remove(element)
         root = renderable_copy(source, keep_text=keep_text)
         fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
-        _expand_patterns(root)
+        if patterns:
+            _expand_patterns(root)
     rules = rules_of(root)
     items: list[Item] = []
     skipped: list[str] = []

@@ -16,18 +16,17 @@ from ._constants import (
     CURVE4,
     EFFECT_DPI,
     EFFECT_PIXELS,
-    GRADIENT_PIXELS,
     LINETO,
     MATPLOTLIB_CAPS,
     MATPLOTLIB_FONTS,
     MATPLOTLIB_JOINS,
     MOVETO,
+    PAINTS,
     POINTS_PER_INCH,
 )
 
 if TYPE_CHECKING:
     from .._internal._flat._flatten import Item
-    from .._internal._flat._paints import Shading
     from ..document import Document
     from ..model.elements.core import Element
     from ..model.elements.structure import Image
@@ -178,37 +177,17 @@ def _clipped(artist: Any, region: PathData | None, ax: Any) -> None:
         return
     artist.set_clip_path(PathPatch(path, transform=ax.transData))
     artist.set_clip_on(True)
+    if type(artist).__name__ == "Text" and not artist.get_path_effects():
+        from matplotlib import patheffects
+
+        # raster backends clip glyph images to rectangles only; drawn as paths, text follows the clip path
+        artist.set_path_effects([patheffects.Normal()])
 
 
-def _gradient(shading: Shading, box: Any, opacity: float) -> tuple[np.ndarray, tuple[float, float, float, float]]:
-    """RGBA pixels of *shading* over the page box *box* and that box as ``(left, right, bottom, top)``."""
-    columns = max(2, min(GRADIENT_PIXELS, math.ceil(GRADIENT_PIXELS * box.width / max(box.width, box.height, 1e-9))))
-    rows = max(2, min(GRADIENT_PIXELS, math.ceil(GRADIENT_PIXELS * box.height / max(box.width, box.height, 1e-9))))
-    xs = box.x + (np.arange(columns) + 0.5) * box.width / columns
-    ys = box.y + (np.arange(rows) + 0.5) * box.height / rows
-    grid = np.stack(np.meshgrid(xs, ys), axis=-1).reshape(-1, 2)
-    local = shading.matrix.inverse().map(grid)
-    gx, gy = local[:, 0], local[:, 1]
-    if shading.kind == "axial":
-        x1, y1, x2, y2 = shading.coords
-        dx, dy = x2 - x1, y2 - y1
-        t = ((gx - x1) * dx + (gy - y1) * dy) / ((dx * dx + dy * dy) or 1.0)
-    else:
-        _, _, _, cx, cy, r = shading.coords
-        t = np.hypot(gx - cx, gy - cy) / (r or 1.0)
-    t = np.clip(t, 0.0, 1.0)
-    offsets = np.maximum.accumulate([offset for offset, _ in shading.stops])
-    pixels = np.empty((len(t), 4))
-    for channel in range(3):
-        pixels[:, channel] = np.interp(t, offsets, [color.rgb[channel] for _, color in shading.stops])
-    pixels[:, 3] = opacity
-    return pixels.reshape(rows, columns, 4), (box.x, box.x + box.width, box.y + box.height, box.y)
-
-
-def _patch(item: Item, path: Any, points: float, zorder: float, fill: bool) -> Any:
+def _patch(item: Item, path: Any, points: float, zorder: float, *, fill: bool = True, stroke: bool = True) -> Any:
     from matplotlib.patches import PathPatch
 
-    stroked = item.stroke is not None and item.stroke_width > 0
+    stroked = stroke and item.stroke is not None and item.stroke_width > 0
     face = (*item.fill.rgb, item.fill_opacity) if fill and item.fill is not None else "none"
     edge = (*item.stroke.rgb, item.stroke_opacity) if stroked and item.stroke is not None else "none"
     patch = PathPatch(path, facecolor=face, edgecolor=edge, linewidth=item.stroke_width * points if stroked else 0,
@@ -222,40 +201,87 @@ def _patch(item: Item, path: Any, points: float, zorder: float, fill: bool) -> A
     return patch
 
 
-def _images(item: Item, to_data: Matrix, points: float, zorder: float, ax: Any) -> list[Any]:
-    """A gradient fill as a small image clipped to the shape, then its stroke."""
-    from matplotlib.image import AxesImage
-    from matplotlib.patches import PathPatch
+def _served(source: Element | None) -> frozenset[str]:
+    """Which of ``fill`` and ``stroke`` *source* paints with a gradient or pattern."""
+    from ..model.attributes.cascade import computed
 
-    artists: list[Any] = []
-    box = item.data.bbox
-    if box is not None and box.width > 0 and box.height > 0 and item.shading is not None:
-        pixels, (left, right, bottom, top) = _gradient(item.shading, box, item.fill_opacity)
-        (x0, y0), (x1, y1) = to_data.map((left, bottom)), to_data.map((right, top))
-        image = AxesImage(ax, interpolation="bilinear", origin="upper", extent=(x0, x1, y0, y1), zorder=zorder)
-        image.set_data(pixels)
-        path = _mpl_path(item.data.transformed(to_data))
-        if path is not None:
-            image.set_clip_path(PathPatch(path, transform=ax.transData))
-        artists.append(image)
-    path = _mpl_path(item.data.transformed(to_data))
-    if path is not None and item.stroke is not None and item.stroke_width > 0:
-        artists.append(_patch(item, path, points, zorder, fill=False))
-    return artists
+    if source is None:
+        return frozenset()
+    return frozenset(name for name in PAINTS
+                     if "url(" in str(computed(source, name, "black" if name == "fill" else "none", [])))
 
 
-def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
+def _pixels(pixels: np.ndarray, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any, alpha: float = 1.0) -> Any:
+    """An image artist for *pixels* placed by *matrix* (pixel grid to page)."""
     from matplotlib.image import AxesImage
     from matplotlib.transforms import Affine2D
 
-    pixels = image.rgba()
     rows, columns = pixels.shape[:2]
     placed = to_data @ matrix
-    artist = AxesImage(ax, interpolation="none", origin="upper", extent=(0, columns, rows, 0), zorder=zorder)
+    artist = AxesImage(ax, interpolation="antialiased", origin="upper", extent=(0, columns, rows, 0), zorder=zorder)
     artist.set_data(pixels)
+    if alpha < 1:
+        artist.set_alpha(alpha)
     artist.set_transform(Affine2D(np.array([[placed.a, placed.c, placed.e], [placed.b, placed.d, placed.f],
                                             [0, 0, 1]])) + ax.transData)
     return artist
+
+
+def _paint_picture(source: Element, parts: frozenset[str], page: Matrix, resolution: float, to_data: Matrix,
+                   zorder: float, ax: Any) -> Any | None:
+    """The gradient or pattern *parts* (``fill``, ``stroke``) of *source* as the renderer paints them.
+
+    *page* maps *source*'s parent coordinates to the page and *resolution* is pixels per page unit.
+    """
+    from .._internal._render._layers import ancestry
+    from ..model.transform.matrix import Matrix
+
+    hidden = {name: source.attributes.get(name) for name in PAINTS if name not in parts}
+    for name in hidden:
+        source.attributes[name] = "none"
+    try:
+        box = source.visual_bbox  # type: ignore[attr-defined]
+        if box is None or box.width <= 0 or box.height <= 0:
+            return None
+        stretch = math.sqrt(abs(page.determinant)) or 1.0
+        scale = min(resolution * stretch, EFFECT_PIXELS / max(box.width, box.height))
+        pixels = source.rasterize(scale=scale)  # type: ignore[attr-defined]
+    finally:
+        for name, value in hidden.items():
+            if value is None:
+                source.attributes.pop(name, None)
+            else:
+                source.attributes[name] = value
+    rows, columns = pixels.shape[:2]
+    grid = Matrix.translate(box.x, box.y) @ Matrix.scale(box.width / columns, box.height / rows)
+    alpha = ancestry(source.parent, _top(source))[1] if source.parent is not None else 1.0
+    return _pixels(pixels, page @ grid, to_data, zorder, ax, alpha)
+
+
+def _shape(item: Item, view: Matrix, resolution: float, to_data: Matrix, points: float, zorder: float,
+           ax: Any) -> list[Any]:
+    """Artists for one painted path: vector fill and stroke, with gradient and pattern parts as pictures."""
+    from .._internal._render._layers import ancestry
+    from ..model.transform.matrix import IDENTITY
+
+    source = item.source
+    parts = _served(source)
+    path = _mpl_path(item.data.transformed(to_data))
+    if not parts or source is None:
+        return [] if path is None else [_patch(item, path, points, zorder)]
+    parent = ancestry(source.parent, _top(source))[0] if source.parent is not None else IDENTITY
+    picture = _paint_picture(source, parts, view @ parent, resolution, to_data, zorder, ax)
+    pictured = [] if picture is None else [picture]
+    if path is None or parts == frozenset(PAINTS):
+        return pictured
+    if "fill" in parts:  # SVG paints the fill first
+        stroked = item.stroke is not None and item.stroke_width > 0
+        return [*pictured, _patch(item, path, points, zorder, fill=False)] if stroked else pictured
+    return ([_patch(item, path, points, zorder, stroke=False)] if item.fill is not None else []) + pictured
+
+
+def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
+    return _pixels(image.rgba(), matrix, to_data, zorder, ax)
 
 
 def _drawable_text(text: Any) -> bool:
@@ -264,8 +290,8 @@ def _drawable_text(text: Any) -> bool:
     It can when the renderer itself would write real glyphs (plain colours, no decoration or effect)
     and no character needs a shaper or is a colour glyph; other text is drawn as outlines.
     """
+    from .._internal._render._rendering import native_text
     from .._internal._typography._shaping import needs_shaping
-    from ..ops._raster._native_text import native_text
 
     if not native_text(text):
         return False
@@ -379,9 +405,9 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         view = view_matrix(document, width, height)
     artists: list[Any] = []
     with reporting("drawing onto matplotlib"):
-        scene = flatten(document, handled=frozenset({"image"}), keep_text=_drawable_text,
-                        effect_scale=min(points * dpi / POINTS_PER_INCH, EFFECT_PIXELS / max(width, height, 1.0))
-                        if fallback == "image" else None)
+        resolution = min(points * dpi / POINTS_PER_INCH, EFFECT_PIXELS / max(width, height, 1.0))
+        scene = flatten(document, handled=frozenset({"image"}), keep_text=_drawable_text, patterns=False,
+                        effect_scale=resolution if fallback == "image" else None)
         for entry in scene.painted():
             if isinstance(entry, TextRun):
                 drawn = [_text(entry, to_data, points, zorder, ax)]
@@ -392,21 +418,15 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
                 source: Element | None = image
             else:
                 source = entry.source
-                entry = _unclipped(entry, view)
-                if entry.shading is not None:
-                    drawn = _images(entry, to_data, points, zorder, ax)
-                else:
-                    path = _mpl_path(entry.data.transformed(to_data))
-                    drawn = [] if path is None else [_patch(entry, path, points, zorder, fill=True)]
+                drawn = _shape(_unclipped(entry, view), view, resolution, to_data, points, zorder, ax)
             region = _clip(source, to_data @ view) if drawn else None
             for artist in drawn:
                 _clipped(artist, region, ax)
             artists += drawn
     for artist in artists:
-        if type(artist).__name__ == "AxesImage":
-            ax.add_image(artist)
-        else:
-            ax.add_artist(artist)
+        # one list for every kind: matplotlib draws equal zorders in list order, and images kept apart
+        # (add_image) would all be drawn after the shapes
+        ax.add_artist(artist)
         artist.set_clip_box(ax.bbox)
         if ax is not target:  # a figure: the artists live on it directly
             artist.remove()

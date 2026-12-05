@@ -22,6 +22,7 @@ __all__ = [
     "MATPLOTLIB_CAPS",
     "MATPLOTLIB_FONTS",
     "MATPLOTLIB_JOINS",
+    "PAINTS",
     "MOVETO",
     "POINTS_PER_INCH",
     "PORTRAIT_SUFFIX",
@@ -39,6 +40,9 @@ CLOSEPOLY: Final = 79
 """matplotlib path codes."""
 POINTS_PER_INCH: Final = 72.0
 """matplotlib sizes (line widths, font sizes) are in points."""
+PAINTS: Final = ("fill", "stroke")
+"""The paint properties of a shape, in the order SVG paints them."""
+
 MATPLOTLIB_FONTS: Final = "matplotlib-fonts"
 """Folder of the user cache holding the font files handed to matplotlib."""
 
