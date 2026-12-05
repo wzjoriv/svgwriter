@@ -20,7 +20,7 @@ from ._markers import expand_markers
 from ._servers import resolve_servers
 from ._stops import linear_rgb_stops
 from ._tiles import user_space_patterns
-from ._viewports import flatten_viewports
+from ._viewports import absolute_lengths, flatten_viewports
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -219,6 +219,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     resolve_colors(copy)
     resolve_servers(copy)
     linear_rgb_stops(copy)
+    absolute_lengths(copy)
     flatten_viewports(copy)
     resolve_links(copy)
     shapes_as_paths(copy)
