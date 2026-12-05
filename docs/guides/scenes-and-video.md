@@ -87,7 +87,9 @@ frames = list(pulse.frames())    # 48 frames, not encoded
 `build` receives the document rather than returning one, so the size is declared once, as class
 attributes, and `build` holds only drawing code. It runs when the scene is created; keep the elements
 that `update` changes on `self`. `update` gets absolute time, so frames can be drawn in any order. In a
-notebook a scene displays as its animated SVG. `svg.Scene(doc)` animates an existing document as it is.
+notebook a scene displays as its animated SVG; once you move it yourself (`scene.update(t)`, `scene.at(t)` or
+`scene.time = t`) it shows that moment as a still, and `scene.time = None` plays it again. `svg.Scene(doc)`
+animates an existing document as it is.
 
 A file can hold any number of scenes. A class whose name starts with `_` is skipped, so a shared base
 class stays out of the list. `svg.video.load_scenes` returns them, and the command line renders them:

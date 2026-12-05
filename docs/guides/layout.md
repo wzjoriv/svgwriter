@@ -12,7 +12,7 @@ card = svg.VStack(
     svg.text("Storage", font_size=16).as_role("title"),
     svg.text("42 GB of 64 GB used", font_size=12).as_role("caption"),
     svg.rect(width=0, height=8, rx=4).as_role("accent"),
-    gap=8, padding=16, align="stretch", background=svg.rect(0, 0, 1, 1, rx=12).as_role("surface"),
+    gap=8, padding=16, align="stretch", background="surface", radius=12,
 )
 doc = svg.Document(theme="light")
 doc += card
@@ -33,7 +33,9 @@ A stack's main axis runs along its children; the cross axis runs across them.
 | `align` | `"start"`, `"center"`, `"end"`, `"stretch"` | placement across the axis (CSS `align-items`) |
 | `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`) |
 | `width`, `height` | length or None | fixed outer size; None fits the content |
-| `background` | shape or role name | drawn behind the children, sized to the stack |
+| `background` | shape, role name or colour | drawn behind the children, sized to the stack |
+| `fill`, `stroke`, `stroke_width` | paint, length | box shorthands: the stack draws its own background rect |
+| `radius` | length | rounds the background rect the stack makes |
 
 `"stretch"` resizes rects, images and nested layouts to the stack's cross size; other shapes keep their
 size and sit at the start. A stretched child goes back to its own size when the stack shrinks.
@@ -189,8 +191,54 @@ item = svg.layout.item
 photo = svg.rect(0, 0, 160, 100).as_role("accent")
 badge = item(svg.circle(0, 0, 10).as_role("title"), pin=("center", "top_right"), offset=(-6, 6))
 card = svg.Overlay(photo, svg.text("Lagoon", font_size=14), badge, align="bottom_left", padding=8,
-                   clip=True, background=svg.rect(0, 0, 1, 1, rx=10).as_role("surface"))
+                   clip=True, background="surface", radius=10)
 print(card.bbox)
+```
+
+## Cards: fill, stroke and radius
+
+The box shorthands draw a rounded card without building a background shape:
+
+```python
+import svgwriter as svg
+
+card = svg.VStack(svg.text("Inbox", font_size=14), svg.text("3 new", font_size=11),
+                  padding=12, gap=4, fill="white", stroke="#d4d4d8", stroke_width=1, radius=10)
+print(card.background.rx)
+```
+
+`radius` also rounds the rect made from a role name or colour (`background="surface", radius=10`); a
+shape given as `background` is drawn as given. On a stack the shorthands paint the box, not the
+children: colour the children themselves, or a `TextBlock`, whose `fill` stays its text colour.
+
+## Figures, graphs, pictures and documents
+
+Layouts take whatever `doc.add` takes: matplotlib figures, networkx graphs, numpy arrays and PIL images,
+objects with `_repr_svg_`, and other documents, which nest as vectors at their page size:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+badge = svg.Document(40, 40)
+badge += svg.circle(20, 20, 18, fill="tomato")
+row = svg.HStack(badge, np.linspace(0, 1, 60).reshape(3, 20), gap=8, align="center")
+print([child.tag for child in row])
+```
+
+A nested `<svg>` is placed by its `x` and `y` (SVG 1.1 gives it no transform) and measured by its
+viewport. When pixels are wanted instead, `doc.to_image(scale=2)` is a picture of the page, sized to
+the page in user units.
+
+To scale something into a box, `el.fit(box)` keeps the aspect and centres it (`mode="cover"` fills the
+box, `mode="fill"` stretches; `at="top_left"` and the other point names line it up):
+
+```python
+import svgwriter as svg
+
+logo = svg.group(svg.circle(0, 0, 30), svg.rect(20, -10, 80, 20))
+logo.fit(svg.BBox(0, 0, 60, 60))
+print(logo.bbox)
 ```
 
 ## Changes re-lay the group out
