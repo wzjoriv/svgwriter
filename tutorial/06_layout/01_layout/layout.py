@@ -72,19 +72,15 @@ doc.save("01_calculator.pdf")
 doc
 
 # %% [markdown]
-# Put the three states side by side: the same design, laid out three times.
+# Put the three states side by side. The row is itself an `HStack`: each picture of the card becomes an
+# `Image`, shown at half the pixel size because it was rendered at twice the size.
 
 # %%
 states.append(doc.rasterize(scale=2))
-GAP, MARGIN = 24, 48
-height = max(state.shape[0] for state in states) / 2
-both = svg.Document(sum(state.shape[1] for state in states) / 2 + (len(states) + 1) * GAP, height + 2 * MARGIN)
-both.rect(0, 0, "100%", "100%", fill="#e2e8f0")
-x = GAP
-for state in states:
-    h, w = state.shape[0] / 2, state.shape[1] / 2
-    both += svg.Image(state, x, MARGIN + (height - h) / 2, w, h)
-    x += w + GAP
+row = svg.HStack(*(svg.Image(state, width=state.shape[1] / 2, height=state.shape[0] / 2) for state in states),
+                 gap=24, padding=48, align="center", background=svg.rect(0, 0, 1, 1, fill="#e2e8f0"))
+both = svg.Document()
+both += row
 both.save("01_layout.svg")
 both
 

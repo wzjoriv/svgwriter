@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="224" viewBox="0 0 360 224" version="1.1">
-  <style id="s67bf15-svgwriter-theme" type="text/css">.s67bf15-role-shape { fill:#0f766e;stroke:none }</style>
+  <style id="sf5b14c-svgwriter-theme" type="text/css">.sf5b14c-role-shape { fill:#0f766e;stroke:none }</style>
   <defs>
-    <marker id="s67bf15-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+    <marker id="sf5b14c-marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <polygon points="0,0 10,5 0,10" fill="#b45309"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="360" height="224" rx="16" fill="#ecfccb"/>
   <ellipse cx="260" cy="55" rx="60" ry="30" fill="#7dd3fc"/>
-  <polygon points="60,48 70.3923,66 49.6077,66" style="fill:#4d7c0f" class="s67bf15-role-shape" fill="#4d7c0f" stroke="none"/>
-  <polygon points="90,33 100.3923,51 79.6077,51" style="fill:#4d7c0f" class="s67bf15-role-shape" fill="#4d7c0f" stroke="none"/>
-  <polygon points="120,58 130.3923,76 109.6077,76" style="fill:#4d7c0f" class="s67bf15-role-shape" fill="#4d7c0f" stroke="none"/>
-  <polygon points="250,178 260.3923,196 239.6077,196" style="fill:#4d7c0f" class="s67bf15-role-shape" fill="#4d7c0f" stroke="none"/>
-  <polygon points="290,163 300.3923,181 279.6077,181" style="fill:#4d7c0f" class="s67bf15-role-shape" fill="#4d7c0f" stroke="none"/>
-  <path d="M30 200 C90 220 110 130 170 140 S220 70 300 130" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6" marker-end="url(#s67bf15-marker1)"/>
+  <polygon points="60,48 70.3923,66 49.6077,66" style="fill:#4d7c0f" class="sf5b14c-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="90,33 100.3923,51 79.6077,51" style="fill:#4d7c0f" class="sf5b14c-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="120,58 130.3923,76 109.6077,76" style="fill:#4d7c0f" class="sf5b14c-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="250,178 260.3923,196 239.6077,196" style="fill:#4d7c0f" class="sf5b14c-role-shape" fill="#4d7c0f" stroke="none"/>
+  <polygon points="290,163 300.3923,181 279.6077,181" style="fill:#4d7c0f" class="sf5b14c-role-shape" fill="#4d7c0f" stroke="none"/>
+  <path d="M30 200 C90 220 110 130 170 140 S220 70 280 126" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6" marker-end="url(#sf5b14c-marker1)"/>
   <circle cx="30" cy="200" r="7" fill="#b45309"/>
-  <polygon points="300,118 303.5267,125.1459 311.4127,126.2918 305.7063,131.8541 307.0534,139.7082 300,136 292.9466,139.7082 294.2937,131.8541 288.5873,126.2918 296.4733,125.1459" style="fill:#dc2626" class="s67bf15-role-shape" fill="#dc2626" stroke="none"/>
-  <text x="300" y="112" fill="#7f1d1d" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle">Summit</text>
+  <polygon points="306,112 309.5267,119.1459 317.4127,120.2918 311.7063,125.8541 313.0534,133.7082 306,130 298.9466,133.7082 300.2937,125.8541 294.5873,120.2918 302.4733,119.1459" style="fill:#dc2626" class="sf5b14c-role-shape" fill="#dc2626" stroke="none"/>
+  <text x="306" y="104" fill="#7f1d1d" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle">Summit</text>
 </svg>

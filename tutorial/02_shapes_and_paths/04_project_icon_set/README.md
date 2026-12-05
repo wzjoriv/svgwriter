@@ -50,26 +50,25 @@ show(pin)
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="96"></p>
 
-**Route.** A curvy path with a stop every 14 units along it, found with `at_length`. The line is turned into
+**Route.** A curvy path with four evenly spaced stops, found with `at_length`. The line is turned into
 a filled shape with `stroked`, so the whole icon is filled like the others.
 
 ```python
 road = svg.path().move_to(8, 40).curve_to(8, 20, 40, 30, 40, 8)
 route = road.stroked(4).update(fill=INK)
 stops = svg.group(route)
-for distance in range(0, int(road.length) + 1, 14):
-    spot = road.at_length(distance)
-    stops += svg.circle(spot.x, spot.y, 3.5, fill="white", stroke=INK, stroke_width=2)
+for index in range(4):
+    spot = road.at_length(road.length * index / 3)
+    stops += svg.circle(spot, r=3.5, fill="white", stroke=INK, stroke_width=2)
 show(stops)
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="96"></p>
 
-**Cloud.** Three circles and a rounded bar merge into one puffy outline.
+**Cloud.** Three circles and a bar between them merge into one puffy outline with a flat bottom.
 
 ```python
-cloud = svg.circle(17, 26, 9).union(svg.circle(27, 20, 12), svg.circle(36, 27, 8),
-                                    svg.rect(8, 26, 34, 10, rx=5))
+cloud = svg.circle(16, 28, 8).union(svg.circle(26, 22, 11), svg.circle(34, 28, 8), svg.rect(16, 24, 18, 12))
 cloud.update(fill=INK)
 show(cloud)
 ```
@@ -81,8 +80,9 @@ The sheet: each icon in its own tile with its name underneath.
 ```python
 ICONS = {"home": house, "pin": pin, "route": stops, "cloud": cloud}
 TILE, GAP = 96, 16
-sheet = svg.Document(len(ICONS) * (TILE + GAP) + GAP, TILE + 2 * GAP + 20)
-sheet.rect(0, 0, sheet.root.width, sheet.root.height, rx=18, fill="white", stroke="#bfdbfe")
+SHEET_WIDTH, SHEET_HEIGHT = len(ICONS) * (TILE + GAP) + GAP, TILE + 2 * GAP + 20
+sheet = svg.Document(SHEET_WIDTH, SHEET_HEIGHT)
+sheet.rect(0, 0, SHEET_WIDTH, SHEET_HEIGHT, rx=18, fill="white", stroke="#bfdbfe")
 for index, (name, icon) in enumerate(ICONS.items()):
     x = GAP + index * (TILE + GAP)
     sheet.rect(x, GAP, TILE, TILE, rx=16, fill="#eff6ff")
