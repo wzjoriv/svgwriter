@@ -714,6 +714,27 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">list</span><span class="p">()</span></div>
 
 
+<div class="viewcode-block" id="Catalogue.swatches">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.Catalogue.swatches">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">swatches</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A sheet of every entry with its name, as a document (``doc.add(svg.themes.swatches())``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Document</span>
+<span class="sd">            The sheet; a notebook shows it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.swatches().width &gt; 0</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalogue_sheet</span>
+
+        <span class="k">return</span> <span class="n">catalogue_sheet</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">)</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>

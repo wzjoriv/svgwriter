@@ -429,6 +429,84 @@ add a <code class="docutils literal notranslate"><span class="pre">clone()</span
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.clone">
+<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.document.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.clone"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.clone" title="Link to this definition">¶</a></dt>
+<dd><p>A deep copy of the document: content, definitions, theme, metadata and Inkscape data.</p>
+<p>The copy is independent: changing one leaves the other as it was. Building continues at the copy’s
+root.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Document</em> – The copy.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="elements.html#svgwriter.model.elements.Element.clone" title="svgwriter.model.elements.Element.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.elements.Element.clone</span></code></a></dt><dd><p>Copy one element.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">linear_gradient</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span> <span class="o">==</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="n">twin</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span>
+<span class="go">(True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">twin</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">twin</span><span class="o">.</span><span class="n">root</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.document.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.Document.copy" title="Link to this definition">¶</a></dt>
+<dd><p>A deep copy of the document: content, definitions, theme, metadata and Inkscape data.</p>
+<p>The copy is independent: changing one leaves the other as it was. Building continues at the copy’s
+root.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Document</em> – The copy.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="elements.html#svgwriter.model.elements.Element.clone" title="svgwriter.model.elements.Element.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.model.elements.Element.clone</span></code></a></dt><dd><p>Copy one element.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">linear_gradient</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span> <span class="o">==</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="n">twin</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span>
+<span class="go">(True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">twin</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">twin</span><span class="o">.</span><span class="n">root</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-document-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-3-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-document-3-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-3-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.from_object">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.document.Document"><span class="pre">Document</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/document.html#Document.from_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document.from_object" title="Link to this definition">¶</a></dt>
 <dd><p>A new document holding a Python object, read by the first converter in <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code> that takes it.</p>
@@ -468,7 +546,7 @@ fitted to their content. <a class="reference internal" href="#svgwriter.Document
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-0.svg" style="width: 18px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-4-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-4-0-0.svg" style="width: 18px;" />
 </a>
 </figure>
 </dd></dl>
@@ -591,7 +669,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-5-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-5-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-7-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -640,7 +718,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-6-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-8-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -674,7 +752,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-7-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -715,7 +793,7 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-8-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-10-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -755,7 +833,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-11-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -799,7 +877,7 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -822,7 +900,7 @@ everywhere. Themes without a pairing look the same either way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-12-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" style="width: 120px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-14-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" style="width: 120px;" />
 </a>
 </figure>
 </dd></dl>
@@ -857,7 +935,7 @@ everywhere. Themes without a pairing look the same either way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-13-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" style="width: 120px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-15-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" style="width: 120px;" />
 </a>
 </figure>
 </dd></dl>
@@ -877,7 +955,7 @@ everywhere. Themes without a pairing look the same either way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-14-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-16-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-16-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 <dl class="field-list simple">
@@ -915,7 +993,7 @@ everywhere. Themes without a pairing look the same either way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-15-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-15-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-17-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -933,7 +1011,7 @@ everywhere. Themes without a pairing look the same either way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-16-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-16-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-18-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-18-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1009,7 +1087,7 @@ emoji and gradient strokes (drawn in their average color) are approximations.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-17-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-17-0-0.svg" style="width: 24px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-19-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-19-0-0.svg" style="width: 24px;" />
 </a>
 </figure>
 <p>Onto matplotlib axes, filling the box from 0 to 4 across and 0 to 2 up:</p>
@@ -1060,7 +1138,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-18-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-18-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-20-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1112,7 +1190,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-20-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-20-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-22-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1145,7 +1223,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-21-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-21-0-0.svg" style="width: 144px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-23-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-23-0-0.svg" style="width: 144px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1178,7 +1256,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-22-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-22-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-24-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-24-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1214,7 +1292,7 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-23-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-23-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-25-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-25-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1232,7 +1310,7 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-24-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-24-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-26-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-26-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1272,8 +1350,31 @@ which follows from the coordinates given.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
 </figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.Document.height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Length" title="svgwriter.model.units.Length"><span class="pre">Length</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.Document.height" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">doc.root.height</span></code>; setting it works as for <a class="reference internal" href="#svgwriter.Document.width" title="svgwriter.Document.width"><code class="xref py py-attr docutils literal notranslate"><span class="pre">width</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="mi">80</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span><span class="o">.</span><span class="n">height</span>
+<span class="go">(80.0, 80.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-document-28-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-28-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The canvas height</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1310,7 +1411,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-26-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-26-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-29-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-29-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1329,7 +1430,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1362,7 +1463,7 @@ finds or adds a sublayer.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-28-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-28-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-31-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-31-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1474,9 +1575,9 @@ draw, so the copy has the same drawing and saves without <code class="docutils l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-31-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-31-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-34-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-document-31-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-31-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-34-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-34-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1528,9 +1629,9 @@ show it in a notebook.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-32-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-32-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-35-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-35-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-document-32-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-32-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-35-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-35-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -1571,7 +1672,7 @@ uses the document size times <cite>scale</cite>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-33-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-33-0-0.svg" style="width: 120px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" style="width: 120px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1618,7 +1719,7 @@ Defaults to None, which raises; there is no default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-34-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-34-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1653,7 +1754,7 @@ Defaults to None, which raises; there is no default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-35-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-35-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-38-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1690,7 +1791,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-39-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-39-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1761,7 +1862,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-38-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-41-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-41-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1789,7 +1890,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-39-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-39-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1826,7 +1927,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-40-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1876,7 +1977,7 @@ axes are drawn on with <a class="reference internal" href="#svgwriter.Document.d
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-41-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-41-0-0.svg" style="width: 24px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-44-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-44-0-0.svg" style="width: 24px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1918,9 +2019,9 @@ a picture is for when pixels are wanted (heavy content, effects to bake, raster-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-45-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-45-0-0.svg" style="width: 160px;" />
 </a>
-<img alt="What the code above draws" src="../_images/api-reference-document-42-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-45-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1953,7 +2054,7 @@ a picture is for when pixels are wanted (heavy content, effects to bake, raster-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-43-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-46-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-46-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1991,9 +2092,38 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-44-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-44-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-47-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-47-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.Document.width">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Length" title="svgwriter.model.units.Length"><span class="pre">Length</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.Document.width" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">doc.root.width</span></code>, a number in user units or a length with its unit.</p>
+<p>Setting it resizes the canvas: a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> that matched the old size (as <code class="docutils literal notranslate"><span class="pre">Document(w,</span> <span class="pre">h)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">size=</span></code> make it) follows, so the drawing keeps its scale and the canvas grows or shrinks; any other
+<code class="docutils literal notranslate"><span class="pre">viewBox</span></code> is kept, so the drawing scales. None removes the attribute.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">height</span>
+<span class="go">(100.0, 50.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span>
+<span class="go">(200, ViewBox(min_x=0, min_y=0, width=200.0, height=50))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4"</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="go">Length(value=210.0, unit=&lt;Unit.MM: 'mm'&gt;)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-document-48-0-0.svg" />
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The canvas width</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -2218,6 +2348,8 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document"><code class="docutils literal notranslate"><span class="pre">Document</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.Document.root"><code class="docutils literal notranslate"><span class="pre">Document.root</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.theme"><code class="docutils literal notranslate"><span class="pre">Document.theme</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.clone"><code class="docutils literal notranslate"><span class="pre">Document.clone()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.copy"><code class="docutils literal notranslate"><span class="pre">Document.copy()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.from_object"><code class="docutils literal notranslate"><span class="pre">Document.from_object()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.from_string"><code class="docutils literal notranslate"><span class="pre">Document.from_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.writing"><code class="docutils literal notranslate"><span class="pre">Document.writing()</span></code></a></li>
@@ -2245,6 +2377,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.guide"><code class="docutils literal notranslate"><span class="pre">Document.guide()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.guides"><code class="docutils literal notranslate"><span class="pre">Document.guides</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.heading"><code class="docutils literal notranslate"><span class="pre">Document.heading()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.height"><code class="docutils literal notranslate"><span class="pre">Document.height</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.layer"><code class="docutils literal notranslate"><span class="pre">Document.layer()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.layers"><code class="docutils literal notranslate"><span class="pre">Document.layers</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.nest"><code class="docutils literal notranslate"><span class="pre">Document.nest()</span></code></a></li>
@@ -2264,6 +2397,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.to_image"><code class="docutils literal notranslate"><span class="pre">Document.to_image()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_string"><code class="docutils literal notranslate"><span class="pre">Document.to_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.used_faces"><code class="docutils literal notranslate"><span class="pre">Document.used_faces()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.width"><code class="docutils literal notranslate"><span class="pre">Document.width</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.wireframe"><code class="docutils literal notranslate"><span class="pre">Document.wireframe()</span></code></a></li>
 </ul>
 </li>

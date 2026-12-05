@@ -16,6 +16,11 @@ Every definition goes into the document's `<defs>` when an element refers to it;
 yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
 plural catalogues are what you browse and use, and `svg.registry.<kind>` is what you add your own to.
 
+Every catalogue browses the same way as `svg.colors` and `svg.themes`: `svg.filters.list()` names the
+entries, `svg.filters.get(name)` looks one up from a variable (an unknown name suggests the closest) and
+`svg.filters.swatches()` is a sheet of them all, shown in a notebook. `svg.paths` and `svg.path_effects` do
+the same; `svg.interactions` has `list()` and `get()`.
+
 ## Patterns
 
 ```python
