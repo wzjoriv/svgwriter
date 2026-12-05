@@ -125,6 +125,9 @@ __all__ = [
     "MARKER_SHORTHAND",
     "MOTION_HELPERS",
     "STAGGER_UNITS",
+    "WIPE_MASK",
+    "WIPE_PAD",
+    "WIPE_SIDES",
     "MARKER_CLIP_ID",
     "MARKABLE",
     "MARKER_FREE",
@@ -469,6 +472,12 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
+WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
+"""Where ``Motion.wipe`` starts its reveal: a side, or the centre (a growing circle)."""
+WIPE_PAD: Final = 0.01
+WIPE_MASK: Final = "_wipe_mask"
+"""Set on the mask of a soft wipe, so a later wipe of the same element narrows it instead of replacing it."""
+"""Share of its size a soft wipe reaches past the element, so anti-aliased edges are covered."""
 STAGGER_UNITS: Final = ("child", "letter", "word", "line", "subpath")
 """What ``Motion.stagger(by=)`` steps through: child elements, the letters, words or lines of text, or the
 subpaths of paths."""

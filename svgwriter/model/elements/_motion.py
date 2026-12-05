@@ -23,6 +23,9 @@ from ..._internal._constants import (
     PART_LAYER,
     STAGGER_UNITS,
     SUGGESTIONS,
+    WIPE_MASK,
+    WIPE_PAD,
+    WIPE_SIDES,
     WRITE_LAG,
 )
 from ..._internal._errors import UnknownNameError
@@ -135,6 +138,51 @@ def _accepted(element: Element) -> str:
     if any(node.tag == "text" for node in element.iter()):
         kinds += ["'letter'", "'word'", "'line'"]
     return f"<{element.tag}> staggers by {' or '.join(kinds)}"
+
+
+def _soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, Any]) -> Element:
+    """A ``<mask>`` over *box* whose gradient-painted shape sweeps in from *side* (grows, for the centre).
+
+    The shape carries an opaque part as large as the box and a fading edge *soft* times the box's size;
+    its gradient is in its own bounding box, so moving the shape (or growing the circle) moves the edge.
+    """
+    import math
+
+    from .paint import LinearGradient, Mask, RadialGradient, Stop
+    from .shapes import Circle, Rect
+
+    def stops(solid: float) -> list[Stop]:
+        return [Stop(offset=0, stop_color="white"), Stop(offset=round(solid, 6), stop_color="white"),
+                Stop(offset=1, stop_color="white", stop_opacity=0)]
+
+    def sweep(shape: Element, name: str, start: float, end: float) -> None:
+        first, last = (end, start) if out else (start, end)
+        shape.set(name, first)
+        shape.append(Animate(attribute_name=name, from_=first, to=last, **clock))
+
+    pad = max(box.width, box.height) * WIPE_PAD
+    if side == "center":
+        reach = math.hypot(box.width, box.height) / 2 + pad
+        shape: Element = Circle(box.x + box.width / 2, box.y + box.height / 2, 0,
+                                fill=RadialGradient(*stops(1 / (1 + soft))))
+        sweep(shape, "r", 0, reach * (1 + soft))
+    else:
+        horizontal = side in ("left", "right")
+        size = box.width if horizontal else box.height
+        span, edge = size + 2 * pad, size * soft
+        forward = side in ("left", "top")
+        far = {"x2": 1, "y2": 0} if horizontal else {"x2": 0, "y2": 1}
+        ends = {"x1": 0, "y1": 0, **far} if forward else {"x1": far["x2"], "y1": far["y2"], "x2": 0, "y2": 0}
+        paint = LinearGradient(*stops(span / (span + edge)), **ends)
+        low = (box.x if horizontal else box.y) - pad
+        if horizontal:
+            shape = Rect(0, box.y - pad, span + edge, box.height + 2 * pad, fill=paint)
+        else:
+            shape = Rect(box.x - pad, 0, box.width + 2 * pad, span + edge, fill=paint)
+        hidden, shown = (low - span - edge, low) if forward else (low + span, low - edge)
+        sweep(shape, "x" if horizontal else "y", hidden, shown)
+    return Mask(shape, mask_units="userSpaceOnUse", x=box.x - pad, y=box.y - pad,
+                width=box.width + 2 * pad, height=box.height + 2 * pad)
 
 
 def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
@@ -453,25 +501,99 @@ class Motion(TransformPresets):
             _create(piece, length, paint, run, start, freeze, ease=ease)
         return self
 
-    def wipe(self, side: str = "left", dur: float | None = None, *, begin: float = 0.0,
-             repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Reveal the element from one side (``left``, ``right``, ``top``, ``bottom``) with a growing clip."""
+    def wipe(self, side: str = "left", dur: float | None = None, *, soft: float = 0.0, out: bool = False,
+             begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+             ease: EaseLike | None = None) -> Motion:
+        """Reveal the element from one side, or from its centre, behind a moving edge.
+
+        Parameters
+        ----------
+        side : str, optional
+            Where the reveal starts: ``"left"``, ``"right"``, ``"top"``, ``"bottom"``, or ``"center"``
+            for a circle growing from the middle. Defaults to ``"left"``.
+        dur : float, optional
+            Seconds the reveal takes. Defaults to None, the theme's motion duration (1 s unless set).
+        soft : float, optional
+            Width of a feathered edge, as a share of the element's size: the element fades in across
+            its pixels behind the edge instead of appearing under a hard one. ``0`` is a hard edge.
+            Defaults to 0.0.
+        out : bool, optional
+            Run backwards, so the element disappears towards *side*. Defaults to False.
+        begin : float, optional
+            Seconds before it starts. Defaults to 0.0.
+        repeat : float or str, optional
+            ``repeatCount``: a number or ``"indefinite"``. Defaults to None (once).
+        freeze : bool, optional
+            Keep the end state. Defaults to True.
+        ease : str or callable, optional
+            Easing name or curve. Defaults to None, the theme's motion easing (linear unless set).
+
+        Returns
+        -------
+        Motion
+            This object, for chaining.
+
+        Raises
+        ------
+        ValueError
+            If *side* is not one of the names above, or *soft* is negative.
+        TypeError
+            If the element has no size.
+
+        Notes
+        -----
+        A hard edge is a growing clip. A soft edge, and the centre, are a ``<mask>`` holding a shape
+        painted with a gradient (white behind the edge, fading to transparent across it); the shape
+        moves, or the circle grows, by animating its plain position or radius, which every SVG viewer
+        plays. Equal gradients are written once.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 100, 40)
+        >>> _ = card.animate.wipe("left", 1, soft=0.25)
+        >>> card.get("mask") is not None, card.get("clip-path") is None
+        (True, True)
+        >>> _ = svg.circle(0, 0, 10).animate.wipe("center", 0.5, soft=0.5, out=True)
+        """
         dur, ease = motion_defaults(self.element, dur, ease)
         from .shapes import Rect
 
+        if side not in WIPE_SIDES:
+            raise ValueError(f"wipe side {side!r}: use one of {', '.join(map(repr, WIPE_SIDES))}")
+        if soft < 0:
+            raise ValueError(f"soft is a share of the element's size, 0 or more; got {soft}")
         box = self.element.local_bbox  # type: ignore[attr-defined]
         if box is None:
             raise TypeError(f"<{self.element.tag}> has no size to wipe")
+        clock = timing(dur, begin, repeat, freeze, ease)
+        if soft > 0 or side == "center":
+            window = _soft_window(box, side, soft, out, clock)
+            window.__dict__[WIPE_MASK] = True
+            earlier = getattr(self.element.attributes.get("mask"), "element", None)
+            if earlier is not None and earlier.__dict__.get(WIPE_MASK):  # a later wipe narrows the earlier one
+                from .structure import Group
+
+                inner = Group()
+                for child in list(earlier.children):
+                    earlier.remove(child)
+                    inner.add(child)
+                inner.mask = window  # type: ignore[attr-defined]
+                earlier.add(inner)
+            else:
+                self.element.mask = window  # type: ignore[attr-defined]
+            return self
         horizontal = side in ("left", "right")
         window = Rect(box.x, box.y, 0 if horizontal else box.width, box.height if horizontal else 0)
         size_name, full = ("width", box.width) if horizontal else ("height", box.height)
-        window.append(Animate(attribute_name=size_name, from_=0, to=full,
-                              **timing(dur, begin, repeat, freeze, ease)))
+        window.set(size_name, full if out else 0)
+        window.append(Animate(attribute_name=size_name, from_=full if out else 0, to=0 if out else full, **clock))
         if side in ("right", "bottom"):
             position, start = ("x", box.x + box.width) if horizontal else ("y", box.y + box.height)
-            window.set(position, start)
-            window.append(Animate(attribute_name=position, from_=start, to=box.x if horizontal else box.y,
-                                  **timing(dur, begin, repeat, freeze, ease)))
+            end = box.x if horizontal else box.y
+            window.set(position, end if out else start)
+            window.append(Animate(attribute_name=position, from_=end if out else start, to=start if out else end,
+                                  **clock))
         self.element.clip(window)  # type: ignore[attr-defined]
         return self
 

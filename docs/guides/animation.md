@@ -35,7 +35,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 
 | Group | Presets |
 |---|---|
-| Appear / disappear | `show(at=)`, `hide(at=)` (at once), `fade_in`, `fade_out`, `draw` (stroke draws on), `wipe(side)`, `typewriter` (text) |
+| Appear / disappear | `show(at=)`, `hide(at=)` (at once), `fade_in`, `fade_out`, `draw` (stroke draws on), `wipe(side, soft=, out=)` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
 | Create | `create` (outline draws on, then the fill fades in), `uncreate` (the reverse), `write` (text character by character, a group child by child) |
 | Motion | `move_by(dx, dy)`, `move_to(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
 | Turn, scale and skew | `rotate(angle)`, `scale(factor)` (or `(sx, sy)`), `skew(x=, y=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
@@ -93,6 +93,24 @@ badge.animate.create(1).uncreate(1, begin=3)
 stage.at(0.6)       # half written; the badge's outline drawn, its fill fading in
 stage.at(1.6)       # written; the badge complete
 ```
+
+### Soft wipes
+
+`wipe(side)` reveals an element behind a hard edge. `soft=` feathers that edge, as a share of the
+element's size, so the element fades in across its pixels; `side="center"` grows a soft circle from
+the middle, and `out=True` runs the wipe backwards to hide the element:
+
+```python
+stage = svg.Document(220, 100)
+photo = stage.rect(10, 10, 90, 80, fill="steelblue")
+photo.animate.wipe("left", 1, soft=0.3)
+badge = stage.circle(160, 50, 40, fill="tomato")
+badge.animate.wipe("center", 1, soft=0.5).wipe("center", 1, soft=0.5, out=True, begin=2)
+stage.at(0.5)       # both half revealed, through a feathered edge
+```
+
+A soft wipe is a mask holding a gradient-painted shape that moves (or a circle that grows), so it
+plays in browsers and in frames, GIFs and video alike.
 
 ### Letters, words, lines and strokes
 

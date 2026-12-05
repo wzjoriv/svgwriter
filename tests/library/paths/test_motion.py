@@ -98,3 +98,46 @@ def test_create_then_uncreate_chain():
     doc.circle(50, 50, 30, fill="teal").animate.create(1, begin=0.5).uncreate(1, begin=3)
     states = [(float(e.get("stroke-dashoffset")), float(e.get("fill-opacity"))) for e in (doc.at(t)[0] for t in (0, 2, 4.5))]
     assert states == [(pytest.approx(188.5, abs=0.1), 0), (0, 1), (pytest.approx(188.5, abs=0.1), 0)]
+
+
+def _coverage(doc, seconds):
+    import numpy as np
+
+    return np.asarray(doc.at(seconds).rasterize())[..., 3]
+
+
+@pytest.mark.parametrize("side", ["left", "right", "top", "bottom", "center"])
+def test_a_soft_wipe_fades_the_element_in_across_its_pixels(side):
+    doc = svg.Document(100, 100)
+    doc.rect(0, 0, 100, 100, fill="navy").animate.wipe(side, 1, soft=0.5)
+    start, middle, end = (_coverage(doc, t) for t in (0, 0.5, 1))
+    assert start.max() < 0.02 and end.min() > 0.98
+    partial = ((middle > 0.05) & (middle < 0.95)).mean()
+    assert 0.05 < partial and 0.05 < middle.mean() < 0.95  # a feathered band, not a hard edge
+
+
+def test_a_wipe_out_hides_towards_its_side_and_soft_gradients_are_shared():
+    doc = svg.Document(100, 50)
+    doc.rect(0, 0, 50, 50, fill="navy").animate.wipe("left", 1, soft=0.3)
+    doc.rect(50, 0, 50, 50, fill="navy").animate.wipe("left", 1, soft=0.3, out=True, begin=1)
+    assert doc.to_string().count("<linearGradient") == 1
+    assert _coverage(doc, 0)[:, 60:90].min() > 0.98 and _coverage(doc, 2)[:, 55:].max() < 0.02
+    hard = svg.rect(0, 0, 10, 10)
+    hard.animate.wipe("right", 1, out=True)
+    assert hard.get("clip-path") is not None
+
+
+def test_wipe_rejects_unknown_sides_and_negative_softness():
+    with pytest.raises(ValueError, match="center"):
+        svg.rect(0, 0, 1, 1).animate.wipe("middle")
+    with pytest.raises(ValueError, match="soft"):
+        svg.rect(0, 0, 1, 1).animate.wipe(soft=-1)
+
+
+def test_a_soft_wipe_in_then_out_plays_both():
+    doc = svg.Document(100, 100)
+    doc.circle(50, 50, 40, fill="tomato").animate.wipe("center", 1, soft=0.5).wipe(
+        "center", 1, soft=0.5, out=True, begin=2)
+    assert _coverage(doc, 0).max() < 0.02
+    assert _coverage(doc, 1.5).max() > 0.98
+    assert _coverage(doc, 3.5).max() < 0.02
