@@ -563,9 +563,9 @@
 <span class="sd">    &gt;&gt;&gt; str(disc(0, 0, 2, stroke="red"))</span>
 <span class="sd">    '&lt;circle cx="0" cy="0" r="2" style="stroke:red" class="role-shape"/&gt;'</span>
 <span class="sd">    &gt;&gt;&gt; str(disc([0, 5], 0, 2))</span>
-<span class="sd">    '&lt;path d="M-2 0 A2 2 0 0 1 2 0 A2 2 0 0 1 -2 0 Z M3 0 A2 2 0 0 1 7 0 A2 2 0 0 1 3 0 Z" class="role-shape"/&gt;'</span>
+<span class="sd">    '&lt;path d="M2 0 A2 2 0 0 1 -2 0 A2 2 0 0 1 2 0 Z M7 0 A2 2 0 0 1 3 0 A2 2 0 0 1 7 0 Z" class="role-shape"/&gt;'</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.path().disc(0, 0, 1).d)</span>
-<span class="sd">    'M-1 0 A1 1 0 0 1 1 0 A1 1 0 0 1 -1 0 Z'</span>
+<span class="sd">    'M1 0 A1 1 0 0 1 -1 0 A1 1 0 0 1 1 0 Z'</span>
 <span class="sd">    &gt;&gt;&gt; svg.registry.shape(name="star")(disc)  # doctest: +ELLIPSIS</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>

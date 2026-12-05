@@ -423,7 +423,7 @@
 <span class="sd">    &gt;&gt;&gt; str(svg.Rect(0, 0, 10, 5).to_path())</span>
 <span class="sd">    '&lt;path d="M0 0 H10 V5 H0 Z"/&gt;'</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2))</span>
-<span class="sd">    '&lt;path d="M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z" fill="red"/&gt;'</span>
+<span class="sd">    '&lt;path d="M0 0 H4 V4 H0 Z M12 2 A2 2 0 0 1 8 2 A2 2 0 0 1 12 2 Z" fill="red"/&gt;'</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_joinable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Shape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>

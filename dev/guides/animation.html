@@ -388,7 +388,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Appear / disappear</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">show(at=)</span></code>, <code class="docutils literal notranslate"><span class="pre">hide(at=)</span></code> (at once), <code class="docutils literal notranslate"><span class="pre">fade_in</span></code>, <code class="docutils literal notranslate"><span class="pre">fade_out</span></code>, <code class="docutils literal notranslate"><span class="pre">draw</span></code> (stroke draws on), <code class="docutils literal notranslate"><span class="pre">wipe(side)</span></code>, <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> (text)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">show(at=)</span></code>, <code class="docutils literal notranslate"><span class="pre">hide(at=)</span></code> (at once), <code class="docutils literal notranslate"><span class="pre">fade_in</span></code>, <code class="docutils literal notranslate"><span class="pre">fade_out</span></code>, <code class="docutils literal notranslate"><span class="pre">draw</span></code> (stroke draws on), <code class="docutils literal notranslate"><span class="pre">wipe(side,</span> <span class="pre">soft=,</span> <span class="pre">out=)</span></code> (a hard or feathered edge, or a circle from the <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> (text)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Create</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">create</span></code> (outline draws on, then the fill fades in), <code class="docutils literal notranslate"><span class="pre">uncreate</span></code> (the reverse), <code class="docutils literal notranslate"><span class="pre">write</span></code> (text character by character, a group child by child)</p></td>
@@ -405,8 +405,8 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 <tr class="row-odd"><td><p>Shape</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">morph(target)</span></code> (a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> turning into any shape, contours matched by <code class="docutils literal notranslate"><span class="pre">interpolate</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p>Groups and text</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">stagger(preset,</span> <span class="pre">step=,</span> <span class="pre">by=)</span></code> (each child, or with <code class="docutils literal notranslate"><span class="pre">by=&quot;letter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;word&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> each part of the text, starts <code class="docutils literal notranslate"><span class="pre">step</span></code> seconds after the last)</p></td>
+<tr class="row-even"><td><p>Groups, text and paths</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stagger(preset,</span> <span class="pre">step=,</span> <span class="pre">by=)</span></code> (each child, or with <code class="docutils literal notranslate"><span class="pre">by=&quot;letter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;word&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> each part of a text, or with <code class="docutils literal notranslate"><span class="pre">by=&quot;subpath&quot;</span></code> each piece of a path, starts <code class="docutils literal notranslate"><span class="pre">step</span></code> seconds after the last)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Behaviours (in a scene)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wiggle(angle=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">bob(height=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">breathe(amount=,</span> <span class="pre">period=)</span></code> (Python motion run every frame; see <a class="reference internal" href="scenes-and-video.html#behaviours"><span class="std std-ref">Behaviours</span></a>)</p></td>
@@ -475,12 +475,36 @@ A shape without a stroke is drawn with its fill color, every contour of a shape 
 <img alt="What the code above draws" src="../_images/guides-animation-4-2.svg" />
 </figcaption>
 </figure>
-<section id="letters-words-and-lines">
-<h3>Letters, words and lines<a class="headerlink" href="#letters-words-and-lines" title="Link to this heading">¶</a></h3>
+<section id="soft-wipes">
+<h3>Soft wipes<a class="headerlink" href="#soft-wipes" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">wipe(side)</span></code> reveals an element behind a hard edge. <code class="docutils literal notranslate"><span class="pre">soft=</span></code> feathers that edge, as a share of the
+element’s size, so the element fades in across its pixels; <code class="docutils literal notranslate"><span class="pre">side=&quot;center&quot;</span></code> grows a soft circle from
+the middle, and <code class="docutils literal notranslate"><span class="pre">out=True</span></code> runs the wipe backwards to hide the element:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stage</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">photo</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">soft</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">soft</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">soft</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">stage</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>       <span class="c1"># both half revealed, through a feathered edge</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-animation-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-5-1.svg" />
+</figcaption>
+</figure>
+<p>A soft wipe is a mask holding a gradient-painted shape that moves (or a circle that grows), so it
+plays in browsers and in frames, GIFs and video alike.</p>
+</section>
+<section id="letters-words-lines-and-strokes">
+<h3>Letters, words, lines and strokes<a class="headerlink" href="#letters-words-lines-and-strokes" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">stagger</span></code> runs a preset on each part in turn, <code class="docutils literal notranslate"><span class="pre">step</span></code> seconds apart. The parts are the child elements
-unless <code class="docutils literal notranslate"><span class="pre">by=</span></code> asks for the <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>s, <code class="docutils literal notranslate"><span class="pre">&quot;word&quot;</span></code>s or <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code>s of a text (the lines of a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>).
-Spaces are not parts and take no turn, so the rhythm stays even. The text stays live: each part moves
-onto a layer of its own, like <code class="docutils literal notranslate"><span class="pre">text[a:b].animate</span></code>, so any preset works, transforms included.
+unless <code class="docutils literal notranslate"><span class="pre">by=</span></code> asks for the <code class="docutils literal notranslate"><span class="pre">&quot;letter&quot;</span></code>s, <code class="docutils literal notranslate"><span class="pre">&quot;word&quot;</span></code>s or <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code>s of a text (the lines of a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>),
+or the <code class="docutils literal notranslate"><span class="pre">&quot;subpath&quot;</span></code>s of a path (each piece that starts with a move). Spaces are not parts and take no
+turn, so the rhythm stays even. Each part moves onto a small element of its own right after the
+original, which stays hidden: a text part is live text holding just its characters, in their styles
+and places, so any preset works, transforms included, and a long text stays small. An element that
+cannot be split that way raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming what it staggers by.
 <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> shows the characters one at a time in place, a space taking its turn like a key press,
 and keeps styled ranges and range effects made before it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stage</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
@@ -493,10 +517,12 @@ and keeps styled ranges and range effects made before it:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-6-1.svg" />
 </figcaption>
 </figure>
+<p>A handwritten word or an icon drawn as one path comes in stroke by stroke with
+<code class="docutils literal notranslate"><span class="pre">path.animate.stagger(&quot;draw&quot;,</span> <span class="pre">0.3,</span> <span class="pre">by=&quot;subpath&quot;)</span></code>.</p>
 <p>A batch spreads its presets the same way with <code class="docutils literal notranslate"><span class="pre">stagger=</span></code>: <code class="docutils literal notranslate"><span class="pre">batch.animate.fade_in(1,</span> <span class="pre">stagger=0.05)</span></code>.</p>
 </section>
 </section>
@@ -625,9 +651,9 @@ default, and it returns the motion so calls chain:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-10-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-10-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-11-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-11-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-10-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-10-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-11-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-11-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -692,7 +718,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -705,8 +731,8 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-13-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -727,7 +753,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
@@ -752,7 +778,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">update</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -790,9 +816,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-15-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
@@ -858,7 +884,8 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 <li><a class="reference internal" href="#">Animation</a><ul>
 <li><a class="reference internal" href="#smil-in-the-document">SMIL in the document</a></li>
 <li><a class="reference internal" href="#presets">Presets</a><ul>
-<li><a class="reference internal" href="#letters-words-and-lines">Letters, words and lines</a></li>
+<li><a class="reference internal" href="#soft-wipes">Soft wipes</a></li>
+<li><a class="reference internal" href="#letters-words-lines-and-strokes">Letters, words, lines and strokes</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#started-by-a-click-or-hover">Started by a click or hover</a></li>
