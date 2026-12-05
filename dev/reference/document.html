@@ -1882,6 +1882,50 @@ axes are drawn on with <a class="reference internal" href="#svgwriter.Document.d
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.to_image">
+<span class="sig-name descname"><span class="pre">to_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Image" title="svgwriter.model.elements.structure.Image"><span class="pre">Image</span></a></span></span><a class="headerlink" href="#svgwriter.Document.to_image" title="Link to this definition">¶</a></dt>
+<dd><p>A picture of the page: an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> rendered at <em>scale</em> and sized to the page in user units.</p>
+<p>Adding the document itself (<code class="docutils literal notranslate"><span class="pre">doc.add(other)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.HStack(other,</span> <span class="pre">...)</span></code>) keeps it vector;
+a picture is for when pixels are wanted (heavy content, effects to bake, raster-only targets).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Pixels per user unit; 2 or more keeps it sharp on high-density screens. Defaults to 1.0.</p></li>
+<li><p><strong>padding</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Margin around the content, in user units. Defaults to 0.0.</p></li>
+<li><p><strong>background</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="color.html#svgwriter.model.color.Color" title="svgwriter.model.color.Color"><em>Color</em></a><em>, </em><em>optional</em>) – Background colour. Defaults to None (transparent).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Image</em> – The picture at <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>, as wide and tall as the page in user units.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.rasterize" title="svgwriter.Document.rasterize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterize</span></code></a></dt><dd><p>The pixels as an array.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Rect.to_image</span></code></dt><dd><p>The same for one element.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">picture</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_image</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">picture</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="n">picture</span><span class="o">.</span><span class="n">pixels</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="go">(BBox(x=0.0, y=0.0, width=40.0, height=20.0), (60, 120))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-document-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" style="width: 160px;" />
+</a>
+<img alt="What the code above draws" src="../_images/api-reference-document-42-0-1.svg" />
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.to_string">
 <span class="sig-name descname"><span class="pre">to_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#svgwriter.Document.to_string" title="Link to this definition">¶</a></dt>
 <dd><p>Serialize; see <a class="reference internal" href="io.html#svgwriter.formats.io.SerializeOptions" title="svgwriter.formats.io.SerializeOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">svgwriter.formats.io.SerializeOptions</span></code></a>. Auto-sized documents get their size here.</p>
@@ -1909,7 +1953,7 @@ axes are drawn on with <a class="reference internal" href="#svgwriter.Document.d
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-43-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1947,7 +1991,7 @@ made in this session.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-43-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-44-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-44-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2217,6 +2261,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.style"><code class="docutils literal notranslate"><span class="pre">Document.style()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.title"><code class="docutils literal notranslate"><span class="pre">Document.title()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to"><code class="docutils literal notranslate"><span class="pre">Document.to()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.to_image"><code class="docutils literal notranslate"><span class="pre">Document.to_image()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_string"><code class="docutils literal notranslate"><span class="pre">Document.to_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.used_faces"><code class="docutils literal notranslate"><span class="pre">Document.used_faces()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.wireframe"><code class="docutils literal notranslate"><span class="pre">Document.wireframe()</span></code></a></li>

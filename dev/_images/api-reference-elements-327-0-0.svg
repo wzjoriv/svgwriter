@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63.2834" height="39.2287" viewBox="-3.6925 -4.7081 63.2834 39.2287" version="1.1">
+  <g>
+    <text x="0" y="30"><tspan visibility="hidden">H</tspan><tspan visibility="hidden">i</tspan> <tspan visibility="hidden">a</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">l</tspan></text>
+    <text x="0" y="30">H<tspan visibility="hidden">i all</tspan><animate attributeName="opacity" begin="0s" dur="0.3s" fill="freeze" values="0;1"/></text>
+    <text x="0" y="30" opacity="0"><tspan visibility="hidden">H</tspan>i<tspan visibility="hidden"> all</tspan><animate attributeName="opacity" begin="0.1s" dur="0.3s" fill="freeze" values="0;1"/></text>
+    <text x="0" y="30" opacity="0"><tspan visibility="hidden">Hi </tspan>a<tspan visibility="hidden">ll</tspan><animate attributeName="opacity" begin="0.2s" dur="0.3s" fill="freeze" values="0;1"/></text>
+    <text x="0" y="30" opacity="0"><tspan visibility="hidden">Hi a</tspan>l<tspan visibility="hidden">l</tspan><animate attributeName="opacity" begin="0.3s" dur="0.3s" fill="freeze" values="0;1"/></text>
+    <text x="0" y="30" opacity="0"><tspan visibility="hidden">Hi al</tspan>l<animate attributeName="opacity" begin="0.4s" dur="0.3s" fill="freeze" values="0;1"/></text>
+  </g>
+</svg>

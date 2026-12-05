@@ -2455,6 +2455,33 @@ and transforms squashed flat with a skew.</p>
 <span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.widgets.Sweep.size" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.tools.widgets.Sweep.time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.tools.widgets.Sweep.time" title="Link to this definition">¶</a></dt>
+<dd><p>The moment the scene was moved to and shows as a still, or None to show the animation.</p>
+<p>Calling <a class="reference internal" href="#svgwriter.tools.widgets.Sweep.update" title="svgwriter.tools.widgets.Sweep.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> or <a class="reference internal" href="#svgwriter.tools.widgets.Sweep.at" title="svgwriter.tools.widgets.Sweep.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> yourself sets it; rendering and saving do not.
+Assigning a time moves the scene there; assigning None shows the animation again.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Slide</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">1.0</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">seconds</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span> <span class="o">=</span> <span class="n">Slide</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="s2">"&lt;animate"</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
+<span class="go">(0.5, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"&lt;animate"</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -3379,6 +3406,7 @@ controls (<a class="reference internal" href="#svgwriter.tools.widgets.controls"
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.render_png"><code class="docutils literal notranslate"><span class="pre">Sweep.render_png()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.renderer"><code class="docutils literal notranslate"><span class="pre">Sweep.renderer</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.size"><code class="docutils literal notranslate"><span class="pre">Sweep.size</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.time"><code class="docutils literal notranslate"><span class="pre">Sweep.time</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Swatches"><code class="docutils literal notranslate"><span class="pre">Swatches</span></code></a><ul>

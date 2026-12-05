@@ -344,7 +344,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_choice</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">PaintLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TextBlock"</span><span class="p">]</span>
 
@@ -382,8 +382,9 @@
 <span class="sd">    Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it</span>
 <span class="sd">    (a :class:`VStack` with a width, a growing or crowded :class:`HStack`); newlines always</span>
 <span class="sd">    break. Lines are measured with the font that renders them. Font settings (``font_size``,</span>
-<span class="sd">    ``font_family``, ``fill``, ...) go on the block and the text inherits them. See</span>
-<span class="sd">    :class:`Frame` for `padding`, the size options and `background`.</span>
+<span class="sd">    ``font_family``, ...) go on the block and the text inherits them; the text colour is</span>
+<span class="sd">    `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See</span>
+<span class="sd">    :class:`Frame` for `padding`, the size options, `background` and the box shorthands.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -398,6 +399,8 @@
 <span class="sd">        Distance between baselines as a multiple of the font size. Defaults to 1.2.</span>
 <span class="sd">    align : {"start", "center", "end"}, optional</span>
 <span class="sd">        Placement of each line across the block. Defaults to ``"start"``.</span>
+<span class="sd">    text_fill, text_stroke : str, Color or paint, optional</span>
+<span class="sd">        Paint of the text itself (its ``fill`` and ``stroke``). Defaults to None (inherited).</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        `padding`, `width`, `min_width`, `max_width`, `background`, ... and ``&lt;g&gt;`` attributes.</span>
 
@@ -416,13 +419,17 @@
 <span class="sd">    ...                     width=80)</span>
 <span class="sd">    &gt;&gt;&gt; column[0].bbox.width &lt;= 80</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, radius=4)</span>
+<span class="sd">    &gt;&gt;&gt; str(card.text_fill), str(card.background.fill)</span>
+<span class="sd">    ('#57534e', '#f5f5f4')</span>
 <span class="sd">    """</span>
 
     <span class="n">wraps</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">_takes_children</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"max_lines"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_lines"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"ellipsis"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"ellipsis"</span><span class="p">,</span> <span class="n">ELLIPSIS</span><span class="p">),</span>
-        <span class="s2">"line_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"line_height"</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_align"</span><span class="p">,</span> <span class="n">TEXT_ALIGN</span><span class="p">)}</span>
+        <span class="s2">"line_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"line_height"</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_align"</span><span class="p">,</span> <span class="n">TEXT_ALIGN</span><span class="p">),</span>
+        <span class="s2">"text_fill"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_fill"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"text_stroke"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"text_stroke"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
 <span class="w">    </span><span class="sd">"""Layouts may narrow a text block to fit; it wraps its lines."""</span>
     <span class="n">_drawn</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_line_boxes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -437,6 +444,8 @@
         <span class="n">ellipsis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ELLIPSIS</span><span class="p">,</span>
         <span class="n">line_height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_HEIGHT</span><span class="p">,</span>
         <span class="n">align</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">TEXT_ALIGN</span><span class="p">,</span>
+        <span class="n">text_fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">text_stroke</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="n">text</span>
@@ -446,6 +455,54 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">text_align</span> <span class="o">=</span> <span class="n">align</span>
         <span class="n">children</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Child</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">Text</span><span class="p">(),)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_text_paint</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="n">text_fill</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_text_paint</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">,</span> <span class="n">text_stroke</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_text_paint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">PaintLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the paint the text inherits (on the line ``&lt;text&gt;``, so the box shorthands stay apart)."""</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">text</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">text</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">text_fill</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fill of the text, or None to inherit it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; block = svg.TextBlock("Hi", text_fill="navy")</span>
+<span class="sd">        &gt;&gt;&gt; block.text_fill = "teal"</span>
+<span class="sd">        &gt;&gt;&gt; str(block.text_fill)</span>
+<span class="sd">        'teal'</span>
+<span class="sd">        """</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">text</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+
+    <span class="nd">@text_fill</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">text_fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">PaintLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_text_paint</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">text_stroke</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Stroke of the text, or None to inherit it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.TextBlock("Hi", text_stroke="white").text_stroke)</span>
+<span class="sd">        'white'</span>
+<span class="sd">        """</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">text</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
+
+    <span class="nd">@text_stroke</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">text_stroke</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">PaintLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_text_paint</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">text_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

@@ -425,6 +425,9 @@ holds only drawing code. It runs when the scene is created, so the
 elements it stores are there before the first <a class="reference internal" href="#svgwriter.motion.video.Scene.update" title="svgwriter.motion.video.Scene.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a>. Keep the elements that <a class="reference internal" href="#svgwriter.motion.video.Scene.update" title="svgwriter.motion.video.Scene.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> changes on
 <code class="docutils literal notranslate"><span class="pre">self</span></code>. <a class="reference internal" href="#svgwriter.motion.video.Scene.update" title="svgwriter.motion.video.Scene.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> receives absolute time, so frames can be rendered
 in any order and a scene can be saved more than once.</p>
+<p>In a notebook a scene shows its animation from the start. Once you move it to a moment
+yourself (<code class="docutils literal notranslate"><span class="pre">scene.update(t)</span></code>, <code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> or <code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">t</span></code>), it shows that moment
+as a still instead, so what you see matches what you did; <code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">None</span></code> plays it again.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Grow</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
@@ -530,6 +533,33 @@ in any order and a scene can be saved more than once.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">x</span>
 <span class="go">50.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.motion.video.Scene.time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.motion.video.Scene.time" title="Link to this definition">¶</a></dt>
+<dd><p>The moment the scene was moved to and shows as a still, or None to show the animation.</p>
+<p>Calling <a class="reference internal" href="#svgwriter.motion.video.Scene.update" title="svgwriter.motion.video.Scene.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> or <a class="reference internal" href="#svgwriter.motion.video.Scene.at" title="svgwriter.motion.video.Scene.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> yourself sets it; rendering and saving do not.
+Assigning a time moves the scene there; assigning None shows the animation again.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Slide</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">1.0</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">seconds</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span> <span class="o">=</span> <span class="n">Slide</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="s2">"&lt;animate"</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
+<span class="go">(0.5, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene</span><span class="o">.</span><span class="n">time</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"&lt;animate"</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -898,7 +928,7 @@ instance <code class="docutils literal notranslate"><span class="pre">backdrop.p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-video-12-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-12-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-video-13-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-13-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1012,7 +1042,7 @@ default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-video-15-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-15-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-video-16-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-16-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1116,7 +1146,7 @@ procedural animation. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-video-17-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-17-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-video-18-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-18-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1292,6 +1322,7 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.renderer"><code class="docutils literal notranslate"><span class="pre">Scene.renderer</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.build"><code class="docutils literal notranslate"><span class="pre">Scene.build()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.update"><code class="docutils literal notranslate"><span class="pre">Scene.update()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.Scene.time"><code class="docutils literal notranslate"><span class="pre">Scene.time</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.document"><code class="docutils literal notranslate"><span class="pre">Scene.document</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.frames"><code class="docutils literal notranslate"><span class="pre">Scene.frames()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.at"><code class="docutils literal notranslate"><span class="pre">Scene.at()</span></code></a></li>
