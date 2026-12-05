@@ -9,7 +9,7 @@ After this module you can:
 | # | Lesson | You will build |
 |--:|---|---|
 | 1.1 | [Your first drawing](01_first_drawing/) | A little house under a sunny sky |
-| 1.2 | [Transforms](02_transforms/) | A flower badge from one petal turned, mirrored and moved |
+| 1.2 | [Transforms](02_transforms/) | A potted flower from one petal turned, one leaf mirrored and a pot moved |
 | 1.3 | [Alignment and points](03_alignment/) | A product card whose tab, price tag and icon snap into place |
 | 1.4 | [Project: name badge](04_project_name_badge/) | A conference name badge |
 

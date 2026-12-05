@@ -10,7 +10,7 @@ import numpy as np
 import svgwriter as svg
 
 # %% [markdown]
-# A winding trail and a lake.
+# A winding trail and a lake. Keep both in variables: they are measured and tested below.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
@@ -22,32 +22,34 @@ trail = (doc.path(fill="none", stroke="#b45309", stroke_width=4, stroke_linecap=
 doc
 
 # %% [markdown]
-# `length` is how long the trail is, measured along its curves.
+# `length` is how long the trail is, measured along its curves rather than in a straight line.
 
 # %%
 length = trail.length
 print(f"the trail is {length:.0f} units long")
 
 # %% [markdown]
-# `at_length(d)` finds the point `d` units along it. If 60 units is one kilometre, here are the markers.
+# `at_length(d)` finds the point `d` units along the trail. If 60 units is one kilometre, a numbered marker goes
+# every 60 units, its number centred on it as in lesson 1.3.
 
 # %%
 KM = 60
 for km in range(1, int(length // KM) + 1):
     spot = trail.at_length(km * KM)
-    doc.circle(spot.x, spot.y, 9, fill="white", stroke="#b45309", stroke_width=2)
-    doc.text(str(km), x=spot.x, y=spot.y + 4, font_size=11, text_anchor="middle", font_family=FONT)
+    doc.circle(spot, r=9, fill="white", stroke="#b45309", stroke_width=2)
+    doc.text(str(km), font_size=11, font_family=FONT).center = spot
 doc
 
 # %% [markdown]
-# `contains` checks points against a shape: campsites in the water turn grey, the rest green.
+# `contains` tests points against a shape, many at once. Forty spots near the lake are picked at random as
+# campsites; the ones that fall in the water are greyed out, the dry ones stay green.
 
 # %%
 rng = np.random.default_rng(3)
 camps = rng.uniform((160, 20), (340, 120), size=(40, 2))
 wet = lake.contains(camps)
 for (x, y), in_lake in zip(camps, wet, strict=True):
-    doc.circle(x, y, 3, fill="#64748b" if in_lake else "#15803d")
+    doc.circle((x, y), r=3, fill="#64748b" if in_lake else "#15803d")
 print(f"{wet.sum()} of {len(camps)} campsites are in the lake")
 doc
 

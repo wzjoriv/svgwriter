@@ -8,7 +8,8 @@ Run it from this folder with ``python alignment.py``, or open ``alignment.ipynb`
 import svgwriter as svg
 ```
 
-Draw the card. `bbox` gives its box, with named points such as `center`, `top_left` and `bottom`.
+Draw the card. Its `bbox` is the box around it: `box.left`, `box.top`, `box.right` and `box.bottom` are the
+edges (plain numbers), while `box.center`, `box.top_left` and friends are (x, y) points.
 
 ```python
 FONT = "Arial, Helvetica, sans-serif"
@@ -26,22 +27,23 @@ Point(x=160.0, y=95.0) Point(x=50.0, y=45.0) Point(x=270.0, y=145.0)
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
 
-Dots mark all nine named points.
+`box.point(name)` looks a point up by name; in a name, `"top"` means the middle of the top edge. Dots on a copy
+of the picture mark all nine points.
 
 ```python
 marks = svg.Document(root=doc.root.clone())
 for name in ("top_left", "top", "top_right", "left", "center", "right", "bottom_left", "bottom", "bottom_right"):
-    point = box.point(name)
-    marks.circle(point.x, point.y, 4, fill="#0369a1")
+    marks.circle(box.point(name), r=4, fill="#0369a1")
 marks
 ```
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
 
-`align` puts one point of a shape on a point of another: the tab's bottom sits on the card's top.
+`align` puts one point of a shape on a point of another: the tab's bottom goes on the card's top, then
+`offset` nudges it 6 units down so it overlaps the border.
 
 ```python
-tab = svg.rect(0, 0, 70, 22, rx=11, fill="#0369a1")
+tab = svg.rect(70, 22, rx=11, fill="#0369a1")
 doc += tab.align(card, "bottom", to="top", offset=(0, 6))
 doc.text("NEW", font_size=12, font_weight="bold", fill="white", font_family=FONT).center = tab.center
 doc
@@ -52,7 +54,7 @@ doc
 With no `to`, both shapes use the same point: the price tag goes in the bottom-right corner, 10 units in.
 
 ```python
-price = svg.rect(0, 0, 64, 26, rx=13, fill="#f59e0b")
+price = svg.rect(64, 26, rx=13, fill="#f59e0b")
 doc += price.align(card, "bottom_right", offset=(-10, -10))
 doc.text("$24", font_size=14, font_weight="bold", fill="#451a03", font_family=FONT).center = price.center
 doc
@@ -60,10 +62,11 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
 
-Point attributes can be set directly: the icon's `center` goes near the card's left edge, the title's `center_left` beside it.
+A shape has the same points as its box, and you can set them: the icon's `center` goes near the card's left
+edge, and the title's `center_left` sits 14 units right of the icon.
 
 ```python
-icon = doc.circle(0, 0, 20, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
+icon = doc.circle(20, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
 icon.center = (box.left + 34, box.center.y)
 title = doc.text("Desk lamp", font_size=20, fill="#0f172a", font_family=FONT)
 title.center_left = (icon.right + 14, icon.center.y)
@@ -80,12 +83,12 @@ joins the right side of one shape to the left side of the next.
 parts = svg.Document(320, 120)
 parts.rect(0, 0, 320, 120, fill="#f1f5f9")
 bulb = parts.circle(80, 46, 26, fill="#fef3c7", stroke="#b45309", stroke_width=2)
-spark = parts.circle(0, 0, 10, fill="#f59e0b")
+spark = parts.circle(10, fill="#f59e0b")
 spark.center = bulb.center
 label = parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT)
 label.center = bulb.center
 label.top = bulb.bottom + 8
-chip = parts.rect(0, 0, 80, 28, rx=14, fill="#0369a1")
+chip = parts.rect(80, 28, rx=14, fill="#0369a1")
 chip.center = (240, bulb.center.y)
 parts.text("$4", font_size=14, font_weight="bold", fill="white", font_family=FONT).center = chip.center
 parts.line(bulb.center_right, chip.center_left, stroke="#94a3b8", stroke_width=2, stroke_dasharray=(4, 4))

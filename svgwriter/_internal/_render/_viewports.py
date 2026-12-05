@@ -10,8 +10,9 @@ from .._constants import NESTED_VIEWPORT_ID, PERCENT, USE_GEOMETRY, VISIBLE_OVER
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
+    from ...model.transform.matrix import Matrix
 
-__all__ = ["absolute_lengths", "flatten_viewports"]
+__all__ = ["absolute_lengths", "flatten_viewports", "viewport_matrix"]
 
 
 def _length(element: Element, name: str, extent: float, default: str) -> float:
@@ -21,8 +22,8 @@ def _length(element: Element, name: str, extent: float, default: str) -> float:
     return length.value * extent / PERCENT if length.unit is Unit.PERCENT else float(length.to_user_units())
 
 
-def _matrix_text(element: Element, width: float, height: float) -> str | None:
-    """The ``viewBox`` mapping of *element* into its *width* by *height* viewport, as transform text."""
+def _fit(element: Element, width: float, height: float) -> Matrix | None:
+    """The ``viewBox`` mapping of *element* into its *width* by *height* viewport; None without a viewBox."""
     from ...model.attributes.viewbox import PreserveAspectRatio, ViewBox
     from ...model.transform.matrix import Matrix
     from ._layers import fit_box
@@ -34,8 +35,27 @@ def _matrix_text(element: Element, width: float, height: float) -> str | None:
     ratio = element.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
         PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
-    m = fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
-    return f"matrix({m.a} {m.b} {m.c} {m.d} {m.e} {m.f})"
+    return fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
+
+
+def viewport_matrix(nested: Element) -> Matrix:
+    """The matrix from a nested ``<svg>``'s user space to its parent's: ``x``/``y`` placement and ``viewBox`` fit.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._viewports import viewport_matrix
+    >>> doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'
+    ...                                '<svg x="10" width="50" height="50" viewBox="0 0 5 5"/></svg>')
+    >>> viewport_matrix(doc.root.children[0]).map(1, 1)
+    Point(x=20.0, y=10.0)
+    """
+    from ...model.transform.matrix import IDENTITY, Matrix
+    from ._layers import viewport_extent
+
+    extent = viewport_extent(nested)
+    fit = _fit(nested, _length(nested, "width", extent[0], "100%"), _length(nested, "height", extent[1], "100%"))
+    return Matrix.translate(_length(nested, "x", extent[0], "0"), _length(nested, "y", extent[1], "0")) @ (fit or IDENTITY)
 
 
 SHAPE_LENGTHS: dict[str, dict[str, int | None]] = {
@@ -128,9 +148,9 @@ def flatten_viewports(root: Element) -> None:
         content.attributes.update((k, v) for k, v in nested.attributes.items()
                                   if k not in USE_GEOMETRY and k not in ("viewBox", "preserveAspectRatio", "overflow",
                                                                         "version", "baseProfile"))
-        mapping = _matrix_text(nested, width, height)
-        if mapping is not None:
-            content.attributes["transform"] = mapping
+        m = _fit(nested, width, height)
+        if m is not None:
+            content.attributes["transform"] = f"matrix({m.a} {m.b} {m.c} {m.d} {m.e} {m.f})"
         holder = Group(content)
         if nested.get("id") is not None:
             holder.attributes["id"] = nested.get("id")

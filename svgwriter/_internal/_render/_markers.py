@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from .._constants import (
     MARKABLE,
+    MARKED_TOGETHER,
     MARKER_CLIP_ID,
     MARKER_DEFAULT_SIZE,
     MARKER_FREE,
@@ -30,6 +31,27 @@ Vertex = tuple[float, float, float, float]
 
 def _angle(dx: float, dy: float) -> float | None:
     return math.degrees(math.atan2(dy, dx)) if dx or dy else None
+
+
+def _together(shape: Element) -> Element | None:
+    """A group taking *shape*'s filter, opacity, mask and clip, which act on the shape and its markers as one.
+
+    The shape's transform moves to the group too, so the filter and clip keep the user space they were
+    written in. None when the shape has none of them.
+    """
+    from ...model.elements import Group
+
+    moved = {name: shape.attributes.pop(name) for name in MARKED_TOGETHER if name in shape.attributes}
+    style = shape.attributes.get("style")
+    if style is not None:
+        moved.update({name: style.pop(name) for name in MARKED_TOGETHER if name in style})
+    if not moved:
+        return None
+    group = Group()
+    group.attributes.update(moved)
+    if "transform" in shape.attributes:
+        group.attributes["transform"] = shape.attributes.pop("transform")
+    return group
 
 
 def vertices(data: Any) -> list[Vertex]:
@@ -224,4 +246,12 @@ def expand_markers(root: Element) -> None:
                 placed.add(copy)
         parent = shape.parent
         if len(placed) and parent is not None:
-            parent.insert(parent.children.index(shape) + 1, placed)
+            at = parent.children.index(shape)
+            together = _together(shape)
+            if together is None:
+                parent.insert(at + 1, placed)
+            else:
+                parent.insert(at, together)
+                placed.attributes.pop("transform", None)
+                together.add(shape)
+                together.add(placed)

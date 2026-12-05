@@ -14,18 +14,23 @@ import numpy as np
 import svgwriter as svg
 
 # %% [markdown]
-# A board of three cells side by side. Each item is placed by its top-left corner.
+# A board of three cells side by side. `put` scales an item down to fit a cell, using its `bbox`, and
+# centres it there, whatever size it arrived at.
 
 # %%
-CELL_W, CELL_H = 260, 170
+CELL_W, CELL_H, MARGIN = 260, 190, 20
 doc = svg.Document(3 * CELL_W, CELL_H)
 doc.rect(0, 0, 3 * CELL_W, CELL_H, fill="#f8fafc")
+for column in range(3):
+    doc.rect(column * CELL_W + 6, 6, CELL_W - 12, CELL_H - 12, rx=10, fill="white", stroke="#e2e8f0")
 HAS_MATPLOTLIB = importlib.util.find_spec("matplotlib") is not None
 
 
-def cell(column: int) -> tuple[float, float]:
-    """Top-left corner of a board cell, with a margin."""
-    return column * CELL_W + 12, 12
+def put(item: svg.Element, column: int) -> None:
+    """Scale *item* to fit board cell *column* and centre it there."""
+    box = item.bbox
+    item.scale(min((CELL_W - 2 * MARGIN) / box.width, (CELL_H - 2 * MARGIN) / box.height))
+    item.place(column * CELL_W + CELL_W / 2, CELL_H / 2)
 
 
 doc
@@ -40,12 +45,12 @@ if HAS_MATPLOTLIB:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(2.5, 1.9))
+    fig, ax = plt.subplots(figsize=(2.6, 1.9), layout="constrained")
     x = np.linspace(0, 2 * np.pi, 60)
     ax.plot(x, np.sin(x), color="#7c3aed")
     ax.fill_between(x, np.sin(x), alpha=0.2, color="#7c3aed")
     ax.set_title("matplotlib")
-    doc.add(fig).place(*cell(0), at="top_left")
+    put(doc.add(fig), 0)
     plt.close(fig)
 doc
 
@@ -59,7 +64,7 @@ if importlib.util.find_spec("networkx") is not None:
 
     graph = nx.Graph([("a", "b"), ("b", "c"), ("c", "a"), ("c", "d"), ("d", "e")])
     graph.nodes["c"]["fill"] = "#f59e0b"
-    doc.add(graph).scale(0.45).place(*cell(1), at="top_left")
+    put(doc.add(graph), 1)
 doc
 
 # %% [markdown]
@@ -67,7 +72,7 @@ doc
 
 # %%
 ramp = np.tile(np.linspace(0, 1, 64), (24, 1))
-doc.add(ramp).scale(3.5).place(*cell(2), at="top_left")
+put(doc.add(ramp), 2)
 doc
 
 # %% [markdown]

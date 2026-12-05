@@ -46,3 +46,22 @@ def test_marker_shorthand_applies_from_css_but_not_as_attribute() -> None:
                   ".all { marker: url(#m) }")
     assert np.allclose(pixels[11, 51], BLUE, atol=0.02)
     assert np.allclose(pixels[61, 51], WHITE, atol=0.02)
+
+
+@pytest.mark.parametrize("where", ["attribute", "style"])
+def test_opacity_and_filters_act_on_the_shape_and_its_markers_together(where: str) -> None:
+    effect = 'opacity="0.5"' if where == "attribute" else 'style="opacity:0.5"'
+    pixels = draw(f'<path d="M10 10 L60 10" stroke="blue" stroke-width="10" transform="translate(0 20)" '
+                  f'{effect} marker-end="url(#m)"/>')
+    line, head, overlap = pixels[30, 30], pixels[45, 75], pixels[30, 62]
+    assert np.allclose(line, head, atol=0.02) and np.allclose(line, overlap, atol=0.02)  # one composite
+    assert 0.4 < line[0] < 0.6  # half-faded blue over white
+
+
+def test_a_filter_reaches_the_marker_head() -> None:
+    doc = svg.Document(120, 40)
+    line = doc.line(10, 20, 80, 20, stroke="blue", stroke_width=4, marker_end=svg.markers.arrow(color="blue"))
+    line.filter = svg.filters.blur(3)
+    pixels = np.asarray(doc.rasterize(scale=2))
+    assert pixels[40, 165, 3] < 0.6  # the head's tip is blurred too, not drawn sharp over the blur
+    assert pixels[25, 160, 3] > 0.02  # and its blur spreads beside it

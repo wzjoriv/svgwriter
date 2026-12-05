@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
+from ...._internal._frames import adopt_space
 from ...._internal._pathbuilder import PathBuilder
 from ...._internal._points import split_point
 from ...._internal._typing import Self
@@ -81,6 +82,7 @@ class Circle(Shape, tag="circle"):
     """
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"cx", "cy", "r"})
+    point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("cx", "cy"),)
     cx = LengthAttr()
     cy = LengthAttr()
     r = LengthAttr()
@@ -532,6 +534,7 @@ class Circle(Shape, tag="circle"):
         )
         # endregion
         super().__init__(**kwargs)
+        cx = adopt_space(self, [cx])[0]
         if (at := split_point(cx, (cy, r), 1, "circle")) is not None:
             cx, cy, (*_, r) = at[0], at[1], [None, *at[2]]
         elif r is None and cx is not UNSET and cy is UNSET:

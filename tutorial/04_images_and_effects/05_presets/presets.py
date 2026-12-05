@@ -8,7 +8,9 @@ Run it from this folder with ``python presets.py``, or open ``presets.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# Patterns are fills: `fill=svg.patterns.stripes(angle=45, gap=6)`. Without a `color=` they follow the theme.
+# `svg.patterns`, `svg.gradients`, `svg.filters` and `svg.markers` hold ready-made looks; `__all__` lists the
+# names in each. `sheet` lays out one labelled cell per name. Patterns are fills, such as
+# `fill=svg.patterns.stripes(angle=45, gap=6)`; without a `color=` they follow the theme.
 
 # %%
 CELL, GAP, LABEL = 96, 16, 16
@@ -99,16 +101,18 @@ gallery.save("05_filter_gallery.svg")
 gallery
 
 # %% [markdown]
-# Markers go on line ends and corners, and turn with the line. Next: [4.6 Effects](../06_effects/effects.py) makes
-# words burn, smoke and snow.
+# Markers go on line ends and corners, and turn with the line. Give one by name, as in lesson 2.1, and it
+# takes the line's colour.
 
 # %%
 markers = svg.Document(420, 40 * len(svg.markers.__all__) + 10)
 for index, name in enumerate(svg.markers.__all__):
-    head = getattr(svg.markers, name)()
     y = 25 + index * 40
     markers.text(name, x=10, y=y + 4, font_size=12, fill="#475569")
     markers.path(f"M100 {y} L250 {y - 12} L400 {y}", fill="none", stroke="#334155", stroke_width=2,
-                 marker_start=head, marker_mid=head, marker_end=head)
+                 marker_start=name, marker_mid=name, marker_end=name)
 markers.save("05_markers.svg")
 markers
+
+# %% [markdown]
+# Next: [4.6 Effects](../06_effects/effects.py) makes words burn, smoke and snow.
