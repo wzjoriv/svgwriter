@@ -70,7 +70,40 @@ def _marker_preset(text: str) -> Any:
     found = MARKERS.find(word)
     if found is None:
         raise MARKERS.missing(word)
-    return found()
+    preset = found()
+    object.__setattr__(preset, "_follows_stroke", True)
+    return preset
+
+
+def follow_stroke(marker: Element, element: Element) -> None:
+    """Paint a preset *marker* (``marker_end="arrow"``) in *element*'s stroke colour where it kept its theme ink.
+
+    Each preset name builds a fresh marker, so it can take the colour of the shape it is placed on; equal
+    markers are then still written once (every red line shares one red head). A stroke that is no plain
+    colour (a gradient, ``none``, a theme role) leaves the marker's theme colour.
+    """
+    from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
+    from ...theme.theme import Theme
+
+    if not getattr(marker, "_follows_stroke", False):
+        return
+    object.__setattr__(marker, "_follows_stroke", False)
+    stroke = element.style.get("stroke", element.attributes.get("stroke"))
+    if stroke is None:
+        return
+    try:
+        color = stroke if isinstance(stroke, Color) else as_color(_standard_name(str(stroke)))
+    except (TypeError, ValueError):
+        return
+    themed = Theme.class_name(ROLE)
+    for shape in marker.iter():
+        if not isinstance(shape, str) and themed in shape.classes:
+            others = [name for name in shape.classes if name != themed]
+            if others:
+                shape.attributes["class"] = " ".join(others)
+            else:
+                shape.attributes.pop("class")
+            shape.fill = color  # as ``svg.markers.arrow(color=...)`` writes it
 
 
 def _standard_name(text: str) -> str:

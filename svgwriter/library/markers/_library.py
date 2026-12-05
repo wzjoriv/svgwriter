@@ -45,7 +45,8 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     size : float, optional
         Width and height in stroke widths. Defaults to 5.
     color : Color or str, optional
-        Fill. Defaults to None, which takes the theme `role`.
+        Fill. Defaults to None, which takes the theme `role`. A marker given by name
+        (``marker_end="arrow"``) takes the plain stroke colour of the shape it is placed on instead.
     role : str or None, optional
         Theme role when no `color` is given. Defaults to ``"arrow.head"`` (the palette's foreground); None
         draws black.

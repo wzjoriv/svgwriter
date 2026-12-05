@@ -34,7 +34,7 @@ def needs_engine(element: Element) -> bool:
     Returns
     -------
     bool
-        True for a filtered embedded image, which that renderer cannot draw, for a filter in
+        True for a filtered embedded image or group holding one, which that renderer cannot draw, for a filter in
         bounding-box ``primitiveUnits`` and for one holding a primitive (or blend mode) it cannot run.
 
     Examples
@@ -44,15 +44,40 @@ def needs_engine(element: Element) -> bool:
     >>> needs_engine(svg.Rect(0, 0, 1, 1))
     False
     """
-    from ...model.elements.structure import Image
 
     effects = referenced(element, "filter") if element.get("filter") is not None else None
     if effects is None:
         return False
-    return (isinstance(element, Image) and element.pixels is not None) or str(
+    return _embeds_image(element) or str(
         effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX or any(
         getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or any(
             str(child.get(name)) in STANDARD_INPUTS for name in ("in", "in2")) for child in effects.iter())
+
+
+def _embeds_image(element: Element) -> bool:
+    """Whether *element* is or holds an embedded image, which skia's SVG renderer cannot draw."""
+    from ...model.elements.structure import Image
+
+    return any(isinstance(node, Image) and node.pixels is not None for node in element.iter())
+
+
+def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
+                   size: tuple[float, float], view: Matrix, others: list[Element]) -> None:
+    """Paint *element* alone (its filter lifted, *others* hidden), its embedded images drawn in paint order."""
+    from ...model.elements.structure import Image
+    from .._raster import layers
+
+    width, height = size
+    if not _embeds_image(element):
+        paint_svg(canvas, _painted(root, wrap, others), width, height)
+        return
+    for run, item in layers(element, needs_engine):
+        if run:
+            paint_svg(canvas, _painted(root, wrap, hidden(root, run, atomic=needs_engine)), width, height)
+        if isinstance(item, Image) and item.pixels is not None:
+            draw_image(canvas, item, root, view)
+        elif item is not None and needs_engine(item):
+            draw_filtered(canvas, item, root, wrap, size, view)
 
 
 def _css_blend(child: Element) -> bool:
@@ -109,7 +134,6 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     --------
     svgwriter.ops._filters._filter_graph.image_filter : The filter graph.
     """
-    from ...model.elements.structure import Image
     from ._filter_frame import Frame, filter_region
     from ._filter_graph import image_filter
 
@@ -162,10 +186,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         layer.setAlphaf(math.prod(float(value) for value in opacities if value is not None))
         canvas.saveLayer(None, layer)
         canvas.concat(skia_matrix(matrix.inverse()))
-        if isinstance(element, Image) and element.pixels is not None:
-            draw_image(canvas, element, root, view)
-        else:
-            paint_svg(canvas, _painted(root, wrap, others), width, height)
+        _paint_content(canvas, element, root, wrap, size, view, others)
         canvas.restore()
         canvas.restore()
     finally:

@@ -54,6 +54,21 @@ class TestRanges:
         assert line[9:13].effect("neon", animate=False) is first
         assert len(doc.root.find_all(svg.Text)) == 2
 
+    @pytest.mark.parametrize("name", ["snow", "ice", "metal"])
+    def test_range_renders_whole_glyphs(self, name: str) -> None:
+        # The outlined runs used to repeat the layer's filter, sized to the visible run alone, which clipped it.
+        def inked(doc: svg.Document) -> np.ndarray:
+            return np.flatnonzero((doc.rasterize()[..., 3] > 0.15).any(axis=0))
+
+        head = svg.Document(200, 80)
+        head.text("sn", x=10, y=60, font_size=60)
+        doc = svg.Document(200, 80)
+        line = doc.text("snow", x=10, y=60, font_size=60)
+        line[2:4].effect(name, animate=False)
+        edge = inked(head)[-1]
+        columns = inked(doc)
+        assert columns[columns > edge + 1][0] <= edge + 6
+
     def test_unknown_effect_suggests(self) -> None:
         _, line = _line()
         with pytest.raises(KeyError, match="did you mean 'fire'"):

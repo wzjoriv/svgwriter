@@ -281,7 +281,7 @@ class Output:
         from .._internal._color._icc_output import output_profile
         from .._internal._color._proof import proof_pixels
         from ..document import Document
-        from ..formats.export._units import dpi_scale
+        from ..formats.export import dpi_scale
         from ..model.color import as_color
         from ..model.elements.structure import Image
         from ..ops.render import page_size
