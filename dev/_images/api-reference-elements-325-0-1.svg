@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63.2834" height="39.2287" viewBox="-3.6925 -4.7081 63.2834 39.2287" version="1.1">
+  <g>
+    <text x="0" y="10"><tspan visibility="hidden">one</tspan> <tspan visibility="hidden">two</tspan></text>
+    <text x="0" y="10" visibility="hidden">one<tspan visibility="hidden"> two</tspan><set attributeName="visibility" begin="0s" fill="freeze" to="visible"/></text>
+    <text x="0" y="10" visibility="hidden"><tspan visibility="hidden">one </tspan>two<set attributeName="visibility" begin="0.5s" fill="freeze" to="visible"/></text>
+  </g>
+</svg>
