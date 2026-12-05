@@ -78,7 +78,9 @@ goo.save("06_goo.gif")
 goo
 
 # %% [markdown]
-# Path effects reshape an outline: `roughen` makes it hand-drawn, `dash` cuts it into dashes, `taper` makes a brush stroke.
+# Path effects reshape an outline into a new path: `roughen(6, 2)` redraws it in 6-unit pieces that wobble up
+# to 2 units, `dash(6, 4)` cuts it into 6-unit dashes with 4-unit gaps, and `taper(1, 8, 1)` makes a brush
+# stroke 1 unit wide at the ends and 8 in the middle.
 
 # %%
 strokes = svg.Document(420, 110)
@@ -96,7 +98,6 @@ strokes
 # (`@svg.registry.pattern`, `filter`, `gradient` and `marker` do the same.)
 
 # %%
-
 @svg.registry.effect
 def ember(element: svg.Element, *, color: str = "#f97316") -> None:
     """Glowing coals: the fire gradient without the flames."""
@@ -108,8 +109,8 @@ embers = svg.Document(320, 60)
 embers.rect(0, 0, 320, 60, fill="#111827")
 title = embers.text("still warm", x=20, y=42, font_size=32, font_weight="bold", fill="#e2e8f0")
 title[6:].effect("ember")
-embers
 embers.save("06_ember.svg")
+embers
 
 # %% [markdown]
 # Next: [4.7 Project: photo poster](../07_project_photo_poster/photo_poster.py) puts this module together in a photo
