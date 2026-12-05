@@ -122,7 +122,9 @@ def test_staggered_text_ends_looking_like_the_text(by):
             line.animate.stagger("fade_in", 0.05, by=by, dur=0.1)
         return np.asarray(doc.at(5).rasterize(scale=2, background="white"))
 
-    assert np.abs(draw(True) - draw(False)).max() < 0.15  # anti-aliasing where letters meet
+    difference = np.abs(draw(True) - draw(False))
+    assert difference.mean() < 0.002
+    assert np.percentile(difference, 99.9) < 0.15  # anti-aliasing where letters meet differs by font
 
 
 def test_stagger_by_subpath_draws_a_path_piece_by_piece():
