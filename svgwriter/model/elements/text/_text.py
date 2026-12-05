@@ -127,6 +127,7 @@ class Text(TextAccess, PathOperand, GraphicsElement, _TextLength, _TextPositioni
     '<text x="10" y="20" text-decoration="underline">Hi</text>'
     """
 
+    point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("x", "y"),)
     geometry_attributes: ClassVar[frozenset[str]] = frozenset(
         {"x", "y", "dx", "dy", "rotate", "textLength", "lengthAdjust", "font-family", "font-size",
          "font-weight", "font-style", "text-anchor"}

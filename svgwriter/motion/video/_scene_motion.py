@@ -83,10 +83,17 @@ class SceneMotion:
         self._behaviors.append((element, behavior, args, kwargs))
         return element
 
+    _advancing: bool = False
+    """True while rendering moves the scene, so its own update calls do not hold a moment."""
+
     def _advance(self, document: Document, seconds: float) -> None:
-        for element, behavior, args, kwargs in self._behaviors:
-            behavior(element, seconds, *args, **kwargs)
-        self.update(seconds)
+        self._advancing = True
+        try:
+            for element, behavior, args, kwargs in self._behaviors:
+                behavior(element, seconds, *args, **kwargs)
+            self.update(seconds)
+        finally:
+            self._advancing = False
 
     def _moves(self) -> bool:
         """Whether Python changes the drawing over time (behaviors or an overridden update)."""

@@ -194,6 +194,20 @@ def _rename_copies(subtree: Element, root: Element) -> None:
                 node.attributes[key] = text
 
 
+def _unnumber(subtree: Element, root: Element) -> None:
+    """Park the process-numbered generated ids of *subtree* under names no document uses.
+
+    They are about to be numbered within *root*'s document one by one; a number taken from the process-wide
+    counter could otherwise be held by a sibling not yet renumbered, which made the result (and swaps of two
+    ids) depend on how many ids earlier documents drew.
+    """
+    for position, node in enumerate(subtree.iter()):
+        if node._auto_id and node._id_owner is not root and "id" in node.attributes:
+            old = node.attributes["id"]
+            node.attributes["id"] = f"{old}~{position}"
+            _rename_result(node, old, node.attributes["id"])
+
+
 def _localize(element: Element, root: Element) -> None:
     """Number *element*'s generated id within *root*'s document and collect what it references."""
     if element._auto_id and element._id_owner is not root:
@@ -302,6 +316,9 @@ class TreeEditing(_Host):
     def append(self, child: C) -> C:
         """Append a child element or text node and return it.
 
+        Anything :meth:`Document.add <svgwriter.Document.add>` accepts is converted the same way
+        (documents, matplotlib figures, graphs, numpy arrays, PIL images, ``_repr_svg_`` objects; see
+        ``svg.registry.converter``), and the converted element is returned.
         An element that already has a parent is moved within its document. Elements
         referenced by the child but not yet placed are collected into the root ``<defs>``;
         definitions of another document are shared, written in both.
@@ -314,12 +331,12 @@ class TreeEditing(_Host):
         Returns
         -------
         Element or str
-            The appended child.
+            The appended child (the converted element for a foreign object).
 
         Raises
         ------
         TypeError
-            If the content model forbids the child, or it is not an element or str.
+            If the content model forbids the child, or no converter reads it.
         OtherDocumentError
             If the child is already in another document; add a ``clone()`` instead.
 
@@ -336,6 +353,10 @@ class TreeEditing(_Host):
         """
         from ._element import Element
 
+        if not isinstance(child, (str, Element)):
+            from ...._document.ingest import to_element
+
+            child = to_element(child)
         if isinstance(child, str):
             if ContentModel.TEXT not in self.content:
                 raise TypeError(f"<{self.tag}> cannot contain text")
@@ -367,6 +388,7 @@ class TreeEditing(_Host):
         if root.tag != "svg":
             return
         _rename_copies(subtree, root)
+        _unnumber(subtree, root)
         for element in subtree.iter():
             _localize(element, root)
 
@@ -413,7 +435,7 @@ class TreeEditing(_Host):
         ['rect', 'circle']
         """
         followers = child.__dict__.pop(FOLLOWERS, ()) if hasattr(child, "__dict__") else ()
-        self.append(child)
+        child = self.append(child)
         self.children.insert(index, self.children.pop())
         for offset, follower in enumerate(followers, 1):
             self.insert(index + offset, follower)
