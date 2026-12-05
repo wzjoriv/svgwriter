@@ -141,6 +141,49 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
                 message += f"; did you mean {' or '.join(map(repr, close))}?"
         raise AttributeError(message, name=name, obj=self)
 
+    def clone(self) -> Document:
+        """A deep copy of the document: content, definitions, theme, metadata and Inkscape data.
+
+        The copy is independent: changing one leaves the other as it was. Building continues at the copy's
+        root.
+
+        Returns
+        -------
+        Document
+            The copy.
+
+        See Also
+        --------
+        svgwriter.model.elements.Element.clone : Copy one element.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(60, 40, theme="dark")
+        >>> _ = doc.circle(20, 20, 10, fill=doc.linear_gradient())
+        >>> twin = doc.clone()
+        >>> twin.to_string() == doc.to_string(), twin.theme is doc.theme
+        (True, True)
+        >>> _ = twin.rect(0, 0, 5, 5)
+        >>> len(twin.root) - len(doc.root)
+        1
+        """
+        import copy
+
+        twin = type(self)(root=self.root.clone(), theme=self.theme)
+        for name, value in vars(self).items():
+            if name not in vars(twin):
+                setattr(twin, name, copy.deepcopy(value))
+        return twin
+
+    copy = clone
+
+    def __copy__(self) -> Document:
+        return self.clone()
+
+    def __deepcopy__(self, memo: dict[int, object]) -> Document:
+        return self.clone()
+
     @classmethod
     def from_object(cls, item: Any) -> Document:
         """A new document holding a Python object, read by the first converter in ``svg.registry.converter`` that takes it.

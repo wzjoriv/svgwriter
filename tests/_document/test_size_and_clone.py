@@ -1,0 +1,44 @@
+"""Document width/height and clone()."""
+
+from __future__ import annotations
+
+import copy
+
+import svgwriter as svg
+
+
+def test_width_height_follow_matching_viewbox():
+    doc = svg.Document(100, 50)
+    assert (doc.width, doc.height) == (100.0, 50.0)
+    doc.width, doc.height = 200, 80
+    assert tuple(doc.root.view_box) == (0, 0, 200, 80)
+    assert doc.width == 200
+
+
+def test_other_viewbox_is_kept():
+    doc = svg.Document(100, 50, view_box=(0, 0, 10, 5))
+    doc.width = 300
+    assert tuple(doc.root.view_box) == (0, 0, 10, 5) and doc.width == 300
+
+
+def test_units_and_auto_size():
+    page = svg.Document(size="a4")
+    page.width = "10cm"
+    assert page.root.view_box.width == 100.0
+    auto = svg.Document()
+    assert auto.width is None
+    auto.width = 40
+    assert auto.width == 40 and auto.root.view_box is None
+    auto.width = None
+    assert auto.width is None
+
+
+def test_clone_is_deep():
+    doc = svg.Document(60, 40, theme="dark")
+    doc.circle(20, 20, 10, fill=doc.linear_gradient()).as_role("accent")
+    twin = doc.clone()
+    assert twin.to_string() == doc.to_string() and twin.theme is doc.theme
+    twin.rect(0, 0, 5, 5)
+    twin.width = 99
+    assert len(twin.root) == len(doc.root) + 1 and doc.width == 60
+    assert copy.deepcopy(doc).to_string() == doc.to_string() and doc.copy().to_string() == doc.to_string()
