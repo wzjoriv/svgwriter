@@ -23,31 +23,36 @@ for x, y in ((60, 60), (90, 45), (120, 70), (250, 190), (290, 175)):
 trail
 
 # %% [markdown]
-# `trail.path()` draws a path step by step: move to the start, then curve from point to point.
+# `trail.path()` starts an empty path and each step adds to it. `move_to` puts the pen at the start;
+# `curve_to(x1, y1, x2, y2, x, y)` curves to `(x, y)`, pulled towards the two control points before it; and
+# `smooth_curve_to` carries on without a kink.
 
 # %%
 path = (
     trail.path(fill="none", stroke="#b45309", stroke_width=4, stroke_dasharray="10 6", stroke_linecap="round")
     .move_to(30, 200)
     .curve_to(90, 220, 110, 130, 170, 140)
-    .smooth_curve_to(220, 70, 300, 130)
+    .smooth_curve_to(220, 70, 280, 126)
 )
 trail
 
 # %% [markdown]
-# A marker puts a shape on the ends of a line: an arrow head shows where the route goes.
+# A marker puts a shape on the end of a line: `marker_end="arrow"` adds an arrow head in the line's colour to
+# show where the route goes.
 
 # %%
-path.marker_end = svg.markers.arrow(4, color="#b45309")
+path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-trail.add(svg.paths.star(300, 130, 12, points=5, fill="#dc2626"))
-trail.text("Summit", x=300, y=112, font_size=13, text_anchor="middle", font_family=FONT, fill="#7f1d1d")
+trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
+trail.text("Summit", x=306, y=104, font_size=13, text_anchor="middle", font_family=FONT, fill="#7f1d1d")
 trail
 
 # %% [markdown]
 # ## A pie chart
 #
-# A slice is a line out from the centre, an arc along the rim and a line back. `arc_to` draws the arc.
+# A slice is a line out from the centre, an arc along the rim and a line back. `arc_to(rx, ry, end)` draws the
+# arc; `large=True` picks the long way round, needed only for a slice over half the pie. `rim` works out where a
+# slice meets the rim.
 
 # %%
 SHARES = {"Rent": (0.45, "#6366f1"), "Food": (0.25, "#f59e0b"), "Travel": (0.18, "#10b981"),
@@ -65,8 +70,8 @@ pie = svg.Document(360, 240)
 pie.rect(0, 0, 360, 240, rx=16, fill="white")
 start = 0.0
 for share, color in SHARES.values():
-    slice_ = pie.path(fill=color, stroke="white", stroke_width=3).move_to(CX, CY).line_to(*rim(start))
-    slice_.arc_to(R, R, *rim(start + share), large=share > 0.5).close()
+    slice_ = pie.path(fill=color, stroke="white", stroke_width=3).move_to((CX, CY)).line_to(rim(start))
+    slice_.arc_to(R, R, rim(start + share), large=share > 0.5).close()
     start += share
 pie
 

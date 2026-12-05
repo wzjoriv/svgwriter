@@ -10,7 +10,8 @@ import math
 import svgwriter as svg
 
 # %% [markdown]
-# Text stays real, selectable text. Slicing it (`title[0:10]`) picks some letters to style differently.
+# Text stays real, selectable text. Slicing it like a string (`title[0:10]` is "Typography") picks some letters,
+# and `wrap(...)` styles just those.
 
 # %%
 WIDTH, HEIGHT = 420, 220
@@ -18,25 +19,25 @@ SERIF = "Georgia, Times New Roman, serif"
 SANS = "Arial, Helvetica, sans-serif"
 
 doc = svg.Document(WIDTH, HEIGHT)
-doc.style("text { font-family: Arial, Helvetica, sans-serif; } .accent { fill: #be123c; }")
 doc.rect(0, 0, WIDTH, HEIGHT, fill="#fffbeb")
 
 title = doc.text("Typography in SVG", x=20, y=50, font_size=34, font_family=SERIF, fill="#1c1917")
-title[0:10].wrap(class_="accent", font_style="italic")
+title[0:10].wrap(fill="#be123c", font_style="italic")
 doc
 
 # %% [markdown]
-# Each letter can move on its own: here they follow a wave, and the first word tilts.
+# Looping over text gives its letters, and each can move on its own: here they follow a wave, and the first
+# word, sliced out, tilts.
 
 # %%
-wave = doc.text("characters stay text", x=20, y=105, font_size=24, fill="#0f766e")
+wave = doc.text("characters stay text", x=20, y=105, font_size=24, font_family=SANS, fill="#0f766e")
 for index, glyph in enumerate(wave):
     glyph.translate(0, 6 * math.sin(index / 2))
 wave[0:10].rotate(-8)
 doc
 
 # %% [markdown]
-# Subtracting text from a shape cuts the letters out, like a stencil.
+# Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3).
 
 # %%
 stencil = svg.rect(20, 130, 380, 70, rx=10) - svg.text("STENCIL", x=210, y=187, font_size=56,
@@ -46,7 +47,8 @@ doc += stencil.update(fill="#1c1917")
 doc
 
 # %% [markdown]
-# `glyphs()` turns text into one shape per letter, which you can then resize like any shape.
+# `glyphs()` turns text into one outline shape per letter. They are no longer text, but they can be resized
+# like any shape: each letter here is a little bigger than the one before.
 
 # %%
 outlines = svg.text("glyphs", x=330, y=105, font_size=28, font_family=SERIF).glyphs()
