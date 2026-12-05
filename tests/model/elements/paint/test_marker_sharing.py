@@ -97,12 +97,13 @@ def test_an_unknown_marker_name_suggests_the_closest():
 
 def test_a_marker_preset_name_takes_the_line_stroke_and_still_shares():
     doc = svg.Document(100, 30)
-    for y, color in ((2, "red"), (5, "blue"), (8, "red")):
+    for y, color in ((5, "red"), (15, "blue"), (25, "red")):
         doc.line(0, y, 90, y, stroke=color, stroke_width=4, marker_end="arrow")
+    doc.to_string()  # the colours are settled when the document is written
     heads = [marker[0] for marker in doc.root.find_all(svg.Marker)]
     assert [head.fill.hex for head in heads] == ["#ff0000", "#0000ff"]
     pixels = doc.rasterize(background="white")
-    assert pixels[5, 88][2] > 0.8 > pixels[5, 88][0] and pixels[2, 88][0] > 0.8 > pixels[2, 88][2]
+    assert pixels[15, 88][2] > 0.8 > pixels[15, 88][0] and pixels[5, 88][0] > 0.8 > pixels[5, 88][2]
 
 
 def test_a_marker_preset_keeps_its_theme_colour_without_a_plain_stroke():
@@ -112,3 +113,28 @@ def test_a_marker_preset_keeps_its_theme_colour_without_a_plain_stroke():
     doc.line(0, 2, 10, 2, stroke="red", marker_end=svg.markers.arrow(color="green"))
     assert _count(doc, "marker") == 2
     assert doc.root.find_all(svg.Marker)[0][0].classes == ["role-arrow-head"]
+
+
+def test_a_marker_preset_name_follows_a_stroke_changed_later():
+    doc = svg.Document(100, 40)
+    red = doc.line(0, 5, 90, 5, stroke="red", stroke_width=4, marker_start="arrow", marker_end="arrow")
+    later = doc.line(0, 20, 90, 20, stroke="red", stroke_width=4, marker_end="arrow")
+    glowing = doc.line(0, 35, 90, 35, stroke="teal", stroke_width=4, marker_end="arrow")
+    later.stroke = "blue"
+    glowing.effect("neon", animate=False)
+    doc.to_string()
+    fills = [line.get("marker-end").element[0].fill.hex for line in (red, later, glowing)]
+    assert fills == ["#ff0000", "#0000ff", "#fbbf24"]
+    assert red.get("marker-start").element is red.get("marker-end").element
+    assert _count(doc, "marker") == 3
+    later.stroke = "red"  # back to red: shares the red head again, the blue one is dropped
+    assert _count(doc, "marker") == 2
+    pixels = doc.at(0).rasterize(background="white")
+    assert pixels[20, 92][0] > 0.8 > pixels[20, 92][2]
+
+
+def test_a_named_arrow_at_the_start_points_away_from_the_line():
+    doc = svg.Document(100, 20)
+    doc.line(20, 10, 90, 10, stroke="blue", stroke_width=4, marker_start="arrow")
+    pixels = doc.rasterize(background="white")
+    assert pixels[10, 16][2] > 0.8 > pixels[10, 16][0]  # the tip reaches past the start, leftwards

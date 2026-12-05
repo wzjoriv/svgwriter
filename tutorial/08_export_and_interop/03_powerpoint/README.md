@@ -62,26 +62,32 @@ math
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
-A list of documents saves as one slide each, and `Document.open_all` reads every slide back.
+A list of documents saves as one slide each, and `Document.open_all` reads every slide back. Side by side,
+in a `Grid` from module 6, the shapes come back as drawn; the equation, a PowerPoint equation now, comes
+back as its plain text.
 
 ```python
 DECK = [cover, flow, math]
-GAP, SCALE = 16, 2
+svg.export.save(DECK, "03_powerpoint.pptx")
+slides = svg.Document.open_all("03_powerpoint.pptx")
 
 
-def compare(slides: list[svg.Document], read_back: list[svg.Document]) -> svg.Document:
-    """One row per slide: the SVG slide, and the same slide read back from PowerPoint, each as pixels."""
-    row = HEIGHT + 2 * GAP
-    doc = svg.Document(2 * WIDTH + GAP, len(slides) * row)
-    doc.rect(0, 0, doc.root.get("width"), doc.root.get("height"), fill="white")
-    for line, pair in enumerate(zip(slides, read_back, strict=True)):
-        for index, (page, caption) in enumerate(zip(pair, ("SVG", "PowerPoint, read back"), strict=True)):
-            x, y = index * (WIDTH + GAP), line * row
-            doc += svg.Image(page.rasterize(scale=SCALE), x, y, WIDTH, HEIGHT)
-            doc.text(caption, x=x + WIDTH / 2, y=y + HEIGHT + GAP + 4, text_anchor="middle", font_size=14,
-                     fill="#475569")
-    return doc
+def picture(page: svg.Document, caption: str) -> svg.VStack:
+    """A slide as pixels with a caption under it."""
+    return svg.VStack(svg.Image(page.rasterize(scale=2), width=WIDTH, height=HEIGHT),
+                      svg.text(caption, font_size=14, fill="#475569"), gap=8, align="center")
+
+
+cells = []
+for made, back in zip(DECK[1:], slides[1:], strict=True):  # the diagram and the equation slides
+    cells += [picture(made, "SVG"), picture(back, "PowerPoint, read back")]
+compare = svg.Document()
+compare += svg.Grid(*cells, columns=2, gap=16, padding=16, background=svg.rect(0, 0, 1, 1, fill="#e2e8f0"))
+compare.save("03_powerpoint.svg")
+compare
 ```
+
+<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
 
 ## A deck made in PowerPoint
 
@@ -92,19 +98,10 @@ Next: [8.4 Math and diagrams](../04_math_and_diagrams/) adds formulas and diagra
 quarterly = svg.Document.open_all("quarterly.pptx")
 print(len(quarterly), "slide(s) in quarterly.pptx")
 quarterly[0]
-
-
-if __name__ == "__main__":
-    svg.export.save(DECK, "03_powerpoint.pptx")
-    slides = svg.Document.open_all("03_powerpoint.pptx")
-    print(len(slides), "slides read back")
-    compare(DECK[1:], slides[1:]).save("03_powerpoint.svg")
 ```
 
 ```text
 1 slide(s) in quarterly.pptx
 ```
 
-```text
-3 slides read back
-```
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>

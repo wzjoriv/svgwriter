@@ -69,15 +69,17 @@ svg.Image(field.rasterize(scale=0.4))
 
 # %% [markdown]
 # Reading an item turns the batch into real elements, which then edit and animate like any other. Here
-# 30 large particles on the outer turn fade in one after another with a staggered preset; the SVG plays it.
+# 30 large particles on the outer turn fade in one after another with a staggered preset, and the first
+# turns gold; the SVG plays it.
 # Next: [10.2 Making fonts](../02_making_fonts/fonts.py) makes fonts of your own.
 
 # %%
-tail = svg.batch.instances(arrow, 250 + radius[-30:] * np.cos(turn[-30:]), 250 + radius[-30:] * np.sin(turn[-30:]),
-                           angle=np.degrees(turn[-30:]) + 90, scale=2.5, fill="white")
+outer, far = turn[-30:], radius[-30:]
+tail = svg.batch.instances(arrow, 250 + far * np.cos(outer), 250 + far * np.sin(outer),
+                           angle=np.degrees(outer) + 90, scale=2.5, fill="white")
 tail.animate.fade_in(0.4, stagger=0.05)
 tail[0].fill = "gold"
 field.add(tail)
 field.save("01_field.svg")
-print(tail.compact, len(tail), tail[0].get("fill"))
-tail
+print(len(tail), "arrows; the first is", tail[0].get("fill"))
+field

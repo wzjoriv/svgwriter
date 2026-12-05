@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import FOLLOWERS, HOVER_STYLE
 from ...._internal._generation import _CURRENT
-from ._access import follow_stroke
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 
@@ -203,7 +202,6 @@ def _localize(element: Element, root: Element) -> None:
         _rename_result(element, old, element.attributes["id"])
     for target in list(references_of(element)):
         if target.parent is None and target is not root:
-            follow_stroke(target, element)
             twin = _equal_definition(target, root)
             if twin is not None and _repoint(element, target, twin):
                 continue
@@ -217,12 +215,16 @@ _SHAREABLE = frozenset({"marker", "linearGradient", "radialGradient", "pattern",
 
 
 def _definition_text(element: Element) -> str:
-    """*element* as text with its generated ids masked, so two equal definitions compare equal."""
+    """*element* as text with its generated ids and its own name masked, so two equal definitions compare equal.
+
+    The definition's own id is a name, not content: a generated one equals a named one that draws the same
+    (a gradient a reopened smart object rebuilds equals the one the file already holds).
+    """
     import re
 
     text = str(element)
-    ids = sorted({str(n.attributes["id"]) for n in element.iter() if n._auto_id and "id" in n.attributes}, key=len,
-                 reverse=True)
+    ids = sorted({str(n.attributes["id"]) for n in element.iter()
+                  if "id" in n.attributes and (n._auto_id or n is element)}, key=len, reverse=True)
     if ids:
         text = re.sub(r"(?<![\w-])(?:" + "|".join(map(re.escape, ids)) + r")(?![\w])", "#id", text)
     return text

@@ -4,6 +4,7 @@ The ``Element`` base, its registry and machinery, typed containers and the fallb
 
 from __future__ import annotations
 
+from ._access import follow_strokes
 from ._container import Container, GraphicsContainer
 from ._element import AttrValue, Category, ContentModel, Element
 from ._factory import ElementFactory
@@ -26,6 +27,7 @@ __all__ = [
     "ElementFactory",
     "GraphicsContainer",
     "UnknownElement",
+    "follow_strokes",
     "foreign_definition",
     "references_of",
     "refresh_shared",

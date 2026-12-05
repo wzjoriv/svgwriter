@@ -6,8 +6,8 @@ one PowerPoint deck, one PDF and a contact sheet of all slides.
 Run it from this folder with ``python slide_deck.py``, or open ``slide_deck.ipynb``. The PowerPoint file needs
 ``pip install "pysvgwriter[office]"``; the chart slide needs matplotlib and the formula needs ``[math]``.
 
-Skills from this module: formats (lesson 1), print sizes (lesson 2), PowerPoint (lesson 3), formulas
-(lesson 4), charts (lesson 5) and maps (lesson 6).
+Skills from this module: formats (lesson 1), PowerPoint (lesson 3), formulas (lesson 4), charts
+(lesson 5) and maps (lesson 6).
 """
 
 import importlib.util
@@ -37,17 +37,21 @@ cover += svg.paths.star(410, 190, 40, 18)
 cover
 
 # %% [markdown]
-# A map slide drawn from GeoJSON, as in lesson 6.
+# A map slide drawn from GeoJSON, as in lesson 6. The island and its towns share one scale in one group,
+# so placing the group keeps every town where it belongs.
 
 # %%
 ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3, 2.2], [0, 0]]
+TOWNS = (("Northport", [2.0, 3.5]), ("Mill End", [4.9, 0.9]), ("Saltby", [1.0, 0.6]))
+SCALE = 26
 where = slide("Where we went", "Three days, three towns")
-island = svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=26).update(fill="#bbf7d0",
-                                                                                    stroke="#15803d")
+island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
+    fill="#bbf7d0", stroke="#15803d"))
+for name, spot in TOWNS:
+    town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=5))
+    town.update(fill="#b91c1c")
+    island.add(svg.text(name, x=town.center.x + 9, y=town.center.y + 4, font_size=11).as_role("text"))
 where.add(island).place(WIDTH / 2, 175)
-for x, y, name in ((200, 135, "Northport"), (285, 180, "Mill End"), (180, 210, "Saltby")):
-    where.circle(x, y, 5, fill="#b91c1c")
-    where.text(name, x=x + 9, y=y + 4, font_size=11).as_role("text")
 where
 
 # %% [markdown]
@@ -85,15 +89,13 @@ except Exception:  # noqa: BLE001 - no LaTeX on this computer
 tide
 
 # %% [markdown]
-# A contact sheet of the four slides, to check the whole deck at a glance.
+# A contact sheet of the four slides in a `Grid`, to check the whole deck at a glance.
 
 # %%
 DECK = [cover, where, seen, tide]
-sheet = svg.Document(2 * WIDTH + 30, 2 * HEIGHT + 30)
-sheet.rect(0, 0, sheet.root.width, sheet.root.height, fill="#e2e8f0")
-for index, page in enumerate(DECK):
-    x, y = 10 + (index % 2) * (WIDTH + 10), 10 + (index // 2) * (HEIGHT + 10)
-    sheet += svg.Image(page.rasterize(scale=2), x, y, WIDTH, HEIGHT)
+sheet = svg.Document()
+sheet += svg.Grid(*(svg.Image(page.rasterize(scale=2), width=WIDTH, height=HEIGHT) for page in DECK), columns=2,
+                  gap=10, padding=10, background=svg.rect(0, 0, 1, 1, fill="#e2e8f0"))
 sheet
 
 # %% [markdown]

@@ -9,7 +9,7 @@ Run it from this folder with ``python custom_themes.py``, or open ``custom_theme
 import svgwriter as svg
 ```
 
-the diagram from the previous lesson, drawn only with roles.
+The diagram from the previous lesson, drawn only with roles, here in the dark theme.
 
 ```python
 WIDTH, HEIGHT = 320, 190
@@ -35,7 +35,6 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     doc.text("done", x=260, y=171, text_anchor="middle").as_role("label")
     doc += svg.paths.star(290, 34, 14, 6)
     return doc
-
 
 
 card("dark")
@@ -120,8 +119,7 @@ Save the brand theme as TOML and the drawing in it. Next: [3.5 Project: themed
 card](../05_project_themed_card/) puts this module together in a themed card.
 
 ```python
-if __name__ == "__main__":
-    brand.save("04_brand.toml")
-    card(brand).save("04_brand.svg")
-    card(dusk).save("04_dusk.svg")
+brand.save("04_brand.toml")
+card(brand).save("04_brand.svg")
+card(dusk).save("04_dusk.svg")
 ```
