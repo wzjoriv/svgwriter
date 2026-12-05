@@ -1,7 +1,7 @@
 """# Project: a name badge
 
 You will build: a conference name badge with a coloured header, a round photo spot with initials, a name and
-role lined up under it, and a ring of little stars, using only what this module taught.
+role lined up under it, and a ring of little stars round the photo, using only what this module taught.
 
 Run it from this folder with ``python name_badge.py``, or open ``name_badge.ipynb``.
 
@@ -21,14 +21,15 @@ FONT = "Arial, Helvetica, sans-serif"
 WIDTH, HEIGHT = 240, 330
 
 # %% [markdown]
-# The card: a white rounded rectangle with a slot for the lanyard and a coloured header band.
+# The card: a white rounded rectangle with a slot for the lanyard and a coloured header band. The header is
+# rounded at every corner, so a plain band over its lower half squares off the bottom corners.
 
 # %%
 doc = svg.Document(WIDTH, HEIGHT)
 card = doc.rect(4, 4, WIDTH - 8, HEIGHT - 8, rx=16, fill="white", stroke="#cbd5e1", stroke_width=2)
-header = doc.rect(4, 4, WIDTH - 8, 110, rx=16, fill=MAIN)
-doc.rect(4, 74, WIDTH - 8, 40, fill=MAIN)
-slot = doc.rect(0, 0, 60, 10, rx=5, fill="white")
+header = doc.rect(4, 4, WIDTH - 8, 130, rx=16, fill=MAIN)
+doc.rect(4, 94, WIDTH - 8, 40, fill=MAIN)
+slot = doc.rect(60, 10, rx=5, fill="white")
 slot.center = (card.center.x, 24)
 doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT).center = (card.center.x, 50)
 doc
@@ -38,46 +39,45 @@ doc
 # The initials go in its centre.
 
 # %%
-photo = doc.circle(0, 0, 44, fill=LIGHT, stroke="white", stroke_width=6)
+photo = doc.circle(44, fill=LIGHT, stroke="white", stroke_width=6)
 photo.center = (header.center.x, header.bottom)
 initials = "".join(word[0] for word in NAME.split())
 doc.text(initials, font_size=32, font_weight="bold", fill=MAIN, font_family=FONT).center = photo.center
 doc
 
 # %% [markdown]
-# The name goes 14 units under the photo and the role 6 units under the name, both centred on the card.
+# The name goes 30 units under the photo (room for the stars later) and the role 6 units under the name, both centred on the card.
 
 # %%
 name = doc.text(NAME, font_size=22, font_weight="bold", fill=INK, font_family=FONT)
 name.center = photo.center
-name.top = photo.bottom + 14
+name.top = photo.bottom + 30
 role = doc.text(ROLE.upper(), font_size=13, letter_spacing=3, fill=MAIN, font_family=FONT)
 role.center = name.center
 role.top = name.bottom + 6
 doc
 
 # %% [markdown]
-# A row of stars along the bottom: one star turned a little more each time with `rotate`, and moved into place
-# with `place`.
+# A ring of stars round the photo: each star starts straight above the photo's centre and is turned about that
+# centre with `rotate`, a further 30 degrees each time.
 
 # %%
-STARS = 5
+STARS = 12
 for index in range(STARS):
-    star = svg.paths.star(0, 0, 9, 4, fill="#f59e0b")
-    star.rotate(index * 12)
-    doc += star.place(card.center.x + (index - STARS // 2) * 26, card.bottom - 32)
+    star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
+    doc += star.place(photo.center.x, photo.center.y - 60).rotate(index * 360 / STARS, about=photo.center)
 doc
 
 # %% [markdown]
 # A pill 18 units under the role says where to go, with a thin line on each side of it.
 
 # %%
-pill = doc.rect(0, 0, 96, 24, rx=12, fill=LIGHT)
+pill = doc.rect(96, 24, rx=12, fill=LIGHT)
 pill.center = role.center
 pill.top = role.bottom + 18
 doc.text("Room 3", font_size=12, fill=MAIN, font_family=FONT).center = pill.center
-doc.line(card.left + 24, pill.center.y, pill.left - 8, pill.center.y, stroke="#cbd5e1", stroke_width=2)
-doc.line(pill.right + 8, pill.center.y, card.right - 24, pill.center.y, stroke="#cbd5e1", stroke_width=2)
+doc.line((card.left + 24, pill.center.y), pill.center_left - (8, 0), stroke="#cbd5e1", stroke_width=2)
+doc.line(pill.center_right + (8, 0), (card.right - 24, pill.center.y), stroke="#cbd5e1", stroke_width=2)
 doc
 
 # %% [markdown]

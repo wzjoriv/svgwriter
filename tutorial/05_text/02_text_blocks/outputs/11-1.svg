@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="640" height="330" viewBox="0 0 640 330" version="1.1">
   <defs>
-    <linearGradient id="s3dd80c-linearGradient1" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="sa98ba4-linearGradient1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7dd3fc"/>
       <stop offset="1" stop-color="#0369a1"/>
     </linearGradient>
@@ -15,10 +15,10 @@
   <g fill="#292524" font-family="Georgia, serif" font-size="13" transform="translate(230 90)" svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:190,&quot;text&quot;:&quot;the bank and the first swallows skim the surface. By June the river is calm again, warm enough for children to wade in up to their knees.&quot;,&quot;line_height&quot;:1.45}" svgwriter:hash="97433a1924f9ef72">
     <text><tspan x="0" y="13.9604">the bank and the first swallows</tspan><tspan x="0" y="32.8104">skim the surface. By June the</tspan><tspan x="0" y="51.6604">river is calm again, warm</tspan><tspan x="0" y="70.5104">enough for children to wade in</tspan><tspan x="0" y="89.3604">up to their knees.</tspan></text>
   </g>
-  <g transform="translate(440 90)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:10,&quot;width&quot;:180,&quot;background&quot;:{&quot;$child&quot;:[0]},&quot;gap&quot;:8}" svgwriter:hash="4b62ea18759c9570">
-    <rect x="0" y="0" width="180" height="146.8" rx="10" fill="white" stroke="#d6d3d1"/>
-    <rect x="0" y="0" width="160" height="90" rx="6" fill="url(#s3dd80c-linearGradient1) #409ece" transform="translate(10 10)"/>
-    <g fill="#1c1917" font-family="Georgia, serif" font-size="12" transform="translate(10 108)" svgwriter:smart="text_block" svgwriter:params="{&quot;text&quot;:&quot;Herons wait on the bank while the water rises over the stepping stones.&quot;,&quot;max_lines&quot;:2}" svgwriter:hash="a6bae99b3f739ea9">
+  <g transform="translate(440 90)">
+    <rect x="0" y="0" width="180" height="150" rx="10" fill="white" stroke="#d6d3d1"/>
+    <rect x="10" y="10" width="160" height="90" rx="6" fill="url(#sa98ba4-linearGradient1) #409ece"/>
+    <g fill="#1c1917" font-family="Georgia, serif" font-size="12" transform="translate(10 108)" svgwriter:smart="text_block" svgwriter:params="{&quot;width&quot;:160,&quot;text&quot;:&quot;Herons wait on the bank while the water rises over the stepping stones.&quot;,&quot;max_lines&quot;:2}" svgwriter:hash="a6bae99b3f739ea9">
       <text><tspan x="0" y="11.3865">Herons wait on the bank</tspan><tspan x="0" y="25.7865">while the water rises over th&#8230;</tspan></text>
     </g>
   </g>
