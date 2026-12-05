@@ -19,19 +19,20 @@ print("viewBox:", card.root.get("viewBox"), "| width:", card.root.get("width"))
 card
 
 # %% [markdown]
-# Other units convert to millimetres: a quarter-inch margin and a 1-point border line.
+# Lengths in other units convert to the page's millimetres when you pass them, like this 1-point border.
+# To do sums with one, convert it first: `.to("mm").value` gives the quarter-inch margin as a plain number.
 
 # %%
 margin = svg.inch(0.25).to("mm").value
 card.rect(margin, margin, width - 2 * margin, height - 2 * margin, fill="none", stroke="#a16207",
-          stroke_width=svg.pt(1).to("mm").value)
+          stroke_width=svg.pt(1))
 card
 
 # %% [markdown]
 # Font sizes work the same way: an 18-point title.
 
 # %%
-card.text("Greetings from 148 x 105 mm", x=width / 2, y=30, font_size=svg.pt(18).to("mm").value,
+card.text("Greetings from 148 x 105 mm", x=width / 2, y=30, font_size=svg.pt(18),
           font_family="Georgia, serif", text_anchor="middle", fill="#713f12")
 card
 
