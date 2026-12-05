@@ -82,6 +82,9 @@ __all__ = [
     "INDEFINITE",
     "INKSCAPE_LABEL",
     "INKSCAPE_NS",
+    "HIDDEN_VISIBILITY",
+    "NO_DECORATION",
+    "TEXT_EFFECTS",
     "JOIN_TOLERANCE",
     "KNOWN_NAMESPACES",
     "LATEX",
@@ -389,6 +392,15 @@ LEGACY_COLOR_RE: Final = re.compile(r"^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|rgb\(\s*
 written as hex too, since renderers know different keyword lists (skia lacks ``lightgray``)."""
 PERCENT: Final = 100.0
 DEFAULT_SIZE: Final = 16.0
+NO_DECORATION: Final = ("", "none")
+"""``text-decoration`` values that draw nothing."""
+
+TEXT_EFFECTS: Final = ("filter", "mask")
+"""Attributes that keep text from being drawn as real glyphs."""
+
+HIDDEN_VISIBILITY: Final = frozenset({"hidden", "collapse"})
+"""``visibility`` values that leave an element unpainted (it still takes its place)."""
+
 JOIN_TOLERANCE: Final = 0.01
 
 CHANNEL_MAX: Final = 255

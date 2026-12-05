@@ -158,7 +158,7 @@ class TestJoin:
     def test_two_shapes_join_into_a_path(self) -> None:
         joined = svg.rect(0, 0, 4, 4, fill="red") + svg.circle(10, 2, 2)
         assert joined.tag == "path" and joined.get("fill") == "red"
-        assert str(joined.d) == "M0 0 H4 V4 H0 Z M8 2 A2 2 0 0 1 12 2 A2 2 0 0 1 8 2 Z"
+        assert str(joined.d) == "M0 0 H4 V4 H0 Z M12 2 A2 2 0 0 1 8 2 A2 2 0 0 1 12 2 Z"
 
     @pytest.mark.parametrize("right", [
         svg.polygon([(0, 0), (1, 0), (0, 1)]), svg.line(0, 0, 1, 1), svg.ellipse(0, 0, 2, 1),
@@ -173,7 +173,7 @@ class TestJoin:
     def test_transforms_are_kept_as_drawn(self) -> None:
         joined = svg.circle(0, 0, 1).translate(10, 0) + svg.rect(0, 0, 1, 1).translate(0, 5)
         assert joined.get("transform") is None
-        assert str(joined.d) == "M9 0 A1 1 0 0 1 11 0 A1 1 0 0 1 9 0 Z M0 5 L1 5 L1 6 L0 6 Z"
+        assert str(joined.d) == "M11 0 A1 1 0 0 1 9 0 A1 1 0 0 1 11 0 Z M0 5 L1 5 L1 6 L0 6 Z"
         moved = svg.path("M0 0 H1").translate(5, 0) + svg.path("M0 0 H1")
         assert moved.bbox.x == pytest.approx(0) and moved.bbox.width == pytest.approx(6)
 

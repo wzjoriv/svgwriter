@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
 
-__all__ = ["flatten_viewports", "viewport_matrix"]
+__all__ = ["absolute_lengths", "flatten_viewports", "viewport_matrix"]
 
 
 def _length(element: Element, name: str, extent: float, default: str) -> float:
@@ -56,6 +56,55 @@ def viewport_matrix(nested: Element) -> Matrix:
     extent = viewport_extent(nested)
     fit = _fit(nested, _length(nested, "width", extent[0], "100%"), _length(nested, "height", extent[1], "100%"))
     return Matrix.translate(_length(nested, "x", extent[0], "0"), _length(nested, "y", extent[1], "0")) @ (fit or IDENTITY)
+
+
+SHAPE_LENGTHS: dict[str, dict[str, int | None]] = {
+    "rect": {"x": 0, "y": 1, "width": 0, "height": 1, "rx": 0, "ry": 1},
+    "circle": {"cx": 0, "cy": 1, "r": None},
+    "ellipse": {"cx": 0, "cy": 1, "rx": 0, "ry": 1},
+    "line": {"x1": 0, "y1": 1, "x2": 0, "y2": 1},
+}
+"""Percentage geometry of each basic shape and the viewport axis it resolves against (None: the diagonal)."""
+
+
+def absolute_lengths(root: Element) -> None:
+    """Rewrite percentage geometry of basic shapes under *root* as user units of their viewport.
+
+    A percentage resolves against the viewport width (``x``-like lengths), height (``y``-like) or
+    normalized diagonal (``r``), as SVG says; shapes converted to paths need absolute numbers.
+
+    Parameters
+    ----------
+    root : Element
+        A render copy, before nested viewports are flattened; it is changed in place.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._viewports import absolute_lengths
+    >>> doc = svg.Document(200, 100)
+    >>> rect = doc.rect(0, 0, "50%", "100%")
+    >>> absolute_lengths(doc.root)
+    >>> rect.get("width"), rect.get("height")
+    (100.0, 100.0)
+    """
+    import math
+
+    from ...model.units.lengths import Length, Unit
+    from ._layers import viewport_extent
+
+    for shape in [e for e in root.iter() if e.tag in SHAPE_LENGTHS]:
+        extent = None
+        for name, axis in SHAPE_LENGTHS[shape.tag].items():
+            value = shape.attributes.get(name)
+            if value is None or "%" not in str(value):
+                continue
+            length = Length.parse(value)
+            if length.unit is not Unit.PERCENT:
+                continue
+            extent = extent or viewport_extent(shape)
+            reference = math.hypot(*extent) / math.sqrt(2) if axis is None else extent[axis]
+            shape.attributes[name] = length.value * reference / PERCENT
 
 
 def flatten_viewports(root: Element) -> None:

@@ -33,10 +33,11 @@ def _expand_patterns(root: Element) -> None:
     """Replace pattern-filled shapes by their tiles cut to the outline, so vector formats keep patterns."""
     from ...model.elements import Group, PathOperand, Pattern
     from .._render._layers import drawable_order
-    from .._tree import replace_in_parent
+    from .._tree import replace_in_parent, resolve
 
     for leaf in drawable_order(root):
-        pattern = getattr(leaf.attributes.get("fill"), "element", None)
+        fill = leaf.attributes.get("fill")
+        pattern = resolve(leaf, fill) if fill is not None and "url(" in str(fill) else None
         if not isinstance(pattern, Pattern) or not isinstance(leaf, PathOperand):
             continue
         box = leaf.local_bbox

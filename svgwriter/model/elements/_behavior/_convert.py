@@ -402,18 +402,19 @@ def render_box(element: Element, box: BBox, scale: float, background: ColorLike 
     >>> render_box(svg.rect(0, 0, 4, 4, fill="red"), svg.BBox(0, 0, 8, 4), 1.0).shape
     (4, 8, 4)
     """
-    from ....formats.io.writer import to_string
     from ....ops.render import render_tree
     from ...transform.matrix import Matrix
+    from ..structure import Group
 
     x, y, width, height = box.x, box.y, box.width, box.height
-    defs = "".join(to_string(d, xml_declaration=False, pretty=False, plain=True) for d in _definitions(element))
+    definitions = _definitions(element)
+    if definitions:  # alongside the element, so references by id (``url(#f)``) resolve while preparing the tree
+        element = Group(*(node.clone() for node in definitions), element.clone())
 
     def wrap(body: str) -> str:
         return (
             f'<svg xmlns="{SVG_NS}" xmlns:xlink="{XLINK_NS}" '
-            f'viewBox="{x} {y} {width} {height}" width="{width}" height="{height}">'
-            f"<defs>{defs}</defs>{body}</svg>"
+            f'viewBox="{x} {y} {width} {height}" width="{width}" height="{height}">{body}</svg>'
         )
 
     return render_tree(element, wrap, width, height, view=Matrix.translate(-x, -y), scale=scale, background=background)

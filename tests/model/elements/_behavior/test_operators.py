@@ -160,8 +160,8 @@ class TestShapeToPath:
             (svg.Line(0, 0, 3, 4), "M0 0 L3 4"),
             (svg.Polyline([(0, 0), (1, 1)]), "M0 0 L1 1"),
             (svg.Polygon([(0, 0), (1, 1), (1, 0)]), "M0 0 L1 1 L1 0 Z"),
-            (svg.Circle(5, 5, 2), "M3 5 A2 2 0 0 1 7 5 A2 2 0 0 1 3 5 Z"),
-            (svg.Ellipse(0, 0, 2, 1), "M-2 0 A2 1 0 0 1 2 0 A2 1 0 0 1 -2 0 Z"),
+            (svg.Circle(5, 5, 2), "M7 5 A2 2 0 0 1 3 5 A2 2 0 0 1 7 5 Z"),
+            (svg.Ellipse(0, 0, 2, 1), "M2 0 A2 1 0 0 1 -2 0 A2 1 0 0 1 2 0 Z"),
             (svg.Path("M0 0 h5"), "M0 0 h5"),
         ],
     )
@@ -179,7 +179,7 @@ class TestShapeToPath:
         path = circle.to_path(stroke="blue")
         assert path.attributes.keys() >= {"d", "fill", "class", "stroke"}
         assert not {"id", "cx", "r", "transform"} & path.attributes.keys()
-        assert str(path.d).startswith("M13 5")
+        assert str(path.d).startswith("M17 5")
 
     def test_empty_polygon(self) -> None:
         assert len(svg.Polygon().to_path().d) == 0

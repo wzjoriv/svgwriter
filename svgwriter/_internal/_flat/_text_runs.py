@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._constants import DEFAULT_SIZE, JOIN_TOLERANCE
+from .._constants import DEFAULT_SIZE, HIDDEN_VISIBILITY, JOIN_TOLERANCE
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
 
-__all__ = ["TextRun", "text_runs"]
+__all__ = ["TextRun", "runs_of", "text_runs"]
 
 
 @dataclass
@@ -43,6 +43,15 @@ class TextRun:
         Advance width of the run.
     source : Element or None
         The ``<text>`` the run belongs to.
+    font : skia.Font or None
+        The font the renderer draws the run with (fallback, weight and variation axes applied); runs
+        split where the font changes. None for runs made without fonts.
+    stroke : Color or None
+        Outline colour; None for unstroked text.
+    stroke_opacity : float
+        Outline opacity with group opacity included.
+    stroke_width : float
+        Outline width in the run's frame.
     """
 
     text: str
@@ -55,6 +64,10 @@ class TextRun:
     opacity: float
     width: float
     source: Element | None = field(default=None, compare=False, repr=False)
+    font: Any = field(default=None, compare=False, repr=False)
+    stroke: Color | None = None
+    stroke_opacity: float = 1.0
+    stroke_width: float = 0.0
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -97,8 +110,6 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
     from ...ops.render import page_size
     from .._render._layers import ancestry
     from .._render._rendering import view_matrix
-    from ._flatten import _number
-    from ._paints import _paint
 
     runs: list[TextRun] = []
     with document._prepared():
@@ -110,26 +121,91 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
             if str(text.get("display", "")) == "none":
                 continue
             placement, opacity = ancestry(text, root)
-            page = view @ placement
-            current: list[Any] = []
-            skip = 0
-            for box in text.layout():
-                if skip:
-                    skip -= 1
-                    continue
-                if box.color is not None and not color_glyphs:
-                    if current:
-                        runs.append(_run(current, page, opacity, rules, _font, _paint, _number))
-                    current, skip = [], len(box.color.text) - 1
-                    continue
-                if current and not _continues(current[-1], box):
-                    runs.append(_run(current, page, opacity, rules, _font, _paint, _number))
-                    current = []
-                if box.char.strip() or current:
-                    current.append(box)
-            if current:
-                runs.append(_run(current, page, opacity, rules, _font, _paint, _number))
+            runs += runs_of(text, view @ placement, opacity, rules, color_glyphs=color_glyphs)
+    return runs
+
+
+def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, color_glyphs: bool = True,
+            fonts: bool = False) -> list[TextRun]:
+    """The runs of one ``<text>`` placed by *page* (its own transform included) with group *opacity*.
+
+    Parameters
+    ----------
+    text : Element
+        The ``<text>``.
+    page : Matrix
+        Maps the text's user space to the page.
+    opacity : float
+        Opacity of the text and its ancestors.
+    rules : list of Rule
+        Style sheet rules of the tree.
+    color_glyphs : bool, optional
+        Keep emoji in the runs. Defaults to True.
+    fonts : bool, optional
+        Look up the font of each character as the renderer does, splitting runs where it changes and
+        setting :attr:`TextRun.font`. Defaults to False.
+
+    Returns
+    -------
+    list of TextRun
+        The runs with visible characters.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.transform.matrix import IDENTITY
+    >>> runs = runs_of(svg.text("Hi", x=1, y=9), IDENTITY, 1.0, [], fonts=True)
+    >>> runs[0].text, runs[0].font is not None
+    ('Hi', True)
+    """
+    from ...model.attributes.cascade import computed
+    from ._flatten import _number
+    from ._paints import _paint
+
+    runs: list[TextRun] = []
+    current: list[Any] = []
+    face: Any = None
+    skip = 0
+
+    def close() -> None:
+        if current:
+            runs.append(_run(current, page, opacity, rules, _font, _paint, _number, face))
+
+    for box in text.layout():  # type: ignore[attr-defined]
+        if skip:
+            skip -= 1
+            continue
+        if box.color is not None and not color_glyphs:
+            close()
+            current, skip = [], len(box.color.text) - 1
+            continue
+        if str(computed(box.source, "visibility", "visible", rules)) in HIDDEN_VISIBILITY:
+            close()
+            current = []
+            continue
+        font = _box_font(box, rules) if fonts else None
+        if current and (not _continues(current[-1], box) or not _same_font(face, font)):
+            close()
+            current = []
+        if box.char.strip() or current:
+            if not current:
+                face = font
+            current.append(box)
+    close()
     return [run for run in runs if run.text.strip()]
+
+
+def _box_font(box: Any, rules: list[Any]) -> Any:
+    """The font the renderer picks for *box*'s character."""
+    from .._typography._fonts import cluster_font, font_key
+
+    return cluster_font(box.char, *font_key(box.source, rules))
+
+
+def _same_font(one: Any, other: Any) -> bool:
+    if one is None or other is None:
+        return one is other
+    return bool(one.getTypeface().uniqueID() == other.getTypeface().uniqueID() and one.getSize() == other.getSize())
 
 
 def _continues(previous: Any, box: Any) -> bool:
@@ -138,7 +214,8 @@ def _continues(previous: Any, box: Any) -> bool:
             and abs(box.x - (previous.x + previous.advance)) < JOIN_TOLERANCE)
 
 
-def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font: Any, paint: Any, number: Any) -> TextRun:
+def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font: Any, paint: Any, number: Any,
+         face: Any = None) -> TextRun:
     from ...model.transform.matrix import Matrix
 
     first, last = boxes[0], boxes[-1]
@@ -148,9 +225,14 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
     alpha = opacity * number(first.source, "fill-opacity", 1.0, rules)
     if first.source.tag != "text":  # the <text>'s own opacity is already in *opacity*
         alpha *= number(first.source, "opacity", 1.0, rules)
+    stroke = paint(first.source, "stroke", "none", rules)
+    outline = opacity * number(first.source, "stroke-opacity", 1.0, rules)
+    if first.source.tag != "text":
+        outline *= number(first.source, "opacity", 1.0, rules)
     width = last.x + last.advance - first.x if first.angle == 0 else math.fsum(b.advance for b in boxes)
     return TextRun("".join(b.char for b in boxes).rstrip(), frame, size, family, bold, italic, fill, alpha, width,
-                   _text_of(first.source))
+                   _text_of(first.source), face, stroke, outline,
+                   number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0)
 
 
 def _text_of(element: Element) -> Element:

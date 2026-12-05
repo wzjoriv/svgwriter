@@ -547,11 +547,16 @@ class Output:
         Notes
         -----
         matplotlib gets outlines with their curves, solid fill and stroke colors, opacity, stroke width,
-        dashes, caps and joins, transforms flattened, ``<use>`` and markers expanded, patterns as their
-        tiles and clip paths as artist clip paths. Gradient fills become a small image clipped to the
-        shape; filters and masks become a picture of the element. Text keeps its font family, size, weight,
-        style, color and anchor, but is drawn above the shapes and with matplotlib's own fonts; colour
-        emoji and gradient strokes (drawn in their average color) are approximations.
+        dashes, caps and joins, transforms flattened, ``<use>`` and markers expanded and clip paths as
+        artist clip paths, all in paint order. What matplotlib cannot express is drawn by svgwriter's
+        renderer as a picture instead of drawn wrong: gradient and pattern fills and strokes become a
+        picture of that paint (the rest of the shape stays vector), and with ``fallback="image"`` filters
+        and masks become a picture of the element, text under them included. Text is real ``Text`` in
+        the font file the renderer picks (registered and project fonts, weights, variable axes and
+        per-character fallback), at the renderer's glyph positions, with its stroke as a path effect;
+        text matplotlib cannot set (gradient paint, decoration, scripts that need shaping, colour emoji)
+        is drawn as outlines. matplotlib hints glyphs differently, so text looks slightly crisper than
+        :meth:`rasterize`, and clipped text is drawn as paths so the clip applies.
 
         Examples
         --------
