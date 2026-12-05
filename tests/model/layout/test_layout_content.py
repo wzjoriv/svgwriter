@@ -79,3 +79,49 @@ def test_nested_svg_is_placed_by_x_and_y():
     assert first.bbox == svg.BBox(5, 0, 10, 10)
     assert 'x="5"' in str(first) and "transform" not in str(column)
     assert column.bbox == svg.BBox(0, 0, 20, 23)
+
+
+def test_box_shorthands_draw_a_rounded_card():
+    card = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", stroke_width=2, radius=8)
+    background = card.background
+    assert background.tag == "rect" and background.rx == 8
+    assert str(background.fill) == "white" and background.stroke_width == 2
+    assert background.bbox == svg.BBox(0, 0, 52, 22)
+    assert card.get("fill") is None  # the group itself is not painted
+
+
+def test_radius_rounds_a_role_background_and_setters_rebuild():
+    card = svg.HStack(svg.rect(0, 0, 10, 10), background="surface", radius=5)
+    assert card.background.rx == 5
+    card.radius = None
+    assert card.background.get("rx") is None
+    card.stroke = "black"
+    assert str(card.background.stroke) == "black"
+
+
+def test_element_background_is_drawn_as_given():
+    shape = svg.rect(0, 0, 1, 1, fill="red")
+    card = svg.VStack(svg.rect(0, 0, 4, 4), background=shape, radius=3)
+    assert card.background is shape and shape.get("rx") is None
+
+
+def test_colour_given_twice_raises():
+    with pytest.raises(ValueError, match="give the colour once"):
+        svg.VStack(svg.rect(0, 0, 4, 4), background="#eee", fill="white")
+
+
+def test_text_block_fill_stays_the_text_colour():
+    block = svg.TextBlock("Hello", width=80, fill="#333")
+    assert block.background is None and "#333" in str(block.fill)
+    assert "fill" not in (block.to_params() or {})
+
+
+def test_shorthands_round_trip_as_parameters():
+    card = svg.VStack(svg.rect(0, 0, 4, 4), fill="white", radius=4, gap=2)
+    params = card.to_params()
+    assert params["fill"] == "white" and params["radius"] == 4 and "background" not in params
+    doc = svg.Document()
+    doc += card
+    reopened = svg.Document.from_string(str(doc))
+    stack = next(element for element in reopened.root.iter() if isinstance(element, svg.VStack))
+    assert stack.radius == 4 and stack.background.rx == 4

@@ -98,6 +98,7 @@ class TextBlock(Frame, smart="text_block"):
     """Layouts may narrow a text block to fit; it wraps its lines."""
     _drawn: tuple[object, ...] | None = None
     _line_boxes: ClassVar[bool] = True
+    _box_paints: ClassVar[bool] = False
     _line_width = staticmethod(_width)
     """Advance width of a line in a style key (shared with exporters laying out text the same way)."""
 

@@ -153,7 +153,7 @@ def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
     >>> ringed = svg.rect(0, 0, 4, 2, stroke="black", stroke_width=2)
     >>> _child_bbox(ringed), _child_bbox(ringed, "geometry")
     (BBox(x=-1.0, y=-1.0, width=6.0, height=4.0), BBox(x=0.0, y=0.0, width=4.0, height=2.0))
-    >>> _child_bbox(svg.Svg(x=2, width=8, height=6))
+    >>> _child_bbox(svg.group(svg.Svg(x=2, width=8, height=6))[0])
     BBox(x=2.0, y=0.0, width=8.0, height=6.0)
     """
     if child.tag == "svg":
@@ -193,7 +193,7 @@ def move(child: Element, box: BBox, x: float, y: float) -> None:
     >>> move(r, r.bbox, 5, 6)
     >>> r.bbox
     BBox(x=5.0, y=6.0, width=4.0, height=2.0)
-    >>> view = svg.Svg(width=4, height=2)
+    >>> view = svg.group(svg.Svg(width=4, height=2))[0]
     >>> move(view, view.bbox, 5, 6)
     >>> view.bbox
     BBox(x=5.0, y=6.0, width=4.0, height=2.0)

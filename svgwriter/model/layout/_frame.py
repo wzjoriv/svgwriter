@@ -23,7 +23,7 @@ from ._lengths import Edges, edges, relative, resolve, user_scale
 from ._measure import _child_bbox, measuring, move, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike
+    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike
 
 __all__ = ["Frame", "settle", "settled"]
 
@@ -191,6 +191,17 @@ class Frame(Group):
         a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a
         :class:`~svgwriter.Color`) or a gradient or pattern. A string that parses as a colour
         is a colour; any other string is a role name. Defaults to None.
+    fill, stroke : str, Color or paint, optional
+        Box shorthands: the frame draws its own background rect in this fill and outline
+        (``fill="white", stroke="#ddd"``), with no `background` needed. With a role name or
+        colour `background` they style the rect it makes (`fill` with a colour `background`
+        raises: give the colour once); an element `background` is drawn as given. On a
+        :class:`~svgwriter.TextBlock` they are the text's paint instead. Defaults to None.
+    stroke_width : length, optional
+        Outline width of the background rect. Defaults to None.
+    radius : length, optional
+        Corner radius of the background rect the frame makes (from `fill`, `stroke` or a role
+        name, colour or paint `background`). Defaults to None (square corners).
     measure : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
@@ -216,6 +227,12 @@ class Frame(Group):
     >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), background="surface")
     >>> card.bbox
     BBox(x=0.0, y=0.0, width=56.0, height=18.0)
+
+    A rounded card from the box shorthands:
+
+    >>> tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)
+    >>> tile.background.rx, tile.background.bbox.width
+    (8.0, 52.0)
     """
 
     arranges_children: ClassVar[bool] = True
@@ -226,6 +243,13 @@ class Frame(Group):
     _stamp: tuple[object, tuple[object, ...]] | None = None
     """The generation and context of the last clean arrangement; it holds while both are unchanged."""
     _background_child: Element | None = None
+    _background_value: Any = None
+    """What `background` was given (role name, paint or element), so the box shorthands can rebuild the rect."""
+    _box: ClassVar[dict[str, Any]] = {}
+    """The box shorthands that are set (`fill`, `stroke`, `stroke_width`, `radius`); replaced, never mutated."""
+    _box_paints: ClassVar[bool] = True
+    """Whether `fill`, `stroke` and `stroke_width` paint the frame's box; False keeps them the group's own
+    presentation attributes (a text block, whose fill is its text colour)."""
     _stretched: tuple[float | None, float | None] = (None, None)
     _referred: tuple[float | None, float | None] = (None, None)
     _min_width: LayoutLength | None = None
@@ -240,7 +264,9 @@ class Frame(Group):
         "padding": ("padding", 0), "width": ("width", None), "height": ("height", None),
         "min_width": ("min_width", None), "max_width": ("max_width", None), "min_height": ("min_height", None),
         "max_height": ("max_height", None), "aspect_ratio": ("aspect_ratio", None), "clip": ("clipped", False),
-        "background": ("background", None), "measure": ("measure", VISUAL)}
+        "background": ("_background_parameter", None), "fill": ("_box_fill", None),
+        "stroke": ("_box_stroke", None), "stroke_width": ("_box_stroke_width", None), "radius": ("radius", None),
+        "measure": ("measure", VISUAL)}
     """Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""
 
     def __init__(
@@ -256,11 +282,20 @@ class Frame(Group):
         aspect_ratio: float | None = None,
         clip: bool = False,
         background: Element | str | None = None,
+        fill: PaintLike = None,
+        stroke: PaintLike = None,
+        stroke_width: LayoutLength | None = None,
+        radius: LayoutLength | None = None,
         measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
         Frame.made = True
         self.measure = measure
+        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width}
+        if not self._box_paints:
+            kwargs.update((name, value) for name, value in box.items() if value is not None)
+            box = {}
+        box["radius"] = radius
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -278,6 +313,7 @@ class Frame(Group):
             self.aspect_ratio = aspect_ratio
         if clip:
             self.clipped = True
+        self._box = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
         self.background = background
 
     def to_params(self) -> dict[str, Any] | None:
@@ -305,6 +341,8 @@ class Frame(Group):
         params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
         for klass in reversed(type(self).__mro__):
             for name, (attribute, default) in klass.__dict__.get("_parameters", {}).items():
+                if not self._box_paints and name in BOX_PAINTS:
+                    continue
                 value = getattr(self, attribute)
                 if value is default or (type(value) is type(default) and value == default):
                     params.pop(name, None)
@@ -707,13 +745,131 @@ class Frame(Group):
 
     @background.setter
     def background(self, value: Element | str | Any | None) -> None:
+        if "fill" in self._box and value is not None and not isinstance(value, Element) and (
+                not isinstance(value, str) or _is_color(value)):
+            raise ValueError(f"background={value!r} and fill={self._box['fill']!r} both colour the box; "
+                             "give the colour once")
+        self._background_value = value
+        self._build_background()
+
+    def _build_background(self) -> None:
+        """Make the background child from the given `background` and the box shorthands."""
         old = self.background
         if old is not None:
             self.remove(old)
-        value = _background_shape(value)
+        value = _background_shape(self._background_value, self._box)
         self._background_child = value
         if value is not None:
             self.insert(0, value)
+
+    @property
+    def _background_parameter(self) -> Any:
+        """The `background` to save: None or a role name or colour as given, else the drawn shape."""
+        value = self._background_value
+        return value if value is None or isinstance(value, str) else self.background
+
+    def _box_value(self, name: str) -> Any:
+        return self._box.get(name) if self._box_paints else self.get(name)
+
+    def _set_box(self, name: str, value: Any) -> None:
+        if name != "radius" and not self._box_paints:
+            self.set(name, value)
+            return
+        box = {key: item for key, item in self._box.items() if key != name}
+        if value is not None:
+            box[name] = value
+        if name == "fill" and value is not None and self._background_value is not None:
+            background = self._background_value
+            if not isinstance(background, Element) and (not isinstance(background, str) or _is_color(background)):
+                raise ValueError(f"fill={value!r} and background={background!r} both colour the box; "
+                                 "give the colour once")
+        self._box = box  # type: ignore[misc]
+        self._build_background()
+
+    @property
+    def _box_fill(self) -> Any:
+        return self._box.get("fill")
+
+    @property
+    def _box_stroke(self) -> Any:
+        return self._box.get("stroke")
+
+    @property
+    def _box_stroke_width(self) -> Any:
+        return self._box.get("stroke_width")
+
+    @property
+    def fill(self) -> Any:  # type: ignore[override]
+        """Fill of the frame's background rect (a box shorthand), or None.
+
+        On a :class:`~svgwriter.TextBlock` it is the text colour instead (the ``fill`` attribute).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2)
+        >>> card.fill = "white"
+        >>> str(card.background.fill), card.background.bbox.width
+        ('white', 14.0)
+        """
+        return self._box_value("fill")
+
+    @fill.setter
+    def fill(self, value: Any) -> None:
+        self._set_box("fill", value)
+
+    @property
+    def stroke(self) -> Any:  # type: ignore[override]
+        """Outline of the frame's background rect (a box shorthand), or None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 10, 10), stroke="#ddd")
+        >>> str(card.background.stroke), str(card.background.fill)
+        ('#dddddd', 'none')
+        """
+        return self._box_value("stroke")
+
+    @stroke.setter
+    def stroke(self, value: Any) -> None:
+        self._set_box("stroke", value)
+
+    @property
+    def stroke_width(self) -> Any:  # type: ignore[override]
+        """Outline width of the frame's background rect (a box shorthand), or None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).background.stroke_width
+        2.0
+        """
+        return self._box_value("stroke_width")
+
+    @stroke_width.setter
+    def stroke_width(self, value: Any) -> None:
+        self._set_box("stroke_width", value)
+
+    @property
+    def radius(self) -> LayoutLength | None:
+        """Corner radius of the background rect the frame makes, or None for square corners.
+
+        It rounds the rect made from the box shorthands or from a role name, colour or paint
+        `background`; an element given as `background` is drawn as given.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, background="surface", radius=6)
+        >>> card.background.rx
+        6.0
+        """
+        return self._box.get("radius")
+
+    @radius.setter
+    def radius(self, value: LayoutLength | None) -> None:
+        self._set_box("radius", value)
 
     @property
     def _stretch(self) -> tuple[float | None, float | None]:
@@ -1040,6 +1196,8 @@ class Frame(Group):
         if isinstance(duplicate, Frame) and background is not None:
             index = next(i for i, child in enumerate(self.children) if child is background)
             duplicate._background_child = duplicate.children[index]  # type: ignore[assignment]
+            if self._background_value is background:
+                duplicate._background_value = duplicate._background_child
         if isinstance(duplicate, Frame):
             positions = {id(child): i for i, child in enumerate(self.children)}
             duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]
@@ -1048,16 +1206,44 @@ class Frame(Group):
     """Same as :meth:`clone`."""
 
 
-def _background_shape(value: object) -> Element | None:
-    """The background child for *value*: a shape as is, a role name or paint as a filled rect."""
+BOX_PAINTS = ("fill", "stroke", "stroke_width")
+"""The box shorthands that are paints (a text block keeps them as its own attributes)."""
+
+
+def _is_color(value: str) -> bool:
     from ..color.color import parse_color
+
+    try:
+        parse_color(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _background_shape(value: object, box: dict[str, Any] | None = None) -> Element | None:
+    """The background child for *value* and the box shorthands in *box*.
+
+    A shape is used as is; a role name or paint becomes a rect, which the shorthands (``fill``,
+    ``stroke``, ``stroke_width``, ``radius``) style; with *value* None they make a rect of their own.
+    """
     from ..elements import Gradient, Pattern
 
-    if value is None or (isinstance(value, Element) and not isinstance(value, (Gradient, Pattern))):
-        return value  # type: ignore[return-value]
-    if isinstance(value, str):
-        try:
-            parse_color(value)
-        except ValueError:
-            return Rect(0, 0, 1, 1).as_role(value)
-    return Rect(0, 0, 1, 1, fill=value)  # type: ignore[arg-type]
+    box = box or {}
+    if isinstance(value, Element) and not isinstance(value, (Gradient, Pattern)):
+        return value
+    if value is None:
+        if not any(name in box for name in BOX_PAINTS):
+            return None
+        rect = Rect(0, 0, 1, 1, fill=box.get("fill", "none"))
+    elif isinstance(value, str) and not _is_color(value):
+        rect = Rect(0, 0, 1, 1).as_role(value)
+        if "fill" in box:
+            rect.fill = box["fill"]
+    else:
+        rect = Rect(0, 0, 1, 1, fill=value)  # type: ignore[arg-type]
+    for name in ("stroke", "stroke_width"):
+        if name in box:
+            rect.set(name, box[name])
+    if "radius" in box:
+        rect.rx = box["radius"]
+    return rect
