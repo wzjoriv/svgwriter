@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._registry import Catalogue, Registry
-from ._constants import FRAME_PATTERN, FRAME_SUFFIX, TIME_SCALE, TIMECOUNT_RE
+from ._constants import FRAME_PATTERN, FRAME_SUFFIX, GIF_SUFFIX, TIME_SCALE, TIMECOUNT_RE
 from ._ffmpeg import encode, find_ffmpeg
 from .frames import Frame, frame_times, to_frame
 
@@ -218,6 +218,18 @@ def iter_frames(
         yield to_frame(index, seconds, draw(document, seconds))
 
 
+def _gif(frames: Iterator[Frame], fps: float) -> bytes:
+    """Encode *frames* as an animated GIF without ffmpeg."""
+    import numpy as np
+
+    from ..._internal._codecs._gif import encode_gif_animation
+    from ..._internal._codecs._skia import skia_rgba
+
+    images = [skia_rgba(frame.data, managed=False) if frame.png
+              else np.frombuffer(frame.data, np.uint8).reshape(frame.height, frame.width, 4) for frame in frames]
+    return encode_gif_animation(images, fps)
+
+
 def render_animation(
     document: Document,
     path: PathLike,
@@ -288,8 +300,17 @@ def render_animation(
     ...     print("ffmpeg is required")
     ffmpeg is required
     """
-    executable = find_ffmpeg(ffmpeg)
+    from ...errors import FFmpegNotFoundError
+
     target = Path(path)
+    try:
+        executable = find_ffmpeg(ffmpeg)
+    except FFmpegNotFoundError:
+        if target.suffix.lower() != GIF_SUFFIX or ffmpeg is not None:
+            raise
+        frames = iter_frames(document, fps=fps, duration=duration, renderer=renderer, update=update)
+        target.write_bytes(_gif(frames, fps))
+        return target
     if target.suffix.lower() == FRAME_SUFFIX:
         target = target.with_name(FRAME_PATTERN.format(stem=target.stem, suffix=target.suffix))
     frames = iter_frames(document, fps=fps, duration=duration, renderer=renderer, update=update)
