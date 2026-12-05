@@ -49,7 +49,7 @@ GALLERY = {
     "typography": Picture("05_text/01_typography", "01_typography.svg"),
     "fonts": Picture("10_advanced/02_making_fonts", "02_fonts.svg"),
     "layout": Picture("06_layout/01_layout", "01_layout.svg"),
-    "widgets": Picture("09_capstone/03_widgets", "03_hand_sweep.gif"),
+    "widgets": Picture("09_capstone/03_widgets", "03_card_sweep.gif"),
     "paths_and_markers": Picture("02_shapes_and_paths/01_paths", "01_trail.svg"),
     "animation": Picture("07_motion/01_animation", "01_animation.gif"),
     "math": Picture("08_export_and_interop/04_math_and_diagrams", "04_math.svg", optional="LaTeX"),

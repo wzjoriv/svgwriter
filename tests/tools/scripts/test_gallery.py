@@ -35,3 +35,13 @@ def test_failing_required_example_still_raises(gallery, monkeypatch, tmp_path):
     monkeypatch.setattr(gallery.subprocess, "run", _failing)
     with pytest.raises(RuntimeError, match="failed"):
         gallery._run_example(gallery.GALLERY["paint"], tmp_path / "x", {})
+
+
+def test_every_picture_is_a_file_its_lesson_saves(gallery):
+    tutorial = SCRIPTS.parent / "tutorial"
+    for name, picture in gallery.GALLERY.items():
+        scripts = list((tutorial / picture.example).glob("*.py"))
+        assert scripts, f"{name}: no lesson script in {picture.example}"
+        if picture.file:
+            source = "".join(script.read_text(encoding="utf-8") for script in scripts)
+            assert f'"{picture.file}"' in source, f"{name}: {picture.example} does not save {picture.file}"
