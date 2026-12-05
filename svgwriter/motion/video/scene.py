@@ -4,8 +4,9 @@ Scenes: one animation per class, several per file.
 
 from __future__ import annotations
 
+import functools
 import inspect
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
@@ -75,6 +76,10 @@ class Scene(SceneMotion):
     ``self``. :meth:`update` receives absolute time, so frames can be rendered
     in any order and a scene can be saved more than once.
 
+    In a notebook a scene shows its animation from the start. Once you move it to a moment
+    yourself (``scene.update(t)``, ``scene.at(t)`` or ``scene.time = t``), it shows that moment
+    as a still instead, so what you see matches what you did; ``scene.time = None`` plays it again.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -102,9 +107,13 @@ class Scene(SceneMotion):
     fps: ClassVar[float] = DEFAULT_FPS
     duration: ClassVar[float | None] = None
     renderer: ClassVar[Renderer | str] = SCENE_RENDERER
+    _held: float | None = None
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
+        own = cls.__dict__.get("update")
+        if own is not None and not getattr(own, "_holds", False):
+            cls.update = _holding(own)  # type: ignore[method-assign]
         if cls.__dict__.get("size") is not None:
             cls.width, cls.height = (side.value for side in resolve_size(cls.size).lengths)  # type: ignore[arg-type]
         elif "width" in cls.__dict__ or "height" in cls.__dict__:
@@ -179,6 +188,41 @@ class Scene(SceneMotion):
         >>> scene.box.x
         50.0
         """
+
+    @property
+    def time(self) -> float | None:
+        """The moment the scene was moved to and shows as a still, or None to show the animation.
+
+        Calling :meth:`update` or :meth:`at` yourself sets it; rendering and saving do not.
+        Assigning a time moves the scene there; assigning None shows the animation again.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> class Slide(svg.Scene):
+        ...     width, height, duration = 40, 10, 1.0
+        ...     def build(self, doc):
+        ...         self.box = doc.rect(0, 0, 10, 10)
+        ...     def update(self, seconds):
+        ...         self.box.x = 30 * seconds
+        >>> scene = Slide()
+        >>> scene.time is None
+        True
+        >>> scene.update(0.5)
+        >>> scene.time, "<animate" in scene._repr_svg_()
+        (0.5, False)
+        >>> scene.time = None
+        >>> "<animate" in scene._repr_svg_()
+        True
+        """
+        return self._held
+
+    @time.setter
+    def time(self, value: float | None) -> None:
+        if value is None:
+            self._held = None
+            return
+        self.at(value)
 
     @property
     def document(self) -> Document:
@@ -266,6 +310,7 @@ class Scene(SceneMotion):
         3
         """
         self._advance(self.document, seconds)
+        self._held = seconds
         return self.document.at(seconds)
 
     def render_png(self, seconds: float = 0.0, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
@@ -297,7 +342,8 @@ class Scene(SceneMotion):
         """
         from ...ops.render import render_png
 
-        return render_png(self.at(seconds), scale=scale, background=background)
+        self._advance(self.document, seconds)
+        return render_png(self.document.at(seconds), scale=scale, background=background)
 
     def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
              renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
@@ -358,7 +404,10 @@ class Scene(SceneMotion):
         return inspect.getattr_static(self, "renderer")
 
     def _shown(self) -> Document:
-        """What a notebook displays: the baked document when Python moves the drawing, else the drawing."""
+        """What a notebook displays: the held moment as a still, the baked document when Python moves the
+        drawing, else the drawing."""
+        if self._held is not None:
+            return self.at(self._held)
         if self._moves() and (self.duration or animation_duration(self.document)):
             return self.bake()
         return self.document
@@ -375,3 +424,16 @@ class Scene(SceneMotion):
 
     def _repr_html_(self) -> str:
         return self._shown()._repr_html_()
+
+
+def _holding(update: Callable[[Scene, float], None]) -> Callable[[Scene, float], None]:
+    """Wrap a scene class's own ``update`` so a call from user code holds that moment for display."""
+
+    @functools.wraps(update)
+    def held(self: Scene, seconds: float) -> None:
+        update(self, seconds)
+        if not self._advancing:
+            self._held = seconds
+
+    held._holds = True  # type: ignore[attr-defined]
+    return held

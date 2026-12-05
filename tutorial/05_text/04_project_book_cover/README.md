@@ -65,7 +65,7 @@ font.
 
 ```python
 title = svg.TextBlock(TITLE, width=WIDTH - 60, font_size=58, line_height=1.0, font_family=FAMILY,
-                      font_variation_settings={"wght": HEAVIEST}, fill=PAPER)
+                      font_variation_settings={"wght": HEAVIEST}, text_fill=PAPER)
 cover.add(title).place(30, 40, at="top_left")
 cover
 ```
@@ -88,7 +88,7 @@ The blurb stops after three lines with an ellipsis, so a longer blurb can never 
 
 ```python
 blurb = svg.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
-                      font_family=SERIF, fill="#a7f3d0")
+                      font_family=SERIF, text_fill="#a7f3d0")
 cover.add(blurb).place(WIDTH / 2, 420, at="top")
 cover
 ```

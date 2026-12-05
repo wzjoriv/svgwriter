@@ -5,7 +5,7 @@ Transform methods for transformable elements: translate, rotate, scale, skew, fl
 from __future__ import annotations
 
 from numbers import Real
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._page import split_length
 from ...transform.matrix import Matrix, Point
@@ -17,8 +17,40 @@ from ...units.lengths import Length
 if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....types import Pivot, TransformLike
+    from ...pathdata.data import BBox
+    from ..core import Element
 
-__all__ = ["TransformMethods"]
+__all__ = ["TransformMethods", "fitted_box"]
+
+FitMode = Literal["contain", "cover", "fill"]
+
+
+def fitted_box(box: Any, current: Any, mode: str, at: str) -> Any:
+    """Where a thing with box *current* lands when fitted into *box* (see ``Transformable.fit``).
+
+    *box* is a :class:`BBox`, an element (its ``bbox``) or ``(width, height)`` at *current*'s corner.
+    """
+    from ...pathdata.data import BBox
+
+    if current is None or current.width <= 0 or current.height <= 0:
+        raise TypeError("fit() needs an element with a size")
+    if isinstance(box, (tuple, list)) and len(box) == 2:
+        target = BBox(current.x, current.y, float(box[0]), float(box[1]))
+    elif isinstance(box, BBox):
+        target = box
+    elif (bbox := getattr(box, "bbox", None)) is not None:
+        target = bbox
+    else:
+        raise TypeError(f"fit() takes a BBox, an element or (width, height), not {type(box).__name__}")
+    sx, sy = target.width / current.width, target.height / current.height
+    if mode in ("contain", "cover"):
+        sx = sy = min(sx, sy) if mode == "contain" else max(sx, sy)
+    elif mode != "fill":
+        raise ValueError(f"mode must be 'contain', 'cover' or 'fill', got {mode!r}")
+    width, height = current.width * sx, current.height * sy
+    goal, here = target.point(at), BBox(0.0, 0.0, width, height).point(at)
+    return BBox(goal.x - here.x, goal.y - here.y, width, height)
+
 
 _TRANSFORMS = (Transform, TransformOp, Matrix)
 
@@ -295,6 +327,58 @@ class TransformMethods(_Host):
         Point(x=4.5, y=5.5)
         """
         return self._compose(_as_matrix(transform), local, pivot=False)
+
+    def fit(self, box: BBox | Element | tuple[float, float], *, mode: FitMode = "contain",
+            at: str = "center") -> Self:
+        """Scale the element into *box* (keeping its aspect by default) and place it there.
+
+        Parameters
+        ----------
+        box : BBox, Element or (width, height)
+            The box to fill, in parent coordinates; an element's :attr:`bbox`. A ``(width, height)``
+            pair scales in place, keeping the top-left corner.
+        mode : {"contain", "cover", "fill"}, optional
+            ``"contain"`` fits the whole element inside (aspect kept), ``"cover"`` fills the box
+            and may overflow it (aspect kept; clip it with :meth:`clip` if needed), ``"fill"``
+            stretches each axis to the box. Defaults to ``"contain"``.
+        at : str, optional
+            The point of *box* the element lines up with when the aspects differ (``"center"``,
+            ``"top_left"``, ``"bottom"``, ...; see :meth:`BBox.point`). Defaults to ``"center"``.
+
+        Returns
+        -------
+        Transformable
+            This element.
+
+        Raises
+        ------
+        TypeError
+            If the element has no size to scale.
+        ValueError
+            If `mode` is not a known choice.
+
+        See Also
+        --------
+        place : Move without scaling.
+        scale : Scale by a factor.
+
+        Notes
+        -----
+        The geometry box (:attr:`bbox`) is fitted; strokes and effects may paint a little outside.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.rect(0, 0, 40, 20).fit(svg.BBox(0, 0, 100, 100)).bbox
+        BBox(x=0.0, y=25.0, width=100.0, height=50.0)
+        >>> svg.rect(0, 0, 40, 20).fit((10, 10), mode="cover").bbox
+        BBox(x=-5.0, y=0.0, width=20.0, height=10.0)
+        """
+        current = self.bbox  # type: ignore[attr-defined]
+        new = fitted_box(box, current, mode, at)
+        sx, sy = new.width / current.width, new.height / current.height
+        move = Matrix(sx, 0.0, 0.0, sy, new.x - current.x * sx, new.y - current.y * sy)
+        return self._compose(move, False, pivot=False)
 
     def reset(self) -> Self:
         """Drop the transform and return ``self``.

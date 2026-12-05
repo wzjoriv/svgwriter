@@ -316,6 +316,9 @@ class TreeEditing(_Host):
     def append(self, child: C) -> C:
         """Append a child element or text node and return it.
 
+        Anything :meth:`Document.add <svgwriter.Document.add>` accepts is converted the same way
+        (documents, matplotlib figures, graphs, numpy arrays, PIL images, ``_repr_svg_`` objects; see
+        ``svg.registry.converter``), and the converted element is returned.
         An element that already has a parent is moved within its document. Elements
         referenced by the child but not yet placed are collected into the root ``<defs>``;
         definitions of another document are shared, written in both.
@@ -328,12 +331,12 @@ class TreeEditing(_Host):
         Returns
         -------
         Element or str
-            The appended child.
+            The appended child (the converted element for a foreign object).
 
         Raises
         ------
         TypeError
-            If the content model forbids the child, or it is not an element or str.
+            If the content model forbids the child, or no converter reads it.
         OtherDocumentError
             If the child is already in another document; add a ``clone()`` instead.
 
@@ -350,6 +353,10 @@ class TreeEditing(_Host):
         """
         from ._element import Element
 
+        if not isinstance(child, (str, Element)):
+            from ...._document.ingest import to_element
+
+            child = to_element(child)
         if isinstance(child, str):
             if ContentModel.TEXT not in self.content:
                 raise TypeError(f"<{self.tag}> cannot contain text")
@@ -428,7 +435,7 @@ class TreeEditing(_Host):
         ['rect', 'circle']
         """
         followers = child.__dict__.pop(FOLLOWERS, ()) if hasattr(child, "__dict__") else ()
-        self.append(child)
+        child = self.append(child)
         self.children.insert(index, self.children.pop())
         for offset, follower in enumerate(followers, 1):
             self.insert(index + offset, follower)
