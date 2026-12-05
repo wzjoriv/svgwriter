@@ -408,7 +408,7 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         resolution = min(points * dpi / POINTS_PER_INCH, EFFECT_PIXELS / max(width, height, 1.0))
         scene = flatten(document, handled=frozenset({"image"}), keep_text=_drawable_text, patterns=False,
                         effect_scale=resolution if fallback == "image" else None)
-        for entry in scene.painted():
+        for entry in scene.painted_with_text():
             if isinstance(entry, TextRun):
                 drawn = [_text(entry, to_data, points, zorder, ax)]
                 source = entry.source

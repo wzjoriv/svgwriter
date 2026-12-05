@@ -13,6 +13,7 @@ from .._losses import lost
 from .._tree import ancestors
 from ._paints import _paint, _shading
 from ._patterns import _ancestry, _expand_patterns
+from ._text_runs import TextRun
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
@@ -170,13 +171,19 @@ class Scene:
     height: float
     items: list[Item]
     skipped: list[str]
-    texts: list[Any] = field(default_factory=list)
+    texts: list[TextRun] = field(default_factory=list)
     images: list[tuple[int, Any, Any]] = field(default_factory=list)
     layers: list[LayerRef] = field(default_factory=list)
     fallbacks: frozenset[int] = frozenset()
     text_at: list[int] = field(default_factory=list)
 
-    def painted(self) -> Iterator[Any]:
+    def painted(self) -> Iterator[Item | tuple[Any, Any]]:
+        """Items and ``(image, matrix)`` pairs in paint order."""
+        for entry in self.painted_with_text():
+            if not isinstance(entry, TextRun):
+                yield entry
+
+    def painted_with_text(self) -> Iterator[Item | tuple[Any, Any] | TextRun]:
         """Items, ``(image, matrix)`` pairs and (flattening with ``keep_text``) text runs in paint order."""
         inserted = sorted([(at, order, (image, matrix)) for order, (at, image, matrix) in enumerate(self.images)]
                           + [(at, len(self.images) + order, run)
