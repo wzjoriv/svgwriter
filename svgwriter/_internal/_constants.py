@@ -123,6 +123,7 @@ __all__ = [
     "MARKER_PROPERTIES",
     "MARKER_SHORTHAND",
     "MOTION_HELPERS",
+    "STAGGER_UNITS",
     "MARKER_CLIP_ID",
     "MARKABLE",
     "MARKER_FREE",
@@ -464,6 +465,8 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
+STAGGER_UNITS: Final = ("child", "letter", "word", "line")
+"""What ``Motion.stagger(by=)`` steps through: child elements, or the letters, words or lines of text."""
 
 PAGE_LENGTH_DIGITS: Final = 9
 """Decimal places kept when a length converts to user units of a physically sized page."""
