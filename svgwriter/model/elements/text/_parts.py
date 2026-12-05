@@ -4,8 +4,8 @@ The letters, words and lines of a ``<text>``, and typing them out in place.
 
 from __future__ import annotations
 
-from copy import copy as shallow
 from collections.abc import Callable, Sequence
+from copy import copy as shallow
 from typing import TYPE_CHECKING
 
 from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, PART_LAYER
