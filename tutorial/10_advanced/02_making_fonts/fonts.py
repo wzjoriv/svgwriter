@@ -89,9 +89,13 @@ sheet.save("02_cheatsheet.svg")
 sheet
 
 # %%
-SHEET_WIDTH, SHEET_HEIGHT, HAND_HEIGHT = 540, 174, 114
-both = svg.Document(SHEET_WIDTH, HAND_HEIGHT + SHEET_HEIGHT)
-both += svg.Image(written.rasterize(scale=2), 0, 0, SHEET_WIDTH, HAND_HEIGHT)
-both += svg.Image(sheet.rasterize(scale=2), 0, HAND_HEIGHT, SHEET_WIDTH, SHEET_HEIGHT)
+def picture(page: svg.Document) -> svg.Image:
+    """*page* as a sharp picture at its own size (rendered at twice the pixels, shown at half)."""
+    pixels = page.rasterize(scale=2)
+    return svg.Image(pixels, width=pixels.shape[1] / 2, height=pixels.shape[0] / 2)
+
+
+both = svg.Document()
+both += svg.VStack(picture(written), picture(sheet), gap=8, align="center")
 both.save("02_fonts.svg")
 both
