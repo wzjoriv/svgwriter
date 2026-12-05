@@ -94,35 +94,6 @@ sweep
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="174"></p>
 
-A sweep works on any function that has controls, so a wider picture is one more function: a fanned hand
-of three cards that share the suit, the corner radius and the hue, each card a little further round the colour wheel.
-
-```python
-OVERLAP = 120
-
-
-@svg.widgets.controls(
-    suit=svg.widgets.Segmented(list(SUITS)),
-    hue=svg.widgets.Slider(0, 360, step=1, format="{:.0f}°"),
-    radius=svg.widgets.Slider(0, 24, step=0.5, label="corner radius"),
-)
-def hand(suit: str = "♠", hue: float = 220, radius: float = 12) -> svg.Document:
-    """Three cards, a rank each, overlapping from left to right."""
-    doc = svg.Document(WIDTH + 2 * MARGIN + 2 * OVERLAP, HEIGHT + 2 * MARGIN)
-    for index, rank in enumerate("AKQ"):
-        face = card(rank=rank, suit=suit, hue=(hue + 40 * index) % 360, radius=radius).root
-        face.x = index * OVERLAP
-        doc += face
-    return doc
-
-
-svg.sweep(hand, hue=(0, 360), radius=(0, 24), suit=list(SUITS), duration=4, fps=12, ease="ease-in-out").save(
-    "03_hand_sweep.gif")
-hand()
-```
-
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="414"></p>
-
 **Explore the layout from lesson 6.1.** The calculator there is a stack of stacks, so it too is a function of
 its settings: the card width, the padding, the gap between keys and the display text. The controls change
 those numbers and the layout reflows on every change. Next: [9.4 Project: brand
@@ -161,7 +132,7 @@ calculator().save("03_calculator.svg")
 calculator()
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="260"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="260"></p>
 
 ```python
 svg.explore(calculator)
