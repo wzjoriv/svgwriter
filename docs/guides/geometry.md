@@ -143,6 +143,57 @@ sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
 ```
 
+## Coordinate spaces
+
+Every group, transform and nested `<svg>` starts a coordinate space of its own: an element's `center`,
+edges and `bbox` are measured in its parent's space. Points and edges read from an element remember
+that space, and assigning them to another element converts them, so things line up on the page even
+when they sit in differently transformed groups:
+
+```python
+doc = svg.Document(200, 200)
+g1 = doc.add(svg.Group())
+g1.translate(50, 0).scale(2)
+g2 = doc.add(svg.Group())
+g2.translate(0, 100)
+a = g1.add(svg.rect(10, 10, fill="steelblue"))
+b = g2.add(svg.circle(3, fill="tomato"))
+b.center = a.center             # on a's centre, page (60, 10)
+label = g2.add(svg.rect(20, 4, fill="gold"))
+label.top = a.bottom + 4        # 4 units of a's space below a (8 on the page, since g1 doubles)
+link = doc.line(a.center_right, b.center_left, stroke="gray")
+print(b.center, a.to_page(a.center), b.to_page(b.center))
+```
+
+- Arithmetic keeps the space: `a.center + (0, 8)` and `a.bottom + 4` still convert, with the offset
+  measured in the space the value was read in. Mixing two spaces (`a.center - b.center`) gives a plain
+  value.
+- Plain tuples and numbers have no space: `b.center = (5, 5)` is in `b`'s parent's coordinates, as it
+  always was.
+- Points read from an element still print, compare and unpack as `Point(x, y)`, and edges are floats.
+  The numbers are those of the space they were read in (`b.center` above prints `(60, -90)`).
+- `line`, `circle`, `ellipse`, `rect` and `image` made from such points convert when they are added to a
+  parent. Path commands (`path.line_to(a.center)`) and other constructors take the numbers as given;
+  pass `path.from_page(a.to_page(a.center))` there.
+- Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
+  edge line is crossed at the element's centre.
+- `bbox` and `BBox` values have no space.
+
+When you need the numbers, convert explicitly. The page is the document's user space (its `viewBox`
+units):
+
+| call | gives |
+|---|---|
+| `el.to_page(p)` | *p* on the page; a plain *p* is in `el`'s own coordinates (before its `t`) |
+| `el.from_page(p)` | a page point in `el`'s own coordinates |
+| `el.page_matrix` | the `Matrix` from `el`'s own coordinates to the page |
+
+```python
+corner = a.to_page((0, 0))            # a's local origin on the page: (50, 0)
+inside = g2.from_page(corner)         # the same spot in g2's coordinates: (50, -100)
+print(corner, inside, a.page_matrix)
+```
+
 ## Typing your own helpers
 
 `svg.types` names every input form the API accepts (`svg.types.PointLike`, `ColorLike`, `LengthLike`,
