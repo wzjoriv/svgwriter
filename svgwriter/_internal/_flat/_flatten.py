@@ -15,7 +15,7 @@ from ._paints import _paint, _shading
 from ._patterns import _ancestry, _expand_patterns
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Callable, Iterator
 
     from ...document import Document
     from ...model.color.color import Color
@@ -150,6 +150,8 @@ class Scene:
     fallbacks : frozenset of int
         ``id`` of each image in :attr:`images` that stands in for an element with a filter or mask
         (flattening with ``effect_scale``).
+    text_at : list of int
+        Flattening with ``keep_text``: for each run in :attr:`texts`, the number of items painted before it.
 
     See Also
     --------
@@ -172,15 +174,20 @@ class Scene:
     images: list[tuple[int, Any, Any]] = field(default_factory=list)
     layers: list[LayerRef] = field(default_factory=list)
     fallbacks: frozenset[int] = frozenset()
+    text_at: list[int] = field(default_factory=list)
 
-    def painted(self) -> Iterator[Item | tuple[Any, Any]]:
-        """Items and ``(image, matrix)`` pairs in paint order."""
-        pending = iter(self.images)
-        image = next(pending, None)
+    def painted(self) -> Iterator[Any]:
+        """Items, ``(image, matrix)`` pairs and (flattening with ``keep_text``) text runs in paint order."""
+        inserted = sorted([(at, order, (image, matrix)) for order, (at, image, matrix) in enumerate(self.images)]
+                          + [(at, len(self.images) + order, run)
+                             for order, (at, run) in enumerate(zip(self.text_at, self.texts, strict=False))],
+                          key=lambda entry: (entry[0], entry[1]))
+        pending = iter(inserted)
+        entry = next(pending, None)
         for index, item in enumerate([*self.items, None]):
-            while image is not None and image[0] <= index:
-                yield image[1], image[2]
-                image = next(pending, None)
+            while entry is not None and entry[0] <= index:
+                yield entry[2]
+                entry = next(pending, None)
             if item is not None:
                 yield item
 
@@ -327,7 +334,8 @@ def _effect_texts(root: Element) -> int:
 
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
-            color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False) -> Scene:
+            color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False,
+            keep_text: Callable[[Any], bool] | None = None) -> Scene:
     """Reduce *document* to :class:`Item` paths in its user space (``viewBox`` applied).
 
     Parameters
@@ -350,6 +358,11 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     hidden_layers : bool, optional
         Keep the content of hidden :class:`~svgwriter.Layer` elements (their :attr:`Item.layer` says
         they are hidden), for formats that store hidden layers. Defaults to False (hidden layers left out).
+    keep_text : callable, optional
+        Texts of the render tree it accepts become :attr:`Scene.texts` runs in paint order
+        (:attr:`Scene.text_at`), each with the font the renderer uses; the rest are outlined like
+        shapes. Unlike ``text``, text reached through ``<use>`` is placed as drawn and text under a
+        filter or mask goes into the effect's picture. Defaults to None.
 
     Returns
     -------
@@ -383,7 +396,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     """
     from ...model.attributes.cascade import computed
     from ...model.attributes.rules import rules_of
-    from ...model.elements import Image, PathOperand
+    from ...model.elements import Image, PathOperand, Text
     from ...ops.render import page_size
     from .._render._layers import ancestry, drawable_order, image_matrix
     from .._render._rendering import renderable_copy, view_matrix
@@ -392,14 +405,14 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         width, height = page_size(document)
         view = view_matrix(document, width, height)
         source = document.root
-        if text:
+        if text and keep_text is None:
             lost("text effect dropped (the text stays editable)", "text effects dropped (the text stays editable)",
                  _effect_texts(source))
             source = source.clone()
             for element in [e for e in source.iter() if e.tag == "text"]:
                 if element.parent is not None:
                     element.parent.remove(element)
-        root = renderable_copy(source)
+        root = renderable_copy(source, keep_text=keep_text)
         fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
         _expand_patterns(root)
     rules = rules_of(root)
@@ -407,6 +420,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     skipped: list[str] = []
     effect_owners: dict[str, set[int]] = {}
     images: list[tuple[int, Any, Any]] = []
+    texts: list[Any] = []
+    text_at: list[int] = []
     refs = _layer_refs(root)
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
@@ -414,6 +429,15 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         if isinstance(leaf, Image) and "image" in handled:
             if leaf.pixels is not None:
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
+            continue
+        if keep_text is not None and isinstance(leaf, Text):
+            from ._text_runs import runs_of
+
+            placement, opacity = ancestry(leaf, root)
+            with document._prepared():
+                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+            texts += runs
+            text_at += [len(items)] * len(runs)
             continue
         if not isinstance(leaf, PathOperand):
             skipped.append(f"<{leaf.tag}>")
@@ -454,12 +478,11 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         skipped.append("colour emoji")
     skipped += sorted(effect_owners)
     _report(skipped, effect_owners, handled)
-    texts = []
-    if text:
+    if text and keep_text is None:
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
-    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks)
+    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks, text_at)
 
 
 def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 import sys
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -19,6 +19,7 @@ from ._constants import (
     GRADIENT_PIXELS,
     LINETO,
     MATPLOTLIB_CAPS,
+    MATPLOTLIB_FONTS,
     MATPLOTLIB_JOINS,
     MOVETO,
     POINTS_PER_INCH,
@@ -257,28 +258,69 @@ def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: A
     return artist
 
 
-def _families(family: str) -> list[str]:
-    return [name.strip().strip("'\"") for name in family.split(",") if name.strip()] or ["sans-serif"]
+def _drawable_text(text: Any) -> bool:
+    """Whether matplotlib can draw *text* as real text that looks like the renderer's.
+
+    It can when the renderer itself would write real glyphs (plain colours, no decoration or effect)
+    and no character needs a shaper or is a colour glyph; other text is drawn as outlines.
+    """
+    from .._internal._typography._shaping import needs_shaping
+    from ..ops._raster._native_text import native_text
+
+    if not native_text(text):
+        return False
+    boxes = text.layout()
+    return not any(box.color is not None for box in boxes) and not needs_shaping("".join(box.char for box in boxes))
+
+
+_FONT_FILES: dict[int, str] = {}
+
+
+def _font_file(font: Any) -> str:
+    """A font file holding the face of the skia *font* (variable faces instanced at their position), for matplotlib.
+
+    Files are named by the face's content in the user cache, so each face is written once.
+    """
+    from .._internal._platform import cache_dir
+    from .._internal._typography._font_match import axis_tag, font_digest, static_font, static_fonts
+    from .._internal._typography._sfnt import font_format, sfnt_bytes
+
+    key = font.getTypeface().uniqueID()
+    if key not in _FONT_FILES:
+        with static_fonts():
+            typeface = static_font(font).getTypeface()
+        tags = [str(axis_tag(tag)) for tag in typeface.getTableTags()]
+        suffix = ".otf" if font_format(tags) == "opentype" else ".ttf"
+        path = cache_dir() / MATPLOTLIB_FONTS / f"{font_digest(typeface)}{suffix}"
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_suffix(".part")
+            temporary.write_bytes(sfnt_bytes(typeface))
+            temporary.replace(path)
+        _FONT_FILES[key] = str(path)
+    return _FONT_FILES[key]
 
 
 def _text(run: Any, to_data: Matrix, points: float, zorder: float, ax: Any) -> Any:
+    """*run* as a matplotlib text in the renderer's font, started where the renderer starts it."""
+    from matplotlib import patheffects
+    from matplotlib.font_manager import FontProperties
     from matplotlib.text import Text
-
-    from ..model.attributes.cascade import computed
 
     matrix = to_data @ run.matrix
     stretch = math.sqrt(abs(run.matrix.determinant))
-    anchor = str(computed(run.source, "text-anchor", "start")) if run.source is not None else "start"
-    shift = {"middle": 0.5, "end": 1.0}.get(anchor, 0.0)
-    align: Literal["left", "center", "right"] = "center" if anchor == "middle" else "right" if anchor == "end" else "left"
-    x, y = matrix.map((run.width * shift, 0.0))
+    x, y = matrix.map((0.0, 0.0))
     start, along = ax.transData.transform([matrix.map((0.0, 0.0)), matrix.map((1.0, 0.0))])
     angle = math.degrees(math.atan2(along[1] - start[1], along[0] - start[0]))
-    color = (*run.fill.rgb, run.opacity)
-    return Text(x, y, run.text, color=color, fontsize=run.size * stretch * points, family=_families(run.family),
-                fontweight="bold" if run.bold else "normal", fontstyle="italic" if run.italic else "normal",
-                horizontalalignment=align, verticalalignment="baseline", rotation=angle % 360,
-                rotation_mode="anchor", zorder=zorder)
+    size = run.size * stretch * points
+    font = FontProperties(fname=_font_file(run.font), size=size) if run.font is not None else FontProperties(size=size)
+    fill = (*run.fill.rgb, run.opacity) if run.fill is not None else (0.0, 0.0, 0.0, 0.0)
+    text = Text(x, y, run.text, color=fill, fontproperties=font, horizontalalignment="left",
+                verticalalignment="baseline", rotation=angle % 360, rotation_mode="anchor", zorder=zorder)
+    if run.stroke is not None and run.stroke_width > 0:  # SVG paints the stroke over the fill
+        text.set_path_effects([patheffects.Normal(), patheffects.Stroke(
+            linewidth=run.stroke_width * stretch * points, foreground=(*run.stroke.rgb, run.stroke_opacity))])
+    return text
 
 
 def figure_of(document: Document, **options: Any) -> Any:
@@ -318,7 +360,8 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         raise missing("matplotlib", "drawing into matplotlib") from error
 
     from .._internal._flat._flatten import flatten
-    from .._internal._losses import lost, reporting
+    from .._internal._flat._text_runs import TextRun
+    from .._internal._losses import reporting
     from .._internal._render._rendering import view_matrix
     from ..ops.render import page_size
 
@@ -336,11 +379,14 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         view = view_matrix(document, width, height)
     artists: list[Any] = []
     with reporting("drawing onto matplotlib"):
-        scene = flatten(document, handled=frozenset({"image"}), text=True,
+        scene = flatten(document, handled=frozenset({"image"}), keep_text=_drawable_text,
                         effect_scale=min(points * dpi / POINTS_PER_INCH, EFFECT_PIXELS / max(width, height, 1.0))
                         if fallback == "image" else None)
         for entry in scene.painted():
-            if isinstance(entry, tuple):
+            if isinstance(entry, TextRun):
+                drawn = [_text(entry, to_data, points, zorder, ax)]
+                source = entry.source
+            elif isinstance(entry, tuple):
                 image, matrix = entry
                 drawn = [_picture(image, matrix, to_data, zorder, ax)]
                 source: Element | None = image
@@ -356,15 +402,6 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
             for artist in drawn:
                 _clipped(artist, region, ax)
             artists += drawn
-        unfilled = 0
-        for run in scene.texts:
-            if run.fill is None:
-                unfilled += 1
-                continue
-            text = _text(run, to_data, points, zorder, ax)
-            _clipped(text, _clip(run.source, to_data @ view), ax)
-            artists.append(text)
-        lost("unfilled text skipped", "unfilled texts skipped", unfilled)
     for artist in artists:
         if type(artist).__name__ == "AxesImage":
             ax.add_image(artist)

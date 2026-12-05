@@ -82,6 +82,7 @@ __all__ = [
     "INDEFINITE",
     "INKSCAPE_LABEL",
     "INKSCAPE_NS",
+    "HIDDEN_VISIBILITY",
     "JOIN_TOLERANCE",
     "KNOWN_NAMESPACES",
     "LATEX",
@@ -385,6 +386,9 @@ LEGACY_COLOR_RE: Final = re.compile(r"^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|rgb\(\s*
 written as hex too, since renderers know different keyword lists (skia lacks ``lightgray``)."""
 PERCENT: Final = 100.0
 DEFAULT_SIZE: Final = 16.0
+HIDDEN_VISIBILITY: Final = frozenset({"hidden", "collapse"})
+"""``visibility`` values that leave an element unpainted (it still takes its place)."""
+
 JOIN_TOLERANCE: Final = 0.01
 
 CHANNEL_MAX: Final = 255

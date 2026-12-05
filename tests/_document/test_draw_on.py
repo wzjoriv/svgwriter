@@ -82,8 +82,10 @@ def test_matplotlib_artists_are_native(plt):
     assert background.get_path().get_extents().bounds == pytest.approx((0, 0, 200, 100))
     assert circle.get_facecolor()[3] == pytest.approx(0.5) and circle.get_capstyle() == "round"
     assert circle.get_linestyle() not in ("-", "solid") and 4 in circle.get_path().codes
-    assert text.get_text() == "Hi" and text.get_ha() == "center" and text.get_weight() == "bold"
-    assert text.get_position() == pytest.approx((100, 40)) and text.get_family() == ["serif"]
+    # placed where the renderer starts the run, in the font file it resolves (not a family name)
+    assert text.get_text() == "Hi" and text.get_ha() == "left" and text.get_va() == "baseline"
+    assert 80 < text.get_position()[0] < 100 and text.get_position()[1] == pytest.approx(40)
+    assert text.get_fontproperties().get_file().endswith((".ttf", ".otf"))
     assert all(artist.axes is ax for artist in artists)
 
 

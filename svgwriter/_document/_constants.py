@@ -20,6 +20,7 @@ __all__ = [
     "LANDSCAPE_SUFFIX",
     "LINETO",
     "MATPLOTLIB_CAPS",
+    "MATPLOTLIB_FONTS",
     "MATPLOTLIB_JOINS",
     "MOVETO",
     "POINTS_PER_INCH",
@@ -38,6 +39,9 @@ CLOSEPOLY: Final = 79
 """matplotlib path codes."""
 POINTS_PER_INCH: Final = 72.0
 """matplotlib sizes (line widths, font sizes) are in points."""
+MATPLOTLIB_FONTS: Final = "matplotlib-fonts"
+"""Folder of the user cache holding the font files handed to matplotlib."""
+
 MATPLOTLIB_CAPS: Final = {"butt": "butt", "round": "round", "square": "projecting"}
 MATPLOTLIB_JOINS: Final = {"miter": "miter", "miter-clip": "miter", "arcs": "miter", "round": "round",
                            "bevel": "bevel"}
