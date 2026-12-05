@@ -36,8 +36,8 @@ def fitted_box(box: Any, current: Any, mode: str, at: str) -> Any:
         target = BBox(current.x, current.y, float(box[0]), float(box[1]))
     elif isinstance(box, BBox):
         target = box
-    elif getattr(box, "bbox", None) is not None:
-        target = box.bbox
+    elif (bbox := getattr(box, "bbox", None)) is not None:
+        target = bbox
     else:
         raise TypeError(f"fit() takes a BBox, an element or (width, height), not {type(box).__name__}")
     sx, sy = target.width / current.width, target.height / current.height

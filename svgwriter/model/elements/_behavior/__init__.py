@@ -17,6 +17,7 @@ from ._mixins import (
     XLinkAttributes,
     XmlSpace,
 )
+from ._moves import fitted_box
 from ._transformable import children_bbox, offset
 from ._viewport import FitToViewBox, Positioned, positioned_bbox, user_units
 
@@ -35,6 +36,7 @@ __all__ = [
     "XLinkAttributes",
     "XmlSpace",
     "children_bbox",
+    "fitted_box",
     "offset",
     "positioned_bbox",
     "union_outline",

@@ -326,7 +326,7 @@ class Svg(
         >>> view.view_box
         ViewBox(min_x=0.0, min_y=0.0, width=40.0, height=20.0)
         """
-        from .._behavior._moves import fitted_box
+        from .._behavior import fitted_box
 
         current = self.bbox
         if current is None:
