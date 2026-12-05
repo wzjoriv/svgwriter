@@ -17,13 +17,14 @@ if TYPE_CHECKING:
     from ..shapes import Path
     from ._text import Text
 
-__all__ = ["RangeEffects", "hide", "isolate", "visible_bbox"]
+__all__ = ["RangeEffects", "hidden", "hide", "isolate", "visible_bbox"]
 
 HIDDEN = "hidden"
 ISOLATION_HIDE = "_isolation_hide"
 
 
-def _hidden(char: Any) -> bool:
+def hidden(char: Any) -> bool:
+    """Whether *char* (from ``collect``) sits in a ``visibility="hidden"`` element."""
     return any(str(element.get("visibility", "")) == HIDDEN for element in char.chain)
 
 
@@ -38,7 +39,7 @@ def hide(text: Text, start: int, stop: int) -> None:
     chars = collect(text)
     runs: list[tuple[int, int]] = []
     for index in range(start, stop):
-        if _hidden(chars[index]):
+        if hidden(chars[index]):
             continue
         key = (id(chars[index].chain[0]), chars[index].child)
         if runs and index == runs[-1][1] and (id(chars[runs[-1][0]].chain[0]), chars[runs[-1][0]].child) == key:

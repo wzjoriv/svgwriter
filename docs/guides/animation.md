@@ -41,7 +41,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Turn, scale and skew | `rotate(angle)`, `scale(factor)` (or `(sx, sy)`), `skew(x=, y=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
-| Groups | `stagger(preset, step=)` (each child starts `step` seconds after the last) |
+| Groups and text | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of the text, starts `step` seconds after the last) |
 | Behaviours (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Behaviours](scenes-and-video.md#behaviours)) |
 
 Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
@@ -93,6 +93,27 @@ badge.animate.create(1).uncreate(1, begin=3)
 stage.at(0.6)       # half written; the badge's outline drawn, its fill fading in
 stage.at(1.6)       # written; the badge complete
 ```
+
+### Letters, words and lines
+
+`stagger` runs a preset on each part in turn, `step` seconds apart. The parts are the child elements
+unless `by=` asks for the `"letter"`s, `"word"`s or `"line"`s of a text (the lines of a `TextBlock`).
+Spaces are not parts and take no turn, so the rhythm stays even. The text stays live: each part moves
+onto a layer of its own, like `text[a:b].animate`, so any preset works, transforms included.
+`typewriter` shows the characters one at a time in place, a space taking its turn like a key press,
+and keeps styled ranges and range effects made before it:
+
+```python
+stage = svg.Document(260, 120)
+title = stage.text("Hello there", x=10, y=40, font_size=28)
+title.animate.stagger("fade_in", 0.08, by="letter", dur=0.4)
+line = stage.text("Typed in place", x=10, y=90, font_size=28)
+line[9:14].fill = "tomato"
+line.animate.typewriter(1.5)
+stage.at(0.5)       # half the title in; the first words typed
+```
+
+A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in(1, stagger=0.05)`.
 
 ## Started by a click or hover
 
