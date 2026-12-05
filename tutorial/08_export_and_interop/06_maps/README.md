@@ -34,7 +34,7 @@ river = {"type": "Feature", "properties": {"name": "Reed River"},
          "geometry": {"type": "LineString", "coordinates": [[3.5, 2.2], [4.2, 2.0], [4.6, 1.2], [5.8, 1.4]]}}
 towns = {"type": "FeatureCollection", "features": [
     {"type": "Feature", "properties": {"name": name}, "geometry": {"type": "Point", "coordinates": spot}}
-    for name, spot in (("Northport", [2.0, 3.5]), ("Mill End", [4.8, 1.3]), ("Saltby", [1.0, 0.6]))]}
+    for name, spot in (("Northport", [2.0, 3.5]), ("Mill End", [4.9, 0.9]), ("Saltby", [1.0, 0.6]))]}
 print([feature["properties"]["name"] for feature in towns["features"]])
 ```
 
@@ -43,8 +43,8 @@ print([feature["properties"]["name"] for feature in towns["features"]])
 ```
 
 Put everything on one map: sea, island, river and towns. Each drawn feature keeps its `name` as a label
-you can read back with `element.label`. `fit` sizes the page to the map, and the sea goes in first,
-behind it.
+you can read back with `element.label`. `fit` sizes the page to the map, and the sea, a rect as big as
+the page, goes behind everything with `to_back`.
 
 ```python
 FONT = "Arial, Helvetica, sans-serif"
@@ -59,24 +59,30 @@ for town in places:
                font_family=FONT)
 world.fit(padding=30)
 box = world.root.view_box
-world.root.insert(0, svg.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe"))
+world.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe").to_back()
 world
 ```
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="440"></p>
 
-Save the map as an SVG, and as GeoJSON that other map tools open. Reading the GeoJSON draws each
-feature again.
+Save the map as an SVG, and the towns as GeoJSON that other map tools open. Each top-level shape becomes
+one feature, named by its label, and `scale=60` turns units back into degrees. Reading the file draws
+the towns again.
 
 ```python
 world.save("06_map.svg")
-svg.Document.from_object(svg.geo.draw(towns, scale=60)).save("06_towns.geojson")
+town_map = svg.Document()
+for feature in towns["features"]:
+    town_map.add(svg.geo.draw(feature, scale=60))
+town_map.save("06_towns.geojson", scale=60)
 back = svg.Document.open("06_towns.geojson")
-print(len(list(back)), "features read back")
+print([town.label for town in back])
+print(svg.geo.features(town_map, scale=60)["features"][0]["geometry"])
 ```
 
 ```text
-1 features read back
+['Northport', 'Mill End', 'Saltby']
+{'type': 'Point', 'coordinates': [2.0, 3.5]}
 ```
 
 Next: [8.7 Project: slide deck](../07_project_slide_deck/) puts this module together in a slide deck.

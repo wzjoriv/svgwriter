@@ -100,6 +100,14 @@ def test_features_keep_ids_and_properties() -> None:
     assert out["id"] == 7 and out["properties"] == {"name": "Park", "area": 2.5}
 
 
+def test_a_document_sized_to_its_content_keeps_coordinates() -> None:
+    doc = svg.Document()  # no size: the page is fitted to the content when it is drawn
+    doc.add(svg.geo.draw({"type": "Point", "coordinates": [2.0, 3.5]}, scale=60))
+    (out,) = svg.geo.features(doc, scale=60)["features"]
+    assert out["geometry"] == {"type": "Point", "coordinates": [2.0, 3.5]}
+    assert doc.auto_size
+
+
 def test_unknown_types_and_objects_are_rejected() -> None:
     with pytest.raises(ValueError, match="GeoJSON"):
         svg.geo.draw({"type": "Circle"})
