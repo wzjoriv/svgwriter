@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._frames import take_points
 from ...._internal._points import flatten_coordinates
 from ...._internal._typing import Self
 from ...pathdata.commands import (
@@ -76,6 +77,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(1, 2).d)
         'M1 2'
         """
+        if not relative:
+            x, y = take_points(self, [x, y])  # type: ignore[arg-type]
         x, y = flatten_coordinates((x, y), 2, "move_to")
         return self._push(MoveTo(x, y, relative=relative))
 
@@ -102,6 +105,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to((0, 0)).line_to(svg.Point(1, 2)).d)
         'M0 0 L1 2'
         """
+        if not relative:
+            x, y = take_points(self, [x, y])  # type: ignore[arg-type]
         x, y = flatten_coordinates((x, y), 2, "line_to")
         return self._push(LineTo(x, y, relative=relative))
 
@@ -183,6 +188,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).curve_to(1, 2, 3, 4, 5, 6).d)
         'M0 0 C1 2 3 4 5 6'
         """
+        if not relative:
+            x1, y1, x2, y2, x, y = take_points(self, [x1, y1, x2, y2, x, y])  # type: ignore[arg-type]
         x1, y1, x2, y2, x, y = flatten_coordinates((x1, y1, x2, y2, x, y), 6, "curve_to")
         return self._push(CurveTo(x1, y1, x2, y2, x, y, relative=relative))
 
@@ -216,6 +223,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).curve_to(1, 2, 3, 4, 5, 6).smooth_curve_to(7, 8, 9, 10).d)
         'M0 0 C1 2 3 4 5 6 S7 8 9 10'
         """
+        if not relative:
+            x2, y2, x, y = take_points(self, [x2, y2, x, y])  # type: ignore[arg-type]
         x2, y2, x, y = flatten_coordinates((x2, y2, x, y), 4, "smooth_curve_to")
         return self._push(SmoothCurveTo(x2, y2, x, y, relative=relative))
 
@@ -249,6 +258,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).quad_to(1, 2, 3, 4).d)
         'M0 0 Q1 2 3 4'
         """
+        if not relative:
+            x1, y1, x, y = take_points(self, [x1, y1, x, y])  # type: ignore[arg-type]
         x1, y1, x, y = flatten_coordinates((x1, y1, x, y), 4, "quad_to")
         return self._push(QuadTo(x1, y1, x, y, relative=relative))
 
@@ -277,6 +288,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).quad_to(1, 2, 3, 4).smooth_quad_to(5, 6).d)
         'M0 0 Q1 2 3 4 T5 6'
         """
+        if not relative:
+            x, y = take_points(self, [x, y])  # type: ignore[arg-type]
         x, y = flatten_coordinates((x, y), 2, "smooth_quad_to")
         return self._push(SmoothQuadTo(x, y, relative=relative))
 
@@ -315,6 +328,8 @@ class PathCommands(_Host):
         >>> str(svg.Path().move_to(0, 0).arc_to(5, 5, 10, 10, large=True).d)
         'M0 0 A5 5 0 1 1 10 10'
         """
+        if not relative:
+            x, y = take_points(self, [x, y])  # type: ignore[arg-type]
         x, y = flatten_coordinates((x, y), 2, "arc_to")
         return self._push(ArcTo(rx, ry, rotation, large, clockwise, x, y, relative=relative))
 

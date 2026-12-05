@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
-from ...._internal._frames import adopt_space
+from ...._internal._frames import take_points
 from ...._internal._points import split_point
 from ...._internal._typing import Self
 from ...attributes.descriptors import LengthAttr
@@ -527,7 +527,7 @@ class Ellipse(Shape, tag="ellipse"):
         )
         # endregion
         super().__init__(**kwargs)
-        cx = adopt_space(self, [cx])[0]
+        cx = take_points(self, [cx])[0]
         if (at := split_point(cx, (cy, rx, ry), 2, "ellipse")) is not None:
             cx, cy, (rx, ry) = at[0], at[1], [*at[2], None, None][:2]
         elif rx is None and ry is None and cx is not UNSET and cy is not UNSET:

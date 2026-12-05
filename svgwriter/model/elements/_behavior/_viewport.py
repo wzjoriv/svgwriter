@@ -95,7 +95,8 @@ class FitToViewBox(Element):
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)
-        self.view_box = view_box  # type: ignore[assignment]
+        if view_box is not None:  # ``viewBox=`` in its SVG spelling arrives through kwargs; keep it
+            self.view_box = view_box  # type: ignore[assignment]
         self._assign(preserve_aspect_ratio=preserve_aspect_ratio)
 
     @property

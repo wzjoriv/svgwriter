@@ -10,6 +10,7 @@ import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
+from ..._internal._frames import take_points
 from ..._internal._points import center_call, end_call
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path, Polygon
@@ -19,6 +20,7 @@ from ._shapes import arrow, gear, regular_polygon
 from ._symbols import callout, cross, heart
 
 if TYPE_CHECKING:
+    from ...model.transform import Matrix
     from ...types import PointLike
 
 __all__ = ["Arrow", "Callout", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
@@ -51,6 +53,14 @@ class _Parametric:
         else:
             self.d = (drawn if isinstance(drawn, Path) else drawn.to_path()).d  # type: ignore[attr-defined]
         object.__setattr__(self, _PARAMS, params)
+
+    def _map_points(self, matrix: Matrix) -> None:
+        """Map the point parameters (centre or ends) by *matrix* and redraw; sizes stay as given."""
+        params = dict(self.__dict__[_PARAMS])
+        for x_name, y_name in (("cx", "cy"), ("x1", "y1"), ("x2", "y2")):
+            if x_name in params:
+                params[x_name], params[y_name] = matrix.map(params[x_name], params[y_name])
+        self._draw_from(params)
 
     def to_params(self) -> dict[str, Any]:
         """The current parameters, as the constructor takes them (saved in files).
@@ -165,7 +175,7 @@ class RegularPolygon(_Parametric, Path, smart="regular_polygon"):
         **kwargs: Any,
     ) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("r", "sides")), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("r", "sides")), **kwargs)
 
     def _construct(self, cx: float, cy: float, r: float, sides: int, *, rotation: float = 0,
                  corner_radius: float = 0, **kwargs: Any) -> None:
@@ -214,7 +224,7 @@ class Gear(_Parametric, Polygon, smart="gear"):
     @overload
     def __init__(self, radius: float, /, *, teeth: int = ..., **kwargs: Any) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("radius",)), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("radius",)), **kwargs)
 
     def _construct(self, cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -262,7 +272,7 @@ class Arrow(_Parametric, Path, smart="arrow"):
     @overload
     def __init__(self, x1: float, y1: float, p2: PointLike, head: float = ..., /, **kwargs: Any) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*end_call(args), **kwargs)
+        self._construct(*end_call(tuple(take_points(self, list(args)))), **kwargs)
 
     def _construct(self, x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE,
                    **kwargs: Any) -> None:
@@ -305,7 +315,7 @@ class Heart(_Parametric, Path, smart="heart"):
     @overload
     def __init__(self, size: float, /, **kwargs: Any) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("size",)), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("size",)), **kwargs)
 
     def _construct(self, cx: float, cy: float, size: float, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -368,7 +378,7 @@ class Spiral(_Parametric, Path, smart="spiral"):
     @overload
     def __init__(self, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ()), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ()), **kwargs)
 
     def _construct(self, cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float,
                  **kwargs: Any) -> None:
@@ -511,7 +521,7 @@ class Cross(_Parametric, Polygon, smart="cross"):
     @overload
     def __init__(self, size: float, /, *, thickness: float | None = ..., **kwargs: Any) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("size",)), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("size",)), **kwargs)
 
     def _construct(self, cx: float, cy: float, size: float, *, thickness: float | None = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)

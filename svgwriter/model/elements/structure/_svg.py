@@ -276,8 +276,9 @@ class Svg(
         BBox(x=5.0, y=5.0, width=20.0, height=10.0)
         """
         from ...._internal._boxes import cached_box
+        from ...._internal._frames import spaced_box
 
-        return cached_box(self, "bbox", self._bbox)
+        return spaced_box(cached_box(self, "bbox", self._bbox), self.parent)  # type: ignore[no-any-return]
 
     def _bbox(self) -> BBox | None:
         from .._behavior import children_bbox, positioned_bbox

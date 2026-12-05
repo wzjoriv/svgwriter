@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.transform.matrix import Matrix, Point
 
-__all__ = ["PENDING_SPACE", "SpacedFloat", "adopt_space", "common_space", "convert", "convert_edge",
+__all__ = ["PENDING_SPACE", "SpacedFloat", "has_space", "into_own", "mark_space", "spaced_box", "spaced_box_type", "take_points", "common_space", "convert", "convert_edge",
            "settle_space", "space_matrix", "space_of", "spaced", "spaced_edge", "spaced_point_type", "top_space"]
 
 PENDING_SPACE = "_pending_space"
@@ -167,6 +167,65 @@ def spaced_edge(value: float, space: Element | None, axis: int) -> float:
     return marked
 
 
+@functools.cache
+def spaced_box_type() -> type:
+    """The :class:`~svgwriter.BBox` subclass whose edges and points remember the space it was measured in."""
+    from ..model.pathdata.data import BBox
+
+    class SpacedBox(BBox):
+        """A box measured in an element's parent space; its points and edges carry that space."""
+
+        _space: Any
+
+        def __repr__(self) -> str:
+            return f"BBox(x={self.x!r}, y={self.y!r}, width={self.width!r}, height={self.height!r})"
+
+        def __reduce__(self) -> Any:
+            return BBox, tuple(self)
+
+        def point(self, name: str) -> Point:
+            return _rewrap(BBox.point(self, name), self)  # type: ignore[no-any-return]
+
+        @property
+        def center(self) -> Point:
+            return _rewrap(BBox.center.fget(self), self)  # type: ignore[attr-defined, no-any-return]
+
+        @property
+        def left(self) -> float:
+            return _edge(self.x, self, 0)
+
+        @property
+        def right(self) -> float:
+            return _edge(self.x + self.width, self, 0)
+
+        @property
+        def top(self) -> float:
+            return _edge(self.y, self, 1)
+
+        @property
+        def bottom(self) -> float:
+            return _edge(self.y + self.height, self, 1)
+
+    return SpacedBox
+
+
+def _edge(value: float, box: Any, axis: int) -> float:
+    if getattr(box, "_space", None) is None:  # a box derived from a spaced one (``_replace``) has none
+        return value
+    marked = SpacedFloat(value)
+    marked._space, marked._axis = box._space, axis
+    return marked
+
+
+def spaced_box(box: Any, space: Element | None) -> Any:
+    """*box* marked as measured in *space*; *box* itself when either is None."""
+    if box is None or space is None:
+        return box
+    marked = spaced_box_type()(*box)
+    marked._space = weakref.ref(space)
+    return marked
+
+
 def space_matrix(element: Element) -> Matrix:
     """The matrix from *element*'s user space (where its children are drawn) to the page.
 
@@ -215,7 +274,7 @@ def _between(source: Element, target: Element) -> Matrix | None:
 def convert(point: Any, target: Element | None) -> Any:
     """*point* in *target*'s user space when it remembers another space in the same tree; as given otherwise."""
     ref = getattr(point, "_space", None)
-    if ref is None or target is None:
+    if ref is None or target is None or isinstance(point, float):
         return point
     source = ref()
     if source is None or source is target:
@@ -262,16 +321,50 @@ def common_space(values: list[Any]) -> tuple[list[Any], Element | None]:
     return [convert(v, top) for v in values], top
 
 
-def adopt_space(element: Element, values: list[Any]) -> list[Any]:
-    """*values* (constructor arguments) with spaced points in one space, remembered on *element* for later.
+def has_space(values: Any) -> bool:
+    """Whether any of *values* is a point read from an element (so it remembers a space)."""
+    return any(getattr(v, "_space", None) is not None and not isinstance(v, float) for v in values)
 
-    When the element joins a parent, :func:`settle_space` maps its point geometry from that space into
-    the element's own.
+
+def take_points(element: Element, values: list[Any]) -> list[Any]:
+    """*values* (point arguments of *element*'s geometry) brought into one space *element* can use.
+
+    An element with a parent gets them in its own coordinates at once. An element without one keeps
+    them in one shared space, remembered on the element; when it joins a parent, :func:`settle_space`
+    maps its point geometry from that space into its own. Values without a space are returned as they
+    are, at the cost of one attribute check each.
     """
+    if not has_space(values):
+        return values
+    if element.__dict__.get("parent") is not None:  # read raw: constructors call this before Element.__init__
+        return [into_own(v, element) for v in values]
+    ref = element.__dict__.get(PENDING_SPACE)
+    pending = ref() if ref is not None else None
+    if pending is not None:
+        return [convert(v, pending) for v in values]
     values, space = common_space(values)
     if space is not None:
         element.__dict__[PENDING_SPACE] = weakref.ref(space)
     return values
+
+
+def mark_space(element: Any, space: Element | None) -> None:
+    """Remember that *element*'s point geometry was given in *space* (see :func:`settle_space`)."""
+    fields = getattr(element, "__dict__", None)
+    if space is not None and fields is not None and "children" in fields and fields.get("parent") is None:
+        fields[PENDING_SPACE] = weakref.ref(space)
+
+
+def into_own(point: Any, element: Element) -> Any:
+    """*point* in *element*'s own coordinates (its geometry, before its transform)."""
+    source = space_of(point)
+    if source is None or source is element:
+        return point
+    from ..model.elements import Transformable
+
+    if source is element.parent and (not isinstance(element, Transformable) or element.matrix.is_identity):
+        return point
+    return convert(point, element)
 
 
 def settle_space(element: Element) -> None:
@@ -283,6 +376,8 @@ def settle_space(element: Element) -> None:
     from ..model.elements import Transformable
 
     if source is element.parent and (not isinstance(element, Transformable) or element.matrix.is_identity):
+        return
+    if source is element:
         return
     matrix = _between(source, element)
     if matrix is not None:

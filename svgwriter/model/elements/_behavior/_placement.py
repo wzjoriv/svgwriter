@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...._internal._boxes import cached_box
-from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_edge
+from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box, spaced_edge
 from ...._internal._page import split_length
 from ...._internal._tree import settle_parent
 from ...pathdata.data import BBox
@@ -260,7 +260,10 @@ class Placement(_Host):
         from ._viewport import user_units
 
         for x_name, y_name in self.point_attributes:
-            x, y = matrix.map(user_units(getattr(self, x_name)), user_units(getattr(self, y_name)))
+            x, y = getattr(self, x_name), getattr(self, y_name)
+            if isinstance(x, (tuple, list)) or isinstance(y, (tuple, list)):
+                continue  # per-character positions (text) stay as given
+            x, y = matrix.map(user_units(x), user_units(y))
             self._assign(**{x_name: x, y_name: y})  # type: ignore[attr-defined]
 
     def _read_point(self, name: str) -> Point:
@@ -511,7 +514,7 @@ class Placement(_Host):
         box = self.bbox
         if box is None:
             raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
-        return box.point(name)
+        return BBox.point(box, name)  # the plain point: callers mark or convert it themselves
 
     @property
     def bbox(self) -> BBox | None:
@@ -528,7 +531,7 @@ class Placement(_Host):
         >>> svg.rect(0, 0, 2, 2).translate(5, 5).bbox
         BBox(x=5.0, y=5.0, width=2.0, height=2.0)
         """
-        return cached_box(self, "bbox", self._bbox)  # type: ignore[arg-type]
+        return spaced_box(cached_box(self, "bbox", self._bbox), self.parent)  # type: ignore[arg-type, no-any-return]
 
     def _bbox(self) -> BBox | None:
         """Compute :attr:`bbox`; elements measured differently override this."""

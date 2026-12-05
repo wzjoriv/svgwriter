@@ -174,3 +174,87 @@ def test_smart_object_save_and_reopen_unaffected() -> None:
     text = doc.to_string()
     back = svg.Document.from_string(text)
     assert back.to_string() == text
+
+
+@pytest.mark.parametrize("corner", ["center", "top_left", "bottom_right", "center_left"])
+def test_bbox_points_convert(corner: str) -> None:
+    _, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    b = g2.add(svg.rect(4, 4))
+    setattr(b, corner, getattr(a.bbox, corner))
+    assert _close(b.to_page(getattr(b, corner)), a.to_page(getattr(a, corner)))
+    assert repr(a.bbox) == "BBox(x=0.0, y=0.0, width=10.0, height=10.0)"
+
+
+def test_bbox_edges_and_other_boxes_convert() -> None:
+    _, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    b = g2.add(svg.rect(4, 4))
+    b.top = a.bbox.bottom
+    assert _close((b.to_page(b.top_center)[1],), (20,))
+    b.center = a.exact_bbox.center
+    assert _close(b.to_page(b.center), (60, 10))
+    b.center = a.visual_bbox.center
+    assert _close(b.to_page(b.center), (60, 10))
+
+
+def test_path_commands_convert_when_parented_and_when_added() -> None:
+    doc, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    early = g2.add(svg.path().move_to(0, 0))
+    early.translate(5, 5)
+    early.line_to(a.center).curve_to(a.top_left, a.top_right, a.bottom_right)
+    late = svg.path().move_to(a.center).quad_to(a.top_left, a.bottom_right).arc_to(1, 1, a.center)
+    g2.add(late)
+    for path, points in ((early, [a.center, a.top_left, a.top_right, a.bottom_right]),
+                         (late, [a.center, a.top_left, a.bottom_right, a.center])):
+        want = [a.to_page(p) for p in points]
+        got = [path.to_page(p) for p in _command_points(path)][-len(want):]
+        assert all(_close(g, w) for g, w in zip(got, want, strict=True))
+
+
+def _command_points(path: svg.Path) -> list[tuple[float, float]]:
+    found = []
+    for command in path.d:
+        for x_name, y_name in (("x1", "y1"), ("x2", "y2"), ("x", "y")):
+            if hasattr(command, x_name):
+                found.append((float(getattr(command, x_name)), float(getattr(command, y_name))))
+    return found
+
+
+def test_polyline_shapes_text_and_functions_convert_when_added() -> None:
+    _, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    poly = g2.add(svg.polyline([a.top_left, a.bottom_right]))
+    assert _close(poly.to_page(tuple(poly.points[1])), (70, 20))
+    star = g2.add(svg.paths.Star(a.center, 6, 3))
+    assert _close(star.to_page((star.cx, star.cy)), (60, 10))
+    polygon = g2.add(svg.paths.RegularPolygon(a.center, 5, sides=6))
+    params = polygon.to_params()
+    assert _close(polygon.to_page((params["cx"], params["cy"])), (60, 10))
+    arrow = g2.add(svg.paths.Arrow(a.center, a.bottom_right))
+    params = arrow.to_params()
+    assert _close(arrow.to_page((params["x2"], params["y2"])), (70, 20))
+    label = g2.add(svg.text("hi", a.center))
+    assert _close(label.to_page((label.x, label.y)), (60, 10))
+    dot = g2.add(svg.paths.dot(a.center))
+    assert _close(dot.to_page((dot.cx, dot.cy)), (60, 10))
+
+
+def test_reopened_smart_shape_keeps_converted_parameters() -> None:
+    _, g1, g2 = _two_groups()
+    a = g1.add(svg.rect(10, 10))
+    g2.add(svg.paths.RegularPolygon(a.center, 5, sides=6))
+    text = g2.root.to_string()
+    assert svg.Document.from_string(text).to_string() == text
+
+
+def test_same_space_paths_and_relative_offsets_write_the_given_numbers() -> None:
+    doc = svg.Document(100, 100)
+    a = doc.add(svg.rect(10, 10))
+    path = doc.add(svg.path().move_to(a.center).line_to(a.bottom_right).line_to(a.center, relative=True))
+    assert str(path.d) == "M5 5 L10 10 l5 5"
+
+
+def test_view_box_in_svg_spelling_is_kept() -> None:
+    assert svg.Svg(viewBox="0 0 5 5").view_box == svg.Svg(view_box="0 0 5 5").view_box

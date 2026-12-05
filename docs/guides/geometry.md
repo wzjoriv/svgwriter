@@ -172,12 +172,17 @@ print(b.center, a.to_page(a.center), b.to_page(b.center))
   always was.
 - Points read from an element still print, compare and unpack as `Point(x, y)`, and edges are floats.
   The numbers are those of the space they were read in (`b.center` above prints `(60, -90)`).
-- `line`, `circle`, `ellipse`, `rect` and `image` made from such points convert when they are added to a
-  parent. Path commands (`path.line_to(a.center)`) and other constructors take the numbers as given;
-  pass `path.from_page(a.to_page(a.center))` there.
+- Shapes built from such points convert too: `line`, `circle`, `ellipse`, `rect`, `image`, `text`,
+  `polyline` and `polygon` points, path commands (`path.move_to(a.center).line_to(b.top_left)`), and the
+  `svg.paths` shapes and functions given a point. A shape that already has a parent converts each point
+  at once; one still being built converts when it is added, and then plain numbers and relative
+  offsets (`relative=True`) in it count as being in the same space as its points. Shapes keep their sizes (a circle's radius) in the units they
+  were given in.
 - Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
   edge line is crossed at the element's centre.
-- `bbox` and `BBox` values have no space.
+- Boxes measured on an element (`bbox`, `exact_bbox`, `visual_bbox`) remember the space as well, so
+  `b.center = a.bbox.center` and `b.top = a.bbox.bottom` line up too. A box derived from one (`union`)
+  and a `BBox` you make yourself have no space.
 
 When you need the numbers, convert explicitly. The page is the document's user space (its `viewBox`
 units):

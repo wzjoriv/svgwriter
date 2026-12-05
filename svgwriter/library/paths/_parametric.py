@@ -12,6 +12,7 @@ import inspect
 import math
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._frames import take_points
 from ..._internal._numbers import format_number
 from ..._internal._points import center_call
 from ...model.elements.core import Element
@@ -33,6 +34,7 @@ from ._constants import (
 from ._outlines import arc_outline, star_outline
 
 if TYPE_CHECKING:
+    from ...model.transform import Matrix
     from ...types import PointLike
 
 __all__ = ["Arc", "Star", "parametric"]
@@ -56,6 +58,11 @@ class _Shape(Path, smart=False):
     def redraw(self) -> None:
         """Recompute the path data from the parameters."""
         raise NotImplementedError
+
+    def _map_points(self, matrix: Matrix) -> None:
+        """Map the centre by *matrix* and redraw; sizes stay as given."""
+        x, y = matrix.map(self.cx, self.cy)
+        self._set_parameters({"sodipodi:cx": x, "sodipodi:cy": y})
 
     @property
     def cx(self) -> float:
@@ -187,7 +194,7 @@ class Star(_Shape, smart="star"):
         **kwargs: Any,
     ) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("outer",)), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("outer",)), **kwargs)
 
     def _construct(self, cx: float, cy: float, outer: float, inner: float | None = None, sides: int = 5, *,
                  angle: float = -QUARTER_TURN, twist: float = 0.0, flatsided: bool = False, rounded: float = 0.0,
@@ -406,7 +413,7 @@ class Arc(_Shape, smart="arc"):
         **kwargs: Any,
     ) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(args, kwargs, ("rx", "ry")), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("rx", "ry")), **kwargs)
 
     def _construct(self, cx: float, cy: float, rx: float, ry: float, *, start: float = 0.0, end: float = 0.0,
                  kind: str = ARC_KINDS[0], **kwargs: Any) -> None:

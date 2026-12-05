@@ -9,6 +9,8 @@ from collections.abc import Callable, Sequence
 from numbers import Real
 from typing import Any, TypeVar
 
+from ._frames import common_space, has_space, mark_space
+
 __all__ = ["centered", "center_call", "ended", "end_call", "flatten_coordinates", "is_point", "line_ends", "split_point",
            "take_position"]
 
@@ -155,6 +157,18 @@ def center_call(args: tuple[Any, ...], kwargs: dict[str, Any], sizes: Sequence[s
     return args
 
 
+def _spaced_call(function: Callable[..., Any], args: tuple[Any, ...], kwargs: dict[str, Any],
+                 expand: Callable[[tuple[Any, ...]], tuple[Any, ...]]) -> Any:
+    """Call *function* with *args* expanded; an element made from points read from elements remembers their
+    space, so its geometry converts when it is added (see :mod:`svgwriter._internal._frames`)."""
+    if not has_space(args):
+        return function(*expand(args), **kwargs)
+    given, space = common_space(list(args))
+    result = function(*expand(tuple(given)), **kwargs)
+    mark_space(result, space)
+    return result
+
+
 def centered(sizes: Sequence[str]) -> Callable[[F], F]:
     """Decorate a function whose first two parameters are ``cx, cy``.
 
@@ -173,7 +187,7 @@ def centered(sizes: Sequence[str]) -> Callable[[F], F]:
     def decorate(function: F) -> F:
         @functools.wraps(function)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
-            return function(*center_call(args, kwargs, sizes), **kwargs)
+            return _spaced_call(function, args, kwargs, lambda given: center_call(given, kwargs, sizes))
 
         return wrapper  # type: ignore[return-value]
 
@@ -208,6 +222,6 @@ def ended(function: F) -> F:
 
     @functools.wraps(function)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        return function(*end_call(args), **kwargs)
+        return _spaced_call(function, args, kwargs, end_call)
 
     return wrapper  # type: ignore[return-value]
