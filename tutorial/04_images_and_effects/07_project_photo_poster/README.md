@@ -20,7 +20,7 @@ columns the second, as in numpy.
 
 ```python
 WIDTH, HEIGHT, PHOTO = 400, 600, 440
-mountain = svg.Image.open("fuji.jpg")
+mountain = svg.Image.open("assets/fuji.jpg")
 crop = mountain.rgba()[40:40 + PHOTO, 200:200 + WIDTH].copy()
 print(mountain.shape, "->", crop.shape[:2])
 svg.Image(crop)

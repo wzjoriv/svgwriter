@@ -3,12 +3,51 @@ name = "{{ project_name }}"
 extends = "light"
 
 [palette]
-primary = "#7c3aed"
-accent = "#f97316"
+background = "#f5f4f0"
+surface = "#e9e6de"
+primary = "#0b0f19"
+foreground = "#0b0f19"
+muted = "#6b7280"
+accent = "#e04e12"
 on_primary = "=readable({palette.primary})"
 
 [fonts.sizes]
-title = 56
-subtitle = 30
-text = 26
+title = 72
+subtitle = 28
+text = 30
 caption = 18
+
+[roles.eyebrow]
+fill = "{palette.accent}"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.bold}"
+letter-spacing = 4
+
+[roles.hero]
+fill = "{palette.foreground}"
+font-family = "{fonts.family}"
+font-size = 340
+font-weight = "{fonts.weights.bold}"
+letter-spacing = -8
+
+[roles.number]
+fill = "{palette.accent}"
+font-family = "{fonts.family}"
+font-size = 36
+font-weight = "{fonts.weights.bold}"
+
+[roles.quote]
+fill = "{palette.on_primary}"
+font-family = "Georgia, serif"
+font-size = 56
+font-style = "normal"
+
+[roles.sheen]
+fill = "{palette.on_primary}"
+opacity = 0.16
+
+[roles.ring]
+fill = "none"
+stroke = "{palette.accent}"
+stroke-width = 8

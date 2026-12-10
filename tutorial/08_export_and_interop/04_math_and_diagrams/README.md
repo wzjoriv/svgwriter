@@ -32,10 +32,10 @@ formulas
 
 ## Files made elsewhere
 
-`Document.open` reads a Mermaid flowchart, such as `pipeline.mmd` beside this example, with no extra tools.
+`Document.open` reads a Mermaid flowchart, such as `assets/pipeline.mmd`, with no extra tools.
 
 ```python
-flow = svg.Document.open("pipeline.mmd")
+flow = svg.Document.open("assets/pipeline.mmd")
 flow
 ```
 
@@ -45,7 +45,7 @@ It also reads Excalidraw whiteboard sketches. Like the flowchart, it arrives as 
 restyle and save in any format.
 
 ```python
-sketch = svg.Document.open("sketch.excalidraw")
+sketch = svg.Document.open("assets/sketch.excalidraw")
 sketch
 ```
 

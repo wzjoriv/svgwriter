@@ -1,0 +1,20 @@
+"""A quote on a dark slide."""
+
+import svgwriter as svg
+
+from .base import MARGIN, Slide
+
+LINES = ("Every slide starts from the", "same few pieces, so the whole", "deck looks like one piece.")
+
+
+class Quote(Slide):
+    """A large quote, line by line, and who said it."""
+
+    label = "What people say"
+    dark = True
+
+    def draw(self, doc: svg.Document) -> None:
+        doc.text("“", x=MARGIN - 8, y=330).as_role("number").update(font_size=160)
+        for index, line in enumerate(LINES):
+            doc.text(line, x=MARGIN, y=330 + index * 72).as_role("quote")
+        doc.text("A HAPPY PRESENTER", x=MARGIN, y=580).as_role("eyebrow")

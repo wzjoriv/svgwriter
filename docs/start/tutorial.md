@@ -55,11 +55,11 @@ Some lessons need an extra: `pip install "pysvgwriter[office]"` for PowerPoint, 
 | **8** | **[Export and interop](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/)** | |
 | 8.1 | [Formats](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
 | 8.2 | [Print sizes and units](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
-| 8.3 | [PowerPoint](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/03_powerpoint/) | A quarterly review deck with an editable equation |
+| 8.3 | [PowerPoint](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/03_powerpoint/) | A product launch deck with a drawn product shot and an editable equation |
 | 8.4 | [Math and diagrams](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/04_math_and_diagrams/) | Formulas, a Mermaid flowchart and an Excalidraw sketch |
 | 8.5 | [Charts and graphs](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/05_charts/) | A board with a matplotlib chart and a network graph, and a badge drawn on a plot |
 | 8.6 | [Maps](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/06_maps/) | A map of a made-up island from GeoJSON |
-| 8.7 | [Project: slide deck](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/07_project_slide_deck/) | A four-slide field trip talk as PowerPoint and PDF |
+| 8.7 | [Project: slide deck](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/07_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
 | **9** | **[Capstone](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/)** | |
 | 9.1 | [Projects](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/01_projects/) | Social cards for a book club, from svgwriter new to build |
 | 9.2 | [Logo](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
