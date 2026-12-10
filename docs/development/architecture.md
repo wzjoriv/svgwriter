@@ -26,24 +26,24 @@ Every extension point is one generic `Registry`: `register` (decorator or call),
 "did you mean" errors on unknown names, and plugins loaded lazily from the entry-point group
 `svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation,
 behavior, shape, size, pattern, gradient, marker, interaction, interpolator, font, event, converter,
-format, command, theme, renderer, project_preset, smart.
+format, command, theme, renderer, project_preset, component.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogues (`svg.filters`, `svg.effects`, `svg.themes`, as
 `svg.Catalogue`) are for browsing what the registries hold. Presets appear on elements as namespaces:
 `el.animate.<name>`, `el.interact.<name>`, `el.effect.<name>`, `el.path_effect.<name>`.
 
-## Smart objects
+## Components
 
-Every subclass of an element class defined outside svgwriter joins `svg.registry.smart` when the class is
-defined (`Element.__init_subclass__`), under its module path or the `smart="name"` of its class line; library
+Every subclass of an element class defined outside svgwriter joins `svg.registry.component` when the class is
+defined (`Element.__init_subclass__`), under its module path or the `component="name"` of its class line; library
 classes join only with an explicit name. Such classes record their constructor arguments
-(`_internal/_smart.py`). The SVG writer (`formats/io/_smart.py`) turns each one into plain SVG plus
+(`_internal/_component.py`). The SVG writer (`formats/io/_component.py`) turns each one into plain SVG plus
 `svgwriter:smart`, `bases`, `params` and `hash` attributes, after rebuilding the object from the arguments
 and comparing the canonical form of both drawings; the parser rebuilds each one from the registry (never by
 importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
 the plain elements. Layout item options travel with the children through `CHILD_STATES`; format natives
-attach to a class through `svg.registry.smart.native`, ready for exporters that write native objects.
+attach to a class through `svg.registry.component.native`, ready for exporters that write native objects.
 
 ## Formats and converters
 

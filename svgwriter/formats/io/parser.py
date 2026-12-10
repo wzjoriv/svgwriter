@@ -14,8 +14,8 @@ from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.structure import Group, Layer
+from ._component import is_component_uri, restore
 from ._inkscape import read_transform_centers
-from ._smart import is_smart_uri, restore
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -96,7 +96,7 @@ def _add_text(element: Element, text: str | None) -> None:
 
 
 def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
-             smart: list[tuple[Element, ET.Element]] | None) -> Element:
+             components: list[tuple[Element, ET.Element]] | None) -> Element:
     namespace, local = _split(node.tag)
     attributes: dict[str, str] = {}
     for key, value in node.attrib.items():
@@ -124,12 +124,12 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         if cls is Group and attributes.get("inkscape:groupmode") == "layer":
             cls = Layer
         element = cls.from_attributes(attributes)
-    if smart is not None and any(key.startswith("{") and is_smart_uri(key[1:]) for key in node.attrib):
-        smart.append((element, node))
+    if components is not None and any(key.startswith("{") and is_component_uri(key[1:]) for key in node.attrib):
+        components.append((element, node))
 
     _add_text(element, node.text)
     for child_node in node:
-        child = _convert(child_node, strictness, prefixes, smart)
+        child = _convert(child_node, strictness, prefixes, components)
         child.parent = element
         element.children.append(child)
         _add_text(element, child_node.tail)
@@ -145,9 +145,9 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     and those declarations stay on the root, so writing the tree again uses the
     same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and
     ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`.
-    Smart objects saved by svgwriter come back as their classes when those are loaded (see the Smart
+    Components saved by svgwriter come back as their classes when those are loaded (see the Components
     objects guide); anything else opens as the plain SVG it draws, with a
-    :class:`~svgwriter.errors.SmartObjectWarning` saying why.
+    :class:`~svgwriter.errors.ComponentWarning` saying why.
 
     Parameters
     ----------
@@ -157,7 +157,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
         What to do with unknown elements and unsupported attributes. Defaults to
         ``Strictness.LENIENT``.
     plain : bool, optional
-        Open smart objects as the plain SVG elements they draw, dropping their ``svgwriter:`` data.
+        Open components as the plain SVG elements they draw, dropping their ``svgwriter:`` data.
         Defaults to False, which rebuilds them.
 
     Returns
@@ -191,17 +191,17 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
         root = reader.close()
     except ET.ParseError as exc:
         raise SVGParseError(str(exc)) from exc
-    smart_prefixes = {prefix for uri, prefix in builder.prefixes.items() if is_smart_uri(uri)}
-    found: list[tuple[Element, ET.Element]] | None = [] if smart_prefixes else None
+    component_prefixes = {prefix for uri, prefix in builder.prefixes.items() if is_component_uri(uri)}
+    found: list[tuple[Element, ET.Element]] | None = [] if component_prefixes else None
     element = _convert(root, strictness, builder.prefixes, found)
     if isinstance(element, UnknownElement):
         raise SVGParseError(f"<{element.tag}> is not an SVG element; expected <svg> or an SVG fragment such as <g>")
     declared = {f"xmlns:{prefix}": uri for uri, prefix in builder.prefixes.items()
-                if uri not in _IMPLIED and not is_smart_uri(uri)}
+                if uri not in _IMPLIED and not is_component_uri(uri)}
     element.attributes = {**element.attributes, **declared}
     read_transform_centers(element)
     if found:
-        element = restore(element, found, smart_prefixes, plain=plain)
+        element = restore(element, found, component_prefixes, plain=plain)
     return element
 
 
@@ -218,7 +218,7 @@ def parse_file(path: PathLike, *, strictness: Strictness = Strictness.LENIENT, p
         What to do with unknown elements and unsupported attributes. Defaults to
         ``Strictness.LENIENT``.
     plain : bool, optional
-        Open smart objects as plain SVG elements (see :func:`parse`). Defaults to False.
+        Open components as plain SVG elements (see :func:`parse`). Defaults to False.
 
     Returns
     -------

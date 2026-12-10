@@ -1,4 +1,4 @@
-# Smart objects
+# Components
 
 Subclass any element class, save, open the file again: you get your class back, not a pile of shapes.
 
@@ -57,8 +57,8 @@ and the argument.
 
 ## Opening a file
 
-`svg.Document.open(path)` rebuilds each smart object whose class is loaded in your program. Anything it
-cannot rebuild opens as the plain SVG you saw, with one `svg.errors.SmartObjectWarning` saying what
+`svg.Document.open(path)` rebuilds each component whose class is loaded in your program. Anything it
+cannot rebuild opens as the plain SVG you saw, with one `svg.errors.ComponentWarning` saying what
 happened and what to do:
 
 - the class is not loaded: *"Badge isn't loaded; opened as a plain Group. Import mypkg.widgets before
@@ -74,15 +74,15 @@ plain SVG elements. After opening, `element.plain()` returns a copy of one objec
 `doc.plain()` a copy of the whole document; `doc.save(path, plain=True)` writes plain SVG without the
 svgwriter data.
 
-## Write your own smart object
+## Write your own component
 
 Most classes need nothing beyond their constructor. Give a class `to_params()` (and `from_params()`) when
 its constructor arguments are not the best record, for instance because the object stays editable after it
-is made; `smart="name"` sets a short name to save (the default is the module path, `"mypkg.widgets.Meter"`),
-and `smart=False` keeps a class plain.
+is made; `component="name"` sets a short name to save (the default is the module path, `"mypkg.widgets.Meter"`),
+and `component=False` keeps a class plain.
 
 ```python
-class Meter(svg.Group, smart="meter"):
+class Meter(svg.Group, component="meter"):
     def __init__(self, value, *, width=80):
         super().__init__()
         self.value, self.span = value, width
@@ -103,13 +103,13 @@ print(type(svg.Document.from_string(doc.to_string())[0]).__name__)  # Meter
 ```
 
 Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer
-with `svg.registry.smart.native_for(element, "pptx")`; attach one on the class line,
+with `svg.registry.component.native_for(element, "pptx")`; attach one on the class line,
 `class Meter(svg.Group, native={"pptx": write_meter})`, or later with
-`svg.registry.smart.native(Meter, "pptx", write_meter)`. Formats without one draw the plain SVG.
+`svg.registry.component.native(Meter, "pptx", write_meter)`. Formats without one draw the plain SVG.
 
 A package whose classes must be known before anything imports them adds an entry point in the
-`svgwriter.smart` group (`acme.Meter = "acme.widgets:Meter"`); opening a file that names `acme.Meter` loads
-it. `svg.registry.smart.list()` names every smart class, and `svg.registry.smart.describe(name)` says what
+`svgwriter.component` group (`acme.Meter = "acme.widgets:Meter"`); opening a file that names `acme.Meter` loads
+it. `svg.registry.component.list()` names every component class, and `svg.registry.component.describe(name)` says what
 one takes.
 
 ## In the file
@@ -126,11 +126,11 @@ its own data:
 </g>
 ```
 
-- `svgwriter:smart` is the saved class name; `svgwriter:bases` lists its smart parent classes, nearest
+- `svgwriter:smart` is the saved class name (the attribute keeps the feature's first name so older files still open); `svgwriter:bases` lists its component parent classes, nearest
   first, for opening when the class itself is missing;
 - `svgwriter:params` holds the arguments as JSON;
 - `svgwriter:hash` fingerprints what the object draws: its own geometry and everything inside it, with
   numbers rounded to two decimals and ids ignored, leaving out its own style, class and transform. A
   changed fingerprint means another program edited the drawing.
 
-Documents without smart objects are written exactly as before, without the namespace.
+Documents without components are written exactly as before, without the namespace.

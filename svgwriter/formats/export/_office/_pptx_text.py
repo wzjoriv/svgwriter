@@ -8,7 +8,7 @@ import re
 from dataclasses import asdict, dataclass, field, fields, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._smart import keeps_constructor
+from ...._internal._component import keeps_constructor
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import ASCENT, LINE_HEIGHT
@@ -229,7 +229,7 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
                                size=size) for line in text.split("\n"))
 
 
-class PptxText(TextBlock, smart="pptx_text"):
+class PptxText(TextBlock, component="pptx_text"):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
 
     The block is the box itself (its `width` and `height`, `padding` from the insets); the

@@ -17,6 +17,7 @@ svgwriter.errors unknown theme 'drak'; did you mean 'dark'? (svg.registry.theme 
 from __future__ import annotations
 
 from ._internal._errors import (
+    ComponentWarning,
     DiagramToolError,
     ExportLossWarning,
     FFmpegError,
@@ -26,7 +27,6 @@ from ._internal._errors import (
     PathSyntaxError,
     ProjectError,
     SceneError,
-    SmartObjectWarning,
     SVGParseError,
     ThemeError,
     UnknownAttributeError,
@@ -35,6 +35,7 @@ from ._internal._errors import (
 )
 
 __all__ = [
+    "ComponentWarning",
     "DiagramToolError",
     "ExportLossWarning",
     "FFmpegError",
@@ -45,7 +46,6 @@ __all__ = [
     "ProjectError",
     "SVGParseError",
     "SceneError",
-    "SmartObjectWarning",
     "ThemeError",
     "UnknownAttributeError",
     "UnknownKeywordError",

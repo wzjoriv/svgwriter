@@ -8,8 +8,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from ..._internal._component import CHILD_STATES
 from ..._internal._generation import bump
-from ..._internal._smart import CHILD_STATES
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGNMENTS, POINTS, TOLERANCE
@@ -197,7 +197,7 @@ def item(
 
 
 def _item_state(child: Element) -> dict[str, Any] | None:
-    """The item options of *child* that differ from the defaults, for saving with a smart layout."""
+    """The item options of *child* that differ from the defaults, for saving with a layout component."""
     found = child.__dict__.get(ITEM)
     if found is None:
         return None

@@ -9,8 +9,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast
 
+from ..._internal._component import keeps_constructor
 from ..._internal._generation import LAYOUT_PASS, generation
-from ..._internal._smart import keeps_constructor
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect

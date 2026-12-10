@@ -21,7 +21,7 @@ True
 
 from __future__ import annotations
 
-from ..._internal._smart import SMART
+from ..._internal._component import COMPONENTS
 from ._frame import Frame, settle, settled
 from ._grid import Grid
 from ._items import item
@@ -29,7 +29,7 @@ from ._overlay import Overlay
 from ._stack import HStack, Spacer, Stack, VStack
 from ._text import TextBlock
 
-SMART.seal()
+COMPONENTS.seal()
 
 __all__ = ["Frame", "Grid", "HStack", "Overlay", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",
            "settled"]

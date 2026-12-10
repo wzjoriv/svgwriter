@@ -7,6 +7,7 @@ from __future__ import annotations
 import difflib
 
 __all__ = [
+    "ComponentWarning",
     "DiagramToolError",
     "ExportLossWarning",
     "FFmpegError",
@@ -17,7 +18,6 @@ __all__ = [
     "ProjectError",
     "SVGParseError",
     "SceneError",
-    "SmartObjectWarning",
     "ThemeError",
     "UnknownAttributeError",
     "UnknownKeywordError",
@@ -217,8 +217,8 @@ class ExportLossWarning(UserWarning):
     __module__ = "svgwriter.errors"
 
 
-class SmartObjectWarning(UserWarning):
-    """A smart object that could not be saved or opened as itself, so plain SVG was used instead.
+class ComponentWarning(UserWarning):
+    """A component that could not be saved or opened as itself, so plain SVG was used instead.
 
     The drawing is never lost: the plain elements show exactly what was saved. The message says which class
     it was and what brings it back (usually importing the module that defines it).
@@ -233,7 +233,7 @@ class SmartObjectWarning(UserWarning):
     ...     warnings.simplefilter("always")
     ...     doc = svg.Document.from_string(text)
     >>> type(doc[0]).__name__, caught[0].category.__name__
-    ('Group', 'SmartObjectWarning')
+    ('Group', 'ComponentWarning')
     """
 
     __module__ = "svgwriter.errors"

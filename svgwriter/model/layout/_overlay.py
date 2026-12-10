@@ -27,7 +27,7 @@ def _relative(child: Element) -> tuple[bool, bool]:
     return (is_percent(own.width) or is_percent(frame[0]), is_percent(own.height) or is_percent(frame[1]))
 
 
-class Overlay(Frame, smart="overlay"):
+class Overlay(Frame, component="overlay"):
     """Children on top of each other, later ones painted over earlier ones, aligned within the box.
 
     The overlay is as large as its largest child (plus padding) unless `width` or `height` fix

@@ -165,7 +165,7 @@ def test_points_pickle_as_plain_points() -> None:
     assert type(back) is Point and back == p
 
 
-def test_smart_object_save_and_reopen_unaffected() -> None:
+def test_component_save_and_reopen_unaffected() -> None:
     _, g1, g2 = _two_groups()
     a = g1.add(svg.rect(10, 10))
     star = g2.add(svg.paths.Star(0, 0, 8, 4, 5))
@@ -241,7 +241,7 @@ def test_polyline_shapes_text_and_functions_convert_when_added() -> None:
     assert _close(dot.to_page((dot.cx, dot.cy)), (60, 10))
 
 
-def test_reopened_smart_shape_keeps_converted_parameters() -> None:
+def test_reopened_shape_component_keeps_converted_parameters() -> None:
     _, g1, g2 = _two_groups()
     a = g1.add(svg.rect(10, 10))
     g2.add(svg.paths.RegularPolygon(a.center, 5, sides=6))

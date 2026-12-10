@@ -2,14 +2,14 @@
 
 Plain elements are built with the classes or their lowercase aliases (``svg.circle``); this module adds
 what the element classes do not provide. The lowercase functions draw plain shapes; the classes
-(``Star``, ``Arc``, ``Gear``, ``Arrow``, ...) are smart objects: assigning a parameter redraws them, and a
+(``Star``, ``Arc``, ``Gear``, ``Arrow``, ...) are components: assigning a parameter redraws them, and a
 saved file opens as the class again.
 """
 
 from __future__ import annotations
 
+from ..._internal._component import COMPONENTS
 from ..._internal._presets import SHAPES, browsing
-from ..._internal._smart import SMART
 from ._classes import Arrow, Callout, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
 from ._drawing import drawing
 from ._functions import dashed_line, dot, outline
@@ -50,7 +50,7 @@ __all__ = [
 ]
 
 SHAPES.seal()
-SMART.seal()
+COMPONENTS.seal()
 list, get, swatches = browsing(SHAPES, __name__)
 
 

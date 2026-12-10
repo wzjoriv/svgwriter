@@ -1,11 +1,11 @@
 """# Project: a dashboard card
 
 You will build: a weather station dashboard card made of stacks and a grid that size themselves, with a
-reusable `Meter` smart object, saved and opened again with its meters intact.
+reusable `Meter` component, saved and opened again with its meters intact.
 
 Run it from this folder with ``python dashboard.py``, or open ``dashboard.ipynb``.
 
-Skills from this module: stacks, grids and spacers (lesson 1), smart objects (lesson 2) and shared
+Skills from this module: stacks, grids and spacers (lesson 1), components (lesson 2) and shared
 definitions (lesson 3).
 """
 
@@ -21,7 +21,7 @@ FONT = "Arial, Helvetica, sans-serif"
 INK, MUTED, ACCENT = "#0f172a", "#64748b", "#0284c7"
 
 # %% [markdown]
-# A `Meter` is a smart object: a bar with a filled part. Every meter shares one gradient definition.
+# A `Meter` is a component: a bar with a filled part. Every meter shares one gradient definition.
 
 # %%
 class Meter(svg.Group):

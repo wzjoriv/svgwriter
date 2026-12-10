@@ -248,7 +248,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
             How SVG treats unknown elements and unsupported attributes. Defaults to
             ``Strictness.LENIENT``. SVG only.
         plain : bool, optional
-            Open smart objects (saved subclasses of element classes) as the plain SVG elements they draw.
+            Open components (saved subclasses of element classes) as the plain SVG elements they draw.
             Defaults to False, which rebuilds each one as its class when that class is loaded. SVG only.
         **options : Any
             Options of the importer (for example ``theme=`` for Mermaid). SVG takes only ``theme=``, the

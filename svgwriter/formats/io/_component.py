@@ -1,9 +1,9 @@
 """
-Smart-object data in SVG files: written next to the plain SVG an element draws, read back into the class.
+Component data in SVG files: written next to the plain SVG an element draws, read back into the class.
 
-An element whose class is a smart object (see ``svgwriter._internal._smart``) is written as the plain SVG it
+An element whose class is a component (see ``svgwriter._internal._component``) is written as the plain SVG it
 draws plus four attributes in the svgwriter namespace: ``svgwriter:smart`` (the saved class name),
-``svgwriter:bases`` (its smart ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
+``svgwriter:bases`` (its component ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
 JSON) and ``svgwriter:hash`` (a fingerprint of the plain content). Saving rebuilds the object from the
 parameters first and records nothing when the rebuilt object draws differently; opening rebuilds it only
 when the fingerprint still matches and the rebuilt object draws exactly what the file shows. Every other
@@ -26,46 +26,46 @@ from typing import Any, Final
 
 import numpy as np
 
+from ..._internal._component import CALL, CHILD_STATES, COMPONENTS, component_class
 from ..._internal._constants import (
+    COMPONENT_ATTRIBUTES,
+    COMPONENT_LIMITS,
+    COMPONENT_NS,
+    COMPONENT_NS_BASE,
+    COMPONENT_VERSION,
     DEFAULT_PRECISION,
-    SMART_ATTRIBUTES,
-    SMART_LIMITS,
-    SMART_NS,
-    SMART_NS_BASE,
-    SMART_VERSION,
     SVG_NS,
 )
-from ..._internal._errors import SmartObjectWarning
+from ..._internal._errors import ComponentWarning
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
-from ..._internal._smart import CALL, CHILD_STATES, SMART, smart_class
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import Color
 from ...model.elements.core import Element
 from ...model.units import Length
-from ._constants import SMART_SAVED
+from ._constants import COMPONENT_SAVED
 
-__all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_smart_uri", "restore", "save_data", "warn_notes"]
+__all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_component_uri", "restore", "save_data", "warn_notes"]
 
 MIGRATIONS: dict[int, Callable[[dict[str, str]], dict[str, str]]] = {}
-"""Upgrades of one element's smart data from format version *n* to *n + 1*, by *n*.
+"""Upgrades of one element's component data from format version *n* to *n + 1*, by *n*.
 
 The data is the dict of the element's svgwriter attributes (``smart``, ``bases``, ``params``, ``hash``). A
 file written in an older format is upgraded step by step before it is read; a newer one opens as plain SVG.
 """
 
-_KEYS: Final = {f"{{{SMART_NS}}}{name}": name for name in SMART_ATTRIBUTES}
+_KEYS: Final = {f"{{{COMPONENT_NS}}}{name}": name for name in COMPONENT_ATTRIBUTES}
 _NAME_RE: Final = re.compile(r"[A-Za-z_][\w.\-<>]*\Z")
 _HASH_RE: Final = re.compile(r"[0-9a-f]{16}\Z")
 _TOKEN_RE: Final = re.compile(r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)|([A-Za-z_]+)|([^\s,])")
 _REFERENCE_RE: Final = re.compile(r"url\(\s*['\"]?#[^)]*\)")
 _FREE: Final = PRESENTATION_ATTRIBUTES | {"class", "style", "transform"}
-"""Attributes of the smart element itself left out of the fingerprint: moving or restyling it keeps it smart."""
+"""Attributes of the component itself left out of the fingerprint: moving or restyling it keeps it a component."""
 _SKIPPED: Final = frozenset({"id", "href"})
 _DIGITS: Final = 2
 """Decimals numbers are compared at, so writing at another precision still matches."""
 _DTYPES: Final = frozenset("biuf")
-_MARKUP_DEPTH: ContextVar[int] = ContextVar("smart_markup_depth", default=0)
+_MARKUP_DEPTH: ContextVar[int] = ContextVar("component_markup_depth", default=0)
 
 
 class _Unsupported(Exception):
@@ -73,12 +73,12 @@ class _Unsupported(Exception):
 
 
 class _Damaged(Exception):
-    """Saved smart data that is not valid."""
+    """Saved component data that is not valid."""
 
 
-def is_smart_uri(uri: str) -> bool:
+def is_component_uri(uri: str) -> bool:
     """Whether *uri* is the svgwriter namespace (any format version)."""
-    return uri.startswith(SMART_NS_BASE)
+    return uri.startswith(COMPONENT_NS_BASE)
 
 
 # -- the canonical form and fingerprint ---------------------------------------------------------------
@@ -103,7 +103,7 @@ def _value(name: str, value: str) -> str:
 
 
 def _free(key: str) -> bool:
-    """Whether the smart element's own attribute *key* is left out of the comparison (style, place, metadata)."""
+    """Whether the component's own attribute *key* is left out of the comparison (style, place, metadata)."""
     if ":" in key or key.startswith("{"):
         return True
     return key in _SKIPPED or key in _FREE
@@ -154,7 +154,7 @@ def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
 
 
 def canonical(node: ET.Element) -> str:
-    """The plain content of a smart element, in a form that ignores formatting, ids and its own style."""
+    """The plain content of a component, in a form that ignores formatting, ids and its own style."""
     out: list[str] = []
     _canonical(node, out, True)
     return "\x1f".join(out)
@@ -210,7 +210,7 @@ class _Encoder:
         self.paths = {id(node): path for node, path in _descendants(element)}
 
     def encode(self, value: Any, depth: int = 0) -> Any:
-        if depth > SMART_LIMITS["depth"]:
+        if depth > COMPONENT_LIMITS["depth"]:
             raise _Unsupported("it nests too deeply")
         if value is None or isinstance(value, (bool, str)):
             return value
@@ -223,7 +223,7 @@ class _Encoder:
         if isinstance(value, np.generic):
             return self.encode(value.item(), depth + 1)
         if isinstance(value, np.ndarray):
-            if value.dtype.kind not in _DTYPES or value.size > SMART_LIMITS["array"]:
+            if value.dtype.kind not in _DTYPES or value.size > COMPONENT_LIMITS["array"]:
                 raise _Unsupported(f"{value.dtype} arrays aren't data")
             if value.dtype.kind == "f" and not np.isfinite(value).all():
                 raise _Unsupported("arrays with NaN or infinity aren't data")
@@ -273,7 +273,7 @@ class _Decoder:
         return self.make(node)
 
     def decode(self, value: Any, depth: int = 0) -> Any:
-        if depth > SMART_LIMITS["depth"]:
+        if depth > COMPONENT_LIMITS["depth"]:
             raise _Damaged("the parameters nest too deeply")
         if isinstance(value, list):
             return [self.decode(item, depth + 1) for item in value]
@@ -308,7 +308,7 @@ class _Decoder:
             if dtype.kind not in _DTYPES:
                 raise _Damaged("an array has a type that isn't numeric")
             array = np.array(body, dtype=dtype)
-            if array.size > SMART_LIMITS["array"]:
+            if array.size > COMPONENT_LIMITS["array"]:
                 raise _Damaged("an array is too large")
             return array
         if tag == "$color" and isinstance(body, list) and len(body) == 4:
@@ -324,7 +324,7 @@ class _Decoder:
 
 def _markup(text: str) -> Element:
     depth = _MARKUP_DEPTH.get()
-    if depth >= SMART_LIMITS["markup"] or len(text) > SMART_LIMITS["params"]:
+    if depth >= COMPONENT_LIMITS["markup"] or len(text) > COMPONENT_LIMITS["params"]:
         raise _Damaged("element parameters nest too deeply")
     from .parser import parse
 
@@ -416,7 +416,7 @@ def _label(cls: type) -> str:
 
 
 class _Saved:
-    """One smart object's data while a document is written: its class, parameters and whether it checked out."""
+    """One component's data while a document is written: its class, parameters and whether it checked out."""
 
     __slots__ = ("cls", "data", "params", "verified")
 
@@ -439,8 +439,8 @@ def _encoded(element: Element, cls: type, notes: set[str]) -> str | None:
         try:
             data[name] = encoder.encode(value)
         except _Unsupported as reason:
-            notes.add(f"{_label(cls)}({name}=...) can't be saved as a smart object ({reason}); it was saved as "
-                      f"plain SVG. Give {_label(cls)} a to_params() that returns plain values to keep it smart.")
+            notes.add(f"{_label(cls)}({name}=...) can't be saved as a component ({reason}); it was saved as "
+                      f"plain SVG. Give {_label(cls)} a to_params() that returns plain values to keep it a component.")
             return None
     return json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
@@ -453,14 +453,14 @@ def _parents(element: Element) -> Iterator[Element]:
 
 
 def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str, str]]]:
-    """The svgwriter attributes of each smart object in *found* (document order), by element id.
+    """The svgwriter attributes of each component in *found* (document order), by element id.
 
-    Each object is rebuilt from its parameters the way opening the file will rebuild it (smart objects
+    Each object is rebuilt from its parameters the way opening the file will rebuild it (components
     inside it from their own parameters) and kept only when it draws the same. One that differs only
-    because a smart layout around it sizes it is kept when that layout checks out with it.
+    because a layout component around it sizes it is kept when that layout checks out with it.
     """
     notes: set[str] = set()
-    smart_ids = {id(node) for node in found}
+    component_ids = {id(node) for node in found}
     saved: dict[int, _Saved] = {}
     marker = generation()
 
@@ -473,7 +473,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         return rebuilt
 
     for element in reversed(found):
-        cls = smart_class(type(element))
+        cls = component_class(type(element))
         if cls is None:
             continue
         text = _encoded(element, cls, notes)
@@ -483,23 +483,23 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         try:
             original = _written(element, precision)
             key = (cls, text, original, precision)
-            cached = element.__dict__.get(SMART_SAVED)
+            cached = element.__dict__.get(COMPONENT_SAVED)
             if cached is not None and cached[0] == key:
                 verified = cached[1]
             else:
                 rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
                 _adopt(rebuilt, element)
                 verified = _drawn(rebuilt, precision, element.parent) == original
-                element.__dict__[SMART_SAVED] = (key, verified)
+                element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
                       "it was saved as plain SVG.")
             continue
         finally:
             set_generation(marker)  # the rebuilt copies are thrown away; the tree itself did not change
-        if not verified and not any(id(parent) in smart_ids for parent in _parents(element)):
+        if not verified and not any(id(parent) in component_ids for parent in _parents(element)):
             continue
-        names = SMART.lineage(cls)
+        names = COMPONENTS.lineage(cls)
         data: list[tuple[str, str]] = [("smart", names[0])]
         if len(names) > 1:
             data.append(("bases", " ".join(names[1:])))
@@ -516,18 +516,18 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
 
 
 def warn_notes(notes: set[str] | Counter[str]) -> None:
-    """Emit each collected note once as a :class:`SmartObjectWarning` (with a count when several)."""
+    """Emit each collected note once as a :class:`ComponentWarning` (with a count when several)."""
     counts = notes if isinstance(notes, Counter) else Counter(notes)
     for message, count in sorted(counts.items()):
         suffix = f" ({count} objects)" if count > 1 else ""
-        warnings.warn(message + suffix, SmartObjectWarning, stacklevel=4)
+        warnings.warn(message + suffix, ComponentWarning, stacklevel=4)
 
 
 # -- opening ------------------------------------------------------------------------------------------
 
 
 def _version(uri: str) -> int | None:
-    tail = uri[len(SMART_NS_BASE):]
+    tail = uri[len(COMPONENT_NS_BASE):]
     return int(tail) if tail.isdigit() else None
 
 
@@ -536,7 +536,7 @@ def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
     data: dict[str, str] = {}
     for key, value in node.attrib.items():
         namespace, local = _split(key)
-        if namespace is not None and is_smart_uri(namespace):
+        if namespace is not None and is_component_uri(namespace):
             version = _version(namespace)
             data[local] = value
     return version, data
@@ -544,7 +544,7 @@ def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
 
 def _strip(element: Element, prefixes: set[str]) -> None:
     for key in [key for key in element.attributes
-                if key.partition(":")[0] in prefixes or (key.startswith("{") and is_smart_uri(key[1:]))]:
+                if key.partition(":")[0] in prefixes or (key.startswith("{") and is_component_uri(key[1:]))]:
         del element.attributes[key]
 
 
@@ -554,10 +554,10 @@ def _parse_data(data: dict[str, str]) -> tuple[list[str], dict[str, Any], str]:
     text = data.get("params", "{}")
     digest = data.get("hash", "")
     names = [name, *bases]
-    if len(bases) > SMART_LIMITS["bases"] or not all(
-            len(item) <= SMART_LIMITS["name"] and _NAME_RE.match(item) for item in names):
+    if len(bases) > COMPONENT_LIMITS["bases"] or not all(
+            len(item) <= COMPONENT_LIMITS["name"] and _NAME_RE.match(item) for item in names):
         raise _Damaged("the saved class name is not valid")
-    if len(text) > SMART_LIMITS["params"]:
+    if len(text) > COMPONENT_LIMITS["params"]:
         raise _Damaged("the saved parameters are too long")
     if not _HASH_RE.match(digest):
         raise _Damaged("the saved fingerprint is not valid")
@@ -578,7 +578,7 @@ def _missing(name: str, fallback: str) -> str:
     module, _, label = name.rpartition(".")
     if module and "<" not in module:
         return f"{label} isn't loaded; opened as {fallback}. Import {module} before opening to get {label} back."
-    return f"the smart object {label!r} isn't loaded; opened as {fallback}. Import the package that defines it " \
+    return f"the component {label!r} isn't loaded; opened as {fallback}. Import the package that defines it " \
            "before opening to get it back."
 
 
@@ -593,26 +593,26 @@ class _Reopened:
 
 def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str]) -> _Reopened:
     plain = f"a plain {type(element).__name__}"
-    if version is None or version > SMART_VERSION:
-        return _Reopened(None, False, "This file was saved by a newer svgwriter; its smart objects open as plain "
+    if version is None or version > COMPONENT_VERSION:
+        return _Reopened(None, False, "This file was saved by a newer svgwriter; its components open as plain "
                                       "SVG. Update svgwriter to edit them.")
     try:
-        while version < SMART_VERSION:
+        while version < COMPONENT_VERSION:
             upgrade = MIGRATIONS.get(version)
             if upgrade is None:
                 raise _Damaged("no upgrade from this format")
             data, version = upgrade(dict(data)), version + 1
         names, params, digest = _parse_data(data)
     except Exception:  # noqa: BLE001 - any damage opens the plain SVG
-        return _Reopened(None, False, f"A smart object's saved data is damaged; it opened as {plain}, exactly as "
+        return _Reopened(None, False, f"A component's saved data is damaged; it opened as {plain}, exactly as "
                                       "drawn.")
-    exact = SMART.find(names[0], plugins=False)
+    exact = COMPONENTS.find(names[0], plugins=False)
     label = exact.__name__ if exact is not None else names[0].rpartition(".")[2]
     shown = canonical(node)
     if fingerprint(shown) != digest:
         return _Reopened(None, False, f"{label} was changed by another program after svgwriter saved it; it "
                                       f"opened as {plain} so nothing changes.")
-    candidates = [(name, cls) for name, cls in ((name, SMART.find(name)) for name in names) if cls is not None]
+    candidates = [(name, cls) for name, cls in ((name, COMPONENTS.find(name)) for name in names) if cls is not None]
     if not candidates:
         return _Reopened(None, False, _missing(names[0], plain))
     first: _Reopened | None = None
@@ -647,14 +647,14 @@ def _swap(old: Element, new: Element) -> Element | None:
 
 def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: set[str], *,
             plain: bool = False) -> Element:
-    """Rebuild the smart objects of a parsed tree (or, with *plain*, only drop their data); returns the root.
+    """Rebuild the components of a parsed tree (or, with *plain*, only drop their data); returns the root.
 
     *found* lists each element carrying svgwriter data with its source node, in document order. Inner objects
-    are rebuilt first. One that draws differently only because a smart layout around it sizes it stays
+    are rebuilt first. One that draws differently only because a layout component around it sizes it stays
     rebuilt while that layout is rebuilt and checks out with it; otherwise it goes back to plain SVG.
     """
     notes: Counter[str] = Counter()
-    smart_ids = {id(element) for element, _ in found}
+    component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
     for element, node in reversed(found):
         _strip(element, prefixes)
@@ -663,7 +663,7 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
         version, data = _read(node)
         outcome = _rebuild(element, node, version, data)
         inner = pending.pop(id(element), [])
-        outer = next((id(parent) for parent in _parents(element) if id(parent) in smart_ids), None)
+        outer = next((id(parent) for parent in _parents(element) if id(parent) in component_ids), None)
         if outcome.rebuilt is not None and outcome.verified:
             root = _swap(element, outcome.rebuilt) or root
             if outcome.note is not None:

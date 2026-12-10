@@ -99,7 +99,7 @@ class TestParametricClasses:
     @pytest.mark.parametrize("make", [lambda: paths.Star(10, 4), lambda: paths.Gear(20), lambda: paths.Heart((3, 3), 8),
                                       lambda: paths.RegularPolygon(10, 5), lambda: paths.Cross(9),
                                       lambda: paths.Arc(5, 3, start=10, end=100)])
-    def test_short_form_objects_reopen_as_smart_objects(self, make):
+    def test_short_form_objects_reopen_as_components(self, make):
         original = make()
         doc = svg.Document(100, 100)
         doc.add(original)
