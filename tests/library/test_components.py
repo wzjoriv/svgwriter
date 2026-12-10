@@ -249,3 +249,23 @@ class TestRedraw:
             class Bad(svg.Component):
                 a: int = 1
                 b: int  # pyright: ignore[reportGeneralTypeIssues]
+
+
+class NotebookBadge(svg.Group):
+    def __init__(self, label: str, *, size: float = 24, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.add(svg.rect(0, 0, size, size, rx=4).as_role("box"))
+        self.add(svg.rect(4, 4, 8, 8, fill=svg.gradients.sunset(), filter=svg.filters.blur()))
+        self.add(svg.text(label, x=size / 2, y=size * 0.65, text_anchor="middle", style="font-weight: bold"))
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str) -> None:
+    badge = NotebookBadge("A")
+    doc = svg.Document(60, 40, theme=theme)
+    doc.add(badge).translate(4, 4)
+    for shown in (doc._repr_svg_(), badge._repr_svg_()):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            again = svg.Document.from_string(shown)[-1]
+        assert type(again) is NotebookBadge

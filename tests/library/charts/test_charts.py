@@ -182,3 +182,16 @@ def _has(name: str) -> bool:
     import importlib.util
 
     return importlib.util.find_spec({"pptx": "pptx", "docx": "docx", "xlsx": "openpyxl"}[name]) is not None
+
+
+@pytest.mark.parametrize("kind", KINDS)
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_a_chart_shown_in_a_notebook_reopens_as_itself(kind: str, theme: str) -> None:
+    chart = KINDS[kind]()
+    doc = svg.Document(400, 260, theme=theme)
+    doc.add(chart)
+    for shown in (doc._repr_svg_(), chart._repr_svg_()):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            again = svg.Document.from_string(shown)[-1]
+        assert type(again) is type(chart)
