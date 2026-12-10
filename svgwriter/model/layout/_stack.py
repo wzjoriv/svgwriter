@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ..._internal._smart import keeps_constructor
+from ..._internal._component import keeps_constructor
 from ..elements import Group
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -75,7 +75,7 @@ def check_choice(value: str, choices: tuple[C, ...], what: str) -> C:
     return choices[choices.index(spelled)]
 
 
-class Spacer(Group, smart="spacer"):
+class Spacer(Group, component="spacer"):
     """Flexible empty space in a stack: spacers share the free space along the main axis.
 
     Parameters
@@ -399,7 +399,7 @@ class Stack(Frame):
             box.x, box.y, *((length, box.height) if main == 0 else (box.width, length)))
 
 
-class HStack(Stack, smart="hstack"):
+class HStack(Stack, component="hstack"):
     """Children left to right; see :class:`Stack` for the arguments.
 
     Examples
@@ -413,7 +413,7 @@ class HStack(Stack, smart="hstack"):
     axis: ClassVar[int] = 0
 
 
-class VStack(Stack, smart="vstack"):
+class VStack(Stack, component="vstack"):
     """Children top to bottom; see :class:`Stack` for the arguments.
 
     Examples

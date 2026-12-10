@@ -65,7 +65,7 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 5.4 | [Project: book cover](05_text/04_project_book_cover/) | The front cover of a novel |
 | **6** | **[Layout](06_layout/)** | |
 | 6.1 | [Layout](06_layout/01_layout/) | A calculator that lays itself out |
-| 6.2 | [Smart objects](06_layout/02_smart_objects/) | A dial class saved and opened again as itself |
+| 6.2 | [Components](06_layout/02_components/) | A dial class saved and opened again as itself |
 | 6.3 | [Shared definitions](06_layout/03_shared_definitions/) | A flowchart whose arrows and gradients are written once |
 | 6.4 | [Project: dashboard card](06_layout/04_project_dashboard/) | A weather station dashboard card |
 | **7** | **[Motion](07_motion/)** | |

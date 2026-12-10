@@ -1,7 +1,7 @@
 """
-Smart objects: element subclasses saved with their parameters and rebuilt when a file is opened.
+Components: element subclasses saved with their parameters and rebuilt when a file is opened.
 
-This module holds the registry (``svg.registry.smart``), the class declaration run by
+This module holds the registry (``svg.registry.component``), the class declaration run by
 ``Element.__init_subclass__`` and the constructor recording. Writing and reading the data is in
 ``svgwriter.formats.io``.
 """
@@ -17,20 +17,20 @@ from typing import Any
 
 from ._registry import Registry
 
-__all__ = ["CALL", "CHILD_STATES", "SMART", "SmartRegistry", "declare", "keeps_constructor", "record_calls",
-           "smart_class", "to_plain"]
+__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "ComponentRegistry", "component_class", "declare", "keeps_constructor",
+           "record_calls", "to_plain"]
 
-CALL = "_smart_call"
-"""The instance field holding the constructor call (positional and keyword arguments) of a smart object."""
-_NAME = "_smart_name"
-_OFF = "_smart_off"
-_RECORDS = "_smart_records"
+CALL = "_component_call"
+"""The instance field holding the constructor call (positional and keyword arguments) of a component."""
+_NAME = "_component_name"
+_OFF = "_component_off"
+_RECORDS = "_component_records"
 _BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.model.layout", "svgwriter.formats.export._office._pptx_text")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
-"""Python-side state of an element that a smart object's parameters carry with it, by name: a reader returning
+"""Python-side state of an element that a component's parameters carry with it, by name: a reader returning
 the state (or None when there is none) and a writer applying it. Layout item options register here."""
 _CLASSES: dict[type, type | None] = {}
-"""Each element class's smart class (itself, a smart ancestor, or None), filled on demand."""
+"""Each element class's component class (itself, a component ancestor, or None), filled on demand."""
 
 
 def _internal(cls: type) -> bool:
@@ -42,30 +42,30 @@ def _load_builtins() -> None:
         importlib.import_module(module)
 
 
-class SmartRegistry(Registry[type]):
-    """The registry of smart-object classes (``svg.registry.smart``), by the name saved in files.
+class ComponentRegistry(Registry[type]):
+    """The registry of component classes (``svg.registry.component``), by the name saved in files.
 
     Every subclass of an SVG element class joins it when the class is defined, under its module path
-    (``"mypkg.widgets.Badge"``) or the short name it sets with ``smart="badge"`` on the class line;
-    ``smart=False`` keeps a class out. Packages whose classes must be known before anything imports them
-    add an entry point in the ``svgwriter.smart`` group. Opening a file only ever looks names up here: it
+    (``"mypkg.widgets.Badge"``) or the short name it sets with ``component="badge"`` on the class line;
+    ``component=False`` keeps a class out. Packages whose classes must be known before anything imports them
+    add an entry point in the ``svgwriter.component`` group. Opening a file only ever looks names up here: it
     never imports a module named in the file.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> "star" in svg.registry.smart.list(), svg.registry.smart.get("vstack") is svg.VStack
+    >>> "star" in svg.registry.component.list(), svg.registry.component.get("vstack") is svg.VStack
     (True, True)
     """
 
     def __init__(self) -> None:
-        super().__init__("smart", _load_builtins)
+        super().__init__("component", _load_builtins)
         self.natives: dict[type, dict[str, Callable[..., Any]]] = {}
 
     def name_of(self, item: object) -> str:
         """The name *item* is saved under: the one it was registered with, else its module path."""
         if not isinstance(item, type):
-            raise TypeError(f"a smart object is an element class, got {item!r}")
+            raise TypeError(f"a component is an element class, got {item!r}")
         own = item.__dict__.get(_NAME)
         return own if isinstance(own, str) else f"{item.__module__}.{item.__qualname__}"
 
@@ -74,7 +74,7 @@ class SmartRegistry(Registry[type]):
         from ..model.elements.core import Element
 
         if not isinstance(item, type) or not issubclass(item, Element):
-            raise TypeError(f"a smart object is a subclass of an SVG element class, got {item!r}")
+            raise TypeError(f"a component is a subclass of an SVG element class, got {item!r}")
         if not isinstance(item.__dict__.get(_NAME), str):
             type.__setattr__(item, _NAME, name)
         if _OFF in item.__dict__:
@@ -84,7 +84,7 @@ class SmartRegistry(Registry[type]):
         return item
 
     def unregister(self, name: str) -> type:
-        """Remove the class saved as *name*; files naming it then open as its nearest smart ancestor.
+        """Remove the class saved as *name*; files naming it then open as its nearest component ancestor.
 
         Parameters
         ----------
@@ -99,9 +99,9 @@ class SmartRegistry(Registry[type]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Tag(svg.Group, smart="doc-tag"):
+        >>> class Tag(svg.Group, component="doc-tag"):
         ...     pass
-        >>> svg.registry.smart.unregister("doc-tag") is Tag
+        >>> svg.registry.component.unregister("doc-tag") is Tag
         True
         """
         item = super().unregister(name)
@@ -121,7 +121,7 @@ class SmartRegistry(Registry[type]):
         self.add(name, self.prepare(name, cls), replace=current is None or same)
 
     def lineage(self, cls: type) -> builtins.list[str]:
-        """The saved names of *cls* and its smart ancestors, nearest first.
+        """The saved names of *cls* and its component ancestors, nearest first.
 
         Parameters
         ----------
@@ -131,16 +131,16 @@ class SmartRegistry(Registry[type]):
         Returns
         -------
         list of str
-            The names; empty for a class that is not a smart object.
+            The names; empty for a class that is not a component.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Column(svg.VStack, smart="doc-column"):
+        >>> class Column(svg.VStack, component="doc-column"):
         ...     pass
-        >>> svg.registry.smart.lineage(Column)
+        >>> svg.registry.component.lineage(Column)
         ['doc-column', 'vstack']
-        >>> _ = svg.registry.smart.unregister("doc-column")
+        >>> _ = svg.registry.component.unregister("doc-column")
         """
         names: builtins.list[str] = []
         for klass in cls.__mro__:
@@ -152,7 +152,7 @@ class SmartRegistry(Registry[type]):
         return names
 
     def native(self, cls: type, format: str, writer: Callable[..., Any] | None = None) -> Any:  # noqa: A002
-        """Attach a native writer for one output format to a smart class (or return a decorator that does).
+        """Attach a native writer for one output format to a component class (or return a decorator that does).
 
         Exporters that support native objects (PowerPoint shapes, DXF blocks, TikZ nodes) look the writer
         up with :meth:`native_for`; formats without one draw the plain SVG.
@@ -160,7 +160,7 @@ class SmartRegistry(Registry[type]):
         Parameters
         ----------
         cls : type
-            The smart class; its subclasses inherit the writer.
+            The component class; its subclasses inherit the writer.
         format : str
             The format name (``"pptx"``).
         writer : callable, optional
@@ -175,14 +175,14 @@ class SmartRegistry(Registry[type]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Chip(svg.Group, smart="doc-chip"):
+        >>> class Chip(svg.Group, component="doc-chip"):
         ...     pass
-        >>> @svg.registry.smart.native(Chip, "pptx")
+        >>> @svg.registry.component.native(Chip, "pptx")
         ... def chip_shape(element, context):
         ...     return "roundRect"
-        >>> svg.registry.smart.native_for(Chip(), "pptx") is chip_shape
+        >>> svg.registry.component.native_for(Chip(), "pptx") is chip_shape
         True
-        >>> _ = svg.registry.smart.unregister("doc-chip")
+        >>> _ = svg.registry.component.unregister("doc-chip")
         """
 
         def attach(function: Callable[..., Any]) -> Callable[..., Any]:
@@ -197,7 +197,7 @@ class SmartRegistry(Registry[type]):
         Parameters
         ----------
         element : Element or type
-            A smart object or its class.
+            A component or its class.
         format : str
             The format name.
 
@@ -214,7 +214,7 @@ class SmartRegistry(Registry[type]):
         return None
 
     def describe(self, name: str) -> str:
-        """One line about the smart class saved as *name*: its class, parameters and first doc line.
+        """One line about the component class saved as *name*: its class, parameters and first doc line.
 
         Parameters
         ----------
@@ -229,7 +229,7 @@ class SmartRegistry(Registry[type]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.registry.smart.describe("star").startswith("star: svgwriter.library.paths.Star(")
+        >>> svg.registry.component.describe("star").startswith("star: svgwriter.library.paths.Star(")
         True
         """
         cls = self.get(name)
@@ -246,7 +246,7 @@ class SmartRegistry(Registry[type]):
         return f"{name}: {'.'.join(parts)}.{cls.__qualname__}{signature}{summary}"
 
 
-SMART = SmartRegistry()
+COMPONENTS = ComponentRegistry()
 
 
 def record_calls(cls: type) -> None:
@@ -266,32 +266,32 @@ def record_calls(cls: type) -> None:
     type.__setattr__(cls, "__init__", __init__)
 
 
-def declare(cls: type, smart: str | bool | None, native: Mapping[str, Callable[..., Any]] | None, *,
+def declare(cls: type, component: str | bool | None, native: Mapping[str, Callable[..., Any]] | None, *,
             tag: str | None) -> None:
-    """Run for every element subclass: register it as a smart object unless it is a core or opted-out class.
+    """Run for every element subclass: register it as a component unless it is a core or opted-out class.
 
     Classes defined outside svgwriter join under their module path unless they define an SVG tag or pass
-    ``smart=False``; classes inside svgwriter join only with an explicit ``smart="name"``.
+    ``component=False``; classes inside svgwriter join only with an explicit ``component="name"``.
     """
     _CLASSES.clear()
-    if smart is False:
+    if component is False:
         type.__setattr__(cls, _OFF, True)
         return
-    if isinstance(smart, str):
-        if not smart:
-            raise ValueError("smart= is a non-empty name, or False to keep the class out")
-        SMART.claim(cls, smart)
-    elif smart is None and tag is None and not _internal(cls):
-        SMART.claim(cls, f"{cls.__module__}.{cls.__qualname__}")
-    elif smart is not None:
-        raise TypeError(f"smart= is a name or False, got {smart!r}")
+    if isinstance(component, str):
+        if not component:
+            raise ValueError("component= is a non-empty name, or False to keep the class out")
+        COMPONENTS.claim(cls, component)
+    elif component is None and tag is None and not _internal(cls):
+        COMPONENTS.claim(cls, f"{cls.__module__}.{cls.__qualname__}")
+    elif component is not None:
+        raise TypeError(f"component= is a name or False, got {component!r}")
     if native:
         for format, writer in native.items():  # noqa: A001
-            SMART.native(cls, format, writer)
+            COMPONENTS.native(cls, format, writer)
 
 
-def smart_class(cls: type) -> type | None:
-    """The smart class instances of *cls* are saved as: itself or its nearest registered ancestor, else None."""
+def component_class(cls: type) -> type | None:
+    """The component class instances of *cls* are saved as: itself or its nearest registered ancestor, else None."""
     try:
         return _CLASSES[cls]
     except KeyError:
@@ -302,7 +302,7 @@ def smart_class(cls: type) -> type | None:
             break
         name = klass.__dict__.get(_NAME)
         if isinstance(name, str):
-            if SMART.find(name, plugins=False) is klass:
+            if COMPONENTS.find(name, plugins=False) is klass:
                 found = klass
             break
     _CLASSES[cls] = found
@@ -310,7 +310,7 @@ def smart_class(cls: type) -> type | None:
 
 
 def keeps_constructor(element: object) -> bool:
-    """Whether *element*'s class still uses the constructor of its nearest smart class defined in svgwriter.
+    """Whether *element*'s class still uses the constructor of its nearest component class defined in svgwriter.
 
     A library ``to_params()`` describes that constructor; a subclass with its own ``__init__`` is saved by
     its own constructor arguments instead (``to_params()`` returns None for it).

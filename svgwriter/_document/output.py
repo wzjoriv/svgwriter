@@ -73,7 +73,7 @@ class Output:
     def plain(self) -> Document:
         """A copy of the document made of SVG element classes only (see :meth:`Element.plain`).
 
-        Smart objects (layouts, shape classes, your own element subclasses) become the elements they
+        Components (layouts, shape classes, your own element subclasses) become the elements they
         draw, so the copy has the same drawing and saves without ``svgwriter:`` data.
 
         Returns

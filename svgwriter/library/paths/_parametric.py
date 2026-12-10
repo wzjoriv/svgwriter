@@ -2,7 +2,7 @@
 Parametric stars, polygons and arcs: paths that keep their parameters and redraw from them.
 
 The parameters are stored the way Inkscape stores them (``sodipodi:type`` and its companions), so the
-same path stays an editable star or arc when the file opens in Inkscape. Both are smart objects: a saved
+same path stays an editable star or arc when the file opens in Inkscape. Both are components: a saved
 file opens as a :class:`Star` or :class:`Arc` again.
 """
 
@@ -44,7 +44,7 @@ def _angle(radians: float) -> str:
     return format_number(radians, PARAMETER_PRECISION)
 
 
-class _Shape(Path, smart=False):
+class _Shape(Path, component=False):
     shape_type = ""
 
     def _parameter(self, name: str, default: float = 0.0) -> float:
@@ -83,7 +83,7 @@ class _Shape(Path, smart=False):
         self._set_parameters({"sodipodi:cy": float(value)})
 
 
-class Star(_Shape, smart="star"):
+class Star(_Shape, component="star"):
     """A star or regular polygon that keeps its parameters: assign one and the outline redraws.
 
     The parameters are stored with Inkscape's names, so the path is also an editable star in
@@ -320,7 +320,7 @@ class Star(_Shape, smart="star"):
         self._set_parameters({STAR_ROUNDED: float(value)})
 
 
-class Arc(_Shape, smart="arc"):
+class Arc(_Shape, component="arc"):
     """An ellipse, arc or pie slice that keeps its parameters: assign one and the outline redraws.
 
     The parameters are stored with Inkscape's names (``sodipodi:type="arc"``), so the path is also an

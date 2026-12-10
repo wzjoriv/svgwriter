@@ -9,7 +9,7 @@ After this module you can:
 | # | Lesson | You will build |
 |--:|---|---|
 | 6.1 | [Layout](01_layout/) | A calculator that lays itself out |
-| 6.2 | [Smart objects](02_smart_objects/) | A dial class saved and opened again as itself |
+| 6.2 | [Components](02_components/) | A dial class saved and opened again as itself |
 | 6.3 | [Shared definitions](03_shared_definitions/) | A flowchart whose arrows and gradients are written once |
 | 6.4 | [Project: dashboard card](04_project_dashboard/) | A weather station dashboard card |
 

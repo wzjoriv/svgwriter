@@ -48,7 +48,7 @@ def _width(style: tuple[object, ...], line: str) -> float:
     return known
 
 
-class TextBlock(Frame, smart="text_block"):
+class TextBlock(Frame, component="text_block"):
     """Text that breaks into lines to fit the width it is given, as real ``<text>`` with ``<tspan>`` lines.
 
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it

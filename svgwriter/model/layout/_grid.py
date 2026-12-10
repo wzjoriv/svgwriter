@@ -57,7 +57,7 @@ def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
     return [start + before + gap * index for index, before in enumerate(accumulate([0.0, *sizes[:-1]]))]
 
 
-class Grid(Frame, smart="grid"):
+class Grid(Frame, component="grid"):
     """Children in rows and columns, filled row by row.
 
     See :class:`Frame` for `padding`, `width`, `height` and `background`.

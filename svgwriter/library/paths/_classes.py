@@ -1,7 +1,7 @@
 """
 Shape classes that keep their parameters: assigning one redraws the shape, and saved files open as the class.
 
-Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draws) and is a smart object.
+Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draws) and is a component.
 """
 
 from __future__ import annotations
@@ -93,7 +93,7 @@ class _Parametric:
         self._draw_from(dict(self.__dict__[_PARAMS]))
 
 
-class RegularPolygon(_Parametric, Path, smart="regular_polygon"):
+class RegularPolygon(_Parametric, Path, component="regular_polygon"):
     """A regular polygon that keeps its parameters; see :func:`regular_polygon`.
 
     Parameters
@@ -186,7 +186,7 @@ class RegularPolygon(_Parametric, Path, smart="regular_polygon"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Gear(_Parametric, Polygon, smart="gear"):
+class Gear(_Parametric, Polygon, component="gear"):
     """A gear that keeps its parameters; see :func:`gear`.
 
     Parameters
@@ -233,7 +233,7 @@ class Gear(_Parametric, Polygon, smart="gear"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Arrow(_Parametric, Path, smart="arrow"):
+class Arrow(_Parametric, Path, component="arrow"):
     """An arrow that keeps its end points and head size; see :func:`arrow`.
 
     Parameters
@@ -282,7 +282,7 @@ class Arrow(_Parametric, Path, smart="arrow"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Heart(_Parametric, Path, smart="heart"):
+class Heart(_Parametric, Path, component="heart"):
     """A heart that keeps its centre and size; see :func:`heart`.
 
     Parameters
@@ -324,7 +324,7 @@ class Heart(_Parametric, Path, smart="heart"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Spiral(_Parametric, Path, smart="spiral"):
+class Spiral(_Parametric, Path, component="spiral"):
     """A spiral that keeps its turns and radii; see :func:`spiral`.
 
     Parameters
@@ -389,7 +389,7 @@ class Spiral(_Parametric, Path, smart="spiral"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Wave(_Parametric, Path, smart="wave"):
+class Wave(_Parametric, Path, component="wave"):
     """A wave line that keeps its parameters; see :func:`wave`.
 
     Parameters
@@ -431,7 +431,7 @@ class Wave(_Parametric, Path, smart="wave"):
                          "kind": kind})
 
 
-class Callout(_Parametric, Path, smart="callout"):
+class Callout(_Parametric, Path, component="callout"):
     """A speech bubble that keeps its box and tail; see :func:`callout`.
 
     Parameters
@@ -469,7 +469,7 @@ class Callout(_Parametric, Path, smart="callout"):
                          "corner_radius": corner_radius})
 
 
-class Cross(_Parametric, Polygon, smart="cross"):
+class Cross(_Parametric, Polygon, component="cross"):
     """A plus-shaped cross that keeps its size; see :func:`cross`.
 
     Parameters

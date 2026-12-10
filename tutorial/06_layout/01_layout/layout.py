@@ -87,7 +87,7 @@ both
 # %% [markdown]
 # Children can size themselves too. `svg.layout.item` pins a memory badge on the display's top-right
 # corner without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
-# at most two lines. Next: [6.2 Smart objects](../02_smart_objects/smart_objects.py) makes shapes of your own that
+# at most two lines. Next: [6.2 Components](../02_components/components.py) makes shapes of your own that
 # survive saving.
 
 # %%

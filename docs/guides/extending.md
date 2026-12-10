@@ -35,7 +35,7 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array, joining `svg.renderers` | `svgwriter.renderer` |
 | `svg.registry.project_preset` | `svg.project.Preset` starter folders (`svgwriter new --preset`), joining `svg.project.presets` | `svgwriter.project_preset` |
 | `svg.registry.command` | click commands for the `svgwriter` command line | `svgwriter.command` |
-| `svg.registry.smart` | element subclasses saved with their arguments and rebuilt on opening; every subclass joins when defined ([smart objects](smart-objects.md)) | `svgwriter.smart` |
+| `svg.registry.component` | element subclasses saved with their arguments and rebuilt on opening; every subclass joins when defined ([components](components.md)) | `svgwriter.component` |
 
 `svg.registry.KINDS` maps each preset kind to its registry. The catalogues (what you browse: `svg.themes`, `svg.formats`,
 `svg.renderers`, `svg.project.presets`, `svg.patterns`, ...) look entries up, built-in and registered alike;

@@ -1,21 +1,21 @@
-"""# Smart objects
+# Components
 
 You will build: a dial of your own as a class, saved to a file and opened again as the same class, ready to
 change, plus objects from your own code that draw themselves.
 
-Run it from this folder with ``python smart_objects.py``, or open ``smart_objects.ipynb``.
-"""
+Run it from this folder with ``python components.py``, or open ``components.ipynb``.
 
+```python
 import numpy as np
 
 import svgwriter as svg
+```
 
-# %% [markdown]
-# Make your own shape by subclassing `svg.Group`: the constructor takes the settings and adds the parts.
-# That is all a smart object needs. The coloured arc is a dashed ring: one dash as long as *value* of the
-# ring's length, then a gap for the rest.
+Make your own shape by subclassing `svg.Group`: the constructor takes the settings and adds the parts.
+That is all a component needs. The coloured arc is a dashed ring: one dash as long as *value* of the
+ring's length, then a gap for the rest.
 
-# %%
+```python
 FONT = "Arial, Helvetica, sans-serif"
 RING = 2 * np.pi * 42  # the length of a ring of radius 42
 
@@ -33,38 +33,50 @@ class Dial(svg.Group):
 
 
 Dial(0.72)
+```
 
-# %% [markdown]
-# Use it like any shape: add a few to a document, move them and save the file.
+<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="200"></p>
 
-# %%
+Use it like any shape: add a few to a document, move them and save the file.
+
+```python
 doc = svg.Document(340, 120)
 doc.rect(0, 0, 340, 120, fill="#f8fafc")
 for index, (value, color) in enumerate(((0.25, "#f43f5e"), (0.6, "#f59e0b"), (0.9, "#10b981"))):
     doc.add(Dial(value, color=color)).translate(10 + index * 110, 10)
 doc.save("02_dials.svg")
 doc
+```
 
-# %% [markdown]
-# Open the file again: the dials come back as `Dial` objects, not a pile of circles. Every other program sees
-# an ordinary SVG group.
+<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="340"></p>
 
-# %%
+Open the file again: the dials come back as `Dial` objects, not a pile of circles. Every other program sees
+an ordinary SVG group.
+
+```python
 opened = svg.Document.open("02_dials.svg")
 print([type(element).__name__ for element in opened])
+```
 
-# %% [markdown]
-# `plain=True` opens everything as plain SVG elements instead, for when you only want the drawing.
+```text
+['Rect', 'Dial', 'Dial', 'Dial']
+```
 
-# %%
+`plain=True` opens everything as plain SVG elements instead, for when you only want the drawing.
+
+```python
 plain = svg.Document.open("02_dials.svg", plain=True)
 print([type(element).__name__ for element in plain])
+```
 
-# %% [markdown]
-# Your own classes can also draw themselves without subclassing: a `__svgwriter__` method returns what to
-# draw, and `add` accepts the object.
+```text
+['Rect', 'Group', 'Group', 'Group']
+```
 
-# %%
+Your own classes can also draw themselves without subclassing: a `__svgwriter__` method returns what to
+draw, and `add` accepts the object.
+
+```python
 class Thermometer:
     """A thermometer reading *degrees* from 0 to 40."""
 
@@ -76,14 +88,13 @@ class Thermometer:
         return svg.group(svg.rect(14, 0, 12, 90, rx=6, fill="#e2e8f0"),
                          svg.rect(14, 90 - level, 12, level, rx=6, fill="#ef4444"),
                          svg.circle(20, 96, 12, fill="#ef4444"))
+```
 
+Objects that show themselves in Jupyter with `_repr_svg_` or `_repr_png_` work too, and so does a plain
+numpy array of colours. The last item is a dial taken from the opened file: `opened[1]` is its first
+`Dial`, after the background rect.
 
-# %% [markdown]
-# Objects that show themselves in Jupyter with `_repr_svg_` or `_repr_png_` work too, and so does a plain
-# numpy array of colours. The last item is a dial taken from the opened file: `opened[1]` is its first
-# `Dial`, after the background rect.
-
-# %%
+```python
 class Swatch:
     """Anything that renders itself with ``_repr_svg_``."""
 
@@ -103,10 +114,13 @@ board.add(Swatch()).place(90, 15, at="top_left")
 board.add(heat).scale(1.5).place(210, 15, at="top_left")
 board.add(opened[1].clone()).place(320, 15, at="top_left")
 board
+```
 
-# %% [markdown]
-# Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/shared_definitions.py) writes arrows and
-# gradients once and reuses them.
+<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="440"></p>
 
-# %%
+Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/) writes arrows and
+gradients once and reuses them.
+
+```python
 board.save("02_board.svg")
+```

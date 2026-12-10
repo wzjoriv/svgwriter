@@ -90,7 +90,7 @@ print(moved.tag)
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Callout`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
-again ([smart objects](smart-objects.md)). Add shapes of your own with `@svg.registry.shape`.
+again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
 `star(10, 4)`, `gear(20, teeth=8)`, `regular_polygon(10, 6)`, `heart(10)`, `cross(10)`, `dot()`), and a point
