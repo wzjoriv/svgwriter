@@ -1350,6 +1350,48 @@ is built, and rebuilt from the document’s theme when a document with another p
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.filters.elevation">
+<span class="sig-name descname"><span class="pre">elevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Opacity</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'filter.shadow'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.filters.Filter" title="svgwriter.model.elements.filters.Filter"><span class="pre">Filter</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/filters/_shadows.html#elevation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.filters.elevation" title="Link to this definition">¶</a></dt>
+<dd><p>Lift the element off the page: a tight contact shade under a soft shadow falling below it.</p>
+<p>Two shadows layer as under a real light: an ambient one hugging the shape and a key one that drops
+and spreads with the height. Level 1 suits cards, 2 raised controls and 3 overlays such as menus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – How high the element floats; the drops and blurs grow in proportion. Defaults to 1.</p></li>
+<li><p><strong>color</strong> – As for <a class="reference internal" href="#svgwriter.library.filters.drop_shadow" title="svgwriter.library.filters.drop_shadow"><code class="xref py py-func docutils literal notranslate"><span class="pre">drop_shadow()</span></code></a>.</p></li>
+<li><p><strong>opacity</strong> – As for <a class="reference internal" href="#svgwriter.library.filters.drop_shadow" title="svgwriter.library.filters.drop_shadow"><code class="xref py py-func docutils literal notranslate"><span class="pre">drop_shadow()</span></code></a>.</p></li>
+<li><p><strong>role</strong> – As for <a class="reference internal" href="#svgwriter.library.filters.drop_shadow" title="svgwriter.library.filters.drop_shadow"><code class="xref py py-func docutils literal notranslate"><span class="pre">drop_shadow()</span></code></a>.</p></li>
+<li><p><strong>**kwargs</strong> – As for <a class="reference internal" href="#svgwriter.library.filters.drop_shadow" title="svgwriter.library.filters.drop_shadow"><code class="xref py py-func docutils literal notranslate"><span class="pre">drop_shadow()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Filter</em> – The elevation filter.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.filters.drop_shadow" title="svgwriter.library.filters.drop_shadow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drop_shadow</span></code></a></dt><dd><p>A single offset shadow.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Themes give their <code class="docutils literal notranslate"><span class="pre">card</span></code>, <code class="docutils literal notranslate"><span class="pre">raised</span></code> and <code class="docutils literal notranslate"><span class="pre">overlay</span></code> roles levels 1, 2 and 3, so a layout with
+<code class="docutils literal notranslate"><span class="pre">shadow=&quot;card&quot;</span></code> floats without any filter code.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lifted</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">elevation</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">child</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dy"</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">lifted</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"feOffset"</span><span class="p">]</span>
+<span class="go">[1.0, 4.0]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-36-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.library.filters.emboss">
 <span class="sig-name descname"><span class="pre">emboss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.filters.Filter" title="svgwriter.model.elements.filters._filter.Filter"><span class="pre">Filter</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/filters/_edges.html#emboss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.filters.emboss" title="Link to this definition">¶</a></dt>
 <dd><p>A stamped-relief look: edges facing the light brighten, the others darken.</p>
@@ -1470,7 +1512,7 @@ to True.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-40-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-41-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1535,7 +1577,7 @@ become bridges.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-42-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-43-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2326,7 +2368,7 @@ the document’s <code class="docutils literal notranslate"><span class="pre">&l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-72-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-73-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2362,7 +2404,7 @@ draws black.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-73-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-74-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2565,7 +2607,7 @@ file; the catalogue is for completion, previews and arithmetic (<code class="doc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-81-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-82-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2653,7 +2695,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-84-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-85-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2678,7 +2720,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-85-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-86-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2709,7 +2751,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-86-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-87-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2734,7 +2776,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-87-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-88-0-0.svg" />
 </figure>
 <p class="rubric">Notes</p>
 <p>SVG cannot blur what lies behind an element, so the glass is a translucent sheen rather than frosted
@@ -2761,7 +2803,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-88-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-89-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2786,7 +2828,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-89-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-90-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2814,7 +2856,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-90-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-91-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2841,7 +2883,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-91-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-92-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2866,7 +2908,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-92-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-93-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2891,7 +2933,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-93-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-94-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2916,7 +2958,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-94-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-95-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2943,7 +2985,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-95-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-96-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2967,7 +3009,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-96-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-97-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3505,6 +3547,7 @@ under <code class="docutils literal notranslate"><span class="pre">svg.registry.
 <li><a class="reference internal" href="#svgwriter.library.filters.displace"><code class="docutils literal notranslate"><span class="pre">displace()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.filters.drop_shadow"><code class="docutils literal notranslate"><span class="pre">drop_shadow()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.filters.duotone"><code class="docutils literal notranslate"><span class="pre">duotone()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.filters.elevation"><code class="docutils literal notranslate"><span class="pre">elevation()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.filters.emboss"><code class="docutils literal notranslate"><span class="pre">emboss()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.filters.erode"><code class="docutils literal notranslate"><span class="pre">erode()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.filters.faded"><code class="docutils literal notranslate"><span class="pre">faded()</span></code></a></li>

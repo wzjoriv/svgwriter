@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="116" height="36" viewBox="-8 -8 116 36" version="1.1">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;item&quot;:{&quot;grow&quot;:1.0}}}],&quot;width&quot;:100,&quot;gap&quot;:4}" svgwriter:hash="3de49b7861d8226f">
-    <rect x="0" y="0" width="20" height="10"/>
-    <rect x="0" y="0" width="76" height="10" transform="translate(24)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="121.9351" viewBox="-2 -2 104 63.4062" version="1.1">
+  <style id="s2e1ff2-svgwriter-theme" type="text/css">.s2e1ff2-role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:10,&quot;fill&quot;:&quot;surface&quot;,&quot;gap&quot;:6,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="8afd45e150bb6dbc">
+    <rect x="0" y="0" width="100" height="59.4062" class="s2e1ff2-role-surface" fill="#f4f6f8" stroke="none"/>
+    <text font-size="12" transform="translate(10 20.8633)">Total</text>
+    <rect x="0" y="0" width="80" height="20" rx="4" transform="translate(10 29.4062)"/>
   </g>
 </svg>

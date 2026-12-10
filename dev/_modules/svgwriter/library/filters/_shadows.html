@@ -337,7 +337,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opacity</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ColorMatrixType</span><span class="p">,</span>
     <span class="n">CompositeOperator</span><span class="p">,</span>
+    <span class="n">FeColorMatrix</span><span class="p">,</span>
     <span class="n">FeComposite</span><span class="p">,</span>
     <span class="n">FeGaussianBlur</span><span class="p">,</span>
     <span class="n">FeMerge</span><span class="p">,</span>
@@ -350,6 +352,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
     <span class="n">DEFAULT_OFFSET</span><span class="p">,</span>
+    <span class="n">ELEVATION_AMBIENT</span><span class="p">,</span>
+    <span class="n">ELEVATION_KEY</span><span class="p">,</span>
+    <span class="n">ELEVATION_REGION</span><span class="p">,</span>
     <span class="n">FALLBACK_SHADOW</span><span class="p">,</span>
     <span class="n">LONG_SHADOW_EXTENT</span><span class="p">,</span>
     <span class="n">LONG_SHADOW_LENGTH</span><span class="p">,</span>
@@ -362,7 +367,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"blur"</span><span class="p">,</span> <span class="s2">"drop_shadow"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">,</span> <span class="s2">"inner_shadow"</span><span class="p">,</span> <span class="s2">"long_shadow"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"blur"</span><span class="p">,</span> <span class="s2">"drop_shadow"</span><span class="p">,</span> <span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">,</span> <span class="s2">"inner_shadow"</span><span class="p">,</span> <span class="s2">"long_shadow"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="blur">
@@ -486,6 +491,63 @@
     <span class="n">tint</span> <span class="o">=</span> <span class="n">flood</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">FALLBACK_SHADOW</span><span class="p">)</span>
     <span class="n">shadow</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">tint</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">blurred</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">tint</span><span class="p">,</span> <span class="n">shadow</span><span class="p">,</span> <span class="n">FeMerge</span><span class="p">(</span><span class="n">shadow</span><span class="p">,</span> <span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="elevation">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.elevation">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">elevation</span><span class="p">(</span><span class="n">level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+              <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SHADOW_ROLE</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lift the element off the page: a tight contact shade under a soft shadow falling below it.</span>
+
+<span class="sd">    Two shadows layer as under a real light: an ambient one hugging the shape and a key one that drops</span>
+<span class="sd">    and spreads with the height. Level 1 suits cards, 2 raised controls and 3 overlays such as menus.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    level : float, optional</span>
+<span class="sd">        How high the element floats; the drops and blurs grow in proportion. Defaults to 1.</span>
+<span class="sd">    color, opacity, role, **kwargs</span>
+<span class="sd">        As for :func:`drop_shadow`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The elevation filter.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    drop_shadow : A single offset shadow.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Themes give their ``card``, ``raised`` and ``overlay`` roles levels 1, 2 and 3, so a layout with</span>
+<span class="sd">    ``shadow="card"`` floats without any filter code.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; lifted = svg.filters.elevation(2)</span>
+<span class="sd">    &gt;&gt;&gt; [child.get("dy") for child in lifted.children if child.tag == "feOffset"]</span>
+<span class="sd">    [1.0, 4.0]</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ELEVATION_REGION</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">shadows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">drop</span><span class="p">,</span> <span class="n">spread</span><span class="p">,</span> <span class="n">strength</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ELEVATION_AMBIENT</span><span class="p">,</span> <span class="n">ELEVATION_KEY</span><span class="p">):</span>
+        <span class="n">blurred</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">spread</span> <span class="o">*</span> <span class="n">level</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+        <span class="n">shade</span><span class="p">:</span> <span class="n">Element</span> <span class="o">=</span> <span class="n">FeOffset</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">drop</span> <span class="o">*</span> <span class="n">level</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">blurred</span><span class="p">)</span>
+        <span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">blurred</span><span class="p">,</span> <span class="n">shade</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">strength</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">shade</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">18</span> <span class="o">+</span> <span class="p">[</span><span class="n">strength</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">in_</span><span class="o">=</span><span class="n">shade</span><span class="p">)</span>
+            <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">shade</span><span class="p">)</span>
+        <span class="n">tint</span> <span class="o">=</span> <span class="n">flood</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">FALLBACK_SHADOW</span><span class="p">)</span>
+        <span class="n">shadow</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">tint</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">shade</span><span class="p">)</span>
+        <span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">tint</span><span class="p">,</span> <span class="n">shadow</span><span class="p">]</span>
+        <span class="n">shadows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">shadow</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">,</span> <span class="n">FeMerge</span><span class="p">(</span><span class="o">*</span><span class="n">shadows</span><span class="p">,</span> <span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 

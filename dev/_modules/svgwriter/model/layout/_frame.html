@@ -327,7 +327,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.model.layout._frame</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">``Frame``: the base of layout groups (padding, size, background, lazy arranging) and ``settle``.</span>
+<span class="sd">``Frame``: the base of layout groups (padding, size, the box behind them, lazy arranging) and ``settle``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -338,17 +338,17 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">keeps_constructor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ELEVATION_ROLES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">LAYOUT_PASS</span><span class="p">,</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">GEOMETRY</span><span class="p">,</span> <span class="n">MEASURES</span><span class="p">,</span> <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">VISUAL</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._items</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span><span class="p">,</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">pin_point</span><span class="p">,</span> <span class="n">prepare</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">relative</span><span class="p">,</span> <span class="n">resolve</span><span class="p">,</span> <span class="n">user_scale</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">measuring</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resize</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span><span class="p">,</span> <span class="n">PaintLike</span>
@@ -462,7 +462,8 @@
 <span class="w">    </span><span class="sd">"""Arrange every layout group under *root* and keep that arrangement for the block.</span>
 
 <span class="sd">    Measuring inside the block (output asks each group for its box while writing) reuses the</span>
-<span class="sd">    arrangement instead of laying the tree out again, so the tree must not change inside it.</span>
+<span class="sd">    arrangement instead of laying the tree out again, groups that were already arranged included, so</span>
+<span class="sd">    changes inside the block (output's role effects) do not move anything.</span>
 <span class="sd">    Joins an enclosing block.</span>
 
 <span class="sd">    Parameters</span>
@@ -486,8 +487,11 @@
 <span class="sd">    ...     stack.bbox.height</span>
 <span class="sd">    25.0</span>
 <span class="sd">    """</span>
-    <span class="k">with</span> <span class="n">_layout_pass</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">_layout_pass</span><span class="p">()</span> <span class="k">as</span> <span class="n">done</span><span class="p">:</span>
         <span class="n">settle</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">Frame</span><span class="p">):</span>
+                <span class="n">done</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="n">element</span><span class="p">)</span>
         <span class="k">yield</span></div>
 
 
@@ -522,22 +526,21 @@
 <span class="sd">    clip : bool, optional</span>
 <span class="sd">        Clip the content to the frame's box, so nothing paints outside it and the parent</span>
 <span class="sd">        measures the frame by its box alone. Defaults to False.</span>
-<span class="sd">    background : Element, str, Color or paint, optional</span>
-<span class="sd">        A shape sized to the frame and drawn behind the children, or a plain rect filled with</span>
-<span class="sd">        a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a</span>
-<span class="sd">        :class:`~svgwriter.Color`) or a gradient or pattern. A string that parses as a colour</span>
-<span class="sd">        is a colour; any other string is a role name. Defaults to None.</span>
-<span class="sd">    fill, stroke : str, Color or paint, optional</span>
-<span class="sd">        Box shorthands: the frame draws its own background rect in this fill and outline</span>
-<span class="sd">        (``fill="white", stroke="#ddd"``), with no `background` needed. With a role name or</span>
-<span class="sd">        colour `background` they style the rect it makes (`fill` with a colour `background`</span>
-<span class="sd">        raises: give the colour once); an element `background` is drawn as given. They paint</span>
-<span class="sd">        the box on every layout, text blocks included (whose text takes `text_fill`). Defaults to None.</span>
+<span class="sd">    fill : str, Color or paint, optional</span>
+<span class="sd">        Fill of the frame's :attr:`box`, the rect sized to the frame behind the children: a theme</span>
+<span class="sd">        role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)</span>
+<span class="sd">        or a gradient or pattern. A string that parses as a colour is a colour; any other string is</span>
+<span class="sd">        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.</span>
+<span class="sd">    stroke : str, Color or paint, optional</span>
+<span class="sd">        Outline of the box. Defaults to None.</span>
 <span class="sd">    stroke_width : length, optional</span>
-<span class="sd">        Outline width of the background rect. Defaults to None.</span>
+<span class="sd">        Outline width of the box. Defaults to None.</span>
 <span class="sd">    radius : length, optional</span>
-<span class="sd">        Corner radius of the background rect the frame makes (from `fill`, `stroke` or a role</span>
-<span class="sd">        name, colour or paint `background`). Defaults to None (square corners).</span>
+<span class="sd">        Corner radius of the box. Defaults to None (square corners, or the shadow role's radius).</span>
+<span class="sd">    shadow : {"card", "raised", "overlay"}, optional</span>
+<span class="sd">        Elevation of the box: the theme's shadow token of that level, from the role of the same name</span>
+<span class="sd">        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a</span>
+<span class="sd">        `fill`, the box also takes that role's panel look. Defaults to None.</span>
 <span class="sd">    measure : {"visual", "geometry"}, optional</span>
 <span class="sd">        The box children take up: ``"visual"`` includes what paints outside the geometry</span>
 <span class="sd">        (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects</span>
@@ -560,15 +563,16 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), background="surface")</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), fill="surface", shadow="card")</span>
 <span class="sd">    &gt;&gt;&gt; card.bbox</span>
 <span class="sd">    BBox(x=0.0, y=0.0, width=56.0, height=18.0)</span>
 
-<span class="sd">    A rounded card from the box shorthands:</span>
+<span class="sd">    A rounded tile; anything the box parameters do not cover goes through :attr:`box`:</span>
 
 <span class="sd">    &gt;&gt;&gt; tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)</span>
-<span class="sd">    &gt;&gt;&gt; tile.background.rx, tile.background.bbox.width</span>
-<span class="sd">    (8.0, 52.0)</span>
+<span class="sd">    &gt;&gt;&gt; tile.box.stroke_dasharray = "4 2"</span>
+<span class="sd">    &gt;&gt;&gt; tile.box.rx, tile.box.bbox.width, tile.box.stroke_dasharray</span>
+<span class="sd">    (8.0, 52.0, '4 2')</span>
 <span class="sd">    """</span>
 
     <span class="n">arranges_children</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -578,11 +582,9 @@
     <span class="n">_arranging</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">_stamp</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">"""The generation and context of the last clean arrangement; it holds while both are unchanged."""</span>
-    <span class="n">_background_child</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">_background_value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">"""What `background` was given (role name, paint or element), so the box shorthands can rebuild the rect."""</span>
-    <span class="n">_box</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="w">    </span><span class="sd">"""The box shorthands that are set (`fill`, `stroke`, `stroke_width`, `radius`); replaced, never mutated."""</span>
+    <span class="n">_box_child</span><span class="p">:</span> <span class="n">Rect</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_box_options</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="w">    </span><span class="sd">"""The box parameters that are set (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`); replaced, never mutated."""</span>
     <span class="n">_stretched</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">_referred</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">_min_width</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -597,8 +599,8 @@
         <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"padding"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
         <span class="s2">"min_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"min_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"max_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"min_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"min_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
         <span class="s2">"max_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"max_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"aspect_ratio"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"clip"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"clipped"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
-        <span class="s2">"background"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_background_parameter"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_fill"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-        <span class="s2">"stroke"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_stroke"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_stroke_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"fill"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_fill"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_stroke"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_box_stroke_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"shadow"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"shadow"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
         <span class="s2">"measure"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"measure"</span><span class="p">,</span> <span class="n">VISUAL</span><span class="p">)}</span>
 <span class="w">    </span><span class="sd">"""Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""</span>
 
@@ -614,17 +616,18 @@
         <span class="n">max_height</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">aspect_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">clip</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="n">background</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stroke</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stroke_width</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">radius</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">shadow</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">Frame</span><span class="o">.</span><span class="n">made</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">measure</span> <span class="o">=</span> <span class="n">measure</span>
-        <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">fill</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">}</span>
+        <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">fill</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">,</span>
+                               <span class="s2">"shadow"</span><span class="p">:</span> <span class="n">_check_shadow</span><span class="p">(</span><span class="n">shadow</span><span class="p">)}</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">edges</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span> <span class="o">=</span> <span class="n">padding</span>
@@ -642,8 +645,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">aspect_ratio</span>
         <span class="k">if</span> <span class="n">clip</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">clipped</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_box</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>  <span class="c1"># type: ignore[misc]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="n">background</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>  <span class="c1"># type: ignore[misc]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_build_box</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Frame.to_params">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Frame.to_params">[docs]</a>
@@ -909,7 +912,7 @@
 <span class="sd">        4.0</span>
 <span class="sd">        """</span>
         <span class="n">child</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_child</span><span class="p">:</span>
             <span class="n">slots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">item</span> <span class="ow">is</span> <span class="n">child</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">):</span>
                 <span class="n">slots</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
@@ -943,7 +946,7 @@
 <span class="sd">        2.0</span>
 <span class="sd">        """</span>
         <span class="n">child</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_child</span><span class="p">:</span>
             <span class="n">slots</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">child</span><span class="p">]</span>
             <span class="n">position</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="n">child</span><span class="p">)</span>
             <span class="n">later</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]}</span>
@@ -954,22 +957,22 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The child elements, without the :attr:`background` (``frame[0]`` is the first child).</span>
+<span class="w">        </span><span class="sd">"""The child elements, without the :attr:`box` (``frame[0]`` is the first child).</span>
 
-<span class="sd">        ``frame.children`` still lists every node, background included, in drawing order.</span>
+<span class="sd">        ``frame.children`` still lists every node, the box included, in drawing order.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.circle(0, 0, 2), padding=2, background="surface")</span>
-<span class="sd">        &gt;&gt;&gt; card[0].tag, len(card), card.background.tag, len(card.children)</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.circle(0, 0, 2), padding=2, fill="surface")</span>
+<span class="sd">        &gt;&gt;&gt; card[0].tag, len(card), card.box.tag, len(card.children)</span>
 <span class="sd">        ('circle', 1, 'rect', 2)</span>
 <span class="sd">        """</span>
-        <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">background</span><span class="p">)</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">box</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_slot_list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
         <span class="n">slots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_slots"</span><span class="p">,</span> <span class="p">[])</span>
@@ -992,8 +995,8 @@
 <span class="sd">        &gt;&gt;&gt; [child.tag for child in row], [child.tag for child in row.slots]</span>
 <span class="sd">        (['circle', 'rect'], ['rect', 'circle'])</span>
 <span class="sd">        """</span>
-        <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-        <span class="n">current</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">background</span><span class="p">]</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">box</span><span class="p">]</span>
         <span class="n">present</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">current</span><span class="p">}</span>
         <span class="n">slots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()</span>
         <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">}</span>
@@ -1061,79 +1064,64 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">background</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The shape behind the children, sized to the frame; assign a shape, a paint or None.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">box</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rect</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The rect behind the children, sized to the frame and drawn first; None until a box parameter makes one.</span>
 
-<span class="sd">        A rect or image takes the frame's size; any other shape is scaled to fill it. A role</span>
-<span class="sd">        name, colour, gradient or pattern becomes a plain rect in that role or fill; a string</span>
-<span class="sd">        that parses as a colour (``"#eef"``, ``"tomato"``) is a colour, any other a role name.</span>
+<span class="sd">        `fill`, `stroke` or `shadow` make it (`stroke_width` and `radius` only style it). It is a plain</span>
+<span class="sd">        :class:`~svgwriter.Rect` and never a layout slot: set anything the box parameters do not cover</span>
+<span class="sd">        on it (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since</span>
+<span class="sd">        arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5)</span>
-<span class="sd">        &gt;&gt;&gt; card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")</span>
-<span class="sd">        &gt;&gt;&gt; card.background.bbox</span>
-<span class="sd">        BBox(x=0.0, y=0.0, width=40.0, height=20.0)</span>
-<span class="sd">        &gt;&gt;&gt; card.background = "#eef"</span>
-<span class="sd">        &gt;&gt;&gt; str(card.background.fill)</span>
-<span class="sd">        '#eeeeff'</span>
+<span class="sd">        &gt;&gt;&gt; card.box is None</span>
+<span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; card.fill = "#eef"</span>
+<span class="sd">        &gt;&gt;&gt; card.box.bbox, str(card.box.fill)</span>
+<span class="sd">        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), '#eeeeff')</span>
 <span class="sd">        """</span>
-        <span class="n">child</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span>
+        <span class="n">child</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_child</span>
         <span class="k">return</span> <span class="n">child</span> <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="bp">self</span> <span class="k">else</span> <span class="kc">None</span>
 
-    <span class="nd">@background</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">background</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s2">"fill"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
-                <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_is_color</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"background=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> and fill=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="p">[</span><span class="s1">'fill'</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> both colour the box; "</span>
-                             <span class="s2">"give the colour once"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_build_background</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_background</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Make the background child from the given `background` and the box shorthands."""</span>
-        <span class="n">old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-        <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
-        <span class="n">value</span> <span class="o">=</span> <span class="n">_background_shape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_background_child</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_background_parameter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The `background` to save: None or a role name or colour as given, else the drawn shape."""</span>
-        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span>
-        <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_box</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Make, restyle or remove the :attr:`box` for the box parameters; a kept rect keeps its other attributes."""</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span>
+        <span class="n">rect</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">name</span> <span class="ow">in</span> <span class="n">options</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">BOX_MAKERS</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">rect</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">rect</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_box_child</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">rect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">rect</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_box_child</span> <span class="o">=</span> <span class="n">rect</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">rect</span><span class="p">)</span>
+        <span class="n">_style_box</span><span class="p">(</span><span class="n">rect</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">item</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">name</span><span class="p">}</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">item</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">name</span><span class="p">}</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">box</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"fill"</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_is_color</span><span class="p">(</span><span class="n">background</span><span class="p">)):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fill=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> and background=</span><span class="si">{</span><span class="n">background</span><span class="si">!r}</span><span class="s2"> both colour the box; "</span>
-                                 <span class="s2">"give the colour once"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_box</span> <span class="o">=</span> <span class="n">box</span>  <span class="c1"># type: ignore[misc]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_build_background</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span> <span class="o">=</span> <span class="n">box</span>  <span class="c1"># type: ignore[misc]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_build_box</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_box_fill</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_box_stroke</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_box_stroke_width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
-<span class="w">        </span><span class="sd">"""Fill of the frame's background rect (a box shorthand), or None.</span>
+<span class="w">        </span><span class="sd">"""Fill of the frame's :attr:`box`: a role name, colour or paint, or None.</span>
 
 <span class="sd">        A :class:`~svgwriter.TextBlock`'s text colour is its ``text_fill``.</span>
 
@@ -1142,10 +1130,10 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2)</span>
 <span class="sd">        &gt;&gt;&gt; card.fill = "white"</span>
-<span class="sd">        &gt;&gt;&gt; str(card.background.fill), card.background.bbox.width</span>
+<span class="sd">        &gt;&gt;&gt; str(card.box.fill), card.box.bbox.width</span>
 <span class="sd">        ('white', 14.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
 
     <span class="nd">@fill</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1153,16 +1141,16 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stroke</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
-<span class="w">        </span><span class="sd">"""Outline of the frame's background rect (a box shorthand), or None.</span>
+<span class="w">        </span><span class="sd">"""Outline of the frame's :attr:`box`, or None.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 10, 10), stroke="#ddd")</span>
-<span class="sd">        &gt;&gt;&gt; str(card.background.stroke), str(card.background.fill)</span>
+<span class="sd">        &gt;&gt;&gt; str(card.box.stroke), str(card.box.fill)</span>
 <span class="sd">        ('#dddddd', 'none')</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
 
     <span class="nd">@stroke</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stroke</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1170,15 +1158,15 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stroke_width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
-<span class="w">        </span><span class="sd">"""Outline width of the frame's background rect (a box shorthand), or None.</span>
+<span class="w">        </span><span class="sd">"""Outline width of the frame's :attr:`box`, or None.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).background.stroke_width</span>
+<span class="sd">        &gt;&gt;&gt; svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).box.stroke_width</span>
 <span class="sd">        2.0</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">)</span>
 
     <span class="nd">@stroke_width</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stroke_width</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1186,23 +1174,39 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Corner radius of the background rect the frame makes, or None for square corners.</span>
-
-<span class="sd">        It rounds the rect made from the box shorthands or from a role name, colour or paint</span>
-<span class="sd">        `background`; an element given as `background` is drawn as given.</span>
+<span class="w">        </span><span class="sd">"""Corner radius of the frame's :attr:`box`, or None (square, or the radius of the `shadow` role).</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, background="surface", radius=6)</span>
-<span class="sd">        &gt;&gt;&gt; card.background.rx</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="surface", radius=6)</span>
+<span class="sd">        &gt;&gt;&gt; card.box.rx</span>
 <span class="sd">        6.0</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">)</span>
 
     <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_box</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shadow</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Elevation of the frame's :attr:`box`: ``"card"``, ``"raised"``, ``"overlay"`` or None.</span>
+
+<span class="sd">        The theme's role of that name gives the shadow, so a theme change restyles it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.text("Hi"), padding=8, shadow="raised")</span>
+<span class="sd">        &gt;&gt;&gt; card.box.classes</span>
+<span class="sd">        ['role-raised']</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shadow"</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
+
+    <span class="nd">@shadow</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shadow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_box</span><span class="p">(</span><span class="s2">"shadow"</span><span class="p">,</span> <span class="n">_check_shadow</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_stretch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
@@ -1273,7 +1277,7 @@
         <span class="n">constrained</span> <span class="o">=</span> <span class="n">bounds</span> <span class="o">!=</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_aspect_ratio</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">constrained</span><span class="p">:</span>
             <span class="n">outer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_constrain_outer</span><span class="p">(</span><span class="n">outer</span><span class="p">,</span> <span class="n">bounds</span><span class="p">)</span>
-        <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
         <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span>
         <span class="n">flowing</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">pin_point</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
         <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lay_out</span><span class="p">(</span><span class="n">flowing</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">pad</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
@@ -1285,8 +1289,8 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">_lay_out</span><span class="p">(</span><span class="n">flowing</span><span class="p">,</span> <span class="p">[</span><span class="n">fitted</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fitted</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">pad</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
                 <span class="n">size</span> <span class="o">=</span> <span class="n">fitted</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="p">(</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_fit_background</span><span class="p">(</span><span class="n">background</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_fit_box</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">flowing</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_place_pinned</span><span class="p">([</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">pin_point</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">],</span> <span class="n">pad</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span><span class="p">:</span>
@@ -1394,14 +1398,14 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_layout_box</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The box a parent layout gives this frame: :attr:`visual_bbox`, held to the frame's own</span>
-<span class="sd">        box on the axes its background or fixed size bounds, so children's effects paint outside."""</span>
+<span class="sd">        box on the axes its box or fixed size bounds, so children's effects paint outside."""</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_held</span><span class="p">():</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_painted_box</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_held_axes</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_held_axes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Axes on which the frame's own box (with its background's painting) bounds it in a parent layout:</span>
-<span class="sd">        both with a background, else the fixed sides."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Axes on which the frame's own box (with its :attr:`box`'s painting) bounds it in a parent layout:</span>
+<span class="sd">        both with a box, else the fixed sides."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_height</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 
@@ -1423,10 +1427,10 @@
                     <span class="n">painted</span> <span class="o">=</span> <span class="n">painted</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">held</span><span class="p">):</span>
                 <span class="n">own</span> <span class="o">=</span> <span class="n">geometry</span>
-                <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-                <span class="n">drawn</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="s2">"visual_bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
+                <span class="n">drawn</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">visual_bbox</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
                 <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">own</span> <span class="o">=</span> <span class="n">own</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">drawn</span><span class="p">)</span>    <span class="c1"># the background's own stroke and effects still count</span>
+                    <span class="n">own</span> <span class="o">=</span> <span class="n">own</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">drawn</span><span class="p">)</span>    <span class="c1"># the box's own stroke and effects still count</span>
                 <span class="k">if</span> <span class="n">held</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
                     <span class="n">painted</span> <span class="o">=</span> <span class="n">BBox</span><span class="p">(</span><span class="n">own</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">painted</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">own</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">painted</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">held</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
@@ -1450,19 +1454,12 @@
 <span class="w">        </span><span class="sd">"""Place *items* in the content box and return its size; subclasses implement the layout."""</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_fit_background</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fit_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rect</span><span class="p">:</span> <span class="n">Rect</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
-        <span class="k">if</span> <span class="n">resizable</span><span class="p">(</span><span class="n">background</span><span class="p">):</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">GEOMETRY</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">resize</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
-                <span class="n">move</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-            <span class="k">return</span>
-        <span class="n">local</span> <span class="o">=</span> <span class="n">background</span><span class="o">.</span><span class="n">local_bbox</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">local</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">local</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;</span> <span class="n">TOLERANCE</span> <span class="ow">or</span> <span class="n">local</span><span class="o">.</span><span class="n">height</span> <span class="o">&lt;</span> <span class="n">TOLERANCE</span><span class="p">:</span>
-            <span class="k">return</span>
-        <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span> <span class="o">=</span> <span class="n">width</span> <span class="o">/</span> <span class="n">local</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">/</span> <span class="n">local</span><span class="o">.</span><span class="n">height</span>
-        <span class="n">background</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="o">-</span><span class="n">local</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">sx</span><span class="p">,</span> <span class="o">-</span><span class="n">local</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">sy</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">rect</span><span class="p">,</span> <span class="n">GEOMETRY</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">resize</span><span class="p">(</span><span class="n">rect</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+            <span class="n">move</span><span class="p">(</span><span class="n">rect</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The frame's box: its local origin to its outer size.</span>
@@ -1520,23 +1517,21 @@
             <span class="k">yield</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The deep copy behind :meth:`clone`, keeping the layout settings and the background.</span>
+<span class="w">        </span><span class="sd">"""The deep copy behind :meth:`clone`, keeping the layout settings and the box.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="surface")</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="surface")</span>
 <span class="sd">        &gt;&gt;&gt; twin = card.clone()</span>
-<span class="sd">        &gt;&gt;&gt; twin.background is twin.children[0], twin.bbox == card.bbox</span>
+<span class="sd">        &gt;&gt;&gt; twin.box is twin.children[0], twin.bbox == card.bbox</span>
 <span class="sd">        (True, True)</span>
 <span class="sd">        """</span>
         <span class="n">duplicate</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
-        <span class="n">background</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">Frame</span><span class="p">)</span> <span class="ow">and</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">index</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="n">background</span><span class="p">)</span>
-            <span class="n">duplicate</span><span class="o">.</span><span class="n">_background_child</span> <span class="o">=</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background_value</span> <span class="ow">is</span> <span class="n">background</span><span class="p">:</span>
-                <span class="n">duplicate</span><span class="o">.</span><span class="n">_background_value</span> <span class="o">=</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">_background_child</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">Frame</span><span class="p">)</span> <span class="ow">and</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">index</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="n">box</span><span class="p">)</span>
+            <span class="n">duplicate</span><span class="o">.</span><span class="n">_box_child</span> <span class="o">=</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">Frame</span><span class="p">):</span>
             <span class="n">positions</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">):</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)}</span>
             <span class="n">duplicate</span><span class="o">.</span><span class="n">_slot_list</span><span class="p">()[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">duplicate</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="n">positions</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)]]</span>  <span class="c1"># type: ignore[misc]</span>
@@ -1546,8 +1541,10 @@
 
 
 
-<span class="n">BOX_PAINTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">)</span>
-<span class="sd">"""The box shorthands that make a background rect on their own (`radius` only rounds one)."""</span>
+<span class="n">BOX_MAKERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">)</span>
+<span class="n">ROLE_PREFIX</span> <span class="o">=</span> <span class="s2">"role-"</span>
+<span class="sd">"""The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""</span>
+<span class="sd">"""The box parameters that make a :attr:`Frame.box` (`stroke_width` and `radius` only style one)."""</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_color</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -1560,33 +1557,29 @@
     <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_background_shape</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The background child for *value* and the box shorthands in *box*.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_shadow</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *value* if it is an elevation role name or None, else raise ValueError naming them."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_choice</span>
 
-<span class="sd">    A shape is used as is; a role name or paint becomes a rect, which the shorthands (``fill``,</span>
-<span class="sd">    ``stroke``, ``stroke_width``, ``radius``) style; with *value* None they make a rect of their own.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gradient</span><span class="p">,</span> <span class="n">Pattern</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">ELEVATION_ROLES</span><span class="p">),</span> <span class="s2">"shadow"</span><span class="p">)</span>
 
-    <span class="n">box</span> <span class="o">=</span> <span class="n">box</span> <span class="ow">or</span> <span class="p">{}</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">Gradient</span><span class="p">,</span> <span class="n">Pattern</span><span class="p">)):</span>
-        <span class="k">return</span> <span class="n">value</span>
-    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">name</span> <span class="ow">in</span> <span class="n">box</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">BOX_PAINTS</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">rect</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">))</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_color</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-        <span class="n">rect</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s2">"fill"</span> <span class="ow">in</span> <span class="n">box</span><span class="p">:</span>
-            <span class="n">rect</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">box</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_style_box</span><span class="p">(</span><span class="n">rect</span><span class="p">:</span> <span class="n">Rect</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Give *rect* the roles, paints and radius of the box *options*, leaving its other attributes alone."""</span>
+    <span class="n">fill</span><span class="p">,</span> <span class="n">shadow</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">),</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shadow"</span><span class="p">)</span>
+    <span class="n">role</span> <span class="o">=</span> <span class="n">fill</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fill</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_color</span><span class="p">(</span><span class="n">fill</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">rect</span><span class="o">.</span><span class="n">classes</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ROLE_PREFIX</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="n">rect</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">rect</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
-    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">box</span><span class="p">:</span>
-            <span class="n">rect</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">box</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
-    <span class="k">if</span> <span class="s2">"radius"</span> <span class="ow">in</span> <span class="n">box</span><span class="p">:</span>
-        <span class="n">rect</span><span class="o">.</span><span class="n">rx</span> <span class="o">=</span> <span class="n">box</span><span class="p">[</span><span class="s2">"radius"</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">rect</span>
+        <span class="n">rect</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">roles</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">shadow</span><span class="p">,</span> <span class="n">role</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">roles</span><span class="p">:</span>
+        <span class="n">rect</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="o">*</span><span class="n">roles</span><span class="p">)</span>
+    <span class="n">rect</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">roles</span> <span class="ow">and</span> <span class="p">(</span><span class="n">role</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fill</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">fill</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">fill</span><span class="p">)</span>
+    <span class="n">rect</span><span class="o">.</span><span class="n">stroke</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
+    <span class="n">rect</span><span class="o">.</span><span class="n">stroke_width</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">)</span>
+    <span class="n">rect</span><span class="o">.</span><span class="n">rx</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>

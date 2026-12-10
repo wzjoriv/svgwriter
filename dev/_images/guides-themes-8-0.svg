@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80" version="1.1">
-  <style id="sbc2785-svgwriter-theme" type="text/css">.sbc2785-role-background { fill:#111827;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120" version="1.1">
+  <style id="s7f6754-svgwriter-theme" type="text/css">.s7f6754-role-background { fill:#111827;stroke:none }
+.s7f6754-role-pattern { fill:#99f6e4;stroke:none }
+.s7f6754-role-banner { fill:url(#role-banner-fill) }
+.s7f6754-role-panel { fill:url(#role-panel-fill);stroke:#515662 }</style>
   <defs>
-    <linearGradient id="sbc2785-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s7f6754-s7f6754-role-banner-fill" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#99f6e4"/>
       <stop offset="0.2" stop-color="#93deac"/>
       <stop offset="0.4" stop-color="#9fc271"/>
@@ -9,7 +12,15 @@
       <stop offset="0.8" stop-color="#b67a00"/>
       <stop offset="1" stop-color="#b45309"/>
     </linearGradient>
+    <pattern id="s7f6754-s7f6754-role-panel-fill" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
+      <circle cx="0" cy="0" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
+      <circle cx="13" cy="0" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
+      <circle cx="0" cy="13" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
+      <circle cx="13" cy="13" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
+    </pattern>
   </defs>
-  <rect x="0" y="0" width="200" height="80" class="sbc2785-role-background" fill="#111827" stroke="none"/>
-  <rect x="20" y="16" width="160" height="48" rx="8" fill="url(#sbc2785-linearGradient1) #a6ac5c"/>
+  <rect x="0" y="0" width="260" height="120" class="s7f6754-role-background" fill="#111827" stroke="none"/>
+  <rect x="16" y="16" width="110" height="88" rx="10" class="s7f6754-role-banner" fill="url(#role-banner-fill) #a6ac5c"/>
+  <rect x="140" y="16" width="104" height="88" class="s7f6754-role-panel" fill="url(#role-panel-fill) #99f6e4" stroke="#515662"/>
 </svg>

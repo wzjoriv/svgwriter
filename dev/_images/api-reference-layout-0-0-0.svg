@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="111" height="161.7969" viewBox="0 0 111 161.7969" version="1.1">
-  <style id="s3b0c05-svgwriter-theme" type="text/css">.s3b0c05-role-surface { fill:#f4f6f8;stroke:none }
-.s3b0c05-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;background&quot;:&quot;surface&quot;,&quot;gap&quot;:10}" svgwriter:hash="c9b8229c08289bae">
-    <rect x="0" y="0" width="111" height="161.7969" class="s3b0c05-role-surface" fill="#f4f6f8" stroke="none"/>
+  <style id="s461a8f-svgwriter-theme" type="text/css">.s461a8f-role-surface { fill:#f4f6f8;stroke:none }
+.s461a8f-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;surface&quot;,&quot;gap&quot;:10}" svgwriter:hash="c9b8229c08289bae">
+    <rect x="0" y="0" width="111" height="161.7969" class="s461a8f-role-surface" fill="#f4f6f8" stroke="none"/>
     <text font-size="16" transform="translate(12 26.4844)">Calculator</text>
     <g transform="translate(12 39.875)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]}],&quot;columns&quot;:3,&quot;gap&quot;:6}" svgwriter:hash="d16a4cc745c6c629">
-      <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2a03e99dbb427110">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2a03e99dbb427110">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">7</text>
       </g>
-      <g transform="translate(31.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="79c9a03c105651a8">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="79c9a03c105651a8">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">8</text>
       </g>
-      <g transform="translate(62.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8faa9f3fc2c2cac4">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8faa9f3fc2c2cac4">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">9</text>
       </g>
-      <g transform="translate(0.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b57786e310ffd6e6">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(0.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b57786e310ffd6e6">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">4</text>
       </g>
-      <g transform="translate(31.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="488d7f5a958e8ca0">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="488d7f5a958e8ca0">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">5</text>
       </g>
-      <g transform="translate(62.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9b81b5ed8d0b80b8">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.5 39.1406)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9b81b5ed8d0b80b8">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">6</text>
       </g>
-      <g transform="translate(0.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f327ea126872cadb">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(0.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f327ea126872cadb">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">1</text>
       </g>
-      <g transform="translate(31.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="18d007e37c261f5c">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="18d007e37c261f5c">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">2</text>
       </g>
-      <g transform="translate(62.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;background&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4bfd68987eef416c">
-        <rect x="0" y="0" width="24" height="31.6406" class="s3b0c05-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.5 77.7813)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;box&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4bfd68987eef416c">
+        <rect x="0" y="0" width="24" height="31.6406" class="s461a8f-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">3</text>
       </g>
     </g>

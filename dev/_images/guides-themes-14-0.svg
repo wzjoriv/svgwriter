@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <style id="s6538fb-svgwriter-theme" type="text/css">.s6538fb-role-box { fill:#f8f8f8;stroke:#bbbbbb;stroke-width:1px }
-.s6538fb-role-line { fill:none;stroke:#004b8d;stroke-width:0.5px }</style>
-  <rect x="10" y="10" width="128" height="85" rx="2" class="s6538fb-role-box" fill="#f8f8f8" stroke="#bbbbbb" stroke-width="1px"/>
-  <line x1="20" y1="52" x2="128" y2="52" class="s6538fb-role-line" fill="none" stroke="#004b8d" stroke-width="0.5px"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50" version="1.1">
+  <style id="se806c1-svgwriter-theme" type="text/css">.se806c1-role-badge { fill:#f6f4fe;font-size:21px;opacity:0.7 }</style>
+  <rect x="10" y="10" width="100" height="30" rx="15" style="stroke:#7c3aed;stroke-width:2" class="se806c1-role-badge" fill="#f6f4fe" font-size="21px" opacity="0.7" stroke="#7c3aed" stroke-width="2"/>
 </svg>

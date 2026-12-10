@@ -1,26 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="47.3097" viewBox="0.9272 9.7163 139.626 33.0283" version="1.1">
-  <style type="text/css">.s808267-filtered-1{filter:url(#s808267-filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="118.3898" viewBox="-16.2856 -8.6538 105.7284 62.5859" version="1.1">
+  <style type="text/css">.saa42a1-filtered-1{filter:url(#saa42a1-filter1)}</style>
   <defs>
-    <pattern id="s808267-pattern1" x="0" y="0" width="4.78" height="4.78" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="4.78" height="4.78" fill="#f3e9d2"/>
-      <circle cx="2.39" cy="2.39" r="0.974" fill="crimson"/>
-      <circle cx="0" cy="0" r="0.974" fill="crimson"/>
-      <circle cx="4.78" cy="0" r="0.974" fill="crimson"/>
-      <circle cx="0" cy="4.78" r="0.974" fill="crimson"/>
-      <circle cx="4.78" cy="4.78" r="0.974" fill="crimson"/>
-    </pattern>
-    <filter id="s808267-filter1" x="-18.89%" y="-90%" width="137.78%" height="280%" color-interpolation-filters="sRGB">
-      <feComponentTransfer id="s808267-feComponentTransfer1" result="feComponentTransfer1-out">
-        <feFuncR type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-        <feFuncG type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-        <feFuncB type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-      </feComponentTransfer>
-      <feColorMatrix result="feComponentTransfer4-out-alpha" in="feComponentTransfer1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feTurbulence id="s808267-feTurbulence1" baseFrequency="1.0169" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="s808267-feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
-      <feComposite id="s808267-feComposite1" in="feComponentTransfer1-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.3" k4="-0.15" result="feComposite1-out"/>
-      <feComposite in="feComposite1-out" in2="feComponentTransfer4-out-alpha" operator="in"/>
+    <filter id="saa42a1-filter1" x="-0.3478" y="-0.9" width="1.6956" height="2.8" color-interpolation-filters="sRGB">
+      <feFlood id="saa42a1-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="saa42a1-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="saa42a1-feGaussianBlur1" in="feComposite1-out" stdDeviation="7.641" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="saa42a1-feGaussianBlur2" in="feComposite1-out" stdDeviation="2.547" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="saa42a1-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feColorMatrix1-out"/>
+      </feMerge>
     </filter>
   </defs>
-  <text x="0" y="40" font-size="40" fill="url(#s808267-pattern1) crimson" stroke="crimson" stroke-width="0.708" class="s808267-filtered-1">RETRO</text>
+  <text x="0" y="30" font-size="30" fill="#feefc8" stroke="#fbbf24" stroke-width="0.849" class="saa42a1-filtered-1">Open<animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/></text>
 </svg>

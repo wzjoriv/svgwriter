@@ -386,7 +386,7 @@
 <span class="sd">    break. Lines are measured with the font that renders them. Font settings (``font_size``,</span>
 <span class="sd">    ``font_family``, ...) go on the block and the text inherits them; the text colour is</span>
 <span class="sd">    `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See</span>
-<span class="sd">    :class:`Frame` for `padding`, the size options, `background` and the box shorthands.</span>
+<span class="sd">    :class:`Frame` for `padding`, the size options and the box parameters.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -404,7 +404,7 @@
 <span class="sd">    text_fill, text_stroke : str, Color or paint, optional</span>
 <span class="sd">        Paint of the text itself (its ``fill`` and ``stroke``). Defaults to None (inherited).</span>
 <span class="sd">    **kwargs</span>
-<span class="sd">        `padding`, `width`, `min_width`, `max_width`, `background`, ... and ``&lt;g&gt;`` attributes.</span>
+<span class="sd">        `padding`, `width`, `min_width`, `max_width`, the box parameters, ... and ``&lt;g&gt;`` attributes.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -422,7 +422,7 @@
 <span class="sd">    &gt;&gt;&gt; column[0].bbox.width &lt;= 80</span>
 <span class="sd">    True</span>
 <span class="sd">    &gt;&gt;&gt; card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, radius=4)</span>
-<span class="sd">    &gt;&gt;&gt; str(card.text_fill), str(card.background.fill)</span>
+<span class="sd">    &gt;&gt;&gt; str(card.text_fill), str(card.box.fill)</span>
 <span class="sd">    ('#57534e', '#f5f5f4')</span>
 <span class="sd">    """</span>
 

@@ -449,7 +449,7 @@
 <span class="sd">    align : str, optional</span>
 <span class="sd">        The child's own alignment in place of the parent's: ``"start"``, ``"center"``,</span>
 <span class="sd">        ``"end"`` or ``"stretch"`` across a stack (vertically in a grid cell), or a point such</span>
-<span class="sd">        as ``"top_right"`` in an :class:`~svgwriter.Overlay`. Defaults to None.</span>
+<span class="sd">        as ``"top_right"`` in an :class:`~svgwriter.Box`. Defaults to None.</span>
 <span class="sd">    justify : {"start", "center", "end", "stretch"}, optional</span>
 <span class="sd">        The child's own horizontal placement in a grid cell. Defaults to None.</span>
 <span class="sd">    pin : str or (str, str), optional</span>
@@ -488,7 +488,7 @@
 <span class="sd">    &gt;&gt;&gt; field.bbox.width</span>
 <span class="sd">    76.0</span>
 <span class="sd">    &gt;&gt;&gt; badge = svg.layout.item(svg.circle(0, 0, 4), pin=("center", "top_right"))</span>
-<span class="sd">    &gt;&gt;&gt; card = svg.Overlay(svg.rect(0, 0, 40, 20), badge)</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.Box(svg.rect(0, 0, 40, 20), badge)</span>
 <span class="sd">    &gt;&gt;&gt; card.bbox.width, badge.bbox.x</span>
 <span class="sd">    (40.0, 36.0)</span>
 <span class="sd">    """</span>

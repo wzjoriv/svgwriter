@@ -1,30 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="279.875" height="209.875" viewBox="-49.9375 -33.0625 279.875 209.875" version="1.1">
-  <style type="text/css">.s3dd53a-filtered-1{filter:url(#s3dd53a-filter1)}</style>
-  <style id="s3dd53a-svgwriter-theme" type="text/css">.s3dd53a-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+  <style type="text/css">.sa16cec-filtered-1{filter:url(#sa16cec-filter1)}.sa16cec-filtered-2{filter:url(#sa16cec-filter2)}</style>
   <defs>
-    <linearGradient id="s3dd53a-linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
-      <stop offset="0" stop-opacity="0.45" stop-color="#ffffff"/>
-      <stop offset="0.1" stop-opacity="0.384" stop-color="#ffffff"/>
-      <stop offset="0.2" stop-opacity="0.318" stop-color="#ffffff"/>
-      <stop offset="0.3" stop-opacity="0.252" stop-color="#ffffff"/>
-      <stop offset="0.4" stop-opacity="0.186" stop-color="#ffffff"/>
-      <stop offset="0.5" stop-opacity="0.12" stop-color="#ffffff"/>
-      <stop offset="0.6" stop-opacity="0.186" stop-color="#ffffff"/>
-      <stop offset="0.7" stop-opacity="0.252" stop-color="#ffffff"/>
-      <stop offset="0.8" stop-opacity="0.318" stop-color="#ffffff"/>
-      <stop offset="0.9" stop-opacity="0.384" stop-color="#ffffff"/>
-      <stop offset="1" stop-opacity="0.45" stop-color="#ffffff"/>
+    <linearGradient id="sa16cec-linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.05" stop-color="#fde898"/>
+      <stop offset="0.1" stop-color="#fddd7f"/>
+      <stop offset="0.15" stop-color="#fdd163"/>
+      <stop offset="0.2" stop-color="#fec543"/>
+      <stop offset="0.25" stop-color="#ffb703"/>
+      <stop offset="0.3" stop-color="#ffa500"/>
+      <stop offset="0.35" stop-color="#ff9200"/>
+      <stop offset="0.4" stop-color="#ff7f00"/>
+      <stop offset="0.45" stop-color="#ff6b00"/>
+      <stop offset="0.5" stop-color="#fb5607"/>
+      <stop offset="0.55" stop-color="#f04a11"/>
+      <stop offset="0.6" stop-color="#e43e16"/>
+      <stop offset="0.65" stop-color="#d9311a"/>
+      <stop offset="0.7" stop-color="#cd231d"/>
+      <stop offset="0.75" stop-color="#c1121f"/>
+      <stop offset="0.8" stop-color="#af0f1c"/>
+      <stop offset="0.85" stop-color="#9d0b19"/>
+      <stop offset="0.9" stop-color="#8c0816"/>
+      <stop offset="0.95" stop-color="#7b0612"/>
+      <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="s3dd53a-filter1" x="-71" y="-71" width="322" height="252" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s3dd53a-feGaussianBlur1" in="SourceAlpha" stdDeviation="28.125" result="feGaussianBlur1-out"/>
-      <feOffset id="s3dd53a-feOffset1" in="feGaussianBlur1-out" dx="0" dy="16.875" result="feOffset1-out"/>
-      <feFlood id="s3dd53a-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s3dd53a-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s3dd53a-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="sa16cec-filter1" x="0.401" y="-0.9" width="0.7333" height="2.8" color-interpolation-filters="sRGB">
+      <feTurbulence id="sa16cec-feTurbulence1" baseFrequency="0.0307 0.0858" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
+        <animate attributeName="baseFrequency" values="0.0307 0.0858;0.0368 0.1226;0.027 0.1042;0.0307 0.0858" dur="1.2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="sa16cec-feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="4.078" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
+      <feGaussianBlur id="sa16cec-feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="3.262" result="feGaussianBlur1-out"/>
+      <feFlood id="sa16cec-feFlood1" flood-color="#ff7b00" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="sa16cec-feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="feDisplacementMap1-out"/>
+      </feMerge>
+    </filter>
+    <filter id="sa16cec-filter2" x="166.4" y="-3.6" width="67.2" height="67.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feTurbulence id="sa16cec-feTurbulence2" baseFrequency="0.0333 0.0933" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
+        <animate attributeName="baseFrequency" values="0.0333 0.0933;0.04 0.1333;0.0293 0.1133;0.0333 0.0933" dur="1.2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="sa16cec-feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="3.75" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
+      <feGaussianBlur id="sa16cec-feGaussianBlur2" in="feDisplacementMap2-out" stdDeviation="3" result="feGaussianBlur2-out"/>
+      <feFlood id="sa16cec-feFlood2" flood-color="#ff7b00" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="sa16cec-feComposite2" in="feFlood2-out" in2="feGaussianBlur2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="feDisplacementMap2-out"/>
       </feMerge>
     </filter>
   </defs>
-  <rect x="10" y="10" width="160" height="90" rx="14" fill="url(#s3dd53a-linearGradient1) #ffffff" stroke-opacity="0.7" stroke="#ffffff" stroke-width="3.375" class="s3dd53a-filtered-1"/>
+  <text x="10" y="40" font-size="28">carried <tspan visibility="hidden">sparks</tspan></text>
+  <text x="10" y="40" font-size="28" fill="url(#sa16cec-linearGradient1) #dc6826" class="sa16cec-filtered-1"><tspan visibility="hidden">carried </tspan>sparks</text>
+  <circle cx="200" cy="30" r="12" fill="url(#sa16cec-linearGradient1) #dc6826" class="sa16cec-filtered-2"/>
 </svg>

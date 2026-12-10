@@ -493,7 +493,7 @@
 <span class="w">    </span><span class="sd">"""Children in a row or column, with a gap, alignment across and distribution along the axis.</span>
 
 <span class="sd">    Use :class:`VStack` or :class:`HStack`; see :class:`Frame` for `padding`, `width`, `height`</span>
-<span class="sd">    and `background`.</span>
+<span class="sd">    and the box parameters (`fill`, `stroke`, `radius`, `shadow`).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -509,7 +509,7 @@
 <span class="sd">        Distribution of free space along the axis when the stack is larger than its content,</span>
 <span class="sd">        like CSS ``justify-content``. Defaults to ``"start"``.</span>
 <span class="sd">    **kwargs</span>
-<span class="sd">        `padding`, `width`, `height`, `background` and ``&lt;g&gt;`` attributes.</span>
+<span class="sd">        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``&lt;g&gt;`` attributes.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -762,7 +762,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),</span>
-<span class="sd">    ...                   gap=6, padding=10, align="stretch", background="surface")</span>
+<span class="sd">    ...                   gap=6, padding=10, align="stretch", fill="surface")</span>
 <span class="sd">    &gt;&gt;&gt; card.bbox.width, card[1].bbox.width</span>
 <span class="sd">    (100.0, 80.0)</span>
 <span class="sd">    """</span>

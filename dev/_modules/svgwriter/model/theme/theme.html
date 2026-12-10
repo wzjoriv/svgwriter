@@ -371,7 +371,13 @@
            <span class="s2">"remember_effect"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"theme_probe"</span><span class="p">]</span>
 
 
-<span class="n">THEMES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">Theme</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_builtin_themes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._builtin</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_builtins</span>
+
+    <span class="n">register_builtins</span><span class="p">()</span>
+
+
+<span class="n">THEMES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">Theme</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">,</span> <span class="n">_builtin_themes</span><span class="p">)</span>
 <span class="sd">"""The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""</span>
 <span class="n">themes</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Catalogue</span><span class="p">[</span><span class="n">Theme</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Catalogue</span><span class="p">(</span><span class="n">THEMES</span><span class="p">)</span>
 <span class="sd">"""Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""</span>
