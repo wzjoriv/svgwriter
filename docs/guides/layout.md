@@ -184,7 +184,8 @@ the child's point and the parent's point, so `pin=("center", "top_right")` centr
 
 A row of shelf price tags puts it together. Each tag is a `Box` around one column (so the box model draws
 the paper: `padding`, `fill`, `stroke`, `radius` and a `shadow`), and the ribbon is placed on the finished
-tag's corner by its points, outside the layout:
+tag's top-left corner by its points, outside the layout. The hole and the name share a column 140 wide
+with a gap that clears the ribbon, and a `TextBlock` wraps a long name to two lines inside it:
 
 ```python
 import svgwriter as svg
@@ -204,8 +205,10 @@ def barcode(seed):
 
 def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
     body = svg.VStack(
-        svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),        # the hole punch
-        svg.text(name.upper(), font_size=12, font_weight="700", letter_spacing=0.6, fill=INK),
+        svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),        # the hole punch
+                   svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
+                                 letter_spacing=0.6, text_fill=INK),
+                   gap=16, align="center", width=140),
         price(dollars, cents),
         svg.text(unit, font_size=11, fill="#57534e"),
         barcode(seed),
@@ -215,8 +218,8 @@ def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
                    radius=8, shadow="raised")
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
                     padding=(3, 8), fill=colour, radius=3)
-    corner = card.top_right
-    label.place(corner.x - 8, corner.y + 8, at="top_right")
+    corner = card.top_left
+    label.place(corner.x + 8, corner.y + 8, at="top_left")
     return svg.group(card, label)
 
 

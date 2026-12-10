@@ -107,10 +107,12 @@ def barcode(seed: int) -> svg.HStack:
 
 def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
         seed: int) -> svg.Group:
-    """One shelf tag on warm paper, with its ribbon on the top-right corner."""
+    """One shelf tag on warm paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
-        svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
-        svg.text(name.upper(), font_size=12, font_weight="700", letter_spacing=0.6, fill=INK),
+        svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
+                   svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
+                                 letter_spacing=0.6, text_fill=INK),
+                   gap=16, align="center", width=140),
         price(dollars, cents),
         svg.text(unit, font_size=11, fill="#57534e"),
         barcode(seed),
@@ -120,8 +122,8 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
                    radius=8, shadow="raised")
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
                     padding=(3, 8), fill=colour, radius=3)
-    corner = card.top_right
-    label.place(corner.x - 8, corner.y + 8, at="top_right")
+    corner = card.top_left
+    label.place(corner.x + 8, corner.y + 8, at="top_left")
     return svg.group(card, label)
 
 

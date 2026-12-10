@@ -135,3 +135,13 @@ def test_the_swatch_sheet_shows_role_effects() -> None:
     out = doc.to_string()
     assert out.count("<filter") >= 4
     assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep noir's colour
+
+
+@pytest.mark.parametrize("name", BUILTINS)
+@pytest.mark.parametrize("role", ELEVATION)
+def test_text_on_elevated_fills_meets_wcag_aa(name: str, role: str) -> None:
+    theme = svg.themes.get(name)
+    ground = theme.style(role)["fill"]
+    for text, least in (("text", 4.5), ("caption", 4.5), ("link", 4.5), ("title", 3.0)):
+        low, high = sorted((theme.style(text)["fill"].luminance, ground.luminance))
+        assert (high + 0.05) / (low + 0.05) >= least, (text, ground.hex)

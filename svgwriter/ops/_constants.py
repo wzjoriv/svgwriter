@@ -14,6 +14,7 @@ __all__ = [
     "TAPER_WIDTHS",
     "DASH_INTERVALS",
     "ROUGHEN_DEVIATION",
+    "ROUGHEN_FIT",
     "ROUGHEN_SEGMENT",
     "STAMP_SPACING",
     "STAMP_STYLES",
@@ -184,5 +185,7 @@ ROUGHEN_SEGMENT: Final = 4.0
 """Default ``roughen`` piece length, in CSS pixels."""
 ROUGHEN_DEVIATION: Final = 1.5
 """Default largest ``roughen`` wobble, in CSS pixels."""
+ROUGHEN_FIT: Final = (8.0, 24.0)
+"""Fractions of an outline's size that cap ``roughen``'s piece and wobble: at most 1/8 and 1/24 of it."""
 STAMP_SPACING: Final = 10.0
 """Default distance between ``stamp`` copies, in CSS pixels."""

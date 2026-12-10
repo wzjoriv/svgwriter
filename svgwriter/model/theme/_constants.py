@@ -288,7 +288,7 @@ BUILTIN_THEMES: Final = {
         "success": "#14710a", "warning": "#846e15", "error": "#cb3a2a",
     }},
     "one-dark": {"palette": {
-        "background": "#282c34", "foreground": "#abb2bf", "surface": "#21252b", "muted": "#9da5b4",
+        "background": "#282c34", "foreground": "#c8cdd5", "surface": "#353b45", "border": "#6b7280", "link": "#d49bea", "muted": "#9da5b4",
         "primary": "#61afef", "secondary": "#c678dd", "accent": "#56b6c2",
         "success": "#98c379", "warning": "#e5c07b", "error": "#e06c75", "shadow": "#00000080",
     }, "roles": {"accent": {"effect": GLOW}}},
