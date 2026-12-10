@@ -9,9 +9,12 @@ from typing import TYPE_CHECKING
 
 from ._constants import (
     BORDER_MIX,
+    CARD_BORDER_MIX,
+    CARD_RADIUS,
     CHART_EDGE_WIDTH,
     CHART_LINE_WIDTH,
     CHART_SERIES,
+    ELEVATION_ROLES,
     HEADING_LEVELS,
     HEADING_TOP_STEPS,
     LINE_WIDTH,
@@ -66,11 +69,18 @@ def _fill(color: str) -> dict[str, object]:
     return {"fill": color, "stroke": "none"}
 
 
+def _elevated(role: str) -> dict[str, object]:
+    ground = "{palette.background}" if role == "overlay" else "{palette.surface}"
+    return {"fill": ground, "stroke": f"=mix({{palette.border}}, {ground}, {CARD_BORDER_MIX})", "stroke-width": THIN_LINE_WIDTH, "rx": CARD_RADIUS,
+            "effect": {"name": "elevation", "level": ELEVATION_ROLES[role]}}
+
+
 def _stroke(color: str, width: float = LINE_WIDTH) -> dict[str, object]:
     return {"fill": "none", "stroke": color, "stroke-width": width}
 
 
 STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
+    **{role: _elevated(role) for role in ELEVATION_ROLES},
     "background": _fill("{palette.background}"),
     "surface": _fill("{palette.surface}"),
     "box": {"fill": "{palette.surface}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},

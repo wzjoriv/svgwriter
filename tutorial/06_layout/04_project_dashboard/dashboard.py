@@ -47,7 +47,7 @@ def tile(label: str, value: str, level: float) -> svg.VStack:
         svg.text(value, font_size=26, font_weight="bold", fill=INK, font_family=FONT),
         Meter(level),
         gap=8, padding=14,
-        background=svg.rect(0, 0, 1, 1, rx=12, fill="white", stroke="#e2e8f0"),
+        radius=12, fill="white", stroke="#e2e8f0",
     )
 
 
@@ -64,7 +64,7 @@ header = svg.HStack(svg.text("Station Lakeside", font_size=20, font_weight="bold
                     align="center")
 grid = svg.Grid(*(tile(*reading) for reading in READINGS), columns=2, gap=12)
 card = svg.VStack(header, grid, gap=16, padding=20, align="stretch",
-                  background=svg.rect(0, 0, 1, 1, rx=20, fill="#f1f5f9"))
+                  radius=20, fill="#f1f5f9")
 dashboard = svg.Document()
 dashboard += card
 dashboard

@@ -27,11 +27,13 @@ from ._resolve import resolve_role
 from ._validate import suggest
 from .theme import Theme, role_state, themes
 
+_URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
+
 if TYPE_CHECKING:
     from ..attributes.rules import Rule
     from ..elements.core import Element
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
@@ -336,6 +338,47 @@ def sheet_theme(root: Element) -> Theme | None:
              {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
     return Theme.current().replace(name=SHEET_THEME_NAME, roles=roles)
+
+
+def release_role_filters(root: Element) -> None:
+    """Take off the role-effect filters a themed file was written with, so the document theme applies them afresh.
+
+    Output gives role elements their role's filter as a ``filter`` attribute, while an element's own filter
+    lives in its inline ``style``; so in a file with a theme sheet, a role element's ``filter`` attribute is the
+    theme's. Removing it (and every ``<filter>`` nothing uses any more) lets a theme change swap or drop the
+    effect, and keeps layouts measuring what they measured before the file was written.
+
+    Parameters
+    ----------
+    root : Element
+        The root ``<svg>`` of a parsed file; files without a theme sheet are left alone.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import release_role_filters
+    >>> doc = svg.Document(60, 40, theme="noir")
+    >>> _ = doc.text("Hi", x=5, y=30).as_role("title")
+    >>> root = svg.parse(doc.to_string())
+    >>> release_role_filters(root)
+    >>> root.find(svg.Text).get("filter") is None, root.find(svg.Filter) is None
+    (True, True)
+    """
+    if root.get_element_by_id(STYLE_ID) is None:
+        return
+    for element in root.iter():
+        classes = str(element.attributes.get("class", "")).split()
+        match = _URL_RE.fullmatch(str(element.attributes.get("filter", "")))
+        if match and any(name.startswith(ROLE_CLASS_PREFIX) for name in classes):
+            del element.attributes["filter"]
+    released = {str(element.id) for element in root.iter() if element.tag == "filter" and element.id}
+    for name in released:
+        reference = f"#{name}"
+        if any(reference in str(value) for element in root.iter() for value in element.attributes.values()):
+            continue
+        definition = root.get_element_by_id(name)
+        if definition is not None and definition.parent is not None:
+            definition.parent.remove(definition)
 
 
 def role_rules(theme: Theme) -> dict[str, list[Rule]]:

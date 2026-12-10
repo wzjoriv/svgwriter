@@ -1,5 +1,5 @@
 """
-``Overlay``: children stacked on top of each other, each aligned within the box.
+``Box``: children layered in one padded box, each aligned within it; with one child, the card around it.
 """
 
 from __future__ import annotations
@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..elements.core import Element
-from ._constants import OVERLAY_ALIGN, POINTS
+from ._constants import BOX_ALIGN, POINTS
 from ._frame import Frame
 from ._items import constrain, options, prepare
 from ._lengths import Edges, is_percent
@@ -17,7 +17,7 @@ from ._stack import Spacer, check_choice
 if TYPE_CHECKING:
     from ...types import Child
 
-__all__ = ["Overlay"]
+__all__ = ["Box"]
 
 
 def _relative(child: Element) -> tuple[bool, bool]:
@@ -27,11 +27,11 @@ def _relative(child: Element) -> tuple[bool, bool]:
     return (is_percent(own.width) or is_percent(frame[0]), is_percent(own.height) or is_percent(frame[1]))
 
 
-class Overlay(Frame, component="overlay"):
+class Box(Frame, component="box"):
     """Children on top of each other, later ones painted over earlier ones, aligned within the box.
 
-    The overlay is as large as its largest child (plus padding) unless `width` or `height` fix
-    it; see :class:`Frame` for `padding`, the size options, `clip` and `background`.
+    The box is as large as its largest child (plus padding) unless `width` or `height` fix
+    it; see :class:`Frame` for `padding`, the size options, `clip` and the box parameters.
 
     Parameters
     ----------
@@ -43,7 +43,7 @@ class Overlay(Frame, component="overlay"):
         ``"bottom_right"``. A child's own ``svg.layout.item(child, align=...)`` wins.
         Defaults to ``"center"``.
     **kwargs
-        `padding`, `width`, `height`, `background` and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
     See Also
     --------
@@ -51,21 +51,24 @@ class Overlay(Frame, component="overlay"):
 
     Notes
     -----
+    With one child a box is the card around it: ``svg.Box(logo, padding=6, fill="white", radius=4)``
+    fits its :attr:`~Frame.box` to the child plus padding, and fits it again when the child changes.
+
     ``svg.layout.item(child, width="100%", height="100%")`` makes a rect, image or layout group fill
-    the box; in an overlay sized by its content, percentages refer to the largest of the other children.
+    the box; in a box sized by its content, percentages refer to the largest of the other children.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> dot = svg.rect(0, 0, 10, 10)
-    >>> tag = svg.Overlay(svg.rect(0, 0, 60, 30, rx=6), dot, svg.text("Sale", font_size=12))
+    >>> tag = svg.Box(svg.rect(0, 0, 60, 30, rx=6), dot, svg.text("Sale", font_size=12))
     >>> tag.bbox.width, dot.bbox.center
     (60.0, Point(x=30.0, y=15.0))
     """
 
-    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {"align": ("align_items", OVERLAY_ALIGN)}
+    _parameters: ClassVar[dict[str, tuple[str, Any]]] = {"align": ("align_items", BOX_ALIGN)}
 
-    def __init__(self, *children: Child, align: str = OVERLAY_ALIGN, **kwargs: Any) -> None:
+    def __init__(self, *children: Child, align: str = BOX_ALIGN, **kwargs: Any) -> None:
         self.align_items = align
         super().__init__(*children, **kwargs)
 
@@ -77,7 +80,7 @@ class Overlay(Frame, component="overlay"):
         --------
         >>> import svgwriter as svg
         >>> dot = svg.rect(0, 0, 4, 4)
-        >>> stack = svg.Overlay(svg.rect(0, 0, 20, 20), dot)
+        >>> stack = svg.Box(svg.rect(0, 0, 20, 20), dot)
         >>> stack.align_items = "bottom_right"
         >>> dot.bbox.x, dot.bbox.y
         (16.0, 16.0)

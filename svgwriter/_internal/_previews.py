@@ -60,6 +60,7 @@ __all__ = [
 ]
 
 THEME_ROLES = ("box", "shape", "accent", "outline", "line", "dot", "success", "warning", "error")
+ELEVATION_SAMPLES = ("card", "raised", "overlay")
 TEXT_ROLES = ("title", "subtitle", "text", "caption", "code", "label")
 STRIP = ("primary", "secondary", "accent", "success", "warning", "error")
 
@@ -234,12 +235,41 @@ def palette_picture(palette: Any) -> Any:
 
 
 def _role(element: Any, theme: Any, role: str) -> Any:
+    """Style *element* as *role* inline, with the role's effect and path effect, so it keeps the look in any document."""
     style = str(theme.style(role))
     if style:
         element.set("style", style)
     for name, value in theme.attributes(role).items():
         element.set(name, value)
+    path_effect = theme._path_effects.get(role)
+    if path_effect is not None and element.tag != "text":
+        drawn = path_effect.apply(element, theme, f"roles.{role}.path-effect")
+        element.parent.children = [drawn if child is element else child for child in element.parent.children]
+        drawn.parent, element.parent, element = element.parent, None, drawn
+    effect = theme._effects.get(role)
+    if effect is not None:
+        where = f"roles.{role}.effect"
+        if effect.filter() is None:
+            effect.apply(element, theme, where)
+        else:
+            element.filter = _inline_shadow(effect.build_filter(theme, where), theme)
     return element
+
+
+def _inline_shadow(filter_: Any, theme: Any) -> Any:
+    """*filter_* with its theme-shadow floods set to the theme's shadow colour, so another document theme keeps it."""
+    shadow = theme.style("filter.shadow")
+    for node in filter_.iter():
+        names = str(node.attributes.get("class", "")).split()
+        if "role-filter-shadow" in names:
+            rest = [name for name in names if name != "role-filter-shadow"]
+            if rest:
+                node.set("class", " ".join(rest))
+            else:
+                node.attributes.pop("class")
+            node.set("flood-color", shadow["flood-color"])
+            node.set("flood-opacity", float(shadow.get("flood-opacity", 1)) * float(node.get("flood-opacity") or 1))
+    return filter_
 
 
 def _font_size(theme: Any, role: str) -> float:
@@ -270,7 +300,12 @@ def theme_picture(theme: Any) -> Any:
             sample = group.rect(x, top, CHIP, CHIP)
         _role(sample, theme, role)
         _label(group, role, x, top + CHIP + LABEL_SIZE * 1.2, size=LABEL_SIZE * 0.8, fill=palette.muted.hex)
-    y = top + CHIP + LABEL_SIZE * 2
+    y = top + CHIP + LABEL_SIZE * 2.6
+    for index, role in enumerate(ELEVATION_SAMPLES):
+        x = index * width / len(ELEVATION_SAMPLES)
+        _role(group.rect(x, y, width / len(ELEVATION_SAMPLES) - CHIP, CHIP * 1.4), theme, role)
+        _label(group, role, x + CHIP * 0.4, y + CHIP * 0.85, size=LABEL_SIZE * 0.8, fill=palette.foreground.hex)
+    y += CHIP * 1.4 + LABEL_SIZE * 1.6
     for role in TEXT_ROLES:
         y += _font_size(theme, role) * 1.4
         _role(group.text(role.capitalize() if role != "code" else "code()", x=0, y=y), theme, role)

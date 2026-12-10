@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from ._lights import point_light, spot_light
     from ._looks import mosaic, noise, posterize, sharpen, solarize, threshold, vignette
     from ._photo import chromatic_aberration, cool, faded, frosted, neon, noir, sketch, warm, watercolor
-    from ._shadows import blur, drop_shadow, glow, inner_shadow, long_shadow
+    from ._shadows import blur, drop_shadow, elevation, glow, inner_shadow, long_shadow
     from ._surface import bevel, duotone, grain, relief
 
 __all__ = [
@@ -49,6 +49,7 @@ __all__ = [
     "displace",
     "drop_shadow",
     "duotone",
+    "elevation",
     "emboss",
     "erode",
     "faded",

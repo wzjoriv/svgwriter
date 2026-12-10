@@ -123,10 +123,10 @@ def shapes() -> list[svg.Element]:
 def layouts() -> list[svg.Element]:
     return [
         svg.VStack(svg.rect(0, 0, 20, 10), svg.layout.item(svg.rect(0, 0, 10, 10), align="end"), gap=4, padding=2,
-                   background="#eef"),
+                   fill="#eef"),
         svg.HStack(svg.circle(0, 0, 4), svg.Spacer(2), svg.rect(0, 0, 5, 5), width=60, align="center"),
         svg.Grid(*[svg.rect(0, 0, 5, 5) for _ in range(5)], columns=2, gap=(2, 3), padding=1),
-        svg.Overlay(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
+        svg.Box(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
         svg.TextBlock("a few words to wrap", width=40, max_lines=2, line_height=1.4),
     ]
 

@@ -447,6 +447,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
+        if "_id_counts" in self.__dict__:
+            duplicate.__dict__["_id_counts"] = dict(self.__dict__["_id_counts"])
         duplicate.parent = None
         duplicate.children = []
         for child in self.children:

@@ -89,7 +89,7 @@ cells = []
 for made, back in zip(DECK[1:], slides[1:], strict=True):  # the diagram and the equation slides
     cells += [picture(made, "SVG"), picture(back, "PowerPoint, read back")]
 compare = svg.Document()
-compare += svg.Grid(*cells, columns=2, gap=16, padding=16, background=svg.rect(0, 0, 1, 1, fill="#d6d3cb"))
+compare += svg.Grid(*cells, columns=2, gap=16, padding=16, fill="#d6d3cb")
 compare.save("03_powerpoint.svg")
 compare
 

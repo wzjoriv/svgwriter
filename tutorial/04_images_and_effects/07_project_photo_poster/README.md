@@ -62,7 +62,7 @@ A dotted band from `svg.patterns` along the bottom, for the small print.
 
 ```python
 band = poster.rect(0, HEIGHT - 70, WIDTH, 70,
-                   fill=svg.patterns.dots(gap=8, radius=1.2, color="#334155", background="#0f1733"))
+                   fill=svg.patterns.dots(gap=8, radius=1.2, color="#334155", fill="#0f1733"))
 poster.text("JAPAN  ·  HONSHU  ·  3,776 m", x=WIDTH / 2, y=HEIGHT - 30, font_size=14, letter_spacing=3,
             text_anchor="middle", fill="#cbd5e1", font_family="Arial, Helvetica, sans-serif")
 poster

@@ -92,4 +92,4 @@ def test_glass_built_outside_takes_the_document_surface() -> None:
 def test_flood_colors_default_to_theme_roles() -> None:
     doc = svg.Document(40, 20, theme="dark")
     doc.rect(0, 0, 40, 20, filter=svg.filters.drop_shadow())
-    assert ".role-filter-shadow { flood-color:#e5e7eb" in doc.to_string()
+    assert ".role-filter-shadow { flood-color:#000000" in doc.to_string()

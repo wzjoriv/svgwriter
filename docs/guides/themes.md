@@ -29,7 +29,7 @@ PowerPoint, ...) resolve the sheet. A themed file read back with `Document.open`
 
 Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
-`theme.replace(roles={"card": {"fill": "{surface}", "rx": "6"}})` rounds every card.
+`theme.replace(roles={"card": {"rx": 4}})` rounds every card less.
 
 ### Element values beat roles
 
@@ -65,6 +65,7 @@ rest of the `shape` role.
 | --- | --- |
 | `background`, `surface` | filled with `background` / `surface` |
 | `box` | `surface` fill, thin `border` stroke |
+| `card`, `raised`, `overlay` | [elevation](#elevation): rounded `surface` panels (`overlay` on `background`) floating at levels 1, 2 and 3 |
 | `shape`, `accent` | filled with `primary` / `accent` (registered builder shapes default to `shape`) |
 | `shadow` | filled with `shadow`; draw it offset behind a shape |
 | `outline`, `grid` | unfilled, thin `border` stroke |
@@ -140,14 +141,15 @@ the name, and may be references (`"{palette.primary}"`) that resolve against the
 ```python
 import svgwriter as svg
 
-soft = svg.themes.get("light").replace(roles={
-    "card": {"fill": "{palette.surface}", "stroke": "{palette.border}", "rx": "8",
-             "effect": {"name": "drop_shadow", "dx": 0, "dy": 3, "blur": 4}},
+bold = svg.themes.get("light").replace(roles={
+    "title": {"effect": {"name": "long_shadow", "length": 4}},
+    "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
-doc = svg.Document(260, 110, theme=soft)
+doc = svg.Document(260, 110, theme=bold)
 doc.rect(0, 0, 260, 110).as_role("background")
-for x in (20, 140):
-    doc.rect(x, 20, 100, 64).as_role("card")
+doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
+doc.circle(200, 70, 16).as_role("badge")
+doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
 ```
 
 A filter effect is built once per role and shared by its elements; its shadow colour comes from the
@@ -160,13 +162,45 @@ or `effect`, not both.
 In a theme file, an effect is a name or an inline table:
 
 ```toml
-[roles.card]
-fill = "{palette.surface}"
-effect = {name = "drop_shadow", dy = 3, blur = 4}
+[roles.title]
+effect = {name = "long_shadow", length = 4}
 
 [roles.badge]
 effect = "glow"
 ```
+
+Text keeps being text under a role effect: the filter applies to the `<text>` element, which stays editable
+and searchable. A shared filter is written once per role (`<filter>` in `<defs>`, `filter="url(#...)"` on each
+element) and is rebuilt from the theme on every write, so a document never carries a stale one. Notebook
+output moves it to a class like any filter, and a [component](components.md) shown in a notebook reopens as
+itself.
+
+### Elevation
+
+The `card`, `raised` and `overlay` roles float above the page at elevation levels 1, 2 and 3: a rounded panel
+with a light outline under [`svg.filters.elevation`](presets.md#filters), a tight contact shade with a soft
+shadow that drops and spreads with the level. They are the shadow tokens of a theme: a layout's `shadow=` names
+one and its [box](layout.md#the-box-fill-stroke-radius-and-shadow) floats, in whatever look the theme gives
+elevation; with a `fill` too, the fill wins the paint and the role adds the shadow.
+
+```python
+import svgwriter as svg
+
+card = svg.VStack(
+    svg.text("Storage").as_role("heading.4"),
+    svg.text("42 GB of 64 GB used").as_role("caption"),
+    gap=6, padding=16, shadow="card",
+)
+menu = svg.VStack(svg.text("Open"), svg.text("Save"), gap=6, padding=12, shadow="overlay")
+doc = svg.Document(theme="light")
+doc += svg.HStack(card, menu, gap=24, padding=16)
+doc.theme = "brutalist"                                 # hard offset shadows instead
+```
+
+Each theme decides what elevation looks like: soft shadows on `light`, darker ones on the dark themes,
+solid offset shadows on `mono`, `brutalist` and `sketch`, none on `print`. Change one level with
+`replace(roles={"raised": {"effect": {"name": "elevation", "level": 2.5}}})`, or all three with a mapping
+over `("card", "raised", "overlay")`.
 
 ## Hand-drawn roles: path effects
 
@@ -314,18 +348,18 @@ stagger = 0.1
 
 ## Built-in themes
 
-| Theme | Character |
-| --- | --- |
-| `light` | the default: slate text, teal titles and shapes, amber dots |
-| `dark` | light text on near-black, mint titles |
-| `paper` | warm cream ground, brown ink |
-| `print` | for papers: serif fonts, dark grey text, ink-blue emphasis, orange second colour, no shadow |
-| `mono` | black and white only, black borders and hard shadows |
-| `noir` | dark paper: warm off-white on charcoal, pale blue accent, faint light shadow |
-| `brutalist` | yellow ground, black 2px borders and hard shadows, electric blue, heavy weights |
-| `dracula`, `alucard` | the Dracula palette, dark and light |
-| `one-dark`, `one-light` | the One palettes, dark and light |
-| `sketch` | hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid |
+| Theme | Character | Signature effects |
+| --- | --- | --- |
+| `light` | the default: slate text, teal titles and shapes, amber dots | soft layered elevation |
+| `dark` | light text on near-black, mint titles, amber accent | deep shadows; a soft glow on `accent` |
+| `paper` | warm cream ground, brown ink, serif type | warm, low shadows under square-ish cards |
+| `print` | for papers: serif fonts, dark grey text, ink-blue emphasis, orange second colour | none: flat, square panels that print cleanly |
+| `mono` | black and white only, black borders | solid offset shadows |
+| `noir` | dark paper: warm off-white on charcoal, pale blue accent | a faint silver glow on `title`, a blue one on `accent` |
+| `brutalist` | yellow ground, black 2px borders, electric blue, heavy weights | big solid offset shadows on square panels |
+| `dracula`, `alucard` | the Dracula palette, dark and light | `dracula`: a purple glow on `title`, a cyan one on `accent` |
+| `one-dark`, `one-light` | the One palettes, dark and light | `one-dark`: a cyan glow on `accent` |
+| `sketch` | hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid | wobbly outlines on shapes and chart bars, pencil offset shadows |
 
 Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both `background`
 and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns one;

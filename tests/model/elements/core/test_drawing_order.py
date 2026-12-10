@@ -64,11 +64,11 @@ def test_text_nodes_keep_their_places():
 
 def test_drawing_order_keeps_layout_slots():
     a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)
-    row = svg.HStack(a, b, gap=2, background="panel")
+    row = svg.HStack(a, b, gap=2, fill="panel")
     a.to_front()
     row.arrange()
     assert a.matrix.map(0, 0).x < b.matrix.map(0, 0).x
-    assert row.children[0] is row.background
+    assert row.children[0] is row.box
     assert list(row) == [b, a] and row[0] is b
 
 

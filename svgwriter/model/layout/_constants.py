@@ -23,7 +23,7 @@ __all__ = [
     "IMPLICIT_TRACK",
     "LINE_HEIGHT",
     "MEASURES",
-    "OVERLAY_ALIGN",
+    "BOX_ALIGN",
     "POINTS",
     "RESIZABLE_TAGS",
     "SPACE_AROUND",
@@ -88,8 +88,8 @@ POINTS: Final[dict[str, tuple[float, float]]] = {
     "left": (0.0, 0.5), "right": (1.0, 0.5),
     "bottom_left": (0.0, 1.0), "bottom": (0.5, 1.0), "bottom_right": (1.0, 1.0),
 }
-"""Points of a box as fractions of its width and height: where an overlay aligns or pins a child."""
-OVERLAY_ALIGN: Final = "center"
+"""Points of a box as fractions of its width and height: where a box aligns or pins a child."""
+BOX_ALIGN: Final = "center"
 """Default alignment of the children of an overlay."""
 
 LINE_HEIGHT: Final = 1.2

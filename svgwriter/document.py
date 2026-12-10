@@ -22,7 +22,7 @@ from ._internal._tree import attach_cursor
 from ._internal._typing import Stack
 from .model.elements.core import Element, ElementFactory
 from .model.elements.structure import Svg
-from .model.theme.sheet import sheet_theme
+from .model.theme.sheet import release_role_filters, sheet_theme
 from .model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
@@ -112,6 +112,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
                 root = Svg.with_size(width, height, **kwargs)
             else:
                 root = Svg(width=width, height=height, **kwargs)
+        else:
+            release_role_filters(root)
         self.root = root
         chosen = Theme.of(theme) if theme is not None else sheet_theme(root)
         self.theme = chosen or Theme.current()

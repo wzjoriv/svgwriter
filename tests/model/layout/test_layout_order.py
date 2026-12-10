@@ -79,7 +79,7 @@ def test_replacing_a_child_keeps_its_slot():
 
 def test_clone_keeps_slots():
     a, b, c = trio()
-    row = svg.HStack(a, b, c, background="surface")
+    row = svg.HStack(a, b, c, fill="surface")
     row.move(a, -1)
     twin = row.clone()
     assert [child.id for child in twin.slots] == ["b", "c", "a"]
@@ -134,7 +134,7 @@ def test_measuring_a_frame_arranges_each_group_once(monkeypatch, measure):
     calls = []
     original = Frame._arrange_now
     monkeypatch.setattr(Frame, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
-    keys = [svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="box") for _ in range(40)]
+    keys = [svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="box") for _ in range(40)]
     grid = svg.Grid(*keys, columns=8, gap=2)
     svg.VStack(grid, padding=4)
     calls.clear()

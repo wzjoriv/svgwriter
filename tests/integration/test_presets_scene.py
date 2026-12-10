@@ -40,7 +40,7 @@ def scene(badge):
         def build(self, doc: svg.Document) -> None:
             doc.theme = "dark"
             label = svg.text("Hi", font_size=12).as_role("text")
-            self.card = svg.HStack(badge(0, 0, 10), label, gap=6, padding=8, background="surface")
+            self.card = svg.HStack(badge(0, 0, 10), label, gap=6, padding=8, fill="surface")
             doc += self.card
             label.animate.integration_pop(dur=0.5)
             self.card.animate.integration_slide()

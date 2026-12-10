@@ -127,7 +127,7 @@ def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
     :attr:`~svgwriter.model.elements.Transformable.bbox`; a nested ``<svg>`` by its viewport (``x``, ``y``,
     ``width``, ``height``), which also clips what it paints. With *measure* ``"visual"`` the box also takes in
     what paints outside the geometry (stroke, markers, filter effects such as shadows and glows),
-    like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`. A layout group with a background
+    like :attr:`~svgwriter.model.elements.Convertible.visual_bbox`. A layout group with a box
     or a fixed width or height counts by its own box on those axes, so its children's effects paint
     outside it without taking room.
 

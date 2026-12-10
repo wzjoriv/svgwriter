@@ -49,7 +49,7 @@ _FACE = svg.Typeface.from_files(*sorted(_Path("assets/fonts").glob("*.ttf")))
 
 def _card(doc: svg.Document, label: str = "Card") -> svg.VStack:
     text = svg.text(label, font_family=_FACE, font_size=12).as_role("text")
-    card = svg.VStack(text, svg.rect(0, 0, 30, 6).as_role("edge"), gap=4, padding=6, background="surface")
+    card = svg.VStack(text, svg.rect(0, 0, 30, 6).as_role("edge"), gap=4, padding=6, fill="surface")
     doc += card
     return card
 

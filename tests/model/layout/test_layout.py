@@ -83,14 +83,12 @@ def test_gap_spacer_and_fixed_size():
     assert row.bbox.width == 100
 
 
-def test_background_role_shape_and_scaled_shape():
+def test_box_takes_a_fill_role_and_goes_with_it():
     (a,) = boxes((20, 10))
-    card = svg.VStack(a, padding=5, background="surface")
-    assert card.background.classes == ["role-surface"] and card.background.bbox == card.bbox
-    card.background = svg.ellipse(0, 0, 1, 1)
-    assert card.background.bbox == svg.BBox(0, 0, 30, 20)
-    card.background = None
-    assert len(card) == 1
+    card = svg.VStack(a, padding=5, fill="surface")
+    assert card.box.classes == ["role-surface"] and card.box.bbox == card.bbox
+    card.fill = None
+    assert card.box is None and len(card) == 1
 
 
 def test_text_is_measured_by_its_line_box():
@@ -141,12 +139,12 @@ def test_grid_rows_and_implicit_rows():
 
 def test_nested_layouts_stretch_and_follow_changes():
     label = svg.text("Key", font_size=12)
-    key = svg.VStack(label, padding=4, background=svg.rect(0, 0, 1, 1, rx=3))
-    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, background=svg.rect(0, 0, 1, 1, rx=3))
+    key = svg.VStack(label, padding=4, fill="box", radius=3)
+    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, fill="box", radius=3)
     grid = svg.Grid(key, other, columns=2, gap=4)
-    card = svg.VStack(svg.rect(0, 0, 200, 10), grid, gap=8, padding=10, align="stretch", background="surface")
+    card = svg.VStack(svg.rect(0, 0, 200, 10), grid, gap=8, padding=10, align="stretch", fill="surface")
     assert key.bbox.width == other.bbox.width == pytest.approx(98)
-    assert key.background.get("width") == pytest.approx(98)
+    assert key.box.get("width") == pytest.approx(98)
     grid.gap = 20
     assert key.bbox.width == pytest.approx(90)
     label.text_content = "A much longer label than before"
@@ -183,7 +181,7 @@ def test_invalid_names_are_reported():
 
 def test_output_is_plain_groups_and_clones_keep_layout():
     a, b = boxes((10, 10), (10, 10))
-    card = svg.HStack(a, b, gap=4, background="surface")
+    card = svg.HStack(a, b, gap=4, fill="surface")
     text = str(card)
     assert "translate(14)" in text and "foreignObject" not in text
     twin = card.clone()
@@ -193,10 +191,10 @@ def test_output_is_plain_groups_and_clones_keep_layout():
 
 
 def _keypad() -> svg.Document:
-    keys = [svg.VStack(svg.text(k, font_size=14), padding=6, align="center", background=svg.rect(0, 0, 1, 1, fill="teal"))
+    keys = [svg.VStack(svg.text(k, font_size=14), padding=6, align="center", fill="teal")
             for k in "123456"]
     doc = svg.Document(120, 80)
-    doc += svg.Grid(*keys, columns=3, gap=4, padding=4, background=svg.rect(0, 0, 1, 1, fill="#eee")).translate(10, 5)
+    doc += svg.Grid(*keys, columns=3, gap=4, padding=4, fill="#eee").translate(10, 5)
     return doc
 
 
@@ -217,7 +215,7 @@ def test_exporters_keep_positions(fmt):
 
 def test_rendering_uses_the_arranged_positions():
     doc = svg.Document()
-    doc += svg.VStack(svg.text("Hi", font_size=20), svg.text("Hi", font_size=20), background=svg.rect(0, 0, 1, 1, fill="red"))
+    doc += svg.VStack(svg.text("Hi", font_size=20), svg.text("Hi", font_size=20), fill="red")
     alpha = doc.rasterize()[..., 3]
     assert alpha[1:-1, 1:-1].min() > 0.9
 
@@ -249,19 +247,19 @@ def test_nested_with_blocks_insert_into_the_innermost_frame():
     assert len(row) == 2
 
 
-def test_frame_background_accepts_colours_and_paints():
-    card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, background="#eef")
-    assert str(card.background.fill) == "#eeeeff"
-    assert card.background.bbox == svg.BBox(0, 0, 40, 20)
-    card.background = "tomato"
-    assert str(card.background.fill) == "tomato"
-    card.background = svg.Color(0, 0, 1)
-    assert str(card.background.fill) == "#0000ff"
+def test_box_fill_accepts_colours_roles_and_paints():
+    card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="#eef")
+    assert str(card.box.fill) == "#eeeeff"
+    assert card.box.bbox == svg.BBox(0, 0, 40, 20)
+    card.fill = "tomato"
+    assert str(card.box.fill) == "tomato"
+    card.fill = svg.Color(0, 0, 1)
+    assert str(card.box.fill) == "#0000ff"
     gradient = svg.LinearGradient()
-    card.background = gradient
-    assert card.background.tag == "rect" and gradient not in card.children
-    card.background = "text.muted"
-    assert "role-text-muted" in card.background.to_string()
+    card.fill = gradient
+    assert card.box.tag == "rect" and gradient not in card.children
+    card.fill = "text.muted"
+    assert "role-text-muted" in card.box.to_string()
     assert len(card.children) == 2
 
 

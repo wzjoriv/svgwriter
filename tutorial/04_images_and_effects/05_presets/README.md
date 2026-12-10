@@ -55,7 +55,7 @@ gradients
 Filters go straight onto a shape: `card.filter = svg.filters.long_shadow()`.
 
 ```python
-filters, corners = sheet(svg.filters.list(), 6, background="#eef2ff")
+filters, corners = sheet(svg.filters.list(), 6, fill="#eef2ff")
 for name, (x, y) in zip(svg.filters.list(), corners, strict=True):
     if name == "goo":
         with filters.group() as blobs:

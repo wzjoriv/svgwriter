@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="183.3054" height="200" viewBox="-2.5 -2.5 48.123 52.5059" version="1.1">
-  <style id="s78fbde-svgwriter-theme" type="text/css">.s78fbde-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s78fbde-role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }</style>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;background&quot;:{&quot;$child&quot;:[0]},&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2069db16ff044737">
-    <rect x="0" y="0" width="43.123" height="47.5059" rx="10" class="s78fbde-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <text style="font-size:20" class="s78fbde-role-text" transform="translate(16 31.0039)" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">7</text>
+  <style id="s39fe34-svgwriter-theme" type="text/css">.s39fe34-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s39fe34-role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }</style>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;radius&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1e7264769e346c27">
+    <rect x="0" y="0" width="43.123" height="47.5059" rx="10" class="s39fe34-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text style="font-size:20" class="s39fe34-role-text" transform="translate(16 31.0039)" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400">7</text>
   </g>
 </svg>

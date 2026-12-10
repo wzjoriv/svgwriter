@@ -84,7 +84,7 @@ def _mpl_path(data: PathData) -> Any:
     return MplPath(vertices, codes) if len(codes) else None
 
 
-def _overlay(figure: Any) -> Any:
+def _box(figure: Any) -> Any:
     """Axes over the whole of *figure* whose data coordinates are figure fractions, never added to it.
 
     They only place the drawing; the artists end up on the figure itself.
@@ -395,7 +395,7 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
         raise ValueError(f"fallback is 'image' or 'drop', not {fallback!r}")
     if extent is not None and len(extent) != 4:
         raise TypeError(f"extent is (left, right, bottom, top), not {extent!r}")
-    ax = target if isinstance(target, Axes) else _overlay(target)
+    ax = target if isinstance(target, Axes) else _box(target)
     width, height = page_size(document)
     if extent is not None and target is ax:  # let autoscaling take the extent in first: sizes in points follow it
         ax.update_datalim([(extent[0], extent[2]), (extent[1], extent[3])])

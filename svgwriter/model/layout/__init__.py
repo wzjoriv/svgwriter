@@ -1,18 +1,18 @@
 """Layout groups: stacks and grids that place their children by size.
 
-:class:`VStack`, :class:`HStack`, :class:`Grid`, :class:`Overlay` and :class:`TextBlock` are
+:class:`VStack`, :class:`HStack`, :class:`Grid`, :class:`Box` and :class:`TextBlock` are
 ``<g>`` elements that move their children (and stretch rects, images and nested layouts) from their measured boxes, with gaps,
-padding, alignment and an optional background. Changing a child, the gap or the size re-lays
+padding, alignment and an optional box behind them (fill, stroke, radius, shadow). Changing a child, the gap or the size re-lays
 the group out the next time it is measured or written. The output is plain groups with
 transforms, so every exporter keeps the layout.
 
 Examples
 --------
 >>> import svgwriter as svg
->>> keys = [svg.VStack(svg.text(k, font_size=14), padding=8, align="center", background="box")
+>>> keys = [svg.VStack(svg.text(k, font_size=14), padding=8, align="center", fill="box")
 ...         for k in "789456123"]
 >>> card = svg.VStack(svg.text("Calculator", font_size=16), svg.Grid(*keys, columns=3, gap=6),
-...                   gap=10, padding=12, background="surface")
+...                   gap=10, padding=12, fill="surface")
 >>> doc = svg.Document()
 >>> doc += card
 >>> card.bbox.width > 0
@@ -24,10 +24,10 @@ from __future__ import annotations
 from typing import Any
 
 from ..._internal._component import COMPONENTS, describe_component
+from ._box import Box
 from ._frame import Frame, settle, settled
 from ._grid import Grid
 from ._items import item
-from ._overlay import Overlay
 from ._stack import HStack, Spacer, Stack, VStack
 from ._text import TextBlock
 
@@ -39,12 +39,12 @@ def _parts() -> list[Any]:
 
 
 for _cls, _example in ((VStack, lambda: VStack(*_parts(), gap=4)), (HStack, lambda: HStack(*_parts(), gap=4)),
-                       (Overlay, lambda: Overlay(*_parts())), (Grid, lambda: Grid(*_parts(), _parts()[1], columns=2, gap=4)),
+                       (Box, lambda: Box(*_parts())), (Grid, lambda: Grid(*_parts(), _parts()[1], columns=2, gap=4)),
                        (Spacer, None), (TextBlock, ("Text",))):
     describe_component(_cls, category="layout", example=_example)
 COMPONENTS.seal()
 
-__all__ = ["Frame", "Grid", "HStack", "Overlay", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",
+__all__ = ["Frame", "Grid", "HStack", "Box", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",
            "settled"]
 
 

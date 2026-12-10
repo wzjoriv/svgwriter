@@ -60,7 +60,7 @@ def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
 class Grid(Frame, component="grid"):
     """Children in rows and columns, filled row by row.
 
-    See :class:`Frame` for `padding`, `width`, `height` and `background`.
+    See :class:`Frame` for `padding`, `width`, `height` and the box (`fill`, `stroke`, `radius`, `shadow`).
 
     Parameters
     ----------
@@ -80,7 +80,7 @@ class Grid(Frame, component="grid"):
     justify : {"start", "center", "end", "stretch"}, optional
         Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.
     **kwargs
-        `padding`, `width`, `height`, `background` and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
     Notes
     -----

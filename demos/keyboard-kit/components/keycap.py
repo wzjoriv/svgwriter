@@ -28,7 +28,7 @@ class Style:
 def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.Color, style: Style) -> svg.Grid:
     """The cap for *label*: a ``Grid`` cell that stretches to however many key units its grid cell spans.
 
-    The skirt is the grid's background and the top face its one child, so the face keeps its inset at any
+    The skirt is the grid's box and the top face its one child, so the face keeps its inset at any
     width or height. Word legends (``Shift``, ``Enter``) are set smaller than single characters.
     """
     above, beside, below = (share * style.size for share in PROFILES[style.profile])
@@ -44,9 +44,9 @@ def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.
     face = svg.VStack(*legends, gap=size * 0.15, padding=style.size * 0.12,
                       align="center" if centered else "start", justify="center" if centered else "start",
                       measure="geometry",
-                      background=svg.rect(0, 0, 1, 1, rx=max(style.radius - beside * 0.6, 0), fill=top))
+                      radius=max(style.radius - beside * 0.6, 0), fill=top)
     cap = svg.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, measure="geometry",
-                   background=svg.rect(0, 0, 1, 1, rx=style.radius, fill=side))
+                   radius=style.radius, fill=side)
     return cap
 
 
