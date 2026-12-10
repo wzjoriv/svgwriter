@@ -93,6 +93,8 @@ preview.save("card-proof.png")
 The PDF is written in the press's ink: every fill, stroke and gradient becomes CMYK values, images are
 converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop's RIP
 prints the values as they are. Text stays text, links stay links and the page keeps its exact size.
+Pure black (black text, black rules) is written as black ink only, `0 0 0 100`, so small type prints
+from a single plate instead of a muddy four-ink mix; any other colour is separated by the profile.
 
 `intent=` chooses how colours the press cannot reach (vivid greens, saturated blues, the brightest
 screen colours) are brought into its range; the same option works for the PDF, the TIFF and the proof:

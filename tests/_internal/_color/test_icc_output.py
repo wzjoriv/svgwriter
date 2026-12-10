@@ -150,3 +150,24 @@ def test_tiff_takes_a_rendering_intent(cmyk_profile):
     assert relative.shape == perceptual.shape
     with pytest.raises(ValueError, match="unknown rendering intent"):
         red().export("tiff", icc=cmyk_profile, intent="vivid")
+
+
+def test_srgb_below_zero_mirrors_like_css():
+    from svgwriter._internal._color._icc import pixels_to_srgb
+
+    p3 = lcms2.Profile.builtin("Display P3")
+    red = pixels_to_srgb(p3, np.array([[[255, 0, 0, 255]]], np.uint8))[0, 0]
+    assert red[0] > 1 and -0.3 < red[1] < 0 and -0.3 < red[2] < 0
+
+
+def test_srgb_to_cmyk_keeps_black_to_the_black_plate():
+    from svgwriter._internal._color._icc import coated_cmyk, srgb_to_values
+
+    ink = srgb_to_values(coated_cmyk(), np.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]))
+    assert ink.tolist() == [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]]
+
+
+def test_the_coated_press_is_built_once():
+    from svgwriter._internal._color._icc import coated_cmyk
+
+    assert coated_cmyk() is coated_cmyk()
