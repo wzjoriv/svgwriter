@@ -10,7 +10,6 @@ from typing import Final
 __all__ = [
     "AUTO_PROFILE",
     "BPC_INTENTS",
-    "CMYK_SCALE",
     "COLOR_PROFILE",
     "DEFAULT_INTENT",
     "OUTPUT_INTENT",
@@ -41,7 +40,6 @@ __all__ = [
     "PROFILE_CACHE",
     "PROOF_LAB",
     "SRGB_PROFILE",
-    "SPACE_SCALES",
 ]
 
 COLOR_PROFILE: Final = "color-profile"
@@ -71,7 +69,6 @@ INTENTS: Final = {
     "absolute-colorimetric": "absolute",
 }
 
-CMYK_SCALE: Final = 100.0
 GAMUT_TOLERANCE: Final = 2.0
 """CIEDE2000 difference above which a proof marks a colour as out of gamut: a just-visible difference."""
 GAMUT_WARNING: Final = "magenta"
@@ -80,7 +77,6 @@ LIGHTNESS_IGNORED: Final = 1e6
 """CIEDE2000 lightness weight that leaves lightness out of the gamut check."""
 PROOF_LAB: Final = "Lab"
 """The LittleCMS built-in profile gamut checks compare colours in."""
-SPACE_SCALES: Final = {"CMYK": CMYK_SCALE, "CMY": CMYK_SCALE}
 PROFILE_CACHE: Final = 64
 
 PNG_SIGNATURE: Final = b"\x89PNG\r\n\x1a\n"

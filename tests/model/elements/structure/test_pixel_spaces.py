@@ -25,27 +25,31 @@ def test_every_space_round_trips(space):
     img = svg.Image(PHOTO)
     values = img.to_array(space)
     assert values.dtype == np.float32 and values.shape == (4, 5, 4 if space == "cmyk" else 3)
-    assert svg.Image(values, space=space).color == pytest.approx(PHOTO, abs=1e-4)
+    source = PHOTO * 0.4 + 0.3 if space == "cmyk" else PHOTO
+    values = svg.Image(source).to_array(space)
+    assert svg.Image(values, space=space).color == pytest.approx(source, abs=1e-4 if space != "cmyk" else 0.01)
 
 
 def test_known_values_in_each_direction():
     red = svg.Image(np.array([[[1.0, 0.0, 0.0]]]))
     assert red.to_array("oklch")[0, 0] == pytest.approx([0.628, 0.2577, 29.234], abs=1e-3)
-    assert red.to_array("cmyk")[0, 0].tolist() == [0.0, 1.0, 1.0, 0.0]
+    assert red.to_array("cmyk")[0, 0] == pytest.approx([0.0, 0.99, 1.0, 0.0], abs=0.02)
+    black = svg.Image(np.zeros((1, 1, 3)))
+    assert black.to_array("cmyk")[0, 0].tolist() == [0.0, 0.0, 0.0, 1.0]
     assert svg.Image([[[50.0, 0.0, 0.0]]], space="lab").color[0, 0] == pytest.approx([0.4663] * 3, abs=1e-3)
-    assert svg.Image([[[0.0, 0.0, 0.0, 1.0]]], space="cmyk").color.tolist() == [[[0.0, 0.0, 0.0]]]
+    assert svg.Image([[[0.0, 0.0, 0.0, 1.0]]], space="cmyk").color[0, 0] == pytest.approx([0.17] * 3, abs=0.02)
 
 
 def test_uint8_is_read_as_0_to_255_only_in_unit_spaces():
     img = svg.Image(np.array([[[0, 255, 255, 0]]], np.uint8), space="cmyk")
-    assert img.color.tolist() == [[[1.0, 0.0, 0.0]]]
+    assert img.color[0, 0] == pytest.approx([0.89, 0.12, 0.15], abs=0.02)
     with pytest.raises(ValueError, match="pass floats"):
         svg.Image(np.zeros((1, 1, 3), np.uint8), space="lab")
 
 
 def test_alpha_rides_last_or_separately():
     img = svg.Image(np.array([[[0.0, 0.0, 0.0, 0.0, 0.25]]]), space="cmyk")
-    assert img.alpha == 0.25 and img.color.tolist() == [[[1.0, 1.0, 1.0]]]
+    assert img.alpha == 0.25 and img.color[0, 0] == pytest.approx([1.0, 1.0, 1.0], abs=1e-4)
     lab = svg.Image(np.zeros((2, 2, 3)), space="lab", alpha=np.linspace(0, 1, 2))
     assert lab.alpha.shape == (1, 2, 1)
     with pytest.raises(ValueError, match="twice"):
