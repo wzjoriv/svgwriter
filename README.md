@@ -51,10 +51,11 @@ label.left = card.left
 
 doc.line(card.center_right, (160, 30), marker_end="arrow")
 doc += svg.paths.star(140, 80, 10).rotate(15)  # moves, rotations and scales add up
-ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)   # combine shapes with | & - ^
+ring = doc.add(svg.circle(14, fill="goldenrod") - svg.circle(8))  # combine shapes with | & - ^
+ring.center = (190, 30)
 ```
 
-<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/tutorial/placement.png" alt="A card with a dot on its left edge, a label under it, an arrow and a star" width="320">
+<img src="https://raw.githubusercontent.com/wzjoriv/svgwriter/main/docs/_static/tutorial/placement.png" alt="A card with a dot on its left edge, a label under it, an arrow, a star and a ring" width="320">
 
 ## Demos
 
