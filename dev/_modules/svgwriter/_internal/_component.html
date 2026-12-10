@@ -249,6 +249,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/charts.html">Charts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guides/extending.html">Extending svgwriter</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guides/extensions.html">Write an extension</a></li>
 </ul>
@@ -365,7 +366,7 @@
 <span class="n">_EXAMPLE</span> <span class="o">=</span> <span class="s2">"_component_example"</span>
 <span class="n">_OFF</span> <span class="o">=</span> <span class="s2">"_component_off"</span>
 <span class="n">_RECORDS</span> <span class="o">=</span> <span class="s2">"_component_records"</span>
-<span class="n">_BUILTIN_MODULES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"svgwriter.library.paths"</span><span class="p">,</span> <span class="s2">"svgwriter.model.layout"</span><span class="p">,</span> <span class="s2">"svgwriter.formats.export._office._pptx_text"</span><span class="p">)</span>
+<span class="n">_BUILTIN_MODULES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"svgwriter.library.paths"</span><span class="p">,</span> <span class="s2">"svgwriter.library.charts"</span><span class="p">,</span> <span class="s2">"svgwriter.model.layout"</span><span class="p">,</span> <span class="s2">"svgwriter.formats.export._office._pptx_text"</span><span class="p">)</span>
 <span class="n">CHILD_STATES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="sd">"""Python-side state of an element that a component's parameters carry with it, by name: a reader returning</span>
 <span class="sd">the state (or None when there is none) and a writer applying it. Layout item options register here."""</span>

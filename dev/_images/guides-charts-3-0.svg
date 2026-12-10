@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="325.7861" height="212.9067" viewBox="-54.6301 -26.5887 325.7861 212.9067" version="1.1">
+  <style id="s3c35e0-svgwriter-theme" type="text/css">.s3c35e0-role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s3c35e0-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <g svgwriter:component="charts.axis" svgwriter:params="{&quot;domain&quot;:{&quot;$tuple&quot;:[1,5000]},&quot;size&quot;:160,&quot;side&quot;:&quot;left&quot;,&quot;log&quot;:true,&quot;ticks&quot;:5,&quot;grid&quot;:0.0,&quot;label&quot;:null,&quot;format&quot;:null,&quot;baseline&quot;:true,&quot;nice&quot;:true}" svgwriter:hash="e22ab3e9ef95b20b">
+    <line x1="0" y1="0" x2="0" y2="160" fill="none" stroke="#575e66" stroke-width="1px" class="s3c35e0-role-chart-axis"/>
+    <text x="-6" y="163.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s3c35e0-role-chart-tick">1</text>
+    <text x="-6" y="123.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s3c35e0-role-chart-tick">10</text>
+    <text x="-6" y="83.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s3c35e0-role-chart-tick">100</text>
+    <text x="-6" y="43.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s3c35e0-role-chart-tick">1,000</text>
+    <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s3c35e0-role-chart-tick">10k</text>
+  </g>
+</svg>

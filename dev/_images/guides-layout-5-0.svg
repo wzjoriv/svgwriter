@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
   <style id="s08b9ef-svgwriter-theme" type="text/css">.s08b9ef-role-surface { fill:#f4f6f8;stroke:none }
 .s08b9ef-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
-    <g transform="translate(0.5 0.5)">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:400,&quot;gap&quot;:10}" svgwriter:hash="aa050eb6c162833c">
+    <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;width&quot;:&quot;50%&quot;,&quot;background&quot;:&quot;box&quot;}" svgwriter:hash="bd717a0ccf0b2105">
       <rect x="0" y="0" width="200" height="29.4062" class="s08b9ef-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(8 18.8633)">Left</text>
     </g>
-    <g transform="translate(211)">
+    <g transform="translate(211)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;aspect_ratio&quot;:1.0,&quot;background&quot;:&quot;surface&quot;}" svgwriter:hash="ea5d8484df3bfa79">
       <rect x="0" y="0" width="56" height="56" class="s08b9ef-role-surface" fill="#f4f6f8" stroke="none"/>
       <text font-size="12" transform="translate(8 18.8633)">Square</text>
     </g>

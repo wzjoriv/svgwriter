@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="75.9084" viewBox="-2.5 -2.5 86 32.6406" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="75.9084" viewBox="-2.5 -2.5 86 32.6406" version="1.1">
   <style id="s6b3a8a-svgwriter-theme" type="text/css">.s6b3a8a-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[6,12]},&quot;background&quot;:&quot;box&quot;}" svgwriter:hash="bd013c698623448e">
     <rect x="0" y="0" width="81" height="27.6406" class="s6b3a8a-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
     <text font-size="14" transform="translate(12 18.6738)">Continue</text>
   </g>

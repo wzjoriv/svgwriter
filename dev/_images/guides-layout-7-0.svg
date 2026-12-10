@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 180 120" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="133.3333" viewBox="-2 -2 180 120" version="1.1">
   <style id="s06ae96-svgwriter-theme" type="text/css">.s06ae96-role-surface { fill:#f4f6f8;stroke:none }
 .s06ae96-role-accent { fill:#fbbf24;stroke:none }
 .s06ae96-role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
@@ -16,7 +16,7 @@
       <rect x="0" y="0" width="176" height="116"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#s06ae96-clipPath3)">
+  <g clip-path="url(#s06ae96-clipPath3)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3],&quot;state&quot;:{&quot;item&quot;:{&quot;pin&quot;:{&quot;$tuple&quot;:[&quot;center&quot;,&quot;top_right&quot;]},&quot;offset&quot;:{&quot;$tuple&quot;:[-6,6]}}}}],&quot;padding&quot;:8,&quot;clip&quot;:true,&quot;background&quot;:&quot;surface&quot;,&quot;radius&quot;:10,&quot;align&quot;:&quot;bottom_left&quot;}" svgwriter:hash="bac404ebfa852cd1">
     <rect x="0" y="0" width="176" height="116" rx="10" class="s06ae96-role-surface" fill="#f4f6f8" stroke="none"/>
     <rect x="0" y="0" width="160" height="100" class="s06ae96-role-accent" transform="translate(8 8)" fill="#fbbf24" stroke="none"/>
     <text font-size="14" transform="translate(8 105.0332)">Lagoon</text>

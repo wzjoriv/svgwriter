@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="380" height="240" viewBox="0 0 380 240" version="1.1">
+  <style id="s84fd90-svgwriter-theme" type="text/css">.s84fd90-role-background { fill:#111827;stroke:none }
+.s84fd90-role-chart-axis { fill:none;stroke:#b0b3ba;stroke-width:1px }
+.s84fd90-role-chart-grid { fill:none;stroke:#515662;stroke-width:1px }
+.s84fd90-role-chart-tick { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s84fd90-role-chart-value { fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s84fd90-role-chart-highlight { fill:#b45309;stroke:none }
+.s84fd90-role-chart-dim { fill:#515662;stroke:none }</style>
+  <rect x="0" y="0" width="380" height="240" class="s84fd90-role-background" fill="#111827" stroke="none"/>
+  <g transform="translate(10 10)" svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Q1&quot;:12,&quot;Q2&quot;:18,&quot;Q3&quot;:9},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;horizontal&quot;:false,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q2&quot;,&quot;values&quot;:true,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="5beee06a479147c1">
+    <g transform="translate(18 203)">
+      <text x="55.3333" y="14.8" text-anchor="middle" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">Q1</text>
+      <text x="166" y="14.8" text-anchor="middle" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">Q2</text>
+      <text x="276.6667" y="14.8" text-anchor="middle" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">Q3</text>
+    </g>
+    <g transform="translate(18 17.6)">
+      <line x1="0" y1="185.4" x2="332" y2="185.4" fill="none" stroke="#515662" stroke-width="1px" class="s84fd90-role-chart-grid"/>
+      <line x1="0" y1="139.05" x2="332" y2="139.05" fill="none" stroke="#515662" stroke-width="1px" class="s84fd90-role-chart-grid"/>
+      <line x1="0" y1="92.7" x2="332" y2="92.7" fill="none" stroke="#515662" stroke-width="1px" class="s84fd90-role-chart-grid"/>
+      <line x1="0" y1="46.35" x2="332" y2="46.35" fill="none" stroke="#515662" stroke-width="1px" class="s84fd90-role-chart-grid"/>
+      <line x1="0" y1="0" x2="332" y2="0" fill="none" stroke="#515662" stroke-width="1px" class="s84fd90-role-chart-grid"/>
+      <text x="-6" y="189.25" text-anchor="end" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">0</text>
+      <text x="-6" y="142.9" text-anchor="end" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">5</text>
+      <text x="-6" y="96.55" text-anchor="end" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">10</text>
+      <text x="-6" y="50.2" text-anchor="end" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">15</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-tick">20</text>
+    </g>
+    <rect x="31.8333" y="91.76" width="83" height="111.24" rx="2" fill="#515662" stroke="none" class="s84fd90-role-chart-dim"/>
+    <rect x="253.1667" y="119.57" width="83" height="83.43" rx="2" fill="#515662" stroke="none" class="s84fd90-role-chart-dim"/>
+    <rect x="142.5" y="36.14" width="83" height="166.86" rx="2" fill="#b45309" stroke="none" class="s84fd90-role-chart-highlight"/>
+    <line x1="18" y1="203" x2="350" y2="203" fill="none" stroke="#b0b3ba" stroke-width="1px" class="s84fd90-role-chart-axis"/>
+    <text x="73.3333" y="87.76" text-anchor="middle" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-value">12</text>
+    <text x="184" y="32.14" text-anchor="middle" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-value">18</text>
+    <text x="294.6667" y="115.57" text-anchor="middle" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s84fd90-role-chart-value">9</text>
+  </g>
+</svg>

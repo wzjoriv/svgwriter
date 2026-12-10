@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="304" height="26.4062" viewBox="-2 -2 304 26.4062" version="1.1">
   <style id="s91f961-svgwriter-theme" type="text/css">.s91f961-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
-    <g transform="translate(0.5 0.5)">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:300,&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fb199f904ea39448">
+    <g transform="translate(0.5 0.5)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:&quot;box&quot;}" svgwriter:hash="c96d7f820ad987c3">
       <rect x="0" y="0" width="47" height="21.4062" class="s91f961-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Back</text>
     </g>
     <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-    <g transform="translate(191.5 0.5)">
+    <g transform="translate(191.5 0.5)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:&quot;box&quot;}" svgwriter:hash="c4431b649829c5c0">
       <rect x="0" y="0" width="48" height="21.4062" class="s91f961-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Save</text>
     </g>
-    <g transform="translate(246.5 0.5)">
+    <g transform="translate(246.5 0.5)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,10]},&quot;background&quot;:&quot;box&quot;}" svgwriter:hash="c7c22360cc7a7f80">
       <rect x="0" y="0" width="53" height="21.4062" class="s91f961-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(10 14.8633)">Share</text>
     </g>

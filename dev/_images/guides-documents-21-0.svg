@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="434.2" height="404" viewBox="-20.5 -42.5 434.2 404" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="434.2" height="494" viewBox="-20.5 -42.5 434.2 494" version="1.1">
   <g>
-    <rect x="-10" y="-32" width="413.2" height="383" fill="#111827" stroke="#515662" stroke-width="1"/>
+    <rect x="-10" y="-32" width="413.2" height="473" fill="#111827" stroke="#515662" stroke-width="1"/>
     <text x="0" y="0" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">dark</text>
     <g transform="matrix(0.5 0 0 0.5 0 10)">
       <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
@@ -46,97 +46,161 @@
       <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
       <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
       <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="0" y="0" width="40" height="40" fill="#111827"/>
-    </g>
-    <text x="294.8" y="49" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">background</text>
-    <text x="294.8" y="59" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#111827</text>
-    <g transform="matrix(0.5 0 0 0.5 0 70)">
-      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
-      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="0" y="0" width="40" height="40" fill="#e5e7eb"/>
-    </g>
-    <text x="26" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">foreground</text>
-    <text x="26" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#e5e7eb</text>
-    <g transform="matrix(0.5 0 0 0.5 134.4 70)">
-      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
-      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="0" y="0" width="40" height="40" fill="#1f2937"/>
-    </g>
-    <text x="160.4" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">surface</text>
-    <text x="160.4" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#1f2937</text>
-    <g transform="matrix(0.5 0 0 0.5 268.8 70)">
-      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
-      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
       <rect x="0" y="0" width="40" height="40" fill="#99f6e4"/>
     </g>
-    <text x="294.8" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">primary</text>
-    <text x="294.8" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#99f6e4</text>
-    <g transform="matrix(0.5 0 0 0.5 0 100)">
+    <text x="294.8" y="49" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_1</text>
+    <text x="294.8" y="59" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#99f6e4</text>
+    <g transform="matrix(0.5 0 0 0.5 0 70)">
       <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
       <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
       <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
       <rect x="0" y="0" width="40" height="40" fill="#a5b4fc"/>
     </g>
-    <text x="26" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">secondary</text>
-    <text x="26" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
-    <g transform="matrix(0.5 0 0 0.5 134.4 100)">
+    <text x="26" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_2</text>
+    <text x="26" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 70)">
       <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
       <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
       <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
       <rect x="0" y="0" width="40" height="40" fill="#b45309"/>
     </g>
-    <text x="160.4" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">accent</text>
-    <text x="160.4" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b45309</text>
-    <g transform="matrix(0.5 0 0 0.5 268.8 100)">
-      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
-      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="0" y="0" width="40" height="40" fill="#4ade80"/>
-    </g>
-    <text x="294.8" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">success</text>
-    <text x="294.8" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#4ade80</text>
-    <g transform="matrix(0.5 0 0 0.5 0 130)">
-      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
-      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
-      <rect x="0" y="0" width="40" height="40" fill="#fbbf24"/>
-    </g>
-    <text x="26" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">warning</text>
-    <text x="26" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#fbbf24</text>
-    <g transform="matrix(0.5 0 0 0.5 134.4 130)">
+    <text x="160.4" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_3</text>
+    <text x="160.4" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b45309</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 70)">
       <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
       <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
       <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
       <rect x="0" y="0" width="40" height="40" fill="#f87171"/>
     </g>
-    <text x="160.4" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">error</text>
-    <text x="160.4" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#f87171</text>
-    <rect x="0" y="170" width="20" height="20" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
-    <text x="0" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">box</text>
-    <circle cx="55.9111" cy="180" r="10" style="fill:#99f6e4;stroke:none" fill="#99f6e4" stroke="none"/>
-    <text x="45.9111" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">shape</text>
-    <rect x="91.8222" y="170" width="20" height="20" style="fill:#b45309;stroke:none" fill="#b45309" stroke="none"/>
-    <text x="91.8222" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">accent</text>
-    <rect x="137.7333" y="170" width="20" height="20" style="fill:none;stroke:#515662;stroke-width:1px" fill="none" stroke="#515662" stroke-width="1px"/>
-    <text x="137.7333" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">outline</text>
-    <line x1="183.6444" y1="190" x2="203.6444" y2="170" style="fill:none;stroke:#99f6e4;stroke-width:2px" fill="none" stroke="#99f6e4" stroke-width="2px"/>
-    <text x="183.6444" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">line</text>
-    <circle cx="239.5556" cy="180" r="5" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" fill="#b45309" stroke="#99f6e4" stroke-width="1px"/>
-    <text x="229.5556" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">dot</text>
-    <rect x="275.4667" y="170" width="20" height="20" style="fill:#4ade80;stroke:none" fill="#4ade80" stroke="none"/>
-    <text x="275.4667" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">success</text>
-    <rect x="321.3778" y="170" width="20" height="20" style="fill:#fbbf24;stroke:none" fill="#fbbf24" stroke="none"/>
-    <text x="321.3778" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">warning</text>
-    <rect x="367.2889" y="170" width="20" height="20" style="fill:#f87171;stroke:none" fill="#f87171" stroke="none"/>
-    <text x="367.2889" y="202" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">error</text>
-    <text x="0" y="243.6" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Title</text>
-    <text x="0" y="268.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="400">Subtitle</text>
-    <text x="0" y="288.4" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400">Text</text>
-    <text x="0" y="303.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">Caption</text>
-    <text x="0" y="323.4" style="fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, monospace;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Consolas, Menlo, monospace" font-size="14px" font-weight="400">code()</text>
-    <text x="0" y="343" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700" fill="#042f2e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700">Label</text>
+    <text x="294.8" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_4</text>
+    <text x="294.8" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#f87171</text>
+    <g transform="matrix(0.5 0 0 0.5 0 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#4ade80"/>
+    </g>
+    <text x="26" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_5</text>
+    <text x="26" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#4ade80</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#fbbf24"/>
+    </g>
+    <text x="160.4" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_6</text>
+    <text x="160.4" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#fbbf24</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#5c928f"/>
+    </g>
+    <text x="294.8" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_7</text>
+    <text x="294.8" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#5c928f</text>
+    <g transform="matrix(0.5 0 0 0.5 0 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#626e9c"/>
+    </g>
+    <text x="26" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_8</text>
+    <text x="26" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#626e9c</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#111827"/>
+    </g>
+    <text x="160.4" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">background</text>
+    <text x="160.4" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#111827</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#e5e7eb"/>
+    </g>
+    <text x="294.8" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">foreground</text>
+    <text x="294.8" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#e5e7eb</text>
+    <g transform="matrix(0.5 0 0 0.5 0 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#1f2937"/>
+    </g>
+    <text x="26" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">surface</text>
+    <text x="26" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#1f2937</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#99f6e4"/>
+    </g>
+    <text x="160.4" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">primary</text>
+    <text x="160.4" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#99f6e4</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#a5b4fc"/>
+    </g>
+    <text x="294.8" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">secondary</text>
+    <text x="294.8" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
+    <g transform="matrix(0.5 0 0 0.5 0 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#b45309"/>
+    </g>
+    <text x="26" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">accent</text>
+    <text x="26" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b45309</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#4ade80"/>
+    </g>
+    <text x="160.4" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">success</text>
+    <text x="160.4" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#4ade80</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#fbbf24"/>
+    </g>
+    <text x="294.8" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">warning</text>
+    <text x="294.8" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#fbbf24</text>
+    <g transform="matrix(0.5 0 0 0.5 0 220)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#f87171"/>
+    </g>
+    <text x="26" y="229" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">error</text>
+    <text x="26" y="239" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#f87171</text>
+    <rect x="0" y="260" width="20" height="20" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <text x="0" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">box</text>
+    <circle cx="55.9111" cy="270" r="10" style="fill:#99f6e4;stroke:none" fill="#99f6e4" stroke="none"/>
+    <text x="45.9111" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">shape</text>
+    <rect x="91.8222" y="260" width="20" height="20" style="fill:#b45309;stroke:none" fill="#b45309" stroke="none"/>
+    <text x="91.8222" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">accent</text>
+    <rect x="137.7333" y="260" width="20" height="20" style="fill:none;stroke:#515662;stroke-width:1px" fill="none" stroke="#515662" stroke-width="1px"/>
+    <text x="137.7333" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">outline</text>
+    <line x1="183.6444" y1="280" x2="203.6444" y2="260" style="fill:none;stroke:#99f6e4;stroke-width:2px" fill="none" stroke="#99f6e4" stroke-width="2px"/>
+    <text x="183.6444" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">line</text>
+    <circle cx="239.5556" cy="270" r="5" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" fill="#b45309" stroke="#99f6e4" stroke-width="1px"/>
+    <text x="229.5556" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">dot</text>
+    <rect x="275.4667" y="260" width="20" height="20" style="fill:#4ade80;stroke:none" fill="#4ade80" stroke="none"/>
+    <text x="275.4667" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">success</text>
+    <rect x="321.3778" y="260" width="20" height="20" style="fill:#fbbf24;stroke:none" fill="#fbbf24" stroke="none"/>
+    <text x="321.3778" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">warning</text>
+    <rect x="367.2889" y="260" width="20" height="20" style="fill:#f87171;stroke:none" fill="#f87171" stroke="none"/>
+    <text x="367.2889" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">error</text>
+    <text x="0" y="333.6" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Title</text>
+    <text x="0" y="358.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="400">Subtitle</text>
+    <text x="0" y="378.4" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400">Text</text>
+    <text x="0" y="393.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">Caption</text>
+    <text x="0" y="413.4" style="fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, monospace;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Consolas, Menlo, monospace" font-size="14px" font-weight="400">code()</text>
+    <text x="0" y="433" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700" fill="#042f2e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700">Label</text>
   </g>
 </svg>
