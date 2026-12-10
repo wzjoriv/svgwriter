@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="213.0572" height="179.4832" viewBox="73.0463 20.25 213.0572 179.4832" version="1.1">
+  <style id="sb3b83c-svgwriter-theme" type="text/css">.sb3b83c-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sb3b83c-role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
+.sb3b83c-role-chart-series-1 { fill:#0f766e;stroke:none }
+.sb3b83c-role-chart-series-2 { fill:#4f46e5;stroke:none }
+.sb3b83c-role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g svgwriter:component="charts.donut" svgwriter:bases="charts.pie" svgwriter:params="{&quot;data&quot;:{&quot;Done&quot;:7,&quot;Open&quot;:3},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;hole&quot;:0.6,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:&quot;70%&quot;,&quot;colors&quot;:null}" svgwriter:hash="afaa9af3887636da">
+    <path d="M180 23 A87 87 0 1 1 97.26 136.88 L130.35 126.13 A52.2 52.2 0 1 0 180 57.8 Z" fill="#0f766e" stroke="#ffffff" class="sb3b83c-role-chart-series-1 sb3b83c-role-chart-edge" stroke-width="1.5px"/>
+    <path d="M97.26 136.88 A87 87 0 0 1 180 23 L180 57.8 A52.2 52.2 0 0 0 130.35 126.13 Z" fill="#4f46e5" stroke="#ffffff" class="sb3b83c-role-chart-series-2 sb3b83c-role-chart-edge" stroke-width="1.5px"/>
+    <text x="258.4746" y="168.6022" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sb3b83c-role-chart-tick">Done</text>
+    <text x="101.5254" y="54.5719" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sb3b83c-role-chart-tick">Open</text>
+    <text x="180" y="116.3" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="sb3b83c-role-chart-title">70%</text>
+  </g>
+</svg>

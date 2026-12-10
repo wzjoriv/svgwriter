@@ -1,14 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150" version="1.1">
-  <g>
-    <circle cx="20" cy="20" r="8" fill="teal"/>
-    <circle cx="20" cy="45" r="8" fill="teal"/>
-    <circle cx="20" cy="70" r="8" fill="teal"/>
-    <circle cx="80" cy="20" r="8" fill="teal"/>
-    <circle cx="80" cy="45" r="8" fill="teal"/>
-    <circle cx="80" cy="70" r="8" fill="teal"/>
-    <circle cx="80" cy="95" r="8" fill="teal"/>
-    <circle cx="80" cy="120" r="8" fill="teal"/>
-    <circle cx="140" cy="20" r="8" fill="teal"/>
-    <circle cx="140" cy="45" r="8" fill="teal"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <rect x="0" y="0" width="120" height="60" rx="10" fill="teal" opacity="0.8"/>
+  <text x="60" y="38" fill="white" font-size="24" text-anchor="middle">peak</text>
 </svg>

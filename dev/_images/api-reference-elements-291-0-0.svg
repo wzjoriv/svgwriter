@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 84 84" version="1.1">
-  <style type="text/css">.s6420b1-filtered-1{filter:url(#s6420b1-filter1)}.s6420b1-filtered-2{filter:url(#s6420b1-filter1)}</style>
-  <g>
-    <filter id="s6420b1-filter1">
-      <feGaussianBlur id="s6420b1-feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
-      <feOffset id="s6420b1-feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feMerge>
-        <feMergeNode in="feOffset1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="s6420b1-filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s6420b1-filtered-2">Aa</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="84.6154" viewBox="-2 -2 104 44" version="1.1">
+  <defs>
+    <mask id="s80793d-mask1" x="-1" y="-1" width="102" height="42" maskUnits="userSpaceOnUse">
+      <rect x="-128" y="-1" width="127" height="42" fill="url(#s80793d-linearGradient1) #ffffff">
+        <animate attributeName="x" begin="0s" dur="1s" fill="freeze" values="-128;-1"/>
+      </rect>
+    </mask>
+    <linearGradient id="s80793d-linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.8032" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="40" mask="url(#s80793d-mask1)"/>
 </svg>

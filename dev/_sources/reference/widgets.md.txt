@@ -16,5 +16,5 @@ the top level as well; the guide is {doc}`../guides/widgets`.
 ```{eval-rst}
 .. automodule:: svgwriter.tools.widgets
    :members:
-   :inherited-members: Control
+   :inherited-members: Control, Scene, SceneMotion
 ```

@@ -1,26 +1,206 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="587.71" height="155.2353" viewBox="-11 -19.0825 587.71 155.2353" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="434.2" height="494" viewBox="-20.5 -42.5 434.2 494" version="1.1">
   <g>
-    <rect x="0" y="0" width="100" height="100" fill="none" stroke="#bbbbbb" stroke-width="1"/>
-    <line x1="0" y1="100" x2="100" y2="0" stroke="#bbbbbb" stroke-width="0.5" stroke-dasharray="3 2"/>
-    <polyline points="0,100 1.5625,98.4375 3.125,96.875 4.6875,95.3125 6.25,93.75 7.8125,92.1875 9.375,90.625 10.9375,89.0625 12.5,87.5 14.0625,85.9375 15.625,84.375 17.1875,82.8125 18.75,81.25 20.3125,79.6875 21.875,78.125 23.4375,76.5625 25,75 26.5625,73.4375 28.125,71.875 29.6875,70.3125 31.25,68.75 32.8125,67.1875 34.375,65.625 35.9375,64.0625 37.5,62.5 39.0625,60.9375 40.625,59.375 42.1875,57.8125 43.75,56.25 45.3125,54.6875 46.875,53.125 48.4375,51.5625 50,50 51.5625,48.4375 53.125,46.875 54.6875,45.3125 56.25,43.75 57.8125,42.1875 59.375,40.625 60.9375,39.0625 62.5,37.5 64.0625,35.9375 65.625,34.375 67.1875,32.8125 68.75,31.25 70.3125,29.6875 71.875,28.125 73.4375,26.5625 75,25 76.5625,23.4375 78.125,21.875 79.6875,20.3125 81.25,18.75 82.8125,17.1875 84.375,15.625 85.9375,14.0625 87.5,12.5 89.0625,10.9375 90.625,9.375 92.1875,7.8125 93.75,6.25 95.3125,4.6875 96.875,3.125 98.4375,1.5625 100,0" fill="none" stroke="crimson" stroke-width="2" stroke-linejoin="round"/>
-    <text x="0" y="116" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">Ease('linear')</text>
-  </g>
-  <g transform="translate(150)">
-    <rect x="0" y="0" width="100" height="100" fill="none" stroke="#bbbbbb" stroke-width="1"/>
-    <line x1="0" y1="100" x2="100" y2="0" stroke="#bbbbbb" stroke-width="0.5" stroke-dasharray="3 2"/>
-    <polyline points="0,100 1.5625,99.9547 3.125,99.8217 4.6875,99.6054 6.25,99.3098 7.8125,98.9383 9.375,98.4945 10.9375,97.9813 12.5,97.4015 14.0625,96.758 15.625,96.0531 17.1875,95.2891 18.75,94.4682 20.3125,93.5923 21.875,92.6635 23.4375,91.6833 25,90.6535 26.5625,89.5757 28.125,88.4512 29.6875,87.2816 31.25,86.068 32.8125,84.8117 34.375,83.5138 35.9375,82.1755 37.5,80.7978 39.0625,79.3817 40.625,77.928 42.1875,76.4377 43.75,74.9116 45.3125,73.3505 46.875,71.7551 48.4375,70.1262 50,68.4643 51.5625,66.7702 53.125,65.0444 54.6875,63.2875 56.25,61.5 57.8125,59.6823 59.375,57.8351 60.9375,55.9587 62.5,54.0535 64.0625,52.1198 65.625,50.1581 67.1875,48.1687 68.75,46.1518 70.3125,44.1076 71.875,42.0364 73.4375,39.9385 75,37.8138 76.5625,35.6626 78.125,33.4849 79.6875,31.2806 81.25,29.0499 82.8125,26.7925 84.375,24.5082 85.9375,22.1969 87.5,19.858 89.0625,17.4911 90.625,15.0954 92.1875,12.67 93.75,10.2133 95.3125,7.7235 96.875,5.1971 98.4375,2.6283 100,0" fill="none" stroke="crimson" stroke-width="2" stroke-linejoin="round"/>
-    <text x="0" y="116" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">Ease('ease-in')</text>
-  </g>
-  <g transform="translate(300)">
-    <rect x="0" y="0" width="100" height="100" fill="none" stroke="#bbbbbb" stroke-width="1"/>
-    <line x1="0" y1="100" x2="100" y2="0" stroke="#bbbbbb" stroke-width="0.5" stroke-dasharray="3 2"/>
-    <polyline points="0,100 1.5625,97.3717 3.125,94.8029 4.6875,92.2765 6.25,89.7867 7.8125,87.33 9.375,84.9046 10.9375,82.5089 12.5,80.142 14.0625,77.8031 15.625,75.4918 17.1875,73.2075 18.75,70.9501 20.3125,68.7194 21.875,66.5151 23.4375,64.3374 25,62.1862 26.5625,60.0615 28.125,57.9636 29.6875,55.8924 31.25,53.8482 32.8125,51.8313 34.375,49.8419 35.9375,47.8802 37.5,45.9465 39.0625,44.0413 40.625,42.1649 42.1875,40.3177 43.75,38.5 45.3125,36.7125 46.875,34.9556 48.4375,33.2298 50,31.5357 51.5625,29.8738 53.125,28.2449 54.6875,26.6495 56.25,25.0884 57.8125,23.5623 59.375,22.072 60.9375,20.6183 62.5,19.2022 64.0625,17.8245 65.625,16.4862 67.1875,15.1883 68.75,13.932 70.3125,12.7184 71.875,11.5488 73.4375,10.4243 75,9.3465 76.5625,8.3167 78.125,7.3365 79.6875,6.4077 81.25,5.5318 82.8125,4.7109 84.375,3.9469 85.9375,3.242 87.5,2.5985 89.0625,2.0187 90.625,1.5055 92.1875,1.0617 93.75,0.6902 95.3125,0.3946 96.875,0.1783 98.4375,0.0453 100,0" fill="none" stroke="crimson" stroke-width="2" stroke-linejoin="round"/>
-    <text x="0" y="116" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">Ease('ease-out')</text>
-  </g>
-  <g transform="translate(450)">
-    <rect x="0" y="0" width="100" height="100" fill="none" stroke="#bbbbbb" stroke-width="1"/>
-    <line x1="0" y1="100" x2="100" y2="0" stroke="#bbbbbb" stroke-width="0.5" stroke-dasharray="3 2"/>
-    <polyline points="0,100 1.5625,102.3685 3.125,104.2866 4.6875,105.784 6.25,106.8878 7.8125,107.6234 9.375,108.0143 10.9375,108.0825 12.5,107.8485 14.0625,107.3314 15.625,106.5495 17.1875,105.5197 18.75,104.2584 20.3125,102.7807 21.875,101.1013 23.4375,99.234 25,97.1922 26.5625,94.9886 28.125,92.6354 29.6875,90.1443 31.25,87.5269 32.8125,84.794 34.375,81.9563 35.9375,79.0243 37.5,76.0081 39.0625,72.9176 40.625,69.7624 42.1875,66.5522 43.75,63.2963 45.3125,60.0039 46.875,56.6844 48.4375,53.3467 50,50 51.5625,46.6533 53.125,43.3156 54.6875,39.9961 56.25,36.7037 57.8125,33.4478 59.375,30.2376 60.9375,27.0824 62.5,23.9919 64.0625,20.9757 65.625,18.0437 67.1875,15.206 68.75,12.4731 70.3125,9.8557 71.875,7.3646 73.4375,5.0114 75,2.8078 76.5625,0.766 78.125,-1.1013 79.6875,-2.7807 81.25,-4.2584 82.8125,-5.5197 84.375,-6.5495 85.9375,-7.3314 87.5,-7.8485 89.0625,-8.0825 90.625,-8.0143 92.1875,-7.6234 93.75,-6.8878 95.3125,-5.784 96.875,-4.2866 98.4375,-2.3685 100,0" fill="none" stroke="crimson" stroke-width="2" stroke-linejoin="round"/>
-    <text x="0" y="124.0825" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">Ease((0.3, -0.5, 0.7, 1.5))</text>
+    <rect x="-10" y="-32" width="413.2" height="473" fill="#111827" stroke="#515662" stroke-width="1"/>
+    <text x="0" y="0" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">dark</text>
+    <g transform="matrix(0.5 0 0 0.5 0 10)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#515662"/>
+    </g>
+    <text x="26" y="19" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">border</text>
+    <text x="26" y="29" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#515662</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 10)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#b0b3ba"/>
+    </g>
+    <text x="160.4" y="19" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">muted</text>
+    <text x="160.4" y="29" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b0b3ba</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 10)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill-opacity="0.2" fill="#e5e7eb"/>
+    </g>
+    <text x="294.8" y="19" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">shadow</text>
+    <text x="294.8" y="29" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#e5e7eb33</text>
+    <g transform="matrix(0.5 0 0 0.5 0 40)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#042f2e"/>
+    </g>
+    <text x="26" y="49" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">on_primary</text>
+    <text x="26" y="59" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#042f2e</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 40)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#a5b4fc"/>
+    </g>
+    <text x="160.4" y="49" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">link</text>
+    <text x="160.4" y="59" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 40)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#99f6e4"/>
+    </g>
+    <text x="294.8" y="49" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_1</text>
+    <text x="294.8" y="59" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#99f6e4</text>
+    <g transform="matrix(0.5 0 0 0.5 0 70)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#a5b4fc"/>
+    </g>
+    <text x="26" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_2</text>
+    <text x="26" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 70)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#b45309"/>
+    </g>
+    <text x="160.4" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_3</text>
+    <text x="160.4" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b45309</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 70)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#f87171"/>
+    </g>
+    <text x="294.8" y="79" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_4</text>
+    <text x="294.8" y="89" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#f87171</text>
+    <g transform="matrix(0.5 0 0 0.5 0 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#4ade80"/>
+    </g>
+    <text x="26" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_5</text>
+    <text x="26" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#4ade80</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#fbbf24"/>
+    </g>
+    <text x="160.4" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_6</text>
+    <text x="160.4" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#fbbf24</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 100)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#5c928f"/>
+    </g>
+    <text x="294.8" y="109" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_7</text>
+    <text x="294.8" y="119" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#5c928f</text>
+    <g transform="matrix(0.5 0 0 0.5 0 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#626e9c"/>
+    </g>
+    <text x="26" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">series_8</text>
+    <text x="26" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#626e9c</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#111827"/>
+    </g>
+    <text x="160.4" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">background</text>
+    <text x="160.4" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#111827</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 130)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#e5e7eb"/>
+    </g>
+    <text x="294.8" y="139" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">foreground</text>
+    <text x="294.8" y="149" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#e5e7eb</text>
+    <g transform="matrix(0.5 0 0 0.5 0 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#1f2937"/>
+    </g>
+    <text x="26" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">surface</text>
+    <text x="26" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#1f2937</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#99f6e4"/>
+    </g>
+    <text x="160.4" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">primary</text>
+    <text x="160.4" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#99f6e4</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 160)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#a5b4fc"/>
+    </g>
+    <text x="294.8" y="169" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">secondary</text>
+    <text x="294.8" y="179" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#a5b4fc</text>
+    <g transform="matrix(0.5 0 0 0.5 0 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#b45309"/>
+    </g>
+    <text x="26" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">accent</text>
+    <text x="26" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#b45309</text>
+    <g transform="matrix(0.5 0 0 0.5 134.4 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#4ade80"/>
+    </g>
+    <text x="160.4" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">success</text>
+    <text x="160.4" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#4ade80</text>
+    <g transform="matrix(0.5 0 0 0.5 268.8 190)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#fbbf24"/>
+    </g>
+    <text x="294.8" y="199" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">warning</text>
+    <text x="294.8" y="209" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#fbbf24</text>
+    <g transform="matrix(0.5 0 0 0.5 0 220)">
+      <rect x="0" y="0" width="40" height="40" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+      <rect x="0" y="0" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="20" y="20" width="20" height="20" fill="#bbbbbb"/>
+      <rect x="0" y="0" width="40" height="40" fill="#f87171"/>
+    </g>
+    <text x="26" y="229" fill="#e5e7eb" font-family="Helvetica, Arial, sans-serif" font-size="10">error</text>
+    <text x="26" y="239" fill="#e5e7eb" opacity="0.7" font-family="Helvetica, Arial, sans-serif" font-size="8">#f87171</text>
+    <rect x="0" y="260" width="20" height="20" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <text x="0" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">box</text>
+    <circle cx="55.9111" cy="270" r="10" style="fill:#99f6e4;stroke:none" fill="#99f6e4" stroke="none"/>
+    <text x="45.9111" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">shape</text>
+    <rect x="91.8222" y="260" width="20" height="20" style="fill:#b45309;stroke:none" fill="#b45309" stroke="none"/>
+    <text x="91.8222" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">accent</text>
+    <rect x="137.7333" y="260" width="20" height="20" style="fill:none;stroke:#515662;stroke-width:1px" fill="none" stroke="#515662" stroke-width="1px"/>
+    <text x="137.7333" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">outline</text>
+    <line x1="183.6444" y1="280" x2="203.6444" y2="260" style="fill:none;stroke:#99f6e4;stroke-width:2px" fill="none" stroke="#99f6e4" stroke-width="2px"/>
+    <text x="183.6444" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">line</text>
+    <circle cx="239.5556" cy="270" r="5" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" fill="#b45309" stroke="#99f6e4" stroke-width="1px"/>
+    <text x="229.5556" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">dot</text>
+    <rect x="275.4667" y="260" width="20" height="20" style="fill:#4ade80;stroke:none" fill="#4ade80" stroke="none"/>
+    <text x="275.4667" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">success</text>
+    <rect x="321.3778" y="260" width="20" height="20" style="fill:#fbbf24;stroke:none" fill="#fbbf24" stroke="none"/>
+    <text x="321.3778" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">warning</text>
+    <rect x="367.2889" y="260" width="20" height="20" style="fill:#f87171;stroke:none" fill="#f87171" stroke="none"/>
+    <text x="367.2889" y="292" fill="#b0b3ba" font-family="Helvetica, Arial, sans-serif" font-size="8">error</text>
+    <text x="0" y="333.6" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Title</text>
+    <text x="0" y="358.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="400">Subtitle</text>
+    <text x="0" y="378.4" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="400">Text</text>
+    <text x="0" y="393.8" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">Caption</text>
+    <text x="0" y="413.4" style="fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, monospace;font-size:14px;font-weight:400" fill="#e5e7eb" stroke="none" font-family="Consolas, Menlo, monospace" font-size="14px" font-weight="400">code()</text>
+    <text x="0" y="433" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700" fill="#042f2e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700">Label</text>
   </g>
 </svg>

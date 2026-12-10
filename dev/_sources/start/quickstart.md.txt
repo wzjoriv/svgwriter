@@ -82,6 +82,8 @@ the script; open it in a browser or image viewer. In a project, `svgwriter previ
 - {doc}`../guides/rendering` and {doc}`../guides/widgets`: pictures in notebooks, `svg.explore` sliders and the live preview.
 - {doc}`../guides/layout` to place things in rows, grids and pages; {doc}`../guides/geometry` to move, rotate and align.
 - {doc}`../guides/text` for type, {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move.
+- {doc}`../guides/components` to turn a drawing into a reusable piece (`@svg.component`), and
+  {doc}`../guides/charts` for bar, line and pie charts (`svg.charts`).
 - {doc}`../guides/presets` for the built-in patterns, filters and effects, and {doc}`../guides/extending` to register your own.
 - {doc}`../guides/export` for every file format (`save`, `Document.open`, `export`); {doc}`../guides/documents` for
   `doc.add`, `Document.from_object`, `doc.to` and `doc.draw_on` with matplotlib, PIL and other objects.

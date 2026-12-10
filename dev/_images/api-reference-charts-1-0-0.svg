@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="353.6621" height="218.0381" viewBox="-1.1621 1.8693 353.6621 218.0381" version="1.1">
+  <style id="se7f062-svgwriter-theme" type="text/css">.se7f062-role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.se7f062-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.se7f062-role-chart-series-1 { fill:#0f766e;stroke:none }
+.se7f062-role-chart-series-2 { fill:#4f46e5;stroke:none }
+.se7f062-role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.se7f062-role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g svgwriter:component="charts.area" svgwriter:bases="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;web&quot;:[3,5,4],&quot;app&quot;:[2,3,5]},&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null,&quot;stacked&quot;:true}" svgwriter:hash="364e5bf5bd0cd2b3">
+    <g transform="translate(18 203)">
+      <text x="55.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">1</text>
+      <text x="166" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">2</text>
+      <text x="276.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">3</text>
+    </g>
+    <g transform="translate(18 7.7)">
+      <line x1="0" y1="195.3" x2="332" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <line x1="0" y1="156.24" x2="332" y2="156.24" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <line x1="0" y1="117.18" x2="332" y2="117.18" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <line x1="0" y1="78.12" x2="332" y2="78.12" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <line x1="0" y1="39.06" x2="332" y2="39.06" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <line x1="0" y1="0" x2="332" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="se7f062-role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">0</text>
+      <text x="-6" y="160.09" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">2</text>
+      <text x="-6" y="121.03" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">4</text>
+      <text x="-6" y="81.97" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">6</text>
+      <text x="-6" y="42.91" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">8</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="se7f062-role-chart-tick">10</text>
+    </g>
+    <polygon points="73.3333,144.41 184,105.35 294.6667,124.88 294.6667,203 184,203 73.3333,203" fill="#0f766e" stroke="none" class="se7f062-role-chart-series-1" style="fill-opacity:0.85" fill-opacity="0.85"/>
+    <polygon points="73.3333,105.35 184,46.76 294.6667,27.23 294.6667,124.88 184,105.35 73.3333,144.41" fill="#4f46e5" stroke="none" class="se7f062-role-chart-series-2" style="fill-opacity:0.85" fill-opacity="0.85"/>
+    <path d="M73.33 144.41 L184 105.35 L294.67 124.88" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="se7f062-role-chart-line-1"/>
+    <path d="M73.33 105.35 L184 46.76 L294.67 27.23" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="se7f062-role-chart-line-2"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64.0628" height="39.3362" viewBox="-4.4181 -4.7619 64.0628 39.3362" version="1.1">
+  <g>
+    <path d="M0 0 L10 0 M0 5 L10 5" stroke="black" visibility="hidden"/>
+    <path d="M0 0 L10 0" stroke="black" stroke-dasharray="10 10" stroke-dashoffset="10">
+      <animate attributeName="stroke-dashoffset" begin="0s" dur="0.4s" fill="freeze" values="10;0"/>
+    </path>
+    <path d="M0 5 L10 5" stroke="black" stroke-dasharray="10 10" stroke-dashoffset="10">
+      <animate attributeName="stroke-dashoffset" begin="0.5s" dur="0.4s" fill="freeze" values="10;0"/>
+    </path>
+  </g>
+</svg>
