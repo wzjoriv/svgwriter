@@ -42,7 +42,8 @@ chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
 
 ## Colour profiles
 
-Every export draws in sRGB. `icc=`
+This section is about the files you write; for ICC colours inside a drawing, see
+[Colors and images](colors-and-images.md#colour-profiles). Every export draws in sRGB. `icc=`
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
 profiles are parsed once):
 

@@ -10,6 +10,8 @@ document
 elements
 geometry
 layout
+components
+charts
 batch
 color
 ops
@@ -25,7 +27,6 @@ inkscape
 video
 widgets
 project
-cli
 errors
 types
 ```

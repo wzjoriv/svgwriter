@@ -161,7 +161,8 @@ doc.rect(10, 10, 80, 80, fill=ink)
 doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
 ```
 
-`Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes.
+`Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export
+with a profile (`icc=`), see [Print and colour](print-and-colour.md#colour-profiles).
 
 ## Images are numpy arrays
 
