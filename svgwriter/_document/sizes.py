@@ -234,9 +234,15 @@ sizes: Final[_Sizes] = _Sizes()
 """The registered sizes, by name or as attributes (``svg.sizes.a4``, ``svg.sizes.get("letter-landscape")``)."""
 
 
-def resolve_size(size: str | PageSize) -> PageSize:
-    """*size* itself when it is a :class:`PageSize`, else the registered size of that name."""
-    return size if isinstance(size, PageSize) else sizes.get(size)
+def resolve_size(size: str | PageSize | tuple[LengthLike, LengthLike]) -> PageSize:
+    """*size* itself when it is a :class:`PageSize`, a ``(width, height)`` pair, or the registered size of that name."""
+    if isinstance(size, PageSize):
+        return size
+    if isinstance(size, str):
+        return sizes.get(size)
+    if isinstance(size, (tuple, list)) and len(size) == 2:  # noqa: PLR2004
+        return PageSize.of(*size)
+    raise TypeError(f"size must be a size name, a PageSize or a (width, height) pair, not {size!r}")
 
 
 for _name, (_width, _height) in BUILTIN_SIZES.items():

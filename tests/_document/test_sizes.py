@@ -9,6 +9,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.__main__ import main
 from svgwriter._document._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS
+from svgwriter._document.sizes import resolve_size
 
 
 class TestDocumentSize:
@@ -150,3 +151,21 @@ class TestScene:
             width, height = 50, 20
 
         assert Wide.size is None and Wide().document.root.get("width") == 50
+
+
+@pytest.mark.parametrize(("size", "width", "height"), [
+    ((800, 600), 800.0, 600.0),
+    ((svg.mm(210), "297mm"), svg.mm(210), svg.mm(297)),
+    (["5cm", svg.mm(20)], svg.cm(5), svg.mm(20)),
+])
+def test_document_takes_a_width_height_pair(size: object, width: object, height: object) -> None:
+    doc = svg.Document(size=size)
+    assert doc.root.get("width") == width and doc.root.get("height") == height
+
+
+def test_resolve_size_takes_a_pair_and_rejects_other_shapes() -> None:
+    assert resolve_size(("50cm", "70cm")) == svg.PageSize.of("50cm", "70cm")
+    with pytest.raises(TypeError, match="width, height"):
+        svg.Document(size=(1, 2, 3))
+    with pytest.raises(TypeError, match="not both"):
+        svg.Document(10, size=(1, 2))
