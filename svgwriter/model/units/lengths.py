@@ -24,7 +24,7 @@ from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SCALES, LENGTH_SPELLINGS
-from .quantities import Quantity
+from .quantities import Quantity, ambiguous_number, relative_error
 
 if TYPE_CHECKING:
     from ...types import AngleLike
@@ -93,10 +93,11 @@ class Length(Drawable):
 
     Parameters
     ----------
-    value : float
-        The magnitude.
+    value : float or str
+        The magnitude, or length text such as ``"10mm"``, ``"2.5in"`` or ``"50%"``.
     unit : Unit or str, optional
-        The unit; ``Unit.NONE`` means user units. Defaults to ``Unit.NONE``.
+        The unit; ``Unit.NONE`` means user units. With text that has its own unit, leave it out.
+        Defaults to ``Unit.NONE``.
 
     See Also
     --------
@@ -113,6 +114,8 @@ class Length(Drawable):
     ('1500mm', '24in')
     >>> Length(96) == 96, Length(1, "in") == 96, Length(1, "em") == 16
     (True, True, False)
+    >>> Length("10mm") == Length(10, "mm"), str(Length("50%"))
+    (True, '50%')
     """
 
     value: float
@@ -124,7 +127,13 @@ class Length(Drawable):
 
         return length_picture(self)
 
-    def __init__(self, value: float, unit: Unit | str = Unit.NONE) -> None:
+    def __init__(self, value: float | str, unit: Unit | str = Unit.NONE) -> None:
+        if isinstance(value, str):
+            parsed = _parse_cached(value)
+            if unit not in (Unit.NONE, "") and parsed.unit is not Unit.NONE:
+                raise ValueError(f"{value!r} already has a unit; leave the unit argument out")
+            value = parsed.value
+            unit = parsed.unit if unit in (Unit.NONE, "") else unit
         if not isinstance(unit, Unit):
             spelling = LENGTH_SPELLINGS.get(str(unit).lower())
             if spelling is None:
@@ -308,16 +317,21 @@ class Length(Drawable):
         """*other* as a length in this length's unit, for addition and comparison."""
         if not isinstance(other, (Length, int, float, str)) or isinstance(other, bool):
             raise TypeError(f"cannot {operation} {_dimension(other)} and a length")
-        value = Length.parse(other) if not isinstance(other, (int, float)) else Length(float(other), Unit.NONE)
+        if isinstance(other, (int, float)):
+            if other != 0:
+                raise TypeError(ambiguous_number(other))
+            return Length(0.0, self.unit)
+        value = Length.parse(other)
+        if value.unit is Unit.NONE and value.value != 0 and isinstance(other, str):
+            raise TypeError(ambiguous_number(other.strip()))
         if value.unit is self.unit:
             return value
         if self.absolute and value.absolute:
             return value.to(self.unit)
-        raise ValueError(f"cannot {operation} {self.unit.value or 'user units'} and "
-                         f"{value.unit.value or 'user units'}: relative units only combine with themselves")
+        raise relative_error(self if not self.absolute else value)
 
     def __add__(self, other: Length | float | str) -> Length:
-        """``5mm + 1in`` or ``5mm + 3`` (plain numbers are user units); the result keeps this unit."""
+        """``5mm + 1in``; the result keeps this unit. A plain number other than 0 is ambiguous and raises."""
         return Length(self.value + self._other(other, "add").value, self.unit)
 
     def __radd__(self, other: float) -> Length:
@@ -350,6 +364,64 @@ class Length(Drawable):
 
     def __pow__(self, power: int) -> Any:
         return Quantity.of(self) ** power
+
+    def __round__(self, ndigits: int | None = None) -> Length:
+        """``round(length, 2)``: the value rounded, in the same unit.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(round(svg.mm(2.34567), 2)), str(round(svg.cm(2.6)))
+        ('2.35mm', '3cm')
+        """
+        return Length(float(round(self.value, ndigits or 0)), self.unit)
+
+    def __floordiv__(self, other: object) -> Any:
+        """``length // length`` is a whole number of times it fits; ``length // number`` is a length.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.mm(10) // svg.cm(0.3), str(svg.mm(10) // 3)
+        (3.0, '3mm')
+        """
+        if isinstance(other, (Length, str)):
+            return self.value // self._other(other, "divide").value
+        if isinstance(other, (int, float)) and not isinstance(other, bool):
+            return Length(self.value // other, self.unit)
+        return NotImplemented
+
+    def __mod__(self, other: object) -> Any:
+        """The remainder, in this unit: ``mm(10) % cm(0.3)`` is ``1mm``; ``mm(10) % 3`` is ``1mm``.
+
+        A plain number divides the length, as in ``length / number``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.mm(10) % svg.mm(3)), str(svg.mm(10) % svg.cm(0.3)), str(svg.mm(10) % 4)
+        ('1mm', '1mm', '2mm')
+        """
+        if isinstance(other, (Length, str)):
+            return Length(self.value % self._other(other, "divide").value, self.unit)
+        if isinstance(other, (int, float)) and not isinstance(other, bool):
+            return Length(self.value % other, self.unit)
+        return NotImplemented
+
+    def __divmod__(self, other: object) -> Any:
+        """``divmod(length, length)`` is (whole times, remainder); by a number, (length, length).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> times, rest = divmod(svg.mm(10), svg.mm(3))
+        >>> times, str(rest)
+        (3.0, '1mm')
+        """
+        quotient = self // other
+        if quotient is NotImplemented:
+            return NotImplemented
+        return quotient, self % other
 
     def __matmul__(self, angle: AngleLike) -> Point:
         """``distance @ angle``: the point at that distance from the origin, in that direction.

@@ -64,7 +64,8 @@ def spaced_point_type() -> type:
         """A :class:`~svgwriter.Point` that remembers the user space it was read in; prints and compares as a Point.
 
         Arithmetic keeps the space, so ``a.center + (0, 8)`` still converts on assignment; mixing points of
-        two different spaces gives a plain point.
+        two different spaces gives a plain point. Lengths added to it count in the space's user units, so
+        on a millimetre page ``a.center + (mm(1), mm(1))`` moves one unit.
         """
 
         _space: Any
@@ -76,16 +77,16 @@ def spaced_point_type() -> type:
             return Point, (self.x, self.y)
 
         def __add__(self, other: object) -> Point:  # type: ignore[override]
-            return _rewrap(Point.__add__(self, other), self, other)
+            return _rewrap(Point.__add__(self, _in_space(other, self)), self, other)
 
         def __radd__(self, other: object) -> Point:
-            return _rewrap(Point.__add__(self, other), self, other)
+            return _rewrap(Point.__add__(self, _in_space(other, self)), self, other)
 
         def __sub__(self, other: object) -> Point:
-            return _rewrap(Point.__sub__(self, other), self, other)
+            return _rewrap(Point.__sub__(self, _in_space(other, self)), self, other)
 
         def __rsub__(self, other: object) -> Point:
-            return _rewrap(Point.__rsub__(self, other), self, other)
+            return _rewrap(Point.__rsub__(self, _in_space(other, self)), self, other)
 
         def __mul__(self, other: object) -> Point:  # type: ignore[override]
             return _rewrap(Point.__mul__(self, other), self, other)
@@ -126,6 +127,22 @@ class SpacedFloat(float):
 
     def __reduce__(self) -> Any:
         return float, (float(self),)
+
+
+def _in_space(other: object, point: Any) -> object:
+    """*other* with its lengths turned into the user units of *point*'s space (a millimetre page counts mm)."""
+    from ..model.units.lengths import Length
+
+    items = other if isinstance(other, (tuple, list)) else (other,)
+    if not any(isinstance(item, Length) for item in items):
+        return other
+    from ._page import page_unit
+
+    space = space_of(point)
+    unit = page_unit(space) if space is not None else None
+    scale = 1.0 if unit is None else unit[1] / Length(1, unit[0]).to_user_units()
+    converted = tuple(float(item) * scale if isinstance(item, Length) else item for item in items)
+    return converted if isinstance(other, (tuple, list)) else converted[0]
 
 
 def _rewrap(result: Any, *operands: object) -> Any:
