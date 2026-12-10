@@ -2,14 +2,13 @@
 Products and quotients of lengths and angles: values carrying dimension exponents.
 
 ``mm(3) * mm(2)`` is an area, ``deg(90) / mm(5)`` an angle per length. Each
-`Quantity` stores its magnitude in base units (user units for length, radians
-for angle) with the exponents of both; once a calculation comes back to a plain
+`Quantity` stores its magnitude in the unit of the first length and angle involved
+with the exponents of both; once a calculation comes back to a plain
 length, angle or number it is a `Length`, an `Angle` or a ``float`` again.
 """
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -21,7 +20,57 @@ if TYPE_CHECKING:
     from .angles import Angle
     from .lengths import Length, Unit
 
-__all__ = ["Quantity", "dimension_name"]
+__all__ = ["Quantity", "ambiguous_number", "dimension_name", "relative_error"]
+
+
+def ambiguous_number(number: object, angle: bool = False) -> str:
+    """The message for a plain number added to or compared with a length or angle.
+
+    Parameters
+    ----------
+    number : float or str
+        The number as written.
+    angle : bool, optional
+        Whether it met an angle rather than a length. Defaults to False.
+
+    Returns
+    -------
+    str
+        The message, with ways to write the unit.
+
+    Examples
+    --------
+    >>> ambiguous_number(5)
+    "5 has an ambiguous unit: write svg.mm(5), 5 * svg.px, or '5mm'"
+    """
+    if angle:
+        return f"{number} has an ambiguous unit: write svg.deg({number}), {number} * svg.rad, or '{number}deg'"
+    return f"{number} has an ambiguous unit: write svg.mm({number}), {number} * svg.px, or '{number}mm'"
+
+
+def relative_error(length: Length) -> Exception:
+    """The error for a relative length (``em``, ``ex``, ``%``) used where an absolute one is needed.
+
+    Parameters
+    ----------
+    length : Length
+        The relative length.
+
+    Returns
+    -------
+    RelativeLengthError
+        An error that says how to fix it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> str(relative_error(svg.em(2)))
+    '2em needs an element to resolve against: add it to a document, or give an absolute length'
+    """
+    from ..._internal._errors import RelativeLengthError
+
+    return RelativeLengthError(f"{length} needs an element to resolve against: add it to a document, "
+                               "or give an absolute length")
 
 
 def dimension_name(length: int, angle: int) -> str:
@@ -60,7 +109,7 @@ class Quantity:
     Parameters
     ----------
     value : float
-        Magnitude in user units^length · radians^angle.
+        Magnitude in the labelled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.
     length, angle : int, optional
         Exponents of length and angle. Default to 0.
     length_unit : Unit, optional
@@ -102,20 +151,20 @@ class Quantity:
         Returns
         -------
         Quantity
-            The value in base units with its exponents.
+            The value in its own unit with its exponents.
 
         Raises
         ------
         TypeError
             If the value is not a number, length, angle or quantity.
-        ValueError
+        RelativeLengthError
             If a length is relative.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> Quantity.of(svg.inch(1)).value
-        96.0
+        1.0
         """
         from .angles import Angle
         from .lengths import Length
@@ -124,11 +173,10 @@ class Quantity:
             return value
         if isinstance(value, Length):
             if not value.absolute:
-                raise ValueError(f"{value.unit.value} lengths need a font size or reference length to multiply; "
-                                 "convert them with to_user_units() first")
-            return cls(value.to_user_units(), 1, 0, value.unit)
+                raise relative_error(value)
+            return cls(value.value, 1, 0, value.unit)
         if isinstance(value, Angle):
-            return cls(value.radians, 0, 1, angle_unit=value.unit)
+            return cls(value.value, 0, 1, angle_unit=value.unit)
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             return cls(float(value))
         raise TypeError(f"cannot combine {type(value).__name__} with lengths and angles")
@@ -138,12 +186,26 @@ class Quantity:
         """The dimension as text, such as ``"length²"``."""
         return dimension_name(self.length, self.angle)
 
-    def _scale(self) -> float:
+    @staticmethod
+    def _scale_of(length: int, angle: int, length_unit: Unit | None, angle_unit: str) -> float:
         from .angles import Angle
         from .lengths import Length
 
-        unit_length = Length(1, self.length_unit).to_user_units() if self.length_unit is not None else 1.0
-        return unit_length ** self.length * Angle(1, self.angle_unit).radians ** self.angle
+        unit_length = Length(1, length_unit).to_user_units() if length_unit is not None else 1.0
+        return unit_length ** length * Angle(1, angle_unit).radians ** angle
+
+    def _scale(self) -> float:
+        return self._scale_of(self.length, self.angle, self.length_unit, self.angle_unit)
+
+    @property
+    def base(self) -> float:
+        """The magnitude in user units^length · radians^angle, whatever the labelled units."""
+        return self.value * self._scale()
+
+    @classmethod
+    def _from_base(cls, base: float, length: int, angle: int, length_unit: Unit | None, angle_unit: str) -> Any:
+        scale = cls._scale_of(length, angle, length_unit, angle_unit)
+        return cls(base / scale, length, angle, length_unit, angle_unit).simplify()
 
     def simplify(self) -> Quantity | Length | Angle | float:
         """This value as a `Length`, `Angle` or ``float`` when its dimension allows.
@@ -164,9 +226,9 @@ class Quantity:
         if (self.length, self.angle) == (0, 0):
             return self.value
         if (self.length, self.angle) == (1, 0):
-            return Length(self.value).to(self.length_unit or Unit.NONE)
+            return Length(self.value, self.length_unit or Unit.NONE)
         if (self.length, self.angle) == (0, 1):
-            return Angle(math.degrees(self.value)).to(self.angle_unit)
+            return Angle(self.value, self.angle_unit)
         return self
 
     def _combine(self, other: object, sign: int) -> Any:
@@ -174,10 +236,10 @@ class Quantity:
             right = Quantity.of(other)
         except TypeError:
             return NotImplemented
-        value = self.value * right.value if sign > 0 else self.value / right.value
-        return Quantity(value, self.length + sign * right.length, self.angle + sign * right.angle,
-                        self.length_unit or right.length_unit,
-                        self.angle_unit if self.angle else right.angle_unit).simplify()
+        base = self.base * right.base if sign > 0 else self.base / right.base
+        return self._from_base(base, self.length + sign * right.length, self.angle + sign * right.angle,
+                               self.length_unit or right.length_unit,
+                               self.angle_unit if self.angle else right.angle_unit)
 
     def _same(self, other: object, operation: str) -> Quantity:
         right = Quantity.of(other)
@@ -201,7 +263,7 @@ class Quantity:
                         self.length_unit, self.angle_unit).simplify()
 
     def __add__(self, other: object) -> Any:
-        return Quantity(self.value + self._same(other, "add").value, self.length, self.angle,
+        return Quantity(self.value + self._same(other, "add").base / self._scale(), self.length, self.angle,
                         self.length_unit, self.angle_unit).simplify()
 
     __radd__ = __add__
@@ -224,25 +286,25 @@ class Quantity:
             right = Quantity.of(other)
         except (TypeError, ValueError):
             return NotImplemented
-        return (right.length, right.angle) == (self.length, self.angle) and round(right.value, EQUAL_DIGITS) == round(self.value, EQUAL_DIGITS)
+        return (right.length, right.angle) == (self.length, self.angle) and round(right.base, EQUAL_DIGITS) == round(self.base, EQUAL_DIGITS)
 
     def __hash__(self) -> int:
-        return hash(round(self.value, EQUAL_DIGITS))
+        return hash(round(self.base, EQUAL_DIGITS))
 
     def __lt__(self, other: object) -> bool:
-        return self.value < self._same(other, "compare").value
+        return self.base < self._same(other, "compare").base
 
     def __le__(self, other: object) -> bool:
-        return self.value <= self._same(other, "compare").value
+        return self.base <= self._same(other, "compare").base
 
     def __gt__(self, other: object) -> bool:
-        return self.value > self._same(other, "compare").value
+        return self.base > self._same(other, "compare").base
 
     def __ge__(self, other: object) -> bool:
-        return self.value >= self._same(other, "compare").value
+        return self.base >= self._same(other, "compare").base
 
     def __str__(self) -> str:
         units = [suffix + (str(power).translate(SUPERSCRIPTS) if power != 1 else "")
                  for suffix, power in (((self.length_unit.value if self.length_unit else "") or "px", self.length),
                                        (self.angle_unit, self.angle)) if power]
-        return format_number(self.value / self._scale(), DEFAULT_PRECISION) + "·".join(units)
+        return format_number(self.value, DEFAULT_PRECISION) + "·".join(units)
