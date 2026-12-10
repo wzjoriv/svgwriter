@@ -357,7 +357,9 @@ class Convertible(Transformable):
         """
         box = self.visual_bbox
         if box is None:
-            raise TypeError(f"<{self.tag}> has no known size; give it width and height or rasterize the document")
+            from ._viewport import unsized_error
+
+            raise unsized_error(self, "; give it width and height or rasterize the document")  # type: ignore[arg-type]
         canvas = type(box)(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
         if pixels is not None:
             canvas, scale = _fit(canvas, (pixels, pixels) if isinstance(pixels, int) else pixels)

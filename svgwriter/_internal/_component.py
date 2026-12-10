@@ -511,7 +511,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
     >>> doc = svg.Document(60, 20)
     >>> _ = doc.add(badge("New"))
     >>> reopened = svg.Document.from_string(doc.to_string())
-    >>> 'svgwriter:smart="doc.badge"' in reopened.to_string()
+    >>> '"doc.badge"' in reopened.to_string()
     True
     >>> _ = svg.registry.component.unregister("doc.badge")
 

@@ -205,22 +205,23 @@ get face back."* [Write an extension](extensions.md) has a complete package temp
 ## In the file
 
 The data sits next to the plain SVG, in the svgwriter namespace (`xmlns:svgwriter=
-"https://wzjoriv.github.io/svgwriter/ns/1"`, the last part being the format version), the way Inkscape keeps
+"https://wzjoriv.github.io/svgwriter/ns/2"`, the last part being the format version), the way Inkscape keeps
 its own data:
 
 ```xml
-<g transform="translate(10 8)" svgwriter:smart="mypkg.widgets.Badge"
+<g transform="translate(10 8)" svgwriter:component="mypkg.widgets.Badge"
    svgwriter:params="{&quot;label&quot;:&quot;A&quot;}" svgwriter:hash="3f2c9a0d81b7e645">
   <rect x="0" y="0" width="24" height="24" rx="4" fill="gold"/>
   <text x="12" y="15.6" text-anchor="middle">A</text>
 </g>
 ```
 
-- `svgwriter:smart` is the saved class name (the attribute keeps the feature's first name so older files still open); `svgwriter:bases` lists its component parent classes, nearest
+- `svgwriter:component` is the saved class name; `svgwriter:bases` lists its component parent classes, nearest
   first, for opening when the class itself is missing;
 - `svgwriter:params` holds the arguments as JSON;
 - `svgwriter:hash` fingerprints what the object draws: its own geometry and everything inside it, with
   numbers rounded to two decimals and ids ignored, leaving out its own style, class and transform. A
   changed fingerprint means another program edited the drawing.
 
-Documents without components are written exactly as before, without the namespace.
+Documents without components are written exactly as before, without the namespace. A file saved in another
+format version opens as plain SVG, with a `ComponentWarning` saying whether an older or newer svgwriter wrote it.

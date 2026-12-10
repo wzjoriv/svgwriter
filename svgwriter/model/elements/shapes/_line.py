@@ -191,7 +191,9 @@ class Line(Shape, tag="line"):
         >>> svg.Line(0, 0, 3, 4).local_bbox
         BBox(x=0.0, y=0.0, width=3.0, height=4.0)
         """
-        return BBox.from_points([(user_units(self.x1), user_units(self.y1)), (user_units(self.x2), user_units(self.y2))])
+        return BBox.from_points([(user_units(self.x1, self, "x"), user_units(self.y1, self, "y")),
+                                 (user_units(self.x2, self, "x"), user_units(self.y2, self, "y"))])
 
     def local_outline(self) -> PathData:
-        return PathBuilder().move_to(user_units(self.x1), user_units(self.y1)).line_to(user_units(self.x2), user_units(self.y2)).build()
+        return PathBuilder().move_to(user_units(self.x1, self, "x"), user_units(self.y1, self, "y")).line_to(
+            user_units(self.x2, self, "x"), user_units(self.y2, self, "y")).build()

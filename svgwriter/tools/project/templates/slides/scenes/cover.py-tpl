@@ -9,12 +9,20 @@ from .base import MARGIN, Slide
 
 
 class Cover(Slide):
-    """The deck's name, fading in, beside a rising star."""
+    """The deck's name, fading in, beside a product shot drawn with shapes, floating on a pale disc."""
 
     def draw(self, doc: svg.Document) -> None:
-        heading = title_block("{{ project_name }}", "Made with svgwriter", x=MARGIN, y=self.height / 2 - 20, gap=56)
+        doc.text("INTRODUCING", x=MARGIN, y=self.height / 2 - 100).as_role("eyebrow")
+        heading = title_block("{{ project_name }}", "Made with svgwriter", x=MARGIN, y=self.height / 2 + 40, gap=72)
+        heading.title.update(font_size=112)
         doc += heading.group
         heading.group.animate.fade_in(1)
-        star = svg.paths.star(self.width - 220, self.height / 2, 110, 48).as_role("accent")
-        doc += star
-        star.animate.apply(rise, height=20)
+        x, y = self.width - 330, self.height / 2
+        doc.circle(x, y, 250).as_role("surface")
+        doc.ellipse(x, y + 212, 130, 14).as_role("shadow")
+        product = doc.group()
+        product += svg.rect(x - 110, y - 200, 220, 400, rx=100).as_role("shape")
+        product += svg.rect(x - 86, y - 110, 22, 250, rx=11).as_role("sheen")
+        product += svg.ellipse(x, y - 160, 64, 13).as_role("ring")
+        product += svg.circle(x, y + 150, 6).as_role("accent")
+        product.animate.apply(rise, height=16)

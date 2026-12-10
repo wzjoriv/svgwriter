@@ -212,7 +212,7 @@ class Length(Drawable):
 
         Raises
         ------
-        ValueError
+        RelativeLengthError
             If the length is a percentage and no `reference` is given.
 
         Examples
@@ -231,7 +231,10 @@ class Length(Drawable):
             return self.value * font_size * EX_PER_EM
         if self.unit is Unit.PERCENT:
             if reference is None:
-                raise ValueError("percentage lengths need a reference length")
+                from ..._internal._errors import RelativeLengthError
+
+                raise RelativeLengthError(f"{self} needs a viewport to resolve against; add the element to a document "
+                                          "with a width and height (or a viewBox), or give an absolute length")
             return self.value * reference / 100.0
         return self.value * units_per_inch / _ABSOLUTE_PER_INCH[self.unit]
 

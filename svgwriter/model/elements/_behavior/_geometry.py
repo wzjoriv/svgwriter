@@ -181,7 +181,9 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
             raise ValueError(f"<{self.tag}> is not filled with a <pattern>")
         box = self.local_bbox
         if box is None:
-            raise TypeError(f"<{self.tag}> has no known size")
+            from ._viewport import unsized_error
+
+            raise unsized_error(self)  # type: ignore[arg-type]
         tiles = Group(pattern.tiles(box, target=box)).clip(Path(self.local_outline()))
         outline = self.clone()
         outline.set("fill", "none")

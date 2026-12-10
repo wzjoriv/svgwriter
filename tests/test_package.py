@@ -117,6 +117,20 @@ def test_examples_exist() -> None:
     assert len(EXAMPLES) >= 3
 
 
+@pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: f"{script.parent.parent.name}/{script.parent.name}")
+def test_lesson_folder_holds_only_its_files(script: Path) -> None:
+    """A lesson keeps its inputs in assets/ and its pictures in outputs/, beside its script, notebook and README."""
+    git = shutil.which("git")
+    if git is None or not (ROOT / ".git").exists():
+        pytest.skip("needs a git checkout")
+    result = subprocess.run([git, "ls-files", "--", "."], cwd=script.parent, capture_output=True, text=True,
+                            check=True)
+    allowed = {script.name, script.with_suffix(".ipynb").name, "README.md"}
+    stray = {name for name in result.stdout.splitlines()
+             if name not in allowed and name.split("/")[0] not in ("assets", "outputs")}
+    assert not stray, f"{script.parent.name}: move {sorted(stray)} into assets/"
+
+
 @pytest.mark.slow
 @pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: f"{script.parent.parent.name}/{script.parent.name}")
 def test_example_runs(script: Path, tmp_path: Path) -> None:

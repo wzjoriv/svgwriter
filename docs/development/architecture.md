@@ -39,7 +39,7 @@ Every subclass of an element class defined outside svgwriter joins `svg.registry
 defined (`Element.__init_subclass__`), under its module path or the `component="name"` of its class line; library
 classes join only with an explicit name. Such classes record their constructor arguments
 (`_internal/_component.py`). The SVG writer (`formats/io/_component.py`) turns each one into plain SVG plus
-`svgwriter:smart`, `bases`, `params` and `hash` attributes, after rebuilding the object from the arguments
+`svgwriter:component`, `bases`, `params` and `hash` attributes, after rebuilding the object from the arguments
 and comparing the canonical form of both drawings; the parser rebuilds each one from the registry (never by
 importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
 the plain elements. Layout item options travel with the children through `CHILD_STATES`; format natives

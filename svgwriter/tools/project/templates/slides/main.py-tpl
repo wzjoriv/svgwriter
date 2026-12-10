@@ -5,17 +5,17 @@ PowerPoint effects.
 """
 
 # %%
-from scenes import Agenda, Closing, Cover
+from scenes import Agenda, Closing, Cover, Quote, Stat
 
 import svgwriter as svg
 
 # %% [markdown]
-# `Slide` (`scenes/base.py`) draws what every slide shares, the background, the accent bar and the heading,
+# `Slide` (`scenes/base.py`) draws what every slide shares, the background, the label and the heading,
 # so each scene only draws its content. Add a slide: a new file in `scenes/`, a class on `Slide`, and its
 # name in this list.
 
 # %%
-slides = [Cover, Agenda, Closing]
+slides = [Cover, Agenda, Stat, Quote, Closing]
 
 # %%
 if __name__ == "__main__":

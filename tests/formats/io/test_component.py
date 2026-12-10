@@ -105,7 +105,7 @@ def reopen(text: str, **options: Any) -> tuple[svg.Document, list[str]]:
 
 def component_attributes(text: str) -> list[dict[str, str]]:
     found = []
-    for match in re.finditer(r"<\w+([^>]*svgwriter:smart=[^>]*)>", text):
+    for match in re.finditer(r"<\w+([^>]*svgwriter:component=[^>]*)>", text):
         found.append(dict(re.findall(r'svgwriter:(\w+)="([^"]*)"', match.group(1))))
     return found
 
@@ -226,7 +226,7 @@ class TestUserClasses:
         badge.translate(5, 5)
         text = save(badge)
         data = component_attributes(text)[0]
-        assert data["smart"] == f"{__name__}.Badge"
+        assert data["component"] == f"{__name__}.Badge"
         assert json.loads(data["params"].replace("&quot;", '"')) == {"label": "hi", "size": 4, "fill": "red"}
         doc, notes = reopen(text)
         assert type(doc[0]) is Badge and not notes
@@ -306,7 +306,7 @@ class TestRegistration:
         svg.registry.component(Chip, name="test-chip")
         try:
             text = save(Chip("a"))
-            assert 'svgwriter:smart="test-chip"' in text
+            assert 'svgwriter:component="test-chip"' in text
             assert type(reopen(text)[0][0]) is Chip
         finally:
             COMPONENTS.unregister("test-chip")
@@ -405,18 +405,23 @@ class TestFallback:
         doc, notes = reopen(text)
         assert type(doc[0]) is svg.Path and "newer svgwriter" in notes[0]
 
+    def test_older_format(self) -> None:
+        text = save(svg.paths.Heart(0, 0, 10)).replace(COMPONENT_NS, COMPONENT_NS[:-1] + "1")
+        doc, notes = reopen(text)
+        assert type(doc[0]) is svg.Path and "older svgwriter" in notes[0]
+
     def test_migration_hook(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        text = save(svg.paths.Heart(0, 0, 10)).replace(COMPONENT_NS, COMPONENT_NS[:-1] + "0")
-        text = text.replace('svgwriter:smart="heart"', 'svgwriter:smart="old-heart"')
+        text = save(svg.paths.Heart(0, 0, 10)).replace(COMPONENT_NS, COMPONENT_NS[:-1] + "1")
+        text = text.replace('svgwriter:component="heart"', 'svgwriter:component="old-heart"')
         seen: list[dict[str, str]] = []
 
         def upgrade(data: dict[str, str]) -> dict[str, str]:
             seen.append(data)
-            return {**data, "smart": "heart"}
+            return {**data, "component": "heart"}
 
-        monkeypatch.setitem(_component.MIGRATIONS, 0, upgrade)
+        monkeypatch.setitem(_component.MIGRATIONS, 1, upgrade)
         doc, notes = reopen(text)
-        assert type(doc[0]) is svg.paths.Heart and not notes and seen[0]["smart"] == "old-heart"
+        assert type(doc[0]) is svg.paths.Heart and not notes and seen[0]["component"] == "old-heart"
 
     def test_class_that_draws_differently_now(self, monkeypatch: pytest.MonkeyPatch) -> None:
         text = save(svg.paths.Heart(0, 0, 10))
@@ -520,7 +525,7 @@ class TestSafety:
         inner = '{"$element": "X"}'
         for _ in range(8):
             inner = json.dumps({"$element": f'<g xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="{COMPONENT_NS}" '
-                                f'svgwriter:smart="gear" svgwriter:params={json.dumps(inner)}/>'})
+                                f'svgwriter:component="gear" svgwriter:params={json.dumps(inner)}/>'})
         text = save(svg.paths.Gear(0, 0, 10))
         escaped = inner.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
         text = re.sub(r'svgwriter:params="[^"]*"', lambda _: f'svgwriter:params="{escaped}"', text)
@@ -531,7 +536,7 @@ class TestSafety:
         generator = random.Random(1234)
         alphabet = 'ab$.:{}[]",0123456789 <>&\\-xyz'
         base = save(svg.paths.Star(5, 5, 4), svg.VStack(svg.rect(0, 0, 3, 3), Badge("q")))
-        targets = ["smart", "bases", "params", "hash"]
+        targets = ["component", "bases", "params", "hash"]
         for _ in range(200):
             text = base
             for name in generator.sample(targets, generator.randint(1, 4)):
