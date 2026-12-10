@@ -250,7 +250,7 @@ def build_gallery(out: Path = GALLERY_DIR, scale: float = SCALE) -> list[Path]:
                 target = out / f"{name}.png"
                 svg.Document.open(source).save(target, scale=scale, background=picture.background, padding=picture.padding)
             written.append(target)
-        written.append(_readme_picture(out, Path(work), scale))
+        written.extend(_readme_pictures(out, Path(work), scale))
     return written
 
 
@@ -309,17 +309,24 @@ def _scenes_gif(picture: Picture, target: Path) -> Path:
     return target
 
 
-def _readme_picture(out: Path, work: Path, scale: float) -> Path:
-    """Run the README's first Python block in *work* and save its ``doc`` as ``readme.png`` in *out*."""
+README_PICTURES = {"readme.png": 0, "placement.png": 1}
+"""Each README picture and the index of the README's Python block that draws it (its ``doc``)."""
+
+
+def _readme_pictures(out: Path, work: Path, scale: float) -> list[Path]:
+    """Run each README Python block in :data:`README_PICTURES` in *work* and save its ``doc`` in *out*."""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    code = text.split("```python\n", 1)[1].split("```", 1)[0]
-    namespace: dict[str, object] = {}
-    previous = Path.cwd()
-    os.chdir(work)
-    try:
-        exec(compile(code, "README.md", "exec"), namespace)
-    finally:
-        os.chdir(previous)
-    target = out / "readme.png"
-    namespace["doc"].save(target, scale=scale)  # type: ignore[attr-defined]
-    return target
+    blocks = [part.split("```", 1)[0] for part in text.split("```python\n")[1:]]
+    written = []
+    for name, index in README_PICTURES.items():
+        namespace: dict[str, object] = {}
+        previous = Path.cwd()
+        os.chdir(work)
+        try:
+            exec(compile(blocks[index], "README.md", "exec"), namespace)
+        finally:
+            os.chdir(previous)
+        target = out / name
+        namespace["doc"].save(target, scale=scale)  # type: ignore[attr-defined]
+        written.append(target)
+    return written
