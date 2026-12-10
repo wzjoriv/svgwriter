@@ -10,10 +10,10 @@ import svgwriter as svg
 # %% [markdown]
 # Instead of colours, give shapes a role such as `as_role("box")` or `as_role("title")`. The theme decides
 # how each role looks, so one drawing can wear many looks. Shapes from `svg.paths` come with a role already.
+# Roles bring effects too: `card` floats on the theme's elevation shadow, so no shadow is drawn by hand.
 
 # %%
 WIDTH, HEIGHT = 320, 220
-SHADOW = 4
 
 
 def card(theme: svg.Theme | str = "light") -> svg.Document:
@@ -24,8 +24,7 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     doc.text(f"theme: {doc.theme.name}", x=20, y=60).as_role("caption")
     for index, label in enumerate(("read", "draw", "save")):
         x = 20 + index * 100
-        doc.rect(x + SHADOW, 100 + SHADOW, 80, 50, rx=8).as_role("shadow")
-        doc.rect(x, 100, 80, 50, rx=8).as_role("box")
+        doc.rect(x, 100, 80, 50).as_role("card")
         doc.text(label, x=x + 40, y=130, text_anchor="middle").as_role("text")
         if index:
             doc += svg.paths.arrow(x - 18, 125, x - 2, 125, head=6)
@@ -53,6 +52,26 @@ card("mono")
 
 # %%
 card("brutalist")
+
+# %% [markdown]
+# Each theme gives its roles a signature effect, subtle by default: `noir` and `dracula` let the title glow,
+# the dark themes put a soft halo on `accent`, `sketch` draws outlines with a wobble. Layouts take part
+# through their box: `shadow="card"`, `"raised"` or `"overlay"` floats the whole stack.
+
+# %%
+def panel(theme: str) -> svg.Document:
+    """A stack floating on the theme's `raised` elevation, with a glowing accent bar."""
+    doc = svg.Document(theme=theme)
+    doc += svg.VStack(
+        svg.text("Storage").as_role("title"),
+        svg.text("42 GB of 64 GB used").as_role("caption"),
+        svg.rect(width=0, height=8, rx=4).as_role("accent"),
+        gap=8, padding=18, align="stretch", shadow="raised", width=220,
+    )
+    return doc
+
+
+panel("dracula")
 
 # %% [markdown]
 # Every theme side by side. `svg.themes.list()` names them all; each card is turned into a picture with

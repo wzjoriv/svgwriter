@@ -79,3 +79,14 @@ def cmyk_press() -> bytes:
             return super().from_xyz(spaces.srgb.to_xyz(np.clip(grey + (rgb - grey) / saturation, 0.0, 1.0)))
 
     return Profile.from_space(Press()).to_bytes()
+
+
+@pytest.fixture(autouse=True)
+def _restore_registries() -> object:
+    """Undo registrations a test or a docs example makes, so names never leak into later tests."""
+    from svgwriter._internal._registry import REGISTRIES
+
+    saved = [(registry, registry.state()) for registry in list(REGISTRIES)]
+    yield
+    for registry, state in saved:
+        registry.restore(state)

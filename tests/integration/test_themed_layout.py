@@ -1,4 +1,4 @@
-"""Themes and layout together: role backgrounds, role styles that size stacked text, theme switches and exports."""
+"""Themes and layout together: role boxes, role styles that size stacked text, theme switches and exports."""
 
 import io
 
@@ -14,7 +14,7 @@ EMU_PER_PX = 9525
 def test_surface_background_and_child_roles_are_written():
     doc, stack = card()
     text = doc.to_string()
-    assert stack.background.classes == ["role-surface"]
+    assert stack.box.classes == ["role-surface"]
     for role in ("surface", "title", "text", "accent"):
         assert f".role-{role}" in text
 
@@ -51,8 +51,8 @@ def test_theme_switch_restyles_without_moving_shapes(theme):
 def test_exports_place_the_laid_out_shapes_alike(theme):
     pptx = pytest.importorskip("pptx")
     doc = svg.Document(200, 100, theme=theme)
-    first, second = svg.rect(0, 0, 40, 10).as_role("accent"), svg.rect(0, 0, 20, 10).as_role("shape")
-    stack = svg.HStack(first, second, gap=10, padding=5, background="surface").translate(20, 30)
+    first, second = svg.rect(0, 0, 40, 10).as_role("success"), svg.rect(0, 0, 20, 10).as_role("shape")
+    stack = svg.HStack(first, second, gap=10, padding=5, fill="surface").translate(20, 30)
     doc += stack
     expected = [20.0, 30.0, 80.0, 20.0, 25.0, 35.0, 40.0, 10.0, 75.0, 35.0, 20.0, 10.0]
 
@@ -66,8 +66,8 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
 
     pixels = doc.rasterize()
     background = pixels[0, 0]
-    accent = svg.themes.get(theme).palette.accent
-    assert tuple(pixels[40, 45, :3]) == pytest.approx(accent.rgb, abs=1 / 255)
+    success = svg.themes.get(theme).palette.success
+    assert tuple(pixels[40, 45, :3]) == pytest.approx(success.rgb, abs=1 / 255)
     assert tuple(pixels[25, 10]) == pytest.approx(tuple(background), abs=1e-6)
 
 
@@ -78,5 +78,5 @@ def test_bounds_before_output_agree_with_the_output():
     doc.theme = doc.theme.replace(fonts={"sizes": {"title": 48}})
     assert title.bbox.height > height
     written = svg.parse(doc.to_string()).find(svg.Rect)
-    box = stack.background.bbox
+    box = stack.box.bbox
     assert (float(written.get("width")), float(written.get("height"))) == pytest.approx((box.width, box.height), abs=1e-3)

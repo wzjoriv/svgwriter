@@ -20,7 +20,7 @@ def test_stack_converts_what_document_add_accepts():
     assert second.bbox.x == 17
 
 
-@pytest.mark.parametrize("layout", [svg.VStack, svg.HStack, svg.Overlay, lambda *c: svg.Grid(*c, columns=2)])
+@pytest.mark.parametrize("layout", [svg.VStack, svg.HStack, svg.Box, lambda *c: svg.Grid(*c, columns=2)])
 def test_every_layout_converts_on_append_and_insert(layout):
     frame = layout(svg.rect(0, 0, 4, 4))
     added = frame.append(Drawing())
@@ -83,36 +83,49 @@ def test_nested_svg_is_placed_by_x_and_y():
 
 def test_box_shorthands_draw_a_rounded_card():
     card = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", stroke_width=2, radius=8)
-    background = card.background
-    assert background.tag == "rect" and background.rx == 8
-    assert str(background.fill) == "white" and background.stroke_width == 2
-    assert background.bbox == svg.BBox(0, 0, 52, 22)
+    box = card.box
+    assert box.tag == "rect" and box.rx == 8
+    assert str(box.fill) == "white" and box.stroke_width == 2
+    assert box.bbox == svg.BBox(0, 0, 52, 22)
     assert card.get("fill") is None  # the group itself is not painted
 
 
 def test_radius_rounds_a_role_background_and_setters_rebuild():
-    card = svg.HStack(svg.rect(0, 0, 10, 10), background="surface", radius=5)
-    assert card.background.rx == 5
+    card = svg.HStack(svg.rect(0, 0, 10, 10), fill="surface", radius=5)
+    assert card.box.rx == 5
     card.radius = None
-    assert card.background.get("rx") is None
+    assert card.box.get("rx") is None
     card.stroke = "black"
-    assert str(card.background.stroke) == "black"
+    assert str(card.box.stroke) == "black"
 
 
-def test_element_background_is_drawn_as_given():
-    shape = svg.rect(0, 0, 1, 1, fill="red")
-    card = svg.VStack(svg.rect(0, 0, 4, 4), background=shape, radius=3)
-    assert card.background is shape and shape.get("rx") is None
+def test_box_edits_survive_box_parameters_and_arranging():
+    card = svg.VStack(svg.rect(0, 0, 4, 4), fill="#eee", padding=2)
+    box = card.box
+    box.stroke_dasharray = "4 2"
+    card.radius = 3
+    card.stroke = "black"
+    card.append(svg.rect(0, 0, 4, 4))
+    assert card.box is box and box.stroke_dasharray == "4 2" and box.rx == 3 and box.bbox.height == 12
+    assert box not in card.slots and card.children[0] is box
+    card.fill = card.stroke = None
+    assert card.box is None
 
 
-def test_colour_given_twice_raises():
-    with pytest.raises(ValueError, match="give the colour once"):
-        svg.VStack(svg.rect(0, 0, 4, 4), background="#eee", fill="white")
+def test_shadow_is_an_elevation_role_and_fill_roles_combine():
+    card = svg.Box(svg.rect(0, 0, 10, 6), padding=6, fill="surface", shadow="card")
+    assert card.box.classes == ["role-card", "role-surface"] and card.box.get("fill") is None
+    assert card.to_params()["shadow"] == "card"
+    with pytest.raises(ValueError, match="choose one of card, raised, overlay"):
+        card.shadow = "rased"
+    assert svg.VStack(svg.rect(0, 0, 4, 4), shadow="overlay").box.classes == ["role-overlay"]
+    keyed = svg.HStack(svg.rect(0, 0, 4, 4), fill="#123456", id="row")
+    assert keyed.get("id") == "row" and keyed.box.get("id") is None
 
 
 def test_text_block_paints_its_box_and_text_apart():
     block = svg.TextBlock("Hello", width=80, fill="#eee", radius=4, text_fill="#333", text_stroke="white")
-    assert str(block.background.fill) == "#eeeeee" and block.background.rx == 4
+    assert str(block.box.fill) == "#eeeeee" and block.box.rx == 4
     assert "#333" in str(block.text_fill) and str(block.text_stroke) == "white"
     params = block.to_params()
     assert params["fill"] == "#eee" and params["text_fill"] == "#333"
@@ -132,7 +145,7 @@ def test_shorthands_round_trip_as_parameters():
     doc += card
     reopened = svg.Document.from_string(str(doc))
     stack = next(element for element in reopened.root.iter() if isinstance(element, svg.VStack))
-    assert stack.radius == 4 and stack.background.rx == 4
+    assert stack.radius == 4 and stack.box.rx == 4
 
 
 @pytest.mark.parametrize(("mode", "expected"), [("contain", svg.BBox(0, 25, 100, 50)),

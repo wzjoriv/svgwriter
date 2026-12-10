@@ -55,7 +55,7 @@ Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, 
 
 ## The layout pass
 
-Layout groups (`VStack`, `HStack`, `Grid`, `Overlay`, `TextBlock`) are plain `<g>` elements that move their
+Layout groups (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`) are plain `<g>` elements that move their
 children from measured boxes. Arranging is lazy: changing a child, the gap or the size means the group is
 laid out again the next time it is measured or written. The output is ordinary groups with transforms, so
 every exporter keeps the layout. `svg.layout.settle(root)` arranges once; the context manager

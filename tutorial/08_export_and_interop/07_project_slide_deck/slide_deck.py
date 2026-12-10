@@ -165,7 +165,7 @@ said
 DECK = [cover, where, stat, seen, speed, said]
 sheet = svg.Document()
 sheet += svg.Grid(*(svg.Image(page.rasterize(scale=2), width=WIDTH, height=HEIGHT) for page in DECK), columns=2,
-                  gap=12, padding=12, background=svg.rect(0, 0, 1, 1, fill="#d6d3cb"))
+                  gap=12, padding=12, fill="#d6d3cb")
 sheet
 
 # %% [markdown]

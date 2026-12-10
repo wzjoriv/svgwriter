@@ -9,7 +9,7 @@
         <rdf:RDF stroke-linejoin="round" stroke-linecap="butt">
           <cc:Work stroke-linejoin="round" stroke-linecap="butt">
             <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" stroke-linejoin="round" stroke-linecap="butt"/>
-            <dc:date stroke-linejoin="round" stroke-linecap="butt">2026-12-11T00:45:49.616779</dc:date>
+            <dc:date stroke-linejoin="round" stroke-linecap="butt">2026-12-11T04:36:10.821210</dc:date>
             <dc:format stroke-linejoin="round" stroke-linecap="butt">image/svg+xml</dc:format>
             <dc:creator stroke-linejoin="round" stroke-linecap="butt">
               <cc:Agent stroke-linejoin="round" stroke-linecap="butt">
@@ -22,160 +22,160 @@
       <defs stroke-linejoin="round" stroke-linecap="butt">
         <style type="text/css" stroke-linejoin="round" stroke-linecap="butt">*{stroke-linejoin: round; stroke-linecap: butt}</style>
       </defs>
-      <g id="sd393b1-figure_1" stroke-linejoin="round" stroke-linecap="butt">
-        <g id="sd393b1-patch_1" stroke-linejoin="round" stroke-linecap="butt">
+      <g id="s81f629-figure_1" stroke-linejoin="round" stroke-linecap="butt">
+        <g id="s81f629-patch_1" stroke-linejoin="round" stroke-linecap="butt">
           <path d="M 0 172.8  L 230.4 172.8  L 230.4 0  L 0 0  L 0 172.8  z " style="fill: none; opacity: 0" stroke-linejoin="round" stroke-linecap="butt" fill="none" opacity="0"/>
         </g>
-        <g id="sd393b1-axes_1" stroke-linejoin="round" stroke-linecap="butt">
-          <g id="sd393b1-patch_2" stroke-linejoin="round" stroke-linecap="butt">
+        <g id="s81f629-axes_1" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-patch_2" stroke-linejoin="round" stroke-linecap="butt">
             <path d="M 28.8 153.792  L 207.36 153.792  L 207.36 20.736  L 28.8 20.736  L 28.8 153.792  z " style="fill: none" stroke-linejoin="round" stroke-linecap="butt" fill="none"/>
           </g>
-          <g id="sd393b1-patch_3" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 36.916364 153.792  L 63.970909 153.792  L 63.970909 27.072  L 36.916364 27.072  z " clip-path="url(#sd393b1-p746d1bd109)" style="fill: #e04e12" stroke-linejoin="round" stroke-linecap="butt" fill="#e04e12"/>
+          <g id="s81f629-patch_3" stroke-linejoin="round" stroke-linecap="butt">
+            <path d="M 36.916364 153.792  L 63.970909 153.792  L 63.970909 27.072  L 36.916364 27.072  z " clip-path="url(#s81f629-p6738beeded)" style="fill: #e04e12" stroke-linejoin="round" stroke-linecap="butt" fill="#e04e12"/>
           </g>
-          <g id="sd393b1-patch_4" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 82.007273 153.792  L 109.061818 153.792  L 109.061818 86.704941  L 82.007273 86.704941  z " clip-path="url(#sd393b1-p746d1bd109)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
+          <g id="s81f629-patch_4" stroke-linejoin="round" stroke-linecap="butt">
+            <path d="M 82.007273 153.792  L 109.061818 153.792  L 109.061818 86.704941  L 82.007273 86.704941  z " clip-path="url(#s81f629-p6738beeded)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
           </g>
-          <g id="sd393b1-patch_5" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 127.098182 153.792  L 154.152727 153.792  L 154.152727 112.794353  L 127.098182 112.794353  z " clip-path="url(#sd393b1-p746d1bd109)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
+          <g id="s81f629-patch_5" stroke-linejoin="round" stroke-linecap="butt">
+            <path d="M 127.098182 153.792  L 154.152727 153.792  L 154.152727 112.794353  L 127.098182 112.794353  z " clip-path="url(#s81f629-p6738beeded)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
           </g>
-          <g id="sd393b1-patch_6" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 172.189091 153.792  L 199.243636 153.792  L 199.243636 131.429647  L 172.189091 131.429647  z " clip-path="url(#sd393b1-p746d1bd109)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
+          <g id="s81f629-patch_6" stroke-linejoin="round" stroke-linecap="butt">
+            <path d="M 172.189091 153.792  L 199.243636 153.792  L 199.243636 131.429647  L 172.189091 131.429647  z " clip-path="url(#s81f629-p6738beeded)" style="fill: #c7c4bb" stroke-linejoin="round" stroke-linecap="butt" fill="#c7c4bb"/>
           </g>
-          <g id="sd393b1-matplotlib.axis_1" stroke-linejoin="round" stroke-linecap="butt">
-            <g id="sd393b1-xtick_1" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="sd393b1-line2d_1" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-matplotlib.axis_1" stroke-linejoin="round" stroke-linecap="butt">
+            <g id="s81f629-xtick_1" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-line2d_1" stroke-linejoin="round" stroke-linecap="butt">
                 <defs stroke-linejoin="round" stroke-linecap="butt">
-                  <path id="sd393b1-mc8129fe8a2" d="M 0 0  L 0 3.5  " style="stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#374151" stroke-width="0.8"/>
+                  <path id="s81f629-m96d402f2dd" d="M 0 0  L 0 3.5  " style="stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#374151" stroke-width="0.8"/>
                 </defs>
                 <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="50.443636" y="153.792" xlink:href="#sd393b1-mc8129fe8a2" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
+                  <use x="50.443636" y="153.792" xlink:href="#s81f629-m96d402f2dd" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
                 </g>
               </g>
-              <g id="sd393b1-text_1" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-text_1" stroke-linejoin="round" stroke-linecap="butt">
                 <g style="fill: #374151" transform="translate(40.160824 168.292) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt" fill="#374151">
                   <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="sd393b1-Helvetica-4a" d="M 1594 3406  Q 1988 3406 2281 3213  Q 2441 3103 2606 2894  L 2606 3316  L 3125 3316  L 3125 272  Q 3125 -366 2938 -734  Q 2588 -1416 1616 -1416  Q 1075 -1416 706 -1173  Q 338 -931 294 -416  L 866 -416  Q 906 -641 1028 -763  Q 1219 -950 1628 -950  Q 2275 -950 2475 -494  Q 2594 -225 2584 466  Q 2416 209 2178 84  Q 1941 -41 1550 -41  Q 1006 -41 598 345  Q 191 731 191 1622  Q 191 2463 602 2934  Q 1013 3406 1594 3406  z M 2606 1688  Q 2606 2309 2350 2609  Q 2094 2909 1697 2909  Q 1103 2909 884 2353  Q 769 2056 769 1575  Q 769 1009 998 714  Q 1228 419 1616 419  Q 2222 419 2469 966  Q 2606 1275 2606 1688  z M 1659 3428  L 1659 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-58" d="M 975 3347  L 975 1125  Q 975 869 1056 706  Q 1206 406 1616 406  Q 2203 406 2416 931  Q 2531 1213 2531 1703  L 2531 3347  L 3094 3347  L 3094 0  L 2563 0  L 2569 494  Q 2459 303 2297 172  Q 1975 -91 1516 -91  Q 800 -91 541 388  Q 400 644 400 1072  L 400 3347  L 975 3347  z M 1747 3428  L 1747 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-4f" d="M 428 4591  L 991 4591  L 991 0  L 428 0  L 428 4591  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-56" d="M 747 1050  Q 772 769 888 619  Q 1100 347 1625 347  Q 1938 347 2175 483  Q 2413 619 2413 903  Q 2413 1119 2222 1231  Q 2100 1300 1741 1391  L 1294 1503  Q 866 1609 663 1741  Q 300 1969 300 2372  Q 300 2847 642 3140  Q 984 3434 1563 3434  Q 2319 3434 2653 2991  Q 2863 2709 2856 2384  L 2325 2384  Q 2309 2575 2191 2731  Q 1997 2953 1519 2953  Q 1200 2953 1036 2831  Q 872 2709 872 2509  Q 872 2291 1088 2159  Q 1213 2081 1456 2022  L 1828 1931  Q 2434 1784 2641 1647  Q 2969 1431 2969 969  Q 2969 522 2630 197  Q 2291 -128 1597 -128  Q 850 -128 539 211  Q 228 550 206 1050  L 747 1050  z M 1578 3428  L 1578 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-4a" d="M 1594 3406  Q 1988 3406 2281 3213  Q 2441 3103 2606 2894  L 2606 3316  L 3125 3316  L 3125 272  Q 3125 -366 2938 -734  Q 2588 -1416 1616 -1416  Q 1075 -1416 706 -1173  Q 338 -931 294 -416  L 866 -416  Q 906 -641 1028 -763  Q 1219 -950 1628 -950  Q 2275 -950 2475 -494  Q 2594 -225 2584 466  Q 2416 209 2178 84  Q 1941 -41 1550 -41  Q 1006 -41 598 345  Q 191 731 191 1622  Q 191 2463 602 2934  Q 1013 3406 1594 3406  z M 2606 1688  Q 2606 2309 2350 2609  Q 2094 2909 1697 2909  Q 1103 2909 884 2353  Q 769 2056 769 1575  Q 769 1009 998 714  Q 1228 419 1616 419  Q 2222 419 2469 966  Q 2606 1275 2606 1688  z M 1659 3428  L 1659 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-58" d="M 975 3347  L 975 1125  Q 975 869 1056 706  Q 1206 406 1616 406  Q 2203 406 2416 931  Q 2531 1213 2531 1703  L 2531 3347  L 3094 3347  L 3094 0  L 2563 0  L 2569 494  Q 2459 303 2297 172  Q 1975 -91 1516 -91  Q 800 -91 541 388  Q 400 644 400 1072  L 400 3347  L 975 3347  z M 1747 3428  L 1747 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-4f" d="M 428 4591  L 991 4591  L 991 0  L 428 0  L 428 4591  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-56" d="M 747 1050  Q 772 769 888 619  Q 1100 347 1625 347  Q 1938 347 2175 483  Q 2413 619 2413 903  Q 2413 1119 2222 1231  Q 2100 1300 1741 1391  L 1294 1503  Q 866 1609 663 1741  Q 300 1969 300 2372  Q 300 2847 642 3140  Q 984 3434 1563 3434  Q 2319 3434 2653 2991  Q 2863 2709 2856 2384  L 2325 2384  Q 2309 2575 2191 2731  Q 1997 2953 1519 2953  Q 1200 2953 1036 2831  Q 872 2709 872 2509  Q 872 2291 1088 2159  Q 1213 2081 1456 2022  L 1828 1931  Q 2434 1784 2641 1647  Q 2969 1431 2969 969  Q 2969 522 2630 197  Q 2291 -128 1597 -128  Q 850 -128 539 211  Q 228 550 206 1050  L 747 1050  z M 1578 3428  L 1578 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
                   </defs>
-                  <use xlink:href="#sd393b1-Helvetica-4a" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-58" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-4f" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-4f" transform="translate(133.4375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-56" transform="translate(155.65625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-4a" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-58" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-4f" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-4f" transform="translate(133.4375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-56" transform="translate(155.65625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
                 </g>
               </g>
             </g>
-            <g id="sd393b1-xtick_2" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="sd393b1-line2d_2" stroke-linejoin="round" stroke-linecap="butt">
+            <g id="s81f629-xtick_2" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-line2d_2" stroke-linejoin="round" stroke-linecap="butt">
                 <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="95.534545" y="153.792" xlink:href="#sd393b1-mc8129fe8a2" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
+                  <use x="95.534545" y="153.792" xlink:href="#s81f629-m96d402f2dd" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
                 </g>
               </g>
-              <g id="sd393b1-text_2" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-text_2" stroke-linejoin="round" stroke-linecap="butt">
                 <g style="fill: #374151" transform="translate(84.419702 168.292) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt" fill="#374151">
                   <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="sd393b1-Helvetica-57" d="M 525 4281  L 1094 4281  L 1094 3347  L 1628 3347  L 1628 2888  L 1094 2888  L 1094 703  Q 1094 528 1213 469  Q 1278 434 1431 434  Q 1472 434 1519 436  Q 1566 438 1628 444  L 1628 0  Q 1531 -28 1426 -40  Q 1322 -53 1200 -53  Q 806 -53 665 148  Q 525 350 525 672  L 525 2888  L 72 2888  L 72 3347  L 525 3347  L 525 4281  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-48" d="M 1806 3422  Q 2163 3422 2497 3255  Q 2831 3088 3006 2822  Q 3175 2569 3231 2231  Q 3281 2000 3281 1494  L 828 1494  Q 844 984 1069 676  Q 1294 369 1766 369  Q 2206 369 2469 659  Q 2619 828 2681 1050  L 3234 1050  Q 3213 866 3089 639  Q 2966 413 2813 269  Q 2556 19 2178 -69  Q 1975 -119 1719 -119  Q 1094 -119 659 336  Q 225 791 225 1609  Q 225 2416 662 2919  Q 1100 3422 1806 3422  z M 2703 1941  Q 2669 2306 2544 2525  Q 2313 2931 1772 2931  Q 1384 2931 1121 2651  Q 859 2372 844 1941  L 2703 1941  z M 1753 3428  L 1753 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-55" d="M 428 3347  L 963 3347  L 963 2769  Q 1028 2938 1284 3180  Q 1541 3422 1875 3422  Q 1891 3422 1928 3419  Q 1966 3416 2056 3406  L 2056 2813  Q 2006 2822 1964 2825  Q 1922 2828 1872 2828  Q 1447 2828 1219 2554  Q 991 2281 991 1925  L 991 0  L 428 0  L 428 3347  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-51" d="M 413 3347  L 947 3347  L 947 2872  Q 1184 3166 1450 3294  Q 1716 3422 2041 3422  Q 2753 3422 3003 2925  Q 3141 2653 3141 2147  L 3141 0  L 2569 0  L 2569 2109  Q 2569 2416 2478 2603  Q 2328 2916 1934 2916  Q 1734 2916 1606 2875  Q 1375 2806 1200 2600  Q 1059 2434 1017 2257  Q 975 2081 975 1753  L 975 0  L 413 0  L 413 3347  z M 1734 3428  L 1734 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-57" d="M 525 4281  L 1094 4281  L 1094 3347  L 1628 3347  L 1628 2888  L 1094 2888  L 1094 703  Q 1094 528 1213 469  Q 1278 434 1431 434  Q 1472 434 1519 436  Q 1566 438 1628 444  L 1628 0  Q 1531 -28 1426 -40  Q 1322 -53 1200 -53  Q 806 -53 665 148  Q 525 350 525 672  L 525 2888  L 72 2888  L 72 3347  L 525 3347  L 525 4281  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-48" d="M 1806 3422  Q 2163 3422 2497 3255  Q 2831 3088 3006 2822  Q 3175 2569 3231 2231  Q 3281 2000 3281 1494  L 828 1494  Q 844 984 1069 676  Q 1294 369 1766 369  Q 2206 369 2469 659  Q 2619 828 2681 1050  L 3234 1050  Q 3213 866 3089 639  Q 2966 413 2813 269  Q 2556 19 2178 -69  Q 1975 -119 1719 -119  Q 1094 -119 659 336  Q 225 791 225 1609  Q 225 2416 662 2919  Q 1100 3422 1806 3422  z M 2703 1941  Q 2669 2306 2544 2525  Q 2313 2931 1772 2931  Q 1384 2931 1121 2651  Q 859 2372 844 1941  L 2703 1941  z M 1753 3428  L 1753 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-55" d="M 428 3347  L 963 3347  L 963 2769  Q 1028 2938 1284 3180  Q 1541 3422 1875 3422  Q 1891 3422 1928 3419  Q 1966 3416 2056 3406  L 2056 2813  Q 2006 2822 1964 2825  Q 1922 2828 1872 2828  Q 1447 2828 1219 2554  Q 991 2281 991 1925  L 991 0  L 428 0  L 428 3347  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-51" d="M 413 3347  L 947 3347  L 947 2872  Q 1184 3166 1450 3294  Q 1716 3422 2041 3422  Q 2753 3422 3003 2925  Q 3141 2653 3141 2147  L 3141 0  L 2569 0  L 2569 2109  Q 2569 2416 2478 2603  Q 2328 2916 1934 2916  Q 1734 2916 1606 2875  Q 1375 2806 1200 2600  Q 1059 2434 1017 2257  Q 975 2081 975 1753  L 975 0  L 413 0  L 413 3347  z M 1734 3428  L 1734 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
                   </defs>
-                  <use xlink:href="#sd393b1-Helvetica-57" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-48" transform="translate(27.78125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-55" transform="translate(83.390625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-51" transform="translate(116.6875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-56" transform="translate(172.296875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-57" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-48" transform="translate(27.78125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-55" transform="translate(83.390625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-51" transform="translate(116.6875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-56" transform="translate(172.296875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
                 </g>
               </g>
             </g>
-            <g id="sd393b1-xtick_3" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="sd393b1-line2d_3" stroke-linejoin="round" stroke-linecap="butt">
+            <g id="s81f629-xtick_3" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-line2d_3" stroke-linejoin="round" stroke-linecap="butt">
                 <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="140.625455" y="153.792" xlink:href="#sd393b1-mc8129fe8a2" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
+                  <use x="140.625455" y="153.792" xlink:href="#s81f629-m96d402f2dd" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
                 </g>
               </g>
-              <g id="sd393b1-text_3" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-text_3" stroke-linejoin="round" stroke-linecap="butt">
                 <g style="fill: #374151" transform="translate(125.894986 168.292) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt" fill="#374151">
                   <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="sd393b1-Helvetica-53" d="M 1825 378  Q 2219 378 2480 708  Q 2741 1038 2741 1694  Q 2741 2094 2625 2381  Q 2406 2934 1825 2934  Q 1241 2934 1025 2350  Q 909 2038 909 1556  Q 909 1169 1025 897  Q 1244 378 1825 378  z M 369 3331  L 916 3331  L 916 2888  Q 1084 3116 1284 3241  Q 1569 3428 1953 3428  Q 2522 3428 2919 2992  Q 3316 2556 3316 1747  Q 3316 653 2744 184  Q 2381 -113 1900 -113  Q 1522 -113 1266 53  Q 1116 147 931 375  L 931 -1334  L 369 -1334  L 369 3331  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-49" d="M 553 3856  Q 566 4206 675 4369  Q 872 4656 1434 4656  Q 1488 4656 1544 4653  Q 1600 4650 1672 4644  L 1672 4131  Q 1584 4138 1545 4139  Q 1506 4141 1472 4141  Q 1216 4141 1166 4008  Q 1116 3875 1116 3331  L 1672 3331  L 1672 2888  L 1109 2888  L 1109 0  L 553 0  L 553 2888  L 88 2888  L 88 3331  L 553 3331  L 553 3856  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-7d4" d="M 553 3856  Q 566 4206 675 4369  Q 872 4656 1434 4656  Q 1488 4656 1544 4653  Q 1600 4650 1672 4644  L 1672 4131  Q 1584 4138 1545 4139  Q 1506 4141 1472 4141  Q 1216 4141 1166 4008  Q 1116 3875 1116 3331  L 1672 3331  L 1672 2888  L 1109 2888  L 1109 0  L 553 0  L 553 2888  L 88 2888  L 88 3331  L 553 3331  L 553 3856  z M 2213 3953  L 2213 4591  L 2775 4591  L 2775 3953  L 2213 3953  z M 2213 3331  L 2775 3331  L 2775 0  L 2213 0  L 2213 3331  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-53" d="M 1825 378  Q 2219 378 2480 708  Q 2741 1038 2741 1694  Q 2741 2094 2625 2381  Q 2406 2934 1825 2934  Q 1241 2934 1025 2350  Q 909 2038 909 1556  Q 909 1169 1025 897  Q 1244 378 1825 378  z M 369 3331  L 916 3331  L 916 2888  Q 1084 3116 1284 3241  Q 1569 3428 1953 3428  Q 2522 3428 2919 2992  Q 3316 2556 3316 1747  Q 3316 653 2744 184  Q 2381 -113 1900 -113  Q 1522 -113 1266 53  Q 1116 147 931 375  L 931 -1334  L 369 -1334  L 369 3331  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-49" d="M 553 3856  Q 566 4206 675 4369  Q 872 4656 1434 4656  Q 1488 4656 1544 4653  Q 1600 4650 1672 4644  L 1672 4131  Q 1584 4138 1545 4139  Q 1506 4141 1472 4141  Q 1216 4141 1166 4008  Q 1116 3875 1116 3331  L 1672 3331  L 1672 2888  L 1109 2888  L 1109 0  L 553 0  L 553 2888  L 88 2888  L 88 3331  L 553 3331  L 553 3856  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-7d4" d="M 553 3856  Q 566 4206 675 4369  Q 872 4656 1434 4656  Q 1488 4656 1544 4653  Q 1600 4650 1672 4644  L 1672 4131  Q 1584 4138 1545 4139  Q 1506 4141 1472 4141  Q 1216 4141 1166 4008  Q 1116 3875 1116 3331  L 1672 3331  L 1672 2888  L 1109 2888  L 1109 0  L 553 0  L 553 2888  L 88 2888  L 88 3331  L 553 3331  L 553 3856  z M 2213 3953  L 2213 4591  L 2775 4591  L 2775 3953  L 2213 3953  z M 2213 3331  L 2775 3331  L 2775 0  L 2213 0  L 2213 3331  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
                   </defs>
-                  <use xlink:href="#sd393b1-Helvetica-53" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-58" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-49" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-7d4" transform="translate(139 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-51" transform="translate(189 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-56" transform="translate(244.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-53" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-58" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-49" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-7d4" transform="translate(139 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-51" transform="translate(189 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-56" transform="translate(244.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
                 </g>
               </g>
             </g>
-            <g id="sd393b1-xtick_4" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="sd393b1-line2d_4" stroke-linejoin="round" stroke-linecap="butt">
+            <g id="s81f629-xtick_4" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-line2d_4" stroke-linejoin="round" stroke-linecap="butt">
                 <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="185.716364" y="153.792" xlink:href="#sd393b1-mc8129fe8a2" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
+                  <use x="185.716364" y="153.792" xlink:href="#s81f629-m96d402f2dd" style="fill: #374151; stroke: #374151; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" fill="#374151" stroke="#374151" stroke-width="0.8"/>
                 </g>
               </g>
-              <g id="sd393b1-text_4" stroke-linejoin="round" stroke-linecap="butt">
+              <g id="s81f629-text_4" stroke-linejoin="round" stroke-linecap="butt">
                 <g style="fill: #374151" transform="translate(170.429645 168.292) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt" fill="#374151">
                   <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="sd393b1-Helvetica-4b" d="M 413 4606  L 975 4606  L 975 2894  Q 1175 3147 1334 3250  Q 1606 3428 2013 3428  Q 2741 3428 3000 2919  Q 3141 2641 3141 2147  L 3141 0  L 2563 0  L 2563 2109  Q 2563 2478 2469 2650  Q 2316 2925 1894 2925  Q 1544 2925 1259 2684  Q 975 2444 975 1775  L 975 0  L 413 0  L 413 4606  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="sd393b1-Helvetica-52" d="M 1741 363  Q 2300 363 2508 786  Q 2716 1209 2716 1728  Q 2716 2197 2566 2491  Q 2328 2953 1747 2953  Q 1231 2953 997 2559  Q 763 2166 763 1609  Q 763 1075 997 719  Q 1231 363 1741 363  z M 1763 3444  Q 2409 3444 2856 3012  Q 3303 2581 3303 1744  Q 3303 934 2909 406  Q 2516 -122 1688 -122  Q 997 -122 590 345  Q 184 813 184 1600  Q 184 2444 612 2944  Q 1041 3444 1763 3444  z M 1744 3428  L 1744 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-4b" d="M 413 4606  L 975 4606  L 975 2894  Q 1175 3147 1334 3250  Q 1606 3428 2013 3428  Q 2741 3428 3000 2919  Q 3141 2641 3141 2147  L 3141 0  L 2563 0  L 2563 2109  Q 2563 2478 2469 2650  Q 2316 2925 1894 2925  Q 1544 2925 1259 2684  Q 975 2444 975 1775  L 975 0  L 413 0  L 413 4606  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                    <path id="s81f629-Helvetica-52" d="M 1741 363  Q 2300 363 2508 786  Q 2716 1209 2716 1728  Q 2716 2197 2566 2491  Q 2328 2953 1747 2953  Q 1231 2953 997 2559  Q 763 2166 763 1609  Q 763 1075 997 719  Q 1231 363 1741 363  z M 1763 3444  Q 2409 3444 2856 3012  Q 3303 2581 3303 1744  Q 3303 934 2909 406  Q 2516 -122 1688 -122  Q 997 -122 590 345  Q 184 813 184 1600  Q 184 2444 612 2944  Q 1041 3444 1763 3444  z M 1744 3428  L 1744 3428  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
                   </defs>
-                  <use xlink:href="#sd393b1-Helvetica-4b" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-48" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-55" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-52" transform="translate(144.515625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-51" transform="translate(200.125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#sd393b1-Helvetica-56" transform="translate(255.734375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-4b" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-48" transform="translate(55.609375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-55" transform="translate(111.21875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-52" transform="translate(144.515625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-51" transform="translate(200.125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+                  <use xlink:href="#s81f629-Helvetica-56" transform="translate(255.734375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
                 </g>
               </g>
             </g>
           </g>
-          <g id="sd393b1-matplotlib.axis_2" stroke-linejoin="round" stroke-linecap="butt"/>
-          <g id="sd393b1-patch_7" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-matplotlib.axis_2" stroke-linejoin="round" stroke-linecap="butt"/>
+          <g id="s81f629-patch_7" stroke-linejoin="round" stroke-linecap="butt">
             <path d="M 28.8 153.792  L 207.36 153.792  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" stroke-linejoin="miter" stroke-linecap="square" fill="none" stroke="#000000" stroke-width="0.8"/>
           </g>
-          <g id="sd393b1-text_5" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-text_5" stroke-linejoin="round" stroke-linecap="butt">
             <g style="fill: #0b0f19" transform="translate(43.822152 23.344941) scale(0.11 -0.11)" stroke-linejoin="round" stroke-linecap="butt" fill="#0b0f19">
               <defs stroke-linejoin="round" stroke-linecap="butt">
-                <path id="sd393b1-HelveticaRounded-Bold-14" d="M 198 1024  C 198 666 576 -83 1779 -83  C 2726 -83 3507 403 3507 1414  C 3507 1894 3302 2278 2822 2413  C 3181 2605 3366 2899 3366 3309  C 3366 3930 2957 4550 1850 4550  C 1229 4550 301 4218 301 3437  C 301 3149 512 3053 730 3053  C 1235 3053 1056 3782 1830 3782  C 2170 3782 2470 3603 2470 3219  C 2470 2925 2304 2739 1984 2720  C 1619 2701 1427 2630 1427 2298  C 1427 2003 1779 1971 1958 1952  C 2400 1907 2534 1683 2534 1376  C 2534 979 2278 685 1798 685  C 915 685 1222 1472 653 1472  C 390 1472 198 1286 198 1024  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="sd393b1-HelveticaRounded-Bold-15" d="M 2176 1754  L 928 1754  L 2163 3411  L 2176 3411  L 2176 1754  z M 2176 365  C 2176 96 2291 -83 2624 -83  C 2957 -83 3072 96 3072 365  L 3072 1024  L 3392 1024  C 3610 1024 3750 1178 3750 1389  C 3750 1600 3610 1754 3392 1754  L 3072 1754  L 3072 4090  C 3072 4365 2938 4550 2592 4550  C 2413 4550 2272 4499 2176 4371  L 205 1843  C 122 1734 83 1632 83 1466  C 83 1261 237 1024 570 1024  L 2176 1024  L 2176 365  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                <path id="s81f629-HelveticaRounded-Bold-14" d="M 198 1024  C 198 666 576 -83 1779 -83  C 2726 -83 3507 403 3507 1414  C 3507 1894 3302 2278 2822 2413  C 3181 2605 3366 2899 3366 3309  C 3366 3930 2957 4550 1850 4550  C 1229 4550 301 4218 301 3437  C 301 3149 512 3053 730 3053  C 1235 3053 1056 3782 1830 3782  C 2170 3782 2470 3603 2470 3219  C 2470 2925 2304 2739 1984 2720  C 1619 2701 1427 2630 1427 2298  C 1427 2003 1779 1971 1958 1952  C 2400 1907 2534 1683 2534 1376  C 2534 979 2278 685 1798 685  C 915 685 1222 1472 653 1472  C 390 1472 198 1286 198 1024  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                <path id="s81f629-HelveticaRounded-Bold-15" d="M 2176 1754  L 928 1754  L 2163 3411  L 2176 3411  L 2176 1754  z M 2176 365  C 2176 96 2291 -83 2624 -83  C 2957 -83 3072 96 3072 365  L 3072 1024  L 3392 1024  C 3610 1024 3750 1178 3750 1389  C 3750 1600 3610 1754 3392 1754  L 3072 1754  L 3072 4090  C 3072 4365 2938 4550 2592 4550  C 2413 4550 2272 4499 2176 4371  L 205 1843  C 122 1734 83 1632 83 1466  C 83 1261 237 1024 570 1024  L 2176 1024  L 2176 365  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
               </defs>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-14" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-15" transform="translate(59.296875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-14" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-15" transform="translate(59.296875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
             </g>
           </g>
-          <g id="sd393b1-text_6" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-text_6" stroke-linejoin="round" stroke-linecap="butt">
             <g style="fill: #0b0f19" transform="translate(89.929702 82.977882) scale(0.11 -0.11)" stroke-linejoin="round" stroke-linecap="butt" fill="#0b0f19">
               <defs stroke-linejoin="round" stroke-linecap="butt">
-                <path id="sd393b1-HelveticaRounded-Bold-12" d="M 1094 480  C 1094 147 1222 -83 1581 -83  C 1939 -83 2067 147 2067 480  L 2067 4115  C 2067 4461 1901 4550 1696 4550  C 1152 4550 1350 3821 640 3667  L 403 3616  C 70 3552 -58 3488 -58 3251  C -58 2989 58 2912 269 2912  L 1094 2912  L 1094 480  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="sd393b1-HelveticaRounded-Bold-19" d="M 250 1350  C 250 269 1171 -83 1958 -83  C 2746 -83 3667 269 3667 1350  C 3667 1843 3424 2240 2944 2394  C 3309 2566 3539 2931 3539 3334  C 3539 4038 2944 4550 1958 4550  C 973 4550 378 4038 378 3334  C 378 2931 608 2566 973 2394  C 493 2240 250 1843 250 1350  z M 1184 1344  C 1184 1619 1376 2067 1958 2067  C 2541 2067 2733 1619 2733 1344  C 2733 902 2413 646 1958 646  C 1504 646 1184 902 1184 1344  z M 1274 3270  C 1274 3648 1574 3859 1958 3859  C 2342 3859 2643 3648 2643 3270  C 2643 2867 2342 2682 1958 2682  C 1574 2682 1274 2867 1274 3270  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                <path id="s81f629-HelveticaRounded-Bold-12" d="M 1094 480  C 1094 147 1222 -83 1581 -83  C 1939 -83 2067 147 2067 480  L 2067 4115  C 2067 4461 1901 4550 1696 4550  C 1152 4550 1350 3821 640 3667  L 403 3616  C 70 3552 -58 3488 -58 3251  C -58 2989 58 2912 269 2912  L 1094 2912  L 1094 480  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                <path id="s81f629-HelveticaRounded-Bold-19" d="M 250 1350  C 250 269 1171 -83 1958 -83  C 2746 -83 3667 269 3667 1350  C 3667 1843 3424 2240 2944 2394  C 3309 2566 3539 2931 3539 3334  C 3539 4038 2944 4550 1958 4550  C 973 4550 378 4038 378 3334  C 378 2931 608 2566 973 2394  C 493 2240 250 1843 250 1350  z M 1184 1344  C 1184 1619 1376 2067 1958 2067  C 2541 2067 2733 1619 2733 1344  C 2733 902 2413 646 1958 646  C 1504 646 1184 902 1184 1344  z M 1274 3270  C 1274 3648 1574 3859 1958 3859  C 2342 3859 2643 3648 2643 3270  C 2643 2867 2342 2682 1958 2682  C 1574 2682 1274 2867 1274 3270  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
               </defs>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-12" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-19" transform="translate(40.703125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-12" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-19" transform="translate(40.703125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
             </g>
           </g>
-          <g id="sd393b1-text_7" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-text_7" stroke-linejoin="round" stroke-linecap="butt">
             <g style="fill: #0b0f19" transform="translate(136.148111 109.067294) scale(0.11 -0.11)" stroke-linejoin="round" stroke-linecap="butt" fill="#0b0f19">
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-12" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-12" transform="translate(40.703125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-12" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-12" transform="translate(40.703125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
             </g>
           </g>
-          <g id="sd393b1-text_8" stroke-linejoin="round" stroke-linecap="butt">
+          <g id="s81f629-text_8" stroke-linejoin="round" stroke-linecap="butt">
             <g style="fill: #0b0f19" transform="translate(182.350192 127.702588) scale(0.11 -0.11)" stroke-linejoin="round" stroke-linecap="butt" fill="#0b0f19">
               <defs stroke-linejoin="round" stroke-linecap="butt">
-                <path id="sd393b1-HelveticaRounded-Bold-17" d="M 1184 2624  C 1184 3213 1427 3859 2093 3859  C 2611 3859 2630 3309 3053 3309  C 3277 3309 3456 3494 3456 3725  C 3456 4115 2938 4550 2176 4550  C 986 4550 250 3878 250 1984  C 250 973 653 -83 2010 -83  C 2944 -83 3667 448 3667 1504  C 3667 2278 3142 2918 2182 2918  C 1754 2918 1459 2771 1184 2509  L 1184 2624  z M 1242 1440  C 1242 1946 1574 2227 1990 2227  C 2413 2227 2733 1984 2733 1440  C 2733 947 2451 646 1990 646  C 1530 646 1242 947 1242 1440  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
+                <path id="s81f629-HelveticaRounded-Bold-17" d="M 1184 2624  C 1184 3213 1427 3859 2093 3859  C 2611 3859 2630 3309 3053 3309  C 3277 3309 3456 3494 3456 3725  C 3456 4115 2938 4550 2176 4550  C 986 4550 250 3878 250 1984  C 250 973 653 -83 2010 -83  C 2944 -83 3667 448 3667 1504  C 3667 2278 3142 2918 2182 2918  C 1754 2918 1459 2771 1184 2509  L 1184 2624  z M 1242 1440  C 1242 1946 1574 2227 1990 2227  C 2413 2227 2733 1984 2733 1440  C 2733 947 2451 646 1990 646  C 1530 646 1242 947 1242 1440  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
               </defs>
-              <use xlink:href="#sd393b1-HelveticaRounded-Bold-17" stroke-linejoin="round" stroke-linecap="butt"/>
+              <use xlink:href="#s81f629-HelveticaRounded-Bold-17" stroke-linejoin="round" stroke-linecap="butt"/>
             </g>
           </g>
         </g>
       </g>
       <defs stroke-linejoin="round" stroke-linecap="butt">
-        <clipPath id="sd393b1-p746d1bd109" stroke-linejoin="round" stroke-linecap="butt">
+        <clipPath id="s81f629-p6738beeded" stroke-linejoin="round" stroke-linecap="butt">
           <rect x="28.8" y="20.736" width="178.56" height="133.056" stroke-linejoin="round" stroke-linecap="butt"/>
         </clipPath>
       </defs>

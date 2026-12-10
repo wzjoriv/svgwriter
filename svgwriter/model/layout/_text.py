@@ -56,7 +56,7 @@ class TextBlock(Frame, component="text_block"):
     break. Lines are measured with the font that renders them. Font settings (``font_size``,
     ``font_family``, ...) go on the block and the text inherits them; the text colour is
     `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See
-    :class:`Frame` for `padding`, the size options, `background` and the box shorthands.
+    :class:`Frame` for `padding`, the size options and the box parameters.
 
     Parameters
     ----------
@@ -74,7 +74,7 @@ class TextBlock(Frame, component="text_block"):
     text_fill, text_stroke : str, Color or paint, optional
         Paint of the text itself (its ``fill`` and ``stroke``). Defaults to None (inherited).
     **kwargs
-        `padding`, `width`, `min_width`, `max_width`, `background`, ... and ``<g>`` attributes.
+        `padding`, `width`, `min_width`, `max_width`, the box parameters, ... and ``<g>`` attributes.
 
     Notes
     -----
@@ -92,7 +92,7 @@ class TextBlock(Frame, component="text_block"):
     >>> column[0].bbox.width <= 80
     True
     >>> card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, radius=4)
-    >>> str(card.text_fill), str(card.background.fill)
+    >>> str(card.text_fill), str(card.box.fill)
     ('#57534e', '#f5f5f4')
     """
 

@@ -167,6 +167,7 @@ class _EffectNames(PresetAccessor[R_co]):
         drop_shadow = _filter_preset(_filters.drop_shadow)
         duotone = _filter_preset(_filters.duotone)
         emboss = _filter_preset(_filters.emboss)
+        elevation = _filter_preset(_filters.elevation)
         erode = _filter_preset(_filters.erode)
         faded = _filter_preset(_filters.faded)
         frosted = _filter_preset(_filters.frosted)

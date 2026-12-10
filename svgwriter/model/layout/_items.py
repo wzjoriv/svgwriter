@@ -119,7 +119,7 @@ def item(
     align : str, optional
         The child's own alignment in place of the parent's: ``"start"``, ``"center"``,
         ``"end"`` or ``"stretch"`` across a stack (vertically in a grid cell), or a point such
-        as ``"top_right"`` in an :class:`~svgwriter.Overlay`. Defaults to None.
+        as ``"top_right"`` in an :class:`~svgwriter.Box`. Defaults to None.
     justify : {"start", "center", "end", "stretch"}, optional
         The child's own horizontal placement in a grid cell. Defaults to None.
     pin : str or (str, str), optional
@@ -158,7 +158,7 @@ def item(
     >>> field.bbox.width
     76.0
     >>> badge = svg.layout.item(svg.circle(0, 0, 4), pin=("center", "top_right"))
-    >>> card = svg.Overlay(svg.rect(0, 0, 40, 20), badge)
+    >>> card = svg.Box(svg.rect(0, 0, 40, 20), badge)
     >>> card.bbox.width, badge.bbox.x
     (40.0, 36.0)
     """

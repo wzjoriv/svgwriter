@@ -102,13 +102,13 @@ def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: 
     for label in LABELS:
         role = "accent" if label in OPERATORS else "box"
         keys.append(svg.VStack(svg.text(label, font_size=20).as_role("text"), padding=(12, 16), align="center",
-                               background=svg.rect(0, 0, 1, 1, rx=10).as_role(role)))
+                               fill=role, radius=10))
     keypad = svg.Grid(*keys, columns=4, gap=gap)
     keypad.span(keys[LABELS.index("0")], columns=2)
     display = svg.HStack(svg.Spacer(), svg.text(number, font_size=32).as_role("title"), padding=(10, 14),
-                         background=svg.rect(0, 0, 1, 1, rx=10).as_role("surface"))
+                         fill="surface", radius=10)
     card = svg.VStack(display, keypad, gap=12, padding=padding, align="stretch", width=width,
-                      background=svg.rect(0, 0, 1, 1, rx=20).as_role("background"))
+                      fill="background", radius=20)
     doc = svg.Document(theme="dark")
     doc += card
     return doc

@@ -49,7 +49,7 @@ opened = svg.Document.open("labels.svg")   # each badge is badge("New") and badg
 it a component is the recorded call. Editing it after the call (adding a child) saves it as plain SVG,
 like a class.
 
-The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Overlay`, `TextBlock`,
+The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`,
 `Spacer`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
 `Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Callout`, `Cross`) come back with their parameters, ready to
 edit:

@@ -9,7 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._typing import Opacity
 from ...model.elements import (
+    ColorMatrixType,
     CompositeOperator,
+    FeColorMatrix,
     FeComposite,
     FeGaussianBlur,
     FeMerge,
@@ -22,6 +24,9 @@ from ..registry import filter
 from ._constants import (
     DEFAULT_BLUR,
     DEFAULT_OFFSET,
+    ELEVATION_AMBIENT,
+    ELEVATION_KEY,
+    ELEVATION_REGION,
     FALLBACK_SHADOW,
     LONG_SHADOW_EXTENT,
     LONG_SHADOW_LENGTH,
@@ -34,7 +39,7 @@ from ._parts import flood, region
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["blur", "drop_shadow", "glow", "inner_shadow", "long_shadow"]
+__all__ = ["blur", "drop_shadow", "elevation", "glow", "inner_shadow", "long_shadow"]
 
 
 @filter
@@ -150,6 +155,60 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur:
     tint = flood(color, opacity, role, FALLBACK_SHADOW)
     shadow = FeComposite(CompositeOperator.IN, in_=tint, in2=offset)
     return region(blurred, offset, tint, shadow, FeMerge(shadow, StandardInput.SOURCE_GRAPHIC), **kwargs)
+
+
+@filter
+def elevation(level: float = 1.0, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
+              role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
+    """Lift the element off the page: a tight contact shade under a soft shadow falling below it.
+
+    Two shadows layer as under a real light: an ambient one hugging the shape and a key one that drops
+    and spreads with the height. Level 1 suits cards, 2 raised controls and 3 overlays such as menus.
+
+    Parameters
+    ----------
+    level : float, optional
+        How high the element floats; the drops and blurs grow in proportion. Defaults to 1.
+    color, opacity, role, **kwargs
+        As for :func:`drop_shadow`.
+
+    Returns
+    -------
+    Filter
+        The elevation filter.
+
+    See Also
+    --------
+    drop_shadow : A single offset shadow.
+
+    Notes
+    -----
+    Themes give their ``card``, ``raised`` and ``overlay`` roles levels 1, 2 and 3, so a layout with
+    ``shadow="card"`` floats without any filter code.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> lifted = svg.filters.elevation(2)
+    >>> [child.get("dy") for child in lifted.children if child.tag == "feOffset"]
+    [1.0, 4.0]
+    """
+    for key, value in ELEVATION_REGION.items():
+        kwargs.setdefault(key, value)
+    layers: list[Element] = []
+    shadows: list[Element] = []
+    for drop, spread, strength in (ELEVATION_AMBIENT, ELEVATION_KEY):
+        blurred = FeGaussianBlur(spread * level, in_=StandardInput.SOURCE_ALPHA)
+        shade: Element = FeOffset(0, drop * level, in_=blurred)
+        layers += [blurred, shade]
+        if strength != 1:
+            shade = FeColorMatrix(ColorMatrixType.MATRIX, [0.0] * 18 + [strength, 0.0], in_=shade)
+            layers.append(shade)
+        tint = flood(color, opacity, role, FALLBACK_SHADOW)
+        shadow = FeComposite(CompositeOperator.IN, in_=tint, in2=shade)
+        layers += [tint, shadow]
+        shadows.append(shadow)
+    return region(*layers, FeMerge(*shadows, StandardInput.SOURCE_GRAPHIC), **kwargs)
 
 
 @filter

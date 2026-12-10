@@ -12,9 +12,9 @@ LIGHT = svg.themes.get("light")
 
 def test_effect_by_name_or_table() -> None:
     theme = LIGHT.replace(roles={"box": {"effect": "drop_shadow"},
-                                 "card": {"fill": "{palette.surface}", "effect": {"name": "glow", "radius": 3}}})
+                                 "tile": {"fill": "{palette.surface}", "effect": {"name": "glow", "radius": 3}}})
     assert dict(theme.effect("box")) == {"name": "drop_shadow"}
-    assert dict(theme.effect("card")) == {"name": "glow", "radius": 3}
+    assert dict(theme.effect("tile")) == {"name": "glow", "radius": 3}
     assert theme.effect("line") is None
     assert "effect" not in theme.style("box")
 
@@ -45,14 +45,14 @@ def test_effect_none_drops_an_inherited_effect() -> None:
 
 
 def test_paints_become_role_urls() -> None:
-    theme = LIGHT.replace(roles={"card": {"fill": {"gradient": "theme", "angle": 90}, "stroke": {"pattern": "dots"}}})
-    style = theme.style("card")
-    assert style["fill"] == "url(#role-card-fill)" and style["stroke"] == "url(#role-card-stroke)"
+    theme = LIGHT.replace(roles={"tile": {"fill": {"gradient": "theme", "angle": 90}, "stroke": {"pattern": "dots"}}})
+    style = theme.style("tile")
+    assert style["fill"] == "url(#role-tile-fill)" and style["stroke"] == "url(#role-tile-stroke)"
 
 
 def test_paint_element_in_python() -> None:
     paint = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"))
-    assert LIGHT.replace(roles={"card": {"fill": paint}}).style("card")["fill"] == "url(#role-card-fill)"
+    assert LIGHT.replace(roles={"tile": {"fill": paint}}).style("tile")["fill"] == "url(#role-tile-fill)"
 
 
 def test_hover_styles_reject_effects_and_paints() -> None:
@@ -76,20 +76,20 @@ extends = "dark"
 duration = 0.5   # snappy
 easing = "ease-out"
 
-[roles.card]
+[roles.tile]
 fill = {gradient = "theme", angle = 90}   # soft
 effect = {name = "drop_shadow", blur = 4, animate = false}
 
-[roles.card.hover]
+[roles.tile.hover]
 fill = "{palette.accent}"
 '''
 
 
 def test_toml_reads_effects_paints_motion_and_states() -> None:
     theme = svg.Theme.from_toml(TOML.replace(", animate = false", ""))
-    assert dict(theme.effect("card")) == {"name": "drop_shadow", "blur": 4}
-    assert theme.style("card")["fill"] == "url(#role-card-fill)"
-    assert theme.style("card.hover")["fill"] == theme.palette.accent
+    assert dict(theme.effect("tile")) == {"name": "drop_shadow", "blur": 4}
+    assert theme.style("tile")["fill"] == "url(#role-tile-fill)"
+    assert theme.style("tile.hover")["fill"] == theme.palette.accent
     assert theme.motion["duration"] == 0.5 and theme.motion["easing"] == "ease-out"
 
 
@@ -97,10 +97,10 @@ def test_toml_round_trip_keeps_comments() -> None:
     text = TOML.replace(", animate = false", "")
     theme = svg.Theme.from_toml(text)
     assert theme.to_toml() == text
-    edited = theme.replace(motion={"stagger": 0.1}, roles={"card": {"effect": "none"}}).to_toml()
+    edited = theme.replace(motion={"stagger": 0.1}, roles={"tile": {"effect": "none"}}).to_toml()
     assert "duration = 0.5   # snappy" in edited and "stagger = 0.1" in edited
     assert 'effect = "none"' in edited and "fill = {gradient = \"theme\", angle = 90}   # soft" in edited
-    assert svg.Theme.from_toml(edited).effect("card") is None
+    assert svg.Theme.from_toml(edited).effect("tile") is None
 
 
 def test_toml_writes_new_specs_as_inline_tables() -> None:
@@ -113,12 +113,12 @@ def test_toml_writes_new_specs_as_inline_tables() -> None:
 
 def test_toml_bool_options_and_unknown_motion_keys() -> None:
     theme = svg.Theme.from_toml(TOML.replace('name = "drop_shadow", blur = 4', 'name = "neon"'))
-    assert dict(theme.effect("card")) == {"name": "neon", "animate": False}
+    assert dict(theme.effect("tile")) == {"name": "neon", "animate": False}
     with pytest.raises(ThemeError, match="motion: unknown key 'stager'; did you mean 'stagger'"):
         svg.Theme.from_toml("[motion]\nstager = 1\n")
 
 
 def test_paint_elements_cannot_be_saved() -> None:
-    theme = LIGHT.replace(name="x", roles={"card": {"fill": svg.RadialGradient(svg.Stop(0, "red"))}})
+    theme = LIGHT.replace(name="x", roles={"tile": {"fill": svg.RadialGradient(svg.Stop(0, "red"))}})
     with pytest.raises(ThemeError, match="cannot be written to a theme file"):
         theme.to_toml()

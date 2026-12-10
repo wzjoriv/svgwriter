@@ -44,10 +44,10 @@ class TestGrow:
         assert last.bbox.x == pytest.approx(40)
 
     def test_nested_stack_grows(self):
-        inner = item(svg.VStack(square(), background="box"), grow=1)
+        inner = item(svg.VStack(square(), fill="box"), grow=1)
         svg.HStack(square(), inner, width=60)
         assert inner.bbox.width == pytest.approx(50)
-        assert inner.background.bbox.width == pytest.approx(50)
+        assert inner.box.bbox.width == pytest.approx(50)
 
     def test_no_growth_without_a_size(self):
         field = item(square(), grow=1)
@@ -113,7 +113,7 @@ class TestLimits:
 
 class TestPercent:
     def test_frame_width_percent_of_parent_inner_box(self):
-        half = svg.VStack(square(), width="50%", background="box")
+        half = svg.VStack(square(), width="50%", fill="box")
         svg.HStack(half, width=220, padding=10)
         assert half.bbox.width == 100
 
@@ -176,24 +176,24 @@ class TestOwnAlignment:
 class TestOverlay:
     def test_children_stack_and_centre(self):
         dot = square()
-        box = svg.Overlay(square(40), dot)
+        box = svg.Box(square(40), dot)
         assert box.bbox.width == 40
         assert dot.bbox.center.x == 20 and dot.bbox.center.y == 20
 
     def test_align_and_child_override(self):
         a, b = square(), item(square(), align="top_left")
-        svg.Overlay(svg.rect(0, 0, 40, 20), a, b, align="bottom_right", padding=5)
+        svg.Box(svg.rect(0, 0, 40, 20), a, b, align="bottom_right", padding=5)
         assert (a.bbox.x, a.bbox.y) == (35, 15)
         assert (b.bbox.x, b.bbox.y) == (5, 5)
 
     def test_fill_with_percent(self):
         fill = item(square(), width="100%", height="100%")
-        svg.Overlay(fill, svg.rect(0, 0, 50, 30))
+        svg.Box(fill, svg.rect(0, 0, 50, 30))
         assert (fill.bbox.width, fill.bbox.height) == (50, 30)
 
     def test_unknown_align(self):
         with pytest.raises(ValueError):
-            svg.Overlay(align="middle")
+            svg.Box(align="middle")
 
 
 class TestPin:
@@ -206,7 +206,7 @@ class TestPin:
 
     def test_pin_inside_corner_with_offset(self):
         tag = item(square(), pin="bottom_left", offset=(3, -3))
-        svg.Overlay(square(50), tag)
+        svg.Box(square(50), tag)
         assert (tag.bbox.x, tag.bbox.y) == (3, 37)
 
     def test_pinned_child_not_counted_by_parent(self):
@@ -326,7 +326,7 @@ class TestTextBlock:
 
 
 def test_unused_features_keep_output():
-    keys = [svg.VStack(svg.text(k, font_size=14), padding=8, align="center", background="box") for k in "1234"]
+    keys = [svg.VStack(svg.text(k, font_size=14), padding=8, align="center", fill="box") for k in "1234"]
     card = svg.VStack(svg.Grid(*keys, columns=2, gap=4),
                       svg.HStack(square(), svg.Spacer(), square(), width=80), gap=6, align="stretch")
     doc = svg.Document()
@@ -339,14 +339,14 @@ def test_effects_grow_frames_unless_measured_by_geometry():
     def key(measure):
         legend = svg.text("A", font_size=12)
         legend.filter = svg.filters.glow(radius=3)
-        return svg.VStack(legend, padding=6, background="box", measure=measure)
+        return svg.VStack(legend, padding=6, fill="box", measure=measure)
 
     visual, geometry = key("visual"), key("geometry")
     assert visual.bbox.height > geometry.bbox.height
     assert geometry.visual_bbox == geometry.bbox
 
 
-@pytest.mark.parametrize(("size", "spacing"), [({}, 40), ({"background": "box"}, 22), ({"width": 20}, 22),
+@pytest.mark.parametrize(("size", "spacing"), [({}, 40), ({"fill": "box"}, 22), ({"width": 20}, 22),
                                                ({"width": 20, "height": 20}, 22)])
 def test_backgrounded_or_fixed_frames_keep_their_size_in_a_parent(size, spacing):
     def cap():
@@ -358,7 +358,7 @@ def test_backgrounded_or_fixed_frames_keep_their_size_in_a_parent(size, spacing)
     row = svg.HStack(a, b, gap=2)
     assert b.bbox.x == pytest.approx(spacing)
     assert a.visual_bbox.width == pytest.approx(32)  # the glow still paints, and is still reported
-    held_height = "background" in size or "height" in size
+    held_height = "fill" in size or "height" in size
     assert row.bbox.height == pytest.approx(20 if held_height else 32)
 
 
@@ -366,5 +366,5 @@ def test_a_glowing_backgrounded_frame_still_fits_the_canvas():
     doc = svg.Document()
     face = svg.rect(0, 0, 20, 20)
     face.filter = svg.filters.glow(radius=3)
-    doc.add(svg.VStack(face, measure="geometry", background="box"))
+    doc.add(svg.VStack(face, measure="geometry", fill="box"))
     assert doc.content_bbox().width == pytest.approx(32)
