@@ -4,7 +4,7 @@ You will build: a strip of five versions of an astronaut's portrait, made by cha
 grey, bolder, softer, hue-turned and one colour kept while the rest turns grey.
 
 Run it from this folder with ``python photo_colours.py``, or open ``photo_colours.ipynb``. The photo is a NASA
-portrait of astronaut Eileen Collins and is in the public domain; see ``CREDITS.md``.
+portrait of astronaut Eileen Collins and is in the public domain; see ``assets/CREDITS.md``.
 """
 
 import numpy as np
@@ -15,7 +15,7 @@ import svgwriter as svg
 # Open the photo. Like every picture, it is a grid of red, green and blue values.
 
 # %%
-astronaut = svg.Image.open("astronaut.jpg")
+astronaut = svg.Image.open("assets/astronaut.jpg")
 ROWS, COLUMNS = astronaut.shape
 print(astronaut.shape, astronaut.channels, "channels")
 astronaut

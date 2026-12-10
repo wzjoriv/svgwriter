@@ -1,7 +1,8 @@
 # {{ project_name }}
 
 A slide deck made with [svgwriter](https://github.com/wzjoriv/svgwriter), started from the `{{ preset }}`
-preset: three 16:9 slides whose animations become PowerPoint effects.
+preset: five 16:9 slides (a cover, an agenda, a big number, a quote and a thank-you) whose
+animations become PowerPoint effects.
 
 ```
 svgwriter preview              # every slide in a browser page that redraws on every save
@@ -15,10 +16,10 @@ svgwriter build --format pdf   # one format only
 |---|---|
 | `svgwriter.toml` | Entry (`main:slides`), theme and outputs |
 | `main.py` | The entry: `slides`, the scenes in order |
-| `scenes/base.py` | `Slide`, the shared base: size, background, accent bar, heading |
+| `scenes/base.py` | `Slide`, the shared base: size, background (light or `dark`), label, heading |
 | `scenes/*.py` | One slide each: a class on `Slide` that draws its content in `draw` |
 | `components/` | `title_block`, used by the base and the cover |
-| `animations/` | `rise`, the cover star's animation |
+| `animations/` | `rise`, the cover product's animation |
 | `theme.toml` | Palette, fonts and role styles: every slide takes its look from here |
 | `assets/` | `fonts/` (registered before every build), `images/`, `data/` |
 | `output/` | Build results (not committed) |
