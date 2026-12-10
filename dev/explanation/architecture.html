@@ -385,9 +385,9 @@ subpackage can then be reorganised without breaking another. <code class="docuti
 <h2>Registries<a class="headerlink" href="#registries" title="Link to this heading">¶</a></h2>
 <p>Every extension point is one generic <code class="docutils literal notranslate"><span class="pre">Registry</span></code>: <code class="docutils literal notranslate"><span class="pre">register</span></code> (decorator or call), <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code>,
 “did you mean” errors on unknown names, and plugins loaded lazily from the entry-point group
-<code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Each kind is reached as <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>: effect, filter, path_effect, animation,
-behavior, shape, size, pattern, gradient, marker, interaction, interpolator, font, event, converter,
-format, command, theme, renderer, project_preset, component.</p>
+<code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Each kind is reached as <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>: effect, filter, path_effect, animation
+(keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
+converter, format, theme, renderer, project_preset, component.</p>
 <p>A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogues (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, as
 <code class="docutils literal notranslate"><span class="pre">svg.Catalogue</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:

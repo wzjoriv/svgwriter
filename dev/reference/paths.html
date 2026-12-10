@@ -483,8 +483,8 @@ effects (see the <a class="reference internal" href="../guides/presets.html"><sp
 <section id="module-svgwriter.library.registry">
 <span id="preset-functions"></span><h2>Preset functions<a class="headerlink" href="#module-svgwriter.library.registry" title="Link to this heading">¶</a></h2>
 <p>Registries of presets, one per kind, each preset found by name.</p>
-<p>Every kind is a registry: animations, behaviors, shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects, interpolators, converters, renderers and command-line commands register by
+<p>Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
+effects, interactions, path effects, interpolators, converters and renderers register by
 decorator (bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>), themes, project presets and formats by a call with
 the instance (<code class="docutils literal notranslate"><span class="pre">svg.registry.theme(theme)</span></code>; a <code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code> subclass registers itself), sizes by a call (<code class="docutils literal notranslate"><span class="pre">svg.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>), events by a call
 (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code>) and fonts by a call with files or folders (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path)</span></code>);
@@ -510,16 +510,26 @@ built-in ones, and registered themes, renderers and formats join <code class="do
 <dt class="sig sig-object py" id="svgwriter.library.registry.AnimationPresets">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnimationPresets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">builtins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#AnimationPresets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.AnimationPresets" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="presets.html#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Registry</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[…], Motion | None]]</p>
-<p>Animation presets: a typed function becomes <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code>.</p>
-<p>Decorate <code class="docutils literal notranslate"><span class="pre">function(motion,</span> <span class="pre">*,</span> <span class="pre">option=default,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>: the first positional parameter is the
-element’s <a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><code class="xref py py-class docutils literal notranslate"><span class="pre">Motion</span></code></a>, every option is keyword-only with a default, and it returns the motion
-for chaining (None is accepted). The function stays an ordinary typed function, so
-<a class="reference internal" href="elements.html#svgwriter.Motion.apply" title="svgwriter.Motion.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Motion.apply</span></code></a> calls it with full completion; the name works wherever
-presets are looked up (<code class="docutils literal notranslate"><span class="pre">element.animate.rise(...)</span></code>, <a class="reference internal" href="elements.html#svgwriter.Motion.stagger" title="svgwriter.Motion.stagger"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Motion.stagger</span></code></a>).
-Use bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>; a replaced built-in stays reachable as a class attribute
-(<code class="docutils literal notranslate"><span class="pre">svg.Motion.spin(motion,</span> <span class="pre">...)</span></code>), so a replacement can wrap it.</p>
+<p>Animations: a typed function becomes <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code>.</p>
+<p>Two kinds share the registry, the names and <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>:</p>
+<ul class="simple">
+<li><p>A keyframe animation, <code class="docutils literal notranslate"><span class="pre">function(motion,</span> <span class="pre">*,</span> <span class="pre">option=default,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>: the first positional
+parameter is the element’s <a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><code class="xref py py-class docutils literal notranslate"><span class="pre">Motion</span></code></a>, every option is keyword-only with a default, and
+it returns the motion for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
+function stays an ordinary typed function, so <a class="reference internal" href="elements.html#svgwriter.Motion.apply" title="svgwriter.Motion.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Motion.apply</span></code></a> calls it
+with full completion, and <a class="reference internal" href="elements.html#svgwriter.Motion.stagger" title="svgwriter.Motion.stagger"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Motion.stagger</span></code></a> takes its name.</p></li>
+<li><p>A per-frame animation (<code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code>), <code class="docutils literal notranslate"><span class="pre">function(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default,</span> <span class="pre">...)</span></code>:
+Python that a <code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code> runs before every frame. <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code>
+attaches it to the scene owning the element (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Scene.attach</span></code> does it
+typed); saving the scene as SVG or PowerPoint bakes the motion into keyframes.</p></li>
+</ul>
+<p>Use bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code>, <code class="docutils literal notranslate"><span class="pre">replace=</span></code> and <code class="docutils literal notranslate"><span class="pre">per_frame=</span></code>; a replaced built-in stays reachable as a
+class attribute (<code class="docutils literal notranslate"><span class="pre">svg.Motion.spin(motion,</span> <span class="pre">...)</span></code>), so a replacement can wrap it. A package declares a
+per-frame entry of the <code class="docutils literal notranslate"><span class="pre">svgwriter.animation</span></code> group through the function’s <code class="docutils literal notranslate"><span class="pre">per_frame</span></code> attribute,
+which the decorator sets.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
 <span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span> <span class="o">+</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
@@ -535,51 +545,8 @@ Use bare, or with <code class="docutils literal notranslate"><span class="pre">n
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"rise"</span><span class="p">)</span>
 </pre></div>
 </div>
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.registry.AnimationPresets.register">
-<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">F</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">F</span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#AnimationPresets.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.AnimationPresets.register" title="Link to this definition">¶</a></dt>
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">F</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">F</span><span class="p"><span class="pre">]</span></span></span></span></dt>
-<dd><p>Register <em>item</em>, or return a decorator that does.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>, </em><em>optional</em>) – The entry. Given when used as a bare decorator or a call.</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The name. Defaults to None, which takes the item’s <code class="docutils literal notranslate"><span class="pre">__name__</span></code> (functions and classes) or
-<code class="docutils literal notranslate"><span class="pre">name</span></code> (themes, presets).</p></li>
-<li><p><strong>replace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Replace an entry already registered under the name, a built-in one included. Defaults to False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>object</em> – The registered entry, or a decorator that registers and returns it.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the name is taken and <cite>replace</cite> is False; the message names the owner.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.registry.AnimationPresets.prepare">
-<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><span class="pre">Motion</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><span class="pre">Motion</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#AnimationPresets.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.AnimationPresets.prepare" title="Link to this definition">¶</a></dt>
-<dd><p>Check <em>item</em> and return what is stored under <em>name</em> (the item itself unless a kind wraps it).</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="svgwriter.library.registry.BehaviorPresets">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BehaviorPresets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">builtins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#BehaviorPresets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.BehaviorPresets" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="presets.html#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Registry</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[…], <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]]</p>
-<p>Behaviors: Python motion that a <code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code> runs before every frame.</p>
-<p>Decorate <code class="docutils literal notranslate"><span class="pre">function(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code>. Attach it with
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">Scene.attach</span></code> or <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code> once the element is in a
-scene’s document. Saving the scene as SVG or PowerPoint bakes the motion into keyframes. Use bare, or with
-<code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span>
+<p>A per-frame animation:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">sway</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
 <span class="gp">... </span>    <span class="n">element</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">angle</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="n">period</span><span class="p">))</span>
@@ -589,36 +556,41 @@ scene’s document. Saving the scene as SVG or PowerPoint bakes the motion into 
 <span class="gp">... </span>        <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">sway</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Flag</span><span class="p">()</span><span class="o">.</span><span class="n">render_png</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
 <span class="go">b'\x89PNG'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.registry.BehaviorPresets.register">
-<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">F</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">F</span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#BehaviorPresets.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.BehaviorPresets.register" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.library.registry.AnimationPresets.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">F</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">per_frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">F</span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#AnimationPresets.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.AnimationPresets.register" title="Link to this definition">¶</a></dt>
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">F</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">F</span><span class="p"><span class="pre">]</span></span></span></span></dt>
-<dd><p>Register <em>item</em>, or return a decorator that does.</p>
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">per_frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">F</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">F</span><span class="p"><span class="pre">]</span></span></span></span></dt>
+<dd><p>Register an animation, or return a decorator that does.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>, </em><em>optional</em>) – The entry. Given when used as a bare decorator or a call.</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The name. Defaults to None, which takes the item’s <code class="docutils literal notranslate"><span class="pre">__name__</span></code> (functions and classes) or
-<code class="docutils literal notranslate"><span class="pre">name</span></code> (themes, presets).</p></li>
-<li><p><strong>replace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Replace an entry already registered under the name, a built-in one included. Defaults to False.</p></li>
+<li><p><strong>item</strong> (<em>callable</em><em>, </em><em>optional</em>) – The function. Given when used as a bare decorator or a call.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The name on <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>. Defaults to None, which takes the function’s <code class="docutils literal notranslate"><span class="pre">__name__</span></code>.</p></li>
+<li><p><strong>replace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Replace an animation already registered under the name, a built-in one included. Defaults to False.</p></li>
+<li><p><strong>per_frame</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Register a per-frame animation, <code class="docutils literal notranslate"><span class="pre">function(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">...)</span></code>, run by a scene before
+every frame; sets <code class="docutils literal notranslate"><span class="pre">function.per_frame</span> <span class="pre">=</span> <span class="pre">True</span></code>. Defaults to False, a keyframe animation
+<code class="docutils literal notranslate"><span class="pre">function(motion,</span> <span class="pre">*,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>object</em> – The registered entry, or a decorator that registers and returns it.</p>
+<dd class="field-even"><p><em>callable</em> – The registered function, or a decorator that registers and returns it.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the name is taken and <cite>replace</cite> is False; the message names the owner.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the name is taken and <cite>replace</cite> is False, or is not a usable method name.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the function’s parameters do not fit its kind.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.registry.BehaviorPresets.prepare">
-<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#BehaviorPresets.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.BehaviorPresets.prepare" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.library.registry.AnimationPresets.prepare">
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><span class="pre">Motion</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.Motion" title="svgwriter.Motion"><span class="pre">Motion</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets.html#AnimationPresets.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.AnimationPresets.prepare" title="Link to this definition">¶</a></dt>
 <dd><p>Check <em>item</em> and return what is stored under <em>name</em> (the item itself unless a kind wraps it).</p>
 </dd></dl>
 
@@ -1001,7 +973,7 @@ changed on the element afterwards are kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-11-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.EffectPresets.find">
@@ -1545,7 +1517,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-20-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Arc.shape_type">
@@ -1639,7 +1611,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-22-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Arrow.x1">
@@ -1700,7 +1672,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-23-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Callout.x">
@@ -1769,7 +1741,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-24-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Cross.cx">
@@ -1828,7 +1800,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-25-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Gear.cx">
@@ -1884,7 +1856,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-26-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Heart.cx">
@@ -1939,7 +1911,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-27-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.RegularPolygon.cx">
@@ -2008,7 +1980,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-28-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Spiral.cx">
@@ -2097,7 +2069,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-29-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Star.shape_type">
@@ -2135,7 +2107,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-31-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2210,7 +2182,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-32-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Wave.x">
@@ -2338,7 +2310,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-34-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2427,7 +2399,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-37-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-36-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2473,7 +2445,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-38-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-37-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2963,7 +2935,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-50-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-49-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3097,7 +3069,7 @@ on its own works too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-52-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-51-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3194,7 +3166,7 @@ False keeps y as it is (image or screen coordinates).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-54-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-53-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3226,7 +3198,7 @@ its label as the <code class="docutils literal notranslate"><span class="pre">na
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-55-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-55-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-54-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-54-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3296,7 +3268,7 @@ skipped.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-57-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-57-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-56-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-56-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3409,11 +3381,6 @@ skipped.</p>
 <li><a class="reference internal" href="#svgwriter.library.registry.AnimationPresets"><code class="docutils literal notranslate"><span class="pre">AnimationPresets</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.library.registry.AnimationPresets.register"><code class="docutils literal notranslate"><span class="pre">AnimationPresets.register()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.AnimationPresets.prepare"><code class="docutils literal notranslate"><span class="pre">AnimationPresets.prepare()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#svgwriter.library.registry.BehaviorPresets"><code class="docutils literal notranslate"><span class="pre">BehaviorPresets</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.library.registry.BehaviorPresets.register"><code class="docutils literal notranslate"><span class="pre">BehaviorPresets.register()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.library.registry.BehaviorPresets.prepare"><code class="docutils literal notranslate"><span class="pre">BehaviorPresets.prepare()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry</span></code></a><ul>

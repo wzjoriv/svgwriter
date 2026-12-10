@@ -49,7 +49,7 @@ Some lessons need an extra: `pip install "pysvgwriter[office]"` for PowerPoint, 
 | 6.4 | [Project: dashboard card](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/04_project_dashboard/) | A weather station dashboard card |
 | **7** | **[Motion](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/)** | |
 | 7.1 | [Animation](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/01_animation/) | An animated title card, as SVG and GIF |
-| 7.2 | [Behaviors](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/02_behaviors/) | Turning gears and a wobbling sign that play in a browser |
+| 7.2 | [Per-frame animations](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/02_behaviors/) | Turning gears and a wobbling sign that play in a browser |
 | 7.3 | [Scenes and video](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
 | 7.4 | [Project: animated title](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_project_animated_title/) | The opening title of a video channel |
 | **8** | **[Export and interop](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/)** | |

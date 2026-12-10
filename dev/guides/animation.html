@@ -339,7 +339,7 @@
           <section id="animation">
 <h1>Animation<a class="headerlink" href="#animation" title="Link to this heading">¶</a></h1>
 <p>This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
-things from Python instead, with <code class="docutils literal notranslate"><span class="pre">update(t)</span></code>, reusable behaviours and baking into SMIL (and combining the
+things from Python instead, with <code class="docutils literal notranslate"><span class="pre">update(t)</span></code>, reusable per-frame animations and baking into SMIL (and combining the
 two), see <a class="reference internal" href="scenes-and-video.html"><span class="std std-doc">Scenes and video</span></a>. <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code> and the easing curves are at the end
 of this page (<a class="reference internal" href="#easing">Easing</a>, <a class="reference internal" href="#tweening-and-morphing">Tweening and morphing</a>); your own interpolators
 are in <a class="reference internal" href="extending.html"><span class="std std-doc">Extending</span></a>.</p>
@@ -410,8 +410,8 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 <tr class="row-even"><td><p>Groups, text and paths</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">stagger(preset,</span> <span class="pre">step=,</span> <span class="pre">by=)</span></code> (each child, or with <code class="docutils literal notranslate"><span class="pre">by=&quot;letter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;word&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> each part of a text, or with <code class="docutils literal notranslate"><span class="pre">by=&quot;subpath&quot;</span></code> each piece of a path, starts <code class="docutils literal notranslate"><span class="pre">step</span></code> seconds after the last)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Behaviours (in a scene)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">wiggle(angle=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">bob(height=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">breathe(amount=,</span> <span class="pre">period=)</span></code> (Python motion run every frame; see <a class="reference internal" href="scenes-and-video.html#behaviours"><span class="std std-ref">Behaviours</span></a>)</p></td>
+<tr class="row-odd"><td><p>Per-frame (in a scene)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wiggle(angle=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">bob(height=,</span> <span class="pre">period=)</span></code>, <code class="docutils literal notranslate"><span class="pre">breathe(amount=,</span> <span class="pre">period=)</span></code> (Python motion run every frame; see <a class="reference internal" href="scenes-and-video.html#per-frame-animations"><span class="std std-ref">Per-frame animations</span></a>)</p></td>
 </tr>
 </tbody>
 </table>

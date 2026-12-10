@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
-  <style id="sffbd1d-svgwriter-theme" type="text/css">.sffbd1d-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.sffbd1d-role-title { fill:#ff6600;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
-  <rect x="10" y="10" width="100" height="40" rx="6" class="sffbd1d-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-  <text x="60" y="36" style="font-size:20;text-anchor:middle" class="sffbd1d-role-title" fill="#ff6600" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Brand</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="4 4 12 12" version="1.1">
+  <circle cx="10" cy="10" r="4">
+    <animateTransform attributeName="transform" from="0 0" to="0 -2" additive="sum" begin="0s" dur="0.5s" fill="freeze" type="translate"/>
+    <animateTransform attributeName="transform" from="0 0" to="0 2" additive="sum" begin="0.5s" dur="0.5s" fill="freeze" type="translate"/>
+    <animate attributeName="opacity" begin="1s" dur="1s" fill="freeze" values="1;0"/>
+  </circle>
 </svg>

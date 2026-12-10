@@ -557,20 +557,20 @@ add your own with <code class="docutils literal notranslate"><span class="pre">&
 <dt class="sig sig-object py" id="svgwriter.model.elements.Element.home">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">home</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Element.home" title="Link to this definition">¶</a></dt>
 <dd><p>a detached copy to start each frame from.</p>
-<p>A behavior that sets the state from <a class="reference internal" href="#svgwriter.model.elements.Element.home" title="svgwriter.model.elements.Element.home"><code class="xref py py-attr docutils literal notranslate"><span class="pre">home</span></code></a> (<code class="docutils literal notranslate"><span class="pre">element.matrix</span> <span class="pre">=</span> <span class="pre">element.home.matrix</span></code>, then a relative move)
+<p>A per-frame animation that sets the state from <a class="reference internal" href="#svgwriter.model.elements.Element.home" title="svgwriter.model.elements.Element.home"><code class="xref py py-attr docutils literal notranslate"><span class="pre">home</span></code></a> (<code class="docutils literal notranslate"><span class="pre">element.matrix</span> <span class="pre">=</span> <span class="pre">element.home.matrix</span></code>, then a relative move)
 computes every frame afresh, so the motion never drifts and frames can be drawn in any order.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Element</em> – The copy <code class="xref py py-meth docutils literal notranslate"><span class="pre">Scene.attach</span></code> took.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If no behavior has been attached to this element.</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If no per-frame animation has been attached to this element.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.behavior</span></code></dt><dd><p>Write a behavior.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.library.registry.animation</span></code></dt><dd><p>Write a per-frame animation with <code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code>.</p>
 </dd>
 </dl>
 </div>
@@ -588,7 +588,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The element as it was when its first behavior was attached</p>
+<dd class="field-odd"><p>The element as it was when its first per-frame animation was attached</p>
 </dd>
 </dl>
 </dd></dl>
@@ -9487,8 +9487,8 @@ state; default True) and <code class="docutils literal notranslate"><span class=
 (a name such as <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, a bézier 4-tuple, <code class="docutils literal notranslate"><span class="pre">(&quot;steps&quot;,</span> <span class="pre">n)</span></code> or
 a function; see <code class="xref py py-class docutils literal notranslate"><span class="pre">Ease</span></code>). <code class="docutils literal notranslate"><span class="pre">show</span></code> and <code class="docutils literal notranslate"><span class="pre">hide</span></code> act at
 one instant, so they take only the moment. Presets added with
-<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> are methods too, and so are behaviors
-(<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior</span></code>), which attach to the scene owning the element.</p>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> are methods too, and so are per-frame
+animations (<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation(per_frame=True)</span></code>), which attach to the scene owning the element.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – What to animate.</p>

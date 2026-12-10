@@ -360,7 +360,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SelectionMotion</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``selection.animate``: each animation preset or behavior runs on the layer of every run of the selection.</span>
+<span class="w">    </span><span class="sd">"""``selection.animate``: each animation runs on the layer of every run of the selection.</span>
 
 <span class="sd">    Every :attr:`Element.animate &lt;svgwriter.model.elements.Element.animate&gt;` preset is here with its own</span>
 <span class="sd">    arguments; each call returns this object to chain.</span>
@@ -387,7 +387,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">motions</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">motions</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionMotion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run the animation preset or behavior registered as *name* on every run: ``sel.animate("fade_in", 1)``."""</span>
+<span class="w">        </span><span class="sd">"""Run the animation registered as *name* on every run: ``sel.animate("fade_in", 1)``."""</span>
         <span class="k">for</span> <span class="n">motion</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">motions</span><span class="p">:</span>
             <span class="n">motion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>

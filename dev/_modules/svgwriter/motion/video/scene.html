@@ -359,7 +359,7 @@
 
 <span class="sd">    Subclass it, set the class attributes and override :meth:`build` and,</span>
 <span class="sd">    for procedural motion, :meth:`update`; :meth:`attach` adds reusable</span>
-<span class="sd">    behaviors. SMIL animations in the drawing play as well. Saving as SVG or</span>
+<span class="sd">    per-frame animations. SMIL animations in the drawing play as well. Saving as SVG or</span>
 <span class="sd">    PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One file</span>
 <span class="sd">    can hold several scenes; ``svgwriter animate`` renders each one.</span>
 
@@ -452,14 +452,14 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_behaviors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_per_frame</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">built</span> <span class="o">=</span> <span class="n">document</span> <span class="ow">is</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">built</span> <span class="ow">and</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">build</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Scene</span><span class="o">.</span><span class="n">build</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> defines build(), which draws into a new document of the class's size, so it "</span>
                 <span class="sa">f</span><span class="s2">"cannot also take a finished document: create it as </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">() and draw in build(), "</span>
-                <span class="s2">"or animate an existing document with svg.Scene(document) and attach behaviors"</span><span class="p">)</span>
+                <span class="s2">"or animate an existing document with svg.Scene(document) and attach per-frame animations"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">document</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">document</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">Document</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_document</span> <span class="o">=</span> <span class="n">document</span>
@@ -499,7 +499,7 @@
 <div class="viewcode-block" id="Scene.update">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene.update">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Set the drawing to its state at *seconds*; called before every frame, after the behaviors.</span>
+<span class="w">        </span><span class="sd">"""Set the drawing to its state at *seconds*; called before every frame, after the per-frame animations.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -621,7 +621,7 @@
 <div class="viewcode-block" id="Scene.at">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene.at">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The scene as it is at *seconds*: behaviors and :meth:`update` run, SMIL sampled.</span>
+<span class="w">        </span><span class="sd">"""The scene as it is at *seconds*: per-frame animations and :meth:`update` run, SMIL sampled.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

@@ -608,9 +608,9 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">home</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The element as it was when its first behavior was attached: a detached copy to start each frame from.</span>
+<span class="w">        </span><span class="sd">"""The element as it was when its first per-frame animation was attached: a detached copy to start each frame from.</span>
 
-<span class="sd">        A behavior that sets the state from :attr:`home` (``element.matrix = element.home.matrix``, then a relative move)</span>
+<span class="sd">        A per-frame animation that sets the state from :attr:`home` (``element.matrix = element.home.matrix``, then a relative move)</span>
 <span class="sd">        computes every frame afresh, so the motion never drifts and frames can be drawn in any order.</span>
 
 <span class="sd">        Returns</span>
@@ -621,11 +621,11 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If no behavior has been attached to this element.</span>
+<span class="sd">            If no per-frame animation has been attached to this element.</span>
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
-<span class="sd">        svgwriter.library.registry.behavior : Write a behavior.</span>
+<span class="sd">        svgwriter.library.registry.animation : Write a per-frame animation with ``per_frame=True``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -641,8 +641,8 @@
 <span class="sd">        """</span>
         <span class="n">home</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_home"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">home</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no home yet: it is recorded when a behavior is attached "</span>
-                             <span class="s2">"(Scene.attach or element.animate.&lt;behavior&gt;)"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no home yet: it is recorded when a per-frame animation is attached "</span>
+                             <span class="s2">"(Scene.attach or element.animate.&lt;name&gt;)"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">home</span>  <span class="c1"># type: ignore[no-any-return]</span>
 
 <div class="viewcode-block" id="Element.computed">

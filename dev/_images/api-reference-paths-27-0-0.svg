@@ -1,3 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="191.6667" viewBox="-12 -11.5 24 23" version="1.1">
-  <path d="M0 -4.9 C-0.6 -8.1 -2.4 -9.5 -5 -9.5 C-7.8 -9.5 -10 -7.1 -10 -4.5 C-10 1.1 -4 5.1 0 9.5 C4 5.1 10 1.1 10 -4.5 C10 -7.1 7.8 -9.5 5 -9.5 C2.4 -9.5 0.6 -8.1 0 -4.9 Z" svgwriter:component="heart" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;size&quot;:20}" svgwriter:hash="fdb97cfed712a9a0"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-12 -12 24 24" version="1.1">
+  <path d="M0 -10 L10 0 L0 10 L-10 0 Z" svgwriter:component="regular_polygon" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:10,&quot;sides&quot;:4,&quot;rotation&quot;:0,&quot;corner_radius&quot;:0}" svgwriter:hash="c870c9a70c675624"/>
 </svg>

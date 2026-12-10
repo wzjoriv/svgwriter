@@ -338,7 +338,7 @@
         <article role="main" id="furo-main-content">
           <section id="scenes-and-video">
 <h1>Scenes and video<a class="headerlink" href="#scenes-and-video" title="Link to this heading">¶</a></h1>
-<p>Motion driven by Python rather than written as SMIL: scenes, per-frame updates, reusable behaviours, video
+<p>Motion driven by Python rather than written as SMIL: scenes, per-frame updates, reusable per-frame animations, video
 files in and out, and baking that motion back into SMIL so an SVG plays it in a browser. Element animation
 itself (presets, easing, tweening) is in the <a class="reference internal" href="animation.html"><span class="std std-doc">Animation guide</span></a>.</p>
 <section id="python-updates-and-smil-together">
@@ -355,7 +355,7 @@ transform preset is additive, so <code class="docutils literal notranslate"><spa
 duration defaults to the end of the last SMIL animation. Python does not run in a browser, so
 <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.svg&quot;)</span></code> keeps only the SMIL; a scene’s <code class="docutils literal notranslate"><span class="pre">save(&quot;x.svg&quot;)</span></code> bakes the Python motion into SMIL
 first (see <a class="reference internal" href="#baking-python-animation-into-smil">Baking</a>). Video, GIF, APNG and WebP exports include both,
-and <code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> returns the frame at <code class="docutils literal notranslate"><span class="pre">t</span></code> with behaviours, <code class="docutils literal notranslate"><span class="pre">update</span></code> and SMIL applied.</p>
+and <code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> returns the frame at <code class="docutils literal notranslate"><span class="pre">t</span></code> with per-frame animations, <code class="docutils literal notranslate"><span class="pre">update</span></code> and SMIL applied.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Drift</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
@@ -450,15 +450,15 @@ class stays out of the list. <code class="docutils literal notranslate"><span cl
 <p><code class="docutils literal notranslate"><span class="pre">--fps</span></code>, <code class="docutils literal notranslate"><span class="pre">--duration</span></code> and <code class="docutils literal notranslate"><span class="pre">--renderer</span></code> override the scene’s settings. An <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file is accepted too and
 plays its SMIL. See <code class="docutils literal notranslate"><span class="pre">tutorial/07_motion/03_scenes/scenes.py</span></code>.</p>
 </section>
-<section id="behaviours">
-<h2>Behaviours<a class="headerlink" href="#behaviours" title="Link to this heading">¶</a></h2>
-<p>A behaviour is Python motion you can reuse: a function of the element and the time in seconds that a
-scene runs before every frame. Decorate it with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior</span></code>; the element and the time come
-first, and every option is keyword-only with a default (checked when the function is decorated, as for
-animation presets):</p>
+<section id="per-frame-animations">
+<h2>Per-frame animations<a class="headerlink" href="#per-frame-animations" title="Link to this heading">¶</a></h2>
+<p>A per-frame animation is Python motion you can reuse: a function of the element and the time in seconds
+that a scene runs before every frame. Register it with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation(per_frame=True)</span></code>, the
+registry of the ready-made animations; the element and the time come first, and every option is
+keyword-only with a default (checked when the function is decorated):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">sway</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Rock about the anchor by up to *angle* degrees."""</span>
     <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
@@ -478,7 +478,7 @@ animation presets):</p>
 
 <span class="n">garden</span> <span class="o">=</span> <span class="n">Garden</span><span class="p">()</span>
 <span class="n">motion</span> <span class="o">=</span> <span class="n">garden</span><span class="o">.</span><span class="n">bake</span><span class="p">(</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># an SVG that plays the sway and the sun's colour</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -487,19 +487,19 @@ animation presets):</p>
 <p><code class="docutils literal notranslate"><span class="pre">self.attach(element,</span> <span class="pre">function,</span> <span class="pre">**options)</span></code> is typed with the function’s own options, so editors
 complete and check them, and it returns the element; <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code> does the same by
 name once the element is in a scene’s document (outside one it raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>). There it shows only
-the behaviour’s options (<code class="docutils literal notranslate"><span class="pre">element.animate.bob(height=,</span> <span class="pre">period=)</span></code>), in editors and <code class="docutils literal notranslate"><span class="pre">inspect.signature</span></code> alike. Behaviours run in
+the animation’s options (<code class="docutils literal notranslate"><span class="pre">element.animate.bob(height=,</span> <span class="pre">period=)</span></code>), in editors and <code class="docutils literal notranslate"><span class="pre">inspect.signature</span></code> alike. They run in
 the order they were attached, all before <code class="docutils literal notranslate"><span class="pre">update(seconds)</span></code>, so <code class="docutils literal notranslate"><span class="pre">update</span></code> sees their result.</p>
-<p><code class="docutils literal notranslate"><span class="pre">element.home</span></code> is a copy of the element taken when its first behaviour is attached. Start each frame
+<p><code class="docutils literal notranslate"><span class="pre">element.home</span></code> is a copy of the element taken when its first per-frame animation is attached. Start each frame
 from it (<code class="docutils literal notranslate"><span class="pre">element.matrix</span> <span class="pre">=</span> <span class="pre">element.home.matrix</span></code>, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in behaviours <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>, <code class="docutils literal notranslate"><span class="pre">bob</span></code> and <code class="docutils literal notranslate"><span class="pre">breathe</span></code> (in <code class="docutils literal notranslate"><span class="pre">svg.video.behaviors</span></code>) work this way, about the
-element’s anchor. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.behavior(name=...,</span> <span class="pre">replace=True)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.list()</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.get</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.registry.behavior.unregister</span></code> follow the same rules as animation presets, and behaviours
-and animation presets share one set of names, since both are reached through <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>.</p>
+built-in per-frame animations <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>, <code class="docutils literal notranslate"><span class="pre">bob</span></code> and <code class="docutils literal notranslate"><span class="pre">breathe</span></code> (in <code class="docutils literal notranslate"><span class="pre">svg.video.behaviors</span></code>) work this way,
+about the element’s anchor. They share <code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code> with the keyframe animations, so one
+<code class="docutils literal notranslate"><span class="pre">list()</span></code>, one set of names and one unknown-name error cover both, and <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> work as
+for any registry.</p>
 </section>
 <section id="baking-python-animation-into-smil">
 <h2>Baking Python animation into SMIL<a class="headerlink" href="#baking-python-animation-into-smil" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">scene.bake()</span></code> returns a copy of the document whose SMIL plays what the behaviours and <code class="docutils literal notranslate"><span class="pre">update</span></code> do, so
+<p><code class="docutils literal notranslate"><span class="pre">scene.bake()</span></code> returns a copy of the document whose SMIL plays what the per-frame animations and <code class="docutils literal notranslate"><span class="pre">update</span></code> do, so
 the animation runs anywhere SMIL does. Saving a scene as <code class="docutils literal notranslate"><span class="pre">.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.svgz</span></code>, <code class="docutils literal notranslate"><span class="pre">.html</span></code> or <code class="docutils literal notranslate"><span class="pre">.pptx</span></code> bakes it
 automatically (no ffmpeg needed):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frame</span> <span class="o">=</span> <span class="n">garden</span><span class="o">.</span><span class="n">bake</span><span class="p">()</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>             <span class="c1"># bake() is a Document; garden.document keeps its Python state</span>
@@ -631,7 +631,7 @@ numpy array. Mix footage with vector animation in <code class="docutils literal 
 <li><a class="reference internal" href="#python-updates-and-smil-together">Python updates and SMIL together</a></li>
 <li><a class="reference internal" href="#video-through-ffmpeg">Video through ffmpeg</a></li>
 <li><a class="reference internal" href="#scenes">Scenes</a></li>
-<li><a class="reference internal" href="#behaviours">Behaviours</a></li>
+<li><a class="reference internal" href="#per-frame-animations">Per-frame animations</a></li>
 <li><a class="reference internal" href="#baking-python-animation-into-smil">Baking Python animation into SMIL</a></li>
 <li><a class="reference internal" href="#video-in">Video in</a></li>
 </ul>

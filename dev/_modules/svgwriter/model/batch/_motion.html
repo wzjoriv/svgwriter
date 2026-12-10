@@ -345,7 +345,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_timing_name</span><span class="p">(</span><span class="n">preset</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (behaviors)."""</span>
+<span class="w">    </span><span class="sd">"""The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (per-frame animations)."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">parameters</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">preset</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>

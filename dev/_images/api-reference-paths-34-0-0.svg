@@ -1,16 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="323.4486" height="369" viewBox="15.5 15.5 323.4486 369" version="1.1">
-  <g class="graph">
-    <g class="edges" fill="none" stroke="#555555" stroke-width="1.5">
-      <line x1="314.0563" y1="194" x2="40.3923" y2="36"/>
-      <line x1="30" y1="42" x2="30" y2="358"/>
-    </g>
-    <g class="nodes" stroke="#1e1e1e">
-      <circle id="s6cef3b-node-0" cx="324.4486" cy="200" r="12" fill="#4c9be8"/>
-      <text x="324.4486" y="203.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">0</text>
-      <circle id="s6cef3b-node-1" cx="30" cy="30" r="12" fill="#4c9be8"/>
-      <text x="30" y="33.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">1</text>
-      <circle id="s6cef3b-node-2" cx="30" cy="370" r="12" fill="#4c9be8"/>
-      <text x="30" y="373.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">2</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="142.8571" viewBox="-2.5 -2.5 105 75" version="1.1">
+  <style id="sd9019b-svgwriter-theme" type="text/css">.sd9019b-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <path d="M0 8 A8 8 0 0 1 8 0 L92 0 A8 8 0 0 1 100 8 L100 32 A8 8 0 0 1 92 40 L26 40 L20 70 L14 40 L8 40 A8 8 0 0 1 0 32 Z" class="sd9019b-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
 </svg>

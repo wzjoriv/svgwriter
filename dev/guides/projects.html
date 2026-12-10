@@ -595,7 +595,7 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
 </tr>
 <tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
-<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">update</span></code> and behaviours baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
+<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">update</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
 </tr>
 </tbody>
 </table>
@@ -718,7 +718,7 @@ a panel: on the right in wide windows, below the drawing in narrow or portrait o
 standard library and plain HTML, follows the system’s light or dark mode, and every control works from the
 keyboard.</p>
 <p>Moving a control redraws only what the page shows, in memory: each page as SVG, each scene as animated SVG
-with its behaviors baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
+with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
 build. The page waits for a short pause in the input (<code class="docutils literal notranslate"><span class="pre">debounce_ms</span></code>) and keeps only the newest request:
 values that arrive while a drawing runs are merged, the latest win, and a stale answer is dropped. The
 status line under the drawing gives the time each drawing took; an error shows its traceback there too,
