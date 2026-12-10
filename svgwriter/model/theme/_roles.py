@@ -108,7 +108,7 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "chart.tick": _text("{palette.muted}", "caption"),
     "chart.label": _text("{palette.muted}", "caption"),
     "chart.value": _text("{palette.foreground}", "caption"),
-    "chart.inside": _text("{palette.background}", "caption", "bold"),
+    "chart.inside": _text("{palette.on_primary}", "caption", "bold"),
     "chart.legend": _text("{palette.foreground}", "caption"),
     "chart.title": _text("{palette.foreground}", "subtitle", "bold"),
     "chart.subtitle": _text("{palette.muted}", "caption"),

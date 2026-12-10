@@ -11,7 +11,8 @@ import numpy as np
 
 from ...model import batch
 from ...model.elements.core import Element
-from ...model.elements.shapes import Circle, Line as LineShape, Path, Polygon, Rect
+from ...model.elements.shapes import Circle, Path, Polygon, Rect
+from ...model.elements.shapes import Line as LineShape
 from ._constants import (
     AREA_OPACITY,
     BAR_GAP,
@@ -32,19 +33,19 @@ from ._constants import (
 from ._data import Table, plain, series_table, values_of
 from ._plot import Axes, Chart, Plot, nan_range, paint, value_text
 from ._scale import BandScale, Scale
-from ._style import font_size, highlighted, role, series_role, text, text_width
+from ._style import font_size, highlighted, role, text, text_width
 
 __all__ = ["Area", "Bar", "Donut", "Histogram", "Line", "Pie", "Scatter"]
 
 
 def _bars(x: np.ndarray, y: np.ndarray, w: np.ndarray, h: np.ndarray, index: int, highlight: set[int] | None,
-          colors: Any, radius: float) -> list[Element]:
+          colors: Any, radius: float, *, edge: bool = False) -> list[Element]:
     """Bars of one series as rects, or as one numpy batch when there are many."""
     if len(x) >= BATCH_FROM:
         marks = batch.rects(x, y, w, h, rx=radius)
-        return [paint(marks, index, "series", highlight, colors)]
-    return [paint(Rect(float(a), float(b), float(c), float(d), rx=radius), index, "series", highlight, colors)
-            for a, b, c, d in zip(x, y, w, h, strict=True)]
+        return [paint(marks, index, "series", highlight, colors, edge=edge)]
+    return [paint(Rect(float(a), float(b), float(c), float(d), rx=radius), index, "series", highlight, colors,
+                  edge=edge) for a, b, c, d in zip(x, y, w, h, strict=True)]
 
 
 def _value_axes(log: bool, low: float, high: float, label: str | None, format: str | None,  # noqa: A002
@@ -93,10 +94,10 @@ class Bar(Chart, component="charts.bar"):
     --------
     >>> import svgwriter as svg
     >>> chart = svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)
-    >>> [t.text for t in chart.find_all("text")][-3:]
+    >>> [t.text_content for t in chart.find_all("text")][-3:]
     ['12', '18', '9']
     >>> chart.data = {"Q1": 4, "Q2": 6, "Q3": 5}
-    >>> [t.text for t in chart.find_all("text")][-3:]
+    >>> [t.text_content for t in chart.find_all("text")][-3:]
     ['4', '6', '5']
     """
 
@@ -204,9 +205,10 @@ class Bar(Chart, component="charts.bar"):
                 for state in (False, True):
                     chosen = np.array([(position in picked) == state for position in np.flatnonzero(shown)], bool)
                     if chosen.any():
-                        bars += _bars(*(part[chosen] for part in rects), 0 if state else 1, {0}, self.colors, radius)
+                        x, y, w, h = (part[chosen] for part in rects)
+                        bars += _bars(x, y, w, h, 0 if state else 1, {0}, self.colors, radius)
             else:
-                bars += _bars(*rects, index, picked or None, self.colors, radius)
+                bars += _bars(*rects, index, picked or None, self.colors, radius, edge=self.stacked)
         marks += bars
         zero = float(value_scale.map(0.0 if not self.log else value_scale.low))  # type: ignore[attr-defined]
         if self.horizontal:
@@ -470,7 +472,7 @@ class Scatter(Chart, component="charts.scatter"):
     >>> import svgwriter as svg
     >>> rng = np.random.default_rng(1)
     >>> chart = svg.charts.Scatter(rng.normal(size=500), rng.normal(size=500), color=rng.random(500))
-    >>> len(chart.find_all("circle"))
+    >>> len(chart[-1])        # one batch of dots
     500
     """
 
@@ -659,7 +661,7 @@ class Histogram(Chart, component="charts.histogram"):
         marks = plot.axes(x_axes, y_axes)
         left = plot.left + plot.x.map(edges[:-1]) + 0.5
         right = plot.left + plot.x.map(edges[1:]) - 0.5
-        baseline = plot.top + plot.y.map(0.0)
+        baseline = plot.top + float(plot.y.map(0.0))
         for index, found in enumerate(counts):
             tops = plot.top + plot.y.map(found)
             for mark in _bars(left, tops, np.maximum(right - left, 0.5), baseline - tops, index, None, self.colors, 0):
@@ -725,7 +727,7 @@ class Pie(Chart, component="charts.pie"):
     --------
     >>> import svgwriter as svg
     >>> chart = svg.charts.Pie({"Rent": 1200, "Food": 450, "Travel": 300}, values=True)
-    >>> [t.text for t in chart.find_all("text")]
+    >>> [t.text_content for t in chart.find_all("text")]
     ['Rent', 'Food', 'Travel', '62%', '23%', '15%']
     """
 
@@ -813,7 +815,7 @@ class Pie(Chart, component="charts.pie"):
                 anchor = "middle" if abs(dx) < 0.25 else ("start" if dx > 0 else "end")
                 labels.append(text(name, cx + reach * dx, cy + reach * dy + size * 0.35 * (1 - abs(dy))
                                    + (size * 0.7 if dy > 0.75 else 0), "chart.tick", anchor))
-            if self.values and sweep > 0.25:
+            if self.values and sweep > 0.45:
                 reach = (outer + inner) / 2 if inner else outer * 0.62
                 inside.append(text(value_text(float(share), self.format or "{:.0%}"), cx + reach * dx,
                                    cy + reach * dy, "chart.inside", "middle", middle=True))
@@ -837,7 +839,7 @@ class Donut(Pie, component="charts.donut"):
     --------
     >>> import svgwriter as svg
     >>> chart = svg.charts.Donut({"Done": 7, "Open": 3}, caption="70%")
-    >>> chart.find_all("text")[-1].text
+    >>> chart.find_all("text")[-1].text_content
     '70%'
     """
 

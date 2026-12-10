@@ -9,14 +9,13 @@ from typing import Any
 
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Line, Rect
-from ...model.layout._measure import _transformed
 from ...model.pathdata import BBox
 from ..components import Component
 from ._constants import AXIS_GAP, LABEL_GAP, LEGEND_GAP, LEGEND_SWATCH, TICK_ROTATION, TICKS, TITLE_GAP
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import font_size, highlighted, role, series_role, text, text_width
+from ._style import box, font_size, highlighted, role, series_role, text, text_width
 
-__all__ = ["Axis", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis"]
+__all__ = ["Axis", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "rotated_reach"]
 
 
 def axis_scale(scale: ScaleName, domain: Any, length: float, side: str, *, ticks: int = TICKS, nice: bool = True,
@@ -33,6 +32,14 @@ def _rotated(scale: Scale, side: str) -> bool:
     if side not in ("bottom", "top") or not isinstance(scale, BandScale) or not scale.labels:
         return False
     return max(text_width(label, "chart.tick") for label in scale.labels) > abs(scale.step) * 0.92
+
+
+def rotated_reach(scale: Scale) -> float:
+    """How far left of the axis start the first slanted category label reaches (0 when labels are level)."""
+    if not _rotated(scale, "bottom"):
+        return 0.0
+    first = text_width(scale.labels[0], "chart.tick") * math.cos(math.radians(TICK_ROTATION))
+    return first - float(scale.map([0.0])[0]) + 2
 
 
 def _every(scale: Scale, side: str, rotated: bool) -> int:
@@ -150,9 +157,9 @@ class Axis(Component, component="charts.axis"):
     --------
     >>> import svgwriter as svg
     >>> axis = svg.charts.Axis((0, 87), size=240)
-    >>> [label.text for label in axis.find_all("text")]
+    >>> [label.text_content for label in axis.find_all("text")]
     ['0', '20', '40', '60', '80', '100']
-    >>> [label.text for label in svg.charts.Axis((1, 5000), log=True, side="left").find_all("text")]
+    >>> [label.text_content for label in svg.charts.Axis((1, 5000), log=True, side="left").find_all("text")]
     ['1', '10', '100', '1,000', '10k']
     """
 
@@ -216,7 +223,7 @@ class Legend(Component, component="charts.legend"):
     --------
     >>> import svgwriter as svg
     >>> legend = svg.charts.Legend(["North", "South"], direction="horizontal")
-    >>> [label.text for label in legend.find_all("text")]
+    >>> [label.text_content for label in legend.find_all("text")]
     ['North', 'South']
     """
 
@@ -270,7 +277,7 @@ class Legend(Component, component="charts.legend"):
         room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
         width = max(x + room + text_width(name, "chart.legend") for name, x, _ in entries)
         height = entries[-1][2] + max(LEGEND_SWATCH, font_size("chart.legend") * 1.2)
-        return _transformed(BBox(0, 0, width, height), self.matrix)
+        return box(self, width, height)
 
 
 class Title(Component, component="charts.title"):
@@ -278,8 +285,8 @@ class Title(Component, component="charts.title"):
 
     Parameters
     ----------
-    label : str
-        The title.
+    title : str
+        The title line.
     subtitle : str, optional
         A muted line under the title. Defaults to None.
     width : float, optional
@@ -291,18 +298,18 @@ class Title(Component, component="charts.title"):
     --------
     >>> import svgwriter as svg
     >>> heading = svg.charts.Title("Revenue", subtitle="2026, by quarter")
-    >>> [line.text for line in heading.find_all("text")]
+    >>> [line.text_content for line in heading.find_all("text")]
     ['Revenue', '2026, by quarter']
     """
 
-    label: str
+    title: str
     subtitle: str | None = None
     width: float | None = None
     text_align: str = "start"
 
     def _lines(self) -> list[tuple[str, str, float]]:
         size = font_size("chart.title")
-        lines = [(str(self.label), "chart.title", size * 0.85)]
+        lines = [(str(self.title), "chart.title", size * 0.85)]
         if self.subtitle:
             lines.append((str(self.subtitle), "chart.subtitle", size + TITLE_GAP + font_size("chart.subtitle") * 0.8))
         return lines
@@ -334,4 +341,4 @@ class Title(Component, component="charts.title"):
     def _layout_box(self) -> BBox:
         lines = self._lines()
         height = lines[-1][2] + font_size(lines[-1][1]) * 0.25
-        return _transformed(BBox(0, 0, self._width(), height), self.matrix)
+        return box(self, self._width(), height)

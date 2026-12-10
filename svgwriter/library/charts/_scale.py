@@ -72,9 +72,9 @@ def format_tick(value: float, step: float, format: str | None = None) -> str:  #
     if value == 0:
         return "0"
     big = max(abs(value), abs(step))
-    for limit, suffix in ((1e9, "B"), (1e6, "M"), (1e4, "k")):
+    for limit, unit, suffix in ((1e9, 1e9, "B"), (1e6, 1e6, "M"), (1e4, 1e3, "k")):
         if big >= limit:
-            return _decimal(value / limit, step / limit) + suffix
+            return _decimal(value / unit, step / unit) + suffix
     return _decimal(value, step)
 
 
@@ -137,7 +137,7 @@ class LogScale(Scale):
         ticks = [_clean(m * 10.0**p) for p in range(first, last + 1) for m in multiples]
         self.ticks = [tick for tick in ticks if low * (1 - 1e-9) <= tick <= high * (1 + 1e-9)]
         self.low, self.high, self.start, self.end = low, high, start, end
-        self.labels = [format_tick(tick, tick if tick < 1 else 1, format) for tick in self.ticks]
+        self.labels = [format_tick(tick, tick, format) for tick in self.ticks]
 
     def map(self, values: Any) -> np.ndarray:
         values = np.log10(np.clip(np.asarray(values, dtype=float), self.low * 1e-12, None))

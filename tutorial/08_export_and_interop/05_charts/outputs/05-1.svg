@@ -1,200 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" width="780" height="190" viewBox="0 0 780 190" version="1.1" stroke-linejoin="round" stroke-linecap="butt">
-  <rect x="0" y="0" width="780" height="190" fill="#f8fafc" stroke-linejoin="round" stroke-linecap="butt"/>
-  <rect x="6" y="6" width="248" height="178" rx="10" fill="white" stroke="#e2e8f0" stroke-linejoin="round" stroke-linecap="butt"/>
-  <rect x="266" y="6" width="248" height="178" rx="10" fill="white" stroke="#e2e8f0" stroke-linejoin="round" stroke-linecap="butt"/>
-  <rect x="526" y="6" width="248" height="178" rx="10" fill="white" stroke="#e2e8f0" stroke-linejoin="round" stroke-linecap="butt"/>
-  <g transform="translate(27.3684 20) scale(0.8224)" stroke-linejoin="round" stroke-linecap="butt">
-    <svg width="187.2pt" height="136.8pt" viewBox="0 0 187.2 136.8" stroke-linejoin="round" stroke-linecap="butt">
-      <metadata stroke-linejoin="round" stroke-linecap="butt">
-        <rdf:RDF stroke-linejoin="round" stroke-linecap="butt">
-          <cc:Work stroke-linejoin="round" stroke-linecap="butt">
-            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" stroke-linejoin="round" stroke-linecap="butt"/>
-            <dc:date stroke-linejoin="round" stroke-linecap="butt">2026-12-05T11:05:19.710039</dc:date>
-            <dc:format stroke-linejoin="round" stroke-linecap="butt">image/svg+xml</dc:format>
-            <dc:creator stroke-linejoin="round" stroke-linecap="butt">
-              <cc:Agent stroke-linejoin="round" stroke-linecap="butt">
-                <dc:title stroke-linejoin="round" stroke-linecap="butt">Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-              </cc:Agent>
-            </dc:creator>
-          </cc:Work>
-        </rdf:RDF>
-      </metadata>
-      <defs stroke-linejoin="round" stroke-linecap="butt">
-        <style type="text/css" stroke-linejoin="round" stroke-linecap="butt">*{stroke-linejoin: round; stroke-linecap: butt}</style>
-      </defs>
-      <g id="s14a27c-figure_1" stroke-linejoin="round" stroke-linecap="butt">
-        <g id="s14a27c-patch_1" stroke-linejoin="round" stroke-linecap="butt">
-          <path d="M 0 136.8  L 187.2 136.8  L 187.2 0  L 0 0  z " style="fill: #ffffff" stroke-linejoin="round" stroke-linecap="butt" fill="#ffffff"/>
-        </g>
-        <g id="s14a27c-axes_1" stroke-linejoin="round" stroke-linecap="butt">
-          <g id="s14a27c-patch_2" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 24.742428 116.79976  L 184.19976 116.79976  L 184.19976 18.118365  L 24.742428 18.118365  z " style="fill: #ffffff" stroke-linejoin="round" stroke-linecap="butt" fill="#ffffff"/>
-          </g>
-          <g id="s14a27c-FillBetweenPolyCollection_1" stroke-linejoin="round" stroke-linecap="butt">
-            <defs stroke-linejoin="round" stroke-linecap="butt">
-              <path id="s14a27c-m660b63391c" d="M 31.990488 -69.340937  L 31.990488 -69.340937  L 34.447458 -74.110441  L 36.904427 -78.825904  L 39.361397 -83.433899  L 41.818367 -87.882215  L 44.275336 -92.120451  L 46.732306 -96.100586  L 49.189276 -99.777523  L 51.646246 -103.109602  L 54.103215 -106.059068  L 56.560185 -108.592503  L 59.017155 -110.681202  L 61.474124 -112.3015  L 63.931094 -113.435037  L 66.388064 -114.06897  L 68.845033 -114.196117  L 71.302003 -113.815037  L 73.758973 -112.930047  L 76.215942 -111.551176  L 78.672912 -109.694045  L 81.129882 -107.379698  L 83.586851 -104.634356  L 86.043821 -101.489126  L 88.500791 -97.979644  L 90.95776 -94.145674  L 93.41473 -90.030657  L 95.8717 -85.681216  L 98.32867 -81.146634  L 100.785639 -76.478289  L 103.242609 -71.729074  L 105.699579 -66.952801  L 108.156548 -62.203586  L 110.613518 -57.535241  L 113.070488 -53.000659  L 115.527457 -48.651218  L 117.984427 -44.536201  L 120.441397 -40.702231  L 122.898366 -37.192749  L 125.355336 -34.047519  L 127.812306 -31.302177  L 130.269275 -28.98783  L 132.726245 -27.130699  L 135.183215 -25.751828  L 137.640184 -24.866838  L 140.097154 -24.485758  L 142.554124 -24.612905  L 145.011094 -25.246838  L 147.468063 -26.380375  L 149.925033 -28.000673  L 152.382003 -30.089372  L 154.838972 -32.622807  L 157.295942 -35.572273  L 159.752912 -38.904352  L 162.209881 -42.581289  L 164.666851 -46.561424  L 167.123821 -50.79966  L 169.58079 -55.247976  L 172.03776 -59.855971  L 174.49473 -64.571434  L 176.951699 -69.340937  L 176.951699 -69.340937  L 176.951699 -69.340937  L 174.49473 -69.340937  L 172.03776 -69.340937  L 169.58079 -69.340937  L 167.123821 -69.340937  L 164.666851 -69.340937  L 162.209881 -69.340937  L 159.752912 -69.340937  L 157.295942 -69.340937  L 154.838972 -69.340937  L 152.382003 -69.340937  L 149.925033 -69.340937  L 147.468063 -69.340937  L 145.011094 -69.340937  L 142.554124 -69.340937  L 140.097154 -69.340937  L 137.640184 -69.340937  L 135.183215 -69.340937  L 132.726245 -69.340937  L 130.269275 -69.340937  L 127.812306 -69.340937  L 125.355336 -69.340937  L 122.898366 -69.340937  L 120.441397 -69.340937  L 117.984427 -69.340937  L 115.527457 -69.340937  L 113.070488 -69.340937  L 110.613518 -69.340937  L 108.156548 -69.340937  L 105.699579 -69.340937  L 103.242609 -69.340937  L 100.785639 -69.340937  L 98.32867 -69.340937  L 95.8717 -69.340937  L 93.41473 -69.340937  L 90.95776 -69.340937  L 88.500791 -69.340937  L 86.043821 -69.340937  L 83.586851 -69.340937  L 81.129882 -69.340937  L 78.672912 -69.340937  L 76.215942 -69.340937  L 73.758973 -69.340937  L 71.302003 -69.340937  L 68.845033 -69.340937  L 66.388064 -69.340937  L 63.931094 -69.340937  L 61.474124 -69.340937  L 59.017155 -69.340937  L 56.560185 -69.340937  L 54.103215 -69.340937  L 51.646246 -69.340937  L 49.189276 -69.340937  L 46.732306 -69.340937  L 44.275336 -69.340937  L 41.818367 -69.340937  L 39.361397 -69.340937  L 36.904427 -69.340937  L 34.447458 -69.340937  L 31.990488 -69.340937  z " style="stroke: #7c3aed; stroke-opacity: 0.2" stroke-linejoin="round" stroke-linecap="butt" stroke="#7c3aed" stroke-opacity="0.2"/>
-            </defs>
-            <g clip-path="url(#s14a27c-p49efe14519)" stroke-linejoin="round" stroke-linecap="butt">
-              <use x="0" y="136.8" xlink:href="#s14a27c-m660b63391c" style="fill: #7c3aed; fill-opacity: 0.2; stroke: #7c3aed; stroke-opacity: 0.2" stroke-linejoin="round" stroke-linecap="butt" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-opacity="0.2"/>
-            </g>
-          </g>
-          <g id="s14a27c-matplotlib.axis_1" stroke-linejoin="round" stroke-linecap="butt">
-            <g id="s14a27c-xtick_1" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_1" stroke-linejoin="round" stroke-linecap="butt">
-                <defs stroke-linejoin="round" stroke-linecap="butt">
-                  <path id="s14a27c-m387138804b" d="M 0 0  L 0 3.5  " style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </defs>
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="31.990488" y="116.79976" xlink:href="#s14a27c-m387138804b" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_1" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(28.809238 131.397416) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="s14a27c-DejaVuSans-13" d="M 2034 4250  Q 1547 4250 1301 3770  Q 1056 3291 1056 2328  Q 1056 1369 1301 889  Q 1547 409 2034 409  Q 2525 409 2770 889  Q 3016 1369 3016 2328  Q 3016 3291 2770 3770  Q 2525 4250 2034 4250  z M 2034 4750  Q 2819 4750 3233 4129  Q 3647 3509 3647 2328  Q 3647 1150 3233 529  Q 2819 -91 2034 -91  Q 1250 -91 836 529  Q 422 1150 422 2328  Q 422 3509 836 4129  Q 1250 4750 2034 4750  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  </defs>
-                  <use xlink:href="#s14a27c-DejaVuSans-13" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-            <g id="s14a27c-xtick_2" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_2" stroke-linejoin="round" stroke-linecap="butt">
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="78.133075" y="116.79976" xlink:href="#s14a27c-m387138804b" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_2" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(74.951825 131.397416) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="s14a27c-DejaVuSans-15" d="M 1228 531  L 3431 531  L 3431 0  L 469 0  L 469 531  Q 828 903 1448 1529  Q 2069 2156 2228 2338  Q 2531 2678 2651 2914  Q 2772 3150 2772 3378  Q 2772 3750 2511 3984  Q 2250 4219 1831 4219  Q 1534 4219 1204 4116  Q 875 4013 500 3803  L 500 4441  Q 881 4594 1212 4672  Q 1544 4750 1819 4750  Q 2544 4750 2975 4387  Q 3406 4025 3406 3419  Q 3406 3131 3298 2873  Q 3191 2616 2906 2266  Q 2828 2175 2409 1742  Q 1991 1309 1228 531  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  </defs>
-                  <use xlink:href="#s14a27c-DejaVuSans-15" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-            <g id="s14a27c-xtick_3" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_3" stroke-linejoin="round" stroke-linecap="butt">
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="124.275661" y="116.79976" xlink:href="#s14a27c-m387138804b" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_3" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(121.094411 131.397416) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="s14a27c-DejaVuSans-17" d="M 2419 4116  L 825 1625  L 2419 1625  L 2419 4116  z M 2253 4666  L 3047 4666  L 3047 1625  L 3713 1625  L 3713 1100  L 3047 1100  L 3047 0  L 2419 0  L 2419 1100  L 313 1100  L 313 1709  L 2253 4666  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  </defs>
-                  <use xlink:href="#s14a27c-DejaVuSans-17" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-            <g id="s14a27c-xtick_4" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_4" stroke-linejoin="round" stroke-linecap="butt">
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="170.418248" y="116.79976" xlink:href="#s14a27c-m387138804b" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_4" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(167.236998 131.397416) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="s14a27c-DejaVuSans-19" d="M 2113 2584  Q 1688 2584 1439 2293  Q 1191 2003 1191 1497  Q 1191 994 1439 701  Q 1688 409 2113 409  Q 2538 409 2786 701  Q 3034 994 3034 1497  Q 3034 2003 2786 2293  Q 2538 2584 2113 2584  z M 3366 4563  L 3366 3988  Q 3128 4100 2886 4159  Q 2644 4219 2406 4219  Q 1781 4219 1451 3797  Q 1122 3375 1075 2522  Q 1259 2794 1537 2939  Q 1816 3084 2150 3084  Q 2853 3084 3261 2657  Q 3669 2231 3669 1497  Q 3669 778 3244 343  Q 2819 -91 2113 -91  Q 1303 -91 875 529  Q 447 1150 447 2328  Q 447 3434 972 4092  Q 1497 4750 2381 4750  Q 2619 4750 2861 4703  Q 3103 4656 3366 4563  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  </defs>
-                  <use xlink:href="#s14a27c-DejaVuSans-19" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-          </g>
-          <g id="s14a27c-matplotlib.axis_2" stroke-linejoin="round" stroke-linecap="butt">
-            <g id="s14a27c-ytick_1" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_5" stroke-linejoin="round" stroke-linecap="butt">
-                <defs stroke-linejoin="round" stroke-linecap="butt">
-                  <path id="s14a27c-m11303a84b2" d="M 0 0  L -3.5 0  " style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </defs>
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="24.742428" y="112.330144" xlink:href="#s14a27c-m11303a84b2" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_5" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(3.00024 116.128972) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <defs stroke-linejoin="round" stroke-linecap="butt">
-                    <path id="s14a27c-DejaVuSans-c9c" d="M 678 2272  L 4684 2272  L 4684 1741  L 678 1741  L 678 2272  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                    <path id="s14a27c-DejaVuSans-14" d="M 794 531  L 1825 531  L 1825 4091  L 703 3866  L 703 4441  L 1819 4666  L 2450 4666  L 2450 531  L 3481 531  L 3481 0  L 794 0  L 794 531  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                  </defs>
-                  <use xlink:href="#s14a27c-DejaVuSans-c9c" stroke-linejoin="round" stroke-linecap="butt"/>
-                  <use xlink:href="#s14a27c-DejaVuSans-14" transform="translate(83.796875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-            <g id="s14a27c-ytick_2" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_6" stroke-linejoin="round" stroke-linecap="butt">
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="24.742428" y="67.459062" xlink:href="#s14a27c-m11303a84b2" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_6" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(11.379928 71.257891) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <use xlink:href="#s14a27c-DejaVuSans-13" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-            <g id="s14a27c-ytick_3" stroke-linejoin="round" stroke-linecap="butt">
-              <g id="s14a27c-line2d_7" stroke-linejoin="round" stroke-linecap="butt">
-                <g stroke-linejoin="round" stroke-linecap="butt">
-                  <use x="24.742428" y="22.587981" xlink:href="#s14a27c-m11303a84b2" style="stroke: #000000; stroke-width: 0.8" stroke-linejoin="round" stroke-linecap="butt" stroke="#000000" stroke-width="0.8"/>
-                </g>
-              </g>
-              <g id="s14a27c-text_7" stroke-linejoin="round" stroke-linecap="butt">
-                <g transform="translate(11.379928 26.386809) scale(0.1 -0.1)" stroke-linejoin="round" stroke-linecap="butt">
-                  <use xlink:href="#s14a27c-DejaVuSans-14" stroke-linejoin="round" stroke-linecap="butt"/>
-                </g>
-              </g>
-            </g>
-          </g>
-          <g id="s14a27c-line2d_8" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 31.990488 67.459062  L 34.447458 62.689559  L 36.904427 57.974096  L 39.361397 53.366101  L 41.818367 48.917785  L 44.275336 44.679549  L 46.732306 40.699414  L 49.189276 37.022477  L 51.646246 33.690398  L 54.103215 30.740932  L 56.560185 28.207497  L 59.017155 26.118798  L 61.474124 24.4985  L 63.931094 23.364963  L 66.388064 22.73103  L 68.845033 22.603883  L 71.302003 22.984963  L 73.758973 23.869953  L 76.215942 25.248824  L 78.672912 27.105955  L 81.129882 29.420302  L 83.586851 32.165644  L 86.043821 35.310874  L 88.500791 38.820356  L 90.95776 42.654326  L 93.41473 46.769343  L 95.8717 51.118784  L 98.32867 55.653366  L 100.785639 60.321711  L 103.242609 65.070926  L 105.699579 69.847199  L 108.156548 74.596414  L 110.613518 79.264759  L 113.070488 83.799341  L 115.527457 88.148782  L 117.984427 92.263799  L 120.441397 96.097769  L 122.898366 99.607251  L 125.355336 102.752481  L 127.812306 105.497823  L 130.269275 107.81217  L 132.726245 109.669301  L 135.183215 111.048172  L 137.640184 111.933162  L 140.097154 112.314242  L 142.554124 112.187095  L 145.011094 111.553162  L 147.468063 110.419625  L 149.925033 108.799327  L 152.382003 106.710628  L 154.838972 104.177193  L 157.295942 101.227727  L 159.752912 97.895648  L 162.209881 94.218711  L 164.666851 90.238576  L 167.123821 86.00034  L 169.58079 81.552024  L 172.03776 76.944029  L 174.49473 72.228566  L 176.951699 67.459063  " clip-path="url(#s14a27c-p49efe14519)" style="fill: none; stroke: #7c3aed; stroke-width: 1.5; stroke-linecap: square" stroke-linejoin="round" stroke-linecap="square" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
-          </g>
-          <g id="s14a27c-patch_3" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 24.742428 116.79976  L 24.742428 18.118365  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" stroke-linejoin="miter" stroke-linecap="square" fill="none" stroke="#000000" stroke-width="0.8"/>
-          </g>
-          <g id="s14a27c-patch_4" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 184.19976 116.79976  L 184.19976 18.118365  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" stroke-linejoin="miter" stroke-linecap="square" fill="none" stroke="#000000" stroke-width="0.8"/>
-          </g>
-          <g id="s14a27c-patch_5" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 24.742427 116.79976  L 184.19976 116.79976  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" stroke-linejoin="miter" stroke-linecap="square" fill="none" stroke="#000000" stroke-width="0.8"/>
-          </g>
-          <g id="s14a27c-patch_6" stroke-linejoin="round" stroke-linecap="butt">
-            <path d="M 24.742427 18.118365  L 184.19976 18.118365  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" stroke-linejoin="miter" stroke-linecap="square" fill="none" stroke="#000000" stroke-width="0.8"/>
-          </g>
-          <g id="s14a27c-text_8" stroke-linejoin="round" stroke-linecap="butt">
-            <g transform="translate(73.955469 12.118365) scale(0.12 -0.12)" stroke-linejoin="round" stroke-linecap="butt">
-              <defs stroke-linejoin="round" stroke-linecap="butt">
-                <path id="s14a27c-DejaVuSans-50" d="M 3328 2828  Q 3544 3216 3844 3400  Q 4144 3584 4550 3584  Q 5097 3584 5394 3201  Q 5691 2819 5691 2113  L 5691 0  L 5113 0  L 5113 2094  Q 5113 2597 4934 2840  Q 4756 3084 4391 3084  Q 3944 3084 3684 2787  Q 3425 2491 3425 1978  L 3425 0  L 2847 0  L 2847 2094  Q 2847 2600 2669 2842  Q 2491 3084 2119 3084  Q 1678 3084 1418 2786  Q 1159 2488 1159 1978  L 1159 0  L 581 0  L 581 3500  L 1159 3500  L 1159 2956  Q 1356 3278 1631 3431  Q 1906 3584 2284 3584  Q 2666 3584 2933 3390  Q 3200 3197 3328 2828  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-44" d="M 2194 1759  Q 1497 1759 1228 1600  Q 959 1441 959 1056  Q 959 750 1161 570  Q 1363 391 1709 391  Q 2188 391 2477 730  Q 2766 1069 2766 1631  L 2766 1759  L 2194 1759  z M 3341 1997  L 3341 0  L 2766 0  L 2766 531  Q 2569 213 2275 61  Q 1981 -91 1556 -91  Q 1019 -91 701 211  Q 384 513 384 1019  Q 384 1609 779 1909  Q 1175 2209 1959 2209  L 2766 2209  L 2766 2266  Q 2766 2663 2505 2880  Q 2244 3097 1772 3097  Q 1472 3097 1187 3025  Q 903 2953 641 2809  L 641 3341  Q 956 3463 1253 3523  Q 1550 3584 1831 3584  Q 2591 3584 2966 3190  Q 3341 2797 3341 1997  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-57" d="M 1172 4494  L 1172 3500  L 2356 3500  L 2356 3053  L 1172 3053  L 1172 1153  Q 1172 725 1289 603  Q 1406 481 1766 481  L 2356 481  L 2356 0  L 1766 0  Q 1100 0 847 248  Q 594 497 594 1153  L 594 3053  L 172 3053  L 172 3500  L 594 3500  L 594 4494  L 1172 4494  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-53" d="M 1159 525  L 1159 -1331  L 581 -1331  L 581 3500  L 1159 3500  L 1159 2969  Q 1341 3281 1617 3432  Q 1894 3584 2278 3584  Q 2916 3584 3314 3078  Q 3713 2572 3713 1747  Q 3713 922 3314 415  Q 2916 -91 2278 -91  Q 1894 -91 1617 61  Q 1341 213 1159 525  z M 3116 1747  Q 3116 2381 2855 2742  Q 2594 3103 2138 3103  Q 1681 3103 1420 2742  Q 1159 2381 1159 1747  Q 1159 1113 1420 752  Q 1681 391 2138 391  Q 2594 391 2855 752  Q 3116 1113 3116 1747  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-4f" d="M 603 4863  L 1178 4863  L 1178 0  L 603 0  L 603 4863  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-52" d="M 1959 3097  Q 1497 3097 1228 2736  Q 959 2375 959 1747  Q 959 1119 1226 758  Q 1494 397 1959 397  Q 2419 397 2687 759  Q 2956 1122 2956 1747  Q 2956 2369 2687 2733  Q 2419 3097 1959 3097  z M 1959 3584  Q 2709 3584 3137 3096  Q 3566 2609 3566 1747  Q 3566 888 3137 398  Q 2709 -91 1959 -91  Q 1206 -91 779 398  Q 353 888 353 1747  Q 353 2609 779 3096  Q 1206 3584 1959 3584  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-4c" d="M 603 3500  L 1178 3500  L 1178 0  L 603 0  L 603 3500  z M 603 4863  L 1178 4863  L 1178 4134  L 603 4134  L 603 4863  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-                <path id="s14a27c-DejaVuSans-45" d="M 3116 1747  Q 3116 2381 2855 2742  Q 2594 3103 2138 3103  Q 1681 3103 1420 2742  Q 1159 2381 1159 1747  Q 1159 1113 1420 752  Q 1681 391 2138 391  Q 2594 391 2855 752  Q 3116 1113 3116 1747  z M 1159 2969  Q 1341 3281 1617 3432  Q 1894 3584 2278 3584  Q 2916 3584 3314 3078  Q 3713 2572 3713 1747  Q 3713 922 3314 415  Q 2916 -91 2278 -91  Q 1894 -91 1617 61  Q 1341 213 1159 525  L 1159 0  L 581 0  L 581 4863  L 1159 4863  L 1159 2969  z " transform="scale(0.015625)" stroke-linejoin="round" stroke-linecap="butt"/>
-              </defs>
-              <use xlink:href="#s14a27c-DejaVuSans-50" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-44" transform="translate(97.40625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-57" transform="translate(158.6875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-53" transform="translate(197.890625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-4f" transform="translate(261.375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-52" transform="translate(289.15625 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-57" transform="translate(350.34375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-4f" transform="translate(389.546875 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-4c" transform="translate(417.328125 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-              <use xlink:href="#s14a27c-DejaVuSans-45" transform="translate(445.109375 0)" stroke-linejoin="round" stroke-linecap="butt"/>
-            </g>
-          </g>
-        </g>
-      </g>
-      <defs stroke-linejoin="round" stroke-linecap="butt">
-        <clipPath id="s14a27c-p49efe14519" stroke-linejoin="round" stroke-linecap="butt">
-          <rect x="24.742428" y="18.118365" width="159.457333" height="98.681395" stroke-linejoin="round" stroke-linecap="butt"/>
-        </clipPath>
-      </defs>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="305.931" height="188.6967" viewBox="6.569 11.7317 305.931 188.6967" version="1.1">
+  <style id="sacae04-svgwriter-theme" type="text/css">.sacae04-role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.sacae04-role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sacae04-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sacae04-role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sacae04-role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sacae04-role-chart-highlight { fill:#fbbf24;stroke:none }
+.sacae04-role-chart-dim { fill:#bcbfc2;stroke:none }</style>
+  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Q1&quot;:14,&quot;Q2&quot;:11,&quot;Q3&quot;:16,&quot;Q4&quot;:19},&quot;labels&quot;:null,&quot;width&quot;:320,&quot;height&quot;:200,&quot;horizontal&quot;:false,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q4&quot;,&quot;values&quot;:true,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="3b8fbfacd0094cd9">
+    <g transform="translate(37.2354 183)">
+      <text x="34.0956" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">Q1</text>
+      <text x="102.2867" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">Q2</text>
+      <text x="170.4779" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">Q3</text>
+      <text x="238.6691" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">Q4</text>
+    </g>
+    <g transform="translate(37.2354 17.6)">
+      <line x1="0" y1="165.4" x2="272.7646" y2="165.4" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sacae04-role-chart-grid"/>
+      <line x1="0" y1="124.05" x2="272.7646" y2="124.05" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sacae04-role-chart-grid"/>
+      <line x1="0" y1="82.7" x2="272.7646" y2="82.7" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sacae04-role-chart-grid"/>
+      <line x1="0" y1="41.35" x2="272.7646" y2="41.35" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sacae04-role-chart-grid"/>
+      <line x1="0" y1="0" x2="272.7646" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sacae04-role-chart-grid"/>
+      <text x="-6" y="169.25" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">0</text>
+      <text x="-6" y="127.9" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">5</text>
+      <text x="-6" y="86.55" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">10</text>
+      <text x="-6" y="45.2" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">15</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-tick">20</text>
+      <text x="-28.4354" y="86.55" text-anchor="middle" transform="rotate(90 -28.4354 86.55)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-label">Orders</text>
+    </g>
+    <rect x="45.7592" y="67.22" width="51.1434" height="115.78" rx="2" fill="#bcbfc2" stroke="none" class="sacae04-role-chart-dim"/>
+    <rect x="113.9504" y="92.03" width="51.1434" height="90.97" rx="2" fill="#bcbfc2" stroke="none" class="sacae04-role-chart-dim"/>
+    <rect x="182.1416" y="50.68" width="51.1434" height="132.32" rx="2" fill="#bcbfc2" stroke="none" class="sacae04-role-chart-dim"/>
+    <rect x="250.3327" y="25.87" width="51.1434" height="157.13" rx="2" fill="#fbbf24" stroke="none" class="sacae04-role-chart-highlight"/>
+    <line x1="37.2354" y1="183" x2="310" y2="183" fill="none" stroke="#575e66" stroke-width="1px" class="sacae04-role-chart-axis"/>
+    <text x="71.3309" y="63.22" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-value">14</text>
+    <text x="139.5221" y="88.03" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-value">11</text>
+    <text x="207.7133" y="46.68" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-value">16</text>
+    <text x="275.9044" y="21.87" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacae04-role-chart-value">19</text>
   </g>
 </svg>

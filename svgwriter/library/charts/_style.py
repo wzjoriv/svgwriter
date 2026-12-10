@@ -10,10 +10,11 @@ from typing import Any, TypeVar
 from ..._internal._roles import with_role
 from ...model.elements.core import Element
 from ...model.elements.text import Text
+from ...model.pathdata import BBox
 from ...model.theme.theme import Theme
 from ._constants import SERIES, TEXT_MIDDLE
 
-__all__ = ["font_size", "highlighted", "role", "series_role", "text", "text_width"]
+__all__ = ["box", "font_size", "highlighted", "role", "series_role", "text", "text_width"]
 
 E = TypeVar("E", bound=Element)
 
@@ -24,7 +25,7 @@ SIZES = {"chart.title": "subtitle"}
 def role(element: E, name: str, given: Iterable[str] = ()) -> E:
     """Mark *element* with theme role *name*, writing the current theme's look as fallback attributes."""
     style = Theme.current().style(name)
-    return with_role(element, name, given, {key: value for key, value in style.items()})
+    return with_role(element, name, given, dict(style.items()))
 
 
 def series_role(index: int, kind: str = "series", highlight: set[int] | None = None) -> str:
@@ -53,6 +54,13 @@ def highlighted(highlight: Any, names: Sequence[str], owner: str) -> set[int]:
     return found
 
 
+def box(element: Element, width: float, height: float) -> BBox:
+    """The box ``0, 0, width, height`` of *element*, in its parent's coordinates."""
+    matrix = element.matrix  # type: ignore[attr-defined]
+    corners = ((0.0, 0.0), (width, 0.0), (0.0, height), (width, height))
+    return BBox.from_points(matrix.map(x, y) for x, y in corners)
+
+
 def font_size(role_name: str) -> float:
     """The current theme's font size for a chart text role."""
     return float(Theme.current().fonts.sizes[SIZES.get(role_name, "caption")])
@@ -64,7 +72,7 @@ def text_width(content: str, role_name: str) -> float:
 
     fonts = Theme.current().fonts
     weight = "bold" if role_name == "chart.title" else "normal"
-    return measure(content, fonts.family, font_size(role_name), weight=weight)
+    return measure(content, str(fonts.family), font_size(role_name), weight=weight)
 
 
 def text(content: str, x: float, y: float, role_name: str, anchor: str = "start", *, middle: bool = False,

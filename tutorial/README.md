@@ -78,7 +78,7 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 8.2 | [Print sizes and units](08_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
 | 8.3 | [PowerPoint](08_export_and_interop/03_powerpoint/) | A product launch deck with a drawn product shot and an editable equation |
 | 8.4 | [Math and diagrams](08_export_and_interop/04_math_and_diagrams/) | Formulas, a Mermaid flowchart and an Excalidraw sketch |
-| 8.5 | [Charts and graphs](08_export_and_interop/05_charts/) | A board with a matplotlib chart and a network graph, and a badge drawn on a plot |
+| 8.5 | [Charts and graphs](08_export_and_interop/05_charts/) | A dashboard of native charts with a title and legend, a network graph, and a matplotlib figure |
 | 8.6 | [Maps](08_export_and_interop/06_maps/) | A map of a made-up island from GeoJSON |
 | 8.7 | [Project: slide deck](08_export_and_interop/07_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
 | **9** | **[Capstone](09_capstone/)** | |

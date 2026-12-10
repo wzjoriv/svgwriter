@@ -12,14 +12,13 @@ import numpy as np
 
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
-from ...model.layout._measure import _transformed
 from ...model.pathdata import BBox
 from ..components import Component
 from ._constants import AXIS_GAP, TICKS
 from ._data import is_pandas, plain, values_of
-from ._parts import Legend, axis_space, draw_axis
+from ._parts import Legend, axis_space, draw_axis, rotated_reach
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import font_size, role, series_role, text_width
+from ._style import box, font_size, role, series_role, text_width
 
 if TYPE_CHECKING:
     from ...model.color import Color
@@ -69,6 +68,11 @@ class Plot:
             right = max(right, text_width(x_scale.labels[-1], "chart.tick") / 2 + 2)
             plot_width = max(width - left - right, 10.0)
             x_scale = x.build(0.0, plot_width)
+        reach = rotated_reach(x_scale)
+        if reach > left:
+            left = reach
+            plot_width = max(width - left - right, 10.0)
+            x_scale = x.build(0.0, plot_width)
         plot_height = max(height - top - axis_space(x_scale, "bottom", x.label), 10.0)
         y_scale = y.build(0.0, plot_height) if y.scale == "category" else y.build(plot_height, 0.0)
         return cls(left, top, plot_width, plot_height, x_scale, y_scale)
@@ -76,7 +80,7 @@ class Plot:
     def axes(self, x: Axes, y: Axes) -> list[Element]:
         """Both axes, placed on the plot: grid lines first, then tick labels and titles."""
         bottom = Group(*draw_axis(self.x, "bottom", self.width, grid=self.height if x.grid else 0.0, label=x.label,
-                                  line=False))
+                                  line=x.scale != "category"))
         left = Group(*draw_axis(self.y, "left", self.height, grid=self.width if y.grid else 0.0, label=y.label,
                                 line=False))
         return [bottom.translate(self.left, self.top + self.height), left.translate(self.left, self.top)]
@@ -92,9 +96,9 @@ def value_text(value: float, format: str | None = None) -> str:  # noqa: A002
     """
     if format is not None:
         return format.format(value) if "{" in format else builtin_format(value, format)
-    for limit, suffix in ((1e9, "B"), (1e6, "M"), (1e4, "k")):
+    for limit, unit, suffix in ((1e9, 1e9, "B"), (1e6, 1e6, "M"), (1e4, 1e3, "k")):
         if abs(value) >= limit:
-            return f"{value / limit:,.1f}".rstrip("0").rstrip(".") + suffix
+            return f"{value / unit:,.1f}".rstrip("0").rstrip(".") + suffix
     return f"{value:,.2f}".rstrip("0").rstrip(".")
 
 
@@ -155,7 +159,7 @@ class Chart(Component):
 
     def _layout_box(self) -> BBox:
         """The box a layout gives the chart: its plain size."""
-        return _transformed(BBox(0, 0, float(self.width), float(self.height)), self.matrix)
+        return box(self, float(self.width), float(self.height))
 
     def series_names(self) -> list[str]:
         """The names a legend shows for this chart, in series order.

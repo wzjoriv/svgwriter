@@ -26,7 +26,7 @@ model
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
-    Ready-made content: ``paths``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
+    Ready-made content: ``paths``, ``charts``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
     ``markers``, ``colors``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
@@ -65,6 +65,7 @@ from .document import Document
 from .formats import Format, export, inkscape
 from .formats import io as io
 from .formats.io.writer import SerializeOptions, to_string, write
+from .library import charts as charts
 from .library import (
     colors,
     components,
@@ -238,6 +239,7 @@ __all__ = [
     "colors",
     "component",
     "Component",
+    "charts",
     "components",
     "effects",
     "interactions",
