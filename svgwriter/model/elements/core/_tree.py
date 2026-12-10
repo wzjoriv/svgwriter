@@ -441,18 +441,18 @@ class TreeEditing(_Host):
             self.insert(index + offset, follower)
         return child
 
-    def remove(self, child: Child) -> None:
-        """Remove a child and detach it from this element.
+    def remove(self, child: Child | None = None) -> None:
+        """Remove a child, or with no argument remove this element from its parent.
 
         Parameters
         ----------
-        child : Element or str
-            The child to remove.
+        child : Element or str, optional
+            The child to remove. Defaults to None, which removes this element from its parent.
 
         Raises
         ------
         ValueError
-            If the child is not present.
+            If the child is not present, or this element has no parent.
 
         Examples
         --------
@@ -462,9 +462,19 @@ class TreeEditing(_Host):
         >>> g.remove(c)
         >>> len(g)
         0
+        >>> _ = g.append(c)
+        >>> c.remove()
+        >>> c.parent is None
+        True
         """
         from ._element import Element
 
+        if child is None:
+            parent = cast("Element", self).parent
+            if parent is None:
+                raise ValueError(f"<{cast('Element', self).tag}> has no parent to remove it from")
+            parent.remove(cast("Element", self))
+            return
         self.children.remove(child)
         if isinstance(child, Element):
             child.parent = None

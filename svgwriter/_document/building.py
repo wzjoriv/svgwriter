@@ -123,6 +123,36 @@ class Building:
         """
         return self._place(to_element(element))  # type: ignore[arg-type]
 
+    def remove(self, element: Element) -> None:
+        """Take *element* out of the document, wherever it is in the tree.
+
+        Parameters
+        ----------
+        element : Element
+            An element in this document.
+
+        Raises
+        ------
+        ValueError
+            If *element* is not in this document.
+
+        See Also
+        --------
+        add : Put an element in.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(10, 10)
+        >>> dot = doc.group().circle(5, 5, 2)
+        >>> doc.remove(dot)
+        >>> dot.parent is None
+        True
+        """
+        if element.root is not self.root:
+            raise ValueError(f"<{element.tag}> is not in this document")
+        element.remove()
+
     def define(self, element: E) -> E:
         """Put *element* in ``<defs>`` (giving it an id) and return it.
 
