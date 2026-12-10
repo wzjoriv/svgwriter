@@ -4842,10 +4842,10 @@ printer’s CMYK profile; converted with LittleCMS
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>Without a profile, <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> is the naive <code class="docutils literal notranslate"><span class="pre">device-cmyk()</span></code>
-conversion of CSS Color 5: no ink limits or paper colour, so it suits
-made-up colours, not print separations; pass the printer’s profile
-for those.</p>
+<p>Without a profile, <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> is ink on the built-in “Coated CMYK”
+press (close to ISO 12647-2 PC1) of LittleCMS, converted with
+relative colorimetric intent; its first use takes a few seconds.
+Pass the printer’s profile for its own separations.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
@@ -4854,8 +4854,8 @@ for those.</p>
 <span class="go">((1, 2, 3), (1, 2, 1))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(1, 5, 1)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-<span class="go">[[[1.0, 0.0, 0.0]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[[[0.89 0.12 0.15]]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">]]],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">[[[0.83 0.54 0.43]]]</span>
 </pre></div>
@@ -4890,8 +4890,8 @@ wide-gamut colours survive a round trip through <a class="reference internal" hr
 <span class="gp">&gt;&gt;&gt; </span><span class="n">px</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">px</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">[[[ 0.628  0.258 29.234]]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">px</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="go">[[[0.  1.  1.  0.  0.5]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">px</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[[[0.   0.99 1.   0.   0.5 ]]]</span>
 </pre></div>
 </div>
 </dd></dl>

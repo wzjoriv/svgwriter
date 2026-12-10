@@ -466,10 +466,10 @@
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
-<span class="sd">        Without a profile, ``"cmyk"`` is the naive ``device-cmyk()``</span>
-<span class="sd">        conversion of CSS Color 5: no ink limits or paper colour, so it suits</span>
-<span class="sd">        made-up colours, not print separations; pass the printer's profile</span>
-<span class="sd">        for those.</span>
+<span class="sd">        Without a profile, ``"cmyk"`` is ink on the built-in "Coated CMYK"</span>
+<span class="sd">        press (close to ISO 12647-2 PC1) of LittleCMS, converted with</span>
+<span class="sd">        relative colorimetric intent; its first use takes a few seconds.</span>
+<span class="sd">        Pass the printer's profile for its own separations.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -480,8 +480,8 @@
 <span class="sd">        ((1, 2, 3), (1, 2, 1))</span>
 <span class="sd">        &gt;&gt;&gt; Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape</span>
 <span class="sd">        (1, 5, 1)</span>
-<span class="sd">        &gt;&gt;&gt; Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").color.tolist()</span>
-<span class="sd">        [[[1.0, 0.0, 0.0]]]</span>
+<span class="sd">        &gt;&gt;&gt; print(Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").color.round(2))</span>
+<span class="sd">        [[[0.89 0.12 0.15]]]</span>
 <span class="sd">        &gt;&gt;&gt; print(Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").color.round(2))</span>
 <span class="sd">        [[[0.83 0.54 0.43]]]</span>
 <span class="sd">        """</span>
@@ -547,8 +547,8 @@
 <span class="sd">        &gt;&gt;&gt; px = Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)</span>
 <span class="sd">        &gt;&gt;&gt; print(px.to_array("oklch").round(3))</span>
 <span class="sd">        [[[ 0.628  0.258 29.234]]]</span>
-<span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", alpha=True))</span>
-<span class="sd">        [[[0.  1.  1.  0.  0.5]]]</span>
+<span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", alpha=True).round(2))</span>
+<span class="sd">        [[[0.   0.99 1.   0.   0.5 ]]]</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">space</span> <span class="o">==</span> <span class="n">SRGB_SPACE</span> <span class="ow">and</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>

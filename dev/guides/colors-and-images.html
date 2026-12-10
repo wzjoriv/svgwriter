@@ -584,8 +584,10 @@ above 1 and only clipped when the image is encoded, so a round trip through anot
 </a>
 </figcaption>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> takes four channels with <code class="docutils literal notranslate"><span class="pre">1</span></code> as full ink and uses the naive <code class="docutils literal notranslate"><span class="pre">device-cmyk()</span></code> formula of
-CSS Color 5. For real print data pass the printer’s ICC profile instead, which goes through LittleCMS:
+<p><code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> takes four channels with <code class="docutils literal notranslate"><span class="pre">1</span></code> as full ink and reads them as ink on a coated press (the
+built-in “Coated CMYK” profile of LittleCMS, close to ISO 12647-2 PC1), so pure black pixels come back as
+<code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1</span></code> and the first conversion takes a few seconds while that profile is built. For the real
+press pass the printer’s ICC profile instead, which goes through LittleCMS:
 <code class="docutils literal notranslate"><span class="pre">svg.Image(ink,</span> <span class="pre">profile=open(&quot;press.icc&quot;,</span> <span class="pre">&quot;rb&quot;).read())</span></code> and <code class="docutils literal notranslate"><span class="pre">img.to_array(profile=...)</span></code>. Add alpha by
 assigning <code class="docutils literal notranslate"><span class="pre">img.alpha</span></code>, and remove it with <code class="docutils literal notranslate"><span class="pre">img.alpha</span> <span class="pre">=</span> <span class="pre">1.0</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.color.convert_array(values,</span> <span class="pre">&quot;srgb&quot;,</span> <span class="pre">&quot;lab&quot;)</span></code> converts any <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> array between the CSS spaces.</p>
 </section>
