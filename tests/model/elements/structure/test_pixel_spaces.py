@@ -106,7 +106,7 @@ class TestUnboundedCore:
         img.alpha = 0.5
         assert img.color[0, 0, 0] > 1
         decoded = Pixels.decode(img.encode())
-        assert decoded.color.max() <= 1.0 and decoded.color.min() >= 0.0
+        assert decoded.to_array().max() <= 1.0 and decoded.to_array().min() >= 0.0
 
     def test_srgb_floats_outside_0_1_are_kept(self):
         img = svg.Image(np.full((1, 1, 3), 1.5))
@@ -116,14 +116,14 @@ class TestUnboundedCore:
     def test_compositing_keeps_out_of_gamut_color(self):
         vivid = svg.Image([[[1.2, -0.1, 0.0]]])
         result = vivid.pixels | np.array([[[0.0, 0.0, 0.0, 1.0]]])
-        assert result.color[0, 0] == pytest.approx([1.2, -0.1, 0.0])
+        assert result.to_array()[0, 0] == pytest.approx([1.2, -0.1, 0.0])
 
     def test_profiled_decoding_keeps_colours_outside_srgb(self):
         from svgwriter._internal._color._icc_embedded import embed_profile
 
         png = svg.Image(np.array([[[1.0, 0.0, 0.0]]])).encode()
         tagged = embed_profile(png, lcms2.Profile.builtin("Display P3").to_bytes())
-        assert Pixels.decode(tagged).color[0, 0, 0] > 1
+        assert Pixels.decode(tagged).to_array()[0, 0, 0] > 1
 
     def test_raising_chroma_in_oklch_round_trips(self):
         img = svg.Image(PHOTO)

@@ -14,6 +14,7 @@ __all__ = [
     "BRADFORD_D50_TO_D65",
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
+    "COLOR_CHANNELS",
     "COLOR_SPACES",
     "CONTRAST_OFFSET",
     "CONVERT_CACHE",
@@ -110,6 +111,8 @@ yellow ffff00 yellowgreen 9acd32
 """
 
 CHANNEL_MAX: Final = 255
+COLOR_CHANNELS: Final = 3
+"""Channels of a colour in any CSS colour space, before alpha."""
 PERCENT_MAX: Final = 100.0
 HEX_SHORT: Final = frozenset({3, 4})
 HEX_LONG: Final = frozenset({6, 8})

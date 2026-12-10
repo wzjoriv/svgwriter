@@ -7,7 +7,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import struct
-from typing import TYPE_CHECKING, Any, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, Literal, TypeAlias, cast
 
 import numpy as np
 
@@ -19,6 +19,7 @@ from ._pixel_compositing import PixelCompositing
 
 if TYPE_CHECKING:
     from ....types import AlphaLike, ArrayLike, ColorSpaceName
+    from ...color import Color
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
 
@@ -70,8 +71,8 @@ class Pixels(PixelCompositing, Drawable):
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.model.elements.structure import Pixels
-    >>> Pixels.from_array(np.zeros((2, 3, 3)))
+    >>> import svgwriter as svg
+    >>> svg.Pixels.from_array(np.zeros((2, 3, 3)))
     Pixels(2x3, channels=3, opaque=True)
     """
 
@@ -92,7 +93,8 @@ class Pixels(PixelCompositing, Drawable):
 
         Parameters
         ----------
-        array : array-like or Pixels
+        array : array-like, Color or Pixels
+            A ``(H, W)`` :class:`~svgwriter.Color` array, which brings its own space and alpha, or
             ``(H, W)`` or ``(H, W, 1|2|3|4)`` sRGB values, floats or ``uint8``
             (``0..255``). Two and four channels carry alpha last. Floats may
             leave ``0..1`` (colours outside the sRGB gamut); they are kept
@@ -142,21 +144,27 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> px = Pixels.from_array(np.dstack([np.zeros((1, 2, 3)), [[0.0, 1.0]]]))
-        >>> px.color.shape, px.alpha.shape
+        >>> import svgwriter as svg
+        >>> px = svg.Pixels.from_array(np.dstack([np.zeros((1, 2, 3)), [[0.0, 1.0]]]))
+        >>> px.to_array().shape, px.alpha.shape
         ((1, 2, 3), (1, 2, 1))
-        >>> Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
+        >>> svg.Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
         (1, 5, 1)
-        >>> Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").color.tolist()
+        >>> svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").to_array().tolist()
         [[[1.0, 0.0, 0.0]]]
-        >>> print(Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").color.round(2))
+        >>> print(svg.Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").to_array().round(2))
         [[[0.83 0.54 0.43]]]
         """
+        from ...color import Color
+
+        if isinstance(array, Color) and array.shape:
+            if array.has_alpha and alpha is not None:
+                raise ValueError("alpha given twice: in the colors and as alpha=")
+            return cls.from_array(array.color, array.alpha if alpha is None else alpha, space=cast("ColorSpaceName", array.space))
         if isinstance(array, Pixels):
             if space != SRGB_SPACE or profile is not None:
                 raise ValueError("Pixels are already sRGB; pass an array to convert from another space")
-            return array.clone() if alpha is None else cls.from_array(array.color, alpha)
+            return array.clone() if alpha is None else cls.from_array(array._raw(), alpha)
         if space != SRGB_SPACE or profile is not None:
             from ._pixel_spaces import split_space, to_srgb
 
@@ -208,15 +216,15 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> px = Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)
+        >>> import svgwriter as svg
+        >>> px = svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)
         >>> print(px.to_array("oklch").round(3))
         [[[ 0.628  0.258 29.234]]]
         >>> print(px.to_array("cmyk", alpha=True))
         [[[0.  1.  1.  0.  0.5]]]
         """
         if space == SRGB_SPACE and profile is None:
-            values = np.array(self.color)
+            values = np.array(self._raw())
         else:
             from ._pixel_spaces import from_srgb
 
@@ -239,9 +247,9 @@ class Pixels(PixelCompositing, Drawable):
 
         Examples
         --------
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> grey = Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()
-        >>> grey.color.shape, round(float(grey.color[0, 0, 0]), 3)
+        >>> import svgwriter as svg
+        >>> grey = svg.Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()
+        >>> grey.to_array().shape, round(float(grey.to_array()[0, 0, 0]), 3)
         ((1, 1, 1), 0.958)
         """
         from ._pixel_spaces import from_srgb, to_srgb
@@ -283,9 +291,9 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> png = Pixels.from_array(np.zeros((2, 2, 3))).encode()
-        >>> Pixels.decode(png)
+        >>> import svgwriter as svg
+        >>> png = svg.Pixels.from_array(np.zeros((2, 2, 3))).encode()
+        >>> svg.Pixels.decode(png)
         Pixels(2x2, channels=3, opaque=True)
         """
         from ...._internal._codecs._pnm import decode_pnm, is_pnm
@@ -318,12 +326,12 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> jpeg = Pixels.from_array(np.zeros((8, 8, 3))).encode("jpeg")
-        >>> px = Pixels.decode(jpeg).keep_source(jpeg)
+        >>> import svgwriter as svg
+        >>> jpeg = svg.Pixels.from_array(np.zeros((8, 8, 3))).encode("jpeg")
+        >>> px = svg.Pixels.decode(jpeg).keep_source(jpeg)
         >>> px.svg_value().startswith("data:image/jpeg;base64,")
         True
-        >>> px.color[0, 0, 0] = 1.0
+        >>> px.color = px.color.lighten(0.5)
         >>> px.svg_value().startswith("data:image/png;base64,")
         True
         """
@@ -356,8 +364,8 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((8, 8, 3))).embed_as("jpeg", quality=80).svg_value()[:23]
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((8, 8, 3))).embed_as("jpeg", quality=80).svg_value()[:23]
         'data:image/jpeg;base64,'
         """
         name = {"jpg": "jpeg"}.get(format.lower(), format.lower())
@@ -375,7 +383,7 @@ class Pixels(PixelCompositing, Drawable):
         return None
 
     def _fingerprint(self) -> bytes:
-        return hashlib.blake2b(np.ascontiguousarray(self.color).data, digest_size=16).digest()
+        return hashlib.blake2b(np.ascontiguousarray(self._raw()).data, digest_size=16).digest()
 
     def _opaque(self) -> bool:
         return bool(np.isscalar(self.alpha) and self.alpha == 1.0)
@@ -386,21 +394,48 @@ class Pixels(PixelCompositing, Drawable):
             loaded = Pixels.decode(_data_uri_bytes(self._source))
             self._color, self._alpha = loaded._color, loaded._alpha
 
+    def _raw(self) -> np.ndarray:
+        """The stored ``float32`` ``(H, W, 1|3)`` sRGB channels, editable in place."""
+        self._load()
+        assert self._color is not None
+        return self._color
+
     @property
-    def color(self) -> np.ndarray:
-        """Color channels, ``float32`` ``(H, W, 1|3)`` sRGB, ``0..1`` within its gamut; editable in place.
+    def color(self) -> Color:
+        """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for colour maths.
+
+        Assign a ``(H, W)`` color in any space to replace the pixels; its alpha replaces theirs when it
+        has one. ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent; grey
+        pixels read as three equal channels.
 
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> pixels = Pixels.from_array(np.zeros((2, 3, 3)))
-        >>> pixels.color.shape
-        (2, 3, 3)
+        >>> import svgwriter as svg
+        >>> pixels = svg.Pixels.from_array(np.full((2, 3, 3), 0.5), alpha=0.5)
+        >>> pixels.color.shape, pixels.color.alpha, np.asarray(pixels.color).shape
+        ((2, 3), 0.5, (2, 3, 4))
+        >>> pixels.color = pixels.color.to("oklab").lighten(0.25)
+        >>> pixels.to_array(alpha=True)[0, 0].round(3).tolist()
+        [0.75, 0.75, 0.75, 0.5]
         """
-        self._load()
-        assert self._color is not None
-        return self._color
+        from ...color import Color
+
+        raw = self._raw()
+        rgb = np.repeat(raw, 3, axis=2) if raw.shape[2] == 1 else raw
+        alpha = self._alpha
+        return Color(rgb, alpha=None if alpha is None or (np.isscalar(alpha) and alpha == 1.0)
+                     else alpha[..., 0] if isinstance(alpha, np.ndarray) else alpha)
+
+    @color.setter
+    def color(self, value: Color) -> None:
+        from ...color import Color
+
+        if not isinstance(value, Color) or len(value.shape) != 2:
+            raise TypeError(f"Pixels.color takes a (H, W) Color, got {type(value).__name__}")
+        replaced = Pixels.from_array(value) if value.has_alpha else Pixels.from_array(value, self.alpha)
+        self._color, self._alpha = replaced._color, replaced._alpha
+        self._source = self._original = self._digest = None
 
     @property
     def alpha(self) -> np.ndarray | float:
@@ -412,12 +447,12 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((2, 3, 3))).alpha
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((2, 3, 3))).alpha
         1.0
-        >>> Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha
+        >>> svg.Pixels.from_array(np.zeros((2, 3, 3)), alpha=0.5).alpha
         0.5
-        >>> Pixels.from_array(np.zeros((2, 3, 3)), alpha=np.array([[0.0], [1.0]])).alpha.shape
+        >>> svg.Pixels.from_array(np.zeros((2, 3, 3)), alpha=np.array([[0.0], [1.0]])).alpha.shape
         (2, 1, 1)
         """
         self._load()
@@ -430,11 +465,11 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((2, 3, 3))).shape
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((2, 3, 3))).shape
         (2, 3)
         """
-        return self.color.shape[:2]  # type: ignore[return-value]
+        return self._raw().shape[:2]  # type: ignore[return-value]
 
     def rgba(self) -> np.ndarray:
         """Combine color and alpha into one array.
@@ -448,11 +483,11 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.ones((1, 1))).rgba().tolist()
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.ones((1, 1))).rgba().tolist()
         [[[1.0, 1.0, 1.0, 1.0]]]
         """
-        color = self.color
+        color = self._raw()
         rgb = np.repeat(color, 3, axis=2) if color.shape[2] == 1 else color
         alpha = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), rgb.shape[:2] + (1,))
         return np.concatenate([rgb, alpha], axis=2)
@@ -468,8 +503,8 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> px = Pixels.from_array(np.zeros((1, 1, 3)))
+        >>> import svgwriter as svg
+        >>> px = svg.Pixels.from_array(np.zeros((1, 1, 3)))
         >>> px.clone() == px
         True
         """
@@ -498,8 +533,8 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((2, 2, 3))).encode()[1:4]
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((2, 2, 3))).encode()[1:4]
         b'PNG'
         """
         from ...._internal._codecs._encoders import ENCODERS
@@ -516,7 +551,7 @@ class Pixels(PixelCompositing, Drawable):
             return NotImplemented
         if self._color is None and other._color is None:
             return self._source == other._source
-        return bool(np.array_equal(self.color, other.color) and np.array_equal(self.alpha, other.alpha))
+        return bool(np.array_equal(self._raw(), other._raw()) and np.array_equal(self.alpha, other.alpha))
 
     __hash__ = None  # type: ignore[assignment]
 
@@ -531,8 +566,8 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((2, 3, 3))).__svgwriter__().tag
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((2, 3, 3))).__svgwriter__().tag
         'image'
         """
         return pixels_picture(self)
@@ -556,8 +591,8 @@ class Pixels(PixelCompositing, Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> Pixels.from_array(np.zeros((1, 1, 3))).svg_value()[:30]
+        >>> import svgwriter as svg
+        >>> svg.Pixels.from_array(np.zeros((1, 1, 3))).svg_value()[:30]
         'data:image/png;base64,iVBORw0K'
         """
         if self._color is None and self._source is not None:
@@ -570,7 +605,7 @@ class Pixels(PixelCompositing, Drawable):
 
     def __repr__(self) -> str:
         rows, columns = self.shape
-        return f"Pixels({rows}x{columns}, channels={self.color.shape[2]}, opaque={np.isscalar(self.alpha) and self.alpha == 1.0})"
+        return f"Pixels({rows}x{columns}, channels={self._raw().shape[2]}, opaque={np.isscalar(self.alpha) and self.alpha == 1.0})"
 
 
 def _data_uri(mime: str, data: bytes) -> str:

@@ -139,6 +139,38 @@ changes lightness and chroma, as in CSS.
 `delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `delta_e2000` is the
 CIEDE2000 formula on CIE Lab, the standard in print and colour science (about 1 is just noticeable).
 
+### Many colours at once
+
+`svg.Color` also holds many colours: pass one argument, a list of colours or an array of channels
+`(..., 3)` in a colour space (`(..., 4)` with alpha last), and the result has a `shape`, the leading
+axes. Alpha is kept apart from the channels, as in images, so `alpha=0.5` stays one float. `to`,
+`lighten`, `darken` and `mix` work on the whole array at once and give the same colours as on single
+colours; other adjustments run colour by colour. Single colours broadcast against arrays, and weights
+and amounts may be arrays too. Indexing down to one colour gives an ordinary `Color`:
+
+```python
+import numpy as np
+
+palette = svg.Color(["tomato", "teal", "#ffd70080"])
+ramp = svg.colors.red.mix("blue", np.linspace(0, 1, 5), space="oklch")
+lab = palette.to("oklab")                   # channels in lab.color, shape (3, 3)
+print(ramp.hex, palette[2].hex, lab.shape, palette.has_alpha)
+dots = svg.batch.circles(np.arange(5) * 12, 6, 5, fill=ramp)
+faded = svg.Color(np.random.default_rng(0).random((100, 3)), alpha=0.5)
+```
+
+`np.asarray(colors)` gives the channels back, with alpha last when there is alpha. `fill=` and other
+attributes take one colour; batches take a colour array as a per-item `fill` or `stroke`.
+
+Gradients take a 1-D colour array as their stops (alpha becomes `stop-opacity`), and `at(t)`
+samples a gradient, so any gradient works as a colour map:
+
+```python
+heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]), offsets=[0, 0.4, 1])
+values = np.random.default_rng(1).random((32, 48))
+heatmap = svg.Image(heat.at(values))       # one colour per value
+```
+
 ## Colour profiles
 
 SVG 1.1 colours are sRGB, optionally followed by an `icc-color(...)` in an ICC profile declared with
@@ -161,7 +193,7 @@ doc.rect(10, 10, 80, 80, fill=ink)
 doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
 ```
 
-`Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export
+`svg.Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export
 with a profile (`icc=`), see [Print and colour](print-and-colour.md#colour-profiles).
 
 ## Images are numpy arrays
@@ -229,6 +261,15 @@ CSS Color 5. For real print data pass the printer's ICC profile instead, which g
 `svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. Add alpha by
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
+
+`pixels.color` reads the pixels as a `(H, W)` colour array with their alpha, and assigning one in any
+space writes it back:
+
+```python
+pixels = img.pixels
+pixels.color = pixels.color.to("oklch").mix("white", 0.3, space="oklch")
+softer = svg.Image(img.pixels.color.lighten(0.1))
+```
 
 ## Patterns
 

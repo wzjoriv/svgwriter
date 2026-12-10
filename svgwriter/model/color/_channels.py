@@ -43,8 +43,80 @@ class ColorChannels:
     icc: str | None
     name: str | None
     source: Source | None
+    shape: ClassVar[tuple[int, ...]] = ()
+    """The leading shape: ``()`` for one colour, one entry per axis for a colour array."""
     if TYPE_CHECKING:
         __dataclass_fields__: ClassVar[dict[str, Field[Any]]]
+
+    @property
+    def color(self) -> Any:
+        """The channels in :attr:`space` as a float array of shape ``shape + (3,)``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Color.parse("red").color.tolist(), svg.Color([[0, 0, 1], [1, 1, 1]]).color.shape
+        ([1.0, 0.0, 0.0], (2, 3))
+        """
+        import numpy as np
+
+        return np.array(self.coords(), dtype=float)
+
+    @property
+    def alpha(self) -> Any:
+        """Opacity: the float :attr:`a` for one colour; for a colour array None (opaque), a float or an array
+        that broadcasts against :attr:`shape`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Color.parse("#ff000080").alpha, svg.Color([[1, 0, 0]] * 2).alpha
+        (0.5019607843137255, None)
+        """
+        return self.a
+
+    @property
+    def has_alpha(self) -> bool:
+        """Whether any colour is translucent (one colour) or alpha was given (a colour array).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Color.parse("red").has_alpha, svg.Color([0, 0, 0], alpha=[0.5, 1]).has_alpha
+        (False, True)
+        """
+        return self.a != 1.0
+
+    def to(self, space: ColorSpaceName) -> Any:
+        """The same colour or colours held in another space, unclipped.
+
+        Parameters
+        ----------
+        space : str
+            A CSS colour space name, as for :meth:`coords`.
+
+        Returns
+        -------
+        Color
+            The colour with :attr:`space` set to `space`; for an array, the channels converted.
+
+        Raises
+        ------
+        ValueError
+            If `space` is unknown.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> red = svg.Color.parse("red").to("oklch")
+        >>> red.space, red.hex
+        ('oklch', '#ff0000')
+        >>> svg.Color([[1, 1, 1], [0, 0, 0]]).to("lab").color[:, 0].round(2).tolist()
+        [100.0, 0.0]
+        """
+        from .color import Color
+
+        return Color.from_space(space, self.coords(space), self.a)
 
     @property
     def space(self) -> str:

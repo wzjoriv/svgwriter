@@ -64,8 +64,8 @@ class PixelCompositing:
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> glass = Pixels.from_array(np.full((2, 2, 3), 1.0), alpha=0.25)
+        >>> import svgwriter as svg
+        >>> glass = svg.Pixels.from_array(np.full((2, 2, 3), 1.0), alpha=0.25)
         >>> (glass | np.array([[[0, 0, 0, 1.0]]])).rgba()[0, 0].tolist()
         [0.25, 0.25, 0.25, 1.0]
         """
@@ -110,8 +110,8 @@ class PixelCompositing:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> from svgwriter.model.elements.structure import Pixels
-        >>> grid = Pixels.from_array(np.zeros((8, 8, 3)))
+        >>> import svgwriter as svg
+        >>> grid = svg.Pixels.from_array(np.zeros((8, 8, 3)))
         >>> grid.on_grid(svg.rect(0, 0, 4, 8, fill="red")).rgba()[4, 1].tolist()
         [1.0, 0.0, 0.0, 1.0]
         """

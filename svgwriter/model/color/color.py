@@ -36,7 +36,7 @@ from ._tones import ColorTones
 if TYPE_CHECKING:
     from numpy.typing import DTypeLike
 
-    from ...types import ColorLike, ColorSpaceName
+    from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
 
@@ -67,9 +67,9 @@ def clamp(value: N, low: N, high: N) -> N:
     return max(low, min(high, value))
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference, Drawable):
-    """An sRGB color with straight alpha; every channel is a float in ``0..1``.
+    """An sRGB color with straight alpha; every channel is a float in ``0..1``. Also many colours at once.
 
     Colors are immutable, support ``+`` (even mix), ``*`` and ``/`` (scaling),
     and iterate as ``r, g, b, a``.
@@ -89,10 +89,17 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
         The colour space and unclipped channels the color was given in, as set by
         :meth:`from_space`, CSS Color 4 text and mixing; None for plain sRGB. Defaults to None.
 
+    ``Color(values, space="srgb", *, alpha=None)`` (a single argument, or values and a space name) takes the colour
+    array form instead: `values` is colour text, a ``Color``, a list of colours, or channels of shape
+    ``(..., 3)`` in `space` (``(..., 4)`` with alpha last) in the CSS units of
+    :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that broadcasts against
+    the leading shape.
+
     Raises
     ------
     ValueError
-        If any channel is outside ``0..1``.
+        If any channel is outside ``0..1``; for arrays, if the last axis is not 3 or 4, a value is
+        not finite, or alpha leaves ``0..1``, does not broadcast or is given twice.
 
     See Also
     --------
@@ -113,6 +120,15 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
     no alpha in colors, so a translucent ``fill``/``stroke``/``stop-color``/
     ``flood-color`` also writes the matching ``*-opacity`` attribute.
 
+    A colour array has a :attr:`shape` (the leading axes), :attr:`color` and :attr:`alpha` kept
+    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.
+    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the
+    single-colour methods give colour by colour; the other adjustments and measures run colour by
+    colour. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that
+    reaches one colour returns a plain ``Color``. ``==`` compares colour by colour into a bool array.
+    Attributes (``fill=``), themes and text output need one colour; batches take colour arrays.
+    Values are unclipped until output, so colours outside the sRGB gamut keep their values.
+
     Examples
     --------
     >>> from svgwriter.model.color import Color
@@ -126,6 +142,12 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
     '#800080'
     >>> Color.parse("rgba(0, 0, 255, 0.25)").a
     0.25
+    >>> import numpy as np
+    >>> ramp = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")
+    >>> ramp.shape, ramp.hex.tolist(), ramp[1].hex
+    ((3,), ['#ff0000', '#ba00c2', '#0000ff'], '#ba00c2')
+    >>> Color(np.zeros((2, 4, 3)), "oklab", alpha=0.5).lighten(0.25).alpha
+    0.5
     """
 
     r: float
@@ -136,7 +158,22 @@ class Color(ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDiffere
     name: str | None = field(default=None, compare=False)
     source: Source | None = field(default=None, kw_only=True, repr=False)
 
-    def __post_init__(self) -> None:
+    def __init__(self, r: float | ArrayLike | ColorLike, g: float | ColorSpaceName | None = None,
+                 b: float | None = None, a: float = 1.0, icc: str | None = None, name: str | None = None, *, source: Source | None = None,
+                 space: ColorSpaceName = "srgb", alpha: AlphaLike | None = None) -> None:
+        if g is None or g.__class__ is str:
+            from ._vector import become
+
+            become(self, r, g if isinstance(g, str) else space, alpha)
+            return
+        setter = object.__setattr__
+        setter(self, "r", r)
+        setter(self, "g", g)
+        setter(self, "b", b)
+        setter(self, "a", a)
+        setter(self, "icc", icc)
+        setter(self, "name", name)
+        setter(self, "source", source)
         for label, value in zip("rgba", (self.r, self.g, self.b, self.a), strict=True):
             if not 0.0 <= value <= 1.0:
                 hint = "; use Color.from_uint8 for 0..255 values" if value > 1 else ""
@@ -315,6 +352,8 @@ def as_color(value: ColorLike) -> Color:
     '#ff0000'
     """
     if isinstance(value, Color):
+        if value.shape:
+            raise ValueError(f"expected one color, got a color array of shape {value.shape}; index one color first")
         return value
     if isinstance(value, str):
         return parse_color(value)

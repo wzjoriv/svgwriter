@@ -129,6 +129,10 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, clamp
 
+        if amount.__class__ is not float and amount.__class__ is not int and not isinstance(amount, Real):
+            from ._vector import promote
+
+            return promote(cast("Color", self)).lighten(amount)
         h, s, light = self.hsl
         return Color.from_hsl(h, s, clamp(light + amount, 0.0, 1.0), self.a)
 
@@ -214,6 +218,11 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, as_color
 
+        if other.__class__.__name__ == "VectorColor" or (
+                weight.__class__ is not float and weight.__class__ is not int and not isinstance(weight, Real)):
+            from ._vector import promote
+
+            return promote(cast("Color", self)).mix(other, weight, space=space, hue=hue)
         other = as_color(other)
         target = color_space(space)
         method = hue.replace("_", "-") if isinstance(hue, str) else hue

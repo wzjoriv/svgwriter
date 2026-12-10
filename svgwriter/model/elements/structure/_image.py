@@ -347,7 +347,7 @@ class Image(
         >>> float(img.color.min())
         1.0
         """
-        return self._require().color
+        return self._require()._raw()
 
     @color.setter
     def color(self, value: np.ndarray) -> None:
@@ -374,7 +374,7 @@ class Image(
 
     @alpha.setter
     def alpha(self, value: np.ndarray | float) -> None:
-        self.attributes[HREF] = self._rebuilt(Pixels.from_array(self._require().color, value))
+        self.attributes[HREF] = self._rebuilt(Pixels.from_array(self._require()._raw(), value))
 
     @property
     def shape(self) -> tuple[int, int]:
@@ -400,7 +400,7 @@ class Image(
         >>> svg.Image(np.zeros((2, 3))).channels, svg.Image(np.zeros((2, 3, 4))).channels
         (1, 3)
         """
-        return int(self._require().color.shape[2])
+        return int(self._require()._raw().shape[2])
 
     def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None) -> np.ndarray:
         """Read the pixels back as an array in a colour space.
