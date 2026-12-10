@@ -218,7 +218,7 @@ quadratics with `fillet="quad"`) on any shape; fillets shrink when the sides are
 tri = svg.polygon([(0, 0), (60, 0), (0, 40)], fill="gold", stroke="black")
 print([(c.index, round(c.angle.degrees)) for c in tri.corners()])
 soft = tri.round_corners(6)                                  # every corner
-blunt = tri.round_corners(6, where=lambda c: c.angle > 120)  # only the sharpest
+blunt = tri.round_corners(6, where=lambda c: c.angle > svg.deg(120))  # only the sharpest
 one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
 
 row = svg.Document(340, 70)                                   # the four side by side

@@ -5,8 +5,12 @@
 | Length | `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent` | `pc`, `q`, `ex`, `m`, `km`, `um`, `nmi`, `ft`, `yd`, `mi`, `furlong`, `mil` |
 | Angle | `deg`, `rad`, `turn` | `grad` |
 
-Plain numbers are user units (CSS pixels, 96 per inch). Lengths carry units and combine across them;
-the result keeps the left side's unit. Units also size pages and set print resolution; see
+Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one. Lengths carry
+units and combine across them; the result keeps the left side's unit. Next to a length or angle, a
+plain number is ambiguous: `svg.mm(10) + 5` and `svg.mm(10) > 5` raise `TypeError`, so write
+`svg.mm(5)`, `5 * svg.px` or `"5mm"`. Zero is fine (`sum(lengths)`, `length > 0`), and so is scaling:
+`svg.mm(10) * 3`, `svg.mm(10) / 4`. Before this rule a bare number added to a length counted as pixels
+(and to an angle as degrees), so old code that relied on that must now name the unit. Units also size pages and set print resolution; see
 [Print and colour](print-and-colour.md).
 
 ```python
@@ -20,6 +24,8 @@ page.text("A4, in mm", x=20, y=36, font_size=18, fill="white")
 # page.save("print.png", dpi=300)
 spin = svg.rect(0, 0, 4, 2, fill="tomato") @ svg.turn(0.25)  # angles: deg, rad, turn (svg.units.grad too)
 ```
+
+Lengths read as text build a length too: `svg.Length("10mm") == svg.mm(10)`, `svg.Length("50%")`.
 
 A document sized in a physical unit with a matching `viewBox`, such as `svg.Document(size="a4")` or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
@@ -121,6 +127,25 @@ except TypeError as error:
     print(error)                             # width needs a length, got length²
 tip = svg.mm(10) @ svg.deg(30)               # a Point: 10mm at 30 degrees from +x
 ```
+
+Quantities keep the unit of the first length and angle in them, with the number in that unit:
+`svg.mm(2) ** 2` is `4mm²` (`.value == 4`), and `svg.mm(3) * svg.cm(2)` is `60mm²`. Mixing a relative
+length (`2em`, `50%`) with an absolute one raises `svg.errors.RelativeLengthError`, which says the length
+needs an element to resolve against.
+
+Lengths and angles also round and take remainders, keeping the left unit and converting the right:
+
+```python
+print(round(svg.mm(2.3456), 2), svg.mm(10) % svg.cm(0.3), svg.mm(10) // svg.cm(0.3))   # 2.35mm 1mm 3.0
+print(divmod(svg.mm(10), svg.mm(3)), svg.mm(10) // 3, svg.deg(370) % svg.deg(360))     # (3.0, 1mm) 3mm 10deg
+```
+
+`length // length` is a whole number of times it fits, `length % length` the remainder, and a plain
+number divides the length as in `length / number`.
+
+A point read from an element counts lengths in that element's user units, so on `svg.Document(size="a4")`
+(millimetre units) `rect.center + (svg.mm(1), svg.mm(1))` moves one unit; plain tuples of numbers stay
+user units, and a point with no page converts at 96 per inch.
 
 Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;
 `ccw=True` asks for the counter-clockwise way round:

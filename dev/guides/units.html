@@ -358,8 +358,12 @@
 </tbody>
 </table>
 </div>
-<p>Plain numbers are user units (CSS pixels, 96 per inch). Lengths carry units and combine across them;
-the result keeps the left side’s unit. Units also size pages and set print resolution; see
+<p>Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one. Lengths carry
+units and combine across them; the result keeps the left side’s unit. Next to a length or angle, a
+plain number is ambiguous: <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">+</span> <span class="pre">5</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">&gt;</span> <span class="pre">5</span></code> raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, so write
+<code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>, <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">*</span> <span class="pre">svg.px</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;5mm&quot;</span></code>. Zero is fine (<code class="docutils literal notranslate"><span class="pre">sum(lengths)</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>), and so is scaling:
+<code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">*</span> <span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">/</span> <span class="pre">4</span></code>. Before this rule a bare number added to a length counted as pixels
+(and to an angle as degrees), so old code that relied on that must now name the unit. Units also size pages and set print resolution; see
 <a class="reference internal" href="print-and-colour.html"><span class="std std-doc">Print and colour</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -377,6 +381,7 @@ the result keeps the left side’s unit. Units also size pages and set print res
 <img alt="What the code above draws" src="../_images/guides-units-0-1.svg" />
 </figcaption>
 </figure>
+<p>Lengths read as text build a length too: <code class="docutils literal notranslate"><span class="pre">svg.Length(&quot;10mm&quot;)</span> <span class="pre">==</span> <span class="pre">svg.mm(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Length(&quot;50%&quot;)</span></code>.</p>
 <p>A document sized in a physical unit with a matching <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>, such as <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;a4&quot;)</span></code> or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
 everywhere: <code class="docutils literal notranslate"><span class="pre">rect(width=svg.mm(20))</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke_width=svg.pt(1)</span></code>, layout gaps and path tools such as
@@ -480,6 +485,20 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-units-5-0.svg" />
 </figure>
+<p>Quantities keep the unit of the first length and angle in them, with the number in that unit:
+<code class="docutils literal notranslate"><span class="pre">svg.mm(2)</span> <span class="pre">**</span> <span class="pre">2</span></code> is <code class="docutils literal notranslate"><span class="pre">4mm²</span></code> (<code class="docutils literal notranslate"><span class="pre">.value</span> <span class="pre">==</span> <span class="pre">4</span></code>), and <code class="docutils literal notranslate"><span class="pre">svg.mm(3)</span> <span class="pre">*</span> <span class="pre">svg.cm(2)</span></code> is <code class="docutils literal notranslate"><span class="pre">60mm²</span></code>. Mixing a relative
+length (<code class="docutils literal notranslate"><span class="pre">2em</span></code>, <code class="docutils literal notranslate"><span class="pre">50%</span></code>) with an absolute one raises <code class="docutils literal notranslate"><span class="pre">svg.errors.RelativeLengthError</span></code>, which says the length
+needs an element to resolve against.</p>
+<p>Lengths and angles also round and take remainders, keeping the left unit and converting the right:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mf">2.3456</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">%</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mf">0.3</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">//</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span>   <span class="c1"># 2.35mm 1mm 3.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">divmod</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">370</span><span class="p">)</span> <span class="o">%</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">360</span><span class="p">))</span>     <span class="c1"># (3.0, 1mm) 3mm 10deg</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">//</span> <span class="pre">length</span></code> is a whole number of times it fits, <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">%</span> <span class="pre">length</span></code> the remainder, and a plain
+number divides the length as in <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">/</span> <span class="pre">number</span></code>.</p>
+<p>A point read from an element counts lengths in that element’s user units, so on <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;a4&quot;)</span></code>
+(millimetre units) <code class="docutils literal notranslate"><span class="pre">rect.center</span> <span class="pre">+</span> <span class="pre">(svg.mm(1),</span> <span class="pre">svg.mm(1))</span></code> moves one unit; plain tuples of numbers stay
+user units, and a point with no page converts at 96 per inch.</p>
 <p>Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;
 <code class="docutils literal notranslate"><span class="pre">ccw=True</span></code> asks for the counter-clockwise way round:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heading</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">350</span><span class="p">)</span>
