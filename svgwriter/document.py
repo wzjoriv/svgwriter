@@ -47,8 +47,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     width, height : float or Length, optional
         Canvas size; a matching ``viewBox`` is added unless one is given.
         Defaults to None, which sizes the canvas from the content on output.
-    size : str or PageSize, optional
-        A :class:`~svgwriter.PageSize` (``svg.sizes.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,
+    size : str, PageSize or tuple, optional
+        A ``(width, height)`` pair of numbers, lengths or length text (``(800, 600)``,
+        ``(svg.mm(210), "297mm")``), a :class:`~svgwriter.PageSize` (``svg.sizes.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,
         ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.sizes`), with
         ``-landscape`` or ``-portrait`` appended to turn it. Paper sizes are in millimetres or
         inches, so the ``viewBox`` counts in those units. Defaults to None.
@@ -64,7 +65,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     Raises
     ------
     TypeError
-        If `size` is given together with `width` or `height`.
+        If `size` is given together with `width` or `height`, or is not a name, a PageSize or a
+        ``(width, height)`` pair.
     ValueError
         If `size` is not a registered name.
 
@@ -101,12 +103,12 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeDa
     """
 
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
-                 size: str | PageSize | None = None, root: Svg | None = None, theme: Theme | str | None = None,
+                 size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  **kwargs: Any) -> None:
         if size is not None:
             if width is not None or height is not None:
                 raise TypeError("give either size= or width and height, not both")
-            width, height = resolve_size(size).lengths
+            width, height = size if isinstance(size, (tuple, list)) and len(size) == 2 else resolve_size(size).lengths  # noqa: PLR2004
         if root is None:
             if width is not None and height is not None:
                 root = Svg.with_size(width, height, **kwargs)
