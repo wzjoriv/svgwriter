@@ -46,6 +46,19 @@ for element in doc.root.iter("circle"):     # the whole tree
     print(element.cx)
 ```
 
+## Removing
+
+`el.remove()` takes an element out of whatever holds it; `parent.remove(child)` does the same from the
+parent's side. The element still exists, so you can add it somewhere else.
+
+```python
+doc = svg.Document(200, 100)
+keep = doc.circle(50, 50, 30, fill="teal")
+gone = doc.rect(110, 20, 60, 60, fill="tomato", id="box")
+gone.remove()                    # or doc.root.remove(gone)
+print(len(doc), gone.parent)     # 1 None
+```
+
 ## Drawing order
 
 SVG paints children in order, so a later sibling covers an earlier one. Every element can move among

@@ -75,7 +75,7 @@ Every extension point is a `Registry` reached as `svg.registry.<kind>`, with the
 register by subclassing `Format`, and components (`svg.registry.component`) by subclassing an element class,
 with `component="name"` or `component=False` on the class line. There are no ad-hoc `register_x` functions. The plural catalogues
 (`svg.filters`, `svg.effects`, `svg.themes`, ...) are for browsing, registries for extending. See
-{doc}`architecture`.
+{doc}`../explanation/architecture`.
 
 ## Aliases and renames
 

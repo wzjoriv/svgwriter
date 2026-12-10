@@ -11,10 +11,13 @@ Each class lists its own members and links to its bases: moving, rotating, align
 .. autoclass:: svgwriter.model.elements.Element
    :members:
    :inherited-members: Composable
+   :exclude-members: copy
+
+   ``el.copy()`` is the same as :meth:`clone`.
 
 .. autoclass:: svgwriter.model.elements.Transformable
    :members:
-   :inherited-members: Element
+   :inherited-members: Element, Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable
 
 .. autoclass:: svgwriter.model.elements._behavior.Convertible
    :members:
