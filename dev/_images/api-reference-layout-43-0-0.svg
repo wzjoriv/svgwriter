@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="172.4138" height="200" viewBox="-2 -2 20 23.2" version="1.1">
-  <g svgwriter:smart="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;,&quot;text_fill&quot;:&quot;teal&quot;}" svgwriter:hash="90980d21abf73e1a">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="172.4138" height="200" viewBox="-2 -2 20 23.2" version="1.1">
+  <g svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;,&quot;text_fill&quot;:&quot;teal&quot;}" svgwriter:hash="90980d21abf73e1a">
     <text fill="teal"><tspan x="0" y="15.1469">Hi</tspan></text>
   </g>
 </svg>

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="200" viewBox="-2 -2 24 24" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-2 -2 24 24" version="1.1">
   <defs>
-    <clipPath id="s2da3c3-clipPath1">
+    <clipPath id="s20fb3e-clipPath1">
       <rect x="0" y="0" width="20" height="20"/>
     </clipPath>
-    <clipPath id="s2da3c3-clipPath2">
+    <clipPath id="s20fb3e-clipPath2">
       <rect x="0" y="0" width="20" height="20"/>
     </clipPath>
-    <clipPath id="s2da3c3-clipPath3">
+    <clipPath id="s20fb3e-clipPath3">
       <rect x="0" y="0" width="20" height="20"/>
     </clipPath>
-    <clipPath id="s2da3c3-clipPath4">
+    <clipPath id="s20fb3e-clipPath4">
       <rect x="0" y="0" width="20" height="20"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#s2da3c3-clipPath3)" svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;height&quot;:20,&quot;clip&quot;:true}" svgwriter:hash="211429d137e28ffd">
+  <g clip-path="url(#s20fb3e-clipPath3)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;height&quot;:20,&quot;clip&quot;:true}" svgwriter:hash="211429d137e28ffd">
     <rect x="0" y="0" width="50" height="50"/>
   </g>
 </svg>

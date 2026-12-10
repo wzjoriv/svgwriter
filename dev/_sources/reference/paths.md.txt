@@ -42,7 +42,7 @@ are `outline`, `line` and `dot`. Presentation keywords you pass go into the inli
 The lowercase functions draw plain shapes. The classes `paths.Star`, `paths.Arc`, `paths.RegularPolygon`,
 `paths.Gear`, `paths.Arrow`, `paths.Heart`, `paths.Spiral`, `paths.Wave`, `paths.Callout` and `paths.Cross`
 take the same arguments and keep them: assigning one (`gear.teeth = 8`) redraws the shape, and they are
-[smart objects](../guides/smart-objects.md), so a saved file opens as the class again. Each is an ordinary
+[components](../guides/components.md), so a saved file opens as the class again. Each is an ordinary
 path or polygon, so every export format draws it. `paths.star(..., parametric=True)` and
 `paths.regular_polygon(..., parametric=True)` return a `Star`. Angles are in degrees.
 

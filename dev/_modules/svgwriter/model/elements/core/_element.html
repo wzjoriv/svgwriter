@@ -248,7 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../guides/smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -336,9 +336,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOXES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">declare</span><span class="p">,</span> <span class="n">to_plain</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span><span class="p">,</span> <span class="n">FOLLOWERS</span><span class="p">,</span> <span class="n">HOVER_STYLE</span><span class="p">,</span> <span class="n">ISOLATED_LAYERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">_CURRENT</span><span class="p">,</span> <span class="n">Attributes</span><span class="p">,</span> <span class="n">Children</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._smart</span><span class="w"> </span><span class="kn">import</span> <span class="n">declare</span><span class="p">,</span> <span class="n">to_plain</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownAttributeError</span><span class="p">,</span> <span class="n">UnknownKeywordError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNOWN_ATTRIBUTES</span><span class="p">,</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">,</span> <span class="n">svg_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.values</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_value</span>
@@ -437,15 +437,15 @@
         <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">category</span><span class="p">:</span> <span class="n">Category</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">content</span><span class="p">:</span> <span class="n">ContentModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">smart</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">component</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">native</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Register a new element class: by its SVG `tag`, or else as a smart object.</span>
+<span class="w">        </span><span class="sd">"""Register a new element class: by its SVG `tag`, or else as a component.</span>
 
-<span class="sd">        A subclass defined outside svgwriter becomes a smart object: saved files record its constructor</span>
-<span class="sd">        arguments, and opening them builds the class again (see the Smart objects guide). `smart` sets the</span>
-<span class="sd">        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``smart=False`` keeps the</span>
+<span class="sd">        A subclass defined outside svgwriter becomes a component: saved files record its constructor</span>
+<span class="sd">        arguments, and opening them builds the class again (see the Components guide). `component` sets the</span>
+<span class="sd">        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``component=False`` keeps the</span>
 <span class="sd">        class plain. `native` maps output formats to native writers (``{"pptx": write_badge}``).</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -456,7 +456,7 @@
         <span class="k">if</span> <span class="n">tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">tag</span> <span class="o">=</span> <span class="n">tag</span>
             <span class="n">Element</span><span class="o">.</span><span class="n">_registry</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
-        <span class="n">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">smart</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">component</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -682,7 +682,7 @@
 <div class="viewcode-block" id="Element.plain">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element.plain">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A copy made of SVG element classes only: smart objects inside become the elements they draw.</span>
+<span class="w">        </span><span class="sd">"""A copy made of SVG element classes only: components inside become the elements they draw.</span>
 
 <span class="sd">        Layouts become plain groups (arranged first), shape classes plain paths or polygons, and</span>
 <span class="sd">        your own subclasses their SVG base class, so the copy saves as plain SVG with the same</span>

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="154.28" height="56.28" viewBox="-10.64 -10.64 154.28 56.28" version="1.1">
-  <style type="text/css">.s99d546-filtered-1{filter:url(#s99d546-filter1)}</style>
-  <style id="s99d546-svgwriter-theme" type="text/css">.s99d546-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="154.28" height="56.28" viewBox="-10.64 -10.64 154.28 56.28" version="1.1">
+  <style type="text/css">.s1311df-filtered-1{filter:url(#s1311df-filter1)}</style>
+  <style id="s1311df-svgwriter-theme" type="text/css">.s1311df-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="s99d546-filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s99d546-feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
-      <feOffset id="s99d546-feOffset1" in="feGaussianBlur1-out" dx="3" dy="3" result="feOffset1-out"/>
-      <feFlood id="s99d546-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s99d546-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s99d546-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s1311df-filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s1311df-feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
+      <feOffset id="s1311df-feOffset1" in="feGaussianBlur1-out" dx="3" dy="3" result="feOffset1-out"/>
+      <feFlood id="s1311df-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s1311df-role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s1311df-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" svgwriter:hash="df649d111b0a748f">
-    <rect x="0" y="0" width="60" height="30" rx="4" fill="white" class="s99d546-filtered-1"/>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" svgwriter:hash="2befc83f2a9b61cf">
+    <rect x="0" y="0" width="60" height="30" rx="4" fill="white" class="s1311df-filtered-1"/>
     <rect x="0" y="0" width="60" height="30" rx="4" fill="white" transform="translate(73)"/>
   </g>
 </svg>

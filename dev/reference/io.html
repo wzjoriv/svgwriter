@@ -249,7 +249,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -364,7 +364,7 @@ prefixes declared by a parsed file) are declared once on the root too.</p></li>
 <li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Write plain SVG: every element and attribute outside the standard SVG, XLink and XML namespaces is
 left out, with the namespace declarations. That removes <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data (layers
 stay as <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> groups, <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> goes) and any other foreign namespace, such as
-metadata svgwriter may add; smart objects are written as the elements they draw, without the
+metadata svgwriter may add; components are written as the elements they draw, without the
 <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data that rebuilds them on opening. Defaults to False.</p></li>
 </ul>
 </dd>
@@ -689,16 +689,16 @@ other namespaces keep the prefix the source declared (<code class="docutils lite
 and those declarations stay on the root, so writing the tree again uses the
 same prefixes. Inkscape rotation centres (<code class="docutils literal notranslate"><span class="pre">inkscape:transform-center-x</span></code> and
 <code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.
-Smart objects saved by svgwriter come back as their classes when those are loaded (see the Smart
+Components saved by svgwriter come back as their classes when those are loaded (see the Components
 objects guide); anything else opens as the plain SVG it draws, with a
-<a class="reference internal" href="errors.html#svgwriter.errors.SmartObjectWarning" title="svgwriter.errors.SmartObjectWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">SmartObjectWarning</span></code></a> saying why.</p>
+<a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The document. A DOCTYPE and XML declaration are accepted.</p></li>
 <li><p><strong>strictness</strong> (<a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – What to do with unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>.</p></li>
-<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open smart objects as the plain SVG elements they draw, dropping their <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data.
+<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open components as the plain SVG elements they draw, dropping their <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data.
 Defaults to False, which rebuilds them.</p></li>
 </ul>
 </dd>
@@ -742,7 +742,7 @@ Defaults to False, which rebuilds them.</p></li>
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file to read.</p></li>
 <li><p><strong>strictness</strong> (<a class="reference internal" href="#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – What to do with unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>.</p></li>
-<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open smart objects as plain SVG elements (see <a class="reference internal" href="#svgwriter.formats.io.parse" title="svgwriter.formats.io.parse"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse()</span></code></a>). Defaults to False.</p></li>
+<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open components as plain SVG elements (see <a class="reference internal" href="#svgwriter.formats.io.parse" title="svgwriter.formats.io.parse"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse()</span></code></a>). Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

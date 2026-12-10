@@ -249,7 +249,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../guides/smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -566,7 +566,7 @@ fitted to their content. <a class="reference internal" href="#svgwriter.Document
 the content shows (<code class="docutils literal notranslate"><span class="pre">svg.formats.identify</span></code>), and SVG for markup no format recognizes.</p></li>
 <li><p><strong>strictness</strong> (<a class="reference internal" href="io.html#svgwriter.formats.io.Strictness" title="svgwriter.formats.io.Strictness"><em>Strictness</em></a><em>, </em><em>optional</em>) – How SVG treats unknown elements and unsupported attributes. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Strictness.LENIENT</span></code>. SVG only.</p></li>
-<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open smart objects (saved subclasses of element classes) as the plain SVG elements they draw.
+<li><p><strong>plain</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open components (saved subclasses of element classes) as the plain SVG elements they draw.
 Defaults to False, which rebuilds each one as its class when that class is loaded. SVG only.</p></li>
 <li><p><strong>**options</strong> (<em>Any</em>) – Options of the importer (for example <code class="docutils literal notranslate"><span class="pre">theme=</span></code> for Mermaid). SVG takes only <code class="docutils literal notranslate"><span class="pre">theme=</span></code>, the
 theme to restyle the document with (by default the one that wrote it is kept).</p></li>
@@ -1556,7 +1556,7 @@ content and the extension of <cite>path</cite>.</p></li>
 <dt class="sig sig-object py" id="svgwriter.Document.plain">
 <span class="sig-name descname"><span class="pre">plain</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.Document.plain" title="Link to this definition">¶</a></dt>
 <dd><p>A copy of the document made of SVG element classes only (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.plain()</span></code>).</p>
-<p>Smart objects (layouts, shape classes, your own element subclasses) become the elements they
+<p>Components (layouts, shape classes, your own element subclasses) become the elements they
 draw, so the copy has the same drawing and saves without <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>

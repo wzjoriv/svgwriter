@@ -247,7 +247,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="guides/smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -971,7 +971,7 @@
 </li>
         <li><a href="reference/batch.html#svgwriter.model.batch.circles">circles() (in module svgwriter.model.batch)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.claim">claim() (SmartRegistry method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.claim">claim() (ComponentRegistry method)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.clamp">clamp() (Angle method)</a>, <a href="reference/units.html#svgwriter.model.units.angles.Angle.clamp">[1]</a>
 
@@ -1104,6 +1104,10 @@
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.compact_paths">compact_paths (SerializeOptions attribute)</a>
 </li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.complement">complement() (Color method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry">ComponentRegistry (class in svgwriter.library.registry)</a>
+</li>
+        <li><a href="reference/errors.html#svgwriter.errors.ComponentWarning">ComponentWarning</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.composite_rgba">composite_rgba() (in module svgwriter.ops)</a>
 </li>
@@ -1377,7 +1381,7 @@
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.descent">descent (FaceMetrics attribute)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.describe">describe() (SmartRegistry method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.describe">describe() (ComponentRegistry method)</a>
 </li>
         <li><a href="reference/project.html#svgwriter.tools.project.Preset.description">description (Preset attribute)</a>
 </li>
@@ -2519,7 +2523,7 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.LINE_THROUGH">LINE_THROUGH (TextDecoration attribute)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.lineage">lineage() (SmartRegistry method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.lineage">lineage() (ComponentRegistry method)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
@@ -2880,14 +2884,14 @@
           <li><a href="reference/ops.html#svgwriter.Typeface.name">(Typeface property)</a>
 </li>
         </ul></li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.ConverterPresets.name_of">name_of() (ConverterPresets method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.name_of">name_of() (ComponentRegistry method)</a>
 
         <ul>
+          <li><a href="reference/paths.html#svgwriter.library.registry.ConverterPresets.name_of">(ConverterPresets method)</a>
+</li>
           <li><a href="reference/presets.html#svgwriter.Registry.name_of">(Registry method)</a>
 </li>
           <li><a href="reference/paths.html#svgwriter.library.registry.SizePresets.name_of">(SizePresets method)</a>
-</li>
-          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.name_of">(SmartRegistry method)</a>
 </li>
         </ul></li>
         <li><a href="reference/inkscape.html#svgwriter.formats.inkscape.namedview">namedview() (in module svgwriter.formats.inkscape)</a>
@@ -2896,9 +2900,9 @@
 </li>
         <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.namespaces">namespaces (SerializeOptions attribute)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.native">native() (SmartRegistry method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.native">native() (ComponentRegistry method)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.native_for">native_for() (SmartRegistry method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.native_for">native_for() (ComponentRegistry method)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.effects.neon">neon() (in module svgwriter.library.effects)</a>
 
@@ -3253,6 +3257,8 @@
         <ul>
           <li><a href="reference/paths.html#svgwriter.library.registry.BehaviorPresets.prepare">(BehaviorPresets method)</a>
 </li>
+          <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.prepare">(ComponentRegistry method)</a>
+</li>
           <li><a href="reference/paths.html#svgwriter.library.registry.ConverterPresets.prepare">(ConverterPresets method)</a>
 </li>
           <li><a href="reference/paths.html#svgwriter.library.registry.DefinitionPresets.prepare">(DefinitionPresets method)</a>
@@ -3270,8 +3276,6 @@
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectPresets.prepare">(ProjectPresets method)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.Registry.prepare">(Registry method)</a>
-</li>
-          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.prepare">(SmartRegistry method)</a>
 </li>
         </ul></li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Style.presentation_only">presentation_only() (Style method)</a>
@@ -3862,10 +3866,6 @@
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Frame.slots">slots (Frame property)</a>
 </li>
-        <li><a href="reference/errors.html#svgwriter.errors.SmartObjectWarning">SmartObjectWarning</a>
-</li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry">SmartRegistry (class in svgwriter.library.registry)</a>
-</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Ease.smil">smil() (Ease method)</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.effects.smoke">smoke() (in module svgwriter.library.effects)</a>
@@ -3984,14 +3984,14 @@
 </li>
         <li><a href="reference/presets.html#svgwriter.library.patterns.stripes">stripes() (in module svgwriter.library.patterns)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.stroke">stroke (CharacterSelection attribute)</a>
 
         <ul>
           <li><a href="reference/layout.html#svgwriter.model.layout.Frame.stroke">(Frame property)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.stroke_opacity">stroke_opacity (CharacterSelection attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.StandardInput.STROKE_PAINT">STROKE_PAINT (StandardInput attribute)</a>
@@ -5022,14 +5022,14 @@
 </li>
         <li><a href="reference/errors.html#svgwriter.errors.UnknownNameError">UnknownNameError</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.registry.FontPresets.unregister">unregister() (FontPresets method)</a>
+        <li><a href="reference/paths.html#svgwriter.library.registry.ComponentRegistry.unregister">unregister() (ComponentRegistry method)</a>
 
         <ul>
+          <li><a href="reference/paths.html#svgwriter.library.registry.FontPresets.unregister">(FontPresets method)</a>
+</li>
           <li><a href="reference/paths.html#svgwriter.library.registry.InterpolatorPresets.unregister">(InterpolatorPresets method)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.Registry.unregister">(Registry method)</a>
-</li>
-          <li><a href="reference/paths.html#svgwriter.library.registry.SmartRegistry.unregister">(SmartRegistry method)</a>
 </li>
         </ul></li>
         <li><a href="reference/types.html#svgwriter.types.Update">Update (in module svgwriter.types)</a>

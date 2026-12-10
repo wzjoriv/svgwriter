@@ -248,7 +248,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../guides/smart-objects.html">Smart objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guides/extending.html">Extending svgwriter</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
@@ -327,7 +327,7 @@
 <span></span><span class="sd">"""</span>
 <span class="sd">Shape classes that keep their parameters: assigning one redraws the shape, and saved files open as the class.</span>
 
-<span class="sd">Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draws) and is a smart object.</span>
+<span class="sd">Each wraps the plain builder of the same name (``Gear`` draws what ``gear`` draws) and is a component.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -421,7 +421,7 @@
 
 <div class="viewcode-block" id="RegularPolygon">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.RegularPolygon">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">RegularPolygon</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"regular_polygon"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegularPolygon</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"regular_polygon"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A regular polygon that keeps its parameters; see :func:`regular_polygon`.</span>
 
 <span class="sd">    Parameters</span>
@@ -517,7 +517,7 @@
 
 <div class="viewcode-block" id="Gear">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Gear">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Gear</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"gear"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Gear</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"gear"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A gear that keeps its parameters; see :func:`gear`.</span>
 
 <span class="sd">    Parameters</span>
@@ -567,7 +567,7 @@
 
 <div class="viewcode-block" id="Arrow">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arrow">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Arrow</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Arrow</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An arrow that keeps its end points and head size; see :func:`arrow`.</span>
 
 <span class="sd">    Parameters</span>
@@ -619,7 +619,7 @@
 
 <div class="viewcode-block" id="Heart">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Heart">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Heart</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"heart"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Heart</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"heart"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A heart that keeps its centre and size; see :func:`heart`.</span>
 
 <span class="sd">    Parameters</span>
@@ -664,7 +664,7 @@
 
 <div class="viewcode-block" id="Spiral">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Spiral">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Spiral</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"spiral"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Spiral</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"spiral"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A spiral that keeps its turns and radii; see :func:`spiral`.</span>
 
 <span class="sd">    Parameters</span>
@@ -732,7 +732,7 @@
 
 <div class="viewcode-block" id="Wave">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Wave">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Wave</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"wave"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Wave</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"wave"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A wave line that keeps its parameters; see :func:`wave`.</span>
 
 <span class="sd">    Parameters</span>
@@ -777,7 +777,7 @@
 
 <div class="viewcode-block" id="Callout">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Callout">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Callout</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"callout"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Callout</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"callout"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A speech bubble that keeps its box and tail; see :func:`callout`.</span>
 
 <span class="sd">    Parameters</span>
@@ -818,7 +818,7 @@
 
 <div class="viewcode-block" id="Cross">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Cross">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Cross</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">smart</span><span class="o">=</span><span class="s2">"cross"</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Cross</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"cross"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A plus-shaped cross that keeps its size; see :func:`cross`.</span>
 
 <span class="sd">    Parameters</span>
