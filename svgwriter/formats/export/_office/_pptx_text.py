@@ -8,7 +8,7 @@ import re
 from dataclasses import asdict, dataclass, field, fields, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._component import keeps_constructor
+from ...._internal._component import describe_component, keeps_constructor
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import ASCENT, LINE_HEIGHT
@@ -568,3 +568,6 @@ def scaled(paragraph: TextParagraph, factor: float) -> TextParagraph:
                    line_points=None if paragraph.line_points is None else paragraph.line_points * factor,
                    space_before=paragraph.space_before * factor, space_after=paragraph.space_after * factor,
                    margin=paragraph.margin * factor, indent=paragraph.indent * factor, size=paragraph.size * factor)
+
+
+describe_component(PptxText, category="office", example=None)

@@ -67,6 +67,7 @@ from .formats import io as io
 from .formats.io.writer import SerializeOptions, to_string, write
 from .library import (
     colors,
+    components,
     effects,
     filters,
     fonts,
@@ -80,6 +81,7 @@ from .library import (
 from .library import geo as geo
 from .library import graphs as graphs
 from .library import paths as paths
+from .library.components import Component, component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
 from .model import attributes as attributes
@@ -234,6 +236,9 @@ __all__ = [
     "parse_paint",
     "export",
     "colors",
+    "component",
+    "Component",
+    "components",
     "effects",
     "interactions",
     "filters",

@@ -12,17 +12,30 @@ import builtins
 import functools
 import importlib
 import inspect
-from collections.abc import Callable, Mapping
-from typing import Any
+import warnings
+from collections.abc import Callable, Mapping, Sequence
+from typing import TYPE_CHECKING, Any, Generic, Protocol, TypeAlias, TypeVar, overload
 
+from ._drawable import Drawable
 from ._registry import Registry
+from ._typing import P
 
-__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "ComponentRegistry", "component_class", "declare", "keeps_constructor",
-           "record_calls", "to_plain"]
+if TYPE_CHECKING:
+    from ..model.elements.core import Element
+
+__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "ComponentRegistry", "Example", "FunctionComponent", "component",
+           "component_class", "declare", "keeps_constructor", "maker_of", "record_calls", "to_plain"]
+
+R = TypeVar("R", bound="Element")
+C = TypeVar("C", bound=type)
 
 CALL = "_component_call"
 """The instance field holding the constructor call (positional and keyword arguments) of a component."""
+MADE_BY = "_component_made_by"
+"""The instance field of an element a function component returned: the component and its call."""
 _NAME = "_component_name"
+_CATEGORY = "_component_category"
+_EXAMPLE = "_component_example"
 _OFF = "_component_off"
 _RECORDS = "_component_records"
 _BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.model.layout", "svgwriter.formats.export._office._pptx_text")
@@ -42,14 +55,84 @@ def _load_builtins() -> None:
         importlib.import_module(module)
 
 
-class ComponentRegistry(Registry[type]):
+class FunctionComponent(Generic[P, R], Drawable):
+    """A function registered as a component: calling it returns its element and records the call.
+
+    Made by :func:`component` on a function. Saving the element writes the call's arguments; opening the
+    file calls the function again with them.
+
+    Parameters
+    ----------
+    function : callable
+        The function; it returns an element.
+    name : str
+        The name saved in files.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> @svg.component("doc.dot")
+    ... def dot(r: float = 4) -> svg.Circle:
+    ...     return svg.circle(0, 0, r)
+    >>> dot(6).r, dot.name
+    (6.0, 'doc.dot')
+    >>> _ = svg.registry.component.unregister("doc.dot")
+    """
+
+    __name__: str
+    __qualname__: str
+    __wrapped__: Callable[P, R]
+
+    def __init__(self, function: Callable[P, R], name: str) -> None:
+        functools.update_wrapper(self, function)
+        self.function = function
+        self.name = name
+        self.category: str | None = None
+        self.example: Any = None
+
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R:
+        from ..model.elements.core import Element
+
+        made = self.function(*args, **kwargs)
+        if not isinstance(made, Element):
+            raise TypeError(f"component {self.name!r} returned {type(made).__name__}, not an element")
+        made.__dict__[MADE_BY] = (self, args, dict(kwargs))
+        return made
+
+    def __svgwriter__(self) -> Any:
+        """Its swatch: the name over its example (``doc.add(badge)``, notebook display)."""
+        from ._previews import registry_picture
+
+        return registry_picture(COMPONENTS, names=[self.name], title=self.name)
+
+    def __repr__(self) -> str:
+        return f"<component {self.name!r}: {self.__module__}.{self.__qualname__}>"
+
+
+Maker: TypeAlias = "type | FunctionComponent[..., Any]"
+"""What a component name stands for: an element class or a function component."""
+Example: TypeAlias = "Callable[[], Any] | Mapping[str, Any] | Sequence[Any] | None"
+"""A component's example for the swatch sheet: a function returning it, or keyword or positional arguments."""
+
+
+def _qualified(item: Any) -> str:
+    return f"{item.__module__}.{item.__qualname__}"
+
+
+def _top(name: str) -> str:
+    return name.partition(".")[0]
+
+
+class ComponentRegistry(Registry[Maker]):
     """The registry of component classes (``svg.registry.component``), by the name saved in files.
 
     Every subclass of an SVG element class joins it when the class is defined, under its module path
-    (``"mypkg.widgets.Badge"``) or the short name it sets with ``component="badge"`` on the class line;
-    ``component=False`` keeps a class out. Packages whose classes must be known before anything imports them
-    add an entry point in the ``svgwriter.component`` group. Opening a file only ever looks names up here: it
-    never imports a module named in the file.
+    (``"mypkg.widgets.Badge"``) or the name it sets with ``component="badge"`` on the class line or
+    ``@svg.component("badge")``; ``component=False`` keeps a class out. Functions join with
+    ``@svg.component``. Packages add an entry point in the ``svgwriter.component`` group; every name an
+    entry point brings in starts with the package's import name and a dot (``"avatar.face"``), so two
+    packages never clash. Opening a file only ever looks names up here: it never imports a module named in
+    the file.
 
     Examples
     --------
@@ -64,16 +147,27 @@ class ComponentRegistry(Registry[type]):
 
     def name_of(self, item: object) -> str:
         """The name *item* is saved under: the one it was registered with, else its module path."""
+        if isinstance(item, FunctionComponent):
+            return item.name
         if not isinstance(item, type):
-            raise TypeError(f"a component is an element class, got {item!r}")
+            if callable(item) and hasattr(item, "__qualname__"):
+                return _qualified(item)
+            raise TypeError(f"a component is an element class or a function, got {item!r}")
         own = item.__dict__.get(_NAME)
-        return own if isinstance(own, str) else f"{item.__module__}.{item.__qualname__}"
+        return own if isinstance(own, str) else _qualified(item)
 
-    def prepare(self, name: str, item: type) -> type:
-        """Check that *item* is an element class and make it record its constructor calls."""
+    def prepare(self, name: str, item: Maker) -> Maker:
+        """Check *item*: an element class records its constructor calls, a function is wrapped to record its calls."""
         from ..model.elements.core import Element
 
-        if not isinstance(item, type) or not issubclass(item, Element):
+        if isinstance(item, FunctionComponent):
+            item.name = name
+            return item
+        if not isinstance(item, type):
+            if not callable(item):
+                raise TypeError(f"a component is an element class or a function, got {item!r}")
+            return FunctionComponent(item, name)
+        if not issubclass(item, Element):
             raise TypeError(f"a component is a subclass of an SVG element class, got {item!r}")
         if not isinstance(item.__dict__.get(_NAME), str):
             type.__setattr__(item, _NAME, name)
@@ -83,7 +177,7 @@ class ComponentRegistry(Registry[type]):
         _CLASSES.clear()
         return item
 
-    def unregister(self, name: str) -> type:
+    def unregister(self, name: str) -> Maker:
         """Remove the class saved as *name*; files naming it then open as its nearest component ancestor.
 
         Parameters
@@ -105,33 +199,129 @@ class ComponentRegistry(Registry[type]):
         True
         """
         item = super().unregister(name)
-        if item.__dict__.get(_NAME) == name:
+        if isinstance(item, type) and item.__dict__.get(_NAME) == name:
             type.__delattr__(item, _NAME)
         _CLASSES.clear()
         return item
 
-    def claim(self, cls: type, name: str) -> None:
-        """Register *cls* as it is defined; defining the same class again (a re-run cell) replaces it."""
-        type.__setattr__(cls, _NAME, name)
-        if _internal(cls) and self._load_builtins is not None:
-            self.user[name] = self.prepare(name, cls)  # a library class, sealed as built in with its package
-            return
+    def claim(self, item: Maker, name: str) -> Maker:
+        """Register *item* as it is defined; defining the same class or function again (a re-run cell) replaces it."""
+        if isinstance(item, type):
+            type.__setattr__(item, _NAME, name)
+            if _internal(item) and self._load_builtins is not None:
+                self.user[name] = self.prepare(name, item)  # a library class, sealed as built in with its package
+                return item
         current = self.find(name, plugins=False)
-        same = current is not None and (current.__module__, current.__qualname__) == (cls.__module__, cls.__qualname__)
-        self.add(name, self.prepare(name, cls), replace=current is None or same)
+        same = current is not None and _qualified(current) == _qualified(item)
+        return self.add(name, self.prepare(name, item), replace=current is None or same)
 
-    def lineage(self, cls: type) -> builtins.list[str]:
+    def _plugins(self) -> bool:
+        """Load the entry points, keeping only names that start with their package's import name and a dot."""
+        if self._plugins_loaded:
+            return False
+        self._plugins_loaded = True
+        from importlib.metadata import entry_points
+
+        for point in entry_points(group=self.group):
+            prefix = _top(point.value.partition(":")[0].strip()) + "."
+            if not point.name.startswith(prefix):
+                warnings.warn(f"component plugin {point.name!r} ({point.value}) was skipped: package components are "
+                              f"named {prefix}<name>, so name the entry point {prefix}{point.name.rpartition('.')[2]}",
+                              RuntimeWarning, stacklevel=3)
+                continue
+            before = set(self.user)
+            try:
+                loaded = point.load()
+                if point.name not in self.user and not set(self.user) - before:
+                    self.register(loaded, name=point.name)
+            except Exception as error:
+                warnings.warn(f"component plugin {point.name!r} ({point.value}) failed to load: {error}",
+                              RuntimeWarning, stacklevel=3)
+                continue
+            for name in set(self.user) - before:
+                if not name.startswith(prefix):
+                    self.unregister(name)
+                    warnings.warn(f"component {name!r} from {point.value} was skipped: package components are named "
+                                  f"{prefix}<name>", RuntimeWarning, stacklevel=3)
+        return True
+
+    def category_of(self, name: str) -> str | None:
+        """The category the component saved as *name* declared, or None.
+
+        Parameters
+        ----------
+        name : str
+            The saved name.
+
+        Returns
+        -------
+        str or None
+            The category (``"shapes"``, ``"layout"``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.component.category_of("star"), svg.registry.component.category_of("vstack")
+        ('shapes', 'layout')
+        """
+        item = self.get(name)
+        if isinstance(item, FunctionComponent):
+            return item.category
+        found = item.__dict__.get(_CATEGORY)
+        return found if isinstance(found, str) else None
+
+    def example(self, name: str) -> Element | None:
+        """A small example of the component saved as *name*, from its declared example call, or None.
+
+        The example is a zero-argument function returning the element, keyword arguments (a mapping) or
+        positional ones (a sequence). A component without one is called with no arguments; one that needs
+        arguments then has no example.
+
+        Parameters
+        ----------
+        name : str
+            The saved name.
+
+        Returns
+        -------
+        Element or None
+            A new element.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> type(svg.registry.component.example("star")).__name__
+        'Star'
+        """
+        from ..model.elements.core import Element
+
+        item = self.get(name)
+        example = item.example if isinstance(item, FunctionComponent) else item.__dict__.get(_EXAMPLE)
+        if example is None:
+            try:
+                made = item()
+            except TypeError:
+                return None
+        elif callable(example):
+            made = example()
+        elif isinstance(example, Mapping):
+            made = item(**{key: _fresh(value) for key, value in example.items()})
+        else:
+            made = item(*(_fresh(value) for value in example))
+        return made if isinstance(made, Element) else None
+
+    def lineage(self, cls: Maker) -> builtins.list[str]:
         """The saved names of *cls* and its component ancestors, nearest first.
 
         Parameters
         ----------
-        cls : type
-            An element class.
+        cls : type or FunctionComponent
+            An element class or a function component (whose lineage is its own name).
 
         Returns
         -------
         list of str
-            The names; empty for a class that is not a component.
+            The names; empty for one that is not a component.
 
         Examples
         --------
@@ -143,6 +333,8 @@ class ComponentRegistry(Registry[type]):
         >>> _ = svg.registry.component.unregister("doc-column")
         """
         names: builtins.list[str] = []
+        if isinstance(cls, FunctionComponent):
+            return [cls.name] if self.find(cls.name, plugins=False) is cls else []
         for klass in cls.__mro__:
             if _OFF in klass.__dict__:
                 break
@@ -233,6 +425,8 @@ class ComponentRegistry(Registry[type]):
         True
         """
         cls = self.get(name)
+        if isinstance(cls, FunctionComponent):
+            cls = cls.function
         try:
             found = inspect.signature(cls)
             signature = f"({', '.join(str(p.replace(annotation=p.empty)) for p in found.parameters.values())})"
@@ -247,6 +441,104 @@ class ComponentRegistry(Registry[type]):
 
 
 COMPONENTS = ComponentRegistry()
+
+
+def _fresh(value: Any) -> Any:
+    """A copy of an element in an example call (examples are called again for every sheet)."""
+    clone = getattr(value, "clone", None)
+    return clone() if callable(clone) and not isinstance(value, type) else value
+
+
+def describe_component(item: Maker, *, category: str | None, example: Example) -> None:
+    """Set the category and example call of a component class or function component."""
+    if isinstance(item, FunctionComponent):
+        item.category, item.example = category, example
+        return
+    type.__setattr__(item, _CATEGORY, category)
+    type.__setattr__(item, _EXAMPLE, example)
+
+
+class _Decorator(Protocol):
+    @overload
+    def __call__(self, target: C, /) -> C: ...
+    @overload
+    def __call__(self, target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
+
+
+@overload
+def component(target: C, /) -> C: ...
+@overload
+def component(target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
+@overload
+def component(name: str | None = None, /, *, category: str | None = None,
+              example: Example = None) -> _Decorator: ...
+def component(target: type | Callable[..., Any] | str | None = None, /, *, category: str | None = None,
+              example: Example = None) -> Any:
+    """Make a function or an element class a component: saved files keep its arguments and open as it again.
+
+    On a function that returns an element, calling it returns the element and records the call; saving and
+    opening the file calls the function again with the same arguments. On a class it does what
+    ``component="name"`` on the class line does, plus the category and example. Used bare
+    (``@svg.component``) the saved name is the module path; ``@svg.component("brand.badge")`` sets one.
+
+    Parameters
+    ----------
+    target : callable or type or str, optional
+        The function or class, when used bare; or the name saved in files. Defaults to None, the module path.
+    category : str, optional
+        The group it is listed under in ``svg.components.swatches()``. Defaults to None.
+    example : callable or mapping or sequence, optional
+        A small example for the swatch sheet: a function returning it (``lambda: badge("New")``), or keyword
+        (a mapping) or positional (a sequence) arguments to call the component with. Defaults to None, which
+        calls it with no arguments.
+
+    Returns
+    -------
+    FunctionComponent or type or callable
+        The function component, the class, or a decorator that makes one.
+
+    Raises
+    ------
+    ValueError
+        If the name is taken by another component; the message names its owner.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> @svg.component("doc.badge", category="labels", example={"text": "New"})
+    ... def badge(text: str, color: str = "teal") -> svg.Group:
+    ...     return svg.group(svg.rect(0, 0, 40, 16, rx=8, fill=color), svg.text(text, x=20, y=12))
+    >>> doc = svg.Document(60, 20)
+    >>> _ = doc.add(badge("New"))
+    >>> reopened = svg.Document.from_string(doc.to_string())
+    >>> '"doc.badge"' in reopened.to_string()
+    True
+    >>> _ = svg.registry.component.unregister("doc.badge")
+
+    Notes
+    -----
+    The function's arguments are saved as data, like a class's constructor arguments (see the Components
+    guide). Inside a package, name components ``<package>.<name>`` so they load through entry points.
+    """
+    name = target if isinstance(target, str) else None
+
+    def apply(item: Any) -> Any:
+        if isinstance(item, type):
+            label = name or COMPONENTS.name_of(item)
+            old = item.__dict__.get(_NAME)
+            if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
+                COMPONENTS.unregister(old)
+            made = COMPONENTS.claim(item, label)
+        elif callable(item):
+            made = COMPONENTS.claim(FunctionComponent(item, name or _qualified(item)), name or _qualified(item))
+        else:
+            raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
+        describe_component(made, category=category, example=example)
+        return made
+
+    if target is None or name is not None:
+        return apply
+    return apply(target)
 
 
 def record_calls(cls: type) -> None:
@@ -288,6 +580,14 @@ def declare(cls: type, component: str | bool | None, native: Mapping[str, Callab
     if native:
         for format, writer in native.items():  # noqa: A001
             COMPONENTS.native(cls, format, writer)
+
+
+def maker_of(element: Any) -> Maker | None:
+    """What *element* is saved as: the function component that returned it, else its component class, or None."""
+    made = element.__dict__.get(MADE_BY)
+    if made is not None and COMPONENTS.find(made[0].name, plugins=False) is made[0]:
+        return made[0]  # type: ignore[no-any-return]
+    return component_class(type(element))
 
 
 def component_class(cls: type) -> type | None:
@@ -339,6 +639,7 @@ def to_plain(element: Any) -> Any:
     with settled(element):
         copy = element.clone()
     for node in list(copy.iter()):
+        node.__dict__.pop(MADE_BY, None)
         core = _core(type(node))
         if core is type(node):
             continue

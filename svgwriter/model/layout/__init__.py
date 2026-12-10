@@ -21,7 +21,9 @@ True
 
 from __future__ import annotations
 
-from ..._internal._component import COMPONENTS
+from typing import Any
+
+from ..._internal._component import COMPONENTS, describe_component
 from ._frame import Frame, settle, settled
 from ._grid import Grid
 from ._items import item
@@ -29,6 +31,17 @@ from ._overlay import Overlay
 from ._stack import HStack, Spacer, Stack, VStack
 from ._text import TextBlock
 
+
+def _parts() -> list[Any]:
+    from ..elements.shapes import Circle, Rect
+
+    return [Circle(0, 0, 8, fill="#0ea5e9"), Rect(0, 0, 24, 12, fill="#f59e0b"), Circle(0, 0, 6, fill="#10b981")]
+
+
+for _cls, _example in ((VStack, lambda: VStack(*_parts(), gap=4)), (HStack, lambda: HStack(*_parts(), gap=4)),
+                       (Overlay, lambda: Overlay(*_parts())), (Grid, lambda: Grid(*_parts(), _parts()[1], columns=2, gap=4)),
+                       (Spacer, None), (TextBlock, ("Text",))):
+    describe_component(_cls, category="layout", example=_example)
 COMPONENTS.seal()
 
 __all__ = ["Frame", "Grid", "HStack", "Overlay", "Spacer", "Stack", "TextBlock", "VStack", "item", "settle",

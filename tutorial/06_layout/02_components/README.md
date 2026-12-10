@@ -1,7 +1,7 @@
 # Components
 
 You will build: a dial of your own as a class, saved to a file and opened again as the same class, ready to
-change, plus objects from your own code that draw themselves.
+change, a label made by a function component, plus objects from your own code that draw themselves.
 
 Run it from this folder with ``python components.py``, or open ``components.ipynb``.
 
@@ -73,6 +73,31 @@ print([type(element).__name__ for element in plain])
 ['Rect', 'Group', 'Group', 'Group']
 ```
 
+A function can be a component too. `@svg.component` records each call, so the file keeps the arguments
+and opening it calls the function again. The name in quotes is what the file saves.
+
+```python
+@svg.component("tutorial.tag")
+def tag(text: str, color: str = "#6366f1") -> svg.Group:
+    """A rounded label."""
+    return svg.group(svg.rect(0, 0, 90, 28, rx=14, fill=color),
+                     svg.text(text, x=45, y=19, font_size=14, text_anchor="middle", fill="white", font_family=FONT))
+
+
+tags = svg.Document(210, 40)
+tags.add(tag("Draft")).translate(5, 6)
+tags.add(tag("Shipped", color="#10b981")).translate(115, 6)
+tags.save("02_tags.svg")
+print(open("02_tags.svg", encoding="utf-8").read().count('"tutorial.tag"'), "tags saved with their arguments")
+tags
+```
+
+```text
+2 tags saved with their arguments
+```
+
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="210"></p>
+
 Your own classes can also draw themselves without subclassing: a `__svgwriter__` method returns what to
 draw, and `add` accepts the object.
 
@@ -116,7 +141,7 @@ board.add(opened[1].clone()).place(320, 15, at="top_left")
 board
 ```
 
-<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="440"></p>
+<p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="440"></p>
 
 Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/) writes arrows and
 gradients once and reuses them.
