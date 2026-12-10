@@ -15,7 +15,7 @@ import svgwriter as svg
 # %% [markdown]
 # Each slide lives in `scenes/`: `LessonSlide` (`scenes/base.py`) holds what they share (the 720p size, the
 # frame rate, the `speed` time scale, the background and a heading that fades in and stays in front), so
-# every scene only draws its content. The planets' orbits use the project's `orbit` behaviour, the planet
+# every scene only draws its content. The planets' orbits use the project's `orbit` per-frame animation, the planet
 # table comes from `data.py` and the Betelgeuse slide counts Suns on `components.Counter`.
 #
 # `scenes` is the project's entry: one slide (and clip) each. Two controls, a time scale and which clip, drive the same

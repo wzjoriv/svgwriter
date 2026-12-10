@@ -32,7 +32,7 @@ def runs_of(positions: Sequence[int]) -> list[tuple[int, int]]:
 
 
 class SelectionMotion:
-    """``selection.animate``: each animation preset or behavior runs on the layer of every run of the selection.
+    """``selection.animate``: each animation runs on the layer of every run of the selection.
 
     Every :attr:`Element.animate <svgwriter.model.elements.Element.animate>` preset is here with its own
     arguments; each call returns this object to chain.
@@ -59,7 +59,7 @@ class SelectionMotion:
         self.motions = tuple(motions)
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> SelectionMotion:
-        """Run the animation preset or behavior registered as *name* on every run: ``sel.animate("fade_in", 1)``."""
+        """Run the animation registered as *name* on every run: ``sel.animate("fade_in", 1)``."""
         for motion in self.motions:
             motion(name, *args, **options)
         return self

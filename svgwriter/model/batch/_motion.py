@@ -17,7 +17,7 @@ __all__ = ["BatchMotion"]
 
 
 def _timing_name(preset: Callable[..., Any]) -> str | None:
-    """The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (behaviors)."""
+    """The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (per-frame animations)."""
     try:
         parameters = inspect.signature(preset).parameters
     except (TypeError, ValueError):

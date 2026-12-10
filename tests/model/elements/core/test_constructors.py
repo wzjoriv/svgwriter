@@ -66,10 +66,10 @@ def test_small_fixes() -> None:
 
 
 class TestUnknownAttributeHints:
-    def test_animation_and_behavior_presets_point_at_animate(self):
+    def test_animations_point_at_animate(self):
         with pytest.raises(AttributeError, match=r"fade_out is an animation; use element\.animate\.fade_out"):
             svg.text("A").fade_out()
-        with pytest.raises(AttributeError, match=r"wiggle is a behavior; use element\.animate\.wiggle"):
+        with pytest.raises(AttributeError, match=r"wiggle is an animation; use element\.animate\.wiggle"):
             _ = svg.rect(0, 0, 1, 1).wiggle
 
     def test_close_matches_cover_methods_attributes_and_presets(self):

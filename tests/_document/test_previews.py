@@ -143,7 +143,7 @@ def _objects() -> dict[str, object]:
         "marker": svg.registry.marker.get("arrow")(),
         "themes": svg.themes,
     }
-    for name in ("animation", "behavior", "converter", "effect", "event", "filter", "font", "gradient", "interaction",
+    for name in ("animation", "converter", "effect", "event", "filter", "font", "gradient", "interaction",
                  "interpolator", "marker", "path_effect", "pattern", "shape", "size"):
         objects[f"registry_{name}"] = getattr(svg.registry, name)
     return objects

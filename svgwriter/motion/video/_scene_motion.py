@@ -1,5 +1,5 @@
 """
-Python motion in a scene: attaching behaviors, running them each frame, and baking everything into SMIL.
+Python motion in a scene: attaching per-frame animations, running them each frame, and baking everything into SMIL.
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ E = TypeVar("E", bound="Element")
 
 
 class SceneMotion:
-    """Behaviors and baking, mixed into :class:`~svgwriter.Scene`."""
+    """Per-frame animations and baking, mixed into :class:`~svgwriter.Scene`."""
 
     fps: float
     duration: float | None
-    _behaviors: list[tuple[Element, Callable[..., None], tuple[Any, ...], dict[str, Any]]]
+    _per_frame: list[tuple[Element, Callable[..., None], tuple[Any, ...], dict[str, Any]]]
 
     if TYPE_CHECKING:
         @property
@@ -35,23 +35,23 @@ class SceneMotion:
 
         def update(self, seconds: float) -> None: ...
 
-    def attach(self, element: E, behavior: Callable[Concatenate[E, float, P], None], *args: P.args,
+    def attach(self, element: E, animation: Callable[Concatenate[E, float, P], None], *args: P.args,
                **kwargs: P.kwargs) -> E:
-        """Run *behavior* on *element* before every frame: ``behavior(element, seconds, *args, **kwargs)``.
+        """Run the per-frame *animation* on *element* before every frame: ``animation(element, seconds, *args, **kwargs)``.
 
-        Typed with the behavior's own options, so editors complete and check them. Behaviors run in the
-        order they were attached, all before :meth:`update`. The first one attached to an element records
-        its :attr:`~svgwriter.Element.home`. ``element.animate.<name>(...)`` does the same for a behavior
-        registered with :data:`@svg.registry.behavior <svgwriter.library.registry.behavior>`.
+        Typed with the animation's own options, so editors complete and check them. Per-frame animations run
+        in the order they were attached, all before :meth:`update`. The first one attached to an element
+        records its :attr:`~svgwriter.Element.home`. ``element.animate.<name>(...)`` does the same for one
+        registered with ``@svg.registry.animation(per_frame=True)``.
 
         Parameters
         ----------
         element : Element
-            What the behavior moves; usually already in :attr:`document`.
-        behavior : callable
-            ``behavior(element, seconds, *, option=default, ...)``; it need not be registered.
+            What the per-frame animation moves; usually already in :attr:`document`.
+        animation : callable
+            ``animation(element, seconds, *, option=default, ...)``; it need not be registered.
         *args, **kwargs
-            Passed on to *behavior* after the element and the time.
+            Passed on to *animation* after the element and the time.
 
         Returns
         -------
@@ -60,7 +60,7 @@ class SceneMotion:
 
         See Also
         --------
-        bake : The behaviors as SMIL.
+        bake : The per-frame animations as SMIL.
 
         Examples
         --------
@@ -80,7 +80,7 @@ class SceneMotion:
         """
         if "_home" not in element.__dict__:
             element.__dict__["_home"] = element.clone()
-        self._behaviors.append((element, behavior, args, kwargs))
+        self._per_frame.append((element, animation, args, kwargs))
         return element
 
     _advancing: bool = False
@@ -89,21 +89,21 @@ class SceneMotion:
     def _advance(self, document: Document, seconds: float) -> None:
         self._advancing = True
         try:
-            for element, behavior, args, kwargs in self._behaviors:
-                behavior(element, seconds, *args, **kwargs)
+            for element, animation, args, kwargs in self._per_frame:
+                animation(element, seconds, *args, **kwargs)
             self.update(seconds)
         finally:
             self._advancing = False
 
     def _moves(self) -> bool:
-        """Whether Python changes the drawing over time (behaviors or an overridden update)."""
+        """Whether Python changes the drawing over time (per-frame animations or an overridden update)."""
         from .scene import Scene
 
-        return bool(self._behaviors) or type(self).update is not Scene.update
+        return bool(self._per_frame) or type(self).update is not Scene.update
 
     def bake(self, fps: float | None = None, *, duration: float | None = None,
              tolerance: float = BAKE_TOLERANCE, loop: bool | None = None) -> Document:
-        """A copy of the document whose SMIL plays what the behaviors and :meth:`update` do.
+        """A copy of the document whose SMIL plays what the per-frame animations and :meth:`update` do.
 
         The scene is sampled ``fps`` times a second. Each element's changes become ``<animate>``,
         ``<animateTransform>`` and ``<set>`` children with as few keyframes as keep every sample within
@@ -143,7 +143,7 @@ class SceneMotion:
 
         Notes
         -----
-        Baking runs the behaviors and :meth:`update` for every sample, so it leaves the scene at its last
+        Baking runs the per-frame animations and :meth:`update` for every sample, so it leaves the scene at its last
         moment. What is not expressed: an element moved to another parent, changes of an id, CSS
         declarations that are not SVG properties, an attribute removed with no initial value to return to,
         and transforms squashed flat with a skew.

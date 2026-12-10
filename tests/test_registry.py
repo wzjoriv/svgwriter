@@ -83,16 +83,14 @@ class TestRegistry:
             for method in ("register", "list", "get", "find", "unregister"):
                 assert callable(getattr(registry, method))
             names = registry.list()
-            assert names and registry.get(names[0]) is not None or registry is svg.registry.font or kind == "command"
+            assert names and registry.get(names[0]) is not None or registry is svg.registry.font
 
     def test_every_registry_lives_under_svg_registry(self) -> None:
-        from svgwriter._internal._commands import COMMANDS
-
         found = set(map(id, _kinds().values()))
-        for registry in (*svg.registry.KINDS.values(), FORMATS, COMMANDS, svg.registry.theme, svg.registry.renderer,
+        for registry in (*svg.registry.KINDS.values(), FORMATS, svg.registry.theme, svg.registry.renderer,
                          svg.registry.project_preset):
             assert id(registry) in found
-        assert {"format", "command", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())
+        assert {"format", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())
         assert {"format", "theme", "renderer", "project_preset"} <= set(dir(svg.registry))
 
     def test_catalogues_look_up_but_do_not_register(self) -> None:

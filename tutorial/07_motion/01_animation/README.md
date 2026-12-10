@@ -91,7 +91,7 @@ blocks
 <p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="200"></p>
 
 Save the animated SVG and a small GIF (`fps` and `duration` keep it light).
-Next: [7.2 Behaviors](../02_behaviors/) gives shapes motion written in Python.
+Next: [7.2 Per-frame animations](../02_behaviors/) gives shapes motion written in Python.
 
 ```python
 doc.save("01_animation.svg")

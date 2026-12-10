@@ -16,7 +16,7 @@ Scenes, frame rendering and ffmpeg encoding. `svg.Scene` is exported at the top 
    :members:
 ```
 
-## Behaviours
+## Per-frame animations
 
 ```{eval-rst}
 .. automodule:: svgwriter.motion.video.behaviors

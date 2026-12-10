@@ -79,7 +79,7 @@ blocks
 
 # %% [markdown]
 # Save the animated SVG and a small GIF (`fps` and `duration` keep it light).
-# Next: [7.2 Behaviors](../02_behaviors/behaviors.py) gives shapes motion written in Python.
+# Next: [7.2 Per-frame animations](../02_behaviors/behaviors.py) gives shapes motion written in Python.
 
 # %%
 doc.save("01_animation.svg")
