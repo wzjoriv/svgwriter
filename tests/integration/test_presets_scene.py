@@ -19,7 +19,7 @@ def presets():
     def integration_pop(motion: svg.Motion, *, dur: float = 1.0) -> svg.Motion:
         return motion.fade_in(dur)
 
-    @svg.registry.behavior
+    @svg.registry.animation(per_frame=True)
     def integration_slide(element: svg.Element, seconds: float, *, dx: float = SLIDE_PX) -> None:
         element.matrix = element.home.matrix
         element.translate(dx * seconds, 0)
@@ -27,7 +27,7 @@ def presets():
     svg.registry.size("integration-card", 320, 180)
     yield integration_badge
     for kind, name in (("shape", "integration_badge"), ("animation", "integration_pop"),
-                       ("behavior", "integration_slide"), ("size", "integration-card")):
+                       ("animation", "integration_slide"), ("size", "integration-card")):
         svg.registry.KINDS[kind].unregister(name)
 
 

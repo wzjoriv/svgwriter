@@ -195,7 +195,7 @@ class RangeEffects:
         """Animation presets for these characters only: ``text[a:b].animate.fade_in(1).spin(2)``.
 
         The characters move onto a layer of their own (see :meth:`isolate`) and the presets animate that layer,
-        so the rest of the text stays still. Behaviors (``text[a:b].animate.bob()``) attach the layer to the
+        so the rest of the text stays still. Per-frame animations (``text[a:b].animate.bob()``) attach the layer to the
         scene owning the text.
 
         Returns

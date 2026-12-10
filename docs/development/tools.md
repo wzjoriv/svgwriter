@@ -38,6 +38,7 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
 | `dev.py notebooks build` / `check` | Builds the tutorial notebooks from the `# %%` cell scripts in `tutorial/`, run so outputs are saved; `check` fails when a notebook's cells differ from its script. |
 | `dev.py svgwriter demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
 | `dev.py svgwriter demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
+| `dev.py svgwriter demo-notebooks build` | The demos' Jupyter notebooks, one beside each `main.py`. |
 | `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
 | `dev.py svgwriter snippets` | Pictures of what the docs' code snippets draw. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |

@@ -1,5 +1,5 @@
 """
-Which scene owns a document: lets ``element.animate.<behavior>`` find the scene that runs it.
+Which scene owns a document: lets ``element.animate.<name>`` find the scene that runs it.
 """
 
 from __future__ import annotations

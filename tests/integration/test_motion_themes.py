@@ -29,8 +29,8 @@ def test_morph_between_themed_shapes_keeps_the_role():
     assert ".role-shape" in doc.at(1.0).to_string()
 
 
-def test_behaviours_and_smil_play_together():
-    @svg.registry.behavior
+def test_per_frame_and_smil_play_together():
+    @svg.registry.animation(per_frame=True)
     def integration_drift(element: svg.Element, seconds: float, *, speed: float = SPEED) -> None:
         element.matrix = element.home.matrix
         element.translate(speed * seconds, 0)
@@ -51,4 +51,4 @@ def test_behaviours_and_smil_play_together():
         assert box.bbox.x == pytest.approx(SPEED * 0.5)
         assert ".role-shape" in frame.to_string()
     finally:
-        svg.registry.behavior.unregister("integration_drift")
+        svg.registry.animation.unregister("integration_drift")

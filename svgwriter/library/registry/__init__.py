@@ -1,7 +1,7 @@
 """Registries of presets, one per kind, each preset found by name.
 
-Every kind is a registry: animations, behaviors, shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects, interpolators, converters, renderers and command-line commands register by
+Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
+effects, interactions, path effects, interpolators, converters and renderers register by
 decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), events by a call
 (``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
@@ -29,11 +29,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Final
 
-from ..._internal._commands import COMMANDS
 from ..._internal._component import COMPONENTS, ComponentRegistry
 from ..._internal._presets import (
     ANIMATIONS,
-    BEHAVIORS,
     CONVERTERS,
     EFFECTS,
     EVENTS,
@@ -49,7 +47,6 @@ from ..._internal._presets import (
     SHAPES,
     SIZES,
     AnimationPresets,
-    BehaviorPresets,
     ConverterPresets,
     DefinitionPresets,
     EffectPresets,
@@ -64,7 +61,6 @@ from ..._internal._presets import (
 )
 
 animation: Final = ANIMATIONS
-behavior: Final = BEHAVIORS
 shape: Final = SHAPES
 size: Final = SIZES
 pattern: Final = PATTERNS
@@ -78,7 +74,6 @@ interpolator: Final = INTERPOLATORS
 font: Final = FONTS
 event: Final = EVENTS
 converter: Final = CONVERTERS
-command: Final = COMMANDS
 component: Final = COMPONENTS
 
 if TYPE_CHECKING:
@@ -100,7 +95,6 @@ _LAZY: Final = {
 __all__ = [
     "KINDS",
     "AnimationPresets",
-    "BehaviorPresets",
     "ComponentRegistry",
     "ConverterPresets",
     "DefinitionPresets",
@@ -114,8 +108,6 @@ __all__ = [
     "ShapePresets",
     "SizePresets",
     "animation",
-    "behavior",
-    "command",
     "component",
     "converter",
     "effect",

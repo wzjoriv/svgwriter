@@ -212,7 +212,7 @@ The entry object decides what gets drawn:
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
 | A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
 | A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
-| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `update` and behaviours baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
+| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `update` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
 
 Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
 ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.
@@ -306,7 +306,7 @@ standard library and plain HTML, follows the system's light or dark mode, and ev
 keyboard.
 
 Moving a control redraws only what the page shows, in memory: each page as SVG, each scene as animated SVG
-with its behaviors baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
+with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
 build. The page waits for a short pause in the input (`debounce_ms`) and keeps only the newest request:
 values that arrive while a drawing runs are merged, the latest win, and a stale answer is dropped. The
 status line under the drawing gives the time each drawing took; an error shows its traceback there too,

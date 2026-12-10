@@ -1,4 +1,4 @@
-# Behaviors
+# Per-frame animations
 
 You will build: a workshop of turning gears, a wobbling sign and a counter, written once in Python and saved
 as an SVG that plays in any browser.
@@ -9,8 +9,9 @@ Run it from this folder with ``python behaviors.py``, or open ``behaviors.ipynb`
 import svgwriter as svg
 ```
 
-A behavior is a function that sets up a shape for a given time. `@svg.registry.behavior` gives it a name,
-so any shape can use it as `shape.animate.turn()`. `element.home` is the shape as it started.
+A per-frame animation is a function that sets up a shape for a given time; a scene runs it before every
+frame. `@svg.registry.animation(per_frame=True)` gives it a name, so any shape can use it as
+`shape.animate.turn()`, beside the ready-made animations. `element.home` is the shape as it started.
 
 ```python
 INK = "#1f2937"
@@ -19,14 +20,14 @@ STEEL = "#64748b"
 BRASS = "#d97706"
 
 
-@svg.registry.behavior
+@svg.registry.animation(per_frame=True)
 def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
     """Turn about the anchor at *speed* degrees per second."""
     element.matrix = element.home.matrix
     element.rotate(speed * seconds)
 ```
 
-The scene gives each shape its behavior in `build`: the gears turn, and the sign uses the built-in
+The scene gives each shape its animation in `build`: the gears turn, and the sign uses the built-in
 `wiggle`. `update` still runs on every frame for anything else, here a clock showing the time.
 
 ```python

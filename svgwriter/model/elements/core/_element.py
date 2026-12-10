@@ -275,9 +275,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     @property
     def home(self) -> Element:
-        """The element as it was when its first behavior was attached: a detached copy to start each frame from.
+        """The element as it was when its first per-frame animation was attached: a detached copy to start each frame from.
 
-        A behavior that sets the state from :attr:`home` (``element.matrix = element.home.matrix``, then a relative move)
+        A per-frame animation that sets the state from :attr:`home` (``element.matrix = element.home.matrix``, then a relative move)
         computes every frame afresh, so the motion never drifts and frames can be drawn in any order.
 
         Returns
@@ -288,11 +288,11 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Raises
         ------
         ValueError
-            If no behavior has been attached to this element.
+            If no per-frame animation has been attached to this element.
 
         See Also
         --------
-        svgwriter.library.registry.behavior : Write a behavior.
+        svgwriter.library.registry.animation : Write a per-frame animation with ``per_frame=True``.
 
         Examples
         --------
@@ -308,8 +308,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         """
         home = self.__dict__.get("_home")
         if home is None:
-            raise ValueError(f"<{self.tag}> has no home yet: it is recorded when a behavior is attached "
-                             "(Scene.attach or element.animate.<behavior>)")
+            raise ValueError(f"<{self.tag}> has no home yet: it is recorded when a per-frame animation is attached "
+                             "(Scene.attach or element.animate.<name>)")
         return home  # type: ignore[no-any-return]
 
     def computed(self, name: str, default: object = None) -> object:

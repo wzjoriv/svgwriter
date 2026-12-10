@@ -156,7 +156,7 @@ def _gif(scene: Scene, options: Mapping[str, Any]) -> bytes | None:
 
 
 def _baked(scene: Scene, options: Mapping[str, Any]) -> Document | None:
-    """The scene with its behaviors baked into SMIL; None when nothing moves."""
+    """The scene with its per-frame animations baked into SMIL; None when nothing moves."""
     duration = options.get("duration")
     if duration or scene.duration or animation_duration(scene.document):
         return scene.bake(options.get("fps"), duration=duration)
@@ -237,7 +237,7 @@ def page_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None
 
 
 def scene_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None) -> list[View]:
-    """Each scene of *items* as animated SVG (its behaviors baked into SMIL), without writing a file."""
+    """Each scene of *items* as animated SVG (its per-frame animations baked into SMIL), without writing a file."""
     options = config.options.get("svg", {})
     pages = sum(1 for item in items if not isinstance(item, (Scene, type)))
     with theme if theme is not None else nullcontext():

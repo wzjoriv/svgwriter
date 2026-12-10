@@ -14,7 +14,7 @@ What it shows:
 
 - `svg.Scene` classes in a `scenes/` package on a shared base, `LessonSlide` (`scenes/base.py`), which holds
   the size, frame rate, background, heading and `speed`, so each slide only draws its content.
-- A project behaviour (`animations/orbit.py`), attached to every planet, and per-frame `update` for the counter.
+- A project per-frame animation (`animations/orbit.py`), attached to every planet, and per-frame `update` for the counter.
 - One PowerPoint deck for all scenes (`pptx = { deck = true }` in `svgwriter.toml`): animations become slide
   effects, and the quiz answers use click triggers (`animate.on("click", card)`).
 - Baking: the SVG of each slide plays in a browser like the GIF.

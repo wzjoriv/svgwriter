@@ -31,7 +31,7 @@ BLOBS = (           # radius, loop width, loop height, turns, phase; the first i
 )
 
 # %% [markdown]
-# The `drift` behaviour from `animations/` moves each circle; `self.attach` checks its options. Every
+# The `drift` per-frame animation from `animations/` moves each circle; `self.attach` checks its options. Every
 # loop is a whole number of turns in one period, so the GIF and the baked SVG loop seamlessly. A faster
 # `speed` shortens the period, so the loop stays seamless at any speed.
 

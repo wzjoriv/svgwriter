@@ -6,7 +6,7 @@ that types itself out and a little star that wobbles, saved as an animated SVG a
 Run it from this folder with ``python animated_title.py``, or open ``animated_title.ipynb``; the SVG plays in
 the notebook.
 
-Skills from this module: ready-made animations (lesson 1), behaviors (lesson 2) and scenes that move
+Skills from this module: ready-made animations (lesson 1), per-frame animations (lesson 2) and scenes that move
 from Python frame by frame (lesson 3).
 """
 
@@ -23,10 +23,10 @@ SPACE, PLANET, MOON, TEXT = "#0b1026", "#7c3aed", "#fde68a", "#f8fafc"
 FONT = "Arial, Helvetica, sans-serif"
 
 # %% [markdown]
-# A behavior of our own: `orbit` moves a shape round a centre, a full turn every `period` seconds.
+# A per-frame animation of our own: `orbit` moves a shape round a centre, a full turn every `period` seconds.
 
 # %%
-@svg.registry.behavior
+@svg.registry.animation(per_frame=True)
 def orbit(element: svg.Element, seconds: float, *, center: tuple[float, float] = (0, 0), radius: float = 50,
           period: float = 3.0) -> None:
     """Circle round *center* at *radius*, one turn per *period*."""

@@ -16,10 +16,6 @@ def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
     return motion.move_by(0, -height)
 
 
-def _behavior(element: svg.Element, seconds: float) -> None:
-    element.set("data-t", seconds)
-
-
 def _element(**options: Any) -> svg.Element:
     return svg.rect(0, 0, 4, 4, **options)
 
@@ -46,7 +42,7 @@ class _Converter(svg.Converter):
 
 
 ENTRIES: dict[str, Any] = {
-    "animation": _animation, "behavior": _behavior, "shape": _element, "pattern": _definition,
+    "animation": _animation, "shape": _element, "pattern": _definition,
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
     "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
 }
