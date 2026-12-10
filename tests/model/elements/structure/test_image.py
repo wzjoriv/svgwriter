@@ -13,14 +13,14 @@ from svgwriter.model.elements.structure import Pixels
 class TestConstruction:
     def test_rgb_float_is_opaque_scalar_alpha(self) -> None:
         img = svg.Image(np.full((2, 3, 3), 0.5))
-        assert img.color.shape == (2, 3, 3) and img.color.dtype == np.float32 and img.alpha == 1.0
+        assert img.to_array().shape == (2, 3, 3) and img.to_array().dtype == np.float32 and img.alpha == 1.0
         assert (img.width, img.height) == (3, 2) and img.shape == (2, 3)
 
     def test_rgba_uint8_splits_alpha(self) -> None:
         data = np.zeros((2, 2, 4), np.uint8)
         data[..., 3] = [[255, 0], [128, 255]]
         img = svg.Image(data)
-        assert img.color.shape == (2, 2, 3) and img.alpha.shape == (2, 2, 1)
+        assert img.to_array().shape == (2, 2, 3) and img.alpha.shape == (2, 2, 1)
         assert img.alpha[1, 0, 0] == pytest.approx(128 / 255)
 
     def test_opaque_rgba_compacts_to_scalar(self) -> None:
@@ -36,16 +36,16 @@ class TestConstruction:
 
     def test_grayscale_and_gray_alpha(self) -> None:
         g = svg.Image(np.linspace(0, 1, 6).reshape(2, 3))
-        assert g.color.shape == (2, 3, 1)
+        assert g.to_array().shape == (2, 3, 1)
         ga = svg.Image(np.dstack([np.zeros((2, 3)), np.eye(2, 3)]))
-        assert ga.color.shape == (2, 3, 1) and ga.alpha.shape == (2, 3, 1)
+        assert ga.to_array().shape == (2, 3, 1) and ga.alpha.shape == (2, 3, 1)
         assert g.rgba().shape == (2, 3, 4)
 
     @pytest.mark.parametrize("alpha", [0.5, np.full((2, 3), 0.5), np.full((2, 3, 1), 0.5), np.full((1, 3), 0.5)])
     def test_uniform_alpha_compacts_to_float(self, alpha: object) -> None:
         img = svg.Image(np.zeros((2, 3, 3)), alpha=alpha)
         assert img.alpha == 0.5 and isinstance(img.alpha, float)
-        assert (img.color * img.alpha).shape == (2, 3, 3)
+        assert (img.to_array() * img.alpha).shape == (2, 3, 3)
 
     @pytest.mark.parametrize(("alpha", "stored"), [
         (np.linspace(0, 1, 3), (1, 3, 1)),
@@ -64,7 +64,7 @@ class TestConstruction:
         expected = svg.Image(np.dstack([color, full[..., 0]]))
         assert np.array_equal(img.rgba(), expected.rgba())
         assert img.encode("png") == expected.encode("png")
-        assert (img.color * img.alpha).shape == (2, 3, 3)
+        assert (img.to_array() * img.alpha).shape == (2, 3, 3)
         assert img.pixels.clone() == img.pixels
 
     @pytest.mark.parametrize("alpha", [np.zeros(2), np.zeros((3, 1)), np.zeros((2, 2)), np.zeros((2, 3, 3)),
@@ -95,11 +95,13 @@ class TestConstruction:
 class TestEditing:
     def test_in_place_and_assignment(self) -> None:
         img = svg.Image(np.zeros((2, 2, 3)))
-        img.color[0, 0] = (1, 0, 0)
+        values = img.to_array()
+        values[0, 0] = (1, 0, 0)
+        img.color = svg.Color(values)
         img.alpha = np.array([[1, 0.5], [1, 1]])
         assert np.allclose(img.rgba()[0, 1, 3], 0.5) and np.allclose(img.rgba()[0, 0], (1, 0, 0, 1))
-        img.color = np.ones((2, 2, 3), np.uint8) * 255
-        assert np.allclose(img.color, 1) and img.alpha.shape == (2, 2, 1)
+        img.color = svg.Color(np.ones((2, 2, 3)))
+        assert np.allclose(img.to_array(), 1) and img.alpha.shape == (2, 2, 1)
 
     def test_linked_image_has_no_pixels(self) -> None:
         img = svg.Image("pic.png", 0, 0, 10, 10)
@@ -126,7 +128,7 @@ class TestRoundTrip:
         path = tmp_path / "x.png"
         path.write_bytes(svg.Image(np.ones((3, 4, 3)) * 0.2).encode("png"))
         img = svg.Image.open(path, x=1)
-        assert img.shape == (3, 4) and (img.x, img.width) == (1, 4) and np.allclose(img.color, 0.2, atol=0.01)
+        assert img.shape == (3, 4) and (img.x, img.width) == (1, 4) and np.allclose(img.to_array(), 0.2, atol=0.01)
         assert img.encode("jpeg")[:2] == bytes.fromhex("ffd8")
         with pytest.raises(ValueError, match="decode"):
             Pixels.decode(b"junk")
@@ -142,7 +144,7 @@ class TestToImage:
         c = svg.Circle(10, 10, 5, fill="red")
         img = c.to_image(scale=2)
         assert img.shape == (20, 20) and img.bbox == (5, 5, 10, 10)
-        assert np.allclose(img.color[10, 10], (1, 0, 0)) and img.alpha[0, 0, 0] == 0
+        assert np.allclose(img.to_array()[10, 10], (1, 0, 0)) and img.alpha[0, 0, 0] == 0
 
     def test_opaque_background_compacts_alpha(self) -> None:
         assert svg.Rect(0, 0, 3, 3, fill="red").to_image(background="white", padding=1).alpha == 1.0
@@ -226,7 +228,7 @@ def test_opened_jpeg_embeds_near_its_file_size(tmp_path) -> None:
 def test_edited_jpeg_falls_back_to_png(tmp_path) -> None:
     path = _photo(tmp_path)
     inplace = svg.Image.open(path)
-    inplace.color[0, 0, 0] = 1.0
+    inplace.color = inplace.color.lighten(0.1)
     assert inplace.pixels.svg_value().startswith("data:image/png;base64,")
     faded = svg.Image.open(path)
     faded.alpha = 0.5
@@ -241,7 +243,7 @@ def test_jpeg_format_option(tmp_path) -> None:
     high = svg.Image(pixels, format="jpeg", quality=95)
     assert low.pixels.svg_value().startswith("data:image/jpeg;base64,")
     assert len(low.pixels.svg_value()) < len(high.pixels.svg_value()) < png
-    low.color = pixels * 0.5
+    low.color = svg.Color(pixels * 0.5)
     assert low.pixels.svg_value().startswith("data:image/jpeg;base64,")
     assert svg.Image(pixels, alpha=0.5, format="jpeg").pixels.svg_value().startswith("data:image/png;base64,")
     with pytest.raises(ValueError):

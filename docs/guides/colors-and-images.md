@@ -198,10 +198,11 @@ with a profile (`icc=`), see [Print and colour](print-and-colour.md#colour-profi
 
 ## Images are numpy arrays
 
-`svg.Image(array)` embeds pixels. They are stored as `color`, a float32 sRGB `(H, W, 3)` array (or
-`(H, W, 1)` for grayscale), and `alpha`, which is the scalar `1.0` when the image is opaque,
-a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
-shape given (a row, column or full grid) with a trailing axis, so `color * alpha` always broadcasts.
+`svg.Image(array)` embeds pixels. They are stored as float32 sRGB channels, `(H, W, 3)` (or
+`(H, W, 1)` for grayscale), read with `img.to_array()`, and `alpha`, which is the scalar `1.0` when the
+image is opaque, a float when it is uniform, and otherwise a float32 array that broadcasts against the
+pixels, kept in the shape given (a row, column or full grid) with a trailing axis. `img.color` is the
+pixels as a `(H, W)` `svg.Color` with their alpha, for colour maths.
 
 ```python
 import numpy as np
@@ -209,8 +210,8 @@ import numpy as np
 y, x = np.mgrid[0:64, 0:64] / 63
 img = svg.Image(np.dstack([x, y, 1 - x]), 10, 10, 80, 80)        # floats 0..1
 img.alpha = np.clip(1.4 - 2 * np.hypot(x - 0.5, y - 0.5), 0, 1)  # (H, W) broadcasts
-img.color[..., 0] *= 0.5                                         # edit in place
-print(img.shape, img.color.dtype, img.alpha.shape)
+img.color = img.color.darken(0.2)                                # a (64, 64) Color
+print(img.shape, img.color.shape, img.alpha.shape)
 data = img.encode("png")
 ```
 
@@ -262,13 +263,12 @@ CSS Color 5. For real print data pass the printer's ICC profile instead, which g
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 
-`pixels.color` reads the pixels as a `(H, W)` colour array with their alpha, and assigning one in any
-space writes it back:
+`img.color` (the same as `img.pixels.color`) reads the pixels as a `(H, W)` colour array with their
+alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:
 
 ```python
-pixels = img.pixels
-pixels.color = pixels.color.to("oklch").mix("white", 0.3, space="oklch")
-softer = svg.Image(img.pixels.color.lighten(0.1))
+img.color = img.color.to("oklch").mix("white", 0.3, space="oklch")
+softer = svg.Image(img.color.lighten(0.1))
 ```
 
 ## Patterns

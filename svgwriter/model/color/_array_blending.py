@@ -82,7 +82,7 @@ def mix_arrays(start: np.ndarray, start_alpha: np.ndarray, end: np.ndarray, end_
     second = _premultiply(end, end_alpha, hue_at)
     mixed = _premultiply(first + (second - first) * weight[..., None], alpha, hue_at, inverse=True)
     if hue_at is not None:
-        lost_start, lost_end = _powerless(target, first), _powerless(target, second)
+        lost_start, lost_end = _powerless(target, start), _powerless(target, end)
         low = np.where(lost_start & ~lost_end, end[..., hue_at], start[..., hue_at])
         high = np.where(lost_end & ~lost_start, start[..., hue_at], end[..., hue_at])
         low, high = _hue_pair(low, high, method)

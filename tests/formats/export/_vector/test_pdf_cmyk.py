@@ -194,7 +194,7 @@ def test_cmyk_jpeg_from_another_press_keeps_its_profile(tmp_path, cmyk_press):
 
 def test_edited_jpeg_is_separated_again(tmp_path, cmyk_press):
     picture = opened(tmp_path, cmyk_jpeg())
-    picture.color[0, 0] = 0.0
+    picture.color = picture.color.darken(1.0)
     doc = svg.Document(20, 20)
     doc.add(picture)
     (image,) = images(doc.export("pdf", icc=cmyk_press))

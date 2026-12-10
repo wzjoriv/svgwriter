@@ -82,8 +82,8 @@ def test_image_pixels_composite_pixel_for_pixel():
     b = svg.Image(np.full((4, 4, 3), 0.5), x=3, y=2)
     product = a.pixels * b.pixels
     assert product.shape == (4, 4)
-    np.testing.assert_allclose(product.color, 0.25)
-    assert a.color[0, 0, 0] == 0.5
+    np.testing.assert_allclose(product.to_array(), 0.25)
+    assert a.to_array()[0, 0, 0] == 0.5
     assert a.pixels.composite(b.pixels, "multiply") == product
 
 

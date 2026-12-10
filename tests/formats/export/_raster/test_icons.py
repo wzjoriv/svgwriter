@@ -51,7 +51,7 @@ class TestIcons:
         assert icon.format == "ICNS" and data[:4] == b"icns" and int.from_bytes(data[4:8], "big") == len(data)
         (tmp_path / "a.icns").write_bytes(data)
         back = svg.Document.open(tmp_path / "a.icns")
-        assert back[0].shape == (512, 512) and np.allclose(back[0].color[256, 256], (1, 1, 1), atol=0.02)
+        assert back[0].shape == (512, 512) and np.allclose(back[0].to_array()[256, 256], (1, 1, 1), atol=0.02)
 
     def test_invalid_sizes(self) -> None:
         with pytest.raises(ValueError, match="1..256"):

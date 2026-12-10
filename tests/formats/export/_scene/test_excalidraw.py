@@ -36,7 +36,7 @@ class TestImport:
         assert [t.characters for t in text] == ["Hello", "Excalidraw"] and "Virgil" in str(text[0].get("font-family"))
         image = doc[5]
         assert image.shape == (4, 4) and image.get("opacity") == 0.6
-        assert np.allclose(image.color[0, 0], (1, 0.5, 0), atol=0.01)
+        assert np.allclose(image.to_array()[0, 0], (1, 0.5, 0), atol=0.01)
 
     def test_deleted_skipped_and_bad_input(self) -> None:
         assert all(e.get("width") != 5 for e in scene())

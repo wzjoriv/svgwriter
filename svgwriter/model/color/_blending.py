@@ -233,14 +233,16 @@ class ColorBlending(ColorChannels):
         alpha = self.a + (other.a - self.a) * weight
         start, end = self.coords(space), other.coords(space)
         hue_at = HUE_CHANNEL.get(target)
+        lost_start = target in HUE_CHANNEL and _powerless(target, start)
+        lost_end = target in HUE_CHANNEL and _powerless(target, end)
         start, end = _premultiplied(start, self.a, hue_at), _premultiplied(end, other.a, hue_at)
         mixed = _unpremultiplied(_lerp(start, end, weight), alpha, hue_at)
         if target in HUE_CHANNEL:
             index = HUE_CHANNEL[target]
             first, second = start[index], end[index]
-            if _powerless(target, start) and not _powerless(target, end):
+            if lost_start and not lost_end:
                 first = second
-            elif _powerless(target, end) and not _powerless(target, start):
+            elif lost_end and not lost_start:
                 second = first
             first, second = hue_pair(first, second, method)
             channels = list(mixed)

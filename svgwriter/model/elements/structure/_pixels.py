@@ -46,8 +46,8 @@ def _normalize(array: np.ndarray, *, bounded: bool = False) -> np.ndarray:
 class Pixels(PixelCompositing, Drawable):
     """Image data: color channels plus a broadcastable alpha.
 
-    ``color`` is ``(H, W, C)`` with ``C`` in {1, 3} and ``alpha`` broadcasts
-    to it. Both are in ``0..1``. A fully opaque image keeps ``alpha`` as the
+    The channels are ``(H, W, C)`` with ``C`` in {1, 3} (:meth:`to_array`) and ``alpha`` broadcasts
+    to them; :attr:`color` reads both as a ``(H, W)`` :class:`~svgwriter.Color`. Both are in ``0..1``. A fully opaque image keeps ``alpha`` as the
     scalar ``1.0`` and a uniform one as a float; otherwise alpha is a
     ``float32`` array kept in the shape given (a row, column or full grid),
     so it stays small. Written as a PNG ``data:`` URI, except pixels decoded
@@ -442,7 +442,7 @@ class Pixels(PixelCompositing, Drawable):
         """Alpha: ``1.0`` when opaque, else a float or ``float32`` array that broadcasts against the pixels.
 
         Arrays are kept in the shape given (a row, column or full grid) with
-        a trailing axis, so ``color * alpha`` broadcasts.
+        a trailing axis, so it broadcasts against :meth:`to_array`.
 
         Examples
         --------

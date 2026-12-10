@@ -159,7 +159,7 @@ class TestPixels:
         colors = pixels.color.to("oklch")
         assert colors.shape == (4, 5) and colors.space == "oklch" and colors.alpha.shape == (4, 5)
         back = svg.Image(colors)
-        np.testing.assert_allclose(back.color, photo.color, atol=1e-5)
+        np.testing.assert_allclose(back.to_array(), photo.to_array(), atol=1e-5)
         np.testing.assert_allclose(np.broadcast_to(back.alpha, (4, 5, 1)), np.broadcast_to(photo.alpha, (4, 5, 1)))
 
     def test_setter_keeps_or_replaces_alpha(self):
@@ -215,3 +215,14 @@ class TestGradients:
         assert gradient.at(0.5).hex == "#808080"
         gradient.set("color-interpolation", "linearRGB")
         assert gradient.at(0.5).hex == "#bcbcbc"
+
+
+@pytest.mark.parametrize("space", POLAR)
+def test_translucent_grey_takes_the_other_hue(space):
+    hue = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}[space]
+    grey = svg.Color.parse("rgb(128 128 128 / 0.5)")
+    blended = grey.mix("blue", 0.5, space=space)
+    assert blended.coords(space)[hue] == pytest.approx(svg.colors.blue.coords(space)[hue], abs=1e-4)
+    array = svg.Color([grey, grey]).mix("blue", 0.5, space=space)
+    assert array.hex.tolist() == [blended.hex, blended.hex]
+    np.testing.assert_allclose(array.coords(space)[:, hue], blended.coords(space)[hue], atol=1e-4)
