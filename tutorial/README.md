@@ -11,9 +11,9 @@ small project that puts them together. Some lessons need an extra: `pip install 
 PowerPoint, `[math]` for formulas, `[widget]` for notebook controls and `[fonts]` for making fonts.
 
 **Start here: [1.1 Your first drawing](01_basics/01_first_drawing/).** Each lesson folder holds a script, a
-notebook of the same name that shows every step as a picture, and any sample files it opens. Run a script
-from its folder, for example `cd tutorial/01_basics/01_first_drawing && python first_drawing.py`; it saves its
-pictures there.
+notebook of the same name that shows every step as a picture, and an `assets/` folder for the photos and
+sample files it opens. Run a script from its folder, for example
+`cd tutorial/01_basics/01_first_drawing && python first_drawing.py`; it saves its pictures there.
 
 ## Short path
 
@@ -76,11 +76,11 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | **8** | **[Export and interop](08_export_and_interop/)** | |
 | 8.1 | [Formats](08_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
 | 8.2 | [Print sizes and units](08_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
-| 8.3 | [PowerPoint](08_export_and_interop/03_powerpoint/) | A quarterly review deck with an editable equation |
+| 8.3 | [PowerPoint](08_export_and_interop/03_powerpoint/) | A product launch deck with a drawn product shot and an editable equation |
 | 8.4 | [Math and diagrams](08_export_and_interop/04_math_and_diagrams/) | Formulas, a Mermaid flowchart and an Excalidraw sketch |
 | 8.5 | [Charts and graphs](08_export_and_interop/05_charts/) | A board with a matplotlib chart and a network graph, and a badge drawn on a plot |
 | 8.6 | [Maps](08_export_and_interop/06_maps/) | A map of a made-up island from GeoJSON |
-| 8.7 | [Project: slide deck](08_export_and_interop/07_project_slide_deck/) | A four-slide field trip talk as PowerPoint and PDF |
+| 8.7 | [Project: slide deck](08_export_and_interop/07_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
 | **9** | **[Capstone](09_capstone/)** | |
 | 9.1 | [Projects](09_capstone/01_projects/) | Social cards for a book club, from svgwriter new to build |
 | 9.2 | [Logo](09_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |

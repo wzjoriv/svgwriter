@@ -1,24 +1,24 @@
-"""Three points, appearing one after another."""
+"""Three numbered points, appearing one after another."""
 
 import svgwriter as svg
 
 from .base import MARGIN, Slide
 
 POINTS = ("Why it matters", "What we built", "What comes next")
-FIRST = 280    # baseline of the first point
-STEP = 90      # space between points
+FIRST = 400    # baseline of the first point
+STEP = 100     # space between points
 
 
 class Agenda(Slide):
-    """A bulleted list whose points fade in one by one (PowerPoint effects in the deck)."""
+    """A numbered list whose points fade in one by one (PowerPoint effects in the deck)."""
 
-    title = "Agenda"
-    subtitle = "What this talk covers"
+    label = "Agenda"
+    title = "What this talk covers"
 
     def draw(self, doc: svg.Document) -> None:
         points = doc.group()
         for index, line in enumerate(POINTS):
             y = FIRST + index * STEP
-            points += svg.Group(svg.paths.dot(MARGIN + 12, y - 9, 10).as_role("accent"),
-                                svg.text(line, x=MARGIN + 44, y=y).as_role("text"))
+            points += svg.Group(svg.text(f"{index + 1:02d}", x=MARGIN, y=y).as_role("number"),
+                                svg.text(line, x=MARGIN + 80, y=y).as_role("text"))
         points.animate.stagger("fade_in", step=0.6, dur=0.5)
