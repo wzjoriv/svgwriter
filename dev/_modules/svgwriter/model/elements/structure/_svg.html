@@ -665,7 +665,9 @@
 
         <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
         <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"the &lt;svg&gt; has no width and height in user units to fit"</span><span class="p">)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.._behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">unsized_error</span>
+
+            <span class="k">raise</span> <span class="n">unsized_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">" to fit"</span><span class="p">)</span>
         <span class="n">new</span> <span class="o">=</span> <span class="n">fitted_box</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">view_box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">view_box</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>

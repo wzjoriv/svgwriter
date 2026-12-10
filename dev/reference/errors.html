@@ -471,6 +471,25 @@ drawn element lives in one place.</p>
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.RelativeLengthError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RelativeLengthError</span></span><a class="headerlink" href="#svgwriter.errors.RelativeLengthError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>A percentage length read where there is no viewport to resolve it against.</p>
+<p>Percentages resolve against the nearest sized viewport: a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> with a
+<code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> or a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>. A detached element, or one in an auto-sized document, has
+none. Box properties (<code class="docutils literal notranslate"><span class="pre">bbox</span></code> and the rest) return None for such elements instead of raising.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">RelativeLengthError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">50% needs a viewport to resolve against; add the element to a document with a width and height (or a viewBox), or give an absolute length</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.SVGParseError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SVGParseError</span></span><a class="headerlink" href="#svgwriter.errors.SVGParseError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
@@ -519,7 +538,7 @@ it was and what brings it back (usually importing the module that defines it).</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-errors-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-8-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -677,6 +696,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.OtherDocumentError"><code class="docutils literal notranslate"><span class="pre">OtherDocumentError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.PathSyntaxError"><code class="docutils literal notranslate"><span class="pre">PathSyntaxError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ProjectError"><code class="docutils literal notranslate"><span class="pre">ProjectError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.RelativeLengthError"><code class="docutils literal notranslate"><span class="pre">RelativeLengthError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SVGParseError"><code class="docutils literal notranslate"><span class="pre">SVGParseError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SceneError"><code class="docutils literal notranslate"><span class="pre">SceneError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SmartObjectWarning"><code class="docutils literal notranslate"><span class="pre">SmartObjectWarning</span></code></a></li>

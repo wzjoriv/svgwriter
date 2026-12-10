@@ -385,6 +385,39 @@ convert when it is added; attribute text read from an SVG file keeps its SVG mea
 by physical size, and a user-unit length equals the plain number: <code class="docutils literal notranslate"><span class="pre">svg.Length(5)</span> <span class="pre">==</span> <span class="pre">5</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svg.inch(1)</span> <span class="pre">==</span> <span class="pre">svg.mm(25.4)</span></code>. A size given as text works the same way: <code class="docutils literal notranslate"><span class="pre">svg.Document(&quot;60mm&quot;,</span> <span class="pre">&quot;40mm&quot;)</span></code>
 gets <code class="docutils literal notranslate"><span class="pre">viewBox=&quot;0</span> <span class="pre">0</span> <span class="pre">60</span> <span class="pre">40&quot;</span></code> and counts in millimetres, like <code class="docutils literal notranslate"><span class="pre">svg.Document(60</span> <span class="pre">*</span> <span class="pre">svg.mm,</span> <span class="pre">40</span> <span class="pre">*</span> <span class="pre">svg.mm)</span></code>.</p>
+<section id="relative-lengths">
+<h2>Relative lengths<a class="headerlink" href="#relative-lengths" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">em</span></code> and <code class="docutils literal notranslate"><span class="pre">ex</span></code> resolve the way browsers resolve them. <code class="docutils literal notranslate"><span class="pre">em</span></code> and <code class="docutils literal notranslate"><span class="pre">ex</span></code> use the element’s font size,
+inherited from its parents (16 by default). A percentage resolves against the nearest viewport: the
+document or nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> around the element, by its <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> size, else its <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>.
+Widths and <code class="docutils literal notranslate"><span class="pre">x</span></code> take the viewport width, heights and <code class="docutils literal notranslate"><span class="pre">y</span></code> its height, and radii its normalized diagonal.</p>
+<p>A detached element and the content of an auto-sized <code class="docutils literal notranslate"><span class="pre">Document()</span></code> have no viewport: the document is
+sized from its content, so a percentage of it would be circular. There, a box that depends on a
+percentage is <code class="docutils literal notranslate"><span class="pre">None</span></code>, the auto-size measures only the rest, and saving writes the percentage as
+given. Reading a point or outline that needs the number (<code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">fit</span></code>, <code class="docutils literal notranslate"><span class="pre">to_path</span></code>) raises
+<code class="docutils literal notranslate"><span class="pre">svg.errors.RelativeLengthError</span></code>, which says how to fix it: add the element to a sized document, or
+give absolute lengths.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bar</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>                   <span class="c1"># 50%, None: no viewport yet</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>                              <span class="c1"># BBox(x=0.0, y=0.0, width=100.0, height=10.0)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"2em"</span><span class="p">,</span> <span class="s2">"1ex"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>                      <span class="c1"># 20.0</span>
+<span class="n">auto</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">auto</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"whitesmoke"</span><span class="p">)</span>
+<span class="n">auto</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">auto</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>                   <span class="c1"># the circle only; the backdrop fills the 40 by 40 page</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-units-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-1-1.svg" />
+<a class="reference internal image-reference" href="../_images/guides-units-1-2.svg"><img alt="What the code above draws" src="../_images/guides-units-1-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+</section>
 <section id="units-in-transforms-and-motion">
 <h2>Units in transforms and motion<a class="headerlink" href="#units-in-transforms-and-motion" title="Link to this heading">¶</a></h2>
 <p>Moves follow the same rule. <code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">align</span></code> offsets, <code class="docutils literal notranslate"><span class="pre">position</span></code> and the edge setters
@@ -401,7 +434,7 @@ gets <code class="docutils literal notranslate"><span class="pre">viewBox=&quot;
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-2-0.svg" />
 </figure>
 <p>The everyday units are on <code class="docutils literal notranslate"><span class="pre">svg</span></code> itself: <code class="docutils literal notranslate"><span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">inch</span></code>, <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">percent</span></code>, <code class="docutils literal notranslate"><span class="pre">deg</span></code>, <code class="docutils literal notranslate"><span class="pre">rad</span></code> and
 <code class="docutils literal notranslate"><span class="pre">turn</span></code>. Every unit, the rarer ones included, is in <code class="docutils literal notranslate"><span class="pre">svg.units</span></code>: <code class="docutils literal notranslate"><span class="pre">pc</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> (quarter millimetres, written <code class="docutils literal notranslate"><span class="pre">Q</span></code>),
@@ -443,7 +476,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-5-0.svg" />
 </figure>
 <p>Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;
 <code class="docutils literal notranslate"><span class="pre">ccw=True</span></code> asks for the counter-clockwise way round:</p>
@@ -513,6 +546,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Units and angles</a><ul>
+<li><a class="reference internal" href="#relative-lengths">Relative lengths</a></li>
 <li><a class="reference internal" href="#units-in-transforms-and-motion">Units in transforms and motion</a></li>
 <li><a class="reference internal" href="#calculating-with-units">Calculating with units</a></li>
 </ul>
