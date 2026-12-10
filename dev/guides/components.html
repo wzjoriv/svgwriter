@@ -251,6 +251,7 @@
 <li class="toctree-l1"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="extending.html">Extending svgwriter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
@@ -363,6 +364,35 @@
 </figure>
 <p>That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
 <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with a rect and a text; svgwriter also sees the <code class="docutils literal notranslate"><span class="pre">Badge</span></code>.</p>
+<section id="function-components">
+<h2>Function components<a class="headerlink" href="#function-components" title="Link to this heading">¶</a></h2>
+<p>A function that returns an element becomes a component with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>. Calling it returns the
+element; the call is recorded, so saving and opening the file calls the function again:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.badge"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"teal"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">),</span>
+                     <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">))</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="s2">"New"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>
+
+<span class="n">opened</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>   <span class="c1"># each badge is badge("New") and badge("Sale", color=...) again</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-components-1-0.svg"><img alt="What the code above draws" src="../_images/guides-components-1-0.svg" style="width: 160px;" />
+</a>
+<img alt="What the code above draws" src="../_images/guides-components-1-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-1-2.svg" />
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> without a name saves the function’s module path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.labels.badge&quot;</span></code>);
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;brand.badge&quot;)</span></code> sets a shorter one. The returned element is an ordinary <code class="docutils literal notranslate"><span class="pre">Group</span></code>; what makes
+it a component is the recorded call. Editing it after the call (adding a child) saves it as plain SVG,
+like a class.</p>
 <p>The same goes for svgwriter’s own classes: layouts (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Overlay</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Spacer</span></code>) come back as live layouts, and the shape classes in <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> (<code class="docutils literal notranslate"><span class="pre">Star</span></code>, <code class="docutils literal notranslate"><span class="pre">Arc</span></code>, <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Gear</span></code>, <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">Wave</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>, <code class="docutils literal notranslate"><span class="pre">Cross</span></code>) come back with their parameters, ready to
@@ -378,11 +408,12 @@ edit:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-components-1-0.svg"><img alt="What the code above draws" src="../_images/guides-components-1-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-components-2-0.svg"><img alt="What the code above draws" src="../_images/guides-components-2-0.svg" style="width: 160px;" />
 </a>
-<img alt="What the code above draws" src="../_images/guides-components-1-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-1.svg" />
 </figcaption>
 </figure>
+</section>
 <section id="what-gets-saved">
 <h2>What gets saved<a class="headerlink" href="#what-gets-saved" title="Link to this heading">¶</a></h2>
 <p>Saving writes what the object draws, as plain SVG, plus the arguments it was built with. Your class’s
@@ -402,9 +433,10 @@ and the argument.</p>
 cannot rebuild opens as the plain SVG you saw, with one <code class="docutils literal notranslate"><span class="pre">svg.errors.ComponentWarning</span></code> saying what
 happened and what to do:</p>
 <ul class="simple">
-<li><p>the class is not loaded: <em>“Badge isn’t loaded; opened as a plain Group. Import mypkg.widgets before
-opening to get Badge back.”</em> Opening never imports anything named in a file, so import the module that
-defines the class first;</p></li>
+<li><p>the class or function is not loaded: <em>“Badge isn’t loaded; opened as a plain Group. Import mypkg.widgets
+before opening to get Badge back.”</em> Opening never imports anything named in a file, so import the module
+that defines it first. When the package itself is not installed the warning says so and names it; for
+one defined in a script it says to run the script first;</p></li>
 <li><p>the class is not loaded but a parent class is: the parent is rebuilt with the arguments it takes, as long
 as it draws exactly the same (a <code class="docutils literal notranslate"><span class="pre">Pill(svg.VStack)</span></code> opens as a <code class="docutils literal notranslate"><span class="pre">VStack</span></code>);</p></li>
 <li><p>another program changed the object’s drawing (moving or restyling it is fine), or the class draws
@@ -415,12 +447,42 @@ plain SVG elements. After opening, <code class="docutils literal notranslate"><s
 <code class="docutils literal notranslate"><span class="pre">doc.plain()</span></code> a copy of the whole document; <code class="docutils literal notranslate"><span class="pre">doc.save(path,</span> <span class="pre">plain=True)</span></code> writes plain SVG without the
 svgwriter data.</p>
 </section>
+<section id="redraw-on-change-svg-component">
+<span id="redraw-on-change-svgcomponent"></span><h2>Redraw on change: <code class="docutils literal notranslate"><span class="pre">svg.Component</span></code><a class="headerlink" href="#redraw-on-change-svg-component" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Component</span></code> is a group drawn from typed parameters. Declare them as annotated class attributes (a
+default makes one optional) and return the content from <code class="docutils literal notranslate"><span class="pre">draw()</span></code>. Setting a parameter draws it again, and
+the next save keeps the new value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Gauge</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">80</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)]</span>
+
+
+<span class="n">gauge</span> <span class="o">=</span> <span class="n">Gauge</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">gauge</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mi">70</span>          <span class="c1"># redrawn now</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">gauge</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"gauge.svg"</span><span class="p">)</span>     <span class="c1"># opens as Gauge(value=70, width=80)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-components-3-0.svg"><img alt="What the code above draws" src="../_images/guides-components-3-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>The constructor takes the parameters in order or by name, plus presentation attributes by name
+(<code class="docutils literal notranslate"><span class="pre">Gauge(30,</span> <span class="pre">opacity=0.8)</span></code>); type checkers see the parameters as the constructor’s. <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns an
+element, several, or None after adding them with <code class="docutils literal notranslate"><span class="pre">self.add</span></code>. <code class="docutils literal notranslate"><span class="pre">gauge.parameters</span></code> names the parameters,
+<code class="docutils literal notranslate"><span class="pre">gauge.to_params()</span></code> returns their values and <code class="docutils literal notranslate"><span class="pre">gauge.redraw()</span></code> draws again by hand.</p>
+</section>
 <section id="write-your-own-component">
 <h2>Write your own component<a class="headerlink" href="#write-your-own-component" title="Link to this heading">¶</a></h2>
 <p>Most classes need nothing beyond their constructor. Give a class <code class="docutils literal notranslate"><span class="pre">to_params()</span></code> (and <code class="docutils literal notranslate"><span class="pre">from_params()</span></code>) when
 its constructor arguments are not the best record, for instance because the object stays editable after it
-is made; <code class="docutils literal notranslate"><span class="pre">component=&quot;name&quot;</span></code> sets a short name to save (the default is the module path, <code class="docutils literal notranslate"><span class="pre">&quot;mypkg.widgets.Meter&quot;</span></code>),
-and <code class="docutils literal notranslate"><span class="pre">component=False</span></code> keeps a class plain.</p>
+is made; <code class="docutils literal notranslate"><span class="pre">component=&quot;name&quot;</span></code> on the class line (or <code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;name&quot;)</span></code> above it) sets a short name to
+save (the default is the module path, <code class="docutils literal notranslate"><span class="pre">&quot;mypkg.widgets.Meter&quot;</span></code>), and <code class="docutils literal notranslate"><span class="pre">component=False</span></code> keeps a class plain.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Meter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"meter"</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -442,17 +504,53 @@ and <code class="docutils literal notranslate"><span class="pre">component=False
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-components-2-0.svg"><img alt="What the code above draws" src="../_images/guides-components-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-components-4-0.svg"><img alt="What the code above draws" src="../_images/guides-components-4-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer
 with <code class="docutils literal notranslate"><span class="pre">svg.registry.component.native_for(element,</span> <span class="pre">&quot;pptx&quot;)</span></code>; attach one on the class line,
 <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">Meter(svg.Group,</span> <span class="pre">native={&quot;pptx&quot;:</span> <span class="pre">write_meter})</span></code>, or later with
 <code class="docutils literal notranslate"><span class="pre">svg.registry.component.native(Meter,</span> <span class="pre">&quot;pptx&quot;,</span> <span class="pre">write_meter)</span></code>. Formats without one draw the plain SVG.</p>
-<p>A package whose classes must be known before anything imports them adds an entry point in the
-<code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> group (<code class="docutils literal notranslate"><span class="pre">acme.Meter</span> <span class="pre">=</span> <span class="pre">&quot;acme.widgets:Meter&quot;</span></code>); opening a file that names <code class="docutils literal notranslate"><span class="pre">acme.Meter</span></code> loads
-it. <code class="docutils literal notranslate"><span class="pre">svg.registry.component.list()</span></code> names every component class, and <code class="docutils literal notranslate"><span class="pre">svg.registry.component.describe(name)</span></code> says what
-one takes.</p>
+</section>
+<section id="categories-and-browsing">
+<h2>Categories and browsing<a class="headerlink" href="#categories-and-browsing" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code> browses every component like the other catalogues: <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>
+returns the class or function, and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> draws a sheet of them, one section per category.
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small example for the sheet:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"labels"</span><span class="p">,</span> <span class="n">example</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pill</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pill</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">)</span>        <span class="c1"># ['brand.pill']</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">categories</span><span class="p">()</span>          <span class="c1"># ['labels', 'layout', 'office', 'other', 'shapes']</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>            <span class="c1"># a document; a notebook shows it</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-5-0.svg" />
+</figure>
+<p>The example is a function returning an element, or the arguments to call the component with: a dict of
+keywords (<code class="docutils literal notranslate"><span class="pre">example={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
+component with no arguments. svgwriter’s own shape classes are listed under <code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code> and the layouts
+under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>; components that declare no category are under <code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.registry.component.describe(name)</span></code> says what one takes.</p>
+</section>
+<section id="components-from-packages">
+<h2>Components from packages<a class="headerlink" href="#components-from-packages" title="Link to this heading">¶</a></h2>
+<p>A package ships components through the <code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> entry-point group, and every name it brings
+in starts with the package’s import name and a dot, so two packages never clash:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.component"</span><span class="k">]</span>
+<span class="s2">"avatar.face"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"avatar.parts:face"</span>
+</pre></div>
+</div>
+<p>The entry point loads the first time a name is looked up and not found, or when the components are listed:
+opening a file that names <code class="docutils literal notranslate"><span class="pre">avatar.face</span></code> loads it. A name without the prefix is skipped with a warning. The
+simplest way to follow the rule is to leave the name out (the module path, <code class="docutils literal notranslate"><span class="pre">&quot;avatar.parts.face&quot;</span></code>, already
+starts with it) or to spell it <code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;avatar.face&quot;)</span></code>. A file whose package is not installed
+opens as plain SVG with a warning naming the package: <em>“face comes from the avatar package, which isn’t
+installed; opened as a plain Group. Install the package that provides avatar and open the file again to
+get face back.”</em> <a class="reference internal" href="extensions.html"><span class="std std-doc">Write an extension</span></a> has a complete package template.</p>
 </section>
 <section id="in-the-file">
 <h2>In the file<a class="headerlink" href="#in-the-file" title="Link to this heading">¶</a></h2>
@@ -534,9 +632,13 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Components</a><ul>
+<li><a class="reference internal" href="#function-components">Function components</a></li>
 <li><a class="reference internal" href="#what-gets-saved">What gets saved</a></li>
 <li><a class="reference internal" href="#opening-a-file">Opening a file</a></li>
+<li><a class="reference internal" href="#redraw-on-change-svg-component">Redraw on change: <code class="docutils literal notranslate"><span class="pre">svg.Component</span></code></a></li>
 <li><a class="reference internal" href="#write-your-own-component">Write your own component</a></li>
+<li><a class="reference internal" href="#categories-and-browsing">Categories and browsing</a></li>
+<li><a class="reference internal" href="#components-from-packages">Components from packages</a></li>
 <li><a class="reference internal" href="#in-the-file">In the file</a></li>
 </ul>
 </li>

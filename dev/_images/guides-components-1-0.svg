@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="120" height="60" viewBox="0 0 120 60" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="a942659b6898f7a9">
-    <path d="M0 -12 L3.5267 -4.8541 L11.4127 -3.7082 L5.7063 1.8541 L7.0534 9.7082 L0 6 L-7.0534 9.7082 L-5.7063 1.8541 L-11.4127 -3.7082 L-3.5267 -4.8541 Z" fill="gold" sodipodi:type="star" sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="12" sodipodi:r2="6" sodipodi:arg1="-1.570796327" sodipodi:arg2="-0.942477796" inkscape:flatsided="false" inkscape:rounded="0" inkscape:randomized="0" transform="translate(11.4127 12)" svgwriter:component="star" svgwriter:params="{&quot;cx&quot;:0.0,&quot;cy&quot;:0.0,&quot;outer&quot;:12.0,&quot;inner&quot;:6.0,&quot;sides&quot;:5,&quot;angle&quot;:-90.0,&quot;twist&quot;:0.0,&quot;flatsided&quot;:false,&quot;rounded&quot;:0.0}" svgwriter:hash="6d9b89d734d5e064"/>
-    <g transform="translate(0 25.7082)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Five tips&quot;}" svgwriter:hash="a64bbe3d66e99c24">
-      <text><tspan x="0" y="15.1469">Five</tspan><tspan x="0" y="34.3469">tips</tspan></text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="140" height="30" viewBox="0 0 140 30" version="1.1">
+  <g transform="translate(5 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;New&quot;}" svgwriter:hash="13f33f2adb3f1de5">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="teal"/>
+    <text x="30" y="14" fill="white" text-anchor="middle">New</text>
+  </g>
+  <g transform="translate(75 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;color&quot;:&quot;crimson&quot;}" svgwriter:hash="b28195c35f71906f">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="crimson"/>
+    <text x="30" y="14" fill="white" text-anchor="middle">Sale</text>
   </g>
 </svg>

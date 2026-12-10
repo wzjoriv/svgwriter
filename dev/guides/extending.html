@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Design" href="../explanation/design.html"><link rel="prev" title="Components" href="components.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Write an extension" href="extensions.html"><link rel="prev" title="Components" href="components.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -251,6 +251,7 @@
 <li class="toctree-l1"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Extending svgwriter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
@@ -444,8 +445,8 @@ the same way:</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
-<td><p>element subclasses saved with their arguments and rebuilt on opening; every subclass joins when defined (<a class="reference internal" href="components.html"><span class="std std-doc">components</span></a>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code></p></td>
+<td><p>element subclasses and functions saved with their arguments and rebuilt on opening (<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>; every subclass joins when defined), joining <code class="docutils literal notranslate"><span class="pre">svg.components</span></code> (<a class="reference internal" href="components.html"><span class="std std-doc">components</span></a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> (names start with the package’s import name: <code class="docutils literal notranslate"><span class="pre">avatar.face</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -453,6 +454,8 @@ the same way:</p>
 <p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry. The catalogues (what you browse: <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>,
 <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, …) look entries up, built-in and registered alike;
 adding one always goes through its registry, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>.</p>
+<p>To ship entries as a pip-installable package, see <a class="reference internal" href="extensions.html"><span class="std std-doc">Write an extension</span></a>: a template layout,
+the entry points for each kind, a test, and the naming rules.</p>
 <p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
@@ -762,12 +765,12 @@ svgwriter keeps working.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../explanation/design.html">
+          <a class="next-page" href="extensions.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Design</div>
+                <div class="title">Write an extension</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

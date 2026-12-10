@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="505.5547" height="656.3071" viewBox="0 0 505.5547 656.3071" version="1.1">
+  <style id="s2f2c37-svgwriter-theme" type="text/css">.s2f2c37-role-ink { stroke:#1f2933 }</style>
+  <g transform="translate(6.9219 19.5938)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">labels (1)</text>
+    <g>
+      <g transform="matrix(1.12 0 0 1.12 14 35.04)">
+        <g svgwriter:component="brand.pill" svgwriter:params="{&quot;text&quot;:&quot;Draft&quot;}" svgwriter:hash="03b03d7198151286">
+          <rect x="0" y="0" width="50" height="16" rx="8" fill="#e2e8f0"/>
+          <text x="25" y="12" text-anchor="middle">Draft</text>
+        </g>
+      </g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">brand.pill</text>
+    </g>
+  </g>
+  <g transform="translate(6.9219 134.0552)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">layout (6)</text>
+    <g>
+      <g transform="translate(14 24.6154) scale(1.0769)">
+        <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;columns&quot;:2,&quot;gap&quot;:4}" svgwriter:hash="19c6bcf75b739aff">
+          <circle cx="0" cy="0" r="8" fill="#0ea5e9" transform="translate(8 8)"/>
+          <rect x="0" y="0" width="24" height="16" fill="#f59e0b" transform="translate(28)"/>
+          <circle cx="0" cy="0" r="6" fill="#10b981" transform="translate(6 26)"/>
+          <rect x="0" y="0" width="24" height="16" fill="#f59e0b" transform="translate(28 20)"/>
+        </g>
+      </g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">grid</text>
+    </g>
+    <g>
+      <g transform="translate(98 36.5333) scale(0.9333)">
+        <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4}" svgwriter:hash="99531ae5479a0c8e">
+          <circle cx="0" cy="0" r="8" fill="#0ea5e9" transform="translate(8 8)"/>
+          <rect x="0" y="0" width="24" height="12" fill="#f59e0b" transform="translate(20)"/>
+          <circle cx="0" cy="0" r="6" fill="#10b981" transform="translate(54 6)"/>
+        </g>
+      </g>
+      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">hstack</text>
+    </g>
+    <g>
+      <g transform="translate(182 25.3333) scale(2.3333)">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}]}" svgwriter:hash="65aba76a12b89b7c">
+          <circle cx="0" cy="0" r="8" fill="#0ea5e9" transform="translate(12 8)"/>
+          <rect x="0" y="0" width="24" height="12" fill="#f59e0b" transform="translate(0 2)"/>
+          <circle cx="0" cy="0" r="6" fill="#10b981" transform="translate(12 8)"/>
+        </g>
+      </g>
+      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">overlay</text>
+    </g>
+    <g>
+      <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">spacer</text>
+    </g>
+    <g>
+      <g transform="translate(350 26.6581) scale(1.8065)">
+        <g svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Text&quot;}" svgwriter:hash="e57cc05553fb7fd6">
+          <text><tspan x="0" y="15.1469">Text</tspan></text>
+        </g>
+      </g>
+      <text x="378" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">text_block</text>
+    </g>
+    <g>
+      <g transform="translate(448 16) scale(1.1667)">
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4}" svgwriter:hash="4ca13c25dffb0a29">
+          <circle cx="0" cy="0" r="8" fill="#0ea5e9" transform="translate(8 8)"/>
+          <rect x="0" y="0" width="24" height="12" fill="#f59e0b" transform="translate(0 20)"/>
+          <circle cx="0" cy="0" r="6" fill="#10b981" transform="translate(6 42)"/>
+        </g>
+      </g>
+      <text x="462" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">vstack</text>
+    </g>
+  </g>
+  <g transform="translate(7.3281 248.5166)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">office (1)</text>
+    <g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">pptx_text</text>
+    </g>
+  </g>
+  <g transform="translate(7.3281 362.978)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">other (4)</text>
+    <g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">__docs__.Badge</text>
+    </g>
+    <g>
+      <g transform="matrix(0.7 0 0 0.7 98 41.2)">
+        <g svgwriter:component="__docs__.Gauge" svgwriter:params="{&quot;value&quot;:50,&quot;width&quot;:80}" svgwriter:hash="bff39407f10a9ff6">
+          <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="40" height="8" rx="4" fill="teal"/>
+        </g>
+      </g>
+      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">__docs__.Gauge</text>
+    </g>
+    <g>
+      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">brand.badge</text>
+    </g>
+    <g>
+      <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">meter</text>
+    </g>
+  </g>
+  <g transform="translate(7.5547 477.4395)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">shapes (10)</text>
+    <g>
+      <g transform="matrix(1.4 0 0 1.4 42 44)">
+        <path d="M20 0 A20 20 0 0 1 0 20 A20 20 0 0 1 -20 0 A20 20 0 0 1 0 -20 L0 0 Z" sodipodi:type="arc" sodipodi:cx="0" sodipodi:cy="0" sodipodi:rx="20" sodipodi:ry="20" sodipodi:start="0" sodipodi:end="4.71238898" sodipodi:arc-type="slice" svgwriter:component="arc" svgwriter:params="{&quot;cx&quot;:0.0,&quot;cy&quot;:0.0,&quot;rx&quot;:20.0,&quot;ry&quot;:20.0,&quot;start&quot;:0.0,&quot;end&quot;:270.0,&quot;kind&quot;:&quot;slice&quot;}" svgwriter:hash="b09c0c1c052d5c01"/>
+      </g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">arc</text>
+    </g>
+    <g>
+      <g transform="matrix(1.4 0 0 1.4 98 44)">
+        <path d="M0 0 L40 0 M31.3397 5 L40 0 M31.3397 -5 L40 0" class="s2f2c37-role-ink" stroke="#1f2933" svgwriter:component="arrow" svgwriter:params="{&quot;x1&quot;:0,&quot;y1&quot;:0,&quot;x2&quot;:40,&quot;y2&quot;:0,&quot;head&quot;:10.0}" svgwriter:hash="3bbd0cab82e4f2dd"/>
+      </g>
+      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">arrow</text>
+    </g>
+    <g>
+      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">callout</text>
+    </g>
+    <g>
+      <g transform="matrix(2.8 0 0 2.8 294 44)">
+        <polygon points="3.3333,-10 3.3333,-3.3333 10,-3.3333 10,3.3333 3.3333,3.3333 3.3333,10 -3.3333,10 -3.3333,3.3333 -10,3.3333 -10,-3.3333 -3.3333,-3.3333 -3.3333,-10" svgwriter:component="cross" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;size&quot;:20,&quot;thickness&quot;:null}" svgwriter:hash="5b9626d3aa8f1880"/>
+      </g>
+      <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">cross</text>
+    </g>
+    <g>
+      <g transform="matrix(1.4 0 0 1.4 378 44)">
+        <polygon points="20,0 19.8289,2.6105 16.4207,4.3999 15.706,6.5056 17.3205,10 15.8671,12.1752 12.0208,12.0208 10.3489,13.487 10,17.3205 7.6537,18.4776 4.3999,16.4207 2.2189,16.8546 0,20 -2.6105,19.8289 -4.3999,16.4207 -6.5056,15.706 -10,17.3205 -12.1752,15.8671 -12.0208,12.0208 -13.487,10.3489 -17.3205,10 -18.4776,7.6537 -16.4207,4.3999 -16.8546,2.2189 -20,0 -19.8289,-2.6105 -16.4207,-4.3999 -15.706,-6.5056 -17.3205,-10 -15.8671,-12.1752 -12.0208,-12.0208 -10.3489,-13.487 -10,-17.3205 -7.6537,-18.4776 -4.3999,-16.4207 -2.2189,-16.8546 0,-20 2.6105,-19.8289 4.3999,-16.4207 6.5056,-15.706 10,-17.3205 12.1752,-15.8671 12.0208,-12.0208 13.487,-10.3489 17.3205,-10 18.4776,-7.6537 16.4207,-4.3999 16.8546,-2.2189" svgwriter:component="gear" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;radius&quot;:20,&quot;teeth&quot;:12}" svgwriter:hash="74cfdb9872de551f"/>
+      </g>
+      <text x="378" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">gear</text>
+    </g>
+    <g>
+      <g transform="matrix(2.8 0 0 2.8 462 44)">
+        <path d="M0 -4.9 C-0.6 -8.1 -2.4 -9.5 -5 -9.5 C-7.8 -9.5 -10 -7.1 -10 -4.5 C-10 1.1 -4 5.1 0 9.5 C4 5.1 10 1.1 10 -4.5 C10 -7.1 7.8 -9.5 5 -9.5 C2.4 -9.5 0.6 -8.1 0 -4.9 Z" svgwriter:component="heart" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;size&quot;:20}" svgwriter:hash="fdb97cfed712a9a0"/>
+      </g>
+      <text x="462" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">heart</text>
+    </g>
+    <g>
+      <g transform="matrix(1.4 0 0 1.4 42 128)">
+        <path d="M0 -20 L17.3205 -10 L17.3205 10 L0 20 L-17.3205 10 L-17.3205 -10 Z" svgwriter:component="regular_polygon" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:20,&quot;sides&quot;:6,&quot;rotation&quot;:0,&quot;corner_radius&quot;:0}" svgwriter:hash="8bab2b50554cf655"/>
+      </g>
+      <text x="42" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">regular_polygon</text>
+    </g>
+    <g>
+      <text x="126" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">spiral</text>
+    </g>
+    <g>
+      <g transform="translate(210 130.8114) scale(1.472)">
+        <path d="M0 -20 L5.8779 -8.0902 L19.0211 -6.1803 L9.5106 3.0902 L11.7557 16.1803 L0 10 L-11.7557 16.1803 L-9.5106 3.0902 L-19.0211 -6.1803 L-5.8779 -8.0902 Z" sodipodi:type="star" sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="20" sodipodi:r2="10" sodipodi:arg1="-1.570796327" sodipodi:arg2="-0.942477796" inkscape:flatsided="false" inkscape:rounded="0" inkscape:randomized="0" svgwriter:component="star" svgwriter:params="{&quot;cx&quot;:0.0,&quot;cy&quot;:0.0,&quot;outer&quot;:20.0,&quot;inner&quot;:10.0,&quot;sides&quot;:5,&quot;angle&quot;:-90.0,&quot;twist&quot;:0.0,&quot;flatsided&quot;:false,&quot;rounded&quot;:0.0}" svgwriter:hash="dce5172939e7fadd"/>
+      </g>
+      <text x="210" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">star</text>
+    </g>
+    <g>
+      <text x="294" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">wave</text>
+    </g>
+  </g>
+</svg>

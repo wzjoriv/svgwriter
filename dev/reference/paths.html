@@ -251,6 +251,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/components.html">Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/extending.html">Extending svgwriter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/extensions.html">Write an extension</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
@@ -625,13 +626,15 @@ scene’s document. Saving the scene as SVG or PowerPoint bakes the motion into 
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComponentRegistry</span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="presets.html#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Registry</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">type</span></code></a>]</p>
+<dd><p>Bases: <a class="reference internal" href="presets.html#svgwriter.Registry" title="svgwriter._internal._registry.Registry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Registry</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">type</span> <span class="pre">|</span> <span class="pre">FunctionComponent[...,</span> <span class="pre">Any]</span></code>]</p>
 <p>The registry of component classes (<code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code>), by the name saved in files.</p>
 <p>Every subclass of an SVG element class joins it when the class is defined, under its module path
-(<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.widgets.Badge&quot;</span></code>) or the short name it sets with <code class="docutils literal notranslate"><span class="pre">component=&quot;badge&quot;</span></code> on the class line;
-<code class="docutils literal notranslate"><span class="pre">component=False</span></code> keeps a class out. Packages whose classes must be known before anything imports them
-add an entry point in the <code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> group. Opening a file only ever looks names up here: it
-never imports a module named in the file.</p>
+(<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.widgets.Badge&quot;</span></code>) or the name it sets with <code class="docutils literal notranslate"><span class="pre">component=&quot;badge&quot;</span></code> on the class line or
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;badge&quot;)</span></code>; <code class="docutils literal notranslate"><span class="pre">component=False</span></code> keeps a class out. Functions join with
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>. Packages add an entry point in the <code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> group; every name an
+entry point brings in starts with the package’s import name and a dot (<code class="docutils literal notranslate"><span class="pre">&quot;avatar.face&quot;</span></code>), so two
+packages never clash. Opening a file only ever looks names up here: it never imports a module named in
+the file.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="s2">"star"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vstack"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span>
@@ -646,13 +649,13 @@ never imports a module named in the file.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.prepare">
-<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.prepare" title="Link to this definition">¶</a></dt>
-<dd><p>Check that <em>item</em> is an element class and make it record its constructor calls.</p>
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.prepare" title="Link to this definition">¶</a></dt>
+<dd><p>Check <em>item</em>: an element class records its constructor calls, a function is wrapped to record its calls.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.unregister">
-<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.unregister" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.unregister" title="Link to this definition">¶</a></dt>
 <dd><p>Remove the class saved as <em>name</em>; files naming it then open as its nearest component ancestor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -674,20 +677,63 @@ never imports a module named in the file.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.claim">
-<span class="sig-name descname"><span class="pre">claim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.claim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.claim" title="Link to this definition">¶</a></dt>
-<dd><p>Register <em>cls</em> as it is defined; defining the same class again (a re-run cell) replaces it.</p>
+<span class="sig-name descname"><span class="pre">claim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.claim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.claim" title="Link to this definition">¶</a></dt>
+<dd><p>Register <em>item</em> as it is defined; defining the same class or function again (a re-run cell) replaces it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.category_of">
+<span class="sig-name descname"><span class="pre">category_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.category_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.category_of" title="Link to this definition">¶</a></dt>
+<dd><p>The category the component saved as <em>name</em> declared, or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The saved name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str or None</em> – The category (<code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>).</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">category_of</span><span class="p">(</span><span class="s2">"star"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">category_of</span><span class="p">(</span><span class="s2">"vstack"</span><span class="p">)</span>
+<span class="go">('shapes', 'layout')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.example">
+<span class="sig-name descname"><span class="pre">example</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.example"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.example" title="Link to this definition">¶</a></dt>
+<dd><p>A small example of the component saved as <em>name</em>, from its declared example call, or None.</p>
+<p>The example is a zero-argument function returning the element, keyword arguments (a mapping) or
+positional ones (a sequence). A component without one is called with no arguments; one that needs
+arguments then has no example.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The saved name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Element or None</em> – A new element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">example</span><span class="p">(</span><span class="s2">"star"</span><span class="p">))</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'Star'</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.ComponentRegistry.lineage">
-<span class="sig-name descname"><span class="pre">lineage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.lineage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.lineage" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lineage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FunctionComponent</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_component.html#ComponentRegistry.lineage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.registry.ComponentRegistry.lineage" title="Link to this definition">¶</a></dt>
 <dd><p>The saved names of <em>cls</em> and its component ancestors, nearest first.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>cls</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a>) – An element class.</p>
+<dd class="field-odd"><p><strong>cls</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a><em> or </em><em>FunctionComponent</em>) – An element class or a function component (whose lineage is its own name).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>list of str</em> – The names; empty for a class that is not a component.</p>
+<dd class="field-even"><p><em>list of str</em> – The names; empty for one that is not a component.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -954,7 +1000,7 @@ changed on the element afterwards are kept.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-12-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.registry.EffectPresets.find">
@@ -1498,7 +1544,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-21-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Arc.shape_type">
@@ -1592,7 +1638,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-23-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Arrow.x1">
@@ -1653,7 +1699,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-24-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Callout.x">
@@ -1722,7 +1768,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-25-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Cross.cx">
@@ -1781,7 +1827,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-26-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Gear.cx">
@@ -1837,7 +1883,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-27-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Heart.cx">
@@ -1892,7 +1938,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-28-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.RegularPolygon.cx">
@@ -1961,7 +2007,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-29-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Spiral.cx">
@@ -2050,7 +2096,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-30-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Star.shape_type">
@@ -2088,7 +2134,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-32-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2163,7 +2209,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-33-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Wave.x">
@@ -2291,7 +2337,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2380,7 +2426,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-37-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2426,7 +2472,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-36-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-38-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2916,7 +2962,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-48-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-50-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3050,7 +3096,7 @@ on its own works too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-50-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-52-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3147,7 +3193,7 @@ False keeps y as it is (image or screen coordinates).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-52-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-54-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3179,7 +3225,7 @@ its label as the <code class="docutils literal notranslate"><span class="pre">na
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-53-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-53-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-55-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-55-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3249,7 +3295,7 @@ skipped.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-55-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-55-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-57-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-57-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3374,6 +3420,8 @@ skipped.</p>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.prepare"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.prepare()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.unregister"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.unregister()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.claim"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.claim()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.category_of"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.category_of()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.example"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.example()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.lineage"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.lineage()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.native"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.native()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.registry.ComponentRegistry.native_for"><code class="docutils literal notranslate"><span class="pre">ComponentRegistry.native_for()</span></code></a></li>
