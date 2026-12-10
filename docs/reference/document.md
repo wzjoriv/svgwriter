@@ -7,6 +7,9 @@ The document, its shortcuts and its export entry points.
    :members:
    :inherited-members: ElementFactory
    :special-members: __getitem__, __iter__, __len__, __iadd__
+   :exclude-members: copy
+
+   ``doc.copy()`` is the same as :meth:`clone`.
 ```
 
 ## Named sizes
