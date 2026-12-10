@@ -529,11 +529,11 @@ MULTI_ROWS: Final = 8
 
 COMPONENT_NS_BASE: Final = "https://wzjoriv.github.io/svgwriter/ns/"
 """The svgwriter namespace URI without its format version; components store their data under it."""
-COMPONENT_VERSION: Final = 1
+COMPONENT_VERSION: Final = 2
 """The component data format this svgwriter writes; the namespace URI ends with it."""
 COMPONENT_NS: Final = f"{COMPONENT_NS_BASE}{COMPONENT_VERSION}"
 COMPONENT_PREFIX: Final = "svgwriter"
-COMPONENT_ATTRIBUTES: Final = ("smart", "bases", "params", "hash")
+COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 """The attributes a component carries, in writing order: its name, its component ancestors, its parameters, a
 fingerprint of its plain content."""
 COMPONENT_LIMITS: Final = {

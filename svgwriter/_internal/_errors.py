@@ -227,8 +227,8 @@ class ComponentWarning(UserWarning):
     --------
     >>> import warnings
     >>> import svgwriter as svg
-    >>> text = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1">'
-    ...         '<g svgwriter:smart="missing.Badge" svgwriter:params="{}"/></svg>')
+    >>> text = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2">'
+    ...         '<g svgwriter:component="missing.Badge" svgwriter:params="{}"/></svg>')
     >>> with warnings.catch_warnings(record=True) as caught:
     ...     warnings.simplefilter("always")
     ...     doc = svg.Document.from_string(text)

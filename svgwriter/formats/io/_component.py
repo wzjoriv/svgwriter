@@ -2,7 +2,7 @@
 Component data in SVG files: written next to the plain SVG an element draws, read back into the class.
 
 An element whose class is a component (see ``svgwriter._internal._component``) is written as the plain SVG it
-draws plus four attributes in the svgwriter namespace: ``svgwriter:smart`` (the saved class name),
+draws plus four attributes in the svgwriter namespace: ``svgwriter:component`` (the saved class name),
 ``svgwriter:bases`` (its component ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
 JSON) and ``svgwriter:hash`` (a fingerprint of the plain content). Saving rebuilds the object from the
 parameters first and records nothing when the rebuilt object draws differently; opening rebuilds it only
@@ -50,8 +50,9 @@ __all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_component_uri"
 MIGRATIONS: dict[int, Callable[[dict[str, str]], dict[str, str]]] = {}
 """Upgrades of one element's component data from format version *n* to *n + 1*, by *n*.
 
-The data is the dict of the element's svgwriter attributes (``smart``, ``bases``, ``params``, ``hash``). A
-file written in an older format is upgraded step by step before it is read; a newer one opens as plain SVG.
+The data is the dict of the element's svgwriter attributes (``component``, ``bases``, ``params``, ``hash``). A
+file written in an older format is upgraded step by step before it is read; one with no upgrade, or a newer
+one, opens as plain SVG.
 """
 
 _KEYS: Final = {f"{{{COMPONENT_NS}}}{name}": name for name in COMPONENT_ATTRIBUTES}
@@ -500,7 +501,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         if not verified and not any(id(parent) in component_ids for parent in _parents(element)):
             continue
         names = COMPONENTS.lineage(cls)
-        data: list[tuple[str, str]] = [("smart", names[0])]
+        data: list[tuple[str, str]] = [("component", names[0])]
         if len(names) > 1:
             data.append(("bases", " ".join(names[1:])))
         data += [("params", text), ("hash", fingerprint(original))]
@@ -549,7 +550,7 @@ def _strip(element: Element, prefixes: set[str]) -> None:
 
 
 def _parse_data(data: dict[str, str]) -> tuple[list[str], dict[str, Any], str]:
-    name = data.get("smart", "")
+    name = data.get("component", "")
     bases = data.get("bases", "").split()
     text = data.get("params", "{}")
     digest = data.get("hash", "")
@@ -596,12 +597,12 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     if version is None or version > COMPONENT_VERSION:
         return _Reopened(None, False, "This file was saved by a newer svgwriter; its components open as plain "
                                       "SVG. Update svgwriter to edit them.")
+    if any(MIGRATIONS.get(step) is None for step in range(version, COMPONENT_VERSION)):
+        return _Reopened(None, False, "This file was saved by an older svgwriter; its components open as plain "
+                                      "SVG.")
     try:
         while version < COMPONENT_VERSION:
-            upgrade = MIGRATIONS.get(version)
-            if upgrade is None:
-                raise _Damaged("no upgrade from this format")
-            data, version = upgrade(dict(data)), version + 1
+            data, version = MIGRATIONS[version](dict(data)), version + 1
         names, params, digest = _parse_data(data)
     except Exception:  # noqa: BLE001 - any damage opens the plain SVG
         return _Reopened(None, False, f"A component's saved data is damaged; it opened as {plain}, exactly as "
