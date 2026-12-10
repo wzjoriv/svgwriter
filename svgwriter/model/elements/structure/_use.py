@@ -30,8 +30,8 @@ def _symbol_outline(symbol: Element, use: Element) -> PathData:
     if box is None:
         return data
     view = box if isinstance(box, ViewBox) else ViewBox.parse(str(box))
-    width = user_units(use.get("width")) or view.width
-    height = user_units(use.get("height")) or view.height
+    width = user_units(use.get("width"), use, "x") or view.width
+    height = user_units(use.get("height"), use, "y") or view.height
     ratio_text = symbol.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
         PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
@@ -127,7 +127,7 @@ class UseGeometry(_Host):
         inner = target.bbox if isinstance(target, Transformable) else None
         if inner is None:
             return None
-        return BBox(inner.x + user_units(self.get("x")), inner.y + user_units(self.get("y")), inner.width, inner.height)
+        return BBox(inner.x + user_units(self.get("x"), self, "x"), inner.y + user_units(self.get("y"), self, "y"), inner.width, inner.height)
 
     def to_path(self, **kwargs: Any) -> Path:
         """Convert the referenced outline to a ``<path>``.
@@ -188,7 +188,7 @@ class UseGeometry(_Host):
         BBox(x=8.0, y=18.0, width=4.0, height=4.0)
         """
         target = self.referenced()
-        offset = Matrix.translate(user_units(self.get("x")), user_units(self.get("y")))
+        offset = Matrix.translate(user_units(self.get("x"), self, "x"), user_units(self.get("y"), self, "y"))
         if target is not None and target.tag == "symbol":
             return _symbol_outline(target, self).transformed(offset)
         if not isinstance(target, PathOperand):

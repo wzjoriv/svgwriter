@@ -332,7 +332,9 @@ class Svg(
 
         current = self.bbox
         if current is None:
-            raise TypeError("the <svg> has no width and height in user units to fit")
+            from .._behavior import unsized_error
+
+            raise unsized_error(self, " to fit")
         new = fitted_box(box, current, mode, at)
         if self.view_box is None:
             self.view_box = (0.0, 0.0, current.width, current.height)

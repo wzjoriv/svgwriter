@@ -19,7 +19,7 @@ from ._mixins import (
 )
 from ._moves import fitted_box
 from ._transformable import children_bbox, offset
-from ._viewport import FitToViewBox, Positioned, positioned_bbox, user_units
+from ._viewport import FitToViewBox, Positioned, positioned_bbox, unsized_error, user_units
 
 __all__ = [
     "ConditionalAttributes",
@@ -40,5 +40,6 @@ __all__ = [
     "offset",
     "positioned_bbox",
     "union_outline",
+    "unsized_error",
     "user_units",
 ]

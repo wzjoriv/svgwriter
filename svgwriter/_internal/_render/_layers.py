@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from .._constants import CONTAINERS, NOT_RENDERED, VIEWPORT_FALLBACK
+from .._constants import CONTAINERS, NOT_RENDERED, PERCENT, VIEWPORT_FALLBACK
 
 if TYPE_CHECKING:
     from ...model.attributes.viewbox import PreserveAspectRatio
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
 
-__all__ = ["ancestry", "drawable_order", "fit_box", "image_matrix", "image_viewport", "pixel_box", "viewport_extent"]
+__all__ = ["ancestry", "drawable_order", "fit_box", "image_matrix", "image_viewport", "pixel_box", "viewport_extent", "viewport_size"]
 
 
 def drawable_order(root: Element, atomic: Callable[[Element], bool] | None = None) -> list[Element]:
@@ -73,6 +73,59 @@ def drawable_order(root: Element, atomic: Callable[[Element], bool] | None = Non
     return order
 
 
+def viewport_size(element: Element) -> tuple[float, float] | None:
+    """The size of the viewport *element*'s percentages resolve against, or None when there is none.
+
+    The nearest ``<svg>`` ancestor sets it: its ``viewBox`` size, else its ``width`` and ``height``
+    (``100%`` when unset, a percentage resolving against the viewport around it). A detached element
+    and the content of an auto-sized document have no viewport.
+
+    Parameters
+    ----------
+    element : Element
+        Any element.
+
+    Returns
+    -------
+    tuple of (float, float) or None
+        The viewport width and height in user units, or None.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._layers import viewport_size
+    >>> doc = svg.Document(40, 30)
+    >>> viewport_size(doc.rect(0, 0, 1, 1)), viewport_size(svg.rect(0, 0, 1, 1))
+    ((40.0, 30.0), None)
+    """
+    from ...model.attributes.viewbox import ViewBox
+    from ...model.units.lengths import Length, Unit
+
+    node = element.parent
+    while node is not None and node.tag != "svg":
+        node = node.parent
+    if node is None:
+        return None
+    box = node.get("viewBox")
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    if box is not None and box.width and box.height:
+        return float(box.width), float(box.height)
+    if node.parent is None and node.get("width") is None and node.get("height") is None:
+        return None
+    outer: tuple[float, float] | None = None
+    sizes = []
+    for index, name in enumerate(("width", "height")):
+        length = Length.parse(node.get(name, "100%"))
+        if length.unit is Unit.PERCENT:
+            outer = outer or viewport_size(node)
+            if outer is None:
+                return None
+            sizes.append(length.value * outer[index] / PERCENT)
+        else:
+            sizes.append(length.to_user_units())
+    return sizes[0], sizes[1]
+
+
 def viewport_extent(element: Element) -> tuple[float, float]:
     """The width and height of the viewport *element* sits in, which percentages resolve against.
 
@@ -84,8 +137,7 @@ def viewport_extent(element: Element) -> tuple[float, float]:
     Returns
     -------
     tuple of (float, float)
-        The nearest ``<svg>`` ancestor's ``viewBox`` size, else its absolute ``width`` and
-        ``height``, else the next viewport up; 300 by 300 when none is sized.
+        The nearest viewport's size (see ``viewport_size``); 300 by 300 when there is none.
 
     Examples
     --------
@@ -95,21 +147,7 @@ def viewport_extent(element: Element) -> tuple[float, float]:
     >>> viewport_extent(doc.rect(0, 0, 1, 1))
     (40.0, 30.0)
     """
-    from ...model.attributes.viewbox import ViewBox
-    from ...model.units.lengths import Length, Unit
-
-    node = element.parent
-    while node is not None:
-        if node.tag == "svg":
-            box = node.get("viewBox")
-            box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
-            if box is not None and box.width and box.height:
-                return float(box.width), float(box.height)
-            sizes = [node.get(name) for name in ("width", "height")]
-            if all(size is not None and Length.parse(size).unit is not Unit.PERCENT for size in sizes):
-                return float(Length.parse(sizes[0]).to_user_units()), float(Length.parse(sizes[1]).to_user_units())
-        node = node.parent
-    return VIEWPORT_FALLBACK, VIEWPORT_FALLBACK
+    return viewport_size(element) or (VIEWPORT_FALLBACK, VIEWPORT_FALLBACK)
 
 
 def _number(value: object, default: float = 0.0) -> float:
