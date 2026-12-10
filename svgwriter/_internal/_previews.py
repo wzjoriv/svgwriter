@@ -346,11 +346,14 @@ def definition_sample(definition: Any) -> Any:
     return group
 
 
-def registry_picture(registry: Any) -> Any:
-    """A catalogue sheet: each entry's name under a small sample of it (at most 36 entries)."""
+def registry_picture(registry: Any, *, names: list[str] | None = None, title: str | None = None) -> Any:
+    """A catalogue sheet: each entry's name under a small sample of it (at most 36 entries).
+
+    *names* limits the sheet to some entries and *title* replaces the heading's kind name.
+    """
     group = _group()
-    names = registry.list()
-    _label(group, f"{registry.kind} ({len(names)})", 0, 0, size=HEADING_SIZE)
+    names = list(registry.list()) if names is None else names
+    _label(group, f"{title or registry.kind} ({len(names)})", 0, 0, size=HEADING_SIZE)
     for index, name in enumerate(names[:SHEET_LIMIT]):
         row, column = divmod(index, SHEET_COLUMNS)
         x, y = column * SHEET_CELL, HEADING_SIZE + row * SHEET_CELL
@@ -406,6 +409,8 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return ring.path_effect(name)
     if kind == "size":
         return page_picture(entry)
+    if kind == "component":
+        return registry.example(name)
     if kind == "font":
         group = _group()
         group.text("Aa", x=0, y=0, font_family=entry.svg_value(), font_size=HEADING_SIZE * 2, fill=OUTLINE)

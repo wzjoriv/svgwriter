@@ -35,11 +35,14 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array, joining `svg.renderers` | `svgwriter.renderer` |
 | `svg.registry.project_preset` | `svg.project.Preset` starter folders (`svgwriter new --preset`), joining `svg.project.presets` | `svgwriter.project_preset` |
 | `svg.registry.command` | click commands for the `svgwriter` command line | `svgwriter.command` |
-| `svg.registry.component` | element subclasses saved with their arguments and rebuilt on opening; every subclass joins when defined ([components](components.md)) | `svgwriter.component` |
+| `svg.registry.component` | element subclasses and functions saved with their arguments and rebuilt on opening (`@svg.component`; every subclass joins when defined), joining `svg.components` ([components](components.md)) | `svgwriter.component` (names start with the package's import name: `avatar.face`) |
 
 `svg.registry.KINDS` maps each preset kind to its registry. The catalogues (what you browse: `svg.themes`, `svg.formats`,
 `svg.renderers`, `svg.project.presets`, `svg.patterns`, ...) look entries up, built-in and registered alike;
 adding one always goes through its registry, `svg.registry.<kind>`.
+
+To ship entries as a pip-installable package, see [Write an extension](extensions.md): a template layout,
+the entry points for each kind, a test, and the naming rules.
 
 Type your entries with `svg.types`, which names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, `svg.types.LengthLike`, ...), so a preset that forwards to svgwriter takes exactly what svgwriter takes.
 

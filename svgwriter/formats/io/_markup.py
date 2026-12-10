@@ -8,7 +8,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import IO, TYPE_CHECKING, Any
 
-from ..._internal._component import component_class
+from ..._internal._component import maker_of
 from ..._internal._constants import SVG_NS, XLINK_NS
 from ...model.elements.core import Category, Element
 from ._constants import NAMESPACE_DECLARATION, RANK, STANDARD_NAMESPACES, STANDARD_PREFIXES
@@ -62,7 +62,7 @@ def used_namespaces(element: Element, components: list[Element] | None = None) -
     attribute_uris: set[str] = set()
     element_uris: set[str] = set()
     for node in element.iter():
-        if components is not None and component_class(type(node)) is not None:
+        if components is not None and maker_of(node) is not None:
             components.append(node)
         namespace = getattr(node, "namespace", None)
         if namespace and namespace != SVG_NS:

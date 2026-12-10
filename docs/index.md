@@ -71,6 +71,7 @@ guides/units
 guides/inkscape
 guides/components
 guides/extending
+guides/extensions
 ```
 
 ```{toctree}

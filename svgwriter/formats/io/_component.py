@@ -13,6 +13,7 @@ case opens the plain SVG, so the drawing never changes.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import inspect
 import json
 import math
@@ -26,7 +27,15 @@ from typing import Any, Final
 
 import numpy as np
 
-from ..._internal._component import CALL, CHILD_STATES, COMPONENTS, component_class
+from ..._internal._component import (
+    CALL,
+    CHILD_STATES,
+    COMPONENTS,
+    MADE_BY,
+    FunctionComponent,
+    Maker,
+    maker_of,
+)
 from ..._internal._constants import (
     COMPONENT_ATTRIBUTES,
     COMPONENT_LIMITS,
@@ -335,19 +344,23 @@ def _markup(text: str) -> Element:
         _MARKUP_DEPTH.reset(token)
 
 
-def _params_of(element: Element) -> dict[str, Any] | None:
-    """The parameters to save: ``to_params()`` when the class has it, else the recorded constructor call."""
-    to_params = getattr(element, "to_params", None)
-    params = to_params() if callable(to_params) else None
-    if params is not None:
-        if not isinstance(params, dict):
-            raise TypeError(f"{type(element).__name__}.to_params() returned {type(params).__name__}, not a dict")
-        return params
-    call = element.__dict__.get(CALL)
-    if call is None:
-        return None
-    args, kwargs = call
-    signature = inspect.signature(type(element))
+def _params_of(element: Element, maker: Maker) -> dict[str, Any] | None:
+    """The parameters to save: the function component's call, ``to_params()``, or the recorded constructor call."""
+    if isinstance(maker, FunctionComponent):
+        _, args, kwargs = element.__dict__[MADE_BY]
+        signature = inspect.signature(maker.function)
+    else:
+        to_params = getattr(element, "to_params", None)
+        params = to_params() if callable(to_params) else None
+        if params is not None:
+            if not isinstance(params, dict):
+                raise TypeError(f"{type(element).__name__}.to_params() returned {type(params).__name__}, not a dict")
+            return params
+        call = element.__dict__.get(CALL)
+        if call is None:
+            return None
+        args, kwargs = call
+        signature = inspect.signature(type(element))
     bound = signature.bind_partial(*args, **kwargs)
     params = {}
     for name, value in bound.arguments.items():
@@ -361,7 +374,7 @@ def _params_of(element: Element) -> dict[str, Any] | None:
     return params
 
 
-def build(cls: type, params: dict[str, Any], *, exact: bool = True) -> tuple[Element, list[str]]:
+def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[Element, list[str]]:
     """``cls.from_params(params)``, or a call of *cls* with *params* matched to its signature.
 
     For an ancestor (*exact* False) only the parameters its signature names are passed, never extra keywords.
@@ -373,7 +386,7 @@ def build(cls: type, params: dict[str, Any], *, exact: bool = True) -> tuple[Ele
         if not isinstance(made, Element):
             raise TypeError(f"{cls.__name__}.from_params() did not return an element")
         return made, []
-    signature = inspect.signature(cls)
+    signature = inspect.signature(cls.function if isinstance(cls, FunctionComponent) else cls)
     rest = dict(params)
     positional: list[Any] = []
     named: dict[str, Any] = {}
@@ -411,7 +424,7 @@ def build(cls: type, params: dict[str, Any], *, exact: bool = True) -> tuple[Ele
 # -- saving -------------------------------------------------------------------------------------------
 
 
-def _label(cls: type) -> str:
+def _label(cls: Maker) -> str:
     return cls.__qualname__.rpartition(".")[2]
 
 
@@ -420,14 +433,14 @@ class _Saved:
 
     __slots__ = ("cls", "data", "params", "verified")
 
-    def __init__(self, cls: type, data: list[tuple[str, str]], params: Any, verified: bool) -> None:
+    def __init__(self, cls: Maker, data: list[tuple[str, str]], params: Any, verified: bool) -> None:
         self.cls, self.data, self.params, self.verified = cls, data, params, verified
 
 
-def _encoded(element: Element, cls: type, notes: set[str]) -> str | None:
+def _encoded(element: Element, cls: Maker, notes: set[str]) -> str | None:
     """The parameters of *element* as JSON text, or None (with a note when the user can act on it)."""
     try:
-        params = _params_of(element)
+        params = _params_of(element, cls)
     except Exception as error:  # noqa: BLE001 - any failure means plain SVG
         notes.add(f"{_label(cls)} couldn't list its arguments ({error}); it was saved as plain SVG.")
         return None
@@ -473,7 +486,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         return rebuilt
 
     for element in reversed(found):
-        cls = component_class(type(element))
+        cls = maker_of(element)
         if cls is None:
             continue
         text = _encoded(element, cls, notes)
@@ -574,9 +587,24 @@ def _parse_data(data: dict[str, str]) -> tuple[list[str], dict[str, Any], str]:
     return names, params, digest
 
 
+def _installed(package: str) -> bool:
+    """Whether the top-level module *package* can be imported (looked up, never run)."""
+    try:
+        return importlib.util.find_spec(package) is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def _missing(name: str, fallback: str) -> str:
     module, _, label = name.rpartition(".")
-    if module and "<" not in module:
+    package = module.partition(".")[0]
+    if module == "__main__" or package in ("__main__", "builtins"):
+        return f"{label} isn't defined; opened as {fallback}. Run the script or cell that defines {label} before " \
+               "opening to get it back."
+    if module and "<" not in module and package.isidentifier():
+        if not _installed(package):
+            return f"{label} comes from the {package} package, which isn't installed; opened as {fallback}. " \
+                   f"Install the package that provides {package} and open the file again to get {label} back."
         return f"{label} isn't loaded; opened as {fallback}. Import {module} before opening to get {label} back."
     return f"the component {label!r} isn't loaded; opened as {fallback}. Import the package that defines it " \
            "before opening to get it back."
@@ -607,7 +635,7 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
         return _Reopened(None, False, f"A component's saved data is damaged; it opened as {plain}, exactly as "
                                       "drawn.")
     exact = COMPONENTS.find(names[0], plugins=False)
-    label = exact.__name__ if exact is not None else names[0].rpartition(".")[2]
+    label = _label(exact) if exact is not None else names[0].rpartition(".")[2]
     shown = canonical(node)
     if fingerprint(shown) != digest:
         return _Reopened(None, False, f"{label} was changed by another program after svgwriter saved it; it "

@@ -362,8 +362,8 @@ class TestFallback:
         text = save(Badge("hi")).replace(f"{__name__}.Badge", "mypkg.widgets.Badge")
         doc, notes = reopen(text)
         assert type(doc[0]) is svg.Group
-        assert notes == ["Badge isn't loaded; opened as a plain Group. Import mypkg.widgets before opening to get "
-                         "Badge back."]
+        assert notes == ["Badge comes from the mypkg package, which isn't installed; opened as a plain Group. "
+                         "Install the package that provides mypkg and open the file again to get Badge back."]
         assert "svgwriter:" not in doc.to_string()
 
     def test_nearest_ancestor(self) -> None:
