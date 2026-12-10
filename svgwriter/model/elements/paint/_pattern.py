@@ -236,4 +236,4 @@ class Pattern(
         >>> Pattern(width=10, height=10, pattern_units="userSpaceOnUse").local_bbox.height
         10.0
         """
-        return positioned_bbox(self)
+        return positioned_bbox(self, viewport=False)

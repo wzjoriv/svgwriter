@@ -6,7 +6,10 @@ from .base import Slide
 
 
 class Closing(Slide):
-    """A centred thank-you."""
+    """A big centred thank-you, with a line for questions under it."""
 
     def draw(self, doc: svg.Document) -> None:
-        doc.text("Thank you", x=self.width / 2, y=self.height / 2, text_anchor="middle").as_role("title")
+        middle = self.width / 2
+        doc.text("Thank you", x=middle, y=self.height / 2 + 20, text_anchor="middle").as_role("title").update(
+            font_size=120)
+        doc.text("QUESTIONS WELCOME", x=middle, y=self.height / 2 + 90, text_anchor="middle").as_role("eyebrow")

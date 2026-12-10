@@ -167,8 +167,8 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     if preset == "slides":   # PowerPoint and PDF only
         pptx = pytest.importorskip("pptx")
         presentation = pptx.Presentation(str(written[0]))
-        assert len(presentation.slides) == 3 and presentation.slide_width == 12192000
-        assert len(svg.Document.open_all(written[1])) == 3
+        assert len(presentation.slides) == 5 and presentation.slide_width == 12192000
+        assert len(svg.Document.open_all(written[1])) == 5
         return
     vector = [path for path in written if path.name.endswith(".svg") and not path.name.endswith(".sprite.svg")]
     assert vector, f"{preset}: no SVG output to check"
@@ -268,7 +268,7 @@ def test_data_edits_reach_the_drawing(tmp_path: Path) -> None:
 def test_slides_still_formats_show_every_point(tmp_path: Path) -> None:
     project = svg.Project.new(tmp_path / "talk", preset="slides")
     names = [path.name for path in project.build(["png"])]
-    assert names == ["talk-Cover.png", "talk-Agenda.png", "talk-Closing.png"]
+    assert names == ["talk-Cover.png", "talk-Agenda.png", "talk-Stat.png", "talk-Quote.png", "talk-Closing.png"]
     with warnings.catch_warnings():
         warnings.simplefilter("error", svg.errors.ExportLossWarning)   # settled, not dropped
         project.build(["pdf"])

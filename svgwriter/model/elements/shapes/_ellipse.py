@@ -570,8 +570,13 @@ class Ellipse(Shape, tag="ellipse"):
         >>> svg.Ellipse(5, 5, 3, 2).local_bbox
         BBox(x=2.0, y=3.0, width=6.0, height=4.0)
         """
-        cx, cy, rx, ry = (user_units(v) for v in (self.cx, self.cy, self.rx, self.ry))
+        cx, cy, rx, ry = self._resolved()
         return BBox(cx - rx, cy - ry, 2 * rx, 2 * ry)
 
+    def _resolved(self) -> tuple[float, float, float, float]:
+        """``cx``, ``cy``, ``rx`` and ``ry`` in user units."""
+        return (user_units(self.cx, self, "x"), user_units(self.cy, self, "y"), user_units(self.rx, self, "x"),
+                user_units(self.ry, self, "y"))
+
     def local_outline(self) -> PathData:
-        return _ellipse_outline(*(user_units(v) for v in (self.cx, self.cy, self.rx, self.ry)))
+        return _ellipse_outline(*self._resolved())

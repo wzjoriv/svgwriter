@@ -658,7 +658,8 @@ class Rect(RectConstructors, Shape, tag="rect"):
         >>> svg.Rect(1, 2, 3, 4).local_bbox
         BBox(x=1.0, y=2.0, width=3.0, height=4.0)
         """
-        return BBox(user_units(self.x), user_units(self.y), user_units(self.width), user_units(self.height))
+        return BBox(user_units(self.x, self, "x"), user_units(self.y, self, "y"), user_units(self.width, self, "x"),
+                    user_units(self.height, self, "y"))
 
     def corner_radii(self) -> tuple[float, float]:
         """Return the effective corner radii.
@@ -677,8 +678,8 @@ class Rect(RectConstructors, Shape, tag="rect"):
         >>> svg.Rect(0, 0, 10, 10, rx=20).corner_radii()
         (5.0, 5.0)
         """
-        rx = None if self.rx is None else user_units(self.rx)
-        ry = None if self.ry is None else user_units(self.ry)
+        rx = None if self.rx is None else user_units(self.rx, self, "x")
+        ry = None if self.ry is None else user_units(self.ry, self, "y")
         rx = ry if rx is None else rx
         ry = rx if ry is None else ry
         box = self._local_bbox()

@@ -4,7 +4,7 @@ You will build: a word filled with a night city, a knockout poster of Mount Fuji
 a duotone print and a halftone made of real circles.
 
 Run it from this folder with ``python photos.py``, or open ``photos.ipynb``. The two photos in this folder are
-public domain (CC0); see ``CREDITS.md``.
+public domain (CC0); see ``assets/CREDITS.md``.
 
 ```python
 import numpy as np
@@ -16,8 +16,8 @@ import svgwriter as svg
 with an 800-unit document. Photos make large SVGs, so each result is shown here as a half-size picture.
 
 ```python
-city = svg.Image.open("tokyo.jpg")
-mountain = svg.Image.open("fuji.jpg")
+city = svg.Image.open("assets/tokyo.jpg")
+mountain = svg.Image.open("assets/fuji.jpg")
 ROWS, COLUMNS = city.shape
 print(city.shape, mountain.shape)
 svg.Image(city.rasterize(scale=0.5))

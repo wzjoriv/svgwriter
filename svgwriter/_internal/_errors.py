@@ -16,6 +16,7 @@ __all__ = [
     "OtherDocumentError",
     "PathSyntaxError",
     "ProjectError",
+    "RelativeLengthError",
     "SVGParseError",
     "SceneError",
     "ThemeError",
@@ -255,6 +256,26 @@ class OtherDocumentError(ValueError):
     ... except svg.errors.OtherDocumentError as error:
     ...     print(error)
     <circle> is already in another document; add circle.clone() for a copy, or remove it from the other document first
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class RelativeLengthError(ValueError):
+    """A percentage length read where there is no viewport to resolve it against.
+
+    Percentages resolve against the nearest sized viewport: a ``Document`` or nested ``<svg>`` with a
+    ``width`` and ``height`` or a ``viewBox``. A detached element, or one in an auto-sized document, has
+    none. Box properties (``bbox`` and the rest) return None for such elements instead of raising.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> try:
+    ...     svg.rect(0, 0, "50%", 10).to_path()
+    ... except svg.errors.RelativeLengthError as error:
+    ...     print(error)
+    50% needs a viewport to resolve against; add the element to a document with a width and height (or a viewBox), or give an absolute length
     """
 
     __module__ = "svgwriter.errors"

@@ -32,6 +32,34 @@ by physical size, and a user-unit length equals the plain number: `svg.Length(5)
 `svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
 gets `viewBox="0 0 60 40"` and counts in millimetres, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
 
+## Relative lengths
+
+`%`, `em` and `ex` resolve the way browsers resolve them. `em` and `ex` use the element's font size,
+inherited from its parents (16 by default). A percentage resolves against the nearest viewport: the
+document or nested `<svg>` around the element, by its `viewBox` size, else its `width` and `height`.
+Widths and `x` take the viewport width, heights and `y` its height, and radii its normalized diagonal.
+
+A detached element and the content of an auto-sized `Document()` have no viewport: the document is
+sized from its content, so a percentage of it would be circular. There, a box that depends on a
+percentage is `None`, the auto-size measures only the rest, and saving writes the percentage as
+given. Reading a point or outline that needs the number (`center`, `fit`, `to_path`) raises
+`svg.errors.RelativeLengthError`, which says how to fix it: add the element to a sized document, or
+give absolute lengths.
+
+```python
+bar = svg.rect(0, 0, "50%", 10)
+print(bar.width, bar.bbox)                   # 50%, None: no viewport yet
+page = svg.Document(200, 100)
+page.add(bar)
+print(bar.bbox)                              # BBox(x=0.0, y=0.0, width=100.0, height=10.0)
+label = svg.group(font_size=10).add(svg.rect(0, 0, "2em", "1ex"))
+print(label.bbox.width)                      # 20.0
+auto = svg.Document()
+auto.rect(0, 0, "100%", "100%", fill="whitesmoke")
+auto.circle(20, 20, 20)
+print(auto.content_bbox())                   # the circle only; the backdrop fills the 40 by 40 page
+```
+
 ## Units in transforms and motion
 
 Moves follow the same rule. `translate`, `place`, `align` offsets, `position` and the edge setters

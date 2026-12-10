@@ -375,6 +375,10 @@ class TransformMethods(_Host):
         BBox(x=-5.0, y=0.0, width=20.0, height=10.0)
         """
         current = self.bbox  # type: ignore[attr-defined]
+        if current is None:
+            from ._viewport import unsized_error
+
+            raise unsized_error(self, " to fit")  # type: ignore[arg-type]
         new = fitted_box(box, current, mode, at)
         sx, sy = new.width / current.width, new.height / current.height
         move = Matrix(sx, 0.0, 0.0, sy, new.x - current.x * sx, new.y - current.y * sy)

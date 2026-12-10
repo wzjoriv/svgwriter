@@ -1,0 +1,15 @@
+"""One big number."""
+
+import svgwriter as svg
+
+from .base import MARGIN, Slide
+
+
+class Stat(Slide):
+    """A figure as large as the slide allows, with one line to explain it."""
+
+    label = "In one number"
+
+    def draw(self, doc: svg.Document) -> None:
+        doc.text("3×", x=MARGIN - 12, y=500).as_role("hero")
+        doc.text("faster than last year, from idea to finished deck.", x=MARGIN, y=590).as_role("subtitle")

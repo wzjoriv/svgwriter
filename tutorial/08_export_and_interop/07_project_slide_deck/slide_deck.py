@@ -1,10 +1,12 @@
 """# Project: a slide deck
 
-You will build: a four-slide talk about a field trip, with a map, a matplotlib chart and a formula, saved as
-one PowerPoint deck, one PDF and a contact sheet of all slides.
+You will build: a six-slide talk about a school trip to a mountain, with full-bleed photos, a map, a big
+number, a matplotlib chart, a formula and a quote, saved as one PowerPoint deck, one PDF and a contact sheet.
 
 Run it from this folder with ``python slide_deck.py``, or open ``slide_deck.ipynb``. The PowerPoint file needs
 ``pip install "pysvgwriter[office]"``; the chart slide needs matplotlib and the formula needs ``[math]``.
+The photos in ``assets/`` are public domain (CC0) from Wikimedia Commons: "Mount Fuji from Mount Tonmaku" by
+Alpsdake and "Roppongi at night seen from Shibuya Stream" by Syced; see ``assets/CREDITS.md``.
 
 Skills from this module: formats (lesson 1), PowerPoint (lesson 3), formulas (lesson 4), charts
 (lesson 5) and maps (lesson 6).
@@ -15,25 +17,51 @@ import importlib.util
 import svgwriter as svg
 
 # %% [markdown]
-# Every slide starts from the same function, so the deck looks like one piece. Slides are 16:9.
+# Every slide starts from the same few pieces, so the deck looks like one piece: two background colours, one
+# bright accent, a small label in capitals above each bold headline, and wide margins. Slides are 16:9.
 
 # %%
-WIDTH, HEIGHT = 480, 270
+WIDTH, HEIGHT, MARGIN = 480, 270, 36
+INK, PAPER, ACCENT, MUTED = "#0b0f19", "#f5f4f0", "#e04e12", "#6b7280"
+FONT = "Helvetica, Arial, sans-serif"
 
 
-def slide(title: str, subtitle: str = "") -> svg.Document:
-    """An empty slide with a title, a subtitle and a coloured edge."""
-    doc = svg.Document(WIDTH, HEIGHT, theme="light")
-    doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
-    doc.rect(0, 0, 8, HEIGHT).as_role("shape")
-    doc.text(title, x=32, y=52).as_role("title")
-    if subtitle:
-        doc.text(subtitle, x=32, y=76).as_role("caption")
+def slide(background: str = PAPER) -> svg.Document:
+    """An empty 16:9 slide painted one colour."""
+    doc = svg.Document(WIDTH, HEIGHT)
+    doc.rect(0, 0, WIDTH, HEIGHT, fill=background)
     return doc
 
 
-cover = slide("Our trip to Pebble Island", "Class 4B, spring field trip")
-cover += svg.paths.star(410, 190, 40, 18)
+def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK, size: float = 30) -> None:
+    """A small accent label in capitals, then one bold line of headline per string."""
+    doc.text(label.upper(), x=MARGIN, y=y, font_family=FONT, font_size=9, font_weight="bold", letter_spacing=2,
+             fill=ACCENT)
+    for index, line in enumerate(lines):
+        doc.text(line, x=MARGIN, y=y + 12 + (index + 1) * size, font_family=FONT, font_size=size,
+                 font_weight="bold", letter_spacing=-0.5, fill=color)
+
+
+def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
+    """A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""
+    pixels = svg.Image.open(path).rgba()
+    rows, cols = pixels.shape[:2]
+    keep_rows, keep_cols = min(rows, round(cols * height / width)), min(cols, round(rows * width / height))
+    top, left = round((rows - keep_rows) * focus), (cols - keep_cols) // 2
+    return svg.Image(pixels[top:top + keep_rows, left:left + keep_cols], x, 0, width, height)
+
+
+# %% [markdown]
+# The title slide: a full-bleed photo, darkened on the left by a gradient that fades to clear, so the white
+# headline reads well and the mountain stays bright.
+
+# %%
+cover = slide(INK)
+cover += photo("assets/fuji.jpg", WIDTH, HEIGHT, focus=0.35)
+shade = svg.LinearGradient(svg.Stop(0, INK, 0.85), svg.Stop(0.6, INK, 0.25), svg.Stop(1, INK, 0))
+cover.rect(0, 0, WIDTH, HEIGHT, fill=shade)
+headline(cover, "Class 4B  ·  Spring field trip", "Three days", "on the mountain", y=124, color="white", size=34)
+cover.text("April 2026", x=MARGIN, y=HEIGHT - 24, font_family=FONT, font_size=10, fill="#d1d5db")
 cover
 
 # %% [markdown]
@@ -43,64 +71,107 @@ cover
 # %%
 ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3, 2.2], [0, 0]]
 TOWNS = (("Northport", [2.0, 3.5]), ("Mill End", [4.9, 0.9]), ("Saltby", [1.0, 0.6]))
-SCALE = 26
-where = slide("Where we went", "Three days, three towns")
+SCALE = 30
+where = slide()
+headline(where, "The route", "Where", "we went")
+where.text("Three days, three towns.", x=MARGIN, y=160, font_family=FONT, font_size=12, fill=MUTED)
 island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
-    fill="#bbf7d0", stroke="#15803d"))
+    fill="#e2e0d8", stroke="none"))
 for name, spot in TOWNS:
-    town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=5))
-    town.update(fill="#b91c1c")
-    island.add(svg.text(name, x=town.center.x + 9, y=town.center.y + 4, font_size=11).as_role("text"))
-where.add(island).place(WIDTH / 2, 175)
+    town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
+    town.update(fill=ACCENT)
+    island.add(svg.text(name, x=town.center.x + 8, y=town.center.y + 4, font_family=FONT, font_size=10,
+                        font_weight="bold", fill=INK))
+where.add(island).place(330, 140)
 where
 
 # %% [markdown]
-# A chart slide: a matplotlib figure added like any shape. Without matplotlib the slide draws its own bars.
+# A big-number slide: one figure, as large as the slide allows, and one quiet line to explain it. The unit
+# goes just after the number, wherever its `bbox` ends.
 
 # %%
-BIRDS = {"gulls": 34, "herons": 6, "terns": 18, "puffins": 11}
-seen = slide("Birds we counted")
+stat = slide(INK)
+headline(stat, "Day two")
+number = stat.text("1,400", x=MARGIN - 4, y=176, font_family=FONT, font_size=118, font_weight="bold",
+                   letter_spacing=-4, fill="white")
+stat.text("m", x=number.bbox.right + 10, y=176, font_family=FONT, font_size=48, font_weight="bold", fill=ACCENT)
+stat.text("metres we climbed on the second day, from the lake to the top hut.", x=MARGIN, y=214,
+          font_family=FONT, font_size=12, fill="#9ca3af")
+stat
+
+# %% [markdown]
+# A chart slide: a matplotlib figure added like any shape. The bars are grey, with the biggest count in the
+# accent colour. Without matplotlib the slide draws its own bars.
+
+# %%
+BIRDS = {"gulls": 34, "terns": 18, "puffins": 11, "herons": 6}
+seen = slide()
+headline(seen, "What we saw", "Birds", "we counted")
+colors = [ACCENT if count == max(BIRDS.values()) else "#c7c4bb" for count in BIRDS.values()]
 if importlib.util.find_spec("matplotlib") is not None:
     import matplotlib
 
     matplotlib.use("Agg")
+    matplotlib.rcParams["font.sans-serif"] = ["Helvetica", "Arial", "DejaVu Sans"]
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(4.2, 1.9))
-    ax.bar(list(BIRDS), list(BIRDS.values()), color="#0f766e")
-    ax.spines[["top", "right"]].set_visible(False)
-    seen.add(fig).place(WIDTH / 2, 160)
+    fig, ax = plt.subplots(figsize=(3.2, 2.4))
+    ax.bar(list(BIRDS), list(BIRDS.values()), color=colors, width=0.6)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(left=False, labelleft=False, colors="#374151")
+    for index, count in enumerate(BIRDS.values()):
+        ax.text(index, count + 1, str(count), ha="center", fontsize=11, fontweight="bold", color="#0b0f19")
+    fig.patch.set_alpha(0)
+    ax.set_facecolor("none")
+    seen.add(fig).place(340, 140)
     plt.close(fig)
 else:
-    for index, count in enumerate(BIRDS.values()):
-        seen.rect(60 + index * 100, 240 - 4 * count, 60, 4 * count).as_role("box")
+    for index, (count, color) in enumerate(zip(BIRDS.values(), colors, strict=True)):
+        seen.rect(240 + index * 52, 230 - 5 * count, 36, 5 * count, fill=color)
 seen
 
 # %% [markdown]
-# A formula slide: how fast the tide rose. With LaTeX missing, the formula is written as plain text.
+# A formula slide: how fast we climbed. With LaTeX missing, the formula is written as plain text.
 
 # %%
-tide = slide("How fast the tide rose", "metres per hour")
+speed = slide()
+headline(speed, "The maths", "How fast", "we climbed")
 try:
-    tide.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{2.4\,\mathrm{m}}{6\,\mathrm{h}} = 0.4",
-                       display=True).scale(1.8).place(WIDTH / 2, 170))
+    speed.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm{m}}{7\,\mathrm{h}} = 200\,"
+                        r"\mathrm{m/h}", display=True).scale(1.5).place(330, 140))
 except Exception:  # noqa: BLE001 - no LaTeX on this computer
-    tide.text("v = 2.4 m / 6 h = 0.4 m/h", x=WIDTH / 2, y=170, text_anchor="middle").as_role("title")
-tide
+    speed.text("v = 1400 m / 7 h = 200 m/h", x=330, y=145, text_anchor="middle", font_family=FONT,
+               font_size=18, fill=INK)
+speed
 
 # %% [markdown]
-# A contact sheet of the four slides in a `Grid`, to check the whole deck at a glance.
+# A quote slide: a photo fills the left half, the quote sits on the dark right half.
 
 # %%
-DECK = [cover, where, seen, tide]
+said = slide(INK)
+said += photo("assets/tokyo.jpg", WIDTH / 2, HEIGHT)
+said.text("“", x=WIDTH / 2 + 28, y=122, font_family="Georgia, serif", font_size=64, fill=ACCENT)
+for index, line in enumerate(("The city lights", "looked like stars", "turned upside down.")):
+    said.text(line, x=WIDTH / 2 + 28, y=138 + index * 24, font_family="Georgia, serif", font_size=19,
+              fill="white")
+said.text("MIA, AGE 9  ·  OUR LAST NIGHT", x=WIDTH / 2 + 28, y=224, font_family=FONT, font_size=8,
+          font_weight="bold", letter_spacing=2, fill="#9ca3af")
+said
+
+# %% [markdown]
+# A contact sheet of the six slides in a `Grid`, to check the whole deck at a glance.
+
+# %%
+DECK = [cover, where, stat, seen, speed, said]
 sheet = svg.Document()
 sheet += svg.Grid(*(svg.Image(page.rasterize(scale=2), width=WIDTH, height=HEIGHT) for page in DECK), columns=2,
-                  gap=10, padding=10, background=svg.rect(0, 0, 1, 1, fill="#e2e8f0"))
+                  gap=12, padding=12, background=svg.rect(0, 0, 1, 1, fill="#d6d3cb"))
 sheet
 
 # %% [markdown]
-# Save the deck: one PDF page and one PowerPoint slide per document, every shape still editable.
-# Next: [9.1 Projects](../../09_capstone/01_projects/projects.py) starts a whole design project from the command line.
+# Save the deck: one PDF page and one PowerPoint slide per document, every shape and line of text still
+# editable. Next: [9.1 Projects](../../09_capstone/01_projects/projects.py) starts a whole design project from
+# the command line.
 
 # %%
 if __name__ == "__main__":

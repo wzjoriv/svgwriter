@@ -125,7 +125,9 @@ class Placement(_Host):
             return self._baseline_point()  # type: ignore[return-value]
         box = self.local_bbox
         if box is None:
-            raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
+            from ._viewport import unsized_error
+
+            raise unsized_error(self, f", so it has no {name!r} point")  # type: ignore[arg-type]
         return box.point(name)
 
     @property
@@ -284,7 +286,7 @@ class Placement(_Host):
             x, y = getattr(self, x_name), getattr(self, y_name)
             if isinstance(x, (tuple, list)) or isinstance(y, (tuple, list)):
                 continue  # per-character positions (text) stay as given
-            x, y = matrix.map(user_units(x), user_units(y))
+            x, y = matrix.map(user_units(x, self, "x"), user_units(y, self, "y"))
             self._assign(**{x_name: x, y_name: y})  # type: ignore[attr-defined]
 
     def _read_point(self, name: str) -> Point:
@@ -534,7 +536,9 @@ class Placement(_Host):
     def _named_point(self, name: str) -> Point:
         box = cached_box(self, "bbox", self._bbox)  # type: ignore[arg-type]  # unmarked: the hot path
         if box is None:
-            raise TypeError(f"<{self.tag}> has no known size, so it has no {name!r} point")  # type: ignore[attr-defined]
+            from ._viewport import unsized_error
+
+            raise unsized_error(self, f", so it has no {name!r} point")  # type: ignore[arg-type]
         return box.point(name)  # type: ignore[no-any-return]
 
     @property

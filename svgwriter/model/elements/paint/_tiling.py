@@ -57,7 +57,7 @@ class PatternTiling(_Host):
         >>> svg.Pattern(width=0.5, height=0.25).tile(svg.BBox(0, 0, 40, 40))
         BBox(x=0.0, y=0.0, width=20.0, height=10.0)
         """
-        box = positioned_bbox(self) or BBox(0.0, 0.0, 0.0, 0.0)
+        box = positioned_bbox(self, viewport=False) or BBox(0.0, 0.0, 0.0, 0.0)
         if str(self.get("patternUnits", "objectBoundingBox")) != "userSpaceOnUse":
             if target is None:
                 raise ValueError("this pattern is sized relative to the painted element; pass its box, "
