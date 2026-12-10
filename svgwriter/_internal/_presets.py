@@ -1,5 +1,5 @@
 """
-Preset registries, one per kind: animations and behaviors (``element.animate``), shapes, sizes, patterns,
+Preset registries, one per kind: animations, keyframe and per-frame (``element.animate``), shapes, sizes, patterns,
 filters, gradients, markers, effects, interactions, path effects, interpolators, fonts, events
 (``element.animate.on``) and converters (Python objects in and out of documents).
 """
@@ -41,7 +41,6 @@ if TYPE_CHECKING:
 __all__ = [
     "BROWSING",
     "ANIMATIONS",
-    "BEHAVIORS",
     "CONVERTERS",
     "EVENTS",
     "Converter",
@@ -64,13 +63,13 @@ __all__ = [
     "SHAPES",
     "SIZES",
     "AnimationPresets",
-    "BehaviorPresets",
     "DefinitionPresets",
     "EffectPresets",
     "FontPresets",
     "ShapePresets",
     "SizePresets",
     "browsing",
+    "is_per_frame",
     "catalogue",
     "catalogue_sheet",
 ]
@@ -83,41 +82,67 @@ K = TypeVar("K", bound="type[Converter] | Converter")
 _POSITIONAL = (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
 
 
-def _check_motion(kind: str, other: Registry[Any], name: str, function: Callable[..., object],
-                  leading: int, shape: str) -> None:
-    """Raise unless *name* is usable on ``element.animate`` and *function* takes *leading* positionals, then options."""
-    if not name.isidentifier() or name.startswith("_") or name in MOTION_HELPERS:
-        raise ValueError(f"{kind} names are Python identifiers, without a leading underscore and other than "
-                         f"{', '.join(sorted(MOTION_HELPERS))}; not {name!r}")
-    if other.find(name, plugins=False) is not None:
-        clash = ("is a behavior; animations and behaviors" if other.kind == "behavior"
-                 else "is an animation preset; behaviors and animations")
-        raise ValueError(f"{name!r} {clash} share element.animate, so pick another name")
-    parameters = list(inspect.signature(function).parameters.values())
-    if len(parameters) < leading or any(parameter.kind not in _POSITIONAL for parameter in parameters[:leading]):
-        lead = "the Motion as its first positional parameter" if leading == 1 else \
-            "the element and the time in seconds as its first two positional parameters"
-        raise TypeError(f"{kind} {name!r} takes {lead}: {shape.format(name=name)}")
-    for parameter in parameters[leading:]:
-        keyword = parameter.kind is inspect.Parameter.KEYWORD_ONLY and parameter.default is not inspect.Parameter.empty
-        if not keyword and parameter.kind is not inspect.Parameter.VAR_KEYWORD:
-            raise TypeError(f"{kind} {name!r}: option {parameter.name!r} must be keyword-only with a default: "
-                            f"{shape.format(name=name)}")
+def is_per_frame(function: object) -> bool:
+    """Whether *function* is a per-frame animation: its ``per_frame`` attribute is True.
 
-
-class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
-    """Animation presets: a typed function becomes ``element.animate.<name>(...)``.
-
-    Decorate ``function(motion, *, option=default, ...) -> Motion``: the first positional parameter is the
-    element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and it returns the motion
-    for chaining (None is accepted). The function stays an ordinary typed function, so
-    :meth:`Motion.apply <svgwriter.Motion.apply>` calls it with full completion; the name works wherever
-    presets are looked up (``element.animate.rise(...)``, :meth:`Motion.stagger <svgwriter.Motion.stagger>`).
-    Use bare, or with ``name=`` and ``replace=``; a replaced built-in stays reachable as a class attribute
-    (``svg.Motion.spin(motion, ...)``), so a replacement can wrap it.
+    ``@svg.registry.animation(per_frame=True)`` sets the attribute; a function shipped through the
+    ``svgwriter.animation`` entry-point group sets it itself (``function.per_frame = True``).
 
     Examples
     --------
+    >>> from svgwriter._internal._presets import is_per_frame
+    >>> def drift(element, seconds): ...
+    >>> drift.per_frame = True
+    >>> is_per_frame(drift), is_per_frame(print)
+    (True, False)
+    """
+    return getattr(function, "per_frame", False) is True
+
+
+def _check_motion(name: str, function: Callable[..., object]) -> None:
+    """Raise unless *name* is usable on ``element.animate`` and *function* has the shape its kind needs."""
+    if not name.isidentifier() or name.startswith("_") or name in MOTION_HELPERS:
+        raise ValueError(f"animation names are Python identifiers, without a leading underscore and other than "
+                         f"{', '.join(sorted(MOTION_HELPERS))}; not {name!r}")
+    if is_per_frame(function):
+        leading, lead = 2, "the element and the time in seconds as its first two positional parameters"
+        shape = f"def {name}(element: svg.Element, seconds: float, *, option: float = 1.0) -> None"
+    else:
+        leading, lead = 1, "the Motion as its first positional parameter"
+        shape = f"def {name}(motion: svg.Motion, *, option: float = 1.0) -> svg.Motion"
+    parameters = list(inspect.signature(function).parameters.values())
+    if len(parameters) < leading or any(parameter.kind not in _POSITIONAL for parameter in parameters[:leading]):
+        raise TypeError(f"animation {name!r} takes {lead}: {shape}")
+    for parameter in parameters[leading:]:
+        keyword = parameter.kind is inspect.Parameter.KEYWORD_ONLY and parameter.default is not inspect.Parameter.empty
+        if not keyword and parameter.kind is not inspect.Parameter.VAR_KEYWORD:
+            raise TypeError(f"animation {name!r}: option {parameter.name!r} must be keyword-only with a default: "
+                            f"{shape}")
+
+
+class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
+    """Animations: a typed function becomes ``element.animate.<name>(...)``.
+
+    Two kinds share the registry, the names and ``element.animate``:
+
+    - A keyframe animation, ``function(motion, *, option=default, ...) -> Motion``: the first positional
+      parameter is the element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and
+      it returns the motion for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
+      function stays an ordinary typed function, so :meth:`Motion.apply <svgwriter.Motion.apply>` calls it
+      with full completion, and :meth:`Motion.stagger <svgwriter.Motion.stagger>` takes its name.
+    - A per-frame animation (``per_frame=True``), ``function(element, seconds, *, option=default, ...)``:
+      Python that a :class:`~svgwriter.Scene` runs before every frame. ``element.animate.<name>(...)``
+      attaches it to the scene owning the element (:meth:`Scene.attach <svgwriter.Scene.attach>` does it
+      typed); saving the scene as SVG or PowerPoint bakes the motion into keyframes.
+
+    Use bare, or with ``name=``, ``replace=`` and ``per_frame=``; a replaced built-in stays reachable as a
+    class attribute (``svg.Motion.spin(motion, ...)``), so a replacement can wrap it. A package declares a
+    per-frame entry of the ``svgwriter.animation`` group through the function's ``per_frame`` attribute,
+    which the decorator sets.
+
+    Examples
+    --------
+    >>> import math
     >>> import svgwriter as svg
     >>> @svg.registry.animation
     ... def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -> svg.Motion:
@@ -132,39 +157,10 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     ...
     ValueError: animation 'rise' is already registered by ...rise; pass replace=True to replace it
     >>> _ = svg.registry.animation.unregister("rise")
-    """
 
-    @overload
-    def register(self, item: F, /, *, name: str | None = None, replace: bool = False) -> F: ...
+    A per-frame animation:
 
-    @overload
-    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
-
-    def register(self, item: F | None = None, /, *, name: str | None = None,
-                 replace: bool = False) -> F | Callable[[F], F]:
-        return super().register(item, name=name, replace=replace)  # type: ignore[arg-type,return-value]
-
-    __call__ = register
-
-    def prepare(self, name: str, item: Callable[..., Motion | None]) -> Callable[..., Motion | None]:
-        _check_motion(self.kind, BEHAVIORS, name, item, 1,
-                      "def {name}(motion: svg.Motion, *, option: float = 1.0) -> svg.Motion")
-        return item
-
-
-class BehaviorPresets(Registry[Callable[..., None]]):
-    """Behaviors: Python motion that a :class:`~svgwriter.Scene` runs before every frame.
-
-    Decorate ``function(element, seconds, *, option=default, ...) -> None``. Attach it with
-    :meth:`Scene.attach <svgwriter.Scene.attach>` or ``element.animate.<name>(...)`` once the element is in a
-    scene's document. Saving the scene as SVG or PowerPoint bakes the motion into keyframes. Use bare, or with
-    ``name=`` and ``replace=``.
-
-    Examples
-    --------
-    >>> import math
-    >>> import svgwriter as svg
-    >>> @svg.registry.behavior
+    >>> @svg.registry.animation(per_frame=True)
     ... def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     ...     element.matrix = element.home.matrix
     ...     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
@@ -174,24 +170,58 @@ class BehaviorPresets(Registry[Callable[..., None]]):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)
     >>> Flag().render_png(0.5)[:4]
     b'\\x89PNG'
-    >>> _ = svg.registry.behavior.unregister("sway")
+    >>> _ = svg.registry.animation.unregister("sway")
     """
 
     @overload
-    def register(self, item: F, /, *, name: str | None = None, replace: bool = False) -> F: ...
+    def register(self, item: F, /, *, name: str | None = None, replace: bool = False,
+                 per_frame: bool = False) -> F: ...
 
     @overload
-    def register(self, /, *, name: str | None = None, replace: bool = False) -> Callable[[F], F]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False,
+                 per_frame: bool = False) -> Callable[[F], F]: ...
 
-    def register(self, item: F | None = None, /, *, name: str | None = None,
-                 replace: bool = False) -> F | Callable[[F], F]:
-        return super().register(item, name=name, replace=replace)  # type: ignore[arg-type,return-value]
+    def register(self, item: F | None = None, /, *, name: str | None = None, replace: bool = False,
+                 per_frame: bool = False) -> F | Callable[[F], F]:
+        """Register an animation, or return a decorator that does.
+
+        Parameters
+        ----------
+        item : callable, optional
+            The function. Given when used as a bare decorator or a call.
+        name : str, optional
+            The name on ``element.animate``. Defaults to None, which takes the function's ``__name__``.
+        replace : bool, optional
+            Replace an animation already registered under the name, a built-in one included. Defaults to False.
+        per_frame : bool, optional
+            Register a per-frame animation, ``function(element, seconds, *, ...)``, run by a scene before
+            every frame; sets ``function.per_frame = True``. Defaults to False, a keyframe animation
+            ``function(motion, *, ...) -> Motion``.
+
+        Returns
+        -------
+        callable
+            The registered function, or a decorator that registers and returns it.
+
+        Raises
+        ------
+        ValueError
+            If the name is taken and `replace` is False, or is not a usable method name.
+        TypeError
+            If the function's parameters do not fit its kind.
+        """
+
+        def decorate(function: F) -> F:
+            if per_frame:
+                function.per_frame = True  # type: ignore[attr-defined]
+            return super(AnimationPresets, self).register(function, name=name, replace=replace)  # type: ignore[arg-type,return-value]
+
+        return decorate if item is None else decorate(item)
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., None]) -> Callable[..., None]:
-        _check_motion(self.kind, ANIMATIONS, name, item, 2,
-                      "def {name}(element: svg.Element, seconds: float, *, option: float = 1.0) -> None")
+    def prepare(self, name: str, item: Callable[..., Motion | None]) -> Callable[..., Motion | None]:
+        _check_motion(name, item)
         return item
 
 
@@ -1153,7 +1183,6 @@ class ConverterPresets(Registry[Converter]):
 
 
 ANIMATIONS: Final = AnimationPresets("animation")
-BEHAVIORS: Final = BehaviorPresets("behavior")
 SHAPES: Final = ShapePresets("shape")
 SIZES: Final = SizePresets("size")
 PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
@@ -1170,7 +1199,7 @@ EVENTS: Final = EventPresets(
     "event", lambda: [EVENTS.add(name, Event(name, token)) for name, token in BUILTIN_EVENTS.items()])
 CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
 KINDS: Final[dict[str, Registry[Any]]] = {
-    "animation": ANIMATIONS, "behavior": BEHAVIORS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
+    "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
     "font": FONTS, "event": EVENTS, "converter": CONVERTERS}

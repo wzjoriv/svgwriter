@@ -1,4 +1,4 @@
-"""Built-in behaviors: Python motion a :class:`~svgwriter.Scene` runs before every frame.
+"""Built-in per-frame animations: Python motion a :class:`~svgwriter.Scene` runs before every frame.
 
 Each one starts from the element's :attr:`~svgwriter.Element.home` and moves it relative to that, about its
 anchor, so it never drifts. Attach one by name (``element.animate.wiggle()``) or typed
@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import math
 
-from ..._internal._presets import BEHAVIORS
+from ..._internal._presets import ANIMATIONS
 from ...model.elements import Transformable
 from ._constants import (
     BOB_HEIGHT,
@@ -133,5 +133,6 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
     element.scale(1.0 + amount * _wave(seconds, period))
 
 
-for _behavior in (wiggle, bob, breathe):
-    BEHAVIORS.add_builtin(_behavior.__name__, _behavior)
+for _function in (wiggle, bob, breathe):
+    _function.per_frame = True  # type: ignore[attr-defined]
+    ANIMATIONS.add_builtin(_function.__name__, _function)

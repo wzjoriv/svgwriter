@@ -29,7 +29,7 @@ class Scene(SceneMotion):
 
     Subclass it, set the class attributes and override :meth:`build` and,
     for procedural motion, :meth:`update`; :meth:`attach` adds reusable
-    behaviors. SMIL animations in the drawing play as well. Saving as SVG or
+    per-frame animations. SMIL animations in the drawing play as well. Saving as SVG or
     PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One file
     can hold several scenes; ``svgwriter animate`` renders each one.
 
@@ -122,14 +122,14 @@ class Scene(SceneMotion):
     def __init__(self, document: Document | None = None, *, name: str | None = None) -> None:
         from ...document import Document
 
-        self._behaviors = []
+        self._per_frame = []
         self.name = name or type(self).__name__
         built = document is None
         if not built and type(self).build is not Scene.build:
             raise TypeError(
                 f"{type(self).__name__} defines build(), which draws into a new document of the class's size, so it "
                 f"cannot also take a finished document: create it as {type(self).__name__}() and draw in build(), "
-                "or animate an existing document with svg.Scene(document) and attach behaviors")
+                "or animate an existing document with svg.Scene(document) and attach per-frame animations")
         if document is None:
             document = Document(size=self.size) if self.size else Document(self.width, self.height)
         self._document = document
@@ -164,7 +164,7 @@ class Scene(SceneMotion):
         """
 
     def update(self, seconds: float) -> None:
-        """Set the drawing to its state at *seconds*; called before every frame, after the behaviors.
+        """Set the drawing to its state at *seconds*; called before every frame, after the per-frame animations.
 
         Parameters
         ----------
@@ -280,7 +280,7 @@ class Scene(SceneMotion):
                            renderer=renderer or self._renderer(), update=self._advance)
 
     def at(self, seconds: float) -> Document:
-        """The scene as it is at *seconds*: behaviors and :meth:`update` run, SMIL sampled.
+        """The scene as it is at *seconds*: per-frame animations and :meth:`update` run, SMIL sampled.
 
         Parameters
         ----------

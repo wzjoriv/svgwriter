@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 import math
+import sys
 
 import pytest
 
@@ -16,9 +17,10 @@ def sway(element: svg.Element, seconds: float, *, angle: float = 10.0) -> None:
 
 @pytest.fixture
 def registered():
-    assert svg.registry.behavior(sway) is sway
+    assert svg.registry.animation(sway, per_frame=True) is sway
     yield "sway"
-    svg.registry.behavior.unregister("sway")
+    svg.registry.animation.unregister("sway")
+    del sway.per_frame
 
 
 class Stage(svg.Scene):
@@ -30,27 +32,31 @@ class Stage(svg.Scene):
 
 class TestRegistry:
     def test_builtins_are_listed(self) -> None:
-        assert {"wiggle", "bob", "breathe"} <= set(svg.registry.behavior.list())
-        assert svg.registry.behavior.get("wiggle") is wiggle
+        assert {"wiggle", "bob", "breathe", "fade_in"} <= set(svg.registry.animation.list())
+        assert svg.registry.animation.get("wiggle") is wiggle and wiggle.per_frame is True
 
     def test_named_and_replace(self) -> None:
-        @svg.registry.behavior(name="rock")
+        @svg.registry.animation(name="rock", per_frame=True)
         def rocking(element: svg.Element, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
+        def rolling(element: svg.Element, seconds: float, *, angle: float = 1.0) -> None:
+            pass
+
         try:
+            assert rocking.per_frame is True
             with pytest.raises(ValueError, match="already registered"):
-                svg.registry.behavior(name="rock")(rocking)
-            assert svg.registry.behavior(name="rock", replace=True)(sway) is sway
-            assert svg.registry.behavior.get("rock") is sway
+                svg.registry.animation(name="rock", per_frame=True)(rocking)
+            assert svg.registry.animation(name="rock", replace=True, per_frame=True)(rolling) is rolling
+            assert svg.registry.animation.get("rock") is rolling
         finally:
-            svg.registry.behavior.unregister("rock")
+            svg.registry.animation.unregister("rock")
 
     def test_builtin_needs_replace(self) -> None:
         with pytest.raises(ValueError, match=r"built in"):
-            svg.registry.behavior(name="wiggle")(sway)
+            svg.registry.animation(name="wiggle")(lambda motion: motion)
         with pytest.raises(KeyError, match="built in"):
-            svg.registry.behavior.unregister("wiggle")
+            svg.registry.animation.unregister("wiggle")
 
     @pytest.mark.parametrize("function", [
         lambda element: None,
@@ -60,16 +66,32 @@ class TestRegistry:
     ])
     def test_signature_is_checked(self, function) -> None:
         with pytest.raises(TypeError, match="def bad"):
-            svg.registry.behavior(name="bad")(function)
-        assert "bad" not in svg.registry.behavior.list()
+            svg.registry.animation(name="bad", per_frame=True)(function)
+        assert "bad" not in svg.registry.animation.list()
 
-    def test_names_shared_with_animations(self) -> None:
-        with pytest.raises(ValueError, match="animation preset"):
-            svg.registry.behavior(name="fade_in")(sway)
-        with pytest.raises(ValueError, match="is a behavior"):
-            svg.registry.animation(name="wiggle")(lambda motion: motion)
+    def test_keyframe_shape_is_not_per_frame(self) -> None:
+        with pytest.raises(TypeError, match=r"def bad\(motion"):
+            svg.registry.animation(name="bad")(lambda motion, seconds: None)
         with pytest.raises(ValueError, match="identifiers"):
-            svg.registry.behavior(name="_hidden")(sway)
+            svg.registry.animation(name="_hidden", per_frame=True)(lambda element, seconds: None)
+
+    def test_entry_point_declares_per_frame(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from importlib import metadata
+
+        from svgwriter._internal._presets import AnimationPresets
+
+        def drift(element: svg.Element, seconds: float, *, speed: float = 1.0) -> None:
+            element.matrix = element.home.matrix
+            element.translate(speed * seconds)
+
+        drift.per_frame = True  # type: ignore[attr-defined]
+        module = type(sys)("drift_plugin")
+        module.drift = drift  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "drift_plugin", module)
+        points = [metadata.EntryPoint("drift", "drift_plugin:drift", "svgwriter.animation")]
+        monkeypatch.setattr(metadata, "entry_points", lambda group: points if group == "svgwriter.animation" else [])
+        animations = AnimationPresets("animation")
+        assert animations.get("drift") is drift
 
 
 class TestAttach:
@@ -118,8 +140,8 @@ class TestAttach:
         assert list(inspect.signature(bound).parameters) == ["height", "period"]
         assert bound.__name__ == "bob" and bound.__doc__ == bob.__doc__
 
-    def test_hover_is_not_a_behavior_name(self) -> None:
-        assert "hover" not in svg.registry.behavior.list()
+    def test_hover_is_not_an_animation_name(self) -> None:
+        assert "hover" not in svg.registry.animation.list()
 
     def test_by_name_outside_a_scene(self) -> None:
         with pytest.raises(ValueError, match="runs in a scene"):
@@ -128,10 +150,10 @@ class TestAttach:
             svg.Document(10, 10).rect(0, 0, 4, 4).animate.wiggle()
 
     def test_unknown_name_suggests(self) -> None:
-        with pytest.raises(AttributeError, match="'wiggle'"):
+        with pytest.raises(svg.errors.UnknownNameError, match="unknown animation 'wigle'; did you mean 'wiggle'"):
             svg.rect(0, 0, 1, 1).animate.wigle()
 
-    def test_home_needs_a_behavior(self) -> None:
+    def test_home_needs_a_per_frame_animation(self) -> None:
         with pytest.raises(ValueError, match="no home yet"):
             _ = svg.rect(0, 0, 1, 1).home
 

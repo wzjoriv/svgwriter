@@ -10,8 +10,8 @@ is for previews and social posts.
 What it shows:
 
 - `svg.filters.goo` on a group: it blurs the circles together and sharpens the edge again.
-- `drift`, a project behaviour in `animations/` (registered with `@svg.registry.behavior`, the registry
-  `svg.registry.behavior`), attached with `self.attach`, which checks its options; each loop is a whole number of turns, so the animation repeats without a seam.
+- `drift`, a project per-frame animation in `animations/` (registered with
+  `@svg.registry.animation(per_frame=True)`), attached with `self.attach`, which checks its options; each loop is a whole number of turns, so the animation repeats without a seam.
 - A shared gradient in page units (`components/goo.py`), so every blob keeps its colour as it moves.
 - Components: `components/goo.py` draws the blobs and their glint, `components/hero_copy.py` the headline
   block and the call-to-action button (`headline_block`, `cta_button`), so `main.py` only places them.

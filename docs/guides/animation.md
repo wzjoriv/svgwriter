@@ -1,7 +1,7 @@
 # Animation
 
 This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
-things from Python instead, with `update(t)`, reusable behaviours and baking into SMIL (and combining the
+things from Python instead, with `update(t)`, reusable per-frame animations and baking into SMIL (and combining the
 two), see [Scenes and video](scenes-and-video.md). `svg.interpolate` and the easing curves are at the end
 of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
 are in [Extending](extending.md).
@@ -42,7 +42,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
-| Behaviours (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Behaviours](scenes-and-video.md#behaviours)) |
+| Per-frame (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Per-frame animations](scenes-and-video.md#per-frame-animations)) |
 
 Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
 state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.at(t)`, video,

@@ -24,9 +24,9 @@ subpackage can then be reorganised without breaking another. `tests/test_boundar
 
 Every extension point is one generic `Registry`: `register` (decorator or call), `get`, `find`, `list`,
 "did you mean" errors on unknown names, and plugins loaded lazily from the entry-point group
-`svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation,
-behavior, shape, size, pattern, gradient, marker, interaction, interpolator, font, event, converter,
-format, command, theme, renderer, project_preset, component.
+`svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation
+(keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
+converter, format, theme, renderer, project_preset, component.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogues (`svg.filters`, `svg.effects`, `svg.themes`, as

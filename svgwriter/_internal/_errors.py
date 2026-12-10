@@ -88,10 +88,9 @@ class UnknownAttributeError(AttributeError):
         from ._constants import SUGGESTIONS
         from ._presets import KINDS
 
-        presets = {name: kind for kind in ("animation", "behavior") for name in KINDS[kind].list()}
+        presets = KINDS["animation"].list()
         if self.attribute in presets:
-            return (f"{self.owner} has no attribute {self.attribute!r}: {self.attribute} is "
-                    f"{'an animation' if presets[self.attribute] == 'animation' else 'a behavior'}; "
+            return (f"{self.owner} has no attribute {self.attribute!r}: {self.attribute} is an animation; "
                     f"use element.animate.{self.attribute}(...)")
         methods = [m for m in dir(self.members) if not m.startswith("_")] if self.members is not None else []
         hint = [m for m in methods if m.startswith(self.attribute)][:SUGGESTIONS] or difflib.get_close_matches(

@@ -4,7 +4,6 @@ Animation presets: show/hide, fades, draw-on, create/write, wipes, typewriter, c
 
 from __future__ import annotations
 
-import difflib
 import functools
 import inspect
 from collections.abc import Callable
@@ -22,14 +21,12 @@ from ..._internal._constants import (
     MOTION_HELPERS,
     PART_LAYER,
     STAGGER_UNITS,
-    SUGGESTIONS,
     WIPE_MASK,
     WIPE_PAD,
     WIPE_SIDES,
     WRITE_LAG,
 )
-from ..._internal._errors import UnknownNameError
-from ..._internal._presets import ANIMATIONS, BEHAVIORS
+from ..._internal._presets import ANIMATIONS, is_per_frame
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
 from ._motion_events import Triggered
@@ -46,8 +43,8 @@ if TYPE_CHECKING:
 __all__ = ["Motion"]
 
 
-class _Behavior(Generic[P]):
-    """Type-checking stand-in for a behavior on ``element.animate``: its options, without the element and time."""
+class _PerFrame(Generic[P]):
+    """Type-checking stand-in for a per-frame animation on ``element.animate``: its options, without the element and time."""
 
     def __init__(self, function: Callable[Concatenate[Any, float, P], object]) -> None:
         self.function = function
@@ -56,9 +53,9 @@ class _Behavior(Generic[P]):
         raise NotImplementedError  # pragma: no cover
 
 
-def _behavior(function: Callable[Concatenate[Any, float, P], object]) -> _Behavior[P]:
-    """Type a behavior for editors (a function, so stub generators leave these typing-only names out)."""
-    return _Behavior(function)
+def _per_frame(function: Callable[Concatenate[Any, float, P], object]) -> _PerFrame[P]:
+    """Type a per-frame animation for editors (a function, so stub generators leave these typing-only names out)."""
+    return _PerFrame(function)
 
 
 def _longest_contour(element: Element) -> float:
@@ -227,8 +224,8 @@ class Motion(TransformPresets):
     (a name such as ``"ease-in-out"``, a bézier 4-tuple, ``("steps", n)`` or
     a function; see :class:`~svgwriter.Ease`). ``show`` and ``hide`` act at
     one instant, so they take only the moment. Presets added with
-    :data:`@svg.registry.animation <svgwriter.library.registry.animation>` are methods too, and so are behaviors
-    (:data:`@svg.registry.behavior <svgwriter.library.registry.behavior>`), which attach to the scene owning the element.
+    :data:`@svg.registry.animation <svgwriter.library.registry.animation>` are methods too, and so are per-frame
+    animations (``@svg.registry.animation(per_frame=True)``), which attach to the scene owning the element.
 
     Parameters
     ----------
@@ -250,9 +247,9 @@ class Motion(TransformPresets):
     __slots__ = ("element",)
 
     if TYPE_CHECKING:
-        bob = _behavior(_behaviors.bob)
-        breathe = _behavior(_behaviors.breathe)
-        wiggle = _behavior(_behaviors.wiggle)
+        bob = _per_frame(_behaviors.bob)
+        breathe = _per_frame(_behaviors.breathe)
+        wiggle = _per_frame(_behaviors.wiggle)
 
     def __init__(self, element: Element) -> None:
         self.element = element
@@ -300,12 +297,12 @@ class Motion(TransformPresets):
         return self
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> Motion:
-        """Run the animation preset or behavior registered as *name*: ``el.animate("fade_in", 1)``.
+        """Run the animation registered as *name*: ``el.animate("fade_in", 1)``.
 
         Parameters
         ----------
         name : str
-            An animation preset (``"fade_in"``, ``"spin"``, ... or your own) or a behavior.
+            An animation (``"fade_in"``, ``"spin"``, ... or your own), keyframe or per-frame.
         *args, **options
             The preset's arguments.
 
@@ -317,7 +314,7 @@ class Motion(TransformPresets):
         Raises
         ------
         svgwriter.errors.UnknownNameError
-            If no animation preset or behavior has that name.
+            If no animation has that name.
 
         Examples
         --------
@@ -327,8 +324,6 @@ class Motion(TransformPresets):
         >>> [child.tag for child in dot.children]
         ['animate', 'animateTransform']
         """
-        if name not in ANIMATIONS and name in BEHAVIORS:
-            return self._attach(name)(*args, **options)
         ANIMATIONS.get(name)
         return getattr(self, name)(*args, **options)  # type: ignore[no-any-return]
 
@@ -336,6 +331,21 @@ class Motion(TransformPresets):
         function = ANIMATIONS.user.get(name)
         if function is None:
             return object.__getattribute__(self, name)
+        return self._preset(name, function)
+
+    def __getattr__(self, name: str) -> Any:
+        function = ANIMATIONS.find(name)
+        if function is None:
+            raise ANIMATIONS.missing(name)
+        return self._preset(name, function)
+
+    def __dir__(self) -> list[str]:
+        return sorted({*super().__dir__(), *ANIMATIONS})
+
+    def _preset(self, name: str, function: Callable[..., Any]) -> Callable[..., Motion]:
+        """The method ``element.animate.<name>`` for a registered *function*, keyframe or per-frame."""
+        if is_per_frame(function):
+            return self._attach(name, function)
 
         @functools.wraps(function)
         def preset(*args: Any, **options: Any) -> Motion:
@@ -343,26 +353,14 @@ class Motion(TransformPresets):
 
         return preset
 
-    def __getattr__(self, name: str) -> Any:
-        if name in BEHAVIORS:
-            return self._attach(name)
-        close = difflib.get_close_matches(name, [*ANIMATIONS.list(), *BEHAVIORS.list()], n=SUGGESTIONS)
-        hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-        raise UnknownNameError(f"unknown animation or behavior {name!r}{hint} (svg.registry.animation or "
-                               "svg.registry.behavior adds one)")
-
-    def __dir__(self) -> list[str]:
-        return sorted({*super().__dir__(), *ANIMATIONS, *BEHAVIORS})
-
-    def _attach(self, name: str) -> Callable[..., Motion]:
-        """``element.animate.<behavior>(**options)``: attach the behavior to the scene owning the element."""
-        function = BEHAVIORS.get(name)
+    def _attach(self, name: str, function: Callable[..., Any]) -> Callable[..., Motion]:
+        """``element.animate.<name>(**options)``: attach a per-frame animation to the scene owning the element."""
 
         @functools.wraps(function)
         def attach(**options: Any) -> Motion:
             scene = scene_of(self.element)
             if scene is None:
-                raise ValueError(f"behavior {name!r} runs in a scene: add the <{self.element.tag}> to a Scene's "
+                raise ValueError(f"per-frame animation {name!r} runs in a scene: add the <{self.element.tag}> to a Scene's "
                                  "document first, or call scene.attach(element, function)")
             scene.attach(self.element, function, **options)
             return self

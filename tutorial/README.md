@@ -70,7 +70,7 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 6.4 | [Project: dashboard card](06_layout/04_project_dashboard/) | A weather station dashboard card |
 | **7** | **[Motion](07_motion/)** | |
 | 7.1 | [Animation](07_motion/01_animation/) | An animated title card, as SVG and GIF |
-| 7.2 | [Behaviors](07_motion/02_behaviors/) | Turning gears and a wobbling sign that play in a browser |
+| 7.2 | [Per-frame animations](07_motion/02_behaviors/) | Turning gears and a wobbling sign that play in a browser |
 | 7.3 | [Scenes and video](07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
 | 7.4 | [Project: animated title](07_motion/04_project_animated_title/) | The opening title of a video channel |
 | **8** | **[Export and interop](08_export_and_interop/)** | |
