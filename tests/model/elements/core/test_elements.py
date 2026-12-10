@@ -477,3 +477,19 @@ def test_animate_is_typed_as_motion():
 
     from svgwriter.model.elements import Element, Motion
     assert typing.get_type_hints(Element.animate.fget, localns={"Motion": Motion})["return"] is Motion
+
+
+def test_remove_with_no_argument_takes_the_element_out_of_its_parent():
+    import svgwriter as svg
+
+    doc = svg.Document(10, 10)
+    dot = doc.group().circle(5, 5, 2)
+    dot.remove()
+    assert dot.parent is None
+    with pytest.raises(ValueError, match="no parent"):
+        dot.remove()
+    other = doc.rect(0, 0, 1, 1)
+    doc.remove(other)
+    assert other.parent is None
+    with pytest.raises(ValueError, match="not in this document"):
+        doc.remove(svg.circle(1))

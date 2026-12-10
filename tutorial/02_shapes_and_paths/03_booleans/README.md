@@ -20,16 +20,17 @@ doc = svg.Document(WIDTH, HEIGHT)
 doc.rect(0, 0, WIDTH, HEIGHT, fill="ivory")
 petal = svg.ellipse(CENTER_X, CENTER_Y - 50, 22, 50)
 petals = [petal.clone().rotate(360 * i / PETALS, about=(CENTER_X, CENTER_Y)) for i in range(PETALS)]
-doc += [p.clone().update(fill="none", stroke="orchid") for p in petals]
+tangle = doc.group(*[p.clone().update(fill="none", stroke="orchid") for p in petals])
 doc
 ```
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="400"></p>
 
-`union` merges shapes into one new shape with a single clean edge; drawn over the tangle, it hides it.
+`union` merges shapes into one new shape with a single clean edge. It replaces the tangle, which is removed.
 
 ```python
 flower = petals[0].union(*petals[1:])
+doc.remove(tangle)
 doc += flower.update(fill=svg.LinearGradient.vertical("orchid", "indigo"), stroke="indigo", stroke_width=2)
 doc
 ```
