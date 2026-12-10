@@ -11,16 +11,16 @@ class TestLengths:
         a, b = svg.inch(5), 7 * svg.mm
         assert str(a + b) == "5.2756in" and str(a - b) == "4.7244in"
         assert (a - b).to("mm").value == pytest.approx(120)
-        assert str(svg.inch(8) - 96) == "7in"
+        assert str(svg.inch(8) - svg.px(96)) == "7in"
 
-    def test_numbers_are_user_units_on_either_side(self):
-        assert (8 - svg.inch(1)).to("px").value == pytest.approx(-88)
+    def test_unit_less_lengths_are_user_units(self):
+        assert (svg.px(8) - svg.inch(1)).to("px").value == pytest.approx(-88)
         assert (svg.mm(10) + 0).value == 10
 
     def test_ratios_comparisons_and_errors(self):
         assert svg.inch(1) / svg.mm(25.4) == pytest.approx(1)
         assert svg.inch(1) > 90 * svg.px and svg.cm(1) < svg.inch(1)
-        with pytest.raises(ValueError, match="relative"):
+        with pytest.raises(ValueError, match="resolve against"):
             svg.em(2) + svg.inch(1)
 
     def test_unit_factories_call_or_multiply(self):
@@ -63,7 +63,7 @@ class TestLengths:
 class TestAngles:
     def test_conversions_and_mixing(self):
         assert float(svg.turn(0.25)) == 90 and svg.Angle.parse("100grad").degrees == pytest.approx(90)
-        assert (svg.rad(math.pi) + 30).to("deg").value == pytest.approx(210)
+        assert (svg.rad(math.pi) + svg.deg(30)).to("deg").value == pytest.approx(210)
         assert svg.deg(30) < svg.rad(1) and svg.turn(1) / svg.deg(90) == pytest.approx(4)
 
     @pytest.mark.parametrize(("unit", "expected"), [

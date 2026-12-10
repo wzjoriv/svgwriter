@@ -223,7 +223,7 @@ class AlongPath:
         --------
         >>> import svgwriter as svg
         >>> tri = svg.polygon([(0, 0), (10, 0), (0, 10)])
-        >>> len(tri.round_corners(1).corners()), len(tri.round_corners(1, where=lambda c: c.angle > 100).corners())
+        >>> len(tri.round_corners(1).corners()), len(tri.round_corners(1, where=lambda c: c.angle > svg.deg(100)).corners())
         (0, 1)
         """
         from ....ops.corners import round_corners

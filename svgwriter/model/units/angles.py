@@ -19,7 +19,7 @@ from ._constants import (
     FULL_TURN_DEGREES,
     HALF_TURN_DEGREES,
 )
-from .quantities import Quantity
+from .quantities import Quantity, ambiguous_number
 
 if TYPE_CHECKING:
     from ...types import AngleLike
@@ -36,8 +36,9 @@ def _number(value: object) -> bool:
 class Angle(Drawable):
     """An angle with a unit; ``float(angle)`` is degrees, as every svgwriter rotation expects.
 
-    Any two angles add, subtract and compare whatever their units; plain
-    numbers count as degrees, as in SVG. Positive angles turn from +x towards
+    Any two angles add, subtract and compare whatever their units; a plain
+    number other than 0 is ambiguous there and raises (rotations given a bare number still read degrees,
+    as in SVG). Positive angles turn from +x towards
     +y, which is clockwise on screen. Multiplying or dividing by lengths and
     angles gives a `~svgwriter.model.units.quantities.Quantity`.
 
@@ -52,7 +53,7 @@ class Angle(Drawable):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> float(svg.turn(0.25)), str(svg.rad(1) + 30)
+    >>> float(svg.turn(0.25)), str(svg.rad(1) + svg.deg(30))
     (90.0, '1.5236rad')
     >>> svg.rect(0, 0, 4, 2).rotate(svg.rad(math.pi / 2)).matrix.decompose().angle
     90.0
@@ -274,7 +275,10 @@ class Angle(Drawable):
     def _value(self, other: object) -> float:
         if isinstance(other, bool) or not isinstance(other, (Angle, int, float, str)):
             raise TypeError(f"cannot combine an angle and {type(other).__name__}")
-        return Angle.parse(other).degrees / DEGREES_PER[self.unit]
+        parsed = Angle.parse(other)
+        if parsed.value != 0 and (_number(other) or (isinstance(other, str) and ANGLE_RE.match(other).group(2) is None)):  # type: ignore[union-attr]
+            raise TypeError(ambiguous_number(other.strip() if isinstance(other, str) else other, angle=True))
+        return parsed.degrees / DEGREES_PER[self.unit]
 
     def __add__(self, other: AngleLike) -> Angle:
         return Angle(self.value + self._value(other), self.unit)
@@ -308,6 +312,64 @@ class Angle(Drawable):
 
     def __pow__(self, power: int) -> Any:
         return Quantity.of(self) ** power
+
+    def __round__(self, ndigits: int | None = None) -> Angle:
+        """``round(angle, 2)``: the value rounded, in the same unit.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(round(svg.deg(12.3456), 1))
+        '12.3deg'
+        """
+        return Angle(float(round(self.value, ndigits or 0)), self.unit)
+
+    def __floordiv__(self, other: object) -> Any:
+        """``angle // angle`` is a whole number of times it fits; ``angle // number`` is an angle.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.deg(370) // svg.deg(360), str(svg.deg(370) // 3)
+        (1.0, '123deg')
+        """
+        if isinstance(other, (Angle, str)):
+            return self.value // self._value(other)
+        if _number(other):
+            return Angle(self.value // other, self.unit)  # type: ignore[operator]
+        return NotImplemented
+
+    def __mod__(self, other: object) -> Any:
+        """The remainder, in this unit: ``deg(370) % deg(360)`` is ``10deg``.
+
+        A plain number divides the angle, as in ``angle / number``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.deg(370) % svg.deg(360)), str(svg.turn(1.25) % svg.deg(180))
+        ('10deg', '0.25turn')
+        """
+        if isinstance(other, (Angle, str)):
+            return Angle(self.value % self._value(other), self.unit)
+        if _number(other):
+            return Angle(self.value % other, self.unit)  # type: ignore[operator]
+        return NotImplemented
+
+    def __divmod__(self, other: object) -> Any:
+        """``divmod(angle, angle)`` is (whole times, remainder); by a number, (angle, angle).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> times, rest = divmod(svg.deg(370), svg.deg(360))
+        >>> times, str(rest)
+        (1.0, '10deg')
+        """
+        quotient = self // other
+        if quotient is NotImplemented:
+            return NotImplemented
+        return quotient, self % other
 
     def __neg__(self) -> Angle:
         return Angle(-self.value, self.unit)

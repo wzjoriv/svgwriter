@@ -3,6 +3,7 @@ import math
 import pytest
 
 import svgwriter as svg
+from svgwriter.errors import RelativeLengthError
 from svgwriter.model.units import Quantity
 
 
@@ -29,7 +30,7 @@ class TestDimensions:
             svg.mm(1) * svg.mm(1) + svg.mm(1)
 
     def test_relative_lengths_do_not_multiply(self):
-        with pytest.raises(ValueError, match="em lengths need"):
+        with pytest.raises(RelativeLengthError, match="2em needs an element"):
             svg.em(2) * svg.mm(1)
         assert svg.em(4) / svg.em(2) == 2 and svg.em(2) * 3 == svg.em(6)
 
