@@ -13,7 +13,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from ..._internal._presets import FONTS, KINDS
+from ..._internal._presets import FONTS
+from ..._internal._registry import REGISTRIES
 from ...errors import ProjectError
 from ...model.theme import Theme
 from ...model.theme.theme import themes
@@ -93,7 +94,7 @@ def project_scope(root: Path) -> Generator[None, None, None]:
     """
     root = root.resolve()
     shadowed = {name: sys.modules.pop(name) for name in _local_names(root) if name in sys.modules}
-    presets = {kind: registry.state() for kind, registry in KINDS.items()}
+    presets = [(registry, registry.state()) for registry in REGISTRIES]
     writes_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(root))
@@ -107,8 +108,8 @@ def project_scope(root: Path) -> Generator[None, None, None]:
             if _inside(module, root):
                 del sys.modules[name]
         sys.modules.update(shadowed)
-        for kind, state in presets.items():
-            KINDS[kind].restore(state)
+        for registry, state in presets:
+            registry.restore(state)
 
 
 def entry_parts(config: ProjectConfig) -> tuple[str, str]:
