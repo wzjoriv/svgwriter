@@ -70,6 +70,7 @@ guides/widgets
 guides/units
 guides/inkscape
 guides/components
+guides/charts
 guides/extending
 guides/extensions
 ```

@@ -14,6 +14,9 @@ __all__ = [
     "ARRAY_INTEGER_MAX",
     "BOOLEAN_WORDS",
     "BORDER_MIX",
+    "CHART_EDGE_WIDTH",
+    "CHART_LINE_WIDTH",
+    "CHART_SERIES",
     "BUILTIN_THEMES",
     "COLOR_FUNCTION_RE",
     "COMPARISONS",
@@ -62,6 +65,7 @@ __all__ = [
     "MOTION_PROPERTIES",
     "MONOSPACE_FAMILY",
     "MUTED_MIX",
+    "SERIES_TINT",
     "NAME_RE",
     "NUMBER_RE",
     "OPACITY_PROPERTIES",
@@ -198,6 +202,13 @@ LINE_WIDTH: Final = 2.0
 THIN_LINE_WIDTH: Final = 1.0
 BORDER_MIX: Final = 0.7
 MUTED_MIX: Final = 0.25
+CHART_SERIES: Final = 8
+"""Series colours in every palette (``series_1`` ... ``series_8``) and chart roles using them."""
+SERIES_TINT: Final = 0.45
+"""How far ``series_7`` and ``series_8`` blend the primary and secondary colours toward the background."""
+CHART_LINE_WIDTH: Final = 2.0
+CHART_EDGE_WIDTH: Final = 1.5
+"""Width of the background-coloured edge between pie slices and around line markers."""
 SHADOW_ALPHA: Final = 0.2
 HEAVY_LINE_WIDTH: Final = 2.0
 

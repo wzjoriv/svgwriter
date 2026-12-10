@@ -1,0 +1,344 @@
+"""
+Chart building blocks: ``Axis``, ``Legend`` and ``Title``, each a component that redraws when a parameter is set.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+from ...model.elements.core import Element
+from ...model.elements.shapes import Circle, Line, Rect
+from ...model.pathdata import BBox
+from ..components import Component
+from ._constants import AXIS_GAP, LABEL_GAP, LEGEND_GAP, LEGEND_SWATCH, TICK_ROTATION, TICKS, TITLE_GAP
+from ._scale import BandScale, Scale, ScaleName, make_scale
+from ._style import box, font_size, highlighted, role, series_role, text, text_width
+
+__all__ = ["Axis", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "rotated_reach"]
+
+
+def axis_scale(scale: ScaleName, domain: Any, length: float, side: str, *, ticks: int = TICKS, nice: bool = True,
+               format: str | None = None) -> Scale:  # noqa: A002
+    """The scale an axis on *side* draws: left and right value axes run upward, category axes run down."""
+    if side not in ("bottom", "top", "left", "right"):
+        raise ValueError(f"unknown axis side {side!r}: use 'bottom', 'left', 'top' or 'right'")
+    upward = side in ("left", "right") and scale != "category"
+    return make_scale(scale, domain, length if upward else 0.0, 0.0 if upward else length, count=ticks, nice=nice,
+                      format=format)
+
+
+def _rotated(scale: Scale, side: str) -> bool:
+    if side not in ("bottom", "top") or not isinstance(scale, BandScale) or not scale.labels:
+        return False
+    return max(text_width(label, "chart.tick") for label in scale.labels) > abs(scale.step) * 0.92
+
+
+def rotated_reach(scale: Scale) -> float:
+    """How far left of the axis start the first slanted category label reaches (0 when labels are level)."""
+    if not _rotated(scale, "bottom"):
+        return 0.0
+    first = text_width(scale.labels[0], "chart.tick") * math.cos(math.radians(TICK_ROTATION))
+    return first - float(scale.map([0.0])[0]) + 2
+
+
+def _every(scale: Scale, side: str, rotated: bool) -> int:
+    """Label every n-th tick so labels side by side never overlap."""
+    if len(scale.ticks) < 2:
+        return 1
+    positions = scale.map(scale.ticks)
+    spacing = abs(float(positions[1] - positions[0])) or 1.0
+    size = font_size("chart.tick")
+    if side in ("left", "right") or rotated:
+        need = size * 1.3
+    else:
+        need = max(text_width(label, "chart.tick") for label in scale.labels) + size
+    return max(1, math.ceil(need / spacing))
+
+
+def axis_space(scale: Scale, side: str, label: str | None = None) -> float:
+    """Room the tick labels and title of an axis on *side* take beyond the axis line."""
+    size = font_size("chart.tick")
+    if side in ("left", "right"):
+        widest = max((text_width(text_, "chart.tick") for text_ in scale.labels), default=0.0)
+        space = AXIS_GAP + widest
+    elif _rotated(scale, side):
+        widest = max(text_width(text_, "chart.tick") for text_ in scale.labels)
+        angle = math.radians(abs(TICK_ROTATION))
+        space = AXIS_GAP + widest * math.sin(angle) + size * math.cos(angle)
+    else:
+        space = AXIS_GAP + size
+    if label:
+        space += LABEL_GAP + font_size("chart.label")
+    return space
+
+
+def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, label: str | None = None,
+              line: bool = True) -> list[Element]:
+    """The marks of an axis along ``0 .. length`` from the origin: grid lines, the line, tick labels and title."""
+    horizontal = side in ("bottom", "top")
+    outward = 1.0 if side in ("bottom", "right") else -1.0
+    positions = [float(p) for p in scale.map(scale.ticks)]
+    marks: list[Element] = []
+    if grid and not isinstance(scale, BandScale):
+        reach = -outward * grid
+        for p in positions:
+            mark = Line(p, 0, p, reach) if horizontal else Line(0, p, reach, p)
+            marks.append(role(mark, "chart.grid"))
+    if line:
+        marks.append(role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
+    size = font_size("chart.tick")
+    rotated = _rotated(scale, side)
+    every = _every(scale, side, rotated)
+    for index, (p, words) in enumerate(zip(positions, scale.labels, strict=True)):
+        if index % every:
+            continue
+        if horizontal and rotated:
+            y = outward * AXIS_GAP + (size * 0.7 if outward > 0 else 0)
+            marks.append(text(words, p, y, "chart.tick", "end", rotate=TICK_ROTATION))
+        elif horizontal:
+            y = AXIS_GAP + size * 0.8 if outward > 0 else -AXIS_GAP
+            marks.append(text(words, p, y, "chart.tick", "middle"))
+        else:
+            marks.append(text(words, outward * AXIS_GAP, p, "chart.tick", "start" if outward > 0 else "end",
+                              middle=True))
+    if label:
+        offset = axis_space(scale, side, label) - font_size("chart.label") * 0.2
+        if horizontal:
+            y = offset if outward > 0 else -offset + font_size("chart.label") * 0.8
+            marks.append(text(label, length / 2, y, "chart.label", "middle"))
+        else:
+            x = outward * (offset - font_size("chart.label") * 0.6)
+            marks.append(text(label, x, length / 2, "chart.label", "middle", rotate=-90 * outward, middle=True))
+    return marks
+
+
+def domain_scale(domain: Any, log: bool) -> ScaleName:
+    """``"category"`` for labels (a domain with text), else ``"log"`` or ``"linear"``."""
+    if any(isinstance(value, str) for value in domain):
+        return "category"
+    return "log" if log else "linear"
+
+
+class Axis(Component, component="charts.axis"):
+    """A chart axis: tick labels on nice numbers, optional grid lines and a title.
+
+    The axis line runs from the origin along *size*: rightward for ``"bottom"`` and ``"top"``, downward for
+    ``"left"`` and ``"right"`` (where values grow upward and categories run down). Labels sit outside the
+    line; grid lines reach *grid* units across the plot.
+
+    Parameters
+    ----------
+    domain : tuple of float or list of str, optional
+        ``(low, high)`` for a value axis, or the category labels (strings) for a category axis.
+        Defaults to ``(0, 1)``.
+    size : float, optional
+        Length of the axis in user units. Defaults to 200.
+    side : {"bottom", "left", "top", "right"}, optional
+        Where the axis sits on its plot. Defaults to "bottom".
+    log : bool, optional
+        A log-10 value axis, with ticks at powers of ten. Defaults to False.
+    ticks : int, optional
+        About how many ticks a value axis shows; it picks steps of 1, 2, 2.5 or 5 times a power of ten.
+        Defaults to 5.
+    grid : float, optional
+        Length of the grid lines across the plot; 0 draws none. Defaults to 0.
+    label : str, optional
+        Axis title. Defaults to None.
+    format : str, optional
+        Tick label format: a format spec (``",.0f"``) or a template (``"{:.0%}"``). Defaults to None (short
+        numbers such as ``25k``).
+    baseline : bool, optional
+        Draw the axis line. Defaults to True.
+    nice : bool, optional
+        Round the ends of a value axis out to ticks. Defaults to True.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> axis = svg.charts.Axis((0, 87), size=240)
+    >>> [label.text_content for label in axis.find_all("text")]
+    ['0', '20', '40', '60', '80', '100']
+    >>> [label.text_content for label in svg.charts.Axis((1, 5000), log=True, side="left").find_all("text")]
+    ['1', '10', '100', '1,000', '10k']
+    """
+
+    domain: Any = (0.0, 1.0)
+    size: float = 200.0
+    side: str = "bottom"
+    log: bool = False
+    ticks: int = TICKS
+    grid: float = 0.0
+    label: str | None = None
+    format: str | None = None
+    baseline: bool = True
+    nice: bool = True
+
+    def draw(self) -> list[Element]:
+        """The grid lines, axis line, tick labels and title.
+
+        Returns
+        -------
+        list of Element
+            The marks.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> len(svg.charts.Axis(["a", "b", "c"]).draw())
+        4
+        """
+        scale = axis_scale(domain_scale(self.domain, self.log), self.domain, self.size, self.side, ticks=self.ticks,
+                           nice=self.nice, format=self.format)
+        return draw_axis(scale, self.side, self.size, grid=self.grid, label=self.label, line=self.baseline)
+
+
+def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> Element:
+    half = LEGEND_SWATCH / 2
+    if shape == "line":
+        return role(Line(x, y, x + LEGEND_SWATCH * 1.4, y), series_role(index, "line", highlight))
+    if shape == "dot":
+        return role(Circle(x + half, y, half), series_role(index, "series", highlight))
+    if shape != "square":
+        raise ValueError(f"unknown legend swatch {shape!r}: use 'square', 'line' or 'dot'")
+    return role(Rect(x, y - half, LEGEND_SWATCH, LEGEND_SWATCH, rx=2), series_role(index, "series", highlight))
+
+
+class Legend(Component, component="charts.legend"):
+    """Swatches and names of chart series, in the same theme colours as the chart.
+
+    Parameters
+    ----------
+    names : list of str
+        The series names, in series order (``chart.legend()`` fills them in).
+    swatch : {"square", "line", "dot"}, optional
+        Swatch shape. Defaults to "square".
+    direction : {"vertical", "horizontal"}, optional
+        Entries in a column or a row. Defaults to "vertical".
+    highlight : int, str or list, optional
+        Series to show in the accent colour, the rest greyed, as the chart's own ``highlight``.
+        Defaults to None.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> legend = svg.charts.Legend(["North", "South"], direction="horizontal")
+    >>> [label.text_content for label in legend.find_all("text")]
+    ['North', 'South']
+    """
+
+    names: Any
+    swatch: str = "square"
+    direction: str = "vertical"
+    highlight: Any = None
+
+    def _entries(self) -> list[tuple[str, float, float]]:
+        names = [str(name) for name in self.names]
+        if not names:
+            raise ValueError("Legend has no names to show: pass the series names, or use chart.legend()")
+        step = font_size("chart.legend") * 1.7
+        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
+        if self.direction == "vertical":
+            return [(name, 0.0, index * step) for index, name in enumerate(names)]
+        if self.direction != "horizontal":
+            raise ValueError(f"unknown legend direction {self.direction!r}: use 'vertical' or 'horizontal'")
+        entries, x = [], 0.0
+        for name in names:
+            entries.append((name, x, 0.0))
+            x += room + text_width(name, "chart.legend") + LEGEND_GAP
+        return entries
+
+    def draw(self) -> list[Element]:
+        """A swatch and a name per series.
+
+        Returns
+        -------
+        list of Element
+            The marks.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> len(svg.charts.Legend(["a", "b"]).draw())
+        4
+        """
+        names = [str(name) for name in self.names]
+        picked = highlighted(self.highlight, names, "Legend")
+        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
+        marks: list[Element] = []
+        for index, (name, x, y) in enumerate(self._entries()):
+            middle = y + LEGEND_SWATCH / 2
+            marks.append(_swatch(self.swatch, index, x, middle, picked))
+            marks.append(text(name, x + room, middle, "chart.legend", middle=True))
+        return marks
+
+    def _layout_box(self) -> BBox:
+        entries = self._entries()
+        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
+        width = max(x + room + text_width(name, "chart.legend") for name, x, _ in entries)
+        height = entries[-1][2] + max(LEGEND_SWATCH, font_size("chart.legend") * 1.2)
+        return box(self, width, height)
+
+
+class Title(Component, component="charts.title"):
+    """A chart title with an optional subtitle, as real text in the theme's chart title roles.
+
+    Parameters
+    ----------
+    title : str
+        The title line.
+    subtitle : str, optional
+        A muted line under the title. Defaults to None.
+    width : float, optional
+        Width to align the lines in; with None the title is as wide as its text. Defaults to None.
+    text_align : {"start", "middle", "end"}, optional
+        Placement of the lines across `width`. Defaults to "start".
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> heading = svg.charts.Title("Revenue", subtitle="2026, by quarter")
+    >>> [line.text_content for line in heading.find_all("text")]
+    ['Revenue', '2026, by quarter']
+    """
+
+    title: str
+    subtitle: str | None = None
+    width: float | None = None
+    text_align: str = "start"
+
+    def _lines(self) -> list[tuple[str, str, float]]:
+        size = font_size("chart.title")
+        lines = [(str(self.title), "chart.title", size * 0.85)]
+        if self.subtitle:
+            lines.append((str(self.subtitle), "chart.subtitle", size + TITLE_GAP + font_size("chart.subtitle") * 0.8))
+        return lines
+
+    def _width(self) -> float:
+        if self.width is not None:
+            return float(self.width)
+        return max(text_width(words, name) for words, name, _ in self._lines())
+
+    def draw(self) -> list[Element]:
+        """The title line and the subtitle line.
+
+        Returns
+        -------
+        list of Element
+            The text elements.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> len(svg.charts.Title("Sales").draw())
+        1
+        """
+        if self.text_align not in ("start", "middle", "end"):
+            raise ValueError(f"unknown title text_align {self.text_align!r}: use 'start', 'middle' or 'end'")
+        x = {"start": 0.0, "middle": self._width() / 2, "end": self._width()}[self.text_align]
+        return [text(words, x, y, name, self.text_align) for words, name, y in self._lines()]
+
+    def _layout_box(self) -> BBox:
+        lines = self._lines()
+        height = lines[-1][2] + font_size(lines[-1][1]) * 0.25
+        return box(self, self._width(), height)

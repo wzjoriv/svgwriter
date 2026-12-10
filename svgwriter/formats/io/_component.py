@@ -43,6 +43,8 @@ from ..._internal._constants import (
     COMPONENT_NS_BASE,
     COMPONENT_VERSION,
     DEFAULT_PRECISION,
+    NOTEBOOK_FILTER_CLASS_RE,
+    NOTEBOOK_SCOPE_RE,
     SVG_NS,
 )
 from ..._internal._errors import ComponentWarning
@@ -72,6 +74,9 @@ _REFERENCE_RE: Final = re.compile(r"url\(\s*['\"]?#[^)]*\)")
 _FREE: Final = PRESENTATION_ATTRIBUTES | {"class", "style", "transform"}
 """Attributes of the component itself left out of the fingerprint: moving or restyling it keeps it a component."""
 _SKIPPED: Final = frozenset({"id", "href"})
+_PAINTS: Final = frozenset({"fill", "stroke"})
+_FALLBACK_RE: Final = re.compile(r"(url\([^)]*\))\s+\S+\s*\Z")
+"""A paint reference followed by the solid colour a notebook output adds for viewers without the paint server."""
 _DIGITS: Final = 2
 """Decimals numbers are compared at, so writing at another precision still matches."""
 _DTYPES: Final = frozenset("biuf")
@@ -141,18 +146,47 @@ _INK_CLASS: Final = f"role-{INK_ROLE}"
 """The class writing gives strokeless lines; it is a write-time default, not an edit."""
 
 
+def _classes(node: ET.Element) -> tuple[list[str], bool]:
+    """The node's classes without the scope a notebook output adds, and whether the output moved its filter."""
+    names, filtered = [], False
+    for name in node.attrib.get("class", "").split():
+        if NOTEBOOK_FILTER_CLASS_RE.match(name):
+            filtered = True
+        else:
+            plain = NOTEBOOK_SCOPE_RE.sub("", name)
+            names.append(plain if plain.startswith("role-") else name)
+    return [name for name in names if name != _INK_CLASS], filtered
+
+
+def _styled(node: ET.Element, classes: list[str]) -> set[str]:
+    """Presentation properties a sheet or the inline style decides for *node*, so the same value as an attribute
+    is only a fallback: every property for an element with a theme role, else those its ``style`` sets."""
+    if any(name.startswith("role-") for name in classes):
+        return set(PRESENTATION_ATTRIBUTES)
+    declared = node.attrib.get("style", "")
+    return {part.partition(":")[0].strip() for part in declared.split(";") if ":" in part}
+
+
 def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
     out.append("<" + _split(node.tag)[1])
     attributes = []
+    classes, filtered = _classes(node)
+    styled = set() if root else _styled(node, classes)
     for key, value in node.attrib.items():
         namespace, local = _split(key)
         if namespace not in (None, SVG_NS) or local in _SKIPPED or (root and local in _FREE):
             continue
         if local == "class":
-            value = " ".join(name for name in value.split() if name != _INK_CLASS)
-            if not value:
+            if not classes:
                 continue
+            value = " ".join(classes)
+        elif local in styled and local in PRESENTATION_ATTRIBUTES:
+            continue
+        elif local in _PAINTS:
+            value = _FALLBACK_RE.sub(r"\1", value)
         attributes.append(f"{local}={_value(local, value)}")
+    if filtered and not root and "filter" not in styled:
+        attributes.append(f"filter={_value('filter', 'url(#)')}")
     out.extend(sorted(attributes))
     if _text(node.text):
         out.append('"' + _text(node.text))

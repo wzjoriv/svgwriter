@@ -9,10 +9,14 @@ from typing import TYPE_CHECKING
 
 from ._constants import (
     BORDER_MIX,
+    CHART_EDGE_WIDTH,
+    CHART_LINE_WIDTH,
+    CHART_SERIES,
     HEADING_LEVELS,
     HEADING_TOP_STEPS,
     LINE_WIDTH,
     MUTED_MIX,
+    SERIES_TINT,
     SHADOW_ALPHA,
     THIN_LINE_WIDTH,
 )
@@ -29,6 +33,14 @@ DERIVED_PALETTE: dict[str, str] = {
     "shadow": f"=alpha({{palette.foreground}}, {SHADOW_ALPHA})",
     "on_primary": "=readable({palette.primary}, {palette.background}, {palette.foreground})",
     "link": "{palette.secondary}",
+    "series_1": "{palette.primary}",
+    "series_2": "{palette.secondary}",
+    "series_3": "{palette.accent}",
+    "series_4": "{palette.error}",
+    "series_5": "{palette.success}",
+    "series_6": "{palette.warning}",
+    "series_7": f"=mix({{palette.primary}}, {{palette.background}}, {SERIES_TINT})",
+    "series_8": f"=mix({{palette.secondary}}, {{palette.background}}, {SERIES_TINT})",
 }
 
 
@@ -91,4 +103,24 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "success": _fill("{palette.success}"),
     "warning": _fill("{palette.warning}"),
     "error": _fill("{palette.error}"),
+    "chart.axis": _stroke("{palette.muted}", THIN_LINE_WIDTH),
+    "chart.grid": _stroke("{palette.border}", THIN_LINE_WIDTH),
+    "chart.tick": _text("{palette.muted}", "caption"),
+    "chart.label": _text("{palette.muted}", "caption"),
+    "chart.value": _text("{palette.foreground}", "caption"),
+    "chart.inside": _text("{palette.on_primary}", "caption", "bold"),
+    "chart.legend": _text("{palette.foreground}", "caption"),
+    "chart.title": _text("{palette.foreground}", "subtitle", "bold"),
+    "chart.subtitle": _text("{palette.muted}", "caption"),
+    **{f"chart.series.{index}": _fill(f"{{palette.series_{index}}}") for index in range(1, CHART_SERIES + 1)},
+    **{f"chart.line.{index}": {**_stroke(f"{{palette.series_{index}}}", CHART_LINE_WIDTH),
+                               "stroke-linejoin": "round", "stroke-linecap": "round"}
+       for index in range(1, CHART_SERIES + 1)},
+    "chart.highlight": _fill("{palette.accent}"),
+    "chart.dim": _fill("{palette.border}"),
+    "chart.line.highlight": {**_stroke("{palette.accent}", CHART_LINE_WIDTH),
+                             "stroke-linejoin": "round", "stroke-linecap": "round"},
+    "chart.line.dim": {**_stroke("{palette.border}", CHART_LINE_WIDTH),
+                       "stroke-linejoin": "round", "stroke-linecap": "round"},
+    "chart.edge": {"stroke": "{palette.background}", "stroke-width": CHART_EDGE_WIDTH},
 }
