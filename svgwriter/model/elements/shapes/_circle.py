@@ -578,7 +578,7 @@ class Circle(Shape, tag="circle"):
         >>> round(svg.Circle(0, 0, 1).area, 4)
         3.1416
         """
-        return math.pi * user_units(self.r) ** 2
+        return math.pi * user_units(self.r, self, "xy") ** 2
 
     def _local_bbox(self) -> BBox:
         """Geometric bounding box in user units.
@@ -589,9 +589,9 @@ class Circle(Shape, tag="circle"):
         >>> svg.Circle(0, 0, 2).local_bbox
         BBox(x=-2.0, y=-2.0, width=4.0, height=4.0)
         """
-        cx, cy, r = user_units(self.cx), user_units(self.cy), user_units(self.r)
+        cx, cy, r = user_units(self.cx, self, "x"), user_units(self.cy, self, "y"), user_units(self.r, self, "xy")
         return BBox(cx - r, cy - r, 2 * r, 2 * r)
 
     def local_outline(self) -> PathData:
-        r = user_units(self.r)
-        return _ellipse_outline(user_units(self.cx), user_units(self.cy), r, r)
+        r = user_units(self.r, self, "xy")
+        return _ellipse_outline(user_units(self.cx, self, "x"), user_units(self.cy, self, "y"), r, r)

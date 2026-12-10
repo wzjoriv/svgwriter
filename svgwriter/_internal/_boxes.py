@@ -14,6 +14,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from ._errors import RelativeLengthError
 from ._generation import LAYOUT_PASS, generation
 
 if TYPE_CHECKING:
@@ -37,6 +38,14 @@ def _context() -> list[Any]:
 
         _CONTEXT.extend((LAYOUT_PASS.get, active_theme, STATIC_FONTS.get))
     return _CONTEXT
+
+
+def _measure(compute: Callable[[], T]) -> T:
+    """*compute*'s box, or None when it rests on a percentage with no viewport to resolve against."""
+    try:
+        return compute()
+    except RelativeLengthError:
+        return None  # type: ignore[return-value]
 
 
 def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
@@ -71,7 +80,7 @@ def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
     """
     layout, theme, static = _context()
     if layout() is not None:
-        return compute()
+        return _measure(compute)
     marker = generation()
     active, fonts = theme(), static()
     fields = element.__dict__
@@ -82,7 +91,7 @@ def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
             return boxes[kind]  # type: ignore[no-any-return]
     else:
         kept = None
-    value = compute()
+    value = _measure(compute)
     if generation() is marker:
         if kept is None:
             fields[BOXES] = (marker, active, fonts, {kind: value})
