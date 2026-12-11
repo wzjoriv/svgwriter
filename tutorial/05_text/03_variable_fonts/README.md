@@ -104,12 +104,11 @@ above = specimen.text(FAMILY, font_size=28, font_family=FAMILY, font_variation_s
 above.top_left = sheet.top_left + (20, 20)
 axes = specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) in AXES.items()) or "no axes",
                      font_size=12, fill="#9a3412", font_family=FAMILY)
-axes.top_left = above.bottom_left + (0, 6)
+axes.below(above, gap=6, align="left")
 above = axes
 for picture in (weights, widths, ramp):
     image = specimen.add(svg.Image(picture.rasterize(scale=2), width=picture.width, height=picture.height))
-    image.top_left = above.bottom_left + (0, 8)
-    above = image
+    above = image.below(above, gap=8, align="left")
 specimen
 ```
 

@@ -89,8 +89,7 @@ for name, icon in ICONS.items():
     tile = sheet.rect(width=TILE, height=TILE, rx=16, fill="#eff6ff")
     tile.top_left = spot
     sheet.add(icon.clone()).scale(1.5).place(tile.center)
-    label = sheet.text(name, font_size=13, fill=INK, font_family=FONT)
-    label.top_center = tile.bottom_center + (0, 6)
+    sheet.text(name, font_size=13, fill=INK, font_family=FONT).below(tile, gap=6)
     spot = tile.top_right + (GAP, 0)
 sheet
 ```

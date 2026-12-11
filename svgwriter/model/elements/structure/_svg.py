@@ -15,6 +15,7 @@ from .._behavior import (
     FitToViewBox,
     Positioned,
     PresentationAttributes,
+    ViewportPlacement,
 )
 from ..core import Category, Element, GraphicsContainer
 from ._containers import Defs
@@ -41,6 +42,7 @@ __all__ = ["Svg"]
 
 
 class Svg(
+    ViewportPlacement,
     Positioned,
     FitToViewBox,
     ExternalResourcesAttribute,

@@ -9,8 +9,6 @@ import pytest
 
 import svgwriter as svg
 
-CMYK = pytest.mark.xfail(reason="CMYK and profile spaces arrive with the next step", strict=True)
-
 
 @pytest.mark.parametrize(("values", "space", "shape"), [
     ([1, 0.5, 0], "srgb", ()),
@@ -116,7 +114,6 @@ def test_old_names_are_gone(name):
     assert not hasattr(svg.Color(1, 0, 0), name)
 
 
-@CMYK
 def test_cmyk_has_four_channels():
     ink = svg.Color([0, 0.8, 1, 0], space="cmyk")
     assert ink.space == "cmyk"
@@ -124,26 +121,22 @@ def test_cmyk_has_four_channels():
     assert ink["k"] == 0.0
 
 
-@CMYK
 def test_cmyk_channel_count_is_checked():
     with pytest.raises(ValueError, match=r"cmyk needs 4 channels \(5 with alpha\), got 3"):
         svg.Color([0, 1, 1], space="cmyk")
 
 
-@CMYK
 def test_device_cmyk_text_keeps_ink():
     ink = svg.Color("device-cmyk(0% 80% 100% 0%)")
     assert ink.space == "cmyk"
     assert ink.channels.tolist() == [0.0, 0.8, 1.0, 0.0]
 
 
-@CMYK
 def test_cross_space_arithmetic_raises():
     with pytest.raises(TypeError, match=r"cannot add a srgb colour to a cmyk colour; convert one first"):
         svg.Color([0, 0, 0, 1], space="cmyk") + svg.Color.parse("red")
 
 
-@CMYK
 def test_unknown_icc_profile_without_fallback_raises():
     with pytest.raises(ValueError, match="icc-color names profile 'press', which is not loaded"):
         svg.Color("icc-color(press, 0, 1)")

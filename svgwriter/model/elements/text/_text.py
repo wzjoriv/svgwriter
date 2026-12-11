@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...._internal._constants import DEFAULT_PRECISION
 from .._behavior import (
+    BaselinePoints,
     GraphicsElement,
     PathOperand,
 )
@@ -83,7 +84,7 @@ class TextDecoration(enum.Flag):
         return " ".join(words) or "none"
 
 
-class Text(TextAccess, PathOperand, GraphicsElement, _TextLength, _TextPositioning, tag="text", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
+class Text(BaselinePoints, TextAccess, PathOperand, GraphicsElement, _TextLength, _TextPositioning, tag="text", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
     """``<text>``: a run of graphics text, laid out with the installed fonts.
 
     The element holds character data and nested ``tspan``, ``tref``, ``textPath``

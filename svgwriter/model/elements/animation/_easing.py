@@ -78,6 +78,9 @@ class Ease(Drawable):
           free to overshoot (``f(0)`` should be 0 and ``f(1)`` 1);
         - another ``Ease``.
 
+        An animation's ``ease=`` also takes a list with one name or bézier per
+        interval between its ``values``: ``ease=["ease-out", "linear", "ease-in"]``.
+
     Raises
     ------
     ValueError
@@ -98,6 +101,9 @@ class Ease(Drawable):
     >>> slide = svg.Animate(attribute_name="x", from_=0, to=100, dur=1, ease="ease-out")
     >>> slide.get("keySplines"), slide.get("calcMode")
     ('0 0 0.58 1', 'spline')
+    >>> hop = svg.Animate(attribute_name="y", values=[0, 40, 0], dur=1, ease=["ease-out", "ease-in"])
+    >>> hop.get("keySplines")
+    '0 0 0.58 1;0.42 0 1 1'
     >>> svg.Ease(("steps", 4))(0.6)
     0.5
     >>> svg.Ease(lambda t: t * t)(0.5)
@@ -287,10 +293,13 @@ def apply_ease(element: Element, ease: EaseLike, values_attribute: str = "values
     for motion along a path). Raises ValueError when ``calcMode`` is paced or
     spline already, or when a sampled curve has no start value to work from.
     """
-    curve = Ease(ease)
     mode = str(getattr(element.get("calcMode"), "value", element.get("calcMode")))
     if mode in ("paced", "spline"):
         raise ValueError(f"ease= replaces calcMode; drop calc_mode={mode!r}")
+    if isinstance(ease, list):
+        _apply_per_interval(element, ease, values_attribute, mode)
+        return
+    curve = Ease(ease)
     if curve.linear:
         return
     values = _split(element.get(values_attribute))
@@ -316,3 +325,28 @@ def apply_ease(element: Element, ease: EaseLike, values_attribute: str = "values
         timing["key_splines"] = ";".join(" ".join(f"{n:g}" for n in s) for s in timing["key_splines"])
     timing["key_times"] = ";".join(f"{t:g}" for t in timing["key_times"])
     element.update(**timing)
+
+
+def _interval_spline(item: Any) -> tuple[float, float, float, float]:
+    curve = Ease(item)
+    if curve.linear:
+        return (0.0, 0.0, 1.0, 1.0)
+    if not curve._spline_fits or curve._spline is None:
+        raise ValueError(f"ease=[...] takes a name or a bézier inside the unit square per interval; got {item!r}")
+    x1, y1, x2, y2 = curve._spline
+    return (x1, y1, x2, y2)
+
+
+def _apply_per_interval(element: Element, eases: list[Any], values_attribute: str, mode: str) -> None:
+    if mode == "discrete":
+        raise ValueError("ease=[...] needs moving values; drop calc_mode='discrete'")
+    values = _split(element.get(values_attribute))
+    count = len(values) - 1 if values else 1
+    if len(eases) != count:
+        raise ValueError(f"ease=[...] needs one curve per interval: {count} here, got {len(eases)}")
+    splines = [_interval_spline(item) for item in eases]
+    if all(spline == (0.0, 0.0, 1.0, 1.0) for spline in splines):
+        return
+    if element.get("keyTimes") is None:
+        element.set("keyTimes", ";".join(f"{_number(i / count):g}" for i in range(count + 1)))
+    element.update(calc_mode="spline", key_splines=";".join(" ".join(f"{n:g}" for n in s) for s in splines))

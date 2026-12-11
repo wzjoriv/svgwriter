@@ -115,17 +115,18 @@ class ColorBlending(ColorChannels):
         return type(self)._single(self._channels, float(alpha), self._space, name, self._icc)  # type: ignore[attr-defined, no-any-return]
 
     def lighten(self, amount: Opacity) -> Color:
-        """Raise HSL lightness by an amount.
+        """Raise lightness by an amount: HSL lightness for CSS colours, Oklab lightness for ink and profile colours.
 
         Parameters
         ----------
-        amount : float
+        amount : float or array-like
             Change in lightness on a ``0..1`` scale; negative darkens. The result is clamped.
 
         Returns
         -------
         Color
-            The adjusted color.
+            The adjusted color. A CMYK or profile colour stays in its space; one with black ink only changes its
+            black ink by `amount` instead, so it stays on the black plate.
 
         See Also
         --------
@@ -136,9 +137,15 @@ class ColorBlending(ColorChannels):
         >>> from svgwriter.model.color import Color
         >>> Color(0.5, 0.5, 0.5).lighten(0.2).hex
         '#b2b2b2'
+        >>> Color([0, 0, 0, 0.8], space="cmyk").lighten(0.3).channels.round(2).tolist()
+        [0.0, 0.0, 0.0, 0.5]
         """
         from .color import Color, clamp
 
+        if self._space.device:
+            from ._perceptual import device_lighten
+
+            return device_lighten(cast("Color", self), amount)
         if self._channels.ndim != 1 or (amount.__class__ is not float and amount.__class__ is not int
                                         and not isinstance(amount, Real)):
             from ._vector import lighten
@@ -172,7 +179,7 @@ class ColorBlending(ColorChannels):
         """
         return self.lighten(-amount)
 
-    def mix(self, other: ColorLike, weight: Opacity = 0.5, *, space: ColorSpaceName = "srgb",
+    def mix(self, other: ColorLike, weight: Opacity = 0.5, *, space: ColorSpaceName | None = None,
             hue: HueMethod = "shorter") -> Color:
         """Blend with another color in a chosen space, as CSS ``color-mix()`` does.
 
@@ -188,7 +195,7 @@ class ColorBlending(ColorChannels):
             ``"rec2020"``, CIE ``"lab"``, ``"oklab"`` (perceptually even steps), CIE ``"xyz"``
             (``"xyz-d65"``) or ``"xyz-d50"``, or a polar space whose hue travels round the wheel:
             ``"hsl"``, ``"hwb"``, ``"lch"`` or ``"oklch"`` (saturated colors stay saturated).
-            Defaults to ``"srgb"``.
+            Defaults to None: ``"srgb"``, or ``"oklab"`` for a CMYK or profile colour.
         hue : {"shorter", "longer", "increasing", "decreasing"}, optional
             The CSS hue interpolation method in a polar space: the shorter or longer way round the
             wheel, or always up or down in degrees. Defaults to ``"shorter"``.
@@ -199,7 +206,9 @@ class ColorBlending(ColorChannels):
             The blended color; alpha is blended linearly and the other channels are weighted by it (premultiplied,
             as CSS does), so a transparent color adds no tint. When either color is in a
             space other than sRGB, both are mixed from their exact values and the result keeps the mixed values in
-            `space`, so nothing is clipped until output.
+            `space`, so nothing is clipped until output. A CMYK or profile colour comes back in its own space,
+            `other` converted into that space first; two colours with black ink only blend their inks linearly,
+            so the mix stays on the black plate.
 
         Raises
         ------
@@ -229,6 +238,11 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, as_color
 
+        if self._space.device:
+            from ._perceptual import device_mix
+
+            return device_mix(cast("Color", self), other, weight, space or "oklab", hue)
+        space = space or "srgb"
         if other.__class__.__name__ == "ndarray":
             raise TypeError("raw arrays are not colors; wrap them as svg.Color(array, space=\"srgb\")")
         if (self._channels.ndim != 1 or (isinstance(other, Color) and other._channels.ndim != 1)

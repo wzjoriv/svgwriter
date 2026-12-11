@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from ._constants import COLOR_CHANNELS, COORD_TOLERANCE, DEGREES, GAMUT_EPSILON, GAMUT_JND, GAMUT_STEPS
+from ._device import convert_channels
 from ._space import ColorSpace, css_space
 from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
@@ -29,17 +30,26 @@ def _vector_module() -> Any:
     return _vector
 
 
-def _operand(other: Any, space: str) -> np.ndarray | None:
-    """*other* as channels to combine with colours in *space*: colours converted, numbers per colour or channel."""
+def mixed_spaces(operation: Any, other: str, mine: str) -> TypeError:
+    """The error for channel arithmetic between colours of two spaces."""
+    text = _MIXED[operation.__name__].format(other=other, mine=mine)
+    return TypeError(f"{text}; convert one first, e.g. other.to({str(mine)!r})")
+
+
+def _operand(other: Any, space: ColorSpace, operation: Any) -> np.ndarray | None:
+    """*other* as channels to combine with colours in *space*: a colour in that space, numbers per colour or channel."""
     from .color import Color
 
     if isinstance(other, (Color, str)):
-        return _vector_module().as_vector(other)._in(space)
+        partner = _vector_module().as_vector(other)
+        if partner._space != space:
+            raise mixed_spaces(operation, partner._space, space)
+        return partner._channels
     try:
         values = np.asarray(other, dtype=float)
     except (TypeError, ValueError):
         return None
-    if values.ndim and values.shape[-1] == COLOR_CHANNELS:
+    if values.ndim and values.shape[-1] == space.size:
         return values
     return values[..., None]
 
@@ -97,7 +107,7 @@ class VectorMaths:
 
     def _arithmetic(self, other: Any, operation: Any, reflected: bool) -> Any:
         colors = cast("Color", self)
-        theirs = _operand(other, colors.space)
+        theirs = _operand(other, colors._space, operation)
         if theirs is None:
             return NotImplemented
         mine = colors.channels
@@ -112,8 +122,10 @@ class VectorMaths:
     def to_gamut(self, gamut: ColorSpaceName = "srgb") -> Color:
         colors = cast("Color", self)
         name = css_space(gamut)
-        if SPACE_INFO[name].names[0][0] != "r":
+        if name.device or SPACE_INFO[name].names[0][0] != "r":
             raise ValueError(f"to_gamut needs an RGB gamut such as 'srgb' or 'display-p3', not {gamut!r}")
+        if colors._space.device:
+            return _vector_module().vector(colors.channels.copy(), colors._alpha, colors._space)
         mapped = gamut_map(colors._in("oklch"), name)
         inside = _inside(convert_array(colors.channels, colors.space, name))
         channels = np.where(inside[..., None], colors.channels, convert_array(mapped, name, colors.space))
@@ -131,7 +143,7 @@ class VectorMaths:
                                  np.broadcast_to(alpha, alpha.shape)[..., None]], axis=-1)
         bottom = np.concatenate([under._in("srgb"), under._opacity()[..., None]], axis=-1)
         result = np.asarray(composite_rgba(source.astype(float), bottom.astype(float), operator, k=k), dtype=float)
-        channels = convert_array(result[..., :COLOR_CHANNELS], "srgb", under._space)
+        channels = convert_channels(result[..., :COLOR_CHANNELS], css_space("srgb"), under._space)
         kept = result[..., COLOR_CHANNELS]
         if not (colors.has_alpha or under.has_alpha or opacity is not None) and (kept == 1).all():
             kept = None
@@ -149,3 +161,8 @@ class VectorMaths:
 _NUMPY: dict[str, ArrayOperation] = {"_add": np.add, "_subtract": np.subtract, "_multiply": np.multiply,
                                      "_divide": np.divide}
 """The array form of each single-colour channel operation."""
+_MIXED: dict[str, str] = {"_add": "cannot add a {other} colour to a {mine} colour",
+                          "_subtract": "cannot subtract a {other} colour from a {mine} colour",
+                          "_multiply": "cannot multiply a {mine} colour by a {other} colour",
+                          "_divide": "cannot divide a {mine} colour by a {other} colour"}
+"""What each channel operation says when the two colours are in different spaces."""

@@ -34,7 +34,7 @@ def test_lookup_by_name_in_any_case_and_spelling(space, name, index):
 
 
 def test_lookup_error_lists_the_names():
-    with pytest.raises(KeyError, match="has no channel 'k'.*'lightness'"):
+    with pytest.raises(KeyError, match=r"oklab has no channel 'k'; it has l \(lightness\), a, b \(and 'alpha'\)"):
         space_info("oklab").channel("k")
 
 

@@ -22,8 +22,7 @@ def test_css_functions_keep_their_space_and_exact_channels(text, space):
     assert color.channels.tolist() == pytest.approx(list(svg.Color.parse(text).channels))
 
 
-@pytest.mark.parametrize("text", ["red", "#ff8000", "rgb(10 20 30)", "hsl(120 50% 50%)", "color(srgb 0.2 0.4 0.6)",
-                                  "device-cmyk(0 1 1 0)"])
+@pytest.mark.parametrize("text", ["red", "#ff8000", "rgb(10 20 30)", "hsl(120 50% 50%)", "color(srgb 0.2 0.4 0.6)"])
 def test_srgb_inputs_are_srgb(text):
     assert svg.Color.parse(text).space == "srgb"
 
@@ -77,7 +76,7 @@ def test_channels_in_a_space_are_kept_exactly():
     assert svg.Color([0.2, 0.4, 0.6], space="srgb") == svg.Color(0.2, 0.4, 0.6)
     assert svg.Color([1.2, 0.4, 0.6], space="srgb").channels.tolist() == [1.2, 0.4, 0.6]
     with pytest.raises(ValueError, match="unknown colour space"):
-        svg.Color([0, 0, 0], space="cmyk")
+        svg.Color([0, 0, 0], space="xyz-d42")
 
 
 def test_with_alpha_and_icc_keep_the_space():

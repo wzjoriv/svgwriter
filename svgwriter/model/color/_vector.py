@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from ._array_blending import lighten_array, mix_arrays
-from ._constants import COLOR_CHANNELS, COMPACT_LIMIT, EQUAL_DECIMALS, FLOAT32_TOLERANCE
+from ._constants import COMPACT_LIMIT, EQUAL_DECIMALS, FLOAT32_TOLERANCE
 from ._space import ColorSpace, css_space
 from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
@@ -25,6 +25,8 @@ __all__ = ["ColorArrays", "as_vector", "bound_colors", "colors_of", "equal", "in
 PER_COLOR = ("saturate", "desaturate", "hue_shift", "complement", "grayscale", "invert", "readable", "tint",
              "shade", "posterize", "sepia", "gamma", "scale")
 """Color methods applied colour by colour on an array, giving a colour array of the same shape."""
+KEEP_SPACE = frozenset(PER_COLOR) - {"readable"}
+"""The colour-by-colour methods whose result an ink or profile colour brings back into its own space."""
 PER_NUMBER = ("contrast", "delta", "delta_e2000")
 """Color methods applied colour by colour on an array, giving an array of numbers of the same shape."""
 PER_PROPERTY = ("luminance", "is_dark", "is_light", "in_gamut", "hsl", "uint8")
@@ -72,12 +74,29 @@ def _listed_colors(values: object) -> bool:
     return isinstance(values, (list, tuple)) and any(isinstance(item, (_color(), str)) for item in values)
 
 
-def colors_of(values: Any, space: str = "srgb", *, alpha: Any = None) -> Color:
+def _count_error(target: ColorSpace, given: str) -> ValueError:
+    size = target.size
+    if target.profile is not None:
+        return ValueError(f"profile {str(target)!r} has {size} channels ({', '.join(target.channels)}), got {given}")
+    return ValueError(f"{target} needs {size} channels ({size + 1} with alpha), got {given}")
+
+
+def _by_name(values: dict[str, Any], target: ColorSpace) -> np.ndarray:
+    channels = np.zeros(target.size)
+    for name, value in values.items():
+        if name.lower() == "alpha":
+            raise ValueError("give alpha as alpha=, not as a channel")
+        channels[SPACE_INFO[target].channel(name)] = float(value)
+    return channels
+
+
+def colors_of(values: Any, space: str | ColorSpace = "srgb", *, alpha: Any = None) -> Color:
     """The colour or colours in *values*: what ``Color(values, space, alpha=)`` builds."""
     from .color import as_color
 
     target = css_space(space)
-    embedded: Any
+    size = target.size
+    embedded: Any = None
     if isinstance(values, str) or (isinstance(values, _color()) and not values.shape):
         single = as_color(values)
         if alpha is None:
@@ -85,6 +104,8 @@ def colors_of(values: Any, space: str = "srgb", *, alpha: Any = None) -> Color:
         return vector(single._channels, checked_alpha(alpha, ()), single._space)
     if isinstance(values, _color()):
         channels, embedded = values._in(target), values._alpha
+    elif isinstance(values, dict):
+        channels = _by_name(values, target)
     elif _listed_colors(values):
         items = [as_color(item) for item in values]
         channels = np.array([item._values(target) for item in items], dtype=float)
@@ -93,11 +114,12 @@ def colors_of(values: Any, space: str = "srgb", *, alpha: Any = None) -> Color:
     else:
         data = np.asarray(values)
         data = data.astype(np.float32 if data.dtype == np.float32 else np.float64)
-        if data.ndim == 0 or data.shape[-1] not in (COLOR_CHANNELS, COLOR_CHANNELS + 1):
-            raise ValueError(f"{target} colours need {COLOR_CHANNELS} channels, or {COLOR_CHANNELS + 1} with "
-                             f"alpha, along the last axis; got shape {data.shape}")
-        channels = data[..., :COLOR_CHANNELS]
-        embedded = data[..., COLOR_CHANNELS] if data.shape[-1] > COLOR_CHANNELS else None
+        if data.ndim == 0:
+            raise _count_error(target, "a single number")
+        if data.shape[-1] not in (size, size + 1):
+            raise _count_error(target, str(data.shape[-1]))
+        channels = data[..., :size]
+        embedded = data[..., size] if data.shape[-1] > size else None
     if not np.isfinite(channels).all():
         raise ValueError("colour channels must be finite")
     if alpha is not None:
@@ -230,8 +252,9 @@ class ColorArrays:
             last = keys[-1]
             if last is Ellipsis:
                 return False
-            if isinstance(last, (int, np.integer)) and not -COLOR_CHANNELS <= last < COLOR_CHANNELS:
-                raise IndexError(f"channel {last} is past the {COLOR_CHANNELS} channels of {self._space}; "
+            size = self._channels.shape[-1]
+            if isinstance(last, (int, np.integer)) and not -size <= last < size:
+                raise IndexError(f"channel {last} is past the {size} channels of {self._space}; "
                                  "alpha is colors.alpha")
             return True
         used = sum(0 if item is None else np.ndim(item) if np.asarray(item).dtype == bool else 1 for item in keys)
@@ -300,7 +323,10 @@ def _per_color(name: str, single: Callable[..., Any]) -> Callable[..., Any]:
     @functools.wraps(single)
     def method(self: Color, *args: Any, **kwargs: Any) -> Any:
         if self._channels.ndim == 1:
-            return single(self, *args, **kwargs)
+            found = single(self, *args, **kwargs)
+            if self._space.device and name in KEEP_SPACE and found._space != self._space:
+                return found.to(self._space)
+            return found
         found = [single(color, *args, **kwargs) for color in self._each()]
         if found and isinstance(found[0], _color()):
             channels = np.array([color._values(self._space) for color in found]).reshape(self._channels.shape)

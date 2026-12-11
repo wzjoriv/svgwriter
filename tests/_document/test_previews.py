@@ -18,6 +18,7 @@ from svgwriter.model.transform import Point, Rotate
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
+    "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
     "ComponentGroup": "a namespace of component names (svg.components.charts); its listing is its repr",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",

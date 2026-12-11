@@ -49,6 +49,7 @@ from .model.units.angles import Angle
 from .model.units.lengths import Length
 
 if TYPE_CHECKING:
+    import lcms2
     import numpy.typing as npt
 
     from ._internal._presets import Event
@@ -71,6 +72,7 @@ __all__ = [
     "Clock",
     "ColorLike",
     "ColorSpaceName",
+    "ProfileLike",
     "Coordinates",
     "CornerFilter",
     "EaseLike",
@@ -167,6 +169,8 @@ ColorSpaceName: TypeAlias = Literal[
     "hsl", "hwb", "lch", "oklch",
 ]
 """A colour space by its CSS ``color-mix()`` name (``-`` or ``_``), for ``Color.mix(space=)`` and ``to_css()``."""
+ProfileLike: TypeAlias = "bytes | str | os.PathLike[str] | lcms2.Profile"
+"""An ICC profile: its bytes, a path to the file, or a loaded ``lcms2.Profile`` (``Color(..., profile=)``)."""
 HueMethod: TypeAlias = Literal["shorter", "longer", "increasing", "decreasing"]
 """A CSS hue interpolation method: which way a hue travels round the wheel when mixing in a polar space."""
 FillRule: TypeAlias = _FillRule
@@ -229,7 +233,8 @@ SortKey: TypeAlias = Callable[[Element], Any] | str
 # animation
 EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
 """A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
-EaseLike: TypeAlias = Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+EaseLike: TypeAlias = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+                       | list[Any])
 """Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
 Clock: TypeAlias = str | float
 """An animation time: seconds as a number or an SVG clock string."""

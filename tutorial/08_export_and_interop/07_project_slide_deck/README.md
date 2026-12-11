@@ -43,9 +43,9 @@ def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: s
                      letter_spacing=2, fill=ACCENT)
     gap = 10
     for line in lines:
-        below = doc.text(line, font_family=FONT, font_size=size, font_weight="bold", letter_spacing=-0.5, fill=color)
-        below.top_left = above.bottom_left + (0, gap)
-        above, gap = below, 4
+        above = doc.text(line, font_family=FONT, font_size=size, font_weight="bold", letter_spacing=-0.5,
+                         fill=color).below(above, gap=gap, align="left")
+        gap = 4
     return above
 
 
@@ -83,14 +83,14 @@ SCALE = 30
 where = slide()
 title = headline(where, "The route", "Where", "we went")
 where.text("Three days, three towns.", font_family=FONT, font_size=12,
-           fill=MUTED).top_left = title.bottom_left + (0, 14)
+           fill=MUTED).below(title, gap=14, align="left")
 island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
     fill="#e2e0d8", stroke="none"))
 for name, spot in TOWNS:
     town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
     town.update(fill=ACCENT)
     label = island.add(svg.text(name, font_family=FONT, font_size=10, font_weight="bold", fill=INK))
-    label.center_left = town.center_right + (4, 0)
+    label.right_of(town, gap=4)
 where.add(island).place(330, 140)
 where
 ```
@@ -170,11 +170,10 @@ picture = said.add(photo("assets/tokyo.jpg", WIDTH / 2, HEIGHT))
 above = said.text("“", font_family="Georgia, serif", font_size=64, fill=ACCENT)
 above.top_left = picture.top_right + (28, 76)
 for line in ("The city lights", "looked like stars", "turned upside down."):
-    below = said.text(line, font_family="Georgia, serif", font_size=19, fill="white")
-    below.top_left = above.bottom_left + (0, 4)
-    above = below
+    above = said.text(line, font_family="Georgia, serif", font_size=19, fill="white").below(above, gap=4,
+                                                                                            align="left")
 said.text("MIA, AGE 9  ·  OUR LAST NIGHT", font_family=FONT, font_size=8, font_weight="bold", letter_spacing=2,
-          fill="#9ca3af").top_left = above.bottom_left + (0, 22)
+          fill="#9ca3af").below(above, gap=22, align="left")
 said
 ```
 
