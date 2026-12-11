@@ -5,7 +5,7 @@ Channel views of a color: its own channels and alpha, the sRGB views (tuples, he
 from __future__ import annotations
 
 import colorsys
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
@@ -20,14 +20,14 @@ from ._constants import (
     SRGB_OFFSET,
     SRGB_THRESHOLD,
 )
-from ._space import SRGB, ColorSpace, css_space
-from ._space_arrays import convert_array
-from ._spaces import Triple, convert
+from ._device import convert_channels
+from ._space import SRGB, ColorSpace, css_space, space_of
+from ._spaces import convert
 
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from ...types import ColorSpaceName
+    from ...types import ColorSpaceName, ProfileLike
 
 __all__ = ["ColorChannels"]
 
@@ -139,19 +139,23 @@ class ColorChannels:
         """
         return self._alpha is not None
 
-    def _values(self, space: str | None = None) -> Triple:
-        """One colour's channels in *space* (its own when None) as floats, unclipped."""
+    def _values(self, space: str | None = None) -> Any:
+        """One colour's channels in *space* (its own when None) as a tuple of floats, unclipped."""
         own = self._space
-        values: Triple = tuple(self._channels.tolist())  # type: ignore[assignment]
+        values = tuple(self._channels.tolist())
         if space is None:
             return values
         target = css_space(space)
-        return values if target is own else convert(values, own, target)
+        if target is own:
+            return values
+        if own.device or target.device:
+            return tuple(convert_channels(self._channels, own, target).tolist())
+        return convert(values, own, target)
 
     def _in(self, space: str) -> np.ndarray:
         """The channels of every colour in *space*, unclipped."""
         target = css_space(space)
-        return self._channels if target is self._space else convert_array(self._channels, self._space, target)
+        return self._channels if target is self._space else convert_channels(self._channels, self._space, target)
 
     def _srgb(self) -> np.ndarray:
         return np.clip(self._in("srgb"), 0.0, 1.0)
@@ -160,19 +164,22 @@ class ColorChannels:
         """One colour's sRGB, clipped, worked out on first read and kept."""
         memo = self._memo
         if memo is None:
-            values = self._channels.tolist() if self._space is SRGB else convert(self._values(), self._space, SRGB)
+            values = self._channels.tolist() if self._space is SRGB else self._values(SRGB)
             memo = self._memo = _clipped(values)
         return memo
 
-    def to(self, space: ColorSpaceName) -> Any:
+    def to(self, space: ColorSpaceName | Literal["cmyk"] | None = None, *, profile: ProfileLike | None = None) -> Any:
         """The same colour or colours held in another space, unclipped.
 
         Parameters
         ----------
-        space : str
+        space : str, optional
             A CSS ``color-mix()`` space name (``-`` or ``_``): ``"srgb"``, ``"srgb-linear"``,
             ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"`` (``"xyz-d65"``), ``"xyz-d50"``,
-            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"`` or ``"hwb"``.
+            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"`` or ``"hwb"``; or ``"cmyk"`` for ink
+            amounts on the built-in Coated CMYK press. Defaults to None: sRGB, or the space of `profile`.
+        profile : bytes or path or lcms2.Profile, optional
+            An ICC profile whose device values to convert to, through LittleCMS. Defaults to None.
 
         Returns
         -------
@@ -183,11 +190,17 @@ class ColorChannels:
         Raises
         ------
         ValueError
-            If `space` is unknown.
+            If `space` is unknown or does not match `profile`.
+
+        Notes
+        -----
+        Into CMYK, black stays black ink only.
 
         Examples
         --------
         >>> import svgwriter as svg
+        >>> svg.Color.parse("black").to("cmyk").channels.round(2).tolist()
+        [0.0, 0.0, 0.0, 1.0]
         >>> red = svg.Color.parse("red").to("oklch")
         >>> red.space, red.hex
         ('oklch', '#ff0000')
@@ -198,7 +211,7 @@ class ColorChannels:
         """
         from ._vector import vector
 
-        target = css_space(space)
+        target = space_of(space, profile)
         if self._channels.ndim == 1:
             return type(self)._single(self._values(target), self._alpha, target)  # type: ignore[attr-defined]
         return vector(self._in(target), self._alpha, target)
