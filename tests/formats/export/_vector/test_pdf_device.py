@@ -79,3 +79,38 @@ def test_eps_sets_ink_with_setcmykcolor() -> None:
     text = text.decode() if isinstance(text, bytes) else text
     assert "0 0.6 0.9 0 setcmykcolor" in text and "0 0 0 1 setcmykcolor" in text
     assert "/ColorSpace /DeviceCMYK" in text
+
+
+SPOT_INKS = ("Cyan", "Magenta", "PANTONE 185 C", "Black")
+
+
+@pytest.fixture(scope="module")
+def spot_press() -> bytes:
+    import numpy as np
+    from lcms2.icc._io.colorant_tags import encode_colorant_table
+    from lcms2.icc._pcs import encode_lab_pcs
+
+    profile = lcms2.Profile("Coated CMYK")
+    labs = np.array([[50.0, -20.0, 30.0], [60.0, 40.0, 10.0], [45.0, 70.0, 40.0], [5.0, 0.0, 0.0]])
+    codes = np.rint(encode_lab_pcs(labs) * 65535.0).astype(int)
+    profile.write_tag_raw("clrt", encode_colorant_table(zip(SPOT_INKS, codes.tolist(), strict=True)))
+    return profile.to_bytes()
+
+
+def _spot_document(press: bytes) -> svg.Document:
+    doc = svg.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=svg.Color({"PANTONE 185 C": 0.4}, profile=press))
+    return doc
+
+
+@pytest.mark.parametrize("icc", [None, "press"])
+def test_spot_ink_is_a_devicen_space(spot_press: bytes, icc: str | None) -> None:
+    pdf = svg.export.export(_spot_document(spot_press), "pdf", **({"icc": spot_press} if icc else {}))
+    assert b"/DeviceN [/Cyan /Magenta /PANTONE#20185#20C /Black] [/ICCBased" in pdf
+    assert b"/SWSPOT0 cs 0 0 0.4 0 scn" in _streams(pdf)
+
+
+def test_process_only_profile_has_no_spot_space() -> None:
+    doc = svg.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 1], profile=lcms2.Profile("Coated CMYK")))
+    assert b"/DeviceN" not in svg.export.export(doc, "pdf")

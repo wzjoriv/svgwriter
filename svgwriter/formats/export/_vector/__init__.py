@@ -122,10 +122,10 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
 
     print_intent(intent)
     target = output_profile(icc) if icc is not None else None
-    if table is not None and (target is None or target.space != "CMYK"):
+    if table is not None:
         from ._pdf_device import device_pdf
 
-        data = device_pdf(data, table)
+        data = device_pdf(data, table, spot_only=target is not None and target.space == "CMYK")
     if target is None:
         return data
     from ._pdf_intent import with_output_intent
