@@ -136,7 +136,7 @@ def notebook_markup(markup: str) -> str:
     (``#id``, ``url(#id)``, ``id.begin`` timing) follows. Viewers that mishandle non-ASCII in SVG outputs
     (GitHub shows escaped bytes) still read character references.
     """
-    prefix = "s" + hashlib.blake2s(markup.encode("utf-8"), digest_size=3).hexdigest() + "-"
+    prefix = "s" + hashlib.blake2s(markup.encode("utf-8"), digest_size=3).hexdigest() + "_"
     if any(token in markup for token in ("<style", " style=", "url(", " from=")):
         markup = _sanitizer_safe(markup, prefix)
     markup = ROLE_CLASS_RE.sub(lambda match: match[1] + prefix + match[2], markup)
