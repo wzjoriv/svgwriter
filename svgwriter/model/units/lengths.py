@@ -23,7 +23,7 @@ from ..._internal._constants import (
 from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
-from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SCALES, LENGTH_SPELLINGS
+from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SPELLINGS, LENGTH_UNITS
 from .quantities import Quantity, ambiguous_number, relative_error
 
 if TYPE_CHECKING:
@@ -137,8 +137,9 @@ class Length(Drawable):
         if not isinstance(unit, Unit):
             spelling = LENGTH_SPELLINGS.get(str(unit).lower())
             if spelling is None:
-                raise ValueError(f"unknown length unit {unit!r}")
-            suffix, scale = LENGTH_SCALES.get(spelling, (spelling, 1.0))
+                raise ValueError(f"unknown length unit {unit!r}; use one of {', '.join(filter(None, LENGTH_UNITS))} "
+                                 "or a spelled-out name (\"inches\", \"metres\", ...)")
+            suffix, scale, _ = LENGTH_UNITS[spelling]
             value, unit = value * scale, Unit(suffix)
         object.__setattr__(self, "value", value)
         object.__setattr__(self, "unit", unit)

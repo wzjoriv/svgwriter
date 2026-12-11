@@ -11,13 +11,14 @@ from typing import Final
 __all__ = [
     "ANGLE_RE",
     "ANGLE_SPELLINGS",
+    "ANGLE_UNITS",
     "DEGREES_PER",
     "EQUAL_DIGITS",
     "FULL_TURN_DEGREES",
     "HALF_TURN_DEGREES",
     "LENGTH_RE",
-    "LENGTH_SCALES",
     "LENGTH_SPELLINGS",
+    "LENGTH_UNITS",
     "SUPERSCRIPTS",
 ]
 
@@ -26,32 +27,56 @@ EQUAL_DIGITS: Final = 9
 FULL_TURN_DEGREES: Final = 360.0
 HALF_TURN_DEGREES: Final = FULL_TURN_DEGREES / 2
 DEGREES_PER: Final = {"deg": 1.0, "rad": 180.0 / math.pi, "grad": 0.9, "turn": FULL_TURN_DEGREES}
-ANGLE_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-z]+)?\s*$")
-ANGLE_SPELLINGS: Final = {
-    **{unit: unit for unit in DEGREES_PER},
-    "degree": "deg", "degrees": "deg", "radian": "rad", "radians": "rad",
-    "gon": "grad", "gradian": "grad", "gradians": "grad", "turns": "turn",
+"""Degrees in one of each unit an angle keeps."""
+
+
+def _metric(prefix: str) -> tuple[str, ...]:
+    return tuple(f"{prefix}{base}{plural}" for base in ("meter", "metre") for plural in ("", "s"))
+
+
+ANGLE_UNITS: Final[dict[str, tuple[str, float, tuple[str, ...]]]] = {
+    "deg": ("deg", 1.0, ("degree", "degrees", "°")),
+    "rad": ("rad", 1.0, ("radian", "radians", "㎭")),
+    "grad": ("grad", 1.0, ("grade", "gradian", "gradians", "gon", "gons")),
+    "turn": ("turn", 1.0, ("turns",)),
+    "right": ("deg", 90.0, ("right angle", "right angles")),
+    "arcmin": ("deg", 1 / 60, ("'", "′", "min", "minute", "minutes", "arcmins", "arcminute", "arcminutes")),
+    "arcsec": ("deg", 1 / 3600, ('"', "″", "sec", "second", "seconds", "arcsecs", "arcsecond", "arcseconds")),
+    "mrad": ("rad", 1e-3, ("milliradian", "milliradians")),
+    "urad": ("rad", 1e-6, ("µrad", "μrad", "microradian", "microradians")),
+    "nrad": ("rad", 1e-9, ("nanoradian", "nanoradians")),
 }
-LENGTH_SPELLINGS: Final = {
-    "": "", "px": "px", "pt": "pt", "pc": "pc", "mm": "mm", "cm": "cm", "in": "in",
-    "em": "em", "ex": "ex", "%": "%", "q": "Q", "m": "m", "ft": "ft",
-    "pixel": "px", "pixels": "px", "point": "pt", "points": "pt", "inch": "in", "inches": "in",
-    "millimeter": "mm", "millimeters": "mm", "millimetre": "mm", "millimetres": "mm",
-    "centimeter": "cm", "centimeters": "cm", "centimetre": "cm", "centimetres": "cm",
-    "meter": "m", "meters": "m", "metre": "m", "metres": "m",
-    "km": "km", "kilometer": "km", "kilometers": "km", "kilometre": "km", "kilometres": "km",
-    "um": "um", "µm": "um", "micrometer": "um", "micrometers": "um", "micrometre": "um", "micrometres": "um",
-    "micron": "um", "microns": "um", "foot": "ft", "feet": "ft", "yd": "yd", "yard": "yd", "yards": "yd",
-    "mi": "mi", "mile": "mi", "miles": "mi", "furlong": "furlong", "furlongs": "furlong",
-    "mil": "mil", "mils": "mil", "thou": "mil", "nmi": "nmi", "nautical mile": "nmi", "nautical miles": "nmi",
-    "pica": "pc", "picas": "pc", "quarter millimeter": "Q", "quarter millimetre": "Q",
+"""Each angle unit: the unit an angle keeps it in, how many of that make one, and its other spellings."""
+ANGLE_SPELLINGS: Final = {spelling: unit for unit, (_, _, more) in ANGLE_UNITS.items() for spelling in (unit, *more)}
+ANGLE_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-zµμ㎭°′″'\"]+)?\s*$")
+LENGTH_UNITS: Final[dict[str, tuple[str, float, tuple[str, ...]]]] = {
+    "": ("", 1.0, ()),
+    "px": ("px", 1.0, ("pixel", "pixels")),
+    "pt": ("pt", 1.0, ("point", "points")),
+    "pc": ("pc", 1.0, ("pi", "pica", "picas")),
+    "in": ("in", 1.0, ("inch", "inches")),
+    "em": ("em", 1.0, ()),
+    "ex": ("ex", 1.0, ()),
+    "%": ("%", 1.0, ()),
+    "q": ("Q", 1.0, ("quarter millimeter", "quarter millimetre")),
+    "mm": ("mm", 1.0, _metric("milli")),
+    "cm": ("cm", 1.0, _metric("centi")),
+    "dm": ("mm", 100.0, _metric("deci")),
+    "m": ("mm", 1000.0, _metric("")),
+    "dam": ("mm", 10_000.0, _metric("deca")),
+    "hm": ("mm", 100_000.0, _metric("hecto")),
+    "km": ("mm", 1_000_000.0, _metric("kilo")),
+    "um": ("mm", 1e-3, ("µm", "μm", "µ", "μ", "micron", "microns", *_metric("micro"))),
+    "nm": ("mm", 1e-6, _metric("nano")),
+    "twip": ("pt", 0.05, ("twips",)),
+    "mil": ("in", 0.001, ("mils", "thou")),
+    "ft": ("in", 12.0, ("foot", "feet")),
+    "yd": ("in", 36.0, ("yard", "yards")),
+    "furlong": ("in", 7920.0, ("furlongs",)),
+    "mi": ("in", 63_360.0, ("mile", "miles")),
+    "nmi": ("mm", 1_852_000.0, ("nautical mile", "nautical miles")),
 }
-LENGTH_SCALES: Final = {
-    "m": ("mm", 1000.0), "km": ("mm", 1_000_000.0), "um": ("mm", 0.001), "nmi": ("mm", 1_852_000.0),
-    "ft": ("in", 12.0), "yd": ("in", 36.0), "mi": ("in", 63_360.0), "furlong": ("in", 7920.0), "mil": ("in", 0.001),
-}
-"""Units SVG has no suffix for, as (SVG suffix, how many of it make one)."""
+"""Each length unit: the SVG unit a length keeps it in, how many of that make one, and its other spellings."""
+LENGTH_SPELLINGS: Final = {spelling: unit for unit, (_, _, more) in LENGTH_UNITS.items() for spelling in (unit, *more)}
 SUPERSCRIPTS: Final = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
-LENGTH_RE: Final = re.compile(
-    r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-z]+|%)?\s*$"
-)
+LENGTH_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-zµμ]+|%)?\s*$")

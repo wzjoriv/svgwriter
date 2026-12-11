@@ -14,6 +14,7 @@ from ..._internal._numbers import format_number
 from ._constants import (
     ANGLE_RE,
     ANGLE_SPELLINGS,
+    ANGLE_UNITS,
     DEGREES_PER,
     EQUAL_DIGITS,
     FULL_TURN_DEGREES,
@@ -48,7 +49,8 @@ class Angle(Drawable):
         The magnitude.
     unit : str, optional
         ``"deg"``, ``"rad"``, ``"grad"`` or ``"turn"``, or a spelled-out name
-        (``"degrees"``, ``"radians"``, ``"gon"``, ``"turns"``, ...). Defaults to "deg".
+        (``"degrees"``, ``"radians"``, ``"gon"``, ``"turns"``, ...). Units an angle doesn't keep
+        (``"arcmin"``, ``"arcsec"``, ``"mrad"``, ``"right"``, ...) become degrees or radians. Defaults to "deg".
 
     Examples
     --------
@@ -57,8 +59,8 @@ class Angle(Drawable):
     (90.0, '1.5236rad')
     >>> svg.rect(0, 0, 4, 2).rotate(svg.rad(math.pi / 2)).matrix.decompose().angle
     90.0
-    >>> str(Angle(2, "radians"))
-    '2rad'
+    >>> str(Angle(2, "radians")), str(Angle.parse("30'"))
+    ('2rad', '0.5deg')
     """
 
     value: float
@@ -71,9 +73,13 @@ class Angle(Drawable):
         return angle_picture(self)
 
     def __post_init__(self) -> None:
-        unit = ANGLE_SPELLINGS.get(str(self.unit).lower())
-        if unit is None:
-            raise ValueError(f"unknown angle unit {self.unit!r}; use one of {', '.join(DEGREES_PER)}")
+        spelling = ANGLE_SPELLINGS.get(str(self.unit).lower())
+        if spelling is None:
+            raise ValueError(f"unknown angle unit {self.unit!r}; use one of {', '.join(ANGLE_UNITS)} or a "
+                             "spelled-out name (\"degrees\", \"radians\", ...)")
+        unit, scale, _ = ANGLE_UNITS[spelling]
+        if scale != 1.0:
+            object.__setattr__(self, "value", self.value * scale)
         object.__setattr__(self, "unit", unit)
 
     @classmethod
