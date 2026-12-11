@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="163.6364" viewBox="-2 -2 22 18" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:{&quot;$tuple&quot;:[2,4]}}" svgwriter:hash="4b2b3d0690104296">
-    <rect x="0" y="0" width="10" height="10" transform="translate(4 2)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" version="1.1">
+  <g transform="matrix(2 0 0 2 50 0)">
+    <rect x="0" y="0" width="10" height="10"/>
   </g>
 </svg>

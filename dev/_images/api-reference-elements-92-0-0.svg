@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="100" viewBox="0 0 100 100" version="1.1">
-  <style id="se3f0fb_svgwriter-theme" type="text/css">.se3f0fb_role-ink { stroke:#1f2933 }</style>
-  <rect id="se3f0fb_rect1" x="0" y="0" width="20" height="20"/>
-  <rect id="se3f0fb_rect2" x="80" y="80" width="20" height="20"/>
-  <path d="M20 10 H50 V90 H80" inkscape:connector-curvature="0" inkscape:connector-type="orthogonal" inkscape:connection-start="#se3f0fb_rect1" inkscape:connection-end="#se3f0fb_rect2" class="se3f0fb_role-ink" stroke="#1f2933"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
+  <rect id="sbc96ef_rect1" x="0" y="10" width="20" height="20"/>
+  <rect id="sbc96ef_rect2" x="80" y="10" width="20" height="20"/>
+  <path d="M20 20 L80 20" stroke="black" inkscape:connector-curvature="0" inkscape:connector-type="polyline" inkscape:connection-start="#sbc96ef_rect1" inkscape:connection-end="#sbc96ef_rect2"/>
 </svg>
