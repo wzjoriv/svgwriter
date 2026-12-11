@@ -65,6 +65,19 @@ def _longest_contour(element: Element) -> float:
     return max((length(part) for part in outline.subpaths()), default=0.0)
 
 
+def _opacity(element: Element) -> float:
+    """The element's own ``opacity`` as a number from 0 to 1; 1 when it has none."""
+    value = element.get("opacity")
+    if value is None:
+        return 1.0
+    text = str(value).strip()
+    try:
+        number = float(text[:-1]) / 100 if text.endswith("%") else float(text)
+    except ValueError:
+        return 1.0
+    return min(max(number, 0.0), 1.0)
+
+
 def _parts(element: Element) -> list[Element]:
     from .core import Element
 
@@ -424,18 +437,19 @@ class Motion(TransformPresets):
 
     def fade_in(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                 freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Opacity from 0 to 1."""
+        """Opacity from 0 to the element's own opacity (1 when it has none, or has 0)."""
         dur, ease = motion_defaults(self.element, dur, ease)
+        own = _opacity(self.element) or 1.0
         if begin > 0:
             self.element.set("opacity", 0)
-        return self.tween("opacity", 0, 1, dur, begin=begin, repeat=repeat, freeze=freeze,
+        return self.tween("opacity", 0, own, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
     def fade_out(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                  freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Opacity from 1 to 0."""
+        """Opacity from the element's own opacity (1 when it has none) to 0."""
         dur, ease = motion_defaults(self.element, dur, ease)
-        return self.tween("opacity", 1, 0, dur, begin=begin, repeat=repeat, freeze=freeze,
+        return self.tween("opacity", _opacity(self.element), 0, dur, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
     def draw(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,

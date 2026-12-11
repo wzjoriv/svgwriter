@@ -170,7 +170,7 @@ def _fields(animation: Element, frame: Matrix) -> dict[str, Any] | None:
         return {"kind": "appear" if values[-1] == "visible" else "disappear"}
     if name == "opacity" and len(values) == 2:
         first, last = float(values[0]), float(values[-1])
-        if (first, last) in ((0.0, 1.0), (1.0, 0.0)):
+        if (first == 0) != (last == 0):
             return {"kind": "fade_in" if last else "fade_out"}
     if name in COLOR_ATTRIBUTES and animation.tag in ("animate", "animateColor"):
         reverse = _there_and_back(values)
