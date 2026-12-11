@@ -212,16 +212,18 @@ angles such as `svg.deg(30)` carry their unit and combine across units; see the 
 
 ## Many elements from arrays
 
-`Class.many(**columns)` builds many elements in one call; scalars apply to all and arrays give one
-value each, like numpy broadcasting. Colors can be names, one color, or an `(n, 3|4)` array:
+`svg.batch` builds many shapes from arrays in one call; scalars apply to all and arrays give one value
+each, like numpy broadcasting. Colours can be names, one colour, or an `(n, 3|4)` array:
 
 ```python
 import numpy as np
 
 xs = np.linspace(0, 100, 50)
-dots = svg.Circle.many(cx=xs, cy=50 + 20 * np.sin(xs / 10), r=2, fill=np.random.rand(50, 3))
-cloud = svg.group(*dots)
+cloud = svg.batch.circles(xs, 50 + 20 * np.sin(xs / 10), 2, fill=np.random.rand(50, 3))
+dots = cloud.items                       # ordinary elements, when you need to edit one by one
 ```
+
+See [Performance and batches](batches.md) for every factory.
 
 ## Matrices and numpy
 

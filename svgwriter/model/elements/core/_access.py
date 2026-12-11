@@ -40,20 +40,6 @@ if TYPE_CHECKING:
 __all__ = ["AttributeAccess"]
 
 
-def _color_column(value: Any) -> list[Color]:
-    """One color, a list of colors, or an ``(n, 3|4)`` array of 0-1 floats, as a list of colors."""
-    import numpy as np
-
-    if isinstance(value, Color):
-        return [value]
-    if isinstance(value, np.ndarray) and value.ndim == 2:
-        return [as_color(tuple(float(v) for v in row)) for row in value]
-    items = list(value)
-    if items and all(isinstance(v, (int, float, np.floating)) for v in items):
-        return [as_color(tuple(float(v) for v in items))]
-    return [as_color(item) for item in items]
-
-
 _MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
 
 
