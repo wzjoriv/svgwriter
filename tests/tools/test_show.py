@@ -209,9 +209,18 @@ class TestExploreInTheTab:
         def interrupt(seconds):
             raise KeyboardInterrupt
 
+        monkeypatch.setattr(_tab, "_interactive", lambda: True)
         monkeypatch.setattr(_tab.time, "sleep", interrupt)
         live._finish()
         assert "Ctrl+C" in said[0]
+        live.close()
+
+    def test_explore_without_a_terminal_ends_at_exit(self) -> None:
+        said: list[str] = []
+        live = LiveTab(port=0, opener=lambda url: True, announce=said.append, reconnect=0, at_exit=False)
+        svg.explore(lambda size=10: svg.rect(0, 0, size, size), backend=live.backend())
+        live._finish()
+        assert not any("Ctrl+C" in line for line in said)
         live.close()
 
 

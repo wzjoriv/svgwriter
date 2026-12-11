@@ -8,6 +8,7 @@ import io
 import os
 import runpy
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -205,12 +206,28 @@ def example_script(name: str) -> Path:
     return next((ROOT / "tutorial" / name).glob("[!_]*.py"))
 
 
+def _run_tree(command: list[str], folder: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    """Run *command*; past ``EXAMPLE_TIMEOUT`` stop it with every process it started (a venv launcher's child too)."""
+    group = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    with subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, text=True, **group) as process:
+        try:
+            out, err = process.communicate(timeout=EXAMPLE_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
+            else:
+                os.killpg(process.pid, signal.SIGKILL)
+            process.communicate()
+            raise
+    return subprocess.CompletedProcess(command, process.returncode, out, err)
+
+
 def _run_example(picture: Picture, folder: Path, env: dict[str, str]) -> bool:
     """Run *picture*'s example headless in a copy of its folder; False (after a note) when an optional one cannot run."""
     script = example_script(picture.example)
     shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-    done = subprocess.run([sys.executable, script.name], cwd=folder, env={**env, "SVGWRITER_HEADLESS": "1"},
-                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=EXAMPLE_TIMEOUT)
+    done = _run_tree([sys.executable, script.name], folder, {**env, "SVGWRITER_HEADLESS": "1"})
     if not done.returncode:
         return True
     if picture.optional:

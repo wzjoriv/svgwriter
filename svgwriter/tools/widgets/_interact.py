@@ -366,7 +366,7 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
     controls to settle, repeated values come from a cache, and an error keeps the previous drawing with
     the traceback under it. In a notebook the panel is an ipywidgets panel under the cell; from a script
     the controls appear as inputs beside the picture in the live browser tab of :func:`~svgwriter.show`,
-    served until Ctrl+C when the script ends. Without a display (``SVGWRITER_HEADLESS`` set, a server) a
+    served until Ctrl+C when a script run from a terminal ends. Without a display (``SVGWRITER_HEADLESS`` set, a server) a
     note says so and the returned view works without a panel.
 
     Parameters

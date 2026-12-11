@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import atexit
 import os
+import sys
 import tempfile
 import threading
 import time
@@ -40,7 +41,7 @@ class LiveTab:
     The server starts on the first :meth:`show`, on *port* or the next free one, in a daemon thread. A tab
     left open on that port by an earlier run reconnects within a second; otherwise the default browser
     opens one. When the program ends the tab keeps its last picture; a program with controls up keeps
-    serving them until Ctrl+C.
+    serving them until Ctrl+C when run from a terminal.
 
     Parameters
     ----------
@@ -53,7 +54,7 @@ class LiveTab:
     reconnect : float, optional
         Seconds to wait for a tab of an earlier run before opening one. Defaults to 1.
     at_exit : bool, optional
-        Wait at exit for the tab to fetch the last picture (and serve controls until Ctrl+C). Defaults to True.
+        Wait at exit for the tab to fetch the last picture (and, from a terminal, serve controls until Ctrl+C). Defaults to True.
 
     Examples
     --------
@@ -137,7 +138,7 @@ class LiveTab:
         server = self.server
         if server is None or not self.opened:
             return
-        if server.controls:
+        if server.controls and _interactive():
             self.announce(f"svgwriter: controls at {server.url}; press Ctrl+C to stop")
             try:
                 while True:
@@ -147,6 +148,12 @@ class LiveTab:
         deadline = time.monotonic() + EXIT_SECONDS
         while server.fetched < server.version and time.monotonic() < deadline:
             time.sleep(WAIT_STEP)
+
+
+def _interactive() -> bool:
+    """Whether someone can press Ctrl+C: stdin is a terminal (not a test, a build or a pipe)."""
+    stream = sys.stdin
+    return stream is not None and stream.isatty()
 
 
 class BrowserBackend:
