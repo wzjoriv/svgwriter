@@ -342,6 +342,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connector</span><span class="p">,</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Layer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._color_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">reopen_colors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_component_uri</span><span class="p">,</span> <span class="n">restore</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
 
@@ -541,6 +542,7 @@
                 <span class="k">if</span> <span class="n">uri</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_IMPLIED</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
     <span class="n">element</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">,</span> <span class="o">**</span><span class="n">declared</span><span class="p">}</span>
     <span class="n">read_transform_centers</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="n">reopen_colors</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
         <span class="n">element</span> <span class="o">=</span> <span class="n">restore</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">component_prefixes</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="n">plain</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">element</span></div>
