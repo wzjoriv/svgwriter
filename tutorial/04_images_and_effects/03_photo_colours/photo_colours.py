@@ -73,7 +73,7 @@ only_orange = svg.Image(orange, space="oklch")
 only_orange
 
 # %% [markdown]
-# All five side by side, each labelled.
+# All five side by side, each with its name centred 5 units under it.
 
 # %%
 SCALE, GAP = 0.4, 10
@@ -82,10 +82,9 @@ versions = {"grey": grey, "bold": bold, "soft": soft, "hue +150": turned, "only 
 strip = svg.Document(len(versions) * (width + GAP) + GAP, height + 2 * GAP + 18)
 strip.rect(0, 0, strip.root.width, strip.root.height, fill="#0f172a")
 for index, (name, picture) in enumerate(versions.items()):
-    x = GAP + index * (width + GAP)
-    strip += svg.Image(picture.rasterize(scale=SCALE), x, GAP, width, height)
-    strip.text(name, x=x + width / 2, y=height + GAP + 16, font_size=12, text_anchor="middle", fill="#e2e8f0",
-               font_family="Arial, Helvetica, sans-serif")
+    shown = strip.add(svg.Image(picture.rasterize(scale=SCALE), GAP + index * (width + GAP), GAP, width, height))
+    strip.text(name, font_size=12, fill="#e2e8f0",
+               font_family="Arial, Helvetica, sans-serif").top_center = shown.bottom_center + (0, 5)
 strip
 
 # %% [markdown]
@@ -156,11 +155,11 @@ tiles = {"face": face_picture, "brighter": svg.Image(brighter), "washed": svg.Im
 maths = svg.Document(len(tiles) * (TILE + MARGIN) + MARGIN, TILE * ROWS / COLUMNS + 2 * MARGIN + 18)
 maths.rect(0, 0, maths.root.width, maths.root.height, fill="#0f172a")
 for index, (name, picture) in enumerate(tiles.items()):
-    x = MARGIN + index * (TILE + MARGIN)
     tall = TILE * picture.shape[0] / picture.shape[1]
-    maths += svg.Image(picture.rasterize(scale=TILE / picture.shape[1]), x, MARGIN, TILE, tall)
-    maths.text(name, x=x + TILE / 2, y=TILE * ROWS / COLUMNS + MARGIN + 16, font_size=12, text_anchor="middle",
-               fill="#e2e8f0", font_family="Arial, Helvetica, sans-serif")
+    shown = maths.add(svg.Image(picture.rasterize(scale=TILE / picture.shape[1]), MARGIN + index * (TILE + MARGIN),
+                                MARGIN, TILE, tall))
+    label = maths.text(name, font_size=12, fill="#e2e8f0", font_family="Arial, Helvetica, sans-serif")
+    label.top_center = (shown.center.x, TILE * ROWS / COLUMNS + MARGIN + 5)
 maths
 
 # %% [markdown]

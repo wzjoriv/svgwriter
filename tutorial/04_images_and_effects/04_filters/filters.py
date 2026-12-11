@@ -16,8 +16,8 @@ FONT = "Arial, Helvetica, sans-serif"
 doc = svg.Document(WIDTH, HEIGHT)
 background = doc.rect(0, 0, WIDTH, HEIGHT, fill="#f1f5f9")
 button = doc.rect(90, 70, 180, 64, rx=32, fill="#4f46e5")
-label = doc.text("Play", x=WIDTH / 2, y=111, font_size=26, font_weight="bold", font_family=FONT,
-                 text_anchor="middle", fill="white")
+label = doc.text("Play", font_size=26, font_weight="bold", font_family=FONT, fill="white")
+label.center = button.center
 doc
 
 # %% [markdown]
@@ -40,7 +40,7 @@ doc
 # %%
 badge = doc.circle(300, 60, 22, fill="#f59e0b")
 badge.filter = svg.filters.long_shadow()
-doc.text("NEW", x=300, y=64, font_size=11, font_weight="bold", font_family=FONT, text_anchor="middle")
+doc.text("NEW", font_size=11, font_weight="bold", font_family=FONT).center = badge.center
 doc
 
 # %% [markdown]

@@ -65,8 +65,9 @@ tile = svg.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
 
 masked = tile & svg.circle(48, 48, 46)
 cut = tile - svg.paths.star(48, 48, 40, points=5)
-label = svg.text("pixels", x=48, y=54, font_size=20, font_family="Arial, Helvetica, sans-serif",
-                 font_weight="bold", text_anchor="middle", fill="white")
+label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
+                 fill="white")
+label.center = (TILE / 2, TILE / 2)
 labelled = tile.on_grid(label) | tile
 
 board = svg.Document(4 * TILE + 5 * 12, TILE + 24)
