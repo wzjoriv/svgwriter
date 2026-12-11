@@ -47,7 +47,7 @@ def test_svg_has_the_media_query_and_notebook_hosts() -> None:
 def test_notebook_output_keeps_the_query_over_light_attributes() -> None:
     markup = _document()._repr_svg_()
     assert "@media (prefers-color-scheme: dark)" in markup and 'fill="#ffffff"' in markup
-    assert f"-role-background {{ fill:{DARK_BG} }}" in markup
+    assert f"_role-background {{ fill:{DARK_BG} }}" in markup
 
 
 def test_raster_picks_light_unless_dark_is_chosen() -> None:
