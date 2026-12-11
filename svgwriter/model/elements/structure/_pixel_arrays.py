@@ -212,10 +212,11 @@ class PixelArrays:
 
             values = from_srgb(self.rgba()[..., :3], space or SRGB_SPACE, profile)
         if channel is not None:
+            from ...._internal._color._transforms import profile_bytes
             from ._pixel_spaces import channel_of
 
             name = "cmyk" if wanted.profile is None and wanted.device else str(wanted)
-            data = wanted.profile.to_bytes() if wanted.profile is not None else None
+            data = profile_bytes(wanted.profile) if wanted.profile is not None else None
             return np.array(channel_of(values, channel, name, data))
         if not alpha:
             return values

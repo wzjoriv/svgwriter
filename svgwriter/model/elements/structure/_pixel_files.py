@@ -213,6 +213,7 @@ class PixelFiles:
         """A TIFF: CMYK ink with its profile for ink pixels, else RGB(A) from the sRGB view."""
         from ...._internal._codecs._rgba import to_uint8
         from ...._internal._codecs._tiff import encode_tiff
+        from ...._internal._color._transforms import profile_bytes
         from ...._internal._constants import PX_PER_INCH
 
         space = self._space
@@ -224,7 +225,7 @@ class PixelFiles:
         if not self._opaque():
             values = np.concatenate([values, to_uint8(self.rgba())[..., 3:]], axis=2)
         return encode_tiff(values, "CMYK", dpi=PX_PER_INCH,
-                           profile=space.profile.to_bytes() if space.profile is not None else None)
+                           profile=profile_bytes(space.profile) if space.profile is not None else None)
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """Serialize as a ``data:`` URI.

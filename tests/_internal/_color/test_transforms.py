@@ -65,3 +65,11 @@ def test_profiles_sharing_a_header_id_get_their_own_key():
     assert second is not None and bytes(first.profile_id) == bytes(second.profile_id)
     assert profile_key(first) != profile_key(second)
     assert profile_space(first) is not profile_space(second)
+
+
+def test_a_used_profile_keeps_the_key_of_its_bytes():
+    data = coated_cmyk().to_bytes()
+    loaded = load_profile(data)
+    key = profile_key(Profile.from_bytes(data))
+    apply(loaded, spaces.srgb, np.array([[0.1, 0.2, 0.3, 0.4]]))
+    assert profile_key(loaded) == key == profile_key(Profile.from_bytes(data))

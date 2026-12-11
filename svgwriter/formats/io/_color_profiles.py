@@ -11,7 +11,7 @@ from typing import Any
 from ..._internal._color._icc import load_profile
 from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._color._profiles import profile_table
-from ..._internal._color._transforms import profile_key
+from ..._internal._color._transforms import profile_bytes, profile_key
 from ..._internal._escape import escape_attribute
 from ...model.color import Color, profile_name
 from ...model.elements.core import Element
@@ -60,7 +60,7 @@ def profile_plan(root: Element) -> tuple[dict[bytes, str], list[str]]:
     markup = []
     for key, space in used.items():
         if key not in declared:
-            data = base64.b64encode(space.profile.to_bytes()).decode("ascii")
+            data = base64.b64encode(profile_bytes(space.profile)).decode("ascii")
             markup.append(f'<color-profile name="{escape_attribute(names[key])}" '
                           f'xlink:href="{ICC_MEDIA_TYPE};base64,{data}"/>')
     return names, markup
