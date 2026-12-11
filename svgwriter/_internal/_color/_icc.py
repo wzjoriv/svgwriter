@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 
 from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE
+from ._transforms import apply
 
 __all__ = ["channel_index", "channel_names", "coated_cmyk", "color_to_srgb", "colorant_names", "load_profile",
            "normalized_domain", "pixels_to_srgb", "srgb_to_values", "values_to_srgb"]
@@ -98,7 +99,7 @@ def color_to_srgb(profile: Any, components: list[float], intent: str | None = No
         return None
     values = np.asarray(components, dtype=np.float64)
     try:
-        out = profile.transform(values, _srgb(), intent=_intent(intent), out_dtype=np.float64, normalized=True)
+        out = apply(profile, _srgb(), values, intent=_intent(intent))
     except Exception:
         return None
     r, g, b = (min(max(float(c), 0.0), 1.0) for c in np.ravel(out)[:3])
@@ -202,18 +203,14 @@ def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> 
     >>> print(srgb_to_values(Profile.srgb(), np.array([0.25, 0.5, 1.0])).round(3).tolist())
     [0.25, 0.5, 1.0]
     """
-    from lcms2 import convert
-
     data = np.asarray(rgb, dtype=np.float64)
     source = _srgb()
-    options: dict[str, Any] = {}
-    if profile.color_space == "CMYK":
+    black = profile.color_space == "CMYK"
+    if black:
         # Pure black prints as black ink only; that needs profiles at both ends, so colours outside sRGB are clipped.
         source, data = _srgb_profile(), np.clip(data, 0.0, 1.0)
-        options["preserve_black"] = True
     try:
-        out = convert(np.ascontiguousarray(data), source, profile, intent=_intent(intent), out_dtype=np.float32,
-                      normalized=True, **options)
+        out = apply(source, profile, data, intent=_intent(intent), black=black, dtype=np.float32)
     except Exception:
         return None
     return np.asarray(out, dtype=np.float32).reshape(data.shape[:-1] + (profile.channels,))
@@ -237,7 +234,7 @@ def _srgb_profile() -> Any:
 def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.ndarray | None:
     """LittleCMS to float sRGB that may leave ``0..1`` for colours outside its gamut."""
     try:
-        rgb = profile.transform(device, _srgb(), intent=_intent(intent), out_dtype=np.float32, normalized=True)
+        rgb = apply(profile, _srgb(), device, intent=_intent(intent), dtype=np.float32)
     except Exception:
         return None
     return np.asarray(rgb, np.float32).reshape(device.shape[:-1] + (3,))
