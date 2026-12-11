@@ -95,8 +95,8 @@ def test_arc_center_conversion() -> None:
     assert arc is not None
     assert (arc.cx, arc.cy) == pytest.approx((5, 0))
     assert abs(arc.sweep) == pytest.approx(math.pi)
-    assert arc.point_at(1) == pytest.approx(Point(10, 0))
-    mid = arc.point_at(0.5)
+    assert arc.at(1) == pytest.approx(Point(10, 0))
+    mid = arc.at(0.5)
     assert mid.y == pytest.approx(-5)
 
 

@@ -10,7 +10,6 @@ from typing import Final
 __all__ = [
     "A98_GAMMA",
     "A98_TO_XYZ",
-    "ANGLE_UNITS",
     "BRADFORD_D50_TO_D65",
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
@@ -246,7 +245,6 @@ CONTRAST_OFFSET: Final = 0.05
 DARK_LUMINANCE: Final = 0.179
 """Relative luminance below which black text has less contrast than white text."""
 
-ANGLE_UNITS: Final = {"deg": 1.0, "grad": 0.9, "rad": 180.0 / 3.141592653589793, "turn": 360.0}
 PERCENT_REFERENCE: Final = {
     "lab": (100.0, 125.0, 125.0), "lch": (100.0, 150.0, 1.0),
     "oklab": (1.0, 0.4, 0.4), "oklch": (1.0, 0.4, 1.0),
