@@ -42,8 +42,10 @@ chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
 
 ## Colour profiles
 
-This section is about the files you write; for ICC colours inside a drawing, see
-[Colors and images](colors-and-images.md#colour-profiles). Every export draws in sRGB. `icc=`
+This section is about the files you write; for ink and ICC colours inside a drawing, see
+[Colors and images](colors-and-images.md#ink-and-profile-colours). Exports draw in sRGB, except that ink
+and profile colours keep their values where the format can hold them (see
+[Ink colours in exports](#ink-colours-in-exports)). `icc=`
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
 profiles are parsed once):
 
@@ -127,6 +129,31 @@ unedited goes into the PDF as the original file: its ink values reach the press 
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.
+
+### Ink colours in exports
+
+Colours you choose as ink (`space="cmyk"` or `profile=`) reach the press unchanged. Pure ink stays on its
+plates: `svg.Color([0, 0, 0, 1], space="cmyk")` is black ink only, at every tint.
+
+```python
+plates = svg.Document(60, 30)
+plates.rect(0, 0, 30, 30, fill=svg.Color([0, 0.6, 0.9, 0], space="cmyk"))
+plates.rect(30, 0, 30, 30, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))   # a 40% black tint
+plates.save("plates.pdf", icc=press)                   # written as 0 0.6 0.9 0 k and 0 0 0 0.4 k
+plates.save("plates-screen.pdf")                       # DeviceCMYK on screen too
+```
+
+| Output | Ink and profile colours |
+|---|---|
+| PDF with a CMYK `icc=` | `"cmyk"` colours and colours in that press profile are written as ink directly; other profiles are converted to the press keeping black on its plate; spot inks get a `DeviceN` (or `Separation`) space with their profile as the alternate; CMYK images keep their ink |
+| PDF without `icc=` | `"cmyk"` as `DeviceCMYK`, profile colours in an `ICCBased` space holding their profile, spot inks as `DeviceN` |
+| EPS | `setcmykcolor` for ink colours, including gradients whose stops are all ink |
+| TikZ | `\definecolor{...}{cmyk}{...}` for ink colours |
+| SVG | the sRGB fallback followed by `device-cmyk(...)` or `icc-color(...)`; `plain=True` keeps the fallback |
+| PNG, JPEG, WebP, GIF, PPTX, DOCX, DXF, HPGL, G-code, HTML | the sRGB preview: these formats have no ink |
+
+Gradients blend ink when all their stops are in one ink space; a gradient that mixes ink with other
+colours, and anything under a filter or mask (which is composited as pixels), uses the sRGB preview.
 
 A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
 gradients with `spreadMethod="reflect"` or `"repeat"`, which are written as small programs. Soft

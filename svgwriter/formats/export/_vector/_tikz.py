@@ -157,6 +157,14 @@ def _shading_options(shading: Shading, color: Callable[[Color], str]) -> list[st
     return [*keys, f"shading angle={_n(angle)}"]
 
 
+def _xcolor(color: Color) -> tuple[str, tuple[Any, ...]]:
+    """The xcolor model and values of *color*: ``cmyk`` ink for ink colours, else 8-bit ``RGB``."""
+    space = color.space
+    if space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black")):
+        return "cmyk", tuple(_n(float(v)) for v in color._channels)
+    return "RGB", tuple(color.uint8[:3])
+
+
 def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
             units_per_inch: float = PX_PER_INCH) -> str:
     """A ``tikzpicture`` at the document's physical size: 1 user unit = 0.75 bp (96 per inch), y down as in SVG.
@@ -198,10 +206,10 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
     scene = flatten(document, text=text, color_glyphs=False)
     scale = unit_scale(document, units_per_inch)
     bp, tex_pt = PX_PER_BP / scale, PX_PER_TEX_PT / scale
-    colors: dict[tuple[int, int, int], str] = {}
+    colors: dict[tuple[str, tuple[Any, ...]], str] = {}
 
     def color(value: Color) -> str:
-        key = value.uint8[:3]
+        key = _xcolor(value)
         if key not in colors:
             colors[key] = f"svgc{len(colors)}"
         return colors[key]
@@ -243,7 +251,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
     _report_group_opacity(scene.items)
     lost("gradient reduced to a TikZ shading (two or three evenly spaced colours)",
          "gradients reduced to TikZ shadings (two or three evenly spaced colours)", simplified)
-    definitions = [f"\\definecolor{{{name}}}{{RGB}}{{{r},{g},{b}}}" for (r, g, b), name in colors.items()]
+    definitions = [f"\\definecolor{{{name}}}{{{model}}}{{{','.join(map(str, values))}}}"
+                   for (model, values), name in colors.items()]
     picture = "\n".join([
         *definitions,
         f"\\begin{{tikzpicture}}[x={_n(1 / bp)}bp, y={_n(-1 / bp)}bp]",

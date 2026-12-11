@@ -129,3 +129,9 @@ def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
     assert match is not None
     expected = np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
     assert expected in _streams(pdf)
+
+
+def test_tikz_defines_ink_colours_in_cmyk() -> None:
+    text = svg.export.export(_document(), "tikz")
+    text = text.decode() if isinstance(text, bytes) else text
+    assert "{cmyk}{0,0.6,0.9,0}" in text and "{cmyk}{0,0,0,1}" in text
