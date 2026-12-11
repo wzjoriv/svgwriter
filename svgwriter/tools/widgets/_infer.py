@@ -6,6 +6,7 @@ the controls a function ends up with.
 from __future__ import annotations
 
 import inspect
+import re
 from collections.abc import Callable, Mapping, Sequence
 from numbers import Real
 from typing import Any, TypeVar
@@ -13,7 +14,14 @@ from typing import Any, TypeVar
 from ...model.color import Color
 from ...model.units import Length
 from ._choices import ColorPicker, Dropdown, Segmented, Swatches, Text, Toggle, hex_color
-from ._constants import CONTROLS_ATTRIBUTE, SEGMENTED_MAX, SLIDER_SPAN
+from ._constants import (
+    CONTROLS_ATTRIBUTE,
+    NUMBER_TYPES,
+    REQUIRED_START,
+    SEGMENTED_MAX,
+    SLIDER_SPAN,
+    ZERO_SPAN,
+)
 from ._control import Control
 from ._numbers import IntSlider, Slider
 
@@ -59,7 +67,7 @@ def _around(value: float | Length, label: str | None) -> Slider:
     if isinstance(value, Length):
         return Slider(low, high, value=number, label=label, units=value.unit.value)
     if isinstance(value, int):
-        return IntSlider(int(low), int(high), value=value, label=label)
+        return IntSlider(int(low), int(high) if number else ZERO_SPAN, value=value, label=label)
     return Slider(float(low), float(high), value=value, label=label)
 
 
@@ -73,7 +81,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     ``True`` / ``False``                         :class:`Toggle`
     ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)
     ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimetres
-    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value
+    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value (``0``: 0 to 100)
     ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`
@@ -222,19 +230,45 @@ def _agree(function: Callable[..., Any], built: Mapping[str, Control]) -> None:
                              "the starting value")
 
 
+def _numeric(parameter: inspect.Parameter) -> bool:
+    if parameter.kind not in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD):
+        return False
+    annotation = parameter.annotation
+    text = annotation if isinstance(annotation, str) else getattr(annotation, "__name__", str(annotation))
+    return bool(NUMBER_TYPES.intersection(re.findall(r"\w+", text)))
+
+
+def _inferred(parameters: Mapping[str, inspect.Parameter]) -> dict[str, Control]:
+    """Controls from keyword defaults where a shorthand matches; numeric parameters without one start midway."""
+    found: dict[str, Control] = {}
+    for name, parameter in parameters.items():
+        default = parameter.default
+        if default is inspect.Parameter.empty or default is None:
+            if _numeric(parameter):
+                found[name] = IntSlider(0, SLIDER_SPAN * REQUIRED_START, value=REQUIRED_START)
+            continue
+        try:
+            found[name] = control(default)
+        except (TypeError, ValueError):
+            continue
+    return found
+
+
 def controls_of(function: Callable[..., Any], *, infer: bool = True, **specs: Any) -> dict[str, Control]:
     """The controls of *function*: those declared with :func:`controls`, then *specs*, labelled by name.
 
-    With neither, controls are inferred from the function's keyword defaults where a shorthand matches
-    (``size=40`` gives a slider, ``glow=False`` a toggle). A control without a starting value starts at
-    the function's default for that parameter.
+    With *infer*, controls are also inferred from the function's keyword defaults where a shorthand matches
+    (``size=40`` gives a slider, ``glow=False`` a toggle); declared and given controls win over inferred ones
+    of the same name. A numeric parameter without a default (``width: float``, or ``width=None`` when its
+    annotation is a number or length) gets a slider starting at 50. A control without a starting value
+    starts at the function's default for that parameter.
 
     Parameters
     ----------
     function : callable
         The drawing function.
     infer : bool, optional
-        Infer controls from keyword defaults when none are declared or given. Defaults to True.
+        Infer controls from the parameters as well. Defaults to True.
     **specs : object
         Further controls or shorthands, overriding declared ones of the same name.
 
@@ -255,17 +289,14 @@ def controls_of(function: Callable[..., Any], *, infer: bool = True, **specs: An
     ...     return svg.circle(0, 0, size)
     >>> {name: type(c).__name__ for name, c in svg.widgets.controls_of(ring).items()}
     {'size': 'IntSlider', 'glow': 'Toggle', 'label': 'Text'}
+    >>> {name: c.initial for name, c in svg.widgets.controls_of(svg.rect).items()}
+    {'x': 0, 'y': 0, 'width': 50, 'height': 50}
     """
     accepts(function, list(specs))
     parameters = _parameters(function)
-    chosen = {**getattr(function, CONTROLS_ATTRIBUTE, {}), **{name: control(s) for name, s in specs.items()}}
-    if infer and not chosen:
-        for name, parameter in parameters.items():
-            if parameter.default is not inspect.Parameter.empty and parameter.default is not None:
-                try:
-                    chosen[name] = control(parameter.default)
-                except (TypeError, ValueError):
-                    continue
+    chosen = _inferred(parameters) if infer else {}
+    chosen.update(getattr(function, CONTROLS_ATTRIBUTE, {}))
+    chosen.update({name: control(s) for name, s in specs.items()})
     resolved = {}
     for name, item in chosen.items():
         item = item.titled(name)
