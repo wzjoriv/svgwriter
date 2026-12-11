@@ -64,12 +64,12 @@ class _Spaces:
         self.refs: dict[bytes, tuple[str, Ref]] = {}
 
     def icc(self, color: Color) -> tuple[str, Ref]:
-        from ._pdf_cmyk import _stream
+        from ._pdf_rewrite import stream_object
 
         key = color.space.key
         if key not in self.refs:
             ref = Ref(self.first_new + len(self.added))
-            self.added.append(_stream({"N": color.space.size}, color.space.profile.to_bytes(), compress=True))
+            self.added.append(stream_object({"N": color.space.size}, color.space.profile.to_bytes(), compress=True))
             self.refs[key] = (f"SWICC{len(self.refs)}", ref)
         return self.refs[key]
 
@@ -93,16 +93,16 @@ def _screen_color(color: Color, stroke: bool, spaces: _Spaces, names: dict[str, 
 def shading_colors(objects: dict[int, Any], shading: dict[str, Any], table: DeviceTable,
                    ) -> tuple[list[Color] | None, bool]:
     """The colours a shading's stand-ins name, and whether all its colours are stand-ins of one space."""
-    from ._pdf_cmyk import _resolved
+    from ._pdf_rewrite import resolved
 
     values: list[Any] = []
 
     def collect(function: Any) -> None:
-        function = _resolved(objects, function)
+        function = resolved(objects, function)
         if not isinstance(function, dict):
             values.append(None)
         elif function.get("FunctionType") == STITCHING:
-            for part in _resolved(objects, function.get("Functions", [])):
+            for part in resolved(objects, function.get("Functions", [])):
                 collect(part)
         elif function.get("FunctionType") == EXPONENTIAL:
             values.extend([function.get("C0"), function.get("C1")])
@@ -122,13 +122,13 @@ def shading_colors(objects: dict[int, Any], shading: dict[str, Any], table: Devi
 
 def remap_function(objects: dict[int, Any], function: Any, change: Callable[[list[float]], list[float]]) -> Any:
     """An exponential or stitched function with every ``C0``/``C1`` replaced by ``change(values)``."""
-    from ._pdf_cmyk import _resolved
+    from ._pdf_rewrite import resolved
 
-    function = _resolved(objects, function)
+    function = resolved(objects, function)
     if not isinstance(function, dict):
         return function
     if function.get("FunctionType") == STITCHING:
-        parts = [remap_function(objects, part, change) for part in _resolved(objects, function.get("Functions", []))]
+        parts = [remap_function(objects, part, change) for part in resolved(objects, function.get("Functions", []))]
         return {**function, "Functions": parts}
     return {**function, **{key: change(function[key]) for key in ("C0", "C1") if key in function}}
 
@@ -151,9 +151,9 @@ def press_shading(objects: dict[int, Any], shading: dict[str, Any], separation: 
 
 
 def _screen_shading(objects: dict[int, Any], value: dict[str, Any], table: DeviceTable, spaces: _Spaces) -> Any:
-    from ._pdf_cmyk import _resolved
+    from ._pdf_rewrite import resolved
 
-    shading = _resolved(objects, value.get("Shading", value))
+    shading = resolved(objects, value.get("Shading", value))
     if not isinstance(shading, dict) or not isinstance(shading.get("Function"), (dict, Ref)):
         return None
     found, same = shading_colors(objects, shading, table)
@@ -190,15 +190,23 @@ def device_pdf(data: bytes, table: DeviceTable) -> bytes:
     ...     (pdf := svg.export.export(doc, "pdf"))[pdf.index(b"stream") + 7:])
     True
     """
-    from ._pdf_cmyk import _color_edits, _mask_objects, _rebuilt, _resolved, _serialize, _spans, _stream
+    from ._pdf_rewrite import (
+        color_edits,
+        mask_objects,
+        object_spans,
+        rebuilt,
+        resolved,
+        serialize,
+        stream_object,
+    )
 
-    spans, objects = _spans(data), _objects(data)
+    spans, objects = object_spans(data), _objects(data)
     spaces = _Spaces(max(spans) + 1)
-    masks = _mask_objects(objects)
+    masks = mask_objects(objects)
     owners: dict[int, int] = {}
     for number, page in objects.items():
         if isinstance(page, dict) and page.get("Type") == "Page":
-            contents = _resolved(objects, page.get("Contents"))
+            contents = resolved(objects, page.get("Contents"))
             for item in contents if isinstance(contents, list) else [page.get("Contents")]:
                 if isinstance(item, Ref):
                     owners[item.number] = number
@@ -215,7 +223,7 @@ def device_pdf(data: bytes, table: DeviceTable) -> bytes:
             content = _decode(value)
             names: dict[str, Ref] = {}
             parts, last, changed = [], 0, False
-            for edit in _color_edits(content):
+            for edit in color_edits(content):
                 color = table.lookup(edit.rgb) if edit.rgb is not None else None
                 if color is None:
                     continue
@@ -225,21 +233,21 @@ def device_pdf(data: bytes, table: DeviceTable) -> bytes:
                 parts.append(content[last:])
                 stream_info = dict(value.info)
                 if names and own:
-                    stream_info["Resources"] = _with_spaces(_resolved(objects, stream_info.get("Resources")), names)
+                    stream_info["Resources"] = _with_spaces(resolved(objects, stream_info.get("Resources")), names)
                 elif names:
                     resources.setdefault(owners[number], {}).update(names)
-                replaced[number] = _stream(stream_info, b"".join(parts), compress=True)
+                replaced[number] = stream_object(stream_info, b"".join(parts), compress=True)
         if info.get("ShadingType") is not None or isinstance(info.get("Shading"), dict):
             if isinstance(value, dict) and (shading := _screen_shading(objects, value, table, spaces)) is not None:
-                replaced[number] = _serialize(shading)
+                replaced[number] = serialize(shading)
     for page_number, names in resources.items():
         page = objects[page_number]
         held = page.get("Resources")
         if isinstance(held, Ref):
-            replaced[held.number] = _serialize(_with_spaces(objects.get(held.number), names))
+            replaced[held.number] = serialize(_with_spaces(objects.get(held.number), names))
         else:
-            replaced[page_number] = _serialize({**page, "Resources": _with_spaces(held, names)})
-    return _rebuilt(data, spans, replaced, spaces.added)
+            replaced[page_number] = serialize({**page, "Resources": _with_spaces(held, names)})
+    return rebuilt(data, spans, replaced, spaces.added)
 
 
 def _with_spaces(resources: Any, names: dict[str, Ref]) -> dict[str, Any]:
