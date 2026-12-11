@@ -741,6 +741,17 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 <code class="docutils literal notranslate"><span class="pre">calcMode=&quot;spline&quot;</span></code> with exact <code class="docutils literal notranslate"><span class="pre">keySplines</span></code> (one piece of the curve per value interval), steps as
 <code class="docutils literal notranslate"><span class="pre">calcMode=&quot;discrete&quot;</span></code>, and a function is sampled into 24 to 60 <code class="docutils literal notranslate"><span class="pre">values</span></code> at even times (more where it
 bends more) played linearly; <code class="docutils literal notranslate"><span class="pre">svg.Ease(curve)(t)</span></code> evaluates any of them.</p>
+<p>To give each step its own feel, pass a list with one name or bézier per interval between the values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hop</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">ball</span> <span class="o">=</span> <span class="n">hop</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">ball</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cy"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
+                        <span class="n">ease</span><span class="o">=</span><span class="p">[</span><span class="s2">"ease-out"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">]))</span>     <span class="c1"># slows at the top, speeds into the floor</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-animation-14-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" style="width: 160px;" />
+</a>
+</figure>
 </section>
 <section id="playing-smil">
 <h2>Playing SMIL<a class="headerlink" href="#playing-smil" title="Link to this heading">¶</a></h2>
@@ -754,7 +765,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
@@ -779,7 +790,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">update</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -817,9 +828,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-16-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-16-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
