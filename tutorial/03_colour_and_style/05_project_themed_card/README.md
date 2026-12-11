@@ -14,7 +14,9 @@ import svgwriter as svg
 
 The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
 the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
-`ClipPath` rounds its top corners to match the card.
+`ClipPath` rounds its top corners to match the card. Everything after the title is placed from what it sits
+by: the subtitle under the title, each step's number bubble just inside its box, the step's name beside the
+bubble and the detail under the name.
 
 ```python
 WIDTH, HEIGHT = 260, 320
@@ -29,18 +31,19 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
     header = svg.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
     corners = doc.define(svg.ClipPath(svg.rect(0, 0, WIDTH, HEIGHT, rx=18)))
     doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)
-    doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
-             font_family=doc.theme.fonts.family)
-    doc.text("Serves 4  ·  30 min", x=20, y=88, font_size=13, fill=palette.on_primary,
-             font_family=doc.theme.fonts.family)
+    name = doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
+                    font_family=doc.theme.fonts.family)
+    doc.text("Serves 4  ·  30 min", font_size=13, fill=palette.on_primary,
+             font_family=doc.theme.fonts.family).top_left = name.bottom_left + (0, 10)
     for index, (title, detail) in enumerate(STEPS):
-        y = 140 + index * 56
-        doc.rect(20, y, WIDTH - 40, 44, rx=10).as_role("box")
-        bubble = doc.circle(42, y + 22, 13, fill=palette.primary.tint(0.6))
+        box = doc.rect(20, 140 + index * 56, WIDTH - 40, 44, rx=10).as_role("box")
+        bubble = doc.circle(13, fill=palette.primary.tint(0.6))
+        bubble.center = box.center_left + (22, 0)
         doc.text(str(index + 1), font_size=13, font_weight="bold", fill=palette.primary.tint(0.6).readable(),
                  font_family=doc.theme.fonts.family).center = bubble.center
-        doc.text(title, x=66, y=y + 19, font_weight="bold").as_role("text")
-        doc.text(detail, x=66, y=y + 35).as_role("caption")
+        heading = doc.text(title, font_weight="bold").as_role("text")
+        heading.bottom_left = bubble.center_right + (11, 0)
+        doc.text(detail).as_role("caption").top_left = heading.bottom_left + (0, 3)
     return doc
 
 

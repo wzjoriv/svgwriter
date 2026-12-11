@@ -76,9 +76,8 @@ and `contrast` gives the ratio (4.5 or more is good for small text).
 chips = svg.Document(5 * 64, 40)
 for index, name in enumerate(NAMES):
     color = svg.colors.get(name)
-    chips.rect(index * 64, 0, 64, 40, fill=color)
-    chips.text(name, x=index * 64 + 32, y=25, font_size=11, text_anchor="middle", font_family=FONT,
-               fill=color.readable())
+    chip = chips.rect(index * 64, 0, 64, 40, fill=color)
+    chips.text(name, font_size=11, font_family=FONT, fill=color.readable()).center = chip.center
 print({name: round(svg.colors.get(name).contrast("white"), 1) for name in NAMES})
 chips
 ```
@@ -106,13 +105,13 @@ Everything together on one card: the theme's primary colour, its tints, an OKLCH
 ```python
 card = svg.Document(360, 200)
 card.rect(0, 0, 360, 200, rx=16, fill=palette.background, stroke=palette.primary.tint(0.6))
-card.rect(16, 16, 328, 56, rx=10, fill=palette.primary)
-card.text("Palette", x=32, y=52, font_size=22, font_weight="bold", fill=palette.on_primary, font_family=FONT)
+header = card.rect(16, 16, 328, 56, rx=10, fill=palette.primary)
+title = card.text("Palette", font_size=22, font_weight="bold", fill=palette.on_primary, font_family=FONT)
+title.center_left = header.center_left + (16, 0)
 for index in range(6):
     tone = palette.primary.tint(0.15 * index)
-    card.rect(16 + index * 56, 84, 48, 40, rx=8, fill=tone)
-    card.text(tone.hex, x=40 + index * 56, y=108, font_size=9, text_anchor="middle", fill=tone.readable(),
-              font_family=FONT)
+    chip = card.rect(16 + index * 56, 84, 48, 40, rx=8, fill=tone)
+    card.text(tone.hex, font_size=9, fill=tone.readable(), font_family=FONT).center = chip.center
 for column in range(41):
     card.rect(16 + column * 8, 140, 8, 40, fill=palette.primary.mix(svg.colors.gold, column / 40, space="oklch"))
 card

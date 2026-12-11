@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" version="1.1">
-  <style id="sd45ffa-svgwriter-theme" type="text/css">.sd45ffa-role-background { fill:#fff7ed;stroke:none }
-.sd45ffa-role-box { fill:white;stroke:#e58500;stroke-width:1px }
-.sd45ffa-role-text { fill:#1f2933;stroke:none;font-family:Georgia, serif;font-size:14px;font-weight:400 }
-.sd45ffa-role-caption { fill:#575d62;stroke:none;font-family:Georgia, serif;font-size:11px;font-weight:400 }</style>
+  <style id="sf1e7d9_svgwriter-theme" type="text/css">.sf1e7d9_role-background { fill:#fff7ed;stroke:none }
+.sf1e7d9_role-box { fill:white;stroke:#e58500;stroke-width:1px }
+.sf1e7d9_role-text { fill:#1f2933;stroke:none;font-family:Georgia, serif;font-size:14px;font-weight:400 }
+.sf1e7d9_role-caption { fill:#575d62;stroke:none;font-family:Georgia, serif;font-size:11px;font-weight:400 }</style>
   <defs>
-    <clipPath id="sd45ffa-clipPath1">
+    <clipPath id="sf1e7d9_clipPath1">
       <rect x="0" y="0" width="260" height="320" rx="18"/>
     </clipPath>
-    <linearGradient id="sd45ffa-linearGradient1" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="sf1e7d9_linearGradient1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ae412d"/>
       <stop offset="1" stop-color="#602014"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="260" height="320" rx="18" class="sd45ffa-role-background" fill="#fff7ed" stroke="none"/>
-  <rect x="0" y="0" width="260" height="110" fill="url(#sd45ffa-linearGradient1) #873020" clip-path="url(#sd45ffa-clipPath1)"/>
+  <rect x="0" y="0" width="260" height="320" rx="18" class="sf1e7d9_role-background" fill="#fff7ed" stroke="none"/>
+  <rect x="0" y="0" width="260" height="110" fill="url(#sf1e7d9_linearGradient1) #873020" clip-path="url(#sf1e7d9_clipPath1)"/>
   <text x="20" y="60" fill="white" font-family="Georgia, serif" font-size="26" font-weight="bold">Tomato soup</text>
-  <text x="20" y="88" fill="white" font-family="Georgia, serif" font-size="13">Serves 4  &#183;  30 min</text>
-  <rect x="20" y="140" width="220" height="44" rx="10" class="sd45ffa-role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
-  <circle cx="42" cy="162" r="13" fill="#e4b3a9"/>
+  <text fill="white" font-family="Georgia, serif" font-size="13" transform="translate(19.5684 85.2534)">Serves 4  &#183;  30 min</text>
+  <rect x="20" y="140" width="220" height="44" rx="10" class="sf1e7d9_role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
+  <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 162)"/>
   <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(38.6262 165.5134)">1</text>
-  <text x="66" y="159" style="font-weight:bold" class="sd45ffa-role-text" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Chop</text>
-  <text x="66" y="175" class="sd45ffa-role-caption" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
-  <rect x="20" y="196" width="220" height="44" rx="10" class="sd45ffa-role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
-  <circle cx="42" cy="218" r="13" fill="#e4b3a9"/>
+  <text style="font-weight:bold" class="sf1e7d9_role-text" transform="translate(65.5146 158.9648)" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Chop</text>
+  <text class="sf1e7d9_role-caption" transform="translate(65.4092 173.1372)" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
+  <rect x="20" y="196" width="220" height="44" rx="10" class="sf1e7d9_role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
+  <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 218)"/>
   <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(37.8613 221.5198)">2</text>
-  <text x="66" y="215" style="font-weight:bold" class="sd45ffa-role-text" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Fry</text>
-  <text x="66" y="231" class="sd45ffa-role-caption" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
-  <rect x="20" y="252" width="220" height="44" rx="10" class="sd45ffa-role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
-  <circle cx="42" cy="274" r="13" fill="#e4b3a9"/>
+  <text style="font-weight:bold" class="sf1e7d9_role-text" transform="translate(65.5283 214.9648)" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Fry</text>
+  <text class="sf1e7d9_role-caption" transform="translate(65.6831 229.3145)" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
+  <rect x="20" y="252" width="220" height="44" rx="10" class="sf1e7d9_role-box" fill="white" stroke="#e58500" stroke-width="1px"/>
+  <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 274)"/>
   <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(38.1025 276.3486)">3</text>
-  <text x="66" y="271" style="font-weight:bold" class="sd45ffa-role-text" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Simmer</text>
-  <text x="66" y="287" class="sd45ffa-role-caption" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
+  <text style="font-weight:bold" class="sf1e7d9_role-text" transform="translate(65.5625 273.7334)" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px" font-weight="bold">Simmer</text>
+  <text class="sf1e7d9_role-caption" transform="translate(65.4092 285.3145)" fill="#575d62" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
 </svg>
