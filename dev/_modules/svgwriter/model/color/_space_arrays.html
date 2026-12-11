@@ -368,6 +368,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorSpaceName</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._space</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorSpace</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"convert_array"</span><span class="p">]</span>
 
@@ -503,7 +504,7 @@
 
 <div class="viewcode-block" id="convert_array">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.convert_array">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">ColorSpaceName</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ColorSpaceName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">ColorSpace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert many colours between two CSS colour spaces at once.</span>
 
 <span class="sd">    Parameters</span>
