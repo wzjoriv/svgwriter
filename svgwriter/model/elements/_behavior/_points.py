@@ -7,13 +7,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._frames import spaced_edge
+from ...transform.matrix import Point
 from ._constants import ACROSS_COLUMNS, ACROSS_ROWS
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....types import LengthLike, PointLike
     from ...pathdata.data import BBox
-    from ...transform.matrix import Point
     from ..core import Element
 
 __all__ = ["BaselinePoints", "Points"]

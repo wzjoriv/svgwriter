@@ -126,7 +126,7 @@ class ViewportPlacement(Points, _Host):
         name = to or at
         if isinstance(target, BBox):
             goal = target.point(name)
-        elif hasattr(target, "_read_point"):
+        elif isinstance(target, Points):
             goal = target._read_point(name)
         else:
             goal = target
