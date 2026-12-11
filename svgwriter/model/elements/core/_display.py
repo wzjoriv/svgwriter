@@ -4,6 +4,7 @@ Serialization and display shared by every element: text, files, notebook output 
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._drawable import notebook_markup
@@ -87,6 +88,75 @@ class Displayable(_Host):
         element = cast("Element", self)
         with settled(element):
             write(element, target, **options)
+
+    def show(self, *, seconds: float | None = None, window: bool = False,
+             viewer: Callable[[Any], Any] | None = None) -> None:
+        """Show the element now, alone in a fitted page: inline in a notebook, else in the live browser tab.
+
+        Parameters
+        ----------
+        seconds : float, optional
+            Show this moment of the animation as a still. Defaults to None.
+        window : bool, optional
+            Open a desktop window with the picture as PNG instead (needs Tk). Defaults to False.
+        viewer : callable, optional
+            Takes the document to show instead. Defaults to None.
+
+        See Also
+        --------
+        svgwriter.show : Several drawings side by side.
+        explore : Controls that edit the element.
+        svgwriter.model.elements.Motion.show : Makes an element appear during an animation instead.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> shown = []
+        >>> svg.circle(0, 0, 10, fill="tomato").show(viewer=shown.append)
+        >>> shown[0].root[0].get("fill")
+        'tomato'
+        """
+        from ....tools.show import show
+
+        show(self, seconds=seconds, window=window, viewer=viewer)
+
+    def explore(self, *, backend: Any = None, **controls: Any) -> Any:
+        """Controls that edit this element, beside its picture: in a notebook panel, else in the live browser tab.
+
+        Numbers get sliders around their current values, opacities sliders from 0 to 1, fill and stroke
+        colour pickers, and text the element holds a text box; a component gets one control per parameter
+        instead. Every change is applied to this element.
+
+        Parameters
+        ----------
+        backend : Backend, optional
+            What shows the panel (see :func:`svgwriter.explore`). Defaults to None.
+        **controls : object
+            Further controls or shorthands (see :func:`svgwriter.control`) by keyword name, such as
+            ``width=(0, 400)``; they win over inferred ones.
+
+        Returns
+        -------
+        Interactive
+            ``.values``, ``.document`` and ``.code()`` for the current state.
+
+        See Also
+        --------
+        svgwriter.explore : Controls for a drawing function's parameters.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dot = svg.circle(20, 20, 10, fill="tomato")
+        >>> view = dot.explore(r=(1, 30), backend=svg.widgets.Recorder())
+        >>> view.update(r=25).code()
+        "Circle(fill='#ff6347', cx=20, cy=20, r=25)"
+        >>> dot.get("r")
+        25
+        """
+        from ....tools.widgets import explore_element
+
+        return explore_element(cast("Element", self), backend=backend, **controls)
 
     def _preview(self) -> Any:
         """A copy of this element alone in a fitted document, enlarged to at least 200 px on its longer side."""

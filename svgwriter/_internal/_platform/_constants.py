@@ -25,6 +25,8 @@ __all__ = [
     "OS_RELEASE",
     "PACMAN",
     "PYODIDE",
+    "DISPLAY_VARIABLES",
+    "TERMINAL_SHELL",
     "PYTHON_CAPABILITIES",
     "SUMMARY_FAMILY",
     "SUMMARY_GENERICS",
@@ -42,6 +44,10 @@ WINDOWS: Final = "windows"
 MACOS: Final = "macos"
 LINUX: Final = "linux"
 PYODIDE: Final = "pyodide"
+DISPLAY_VARIABLES: Final = ("DISPLAY", "WAYLAND_DISPLAY")
+"""Environment variables that tell a Linux desktop session apart from a headless one."""
+TERMINAL_SHELL: Final = "TerminalInteractiveShell"
+"""The IPython shell of a terminal, which shows no rich output; every other shell is a notebook front end."""
 
 APT: Final = "apt"
 DNF: Final = "dnf"

@@ -14,17 +14,29 @@ from pathlib import Path
 
 from ._constants import (
     CACHE_NAME,
+    DISPLAY_VARIABLES,
     DISTRO_FAMILIES,
     LINUX,
     MACOS,
     MANAGER_OF,
     OS_RELEASE,
     PYODIDE,
+    TERMINAL_SHELL,
     UNSUPPORTED_DISTROS,
     WINDOWS,
 )
 
-__all__ = ["System", "cache_dir", "distro_system", "open_browser", "parse_os_release", "system", "temp_dir"]
+__all__ = [
+    "System",
+    "cache_dir",
+    "distro_system",
+    "has_display",
+    "in_notebook",
+    "open_browser",
+    "parse_os_release",
+    "system",
+    "temp_dir",
+]
 
 
 @dataclass(frozen=True)
@@ -166,6 +178,45 @@ def open_browser(url: str) -> bool:
         return webbrowser.open(url)
     except webbrowser.Error:
         return False
+
+
+def in_notebook() -> bool:
+    """Whether code runs in a notebook front end (Jupyter, VS Code, Colab) that shows rich output.
+
+    Returns
+    -------
+    bool
+        True inside an IPython kernel other than the terminal shell; IPython is never imported here.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._platform import in_notebook
+    >>> in_notebook()
+    False
+    """
+    ipython = sys.modules.get("IPython")
+    shell = ipython.get_ipython() if ipython is not None else None
+    return shell is not None and type(shell).__name__ != TERMINAL_SHELL
+
+
+def has_display() -> bool:
+    """Whether a desktop is there to open a browser or window on (Linux without ``DISPLAY`` has none).
+
+    Returns
+    -------
+    bool
+        False in Pyodide and on Linux without ``DISPLAY`` or ``WAYLAND_DISPLAY``; True elsewhere.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._platform import has_display
+    >>> isinstance(has_display(), bool)
+    True
+    """
+    found = system().os
+    if found == PYODIDE:
+        return False
+    return found != LINUX or any(os.environ.get(name) for name in DISPLAY_VARIABLES)
 
 
 def temp_dir() -> Path:

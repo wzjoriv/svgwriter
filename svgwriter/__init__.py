@@ -138,7 +138,8 @@ from .ops import (
 from .ops.typeface import Typeface
 from .tools import project, widgets
 from .tools.project import Project
-from .tools.widgets import explore, sweep
+from .tools.show import show
+from .tools.widgets import control, controls, explore, sweep
 
 if TYPE_CHECKING:
     from ._internal._latex import latex
@@ -284,7 +285,10 @@ __all__ = [
     "units",
     "video",
     "widgets",
+    "control",
+    "controls",
     "explore",
+    "show",
     "sweep",
     "write",
     "write_async",

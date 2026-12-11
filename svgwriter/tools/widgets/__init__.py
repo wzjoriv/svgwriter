@@ -32,6 +32,7 @@ from ._choices import (
     Toggle,
 )
 from ._control import Control
+from ._element import element_controls, explore_element
 from ._infer import control, controls, controls_of
 from ._interact import Backend, Interactive, explore
 from ._numbers import IntSlider, Number, RangeSlider, Slider
@@ -60,7 +61,9 @@ __all__ = [
     "control",
     "controls",
     "controls_of",
+    "element_controls",
     "explore",
+    "explore_element",
     "sweep",
 ]
 
