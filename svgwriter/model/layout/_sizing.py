@@ -164,7 +164,8 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
         return box
     if not resizable(child):
         return box
-    sizes = (box.width, box.height)
+    own = getattr(child, "_size", None) if hasattr(child, "_limits") else None
+    sizes = (box.width, box.height) if own is None else (own[0], own[1])
     targets: list[float | None] = [None, None]
     final = list(sizes)
     for axis in (0, 1):
@@ -177,7 +178,10 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
             targets[axis] = final[axis] = target
     if targets == [None, None]:
         return box
-    resize(child, box, targets[0], targets[1])
+    if own is not None:
+        child._stretch = (targets[0], targets[1])  # type: ignore[attr-defined]
+    else:
+        resize(child, box, targets[0], targets[1])
     measured = _child_bbox(child, measure)
     if measured is None or not wraps(child):
         return BBox(box.x, box.y, final[0], final[1])

@@ -81,6 +81,7 @@ if TYPE_CHECKING:
     from ...model.theme.theme import THEMES as theme
     from ...motion.video.animation import RENDERERS as renderer
     from ...tools.project import ProjectPresets
+    from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
     project_preset: ProjectPresets
@@ -89,6 +90,7 @@ _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
     "renderer": ("svgwriter.motion.video.animation", "RENDERERS"),
+    "callout": ("svgwriter.library.paths", "OUTLINES"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
 }
 
@@ -108,6 +110,7 @@ __all__ = [
     "ShapePresets",
     "SizePresets",
     "animation",
+    "callout",
     "component",
     "converter",
     "effect",

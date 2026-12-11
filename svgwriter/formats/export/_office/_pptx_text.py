@@ -229,6 +229,9 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
                                size=size) for line in text.split("\n"))
 
 
+_DERIVED = frozenset({"text", "padding", "width", "height"})
+"""Layout options a box takes from its paragraphs and settings, not saved twice."""
+
 @component("pptx_text")
 class PptxText(TextBlock):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
@@ -280,14 +283,15 @@ class PptxText(TextBlock):
         Examples
         --------
         >>> from svgwriter.formats.export._office._pptx_text import PptxText, plain_paragraphs
-        >>> sorted(PptxText(plain_paragraphs("a", 16), width=50).to_params())
-        ['height', 'paragraphs', 'settings', 'width']
+        >>> sorted(PptxText(plain_paragraphs("a", 16), width=50, stroke="red").to_params())
+        ['height', 'paragraphs', 'settings', 'stroke', 'width']
         """
         if not keeps_constructor(self):
             return None
         paragraphs = [{**{f.name: getattr(p, f.name) for f in fields(p) if f.name != "runs"},
                        "runs": [asdict(run) | {"fill": run.fill} for run in p.runs]} for p in self.paragraphs]
-        return {"paragraphs": paragraphs, "settings": asdict(self.settings), "width": self.width,
+        options = {key: value for key, value in self._component_options().items() if key not in _DERIVED}
+        return {"paragraphs": paragraphs, "settings": asdict(self.settings), **options, "width": self.width,
                 "height": self.height}
 
     @classmethod
@@ -317,7 +321,8 @@ class PptxText(TextBlock):
             paragraphs.append(TextParagraph(**{**data, "runs": runs}))
         settings = dict(params["settings"])
         settings["insets"] = tuple(settings["insets"])
-        return cls(paragraphs, BoxSettings(**settings), width=params.get("width"), height=params.get("height"))
+        options = {key: value for key, value in params.items() if key not in ("paragraphs", "settings")}
+        return cls(paragraphs, BoxSettings(**settings), **options)
 
     @property
     def paragraphs(self) -> tuple[TextParagraph, ...]:
@@ -573,4 +578,4 @@ def scaled(paragraph: TextParagraph, factor: float) -> TextParagraph:
 
 
 describe_component(PptxText, category="office",
-                   example=lambda: PptxText(plain_paragraphs("Text box", 14), width=90))
+                   preview=lambda: PptxText(plain_paragraphs("Text box", 14), width=90, stroke="#94a3b8"))

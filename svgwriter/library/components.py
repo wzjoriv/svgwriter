@@ -24,8 +24,80 @@ from .._internal._presets import browsing
 if TYPE_CHECKING:
     from ..document import Document
 
+# -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)
+if TYPE_CHECKING:
+    import svgwriter
 
-__all__ = ["FunctionComponent", "categories", "component", "get", "list", "swatches"]
+    class _ChartsComponents:
+        """The built-in components under ``charts.``."""
+
+        area: type[svgwriter.library.charts.Area]
+        Area: type[svgwriter.library.charts.Area]
+        axis: type[svgwriter.library.charts.Axis]
+        Axis: type[svgwriter.library.charts.Axis]
+        bar: type[svgwriter.library.charts.Bar]
+        Bar: type[svgwriter.library.charts.Bar]
+        donut: type[svgwriter.library.charts.Donut]
+        Donut: type[svgwriter.library.charts.Donut]
+        histogram: type[svgwriter.library.charts.Histogram]
+        Histogram: type[svgwriter.library.charts.Histogram]
+        legend: type[svgwriter.library.charts.Legend]
+        Legend: type[svgwriter.library.charts.Legend]
+        line: type[svgwriter.library.charts.Line]
+        Line: type[svgwriter.library.charts.Line]
+        pie: type[svgwriter.library.charts.Pie]
+        Pie: type[svgwriter.library.charts.Pie]
+        scatter: type[svgwriter.library.charts.Scatter]
+        Scatter: type[svgwriter.library.charts.Scatter]
+        title: type[svgwriter.library.charts.Title]
+        Title: type[svgwriter.library.charts.Title]
+
+        def __getattr__(self, name: str) -> Any: ...
+
+    arc: type[svgwriter.library.paths.Arc]
+    Arc: type[svgwriter.library.paths.Arc]
+    arrow: type[svgwriter.library.paths.Arrow]
+    Arrow: type[svgwriter.library.paths.Arrow]
+    box: type[svgwriter.model.layout.Box]
+    Box: type[svgwriter.model.layout.Box]
+    callout: type[svgwriter.model.layout.Callout]
+    Callout: type[svgwriter.model.layout.Callout]
+    cascade: type[svgwriter.model.layout.Cascade]
+    Cascade: type[svgwriter.model.layout.Cascade]
+    cross: type[svgwriter.library.paths.Cross]
+    Cross: type[svgwriter.library.paths.Cross]
+    dashed_line: svgwriter.library.components.FunctionComponent[..., Any]
+    dot: svgwriter.library.components.FunctionComponent[..., Any]
+    gear: type[svgwriter.library.paths.Gear]
+    Gear: type[svgwriter.library.paths.Gear]
+    grid: type[svgwriter.model.layout.Grid]
+    Grid: type[svgwriter.model.layout.Grid]
+    heart: type[svgwriter.library.paths.Heart]
+    Heart: type[svgwriter.library.paths.Heart]
+    hstack: type[svgwriter.model.layout.HStack]
+    HStack: type[svgwriter.model.layout.HStack]
+    outline: svgwriter.library.components.FunctionComponent[..., Any]
+    pptx_text: Any
+    PptxText: Any
+    regular_polygon: type[svgwriter.library.paths.RegularPolygon]
+    RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
+    spacer: type[svgwriter.model.layout.Spacer]
+    Spacer: type[svgwriter.model.layout.Spacer]
+    spiral: type[svgwriter.library.paths.Spiral]
+    Spiral: type[svgwriter.library.paths.Spiral]
+    star: type[svgwriter.library.paths.Star]
+    Star: type[svgwriter.library.paths.Star]
+    text_block: type[svgwriter.model.layout.TextBlock]
+    TextBlock: type[svgwriter.model.layout.TextBlock]
+    vstack: type[svgwriter.model.layout.VStack]
+    VStack: type[svgwriter.model.layout.VStack]
+    wave: type[svgwriter.library.paths.Wave]
+    Wave: type[svgwriter.library.paths.Wave]
+    charts: _ChartsComponents
+# -- end of built-in component names
+
+
+__all__ = ["ComponentGroup", "FunctionComponent", "categories", "component", "get", "list", "swatches"]
 
 _UNSORTED = "other"
 """The category of components that declare none."""
@@ -76,7 +148,7 @@ def categories() -> builtins.list[str]:
 
 
 def swatches() -> Document:
-    """A sheet of every component drawn from its example call, one section per category.
+    """A sheet of every component drawn from its preview, one section per category.
 
     Returns
     -------
@@ -106,16 +178,86 @@ def swatches() -> Document:
     return doc
 
 
+def _key(name: str) -> str:
+    return name.replace("_", "").replace(".", "").lower()
+
+
+def _resolve(prefix: str, name: str) -> Any:
+    """The component or namespace *name* stands for under *prefix* (``""`` at the top)."""
+    full = f"{prefix}.{name}" if prefix else name
+    found = COMPONENTS.find(full)
+    if found is not None:
+        return found
+    start = f"{prefix}." if prefix else ""
+    local = [entry[len(start):] for entry in _all() if entry.startswith(start)]
+    for entry in local:
+        if "." not in entry and _key(entry) == _key(name):
+            return COMPONENTS.get(start + entry)
+    if any(entry.startswith(f"{name}.") for entry in local):
+        return ComponentGroup(full)
+    raise COMPONENTS.missing(full)
+
+
+def _listing(prefix: str) -> builtins.list[str]:
+    """The names under *prefix*: registered names, class names and nested prefixes."""
+    start = f"{prefix}." if prefix else ""
+    names: set[str] = set()
+    for entry in _all():
+        if not entry.startswith(start):
+            continue
+        local = entry[len(start):]
+        head, dot, _ = local.partition(".")
+        if dot:
+            names.add(head)
+            continue
+        names.add(local)
+        spelled = getattr(COMPONENTS.find(entry), "__name__", None)
+        if isinstance(spelled, str) and _key(spelled) == _key(local):
+            names.add(spelled)
+    return sorted(names)
+
+
+class ComponentGroup:
+    """The components under a dotted prefix (``svg.components.charts``): read them as attributes.
+
+    Parameters
+    ----------
+    prefix : str
+        The names' common start, without the last dot (``"charts"``).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.components.charts.bar is svg.components.charts.Bar is svg.charts.Bar
+    True
+    >>> "Bar" in dir(svg.components.charts)
+    True
+    """
+
+    __slots__ = ("prefix",)
+
+    def __init__(self, prefix: str) -> None:
+        self.prefix = prefix
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return _resolve(self.prefix, name)
+
+    def __dir__(self) -> builtins.list[str]:
+        return _listing(self.prefix)
+
+    def __repr__(self) -> str:
+        return f"<components {self.prefix}.*: {', '.join(_listing(self.prefix))}>"
+
+
 def __getattr__(name: str) -> Any:
-    """A component by name (``svg.components.star``); names with dots go through :func:`get`."""
+    """A component by name (``svg.components.star``), by class name (``svg.components.Star``), or the group
+    under a dotted prefix (``svg.components.charts``)."""
     if name.startswith("_"):
         raise AttributeError(name)
-    found = COMPONENTS.find(name)
-    if found is None:
-        raise COMPONENTS.missing(name)
-    return found
+    return _resolve("", name)
 
 
-from .._internal._namespace import public_dir as _public_dir  # noqa: E402
-
-__dir__ = _public_dir(globals())
+def __dir__() -> builtins.list[str]:
+    return sorted({*__all__, *_listing("")})

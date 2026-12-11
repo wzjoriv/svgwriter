@@ -25,6 +25,7 @@ __all__ = [
     "MEASURES",
     "BOX_ALIGN",
     "CALLOUT_PADDING",
+    "CALLOUT_SHAPE",
     "CALLOUT_RADIUS",
     "CALLOUT_TAIL",
     "CALLOUT_TAIL_OFFSET",
@@ -119,3 +120,11 @@ ELLIPSIS: Final = "…"
 TEXT_ALIGN: Final = START
 TEXT_ALIGNS: Final = (START, CENTER, END)
 """Horizontal placement of wrapped lines."""
+
+CALLOUT_SHAPE: Final = "speech"
+"""The bubble outline a :class:`Callout` draws without `shape=`: a rounded box with a pointed tail."""
+
+SHOUT_SPIKES: Final = 16
+"""How many points a ``"shout"`` burst has around its box."""
+ROUND_RADIUS: Final = 0.4
+"""A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""

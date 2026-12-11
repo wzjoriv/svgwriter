@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._broadcast import broadcast_shape
+from ..._internal._component import recorded
 from ..._internal._points import centered
 from ..._internal._roles import with_role
 from ...model.elements.shapes import Circle, Line, Path, Rect
@@ -28,6 +29,7 @@ def outline(
     height: NumbersLike,
     **kwargs: Any,
 ) -> Path: ...
+@recorded("outline", category="shapes", preview=(0, 0, 40, 24))
 @broadcast_shape
 def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> Rect:
     """An unfilled rectangle with the theme role ``"outline"``.
@@ -54,7 +56,7 @@ def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> R
     Examples
     --------
     >>> from svgwriter.library.paths import outline
-    >>> str(outline(0, 0, 5, 5))
+    >>> outline(0, 0, 5, 5).to_string(plain=True, xml_declaration=False, pretty=False)
     '<rect x="0" y="0" width="5" height="5" fill="none" stroke="black" class="role-outline"/>'
     """
     return with_role(Rect(x, y, width, height, **kwargs), "outline", kwargs, {"fill": "none", "stroke": FALLBACK_INK})
@@ -70,6 +72,7 @@ def dashed_line(
     y2: NumbersLike,
     **kwargs: Any,
 ) -> Path: ...
+@recorded("dashed_line", category="shapes", preview=(0, 0, 60, 20))
 @broadcast_shape
 def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Line:
     """A dashed line with the theme role ``"line"``.
@@ -115,6 +118,7 @@ def dot(cx: NumbersLike, cy: NumbersLike, r: NumbersLike = ..., **kwargs: Any) -
 @overload
 def dot(r: NumbersLike = ..., **kwargs: Any) -> Path: ...
 @centered(())
+@recorded("dot", category="shapes", preview=(0, 0, 6))
 @broadcast_shape
 def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     """A small filled circle with the theme role ``"dot"``.

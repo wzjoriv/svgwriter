@@ -386,7 +386,7 @@ class PathShapes:
         return self._named("heart", cx=cx, cy=cy, size=size)
 
     def callout(self, x: NumbersLike, y: NumbersLike, width: NumbersLike, height: NumbersLike, *,
-                tail: tuple[float, float], corner_radius: NumbersLike | None = None) -> Self:
+                tail: tuple[float, float], shape: Any = None, corner_radius: NumbersLike | None = None) -> Self:
         """Append a speech bubble whose tail points at *tail* (:func:`svgwriter.paths.callout`).
 
         Parameters
@@ -397,6 +397,8 @@ class PathShapes:
             Size of the body.
         tail : (float, float)
             The point the tail touches.
+        shape : str or callable, optional
+            The outline (see :func:`svgwriter.paths.callout`). Defaults to None (``"speech"``).
         corner_radius : float or array_like, optional
             Radius of the body's corners. Defaults to None (8).
 
@@ -411,7 +413,7 @@ class PathShapes:
         >>> svg.path().callout(0, 0, 100, 40, tail=(20, 70)).bbox.height
         70.0
         """
-        return self._named("callout", x=x, y=y, width=width, height=height, tail=tail, corner_radius=corner_radius)
+        return self._named("callout", x=x, y=y, width=width, height=height, tail=tail, shape=shape, corner_radius=corner_radius)
 
     def cross(self, cx: NumbersLike, cy: NumbersLike, size: NumbersLike, *, thickness: NumbersLike | None = None) -> Self:
         """Append a plus sign (:func:`svgwriter.paths.cross`).

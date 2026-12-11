@@ -27,7 +27,7 @@ from ._plot import Chart
 __all__ = ["Area", "Axis", "Bar", "Chart", "Donut", "Histogram", "Legend", "Line", "Pie", "Scatter", "Title"]
 
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
-for _cls, _example in (
+for _cls, _preview in (
         (Bar, {"data": {"North": [4, 7, 5], "South": [6, 3, 8]}, "labels": ["Q1", "Q2", "Q3"], "width": 220,
                "height": 140}),
         (Line, {"data": {"web": [3, 5, 4, 7, 6, 8], "app": [2, 3, 5, 4, 6, 7]}, "labels": _MONTHS, "width": 220,
@@ -43,7 +43,7 @@ for _cls, _example in (
         (Axis, {"domain": (0, 100), "size": 200}),
         (Legend, {"names": ["North", "South", "East"]}),
         (Title, {"title": "Revenue", "subtitle": "2026, by quarter"})):
-    describe_component(_cls, category="charts", example=_example)
+    describe_component(_cls, category="charts", preview=_preview)
 COMPONENTS.seal()
 
 

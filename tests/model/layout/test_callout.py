@@ -67,3 +67,62 @@ def test_saves_and_reopens_with_bubble_edits() -> None:
 def test_plain_is_one_path_and_text() -> None:
     flat = svg.Callout("Flat").plain()
     assert type(flat) is svg.Group and flat[0].tag == "path" and "Flat" in flat.to_string()
+
+
+SHAPES = ["speech", "rect", "round", "thought", "shout"]
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_encloses_its_content(shape: str) -> None:
+    say = svg.Callout("A remark", shape=shape)
+    bubble, content = say.parts.bubble.bbox, say.parts.content.bbox
+    assert bubble.x <= content.x and bubble.y <= content.y
+    assert bubble.x + bubble.width >= content.x + content.width
+    assert bubble.y + bubble.height >= content.y + content.height
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_redraws_on_tail_and_content(shape: str) -> None:
+    say = svg.Callout("Hi", shape=shape)
+    first = say.parts.bubble.d
+    say.tail_offset = (40, 30)
+    moved = say.parts.bubble.d
+    say.parts.content.text_content = "A much longer remark"
+    assert len({str(first), str(moved), str(say.parts.bubble.d)}) == 3
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_saves_and_reopens(shape: str) -> None:
+    doc = svg.Document(240, 120)
+    doc.add(svg.Callout("Saved", shape=shape, stroke="#334155"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert type(opened) is svg.Callout and opened.shape == shape
+
+
+def test_outline_function_and_registered_outline() -> None:
+    def boxy(box, tail):
+        return svg.rect(box.x, box.y, box.width, box.height)
+
+    custom = svg.Callout("Mine", shape=boxy)
+    assert custom.parts.bubble.bbox.width == pytest.approx(custom.bbox.width)
+    svg.registry.callout.register(boxy, name="test_boxy")
+    assert svg.Callout("Mine", shape="test_boxy").parts.bubble.d == custom.parts.bubble.d
+
+
+def test_bad_shapes_raise() -> None:
+    with pytest.raises(svg.errors.UnknownNameError):
+        svg.Callout("x", shape="nope")
+    with pytest.raises(TypeError):
+        svg.Callout("x", shape=3)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_bubble_is_the_paths_callout(shape: str) -> None:
+    say = svg.Callout("Same shape", shape=shape, tail="right", tail_offset=(20, 6), radius=5)
+    say.settle()
+    width, height = say._size
+    tip = (width + 20, height / 2 + 6)
+    expected = svg.paths.callout(0, 0, width, height, tail=tip, shape=shape, corner_radius=5)
+    assert say.parts.bubble.d == expected.d

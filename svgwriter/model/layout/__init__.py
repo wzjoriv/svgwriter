@@ -42,12 +42,12 @@ def _parts() -> list[Any]:
     return [Circle(0, 0, 8, fill="#0ea5e9"), Rect(0, 0, 24, 12, fill="#f59e0b"), Circle(0, 0, 6, fill="#10b981")]
 
 
-for _cls, _example in ((VStack, lambda: VStack(*_parts(), gap=4)), (HStack, lambda: HStack(*_parts(), gap=4)),
+for _cls, _preview in ((VStack, lambda: VStack(*_parts(), gap=4)), (HStack, lambda: HStack(*_parts(), gap=4)),
                        (Box, lambda: Box(*_parts())), (Grid, lambda: Grid(*_parts(), _parts()[1], columns=2, gap=4)),
                        (Callout, lambda: Callout("Hello!", stroke="#64748b")),
                        (Cascade, lambda: Cascade(*_parts(), offset=(6, 4), rotate=(-10, 10), seed=1)),
                        (Spacer, lambda: HStack(_parts()[1], Spacer(), _parts()[1], width=80)), (TextBlock, ("Text",))):
-    describe_component(_cls, category="layout", example=_example)
+    describe_component(_cls, category="layout", preview=_preview)
 COMPONENTS.seal()
 
 __all__ = ["Box", "Callout", "Cascade", "Grid", "HStack", "Layout", "Spacer", "Stack", "TextBlock", "VStack", "settle",

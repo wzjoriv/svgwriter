@@ -8,16 +8,17 @@ from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path, Polygon
+from ...model.pathdata.data import BBox
 from ..registry import shape
+from ._callouts import Outline, outline_data
 from ._constants import (
     CALLOUT_RADIUS,
-    CALLOUT_TAIL_RATIO,
+    CALLOUT_SHAPE,
     CROSS_THICKNESS_RATIO,
     HEART_CURVES,
     HEART_MIDLINE,
     HEART_NOTCH,
 )
-from ._rounded import rounded_outline
 
 if TYPE_CHECKING:
     from ...types import NumbersLike, PointLike
@@ -98,6 +99,7 @@ def callout(
     height: float,
     *,
     tail: tuple[float, float],
+    shape: str | Outline = ...,
     corner_radius: float = ...,
     **kwargs: Any,
 ) -> Path: ...
@@ -109,6 +111,7 @@ def callout(
     height: NumbersLike,
     *,
     tail: tuple[float, float],
+    shape: str | Outline = ...,
     corner_radius: NumbersLike = ...,
     **kwargs: Any,
 ) -> Path: ...
@@ -120,6 +123,7 @@ def callout(
     height: float,
     *,
     tail: tuple[float, float],
+    shape: str | Outline = CALLOUT_SHAPE,
     corner_radius: float = CALLOUT_RADIUS,
     **kwargs: Any,
 ) -> Path:
@@ -133,8 +137,14 @@ def callout(
         Size of the bubble body.
     tail : (float, float)
         The point the tail touches. The tail leaves the side nearest to it.
+    shape : str or callable, optional
+        The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),
+        ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),
+        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function
+        ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.
+        Defaults to ``"speech"``.
     corner_radius : float, optional
-        Radius of the body's corners. Defaults to 8.0.
+        Radius of the body's corners, for the outlines that round them. Defaults to 8.0.
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.
 
@@ -158,29 +168,10 @@ def callout(
     >>> bubble = callout(0, 0, 100, 40, tail=(20, 70))
     >>> bubble.bbox.height
     70.0
+    >>> str(callout(0, 0, 100, 40, tail=(20, 70), shape="thought").d).count("Z")
+    4
     """
-    tx, ty = tail
-    radius = min(corner_radius, width / 2, height / 2)
-    reach = {"top": y - ty, "bottom": ty - (y + height), "left": x - tx, "right": tx - (x + width)}
-    side = max(reach, key=lambda name: reach[name])
-    base = min(width, height) * CALLOUT_TAIL_RATIO
-    corners = [(x, y), (x + width, y), (x + width, y + height), (x, y + height)]
-    if side in ("top", "bottom"):
-        span = min(base, width - 2 * radius)
-        mid = min(max(tx, x + radius + span / 2), x + width - radius - span / 2)
-        edge = y if side == "top" else y + height
-        wings = [(mid - span / 2, edge), (tx, ty), (mid + span / 2, edge)]
-        wings = wings if side == "top" else wings[::-1]
-    else:
-        span = min(base, height - 2 * radius)
-        mid = min(max(ty, y + radius + span / 2), y + height - radius - span / 2)
-        edge = x + width if side == "right" else x
-        wings = [(edge, mid - span / 2), (tx, ty), (edge, mid + span / 2)]
-        wings = wings if side == "right" else wings[::-1]
-    slot = {"top": 1, "right": 2, "bottom": 3, "left": 4}[side]
-    points = [*corners[:slot], *wings, *corners[slot:]]
-    radii = [radius] * slot + [0] * len(wings) + [radius] * (len(corners) - slot)
-    return rounded_outline(points, radii, **kwargs)
+    return Path(outline_data(shape, BBox(x, y, width, height), (tail[0], tail[1]), corner_radius), **kwargs)
 
 
 @overload

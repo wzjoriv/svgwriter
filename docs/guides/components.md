@@ -38,7 +38,7 @@ A function that returns an element becomes a component with `@svg.component`. Ca
 element; the call is recorded, so saving and opening the file calls the function again:
 
 ```python
-@svg.component("brand.badge", example={"text": "New"})
+@svg.component("brand.badge", preview={"text": "New"})
 def badge(text: str, color: str = "teal") -> svg.Group:
     plate = svg.rect(0, 0, 60, 20, rx=10, fill=color)
     label = svg.text(text, fill="white")
@@ -63,7 +63,7 @@ Return a mapping instead to name the pieces: the call gives one group whose `par
 edits to them are saved with the call (see [Editing a component](#editing-a-component)):
 
 ```python
-@svg.component("brand.tag", example={"text": "New"})
+@svg.component("brand.tag", preview={"text": "New"})
 def tag(text: str) -> dict:
     plate = svg.rect(0, 0, 60, 20, rx=10, fill="teal")
     label = svg.text(text, fill="white")
@@ -170,21 +170,30 @@ thumb = Thumb(48, href="logo.png")
 thumb.size = 64           # width and height follow
 ```
 
-On a layout, the parameters come after the layout's own options (`padding`, `fill`, `gap`...), and
-`draw()` fills it while its box stays:
+On a layout, `draw()` fills it while its box stays. Give the class a constructor that takes its
+parameters and passes the rest on, so the layout's own options (`padding`, `fill`, `offset`...) go through
+and type checkers see both:
 
 ```python
 @svg.component("brand.deck")
 class Deck(svg.Cascade):
     count: int = 3
 
+    def __init__(self, count: int = 3, **options):
+        super().__init__(**options)
+        self.count = count
+
     def draw(self):
         return [svg.rect(0, 0, 40, 56, rx=4, fill="white", stroke="#94a3b8") for _ in range(self.count)]
 
 
-deck = Deck(offset=(6, 3), padding=4, fill="#f1f5f9")
+deck = Deck(4, offset=(6, 3), padding=4, fill="#f1f5f9")
 deck.count = 5            # five cards, same box
 ```
+
+A component with its own constructor draws once that constructor returns, and saves its current
+parameters. Without one, the generated constructor also accepts the layout's options at run time, but type
+checkers read it from the annotations alone (that is how `dataclass_transform` works) and flag them.
 
 ## Editing a component
 
@@ -203,7 +212,7 @@ A component stays live while you change it through its parameters and its parts:
   `element.plain()` returns ordinary elements that no longer redraw.
 
 ```python
-@svg.component("meter", example={"value": 0.4})
+@svg.component("meter", preview={"value": 0.4})
 class Meter(svg.Group):
     value: float = 0.5
     width: float = 80
@@ -239,10 +248,10 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 `svg.components` browses every component like the other catalogues: `list()` names them, `get(name)`
 returns the class or function, and `swatches()` draws a sheet of them, one section per category.
 Only `@svg.component` classes and functions are listed. `@svg.component` takes the category and a small
-example for the sheet:
+preview for the sheet:
 
 ```python
-@svg.component("brand.pill", category="labels", example=lambda: pill("Draft"))
+@svg.component("brand.pill", category="labels", preview=lambda: pill("Draft"))
 def pill(text: str) -> svg.Group:
     return svg.group(svg.rect(0, 0, 50, 16, rx=8, fill="#e2e8f0"), svg.text(text, x=25, y=12, text_anchor="middle"))
 
@@ -252,11 +261,19 @@ svg.components.categories()          # ['charts', 'labels', 'layout', 'meters', 
 svg.components.swatches()            # a document; a notebook shows it
 ```
 
-The example is a function returning an element, or the arguments to call the component with: a dict of
-keywords (`example={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
+The preview is a function returning an element, or the arguments to call the component with: a dict of
+keywords (`preview={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
 component with no arguments. svgwriter's own shape classes are listed under `"shapes"` and the layouts
 under `"layout"`; components that declare no category are under `"other"`.
 `svg.registry.component.describe(name)` says what one takes.
+
+Every component is also an attribute, under its name or its class name: `svg.components.vstack` and
+`svg.components.VStack` are `svg.VStack`, and dotted names nest, so `svg.components.charts.Bar` is the bar
+chart and `svg.components.mypkg.badge` a package's badge. Tab completion lists them, and editors know the
+type of every built-in one.
+
+A component can be as small as a styled shape: `svg.paths.dot`, `dashed_line` and `outline` are function
+components, so a saved file opens them as `dot(...)` again.
 
 ## Components from packages
 

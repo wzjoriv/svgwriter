@@ -11,13 +11,21 @@ from ..._internal._component import component
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ._box import Box
-from ._constants import CALLOUT_PADDING, CALLOUT_RADIUS, CALLOUT_TAIL, CALLOUT_TAIL_OFFSET, POINTS
-from ._layout import _style_box
+from ._constants import (
+    CALLOUT_PADDING,
+    CALLOUT_RADIUS,
+    CALLOUT_SHAPE,
+    CALLOUT_TAIL,
+    CALLOUT_TAIL_OFFSET,
+    POINTS,
+)
+from ._layout_box import style_box
 from ._lengths import resolve
 from ._pins import point_name
 from ._text import TextBlock
 
 if TYPE_CHECKING:
+    from ...library.paths import Outline
     from ...types import Child, LayoutLength, PaddingLike, PaintLike
 
 __all__ = ["Callout"]
@@ -37,12 +45,17 @@ class Callout(Box):
     ----------
     *children : str or Element
         What the bubble holds; strings become text blocks.
+    shape : str or callable, optional
+        The bubble's outline (:attr:`shape`): ``"speech"``, ``"rect"``, ``"round"``, ``"thought"``,
+        ``"shout"``, another name in ``svg.registry.callout``, or an outline function. Defaults to
+        ``"speech"``.
     tail : str, optional
         The point of the box the tip starts from: ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``,
         ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``. Defaults to ``"bottom-left"``.
     tail_offset : (length, length), optional
-        Where the tip lies from that point, right and down. Defaults to ``(16, 14)``: below the bottom edge,
-        a little in from the corner.
+        Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the
+        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for
+        ``"left"``).
     padding : length or sequence of lengths, optional
         Space between the outline and the content. Defaults to 8.
     fill : str, Color or paint, optional
@@ -70,23 +83,60 @@ class Callout(Box):
     """
 
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
-        "tail": ("tail", CALLOUT_TAIL), "tail_offset": ("tail_offset", CALLOUT_TAIL_OFFSET),
+        "shape": ("shape", CALLOUT_SHAPE), "tail": ("tail", CALLOUT_TAIL), "tail_offset": ("tail_offset", None),
         "padding": ("padding", CALLOUT_PADDING), "radius": ("_bubble_radius", CALLOUT_RADIUS)}
 
     def __init__(
         self,
         *children: str | Child,
+        shape: str | Outline = CALLOUT_SHAPE,
         tail: str = CALLOUT_TAIL,
-        tail_offset: Sequence[LayoutLength] = CALLOUT_TAIL_OFFSET,
+        tail_offset: Sequence[LayoutLength] | None = None,
         padding: PaddingLike = CALLOUT_PADDING,
         fill: PaintLike = "surface",
         radius: LayoutLength | None = CALLOUT_RADIUS,
         **kwargs: Any,
     ) -> None:
+        self.shape = shape
         self.tail = tail
         self.tail_offset = tail_offset
         content = [TextBlock(item) if isinstance(item, str) else item for item in children]
         super().__init__(*content, padding=padding, fill=fill, radius=radius, **kwargs)
+
+    @property
+    def shape(self) -> str | Outline:
+        """The bubble's outline: a name in ``svg.registry.callout`` or an outline function.
+
+        The presets are ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),
+        ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles) and ``"shout"`` (a jagged
+        burst). A function ``outline(box, tail, radius)`` (or ``outline(box, tail)``) returns a path, an
+        element with an outline or path data for the padded content *box* (a :class:`BBox`) and the tip's
+        *tail* point.
+
+        Raises
+        ------
+        UnknownNameError
+            For a name no outline is registered under.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> say = svg.Callout("Hmm...", shape="thought")
+        >>> say.shape = "shout"
+        >>> say.parts.bubble.tag
+        'path'
+        """
+        return self._shape
+
+    @shape.setter
+    def shape(self, value: str | Outline) -> None:
+        if isinstance(value, str):
+            from ...library.paths import OUTLINES
+
+            OUTLINES.get(value)
+        elif not callable(value):
+            raise TypeError(f"shape is an outline name or function, got {type(value).__name__}")
+        self._shape = value
 
     @property
     def tail(self) -> str:
@@ -107,8 +157,8 @@ class Callout(Box):
         self._tail = point_name(value).replace("_", "-")
 
     @property
-    def tail_offset(self) -> tuple[LayoutLength, LayoutLength]:
-        """Where the tip lies from the :attr:`tail` point, right and down.
+    def tail_offset(self) -> tuple[LayoutLength, LayoutLength] | None:
+        """Where the tip lies from the :attr:`tail` point, right and down; None for out from the tail's side.
 
         Examples
         --------
@@ -120,7 +170,10 @@ class Callout(Box):
         return self._tail_offset
 
     @tail_offset.setter
-    def tail_offset(self, value: Sequence[LayoutLength]) -> None:
+    def tail_offset(self, value: Sequence[LayoutLength] | None) -> None:
+        if value is None:
+            self._tail_offset = None
+            return
         if isinstance(value, str) or len(value) != 2:
             raise ValueError(f"tail_offset is an (x, y) pair, got {value!r}")
         for part in value:
@@ -146,7 +199,7 @@ class Callout(Box):
             content = next(iter(self.slots), None)
             return {} if content is None else dict(content.attributes)
         fresh = Rect(0, 0, 1, 1)
-        _style_box(fresh, self._box_options)
+        style_box(fresh, self._box_options)
         fresh.attributes.pop("rx", None)
         return dict(fresh.attributes)
 
@@ -165,7 +218,7 @@ class Callout(Box):
         options = dict(self._box_options)
         if not any(name in options for name in ("fill", "stroke", "shadow")):
             options["fill"] = "surface"
-        _style_box(bubble, options)  # type: ignore[arg-type]
+        style_box(bubble, options)  # type: ignore[arg-type]
         bubble.attributes.pop("rx", None)
 
     def _fit_box(self, rect: Any) -> None:
@@ -174,9 +227,17 @@ class Callout(Box):
         width, height = self._size
         fx, fy = POINTS[self._tail.replace("-", "_")]
         scale = self._scale
-        tip = (fx * width + resolve(self._tail_offset[0], scale), fy * height + resolve(self._tail_offset[1], scale))
+        offset = self._tail_offset
+        if offset is None:
+            out, inset = CALLOUT_TAIL_OFFSET[1], CALLOUT_TAIL_OFFSET[0]
+            ox = out if fx == 1 and fy == 0.5 else -out if fx == 0 and fy == 0.5 else inset * (1 - 2 * fx)
+            oy = 0.0 if fy == 0.5 else out * (2 * fy - 1)
+            if fx == 0.5:
+                ox = 0.0
+            offset = (ox, oy)
+        tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
         radius = self._box_options.get("radius")
-        outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip,
+        outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
                           corner_radius=CALLOUT_RADIUS if radius is None else resolve(radius, scale))
         d = outline.attributes.get("d")
         if rect.attributes.get("d") != d:

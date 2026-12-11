@@ -12,7 +12,7 @@ operations like any other element.
 | `gear` | `gear(cx, cy, radius, teeth=12)` | `Polygon` |
 | `heart` | `heart(cx, cy, size)` | `Path` |
 | `cross` | `cross(cx, cy, size, *, thickness=None)` | `Polygon` |
-| `callout` | `callout(x, y, width, height, *, tail, corner_radius=8)` | `Path` |
+| `callout` | `callout(x, y, width, height, *, tail, shape="speech", corner_radius=8)` | `Path` |
 | `arrow` | `arrow(x1, y1, x2, y2, head=10)` | `Path` |
 | `grid` | `grid(x, y, width, height, *, rows, cols)` or `*, spacing` | `Path` |
 | `spiral` | `spiral(cx, cy, *, turns, start_radius, end_radius)` | `Path` |

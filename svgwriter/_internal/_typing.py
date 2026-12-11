@@ -19,10 +19,14 @@ from typing import (
 )
 
 if TYPE_CHECKING:  # type checkers know typing_extensions on every Python; it is not needed at run time
-    from typing_extensions import NotRequired, Required, Self
+    from typing_extensions import NotRequired, Required, Self, dataclass_transform
 elif sys.version_info >= (3, 11):
-    from typing import NotRequired, Required, Self
+    from typing import NotRequired, Required, Self, dataclass_transform
 else:
+
+    def dataclass_transform(**_: Any) -> Any:
+        """Runtime stand-in for ``typing.dataclass_transform`` on 3.10: returns the function unchanged."""
+        return lambda function: function
 
     class _Passthrough:
         """Runtime stand-in for typing forms missing on 3.10."""

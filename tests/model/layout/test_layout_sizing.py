@@ -69,6 +69,16 @@ class TestPercent:
         assert half.bbox.width == 10
         assert svg.VStack(square(), width="50%").bbox.width == 10
 
+    def test_percent_limits(self):
+        inner = svg.Box(square(100), max_width="50%")
+        svg.HStack(inner, width=60)
+        assert inner.bbox.width == 30
+
+    def test_percent_limits_on_a_stack_child(self):
+        inner = svg.VStack(square(100), max_width="50%", fill="box")
+        outer = svg.VStack(inner, width=80)
+        assert inner.bbox.width == 40 and outer.bbox.width == 80
+
     def test_percent_gap_still_raises(self):
         with pytest.raises(ValueError):
             svg.HStack(gap="10%").bbox  # noqa: B018
@@ -141,8 +151,11 @@ class TestPin:
 
     def test_pins_check_the_child_and_the_points(self):
         row = svg.HStack(square())
-        with pytest.raises(ValueError, match="not a child"):
-            row.pin(square(), "top")
+        elsewhere = svg.group(square())
+        with pytest.raises(ValueError, match="belongs to another element"):
+            row.pin(elsewhere[0], "top")
+        fresh = row.pin(square(), "top")
+        assert fresh.parent is row and row.bbox.width == 10
         with pytest.raises(ValueError, match="unknown point"):
             row.pin(row[0], "upper_left")
         with pytest.raises(ValueError, match="pair"):

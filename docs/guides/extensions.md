@@ -27,7 +27,7 @@ avatar/
 import svgwriter as svg
 
 
-@svg.component("avatar.face", category="avatar", example={"mood": "happy"})
+@svg.component("avatar.face", category="avatar", preview={"mood": "happy"})
 def face(mood: str = "happy", color: str = "#fcd34d") -> svg.Group:
     """A round face; *mood* is ``"happy"`` or ``"sad"``."""
     smile = "M-8 4 Q0 12 8 4" if mood == "happy" else "M-8 8 Q0 0 8 8"
@@ -36,7 +36,7 @@ def face(mood: str = "happy", color: str = "#fcd34d") -> svg.Group:
                      svg.path(smile, fill="none", stroke="black", stroke_width=2))
 
 
-@svg.component("avatar.badge", category="avatar", example={"name": "Ada"})
+@svg.component("avatar.badge", category="avatar", preview={"name": "Ada"})
 class Badge(svg.Group):
     name: str = "Ada"
 

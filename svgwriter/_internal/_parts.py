@@ -158,14 +158,21 @@ class Parts:
         object.__setattr__(self, "_owner", owner)
 
     def __getattr__(self, name: str) -> Any:
+        settle = getattr(self._owner, "settle", None)
+        if callable(settle):
+            settle()
         found = part_map(self._owner).get(name)
         if found is None:
             names = ", ".join(self) or "none"
             raise AttributeError(f"{type(self._owner).__name__} has no part {name!r} (parts: {names})")
         return found
 
+    def __getitem__(self, name: str) -> Any:
+        """``parts["x_axis"]``, the same as ``parts.x_axis``."""
+        return self.__getattr__(name)
+
     def __setattr__(self, name: str, value: Any) -> None:
-        raise AttributeError("parts are drawn by the component; edit one (parts.name.fill = ...) or hide it with del")
+        raise AttributeError("parts are drawn by the component; edit one instead (parts.name.fill = ...)")
 
     def __delattr__(self, name: str) -> None:
         raise AttributeError("parts can't be deleted; leave a part out through the component's parameters")

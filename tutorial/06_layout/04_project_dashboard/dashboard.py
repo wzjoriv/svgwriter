@@ -26,7 +26,7 @@ INK, MUTED, ACCENT = "#0f172a", "#64748b", "#0284c7"
 # shares one gradient definition.
 
 # %%
-@svg.component("tutorial.meter", example={"value": 0.6})
+@svg.component("tutorial.meter", preview={"value": 0.6})
 class Meter(svg.Group):
     """A horizontal meter filled to *value* (0 to 1)."""
 

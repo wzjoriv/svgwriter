@@ -251,6 +251,32 @@ doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 
 ![A cascade of notes and a speech bubble](../_static/tutorial/callouts.png)
 
+`shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
+`"thought"` (a cloud and a trail of circles) and `"shout"` (a jagged burst). The bubble is always one path
+and the `bubble` part. `svg.paths.callout(x, y, width, height, tail=..., shape=...)` draws the same outline
+at a fixed size, from the same geometry.
+
+```python
+kinds = [svg.Callout(name.title(), shape=name, stroke="#44403c") for name in svg.registry.callout.list()]
+```
+
+![The five callout shapes](../_static/tutorial/callout_shapes.png)
+
+An outline is a function `outline(box, tail, radius)` (or `outline(box, tail)`) that returns a path, an
+element with an outline, or path data for the padded content `box` (a `BBox`) and the tip's `tail` point.
+Pass one as `shape=`, or register it, and the name works in both `svg.Callout` and `svg.paths.callout`:
+
+```python
+@svg.registry.callout.register(name="tag")
+def tag(box, tail, radius):
+    return svg.paths.callout(box.x, box.y, box.width, box.height, tail=tail, corner_radius=box.height / 2)
+
+
+svg.Callout("Sale", shape="tag", fill="#fde68a")
+```
+
+Packages add outlines through the `svgwriter.callout` entry-point group.
+
 ## Your own layout
 
 A layout of your own subclasses `svg.Layout` and defines `arrange(children, width, height)`: place the

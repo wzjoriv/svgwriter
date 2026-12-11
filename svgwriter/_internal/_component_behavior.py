@@ -9,8 +9,10 @@ the content (a container's children; other elements set their own attributes in 
 
 from __future__ import annotations
 
+import functools
 import inspect
 import sys
+from collections.abc import Sequence
 from typing import Any, ClassVar, Protocol, cast
 
 from ._parts import EDITS, Parts, capture, fill, saved_edits
@@ -25,6 +27,9 @@ GENERATED = "_component_generated"
 READY = "_component_ready"
 """Instance field set once the constructor has stored every parameter; redraws on set start after it."""
 _INHERITED = "_component_inherited"
+_FINISHING = "_component_finishing"
+_DEPTH = "_component_init_depth"
+"""Instance field: how many of a component's own constructors are running (it draws when the last returns)."""
 
 
 class Drawn(Protocol):
@@ -107,12 +112,44 @@ def _constructor(owner: type) -> Any:
             self.__dict__[EDITS] = {name: dict(change) for name, change in edits.items()}
         for name in names:
             object.__setattr__(self, name, values[name] if name in values else defaults[name])
-        self.__dict__[READY] = True
-        self.redraw()
+        if not self.__dict__.get(_DEPTH):
+            self.__dict__[READY] = True
+            self.redraw()
 
     setattr(__init__, GENERATED, True)
     __init__.__qualname__ = f"{owner.__qualname__}.__init__"
     return __init__
+
+
+def _finishing(init: Any) -> Any:
+    """Wrap a component's own constructor: once the outermost one returns, redraws on set start and it draws."""
+    @functools.wraps(init)
+    def __init__(self: Drawn, *args: Any, **kwargs: Any) -> None:
+        fields = self.__dict__
+        fields[_DEPTH] = fields.get(_DEPTH, 0) + 1
+        try:
+            init(self, *args, **kwargs)
+        finally:
+            fields[_DEPTH] -= 1
+        if not fields[_DEPTH]:
+            del fields[_DEPTH]
+            fields[READY] = True
+            self.redraw()
+
+    setattr(__init__, _FINISHING, True)
+    return __init__
+
+
+def _takes(init: Any, names: Sequence[str]) -> bool:
+    """Whether a constructor accepts every parameter by name (so saving can call it with them)."""
+    try:
+        signature = inspect.signature(init)
+    except (TypeError, ValueError):
+        return False
+    accepted = signature.parameters
+    keywords = any(p.kind is inspect.Parameter.VAR_KEYWORD for p in accepted.values())
+    return all(keywords or (name in accepted and accepted[name].kind is not inspect.Parameter.POSITIONAL_ONLY)
+               for name in names)
 
 
 def _watcher(owner: type) -> Any:
@@ -229,8 +266,10 @@ def parts(self: Any) -> Parts:
 def give_parameters(cls: type) -> None:
     """Collect the parameters of *cls* (inherited ones first, then its own annotations) and wire them up.
 
-    A class without its own ``__init__`` gets a constructor taking them; the first such class watches
-    assignments to redraw; ``to_params`` and ``redraw`` are added where the class has none.
+    A class without its own ``__init__`` gets a constructor taking them; a class with one draws once its
+    outermost constructor returns, and saves its current parameters when that constructor takes them by
+    name. The first such class watches assignments to redraw; ``to_params`` and ``redraw`` are added where
+    the class has none.
     """
     names = [*getattr(cls, "parameters", ())] if has_parameters(cls) else []
     for name, annotation in _annotations(cls).items():
@@ -257,6 +296,12 @@ def give_parameters(cls: type) -> None:
         type.__setattr__(cls, "__init__", _constructor(cls))
         type.__setattr__(cls, "__signature__", inspect.Signature(fields))
         if "to_params" not in cls.__dict__:
+            type.__setattr__(cls, "to_params", to_params)
+    else:
+        init = cls.__dict__["__init__"]
+        if not getattr(init, _FINISHING, False):
+            type.__setattr__(cls, "__init__", _finishing(init))
+        if "to_params" not in cls.__dict__ and _takes(init, names):
             type.__setattr__(cls, "to_params", to_params)
     if not hasattr(cls, "redraw"):
         type.__setattr__(cls, "redraw", redraw)

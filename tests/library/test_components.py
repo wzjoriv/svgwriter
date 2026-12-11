@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 
 import svgwriter as svg
-from svgwriter._internal._component import COMPONENTS, MADE_BY
+from svgwriter._internal._component import COMPONENTS, MADE_BY, maker_of
 
 
 @pytest.fixture(autouse=True)
@@ -94,7 +94,7 @@ class TestFunctionComponents:
 
 class TestClassDecorator:
     def test_renames_and_describes(self) -> None:
-        @svg.component("test.chip", category="labels", example={"label": "a"})
+        @svg.component("test.chip", category="labels", preview={"label": "a"})
         class Chip(svg.Group):
             def __init__(self, label: str) -> None:
                 super().__init__()
@@ -104,8 +104,8 @@ class TestClassDecorator:
         assert COMPONENTS.get("test.chip") is Chip and COMPONENTS.category_of("test.chip") == "labels"
         opened, notes = reopen(one(Chip("b")))
         assert type(opened[0]) is Chip and not notes
-        example = COMPONENTS.example("test.chip")
-        assert isinstance(example, Chip) and example[0].children == ["a"]
+        preview = COMPONENTS.preview("test.chip")
+        assert isinstance(preview, Chip) and preview[0].children == ["a"]
 
     def test_bare_decorator_on_a_class_lists_it_by_module_path(self) -> None:
         @svg.component
@@ -197,18 +197,18 @@ class TestBrowsing:
         with pytest.raises(svg.errors.UnknownNameError):
             svg.components.get("test.nope")
 
-    def test_swatches_draw_examples(self) -> None:
+    def test_swatches_draw_previews(self) -> None:
         labels = len(svg.components.list("labels"))
 
-        @svg.component("test.swatch", category="labels", example=lambda: swatch(3))
+        @svg.component("test.swatch", category="labels", preview=lambda: swatch(3))
         def swatch(r: float) -> svg.Circle:
             return svg.circle(0, 0, r, fill="red")
 
         sheet = svg.components.swatches()
         text = sheet.to_string()
         assert sheet.width > 0 and f"labels ({labels + 1})" in text and "shapes (" in text and "test.swatch" in text
-        assert isinstance(COMPONENTS.example("star"), svg.paths.Star)
-        assert isinstance(COMPONENTS.example("vstack"), svg.VStack)
+        assert isinstance(COMPONENTS.preview("star"), svg.paths.Star)
+        assert isinstance(COMPONENTS.preview("vstack"), svg.VStack)
 
 
 @svg.component("test.gauge")
@@ -328,30 +328,30 @@ def _builtin_names() -> list[str]:
 
 
 @pytest.mark.parametrize("name", _builtin_names())
-def test_every_builtin_example_paints(name: str) -> None:
-    example = COMPONENTS.example(name)
-    assert example is not None, f"{name} has no working example"
-    box = example.visual_bbox
+def test_every_builtin_preview_paints(name: str) -> None:
+    preview = COMPONENTS.preview(name)
+    assert preview is not None, f"{name} has no working preview"
+    box = preview.visual_bbox
     assert box is not None and box.width > 0 and box.height > 0
     def paints(node: svg.Element) -> bool:
         fill, stroke = node.computed("fill"), node.computed("stroke")
         return fill is None or str(fill) != "none" or (stroke is not None and str(stroke) != "none")
 
-    painted = [node for node in example.iter() if node.tag not in ("g", "svg", "tspan") and paints(node)]
-    assert painted, f"{name}'s example paints nothing"
+    painted = [node for node in preview.iter() if node.tag not in ("g", "svg", "tspan") and paints(node)]
+    assert painted, f"{name}'s preview paints nothing"
 
 
-def test_swatches_show_a_placeholder_for_components_without_an_example() -> None:
+def test_swatches_show_a_placeholder_for_components_without_a_preview() -> None:
     @svg.component("test.needs_args")
     def needs(size: float) -> svg.Rect:
         return svg.rect(0, 0, size, size)
 
-    assert "add example=" in svg.components.swatches().to_string()
+    assert "add preview=" in svg.components.swatches().to_string()
 
 
 @pytest.mark.parametrize("name", _builtin_names())
 def test_every_builtin_follows_the_editing_model(name: str) -> None:
-    item = COMPONENTS.example(name)
+    item = COMPONENTS.preview(name)
     assert item is not None
     names = list(getattr(item, "parts", ()))
     if names:
@@ -407,3 +407,91 @@ def test_parts_cannot_be_deleted_or_replaced() -> None:
         chart.parts.x_axis = svg.group()
     with pytest.raises(AttributeError, match="no part 'legend'"):
         _ = chart.parts.legend
+
+
+EXTRAS = {"stroke": "red", "opacity": 0.5, "id": "extra"}
+
+
+@pytest.mark.parametrize("name", _builtin_names())
+def test_every_builtin_keeps_extra_keywords(name: str) -> None:
+    from svgwriter.formats.io._component import _params_of, build
+
+    sample = COMPONENTS.preview(name)
+    assert sample is not None
+    maker = maker_of(sample)
+    params = _params_of(sample, maker)
+    assert params is not None, f"{name} records no parameters"
+    item, left = build(maker, {**params, **EXTRAS})
+    assert not set(left) & set(EXTRAS), f"{name} does not take {left}"
+    doc = svg.Document(400, 400)
+    doc.add(item)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert not [w for w in caught if issubclass(w.category, svg.errors.ComponentWarning)], name
+    assert type(opened) is type(item), f"{name} reopened as {type(opened).__name__}"
+    written = item.to_string()
+    assert opened.to_string() == written and 'id="extra"' in written and "red" in written
+
+
+class TestAttributeBrowsing:
+    def test_class_names_and_registered_names_are_the_same_object(self) -> None:
+        components = svg.components
+        assert components.VStack is components.vstack is svg.VStack
+        assert components.Star is components.star is svg.paths.Star
+        assert components.RegularPolygon is components.regular_polygon
+        assert components.Callout is svg.Callout
+
+    def test_dotted_names_nest(self) -> None:
+        @svg.component("mypkg.badge")
+        def badge() -> svg.Group:
+            return svg.group(svg.rect(0, 0, 4, 4))
+
+        assert svg.components.charts.bar is svg.components.charts.Bar is svg.charts.Bar
+        assert getattr(svg.components, "charts.bar") is svg.charts.Bar
+        assert svg.components.mypkg.badge is badge
+        assert "mypkg" in dir(svg.components) and "badge" in dir(svg.components.mypkg)
+
+    def test_dir_lists_names_class_names_and_prefixes(self) -> None:
+        names = dir(svg.components)
+        assert {"vstack", "VStack", "charts", "list", "swatches"} <= set(names)
+        assert {"bar", "Bar", "pie"} <= set(dir(svg.components.charts))
+
+    def test_unknown_names_suggest(self) -> None:
+        with pytest.raises(svg.errors.UnknownNameError, match="vstack"):
+            _ = svg.components.Vstak
+        with pytest.raises(svg.errors.UnknownNameError, match="charts.bar"):
+            _ = svg.components.charts.barr
+
+
+def test_typed_names_match_the_builtins() -> None:
+    """The generated names in components.py and its stub list every built-in (run `dev.py svgwriter component-names write`)."""
+    import re
+    from pathlib import Path
+
+    COMPONENTS.list()
+    expected: set[str] = set()
+    for name in COMPONENTS.builtins:
+        prefix, _, local = name.rpartition(".")
+        expected.add(f"{prefix}.{local}" if prefix else local)
+        spelled = getattr(COMPONENTS.builtins[name], "__name__", "")
+        if spelled.replace("_", "").lower() == local.replace("_", "").lower():
+            expected.add(f"{prefix}.{spelled}" if prefix else spelled)
+        if prefix:
+            expected.add(prefix)
+    source = Path(svg.components.__file__)
+    for path in (source, source.with_suffix(".pyi")):
+        text = path.read_text(encoding="utf-8")
+        block = text[text.index("# -- built-in component names"):text.index("# -- end of built-in component names")]
+        found: set[str] = set()
+        group = ""
+        for line in block.splitlines():
+            klass = re.match(r"\s*class _(\w+)Components:", line)
+            if klass:
+                group = klass.group(1).lower()
+                continue
+            field = re.match(r"(\s*)(\w+): ", line)
+            if field:
+                nested = len(field.group(1)) > (4 if path.suffix == ".py" else 0)
+                found.add(f"{group}.{field.group(2)}" if nested else field.group(2))
+        assert found == expected, f"{path.name} is stale: run python scripts/dev.py svgwriter component-names write"
