@@ -53,42 +53,45 @@ logo(brand(40))
 
 # %% [markdown]
 # The brand sheet: logo, palette swatches, a business card and a web banner, all from `brand(hue)`.
-# A logo goes on the sheet as its own `<svg>`, moved by its `x` and `y`, so it stays sharp vector art.
+# `doc.add(logo(...))` puts a whole logo document on the sheet as a group, so it stays sharp vector art and
+# lines up by its points like any shape. Every piece hangs off the one before it: the name beside the logo, the
+# swatches under it, the business card under the swatches and the banner beside the card.
 # `@svg.widgets.controls` gives the hue a slider for `svg.explore`.
 
 # %%
-def place(drawing: svg.Document, x: float, y: float) -> svg.Svg:
-    """*drawing* as a nested ``<svg>`` with its top-left corner at (*x*, *y*)."""
-    root = drawing.root
-    root.x, root.y = x, y
-    return root
-
-
 @svg.widgets.controls(hue=svg.widgets.Slider(0, 360, step=1, format="{:.0f}°"))
 def sheet(hue: float = 40) -> svg.Document:
     """The whole brand kit for one hue."""
     theme = brand(hue)
     palette = theme.palette
     doc = svg.Document(560, 300, theme=theme)
-    doc.rect(0, 0, 560, 300, fill=palette.background)
-    doc += place(logo(theme), 20, 20)
-    doc.text(NAME, x=140, y=62, font_size=32, font_weight="bold", fill=palette.primary, font_family=FONT)
-    doc.text("bread, every morning", x=140, y=90, font_size=15, font_style="italic", fill=palette.muted,
-             font_family=FONT)
-    for index, color in enumerate((palette.primary, palette.accent, palette.primary.shade(0.4),
-                                   palette.primary.tint(0.6))):
-        doc.rect(20 + index * 36, 140, 30, 30, rx=6, fill=color)
-    card = doc.rect(20, 190, 170, 94, rx=8, fill="white", stroke=palette.primary.tint(0.6))
-    doc.text("Ada Baker", x=36, y=228, font_size=15, font_weight="bold", fill=palette.primary, font_family=FONT)
-    doc.text("head baker", x=36, y=246, font_size=11, fill=palette.muted, font_family=FONT)
-    doc += place(logo(theme, 40), card.right - 52, card.top + 12)
-    doc.rect(210, 140, 330, 144, rx=12, fill=palette.primary)
-    doc.text("Fresh sourdough", x=232, y=200, font_size=28, font_weight="bold", fill=palette.on_primary,
-             font_family=FONT)
-    doc.text("Saturday market, stall 12", x=232, y=228, font_size=14, fill=palette.on_primary, font_family=FONT)
-    doc.rect(232, 244, 120, 26, rx=13, fill=palette.accent)
-    doc.text("Order now", x=292, y=262, font_size=13, text_anchor="middle", fill=palette.accent.readable(),
-             font_family=FONT)
+    page = doc.rect(width=560, height=300, fill=palette.background)
+    mark = doc.add(logo(theme))
+    mark.top_left = page.top_left + (20, 20)
+    name = doc.text(NAME, font_size=32, font_weight="bold", fill=palette.primary, font_family=FONT)
+    name.bottom_left = mark.center_right + (20, 0)
+    motto = doc.text("bread, every morning", font_size=15, font_style="italic", fill=palette.muted, font_family=FONT)
+    motto.top_left = name.bottom_left + (0, 10)
+    spot = mark.bottom_left + (0, 20)
+    for color in (palette.primary, palette.accent, palette.primary.shade(0.4), palette.primary.tint(0.6)):
+        swatch = doc.rect(width=30, height=30, rx=6, fill=color)
+        swatch.top_left = spot
+        spot = swatch.top_right + (6, 0)
+    card = doc.rect(width=170, height=94, rx=8, fill="white", stroke=palette.primary.tint(0.6))
+    card.top_left = mark.bottom_left + (0, 70)
+    person = doc.text("Ada Baker", font_size=15, font_weight="bold", fill=palette.primary, font_family=FONT)
+    person.top_left = card.top_left + (16, 26)
+    doc.text("head baker", font_size=11, fill=palette.muted, font_family=FONT).top_left = person.bottom_left + (0, 6)
+    doc.add(logo(theme, 40)).top_right = card.top_right + (-12, 12)
+    banner = doc.rect(width=330, height=144, rx=12, fill=palette.primary)
+    banner.bottom_left = card.bottom_right + (20, 0)
+    button = doc.rect(width=120, height=26, rx=13, fill=palette.accent)
+    button.bottom_left = banner.bottom_left + (22, -14)
+    doc.text("Order now", font_size=13, fill=palette.accent.readable(), font_family=FONT).center = button.center
+    where = doc.text("Saturday market, stall 12", font_size=14, fill=palette.on_primary, font_family=FONT)
+    where.bottom_left = button.top_left - (0, 12)
+    offer = doc.text("Fresh sourdough", font_size=28, font_weight="bold", fill=palette.on_primary, font_family=FONT)
+    offer.bottom_left = where.top_left - (0, 8)
     return doc
 
 

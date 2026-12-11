@@ -35,12 +35,13 @@ def card(rank: str = "A", suit: str = "♠", hue: float = 220, radius: float = 1
     doc.rect(MARGIN + 8, MARGIN + 8, WIDTH - 16, HEIGHT - 16, rx=max(radius - 6, 0), fill="none",
              stroke=accent, stroke_width=1, stroke_dasharray="4 3")
     ink = SUITS[suit]
-    centre_x, centre_y = MARGIN + WIDTH / 2, MARGIN + HEIGHT / 2
-    doc.text(suit, x=centre_x, y=centre_y + 26, font_size=76, text_anchor="middle", fill=ink)
+    doc.text(suit, font_size=76, fill=ink).center = face.center
     for turn in (0, 180):
-        with doc.group(transform=f"rotate({turn} {centre_x} {centre_y})", fill=ink, text_anchor="middle"):
-            doc.text(rank, x=MARGIN + 20, y=MARGIN + 30, font_size=22, font_weight="bold")
-            doc.text(suit, x=MARGIN + 20, y=MARGIN + 50, font_size=18)
+        with doc.group(fill=ink) as corner:
+            letter = doc.text(rank, font_size=22, font_weight="bold")
+            doc.text(suit, font_size=18).top_center = letter.bottom_center + (0, 4)
+        corner.top_left = face.top_left + (12, 14)
+        corner.rotate(turn, about=face.center)
     return doc
 
 
