@@ -6,6 +6,7 @@ from importlib import metadata
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import KINDS
 from svgwriter._internal._registry import Registry
 from svgwriter.formats._format import FORMATS
 
@@ -87,7 +88,7 @@ class TestRegistry:
 
     def test_every_registry_lives_under_svg_registry(self) -> None:
         found = set(map(id, _kinds().values()))
-        for registry in (*svg.registry.KINDS.values(), FORMATS, svg.registry.theme, svg.registry.renderer,
+        for registry in (*KINDS.values(), FORMATS, svg.registry.theme, svg.registry.renderer,
                          svg.registry.project_preset):
             assert id(registry) in found
         assert {"format", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())

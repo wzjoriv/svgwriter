@@ -50,7 +50,7 @@ def test_built_in_converters_in_reading_order():
     assert CONVERTERS.writers() == ["numpy", "matplotlib", "pil", "skia", "shapely"]
     assert CONVERTERS.drawers() == ["matplotlib", "skia"]
     assert CONVERTERS.kind == "converter" and CONVERTERS.group == "svgwriter.converter"
-    assert svg.registry.KINDS["converter"] is CONVERTERS
+    assert svg.registry.converter is CONVERTERS
     assert repr(CONVERTERS.get("skia")) == "<skia converter>"
 
 
