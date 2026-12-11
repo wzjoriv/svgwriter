@@ -33,6 +33,7 @@ start/installation
 start/quickstart
 start/tutorial
 start/key-ideas
+start/architecture
 demos
 ```
 
@@ -55,8 +56,8 @@ Command line <reference/cli>
 ```
 
 ```{toctree}
-:caption: Development
-:maxdepth: 2
+:caption: Project
+:maxdepth: 1
 
-sections/development
+contributing
 ```
