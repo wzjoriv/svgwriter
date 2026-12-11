@@ -1,0 +1,387 @@
+"""
+Named points and edges of an element's box, and placing one element next to another.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from ...._internal._frames import spaced_edge
+from ._constants import ACROSS_COLUMNS, ACROSS_ROWS
+
+if TYPE_CHECKING:
+    from ...._internal._typing import Self
+    from ....types import LengthLike, PointLike
+    from ...pathdata.data import BBox
+    from ...transform.matrix import Point
+    from ..core import Element
+
+__all__ = ["BaselinePoints", "Points"]
+
+
+def _choice(value: str, choices: tuple[str, ...], method: str) -> str:
+    if value not in choices:
+        raise ValueError(f"{method}() takes align={' | '.join(repr(c) for c in choices)}, not {value!r}")
+    return value
+
+
+if TYPE_CHECKING:
+    from ..core import Element as _Host
+else:
+    _Host = object
+
+
+class Points(_Host):
+    """Readable and settable box points (``center``, ``top_left``, ...) and the relative placers.
+
+    The host provides ``_read_point``, ``_move_point``, ``_edge``, ``_move_edge`` and ``align``.
+    """
+
+    __slots__ = ()
+
+    if TYPE_CHECKING:
+        def _named_point(self, name: str) -> Point: ...
+        def _read_point(self, name: str) -> Point: ...
+        def _move_point(self, name: str, value: PointLike) -> None: ...
+        def _edge(self, side: str) -> float: ...
+        def _move_edge(self, side: str, value: Any) -> None: ...
+        def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
+                  offset: PointLike = (0.0, 0.0)) -> Self: ...
+
+    def below(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+        """Move the element under *target*, *gap* units below its bottom edge.
+
+        Parameters
+        ----------
+        target : Element or BBox
+            What to sit under; an element's :attr:`bbox` is used, in whatever
+            coordinate space it lives.
+        gap : float, optional
+            Space between the two boxes. Defaults to 0 (touching).
+        align : {"center", "left", "right"}, optional
+            Which vertical edges or centres line up. Defaults to ``"center"``.
+
+        Returns
+        -------
+        Element
+            This element.
+
+        Raises
+        ------
+        ValueError
+            If `align` is not one of the choices.
+
+        See Also
+        --------
+        above, right_of, left_of : The other sides.
+        align : Line up any two named points.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> frame = svg.rect(0, 0, 40, 20)
+        >>> svg.rect(0, 0, 10, 4).below(frame, gap=8).bbox
+        BBox(x=15.0, y=28.0, width=10.0, height=4.0)
+        >>> svg.rect(0, 0, 10, 4).below(frame, align="left").bbox
+        BBox(x=0.0, y=20.0, width=10.0, height=4.0)
+        """
+        side = _choice(align, ACROSS_COLUMNS, "below")
+        return self.align(target, f"top_{side}", to=f"bottom_{side}", offset=(0.0, gap))
+
+    def above(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+        """Move the element over *target*, *gap* units above its top edge.
+
+        Parameters
+        ----------
+        target : Element or BBox
+            What to sit on.
+        gap : float, optional
+            Space between the two boxes. Defaults to 0.
+        align : {"center", "left", "right"}, optional
+            Which vertical edges or centres line up. Defaults to ``"center"``.
+
+        Returns
+        -------
+        Element
+            This element.
+
+        Raises
+        ------
+        ValueError
+            If `align` is not one of the choices.
+
+        See Also
+        --------
+        below : The same, underneath.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> frame = svg.rect(0, 20, 40, 20)
+        >>> svg.rect(0, 0, 10, 4).above(frame, gap=2, align="right").bbox
+        BBox(x=30.0, y=14.0, width=10.0, height=4.0)
+        """
+        side = _choice(align, ACROSS_COLUMNS, "above")
+        return self.align(target, f"bottom_{side}", to=f"top_{side}", offset=(0.0, -gap))
+
+    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+        """Move the element beside *target*, *gap* units right of its right edge.
+
+        Parameters
+        ----------
+        target : Element or BBox
+            What to sit beside.
+        gap : float, optional
+            Space between the two boxes. Defaults to 0.
+        align : {"center", "top", "bottom", "baseline"}, optional
+            Which horizontal edges or centres line up. ``"baseline"`` lines up
+            the first baselines of two texts (:class:`Text`,
+            :class:`TextBlock`). Defaults to ``"center"``.
+
+        Returns
+        -------
+        Element
+            This element.
+
+        Raises
+        ------
+        ValueError
+            If `align` is not one of the choices, or ``"baseline"`` is asked of
+            an element without text.
+
+        See Also
+        --------
+        left_of : The other side.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> icon = svg.rect(0, 0, 20, 20)
+        >>> svg.rect(0, 0, 10, 4).right_of(icon, gap=5).bbox
+        BBox(x=25.0, y=8.0, width=10.0, height=4.0)
+        >>> name = svg.text("Name", 0, 20, font_size=12)
+        >>> value = svg.text("42", font_size=20).right_of(name, gap=6, align="baseline")
+        >>> round(value.baseline_left.y - name.baseline_left.y, 6)
+        0.0
+        """
+        side = _choice(align, ACROSS_ROWS, "right_of")
+        return self.align(target, f"{side}_left", to=f"{side}_right", offset=(gap, 0.0))
+
+    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+        """Move the element beside *target*, *gap* units left of its left edge.
+
+        Parameters
+        ----------
+        target : Element or BBox
+            What to sit beside.
+        gap : float, optional
+            Space between the two boxes. Defaults to 0.
+        align : {"center", "top", "bottom", "baseline"}, optional
+            Which horizontal edges or centres line up; see :meth:`right_of`.
+            Defaults to ``"center"``.
+
+        Returns
+        -------
+        Element
+            This element.
+
+        Raises
+        ------
+        ValueError
+            If `align` is not one of the choices, or ``"baseline"`` is asked of
+            an element without text.
+
+        See Also
+        --------
+        right_of : The other side.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> icon = svg.rect(30, 0, 20, 20)
+        >>> svg.rect(0, 0, 10, 4).left_of(icon, gap=5, align="top").bbox
+        BBox(x=15.0, y=0.0, width=10.0, height=4.0)
+        """
+        side = _choice(align, ACROSS_ROWS, "left_of")
+        return self.align(target, f"{side}_right", to=f"{side}_left", offset=(-gap, 0.0))
+
+    @property
+    def left(self) -> float:
+        """Smallest x of :attr:`bbox`; assign to move the element so its left edge is there."""
+        return spaced_edge(self._edge("left"), self.parent, 0)
+
+    @left.setter
+    def left(self, value: LengthLike) -> None:
+        self._move_edge("left", value)
+
+    @property
+    def right(self) -> float:
+        """Largest x of :attr:`bbox`; assign to move the right edge there."""
+        return spaced_edge(self._edge("right"), self.parent, 0)
+
+    @right.setter
+    def right(self, value: LengthLike) -> None:
+        self._move_edge("right", value)
+
+    @property
+    def top(self) -> float:
+        """Smallest y of :attr:`bbox`; assign to move the top edge there."""
+        return spaced_edge(self._edge("top"), self.parent, 1)
+
+    @top.setter
+    def top(self, value: LengthLike) -> None:
+        self._move_edge("top", value)
+
+    @property
+    def bottom(self) -> float:
+        """Largest y of :attr:`bbox`; assign to move the bottom edge there."""
+        return spaced_edge(self._edge("bottom"), self.parent, 1)
+
+    @bottom.setter
+    def bottom(self, value: LengthLike) -> None:
+        self._move_edge("bottom", value)
+
+    @property
+    def center(self) -> Point:
+        """Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there."""
+        return self._read_point("center")
+
+    @center.setter
+    def center(self, value: PointLike) -> None:
+        self._move_point("center", value)
+
+    @property
+    def top_left(self) -> Point:
+        """Top-left corner of :attr:`bbox`; assign to move it there."""
+        return self._read_point("top_left")
+
+    @top_left.setter
+    def top_left(self, value: PointLike) -> None:
+        self._move_point("top_left", value)
+
+    @property
+    def top_center(self) -> Point:
+        """Middle of the top edge of :attr:`bbox`; assign to move it there."""
+        return self._read_point("top_center")
+
+    @top_center.setter
+    def top_center(self, value: PointLike) -> None:
+        self._move_point("top_center", value)
+
+    @property
+    def top_right(self) -> Point:
+        """Top-right corner of :attr:`bbox`; assign to move it there."""
+        return self._read_point("top_right")
+
+    @top_right.setter
+    def top_right(self, value: PointLike) -> None:
+        self._move_point("top_right", value)
+
+    @property
+    def center_left(self) -> Point:
+        """Middle of the left edge of :attr:`bbox`; assign to move it there."""
+        return self._read_point("center_left")
+
+    @center_left.setter
+    def center_left(self, value: PointLike) -> None:
+        self._move_point("center_left", value)
+
+    @property
+    def center_right(self) -> Point:
+        """Middle of the right edge of :attr:`bbox`; assign to move it there."""
+        return self._read_point("center_right")
+
+    @center_right.setter
+    def center_right(self, value: PointLike) -> None:
+        self._move_point("center_right", value)
+
+    @property
+    def bottom_left(self) -> Point:
+        """Bottom-left corner of :attr:`bbox`; assign to move it there."""
+        return self._read_point("bottom_left")
+
+    @bottom_left.setter
+    def bottom_left(self, value: PointLike) -> None:
+        self._move_point("bottom_left", value)
+
+    @property
+    def bottom_center(self) -> Point:
+        """Middle of the bottom edge of :attr:`bbox`; assign to move it there."""
+        return self._read_point("bottom_center")
+
+    @bottom_center.setter
+    def bottom_center(self, value: PointLike) -> None:
+        self._move_point("bottom_center", value)
+
+    @property
+    def bottom_right(self) -> Point:
+        """Bottom-right corner of :attr:`bbox`; assign to move it there."""
+        return self._read_point("bottom_right")
+
+    @bottom_right.setter
+    def bottom_right(self, value: PointLike) -> None:
+        self._move_point("bottom_right", value)
+
+
+class BaselinePoints(_Host):
+    """Points on the first baseline of a text, at the left, centre and right of its box."""
+
+    __slots__ = ()
+
+    if TYPE_CHECKING:
+        def _read_point(self, name: str) -> Point: ...
+        def _move_point(self, name: str, value: PointLike) -> None: ...
+
+    @property
+    def baseline_left(self) -> Point:
+        """Where the first baseline meets the left edge of :attr:`bbox`; assign to move it there.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> label = svg.text("Total", font_size=12)
+        >>> label.baseline_left = (10, 50)
+        >>> label.baseline_left
+        Point(x=10.0, y=50.0)
+        """
+        return self._read_point("baseline_left")
+
+    @baseline_left.setter
+    def baseline_left(self, value: PointLike) -> None:
+        self._move_point("baseline_left", value)
+
+    @property
+    def baseline_center(self) -> Point:
+        """Middle of the first baseline across :attr:`bbox`; assign to move it there.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> title = svg.text("Title", font_size=16)
+        >>> title.baseline_center = (50, 30)
+        >>> title.baseline_center
+        Point(x=50.0, y=30.0)
+        """
+        return self._read_point("baseline_center")
+
+    @baseline_center.setter
+    def baseline_center(self, value: PointLike) -> None:
+        self._move_point("baseline_center", value)
+
+    @property
+    def baseline_right(self) -> Point:
+        """Where the first baseline meets the right edge of :attr:`bbox`; assign to move it there.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> price = svg.text("9.99", font_size=12)
+        >>> price.baseline_right = (100, 40)
+        >>> price.baseline_right
+        Point(x=100.0, y=40.0)
+        """
+        return self._read_point("baseline_right")
+
+    @baseline_right.setter
+    def baseline_right(self, value: PointLike) -> None:
+        self._move_point("baseline_right", value)

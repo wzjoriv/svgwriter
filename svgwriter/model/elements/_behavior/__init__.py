@@ -18,10 +18,13 @@ from ._mixins import (
     XmlSpace,
 )
 from ._moves import fitted_box
+from ._points import BaselinePoints, Points
 from ._transformable import children_bbox, offset
 from ._viewport import FitToViewBox, Positioned, positioned_bbox, unsized_error, user_units
+from ._viewport_place import ViewportPlacement
 
 __all__ = [
+    "BaselinePoints",
     "ConditionalAttributes",
     "Convertible",
     "CoreAttributes",
@@ -29,10 +32,12 @@ __all__ = [
     "FitToViewBox",
     "GraphicsElement",
     "PathOperand",
+    "Points",
     "Positioned",
     "PresentationAttributes",
     "StyleAttributes",
     "Transformable",
+    "ViewportPlacement",
     "XLinkAttributes",
     "XmlSpace",
     "children_bbox",
