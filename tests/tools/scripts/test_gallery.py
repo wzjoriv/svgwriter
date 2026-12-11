@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -24,7 +26,7 @@ def test_math_example_is_optional(gallery):
 
 
 def test_failing_optional_example_is_skipped_with_a_one_line_note(gallery, monkeypatch, tmp_path, capsys):
-    monkeypatch.setattr(gallery.subprocess, "run", _failing)
+    monkeypatch.setattr(gallery, "_run_tree", _failing)
     ran = gallery._run_example(gallery.GALLERY["math"], tmp_path / "x", {})
     assert ran is False
     err = capsys.readouterr().err
@@ -32,7 +34,7 @@ def test_failing_optional_example_is_skipped_with_a_one_line_note(gallery, monke
 
 
 def test_failing_required_example_still_raises(gallery, monkeypatch, tmp_path):
-    monkeypatch.setattr(gallery.subprocess, "run", _failing)
+    monkeypatch.setattr(gallery, "_run_tree", _failing)
     with pytest.raises(RuntimeError, match="failed"):
         gallery._run_example(gallery.GALLERY["paint"], tmp_path / "x", {})
 
@@ -45,3 +47,10 @@ def test_every_picture_is_a_file_its_lesson_saves(gallery):
         if picture.file:
             source = "".join(script.read_text(encoding="utf-8") for script in scripts)
             assert f'"{picture.file}"' in source, f"{name}: {picture.example} does not save {picture.file}"
+
+
+def test_a_hanging_example_is_stopped_with_its_children(gallery, monkeypatch, tmp_path):
+    monkeypatch.setattr(gallery, "EXAMPLE_TIMEOUT", 2)
+    code = "import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); time.sleep(60)"
+    with pytest.raises(subprocess.TimeoutExpired):
+        gallery._run_tree([sys.executable, "-c", code], tmp_path, dict(os.environ))
