@@ -51,7 +51,6 @@ SKIPPED = {
     "FaceMetrics": "font metric numbers; their text is the clearest view",
     "GlyphBox": "a glyph measurement record; nothing useful to draw alone",
     "Frame": "an encoder-internal rendered frame",
-    "Video": "reading frames needs ffmpeg; video[i] is an <image>, which previews",
     "Converter": "a conversion plug-in; the converter registry lists them",
     "Project": "project tooling with its own gallery preview",
     "ProjectConfig": "project settings; nothing to draw",
@@ -145,6 +144,7 @@ def _objects() -> dict[str, object]:
         "pattern": svg.registry.pattern.get("stripes")(),
         "marker": svg.registry.marker.get("arrow")(),
         "themes": svg.themes,
+        "footage": svg.Footage.from_array([[[0.2, 0.5, 0.8]] * 4] * 3, fps=1),
     }
     for name in ("animation", "converter", "effect", "event", "filter", "font", "gradient", "interaction",
                  "interpolator", "marker", "path_effect", "pattern", "shape", "size"):

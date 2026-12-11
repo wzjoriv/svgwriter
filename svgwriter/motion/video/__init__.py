@@ -1,52 +1,56 @@
-"""Turning documents into video and GIF files through ffmpeg.
+"""Video: drawings rendered into video files through ffmpeg, and video files read back as footage.
 
-svgwriter does not rasterize by itself. A *renderer* is any callable
-``renderer(document, seconds)`` returning PNG bytes or an
-``(height, width, 4)`` uint8 RGBA array; frames are piped to ``ffmpeg``.
-The ``"skia"`` renderer is built in. A :class:`Scene` subclass bundles a
-drawing, its ``update`` and its settings, so one file can hold several
-animations.
+``doc.to_video()`` and ``scene.to_video()`` render frame by frame and return a :class:`Footage`, kept in a
+cache by content so the same video is never rendered twice (:func:`clear_cache` empties it);
+``doc.save("x.mp4")`` saves one directly. A *renderer* is any callable ``renderer(document, seconds)``
+returning PNG bytes or an ``(height, width, 4)`` uint8 RGBA array; ``"skia"`` is built in. A
+:class:`Scene` subclass bundles a drawing, its ``update`` and its settings, so one file can hold several
+animations. :class:`Footage` reads video files lazily, and :class:`Video` places footage in a drawing.
 
 Example
 -------
 >>> import svgwriter as svg
->>> doc = svg.Document(64, 64)
->>> dot = doc.circle(32, 32, 4, fill="tomato")
->>> def grow(document, t):
-...     dot.r = 4 + 20 * t
->>> doc.render_animation("grow.gif", fps=12, duration=1, renderer="skia", update=grow)  # doctest: +SKIP
+>>> class Grow(svg.Scene):
+...     width, height, duration = 64, 64, 1.0
+...     def build(self, doc):
+...         self.dot = doc.circle(32, 32, 4, fill="tomato")
+...     def update(self, seconds):
+...         self.dot.r = 4 + 20 * seconds
+>>> Grow().to_video().save("grow.mp4")  # doctest: +SKIP
 """
 
 from __future__ import annotations
 
 from . import per_frame
+from ._cache import clear_cache
 from ._ffmpeg import find_ffmpeg
 from .animation import (
     DEFAULT_FPS,
     animation_duration,
     iter_frames,
-    render_animation,
     renderers,
 )
+from .element import Video
+from .footage import Footage
 from .frames import Frame, RGBAArray, frame_times
 from .loader import load_scenes
-from .reader import Video
 from .scene import Scene
 
 __all__ = [
     "Scene",
     "per_frame",
+    "Footage",
     "Video",
     "DEFAULT_FPS",
     "renderers",
     "Frame",
     "RGBAArray",
     "animation_duration",
+    "clear_cache",
     "find_ffmpeg",
     "frame_times",
     "iter_frames",
     "load_scenes",
-    "render_animation",
 ]
 
 

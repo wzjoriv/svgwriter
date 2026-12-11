@@ -1,0 +1,164 @@
+"""
+Scene output: rendering a scene into video, and saving it as video, frames or a baked document.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from ._constants import BAKE_DOCUMENTS, SCENE_FORMAT, VIDEO_FORMATS
+from ._write import write_frames
+from .rendering import render_video
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    from ...document import Document
+    from ...types import PathLike, Renderer
+    from .footage import Footage
+    from .frames import Frame
+
+__all__ = ["SceneOutput"]
+
+
+class SceneOutput:
+    """:meth:`to_video` and :meth:`save`, mixed into :class:`~svgwriter.Scene`."""
+
+    name: str
+    fps: float
+    duration: float | None
+
+    if TYPE_CHECKING:
+        @property
+        def document(self) -> Document: ...
+
+        def _advance(self, document: Document, seconds: float) -> None: ...
+
+        def _renderer(self) -> Renderer | str: ...
+
+        def bake(self, fps: float | None = None, *, duration: float | None = None) -> Document: ...
+
+        def frames(self, *, fps: float | None = None, duration: float | None = None,
+                   renderer: Renderer | str | None = None) -> Iterator[Frame]: ...
+
+    def to_video(self, *, fps: float | None = None, duration: float | None = None,
+                 renderer: Renderer | str | None = None, format: str = SCENE_FORMAT, ffmpeg: str | None = None,
+                 cache: bool = True) -> Footage:
+        """Render the scene frame by frame into a video, kept in the video cache.
+
+        Parameters
+        ----------
+        fps : float, optional
+            Overrides the class's ``fps``.
+        duration : float, optional
+            Overrides the class's ``duration``.
+        renderer : callable or str, optional
+            Overrides the class's ``renderer``.
+        format : str, optional
+            ``"mp4"``, ``"webm"``, ``"mov"``, ``"m4v"``, ``"gif"`` or ``"apng"``. Defaults to ``"mp4"``.
+        ffmpeg : str, optional
+            The ffmpeg executable. Defaults to ``SVGWRITER_FFMPEG``, else ``ffmpeg`` on ``PATH``.
+        cache : bool, optional
+            Keep the video in the cache, and reuse it when every frame would come out the same.
+            Defaults to True.
+
+        Returns
+        -------
+        Footage
+            The video; ``.save(path)`` copies it out.
+
+        Raises
+        ------
+        FFmpegNotFoundError
+            Before rendering anything, when ffmpeg is missing (a GIF is made without it).
+        FFmpegError
+            When ffmpeg fails.
+        ValueError
+            If the format is not a video format, or no duration is set and the drawing has no SMIL
+            animation.
+
+        See Also
+        --------
+        save : Save in one step.
+        svgwriter.video.clear_cache : Empty the cache.
+
+        Notes
+        -----
+        The cache key is a hash of the drawing at every frame time (after :meth:`update` and the per-frame
+        animations), the frame rate, the renderer's name and the svgwriter version. A custom renderer is
+        known only by its name, so pass ``cache=False`` while changing one.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> class Grow(svg.Scene):
+        ...     width, height, duration = 40, 40, 1.0
+        ...     def build(self, doc):
+        ...         self.dot = doc.circle(20, 20, 4, fill="tomato")
+        ...     def update(self, seconds):
+        ...         self.dot.r = 4 + 12 * seconds
+        >>> footage = Grow().to_video()  # doctest: +SKIP
+        >>> footage.save("grow.mp4")  # doctest: +SKIP
+        """
+        return render_video(self.document, fps=fps or self.fps, duration=duration or self.duration,
+                            renderer=renderer or self._renderer(), update=self._advance, format=format,
+                            ffmpeg=ffmpeg, cache=cache)
+
+    def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
+             renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
+        """Render the scene into a video, or bake it into an animated SVG or PowerPoint deck.
+
+        Parameters
+        ----------
+        path : str or path-like, optional
+            Output file; the extension picks the format: ``.mp4``, ``.webm``, ``.mov``, ``.m4v``, ``.gif``
+            and ``.apng`` go through :meth:`to_video` and its cache; ``.png`` writes numbered frames;
+            ``.svg``, ``.svgz``, ``.html`` and ``.pptx`` save :meth:`bake`'s document, without ffmpeg;
+            anything else is left to ffmpeg. Defaults to ``<name>.mp4`` in the current folder.
+        fps : float, optional
+            Overrides the class's ``fps`` (the sampling rate when baking).
+        duration : float, optional
+            Overrides the class's ``duration``.
+        renderer : callable or str, optional
+            Overrides the class's ``renderer``.
+        ffmpeg : str, optional
+            The ffmpeg executable. Defaults to ``ffmpeg`` on ``PATH``.
+
+        Returns
+        -------
+        pathlib.Path
+            The written file, or the pattern of the numbered frames.
+
+        Raises
+        ------
+        FFmpegNotFoundError
+            Before rendering anything, when ffmpeg is missing.
+        FFmpegError
+            When ffmpeg fails.
+
+        See Also
+        --------
+        to_video : The video as footage.
+        frames : The frames without encoding.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> class Still(svg.Scene):
+        ...     width, height, duration = 8, 6, 1.0
+        >>> Still().save("still.mp4", ffmpeg="no-such-ffmpeg")
+        Traceback (most recent call last):
+        ...
+        svgwriter.errors.FFmpegNotFoundError: ...
+        """
+        target = Path(path) if path is not None else Path(f"{self.name}.{SCENE_FORMAT}")
+        suffix = target.suffix.lower()
+        if suffix in BAKE_DOCUMENTS:
+            self.bake(fps, duration=duration).save(target)
+            return target
+        if suffix in VIDEO_FORMATS:
+            return self.to_video(fps=fps, duration=duration, renderer=renderer, format=suffix,
+                                 ffmpeg=ffmpeg).save(target)
+        return write_frames(lambda: self.frames(fps=fps, duration=duration, renderer=renderer), target,
+                            fps or self.fps, ffmpeg=ffmpeg)

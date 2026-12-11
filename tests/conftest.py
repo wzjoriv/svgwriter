@@ -84,6 +84,14 @@ def cmyk_press() -> bytes:
     return Profile.from_space(Press()).to_bytes()
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _private_video_cache(tmp_path_factory: pytest.TempPathFactory) -> object:
+    """Keep the videos tests render out of the user's video cache."""
+    os.environ["SVGWRITER_VIDEO_CACHE"] = str(tmp_path_factory.mktemp("video-cache"))
+    yield
+    os.environ.pop("SVGWRITER_VIDEO_CACHE", None)
+
+
 @pytest.fixture(autouse=True)
 def _restore_registries() -> object:
     """Undo registrations a test or a docs example makes, so names never leak into later tests."""

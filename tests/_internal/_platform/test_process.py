@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import pytest
 
@@ -64,3 +65,26 @@ def test_watchdog_fires_only_while_fed():
         sleeper.wait(30)
     assert dog.fired
 
+
+def test_hung_ffmpeg_is_stopped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from svgwriter.errors import FFmpegError
+    from svgwriter.motion.video import _sources
+
+    script = tmp_path / "hang.py"
+    script.write_text("import time; time.sleep(60)\n", encoding="utf-8")
+    if os.name == "nt":
+        fake = tmp_path / "ffmpeg.cmd"
+        fake.write_text(f'@"{sys.executable}" "{script}" %*\n', encoding="utf-8")
+    else:
+        fake = tmp_path / "ffmpeg"
+        fake.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{script}" "$@"\n', encoding="utf-8")
+        fake.chmod(0o755)
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(b"")
+    monkeypatch.setattr(_sources, "PROBE_TIMEOUT", 0.5)
+    started = time.monotonic()
+    import svgwriter as svg
+
+    with pytest.raises(FFmpegError, match="was stopped"):
+        len(svg.Footage(video, ffmpeg=str(fake)))
+    assert time.monotonic() - started < 20

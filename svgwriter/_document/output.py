@@ -25,7 +25,8 @@ if TYPE_CHECKING:
     from ..document import Document
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Image, Svg
-    from ..types import ColorLike, PathLike, Renderer, Update
+    from ..motion.video.footage import Footage
+    from ..types import ColorLike, PathLike, Renderer
 
 
 E = TypeVar("E", bound=Element)
@@ -186,7 +187,7 @@ class Output:
 
         See Also
         --------
-        render_animation : Uses this for each frame, so SMIL plays without ``update``.
+        to_video : Uses this for each frame.
 
         Notes
         -----
@@ -404,11 +405,19 @@ class Output:
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
 
-    def save(self, target: PathLike | TextSink, *, format: str | None = None, **options: Any) -> None:
+    @overload
+    def save(self, target: PathLike, *, format: str | None = None, **options: Any) -> FilePath: ...
+
+    @overload
+    def save(self, target: TextSink, *, format: str | None = None, **options: Any) -> None: ...
+
+    def save(self, target: PathLike | TextSink, *, format: str | None = None, **options: Any) -> FilePath | None:
         """Write to a path or text stream; the format follows *format* or the file extension.
 
         ``.svg`` (and text streams) write SVG text with :class:`~svgwriter.formats.io.SerializeOptions`;
         other extensions use :mod:`svgwriter.formats.export` (``.png``, ``.pdf``, ``.tikz``, ...).
+        ``.mp4``, ``.webm``, ``.mov`` and ``.m4v`` render the SMIL animation as video through
+        :meth:`to_video`, taking its options (``fps=``, ``duration=``, ...).
 
         Parameters
         ----------
@@ -419,6 +428,11 @@ class Output:
             extension of `target`, or SVG for streams.
         **options
             Serializer or exporter options.
+
+        Returns
+        -------
+        pathlib.Path or None
+            The file written; None for a text stream.
 
         See Also
         --------
@@ -431,15 +445,16 @@ class Output:
         >>> from svgwriter import Document, Rect
         >>> doc = Document(10, 10)
         >>> doc.save("figure.pdf")  # doctest: +SKIP
+        PosixPath('figure.pdf')
         """
         if format is None and (not isinstance(target, (str, os.PathLike))
                                or str(target).lower().endswith(".svg")):
             with self._prepared():
                 self.root.save(target, **options)
-            return
+            return FilePath(target) if isinstance(target, (str, os.PathLike)) else None
         from ..formats.export import save
 
-        save(self, target, format, **options)  # type: ignore[arg-type]
+        return save(self, target, format, **options)  # type: ignore[arg-type]
 
     def export(self, format: str, **options: Any) -> bytes | str:
         """This document in *format* (``"png"``, ``"pdf"``, ``"tikz"``, ... or an extension).
@@ -659,7 +674,7 @@ class Output:
         >>> from svgwriter import Document
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "a.svg"
-        ...     Document(10, 10).save(path)
+        ...     _ = Document(10, 10).save(path)
         ...     print(len(Document.open(path)))
         0
         """
@@ -742,60 +757,66 @@ class Output:
 
         await write_async(self.root, path, **options)
 
-    def render_animation(
+    def to_video(
         self,
-        path: PathLike,
         *,
         fps: float = DEFAULT_FPS,
         duration: float | None = None,
-        renderer: Renderer | str | None = None,
-        update: Update | None = None,
+        renderer: Renderer | str = "skia",
+        format: str = "mp4",
         ffmpeg: str | None = None,
-    ) -> FilePath:
-        """Render frames through *renderer* and encode them with ffmpeg.
+        cache: bool = True,
+    ) -> Footage:
+        """Render the document's SMIL animation frame by frame into a video, kept in the video cache.
 
-        See :func:`svgwriter.motion.video.render_animation` for the parameters.
-        ffmpeg is located before any frame is rendered.
+        For motion written in Python, use a :class:`~svgwriter.Scene`, which has the same method.
 
         Parameters
         ----------
-        path : str or os.PathLike
-            Output file; the extension picks the encoder.
         fps : float, optional
             Frames per second. Defaults to 30.0.
         duration : float, optional
             Seconds to render. Defaults to the end of the document's SMIL animations.
         renderer : callable or str, optional
-            A renderer, a registered name such as ``"skia"`` or ``"module:function"``.
-            Defaults to None, which raises; there is no default renderer.
-        update : callable, optional
-            ``update(document, seconds)`` called before each frame. Defaults to None.
+            ``renderer(document, seconds)`` returning PNG bytes or an RGBA array, a registered name or
+            ``"module:function"``. Defaults to ``"skia"``.
+        format : str, optional
+            ``"mp4"``, ``"webm"``, ``"mov"``, ``"m4v"``, ``"gif"`` or ``"apng"``. Defaults to ``"mp4"``.
         ffmpeg : str, optional
-            The ffmpeg executable. Defaults to ``ffmpeg`` found on ``PATH``.
+            The ffmpeg executable. Defaults to ``SVGWRITER_FFMPEG``, else ``ffmpeg`` on ``PATH``.
+        cache : bool, optional
+            Keep the video in the cache, and reuse it when the document and settings are unchanged.
+            Defaults to True.
 
         Returns
         -------
-        pathlib.Path
-            The written file.
+        Footage
+            The video; ``.save(path)`` copies it out.
 
         Raises
         ------
         FFmpegNotFoundError
-            When ffmpeg is missing.
+            Before rendering anything, when ffmpeg is missing (a GIF is made without it).
         FFmpegError
             When ffmpeg fails.
+        ValueError
+            If the format is not a video format, or no duration is given and the document has no SMIL
+            animation with a plain ``dur``.
 
         See Also
         --------
-        svgwriter.motion.video.iter_frames : The frames without encoding.
+        save : ``doc.save("x.mp4")`` renders and saves in one step.
+        svgwriter.video.clear_cache : Empty the cache.
 
         Examples
         --------
-
-        >>> from svgwriter import Document, Rect
-        >>> doc = Document(8, 6)
-        >>> doc.render_animation("out.gif", duration=1, renderer="skia")  # doctest: +SKIP
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> doc.circle(20, 20, 8, fill="tomato").animate.fade_in(dur=1)  # doctest: +ELLIPSIS
+        <...>
+        >>> doc.to_video(fps=12).save("fade.mp4")  # doctest: +SKIP
         """
-        from ..motion.video.animation import render_animation
+        from ..motion.video.rendering import render_video
 
-        return render_animation(cast("Document", self), path, fps=fps, duration=duration, renderer=renderer, update=update, ffmpeg=ffmpeg)
+        return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
+                            ffmpeg=ffmpeg, cache=cache)
