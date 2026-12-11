@@ -81,6 +81,10 @@ class SerializeOptions:
         stay as ``<g>`` groups, ``<sodipodi:namedview>`` goes) and any other foreign namespace, such as
         metadata svgwriter may add; components are written as the elements they draw, without the
         ``svgwriter:`` data that rebuilds them on opening. Defaults to False.
+    reopen : bool, optional
+        Write the ``svgwriter:`` data that rebuilds components as objects when the file is opened. False
+        leaves only that data out (``str(element)`` does, to keep the markup readable); other namespaces
+        stay. Defaults to True.
 
     See Also
     --------
@@ -104,6 +108,7 @@ class SerializeOptions:
     compact_paths: bool = False
     namespaces: dict[str, str] = field(default_factory=default_namespaces)
     plain: bool = False
+    reopen: bool = True
     newline: str = field(init=False, default="\n")
 
     def __post_init__(self, pretty: bool) -> None:
@@ -175,7 +180,7 @@ class Writer:
         declared: dict[str, str] = {}
         if element.tag == "svg" and not isinstance(element, UnknownElement):
             declared.update(self.options.namespaces)
-        found: list[Element] | None = None if self.options.plain else []
+        found: list[Element] | None = None if self.options.plain or not self.options.reopen else []
         prefixes, attribute_uris, element_uris = used_namespaces(element, found)
         self._components = save_data(found, self.options.precision) if found else {}
         if self._components:
