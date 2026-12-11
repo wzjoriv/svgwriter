@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from ...document import Document
-from ...model.elements import Element
+from ...model.elements import Element, Svg
 from ._constants import GAP
 
 __all__ = ["document_of", "side_by_side"]
@@ -25,7 +25,7 @@ def document_of(item: Any, seconds: float | None = None) -> Document:
     if isinstance(item, Document):
         page = item
     elif isinstance(item, Element):
-        page = Document(root=item.clone()) if item.tag == "svg" and item.parent is None else item._preview()
+        page = Document(root=item.clone()) if isinstance(item, Svg) and item.parent is None else item._preview()
     elif hasattr(item, "__svgwriter__") and not hasattr(item, "_repr_svg_"):
         return document_of(item.__svgwriter__(), seconds)
     else:

@@ -40,8 +40,14 @@ def _color(value: Any) -> Color | None:
 
 
 def _number(value: Any) -> float | Length | None:
-    if isinstance(value, Length) or isinstance(value, Real) and not isinstance(value, bool):
+    if isinstance(value, Length):
         return value
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int | float):
+        return value
+    if isinstance(value, Real):
+        return float(value)
     if isinstance(value, str):
         try:
             return float(value) if "." in value else int(value)
