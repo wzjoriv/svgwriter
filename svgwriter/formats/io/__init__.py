@@ -9,7 +9,8 @@ from __future__ import annotations
 import importlib
 from typing import TYPE_CHECKING, Any
 
-from .writer import SerializeOptions, Writer, iter_chunks, to_string, write
+from .options import SerializeOptions
+from .writer import Writer, iter_chunks, to_string, write
 
 if TYPE_CHECKING:
     from ._async import aiter_chunks, write_async, write_many_async

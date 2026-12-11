@@ -215,7 +215,7 @@ def test_pixels_and_image_encode_tables(format: str) -> None:
 
 def test_encode_unknown_format_still_raises() -> None:
     with pytest.raises(ValueError):
-        Pixels.from_array(np.zeros((1, 1, 3))).encode("tiff")
+        Pixels.from_array(np.zeros((1, 1, 3))).encode("xyz")
 
 
 @pytest.mark.parametrize(("name", "magic"), [("a.bmp", b"BM"), ("a.gif", b"GIF89a"), ("a.ppm", b"P6"),

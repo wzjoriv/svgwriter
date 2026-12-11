@@ -12,8 +12,8 @@ from typing import Any
 import click
 
 from ...document import Document
+from ...formats.io.options import SerializeOptions
 from ...formats.io.parser import Strictness, parse_file
-from ...formats.io.writer import SerializeOptions
 from ...library import registry
 from ...model.elements.core import Category, Element
 from ._constants import CANVAS_MARGIN, DEFAULT_CANVAS, DRAW_LAYOUTS, SIZE_COLUMN, STROKE_WIDTH

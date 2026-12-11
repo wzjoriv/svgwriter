@@ -65,7 +65,8 @@ from .aliases import set as set
 from .document import Document
 from .formats import Format, export
 from .formats import io as io
-from .formats.io.writer import SerializeOptions, to_string, write
+from .formats.io.options import SerializeOptions
+from .formats.io.writer import to_string, write
 from .library import charts as charts
 from .library import (
     colors,

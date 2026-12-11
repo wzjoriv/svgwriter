@@ -16,6 +16,7 @@ __all__ = [
     "COMPONENT_SAVED",
     "DEFAULT_ENCODING",
     "DEVICE_MARKERS",
+    "INK_SUFFIX",
     "ICC_MEDIA_TYPE",
     "FOREIGN_PREFIX",
     "LEADING_ATTRIBUTES",
@@ -29,6 +30,7 @@ CHUNKS_PER_YIELD: Final = 64
 
 DEFAULT_ENCODING = "utf-8"
 DEVICE_MARKERS: Final = ("device-cmyk(", "icc-color(")
+INK_SUFFIX: Final = "-ink"
 ICC_MEDIA_TYPE: Final = "data:application/vnd.iccprofile"
 FOREIGN_PREFIX = "ns"
 LEADING_ATTRIBUTES: Final = (
