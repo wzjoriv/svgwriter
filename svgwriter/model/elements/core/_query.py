@@ -7,6 +7,8 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, TypeVar, cast, overload
 
+from ...._internal._generation import generation
+
 if TYPE_CHECKING:
     from ._element import Element
 
@@ -148,7 +150,9 @@ class Queryable(_Host):
         >>> g.get_element_by_id("dot").tag
         'circle'
         """
-        index = self.__dict__.get("_id_index")
+        stamp, index = self.__dict__.get("_id_index", (None, None))
+        if index is not None and stamp is generation():
+            return index.get(element_id)
         found = index.get(element_id) if index is not None else None
         if found is not None and found.get("id") == element_id and _within(found, cast("Element", self)):
             return found
@@ -157,7 +161,7 @@ class Queryable(_Host):
             key = element.get("id")
             if key is not None:
                 index.setdefault(str(key), element)
-        self.__dict__["_id_index"] = index
+        self.__dict__["_id_index"] = (generation(), index)
         return index.get(element_id)
 
     @property

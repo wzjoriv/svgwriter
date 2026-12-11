@@ -52,7 +52,7 @@ def expand_image_patterns(root: Element) -> None:
     from .._tree import resolve
 
     for leaf in list(root.iter()):
-        pattern = resolve(leaf, leaf.attributes.get("fill")) if isinstance(leaf, PathOperand) else None
+        pattern = resolve(leaf, leaf.attributes.get("fill"), paint=True) if isinstance(leaf, PathOperand) else None
         if (isinstance(pattern, Pattern) and leaf.parent is not None
                 and (pattern.get("viewBox") is not None or any(e.tag == "image" for e in pattern.iter()))):
             try:

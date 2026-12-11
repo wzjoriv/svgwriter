@@ -99,7 +99,7 @@ def user_space_patterns(root: Element) -> None:
     serial = 0
     for element in list(root.iter()):
         for name in PAINT_PROPERTIES:
-            pattern = resolve(element, element.attributes.get(name))
+            pattern = resolve(element, element.attributes.get(name), paint=True)
             if pattern is None or pattern.tag != "pattern" or id(pattern) in rewritten:
                 continue
             try:

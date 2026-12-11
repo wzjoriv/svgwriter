@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 __all__ = ["ancestors", "attach_cursor", "clip_outline", "cursor_of", "element_list", "replace_in_parent", "resolve", "settle_parent"]
 
 
-def resolve(element: Element, value: Any) -> Element | None:
+def resolve(element: Element, value: Any, *, paint: bool = False) -> Element | None:
     """The element an attribute value refers to, if it can be found.
 
     Parameters
@@ -26,6 +26,9 @@ def resolve(element: Element, value: Any) -> Element | None:
         The element holding the value; its root is searched for ids.
     value : object
         A reference, ``#id``, ``url(#id)`` text (a paint fallback after it is ignored), or None.
+    paint : bool, optional
+        *value* is a paint, so only ``url(#id)`` refers to an element and ``#rrggbb`` stays a colour.
+        Defaults to False.
 
     Returns
     -------
@@ -41,6 +44,8 @@ def resolve(element: Element, value: Any) -> Element | None:
     'circle'
     >>> resolve(g, "url(#dot) red").tag
     'circle'
+    >>> resolve(g, "#dot", paint=True) is None
+    True
     """
     from ..model.elements.core import Element
 
@@ -53,6 +58,8 @@ def resolve(element: Element, value: Any) -> Element | None:
     text = str(value.svg_value() if hasattr(value, "svg_value") else value).strip()
     if text.startswith("url(") and ")" in text:
         text = text[4:text.index(")")].strip("'\" ")
+    elif paint:
+        return target if isinstance(target, Element) else None
     found = root.get_element_by_id(text[1:]) if text.startswith("#") else None
     return found if found is not None or not isinstance(target, Element) else target
 
