@@ -102,7 +102,7 @@ for index in range(2):
                                         text_fill="#292524"))
     column.top_left = headline.bottom_left + (index * (COLUMN + GAP), 16)
 side = magazine.add(badge.clone())
-side.top_right = (page.right - MARGIN, column.top)
+side.center_right = page.center_right + (-MARGIN, 0)
 rule = magazine.line(0, 0, 2 * COLUMN + GAP, 0, stroke="#d6d3d1")
 rule.top_left = (headline.left, column.bottom + 16)
 quote = magazine.add(svg.TextBlock(QUOTE, width=rule.bbox.width, align="center", font_size=16, font_style="italic",
