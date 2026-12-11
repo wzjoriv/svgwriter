@@ -285,6 +285,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -401,9 +402,9 @@
 
         <span class="k">return</span> <span class="n">center_arc_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-<div class="viewcode-block" id="CenterArc.point_at">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.CenterArc.point_at">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">point_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<div class="viewcode-block" id="CenterArc.at">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.CenterArc.at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the point at parameter `t` along the arc.</span>
 
 <span class="sd">        Parameters</span>
@@ -421,7 +422,7 @@
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.pathdata import endpoint_to_center</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Point</span>
 <span class="sd">        &gt;&gt;&gt; arc = endpoint_to_center(Point(0, 0), Point(10, 0), 5, 5, 0, False, True)</span>
-<span class="sd">        &gt;&gt;&gt; p = arc.point_at(0.5)</span>
+<span class="sd">        &gt;&gt;&gt; p = arc.at(0.5)</span>
 <span class="sd">        &gt;&gt;&gt; round(p.x, 6), round(p.y, 6)</span>
 <span class="sd">        (5.0, -5.0)</span>
 <span class="sd">        """</span>
@@ -456,7 +457,7 @@
 <span class="sd">        &gt;&gt;&gt; len(arc.sample(4))</span>
 <span class="sd">        5</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">point_at</span><span class="p">(</span><span class="n">i</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">i</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span></div>
 </div>
 
 

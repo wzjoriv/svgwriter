@@ -285,6 +285,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -420,6 +421,10 @@
 <span class="sd">        stay as ``&lt;g&gt;`` groups, ``&lt;sodipodi:namedview&gt;`` goes) and any other foreign namespace, such as</span>
 <span class="sd">        metadata svgwriter may add; components are written as the elements they draw, without the</span>
 <span class="sd">        ``svgwriter:`` data that rebuilds them on opening. Defaults to False.</span>
+<span class="sd">    reopen : bool, optional</span>
+<span class="sd">        Write the ``svgwriter:`` data that rebuilds components as objects when the file is opened. False</span>
+<span class="sd">        leaves only that data out (``str(element)`` does, to keep the markup readable); other namespaces</span>
+<span class="sd">        stay. Defaults to True.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -443,6 +448,7 @@
     <span class="n">compact_paths</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">namespaces</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">default_namespaces</span><span class="p">)</span>
     <span class="n">plain</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">reopen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">newline</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pretty</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -517,7 +523,7 @@
         <span class="n">declared</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"svg"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">UnknownElement</span><span class="p">):</span>
             <span class="n">declared</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">namespaces</span><span class="p">)</span>
-        <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plain</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plain</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">reopen</span> <span class="k">else</span> <span class="p">[]</span>
         <span class="n">prefixes</span><span class="p">,</span> <span class="n">attribute_uris</span><span class="p">,</span> <span class="n">element_uris</span> <span class="o">=</span> <span class="n">used_namespaces</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_components</span> <span class="o">=</span> <span class="n">save_data</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">precision</span><span class="p">)</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_components</span><span class="p">:</span>

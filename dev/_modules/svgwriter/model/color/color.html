@@ -285,6 +285,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -348,7 +349,6 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLOR_ALIASES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span><span class="p">,</span> <span class="n">color_swatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">N</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._adjust</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorAdjustments</span>
@@ -364,7 +364,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._css</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorText</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._difference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorDifference</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._maths</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorMaths</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._named</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._named</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span><span class="p">,</span> <span class="n">standard_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_function</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tones</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorTones</span>
 
@@ -665,7 +665,7 @@
     <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
         <span class="n">icc</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="p">[:</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span>
-    <span class="n">lowered</span> <span class="o">=</span> <span class="n">COLOR_ALIASES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+    <span class="n">lowered</span> <span class="o">=</span> <span class="n">standard_name</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">lowered</span> <span class="ow">in</span> <span class="n">NAMED_COLORS</span><span class="p">:</span>
         <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">NAMED_COLORS</span><span class="p">[</span><span class="n">lowered</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">icc</span><span class="o">=</span><span class="n">icc</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">lowered</span><span class="p">)</span>

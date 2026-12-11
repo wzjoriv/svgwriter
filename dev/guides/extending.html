@@ -286,6 +286,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
@@ -412,7 +413,7 @@ what svgwriter takes.</p>
 <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'neonn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'neon'?</span> <span class="pre">(svg.registry.effect</span> <span class="pre">adds</span> <span class="pre">one)</span></code>.</p>
 <p>The catalogues you browse (<code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, …) look entries
 up, built-in and registered alike; adding one always goes through <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>.
-<code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry.</p>
+<code class="docutils literal notranslate"><span class="pre">getattr(svg.registry,</span> <span class="pre">kind)</span></code> is the registry of a kind held in a variable.</p>
 </section>
 <section id="the-registries">
 <h2>The registries<a class="headerlink" href="#the-registries" title="Link to this heading">¶</a></h2>
@@ -616,7 +617,7 @@ up, built-in and registered alike; adding one always goes through <code class="d
 
 <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span>
                    <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">)]:</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">getattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

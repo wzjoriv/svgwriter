@@ -285,6 +285,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -351,6 +352,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ANGLE_RE</span><span class="p">,</span>
     <span class="n">ANGLE_SPELLINGS</span><span class="p">,</span>
+    <span class="n">ANGLE_UNITS</span><span class="p">,</span>
     <span class="n">DEGREES_PER</span><span class="p">,</span>
     <span class="n">EQUAL_DIGITS</span><span class="p">,</span>
     <span class="n">FULL_TURN_DEGREES</span><span class="p">,</span>
@@ -387,7 +389,8 @@
 <span class="sd">        The magnitude.</span>
 <span class="sd">    unit : str, optional</span>
 <span class="sd">        ``"deg"``, ``"rad"``, ``"grad"`` or ``"turn"``, or a spelled-out name</span>
-<span class="sd">        (``"degrees"``, ``"radians"``, ``"gon"``, ``"turns"``, ...). Defaults to "deg".</span>
+<span class="sd">        (``"degrees"``, ``"radians"``, ``"gon"``, ``"turns"``, ...). Units an angle doesn't keep</span>
+<span class="sd">        (``"arcmin"``, ``"arcsec"``, ``"mrad"``, ``"right"``, ...) become degrees or radians. Defaults to "deg".</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -396,8 +399,8 @@
 <span class="sd">    (90.0, '1.5236rad')</span>
 <span class="sd">    &gt;&gt;&gt; svg.rect(0, 0, 4, 2).rotate(svg.rad(math.pi / 2)).matrix.decompose().angle</span>
 <span class="sd">    90.0</span>
-<span class="sd">    &gt;&gt;&gt; str(Angle(2, "radians"))</span>
-<span class="sd">    '2rad'</span>
+<span class="sd">    &gt;&gt;&gt; str(Angle(2, "radians")), str(Angle.parse("30'"))</span>
+<span class="sd">    ('2rad', '0.5deg')</span>
 <span class="sd">    """</span>
 
     <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
@@ -410,9 +413,13 @@
         <span class="k">return</span> <span class="n">angle_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">unit</span> <span class="o">=</span> <span class="n">ANGLE_SPELLINGS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-        <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown angle unit </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">!r}</span><span class="s2">; use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DEGREES_PER</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">spelling</span> <span class="o">=</span> <span class="n">ANGLE_SPELLINGS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">spelling</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown angle unit </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">!r}</span><span class="s2">; use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ANGLE_UNITS</span><span class="p">)</span><span class="si">}</span><span class="s2"> or a "</span>
+                             <span class="s2">"spelled-out name (</span><span class="se">\"</span><span class="s2">degrees</span><span class="se">\"</span><span class="s2">, </span><span class="se">\"</span><span class="s2">radians</span><span class="se">\"</span><span class="s2">, ...)"</span><span class="p">)</span>
+        <span class="n">unit</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">ANGLE_UNITS</span><span class="p">[</span><span class="n">spelling</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">scale</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Angle.parse">

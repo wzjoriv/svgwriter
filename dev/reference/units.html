@@ -286,6 +286,7 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
@@ -368,7 +369,8 @@ angles gives a <cite>~svgwriter.model.units.quantities.Quantity</cite>.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The magnitude.</p></li>
 <li><p><strong>unit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;deg&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rad&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;grad&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;turn&quot;</span></code>, or a spelled-out name
-(<code class="docutils literal notranslate"><span class="pre">&quot;degrees&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;radians&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gon&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;turns&quot;</span></code>, …). Defaults to “deg”.</p></li>
+(<code class="docutils literal notranslate"><span class="pre">&quot;degrees&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;radians&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gon&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;turns&quot;</span></code>, …). Units an angle doesn’t keep
+(<code class="docutils literal notranslate"><span class="pre">&quot;arcmin&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;arcsec&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;mrad&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>, …) become degrees or radians. Defaults to “deg”.</p></li>
 </ul>
 </dd>
 </dl>
@@ -378,8 +380,8 @@ angles gives a <cite>~svgwriter.model.units.quantities.Quantity</cite>.</p>
 <span class="go">(90.0, '1.5236rad')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rad</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">decompose</span><span class="p">()</span><span class="o">.</span><span class="n">angle</span>
 <span class="go">90.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Angle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"radians"</span><span class="p">))</span>
-<span class="go">'2rad'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Angle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"radians"</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">Angle</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"30'"</span><span class="p">))</span>
+<span class="go">('2rad', '0.5deg')</span>
 </pre></div>
 </div>
 <dl class="py attribute">
