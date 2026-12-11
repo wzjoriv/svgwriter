@@ -494,3 +494,7 @@ def test_typed_names_match_the_builtins() -> None:
                 nested = len(field.group(1)) > 4
                 found.add(f"{group}.{field.group(2)}" if nested else field.group(2))
         assert found == expected, f"{path.name} is stale: run python scripts/dev.py svgwriter component-names write"
+
+
+def test_paths_namespace_lists_only_shapes_and_browsing() -> None:
+    assert not {"COMPONENTS", "SHAPES", "OUTLINES", "Outline", "browsing", "describe_component"} & set(dir(svg.paths))

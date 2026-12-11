@@ -8,8 +8,10 @@ saved file opens as the class again.
 
 from __future__ import annotations
 
-from ..._internal._component import COMPONENTS, describe_component
-from ..._internal._presets import SHAPES, browsing
+from ..._internal._component import COMPONENTS as _COMPONENTS
+from ..._internal._component import describe_component as _describe_component
+from ..._internal._presets import SHAPES as _SHAPES
+from ..._internal._presets import browsing as _browsing
 from ._callouts import OUTLINES as OUTLINES
 from ._callouts import Outline as Outline
 from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
@@ -55,12 +57,12 @@ for _cls, _preview in (
         (Gear, (0, 0, 20)), (Arrow, (0, 0, 40, 0)), (Heart, (0, 0, 20)), (Spiral, lambda: Spiral(0, 0, turns=3, start_radius=1, end_radius=20, fill="none", stroke="currentColor")),
         (Wave, lambda: Wave(0, 0, 60, amplitude=6, wavelength=20, fill="none", stroke="currentColor")),
         (Cross, (0, 0, 20))):
-    describe_component(_cls, category="shapes", preview=_preview)
-SHAPES.seal()
-COMPONENTS.seal()
-list, get, swatches = browsing(SHAPES, __name__)
+    _describe_component(_cls, category="shapes", preview=_preview)
+_SHAPES.seal()
+_COMPONENTS.seal()
+list, get, swatches = _browsing(_SHAPES, __name__)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals())
+__dir__ = _public_dir(globals(), hidden=("OUTLINES", "Outline"))
