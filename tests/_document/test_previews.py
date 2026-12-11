@@ -21,6 +21,8 @@ SKIPPED = {
     "ComponentGroup": "a namespace of component names (svg.components.charts); its listing is its repr",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
+    "LiveTab": "the browser tab show() updates; it displays drawings rather than being one",
+    "BrowserBackend": "the explore panel in a browser tab; nothing to draw",
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",

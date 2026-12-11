@@ -21,20 +21,24 @@ from typing import Any
 from ..._internal import _platform
 from ...model.theme import Theme
 from ...motion.video import Scene
+from .._live import (
+    DISCONNECTS,
+    PAGE_SCRIPT,
+    PAGE_STYLE,
+    PAGE_TEMPLATE,
+    VERSION_POLL_MS,
+    controls_form,
+    readouts,
+)
 from ..widgets import Control, controls_of
 from ._build import View, page_views, scene_views, write_outputs
 from ._config import ProjectConfig, read_config
 from ._constants import (
     BACKGROUNDS,
     BUILD_IDLE_SECONDS,
-    DISCONNECTS,
     MILLISECONDS,
     NOTEBOOK_SUFFIX,
-    PAGE_SCRIPT,
-    PAGE_STYLE,
-    PAGE_TEMPLATE,
     POLL_SECONDS,
-    VERSION_POLL_MS,
     WATCH_IGNORED,
 )
 from ._entry import (
@@ -48,7 +52,6 @@ from ._entry import (
     register_fonts,
     working_directory,
 )
-from ._form import controls_form, readouts
 
 __all__ = ["LiveProject", "LiveServer", "snapshot"]
 
@@ -292,7 +295,7 @@ class LiveServer:
         style = f" style='background:{html.escape(preview.background)}'" if custom else ""
         return PAGE_TEMPLATE.format(
             title=html.escape(self.title), style=PAGE_STYLE, layout=preview.layout, fit=preview.fit,
-            backdrop=backdrop, backdrop_style=style, panel_hidden="" if self.fields else " hidden",
+            backdrop=backdrop, backdrop_style=style, build_hidden="", panel_hidden="" if self.fields else " hidden",
             form=state["form"], state=json.dumps(state).replace("</", "<\\/"), script=PAGE_SCRIPT)
 
     def _watch(self) -> None:

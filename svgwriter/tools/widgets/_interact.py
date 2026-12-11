@@ -11,8 +11,9 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
+from ..._internal import _platform
 from ...document import Document
-from ._constants import DEBOUNCE_SECONDS, RENDER_CACHE
+from ._constants import DEBOUNCE_SECONDS, HEADLESS_NOTE, RENDER_CACHE
 from ._control import Control
 from ._draw import arguments, draw
 from ._infer import controls_of
@@ -20,7 +21,7 @@ from ._infer import controls_of
 if TYPE_CHECKING:
     from ...types import PathLike
 
-__all__ = ["Backend", "Interactive", "explore"]
+__all__ = ["Backend", "Interactive", "default_backend", "explore"]
 
 Changed = Callable[[str, Any], None]
 
@@ -73,6 +74,9 @@ class Interactive:
         What shows the panel.
     delay : float, optional
         Seconds to wait after the last change before redrawing. Defaults to 0.08; 0 redraws at once.
+    cache : bool, optional
+        Keep recent drawings by their values and show them again without calling *function*. Defaults to
+        True; a function with side effects (``element.explore()`` edits its element) turns it off.
 
     Attributes
     ----------
@@ -100,11 +104,11 @@ class Interactive:
     """
 
     def __init__(self, function: Callable[..., Any], controls: Mapping[str, Control], backend: Backend,
-                 delay: float = DEBOUNCE_SECONDS) -> None:
+                 delay: float = DEBOUNCE_SECONDS, *, cache: bool = True) -> None:
         self.function = function
         self.controls = dict(controls)
         self.error: str | None = None
-        self._backend, self._delay = backend, delay
+        self._backend, self._delay, self._caching = backend, delay, cache
         self._values = {name: control.initial for name, control in self.controls.items()}
         self._cache: OrderedDict[tuple[Any, ...], tuple[Document, str]] = OrderedDict()
         self._shown: tuple[Document, str] | None = None
@@ -196,6 +200,31 @@ class Interactive:
         self.redraw()
         return self
 
+    def adopt(self, values: Mapping[str, Any]) -> None:
+        """Take *values* a drawing changed by itself (an edit that moved other controls) and show them on the inputs.
+
+        Nothing is drawn again; the values are checked by their controls.
+
+        Parameters
+        ----------
+        values : mapping of str to object
+            New values by control name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> panel = svg.widgets.Recorder()
+        >>> view = svg.explore(lambda w=10, h=10: svg.rect(0, 0, w, h), backend=panel)
+        >>> view.adopt({"h": 12})
+        >>> view.values, panel.inputs["h"]
+        ({'w': 10, 'h': 12}, 12)
+        """
+        checked = {name: self.controls[name].check(value) for name, value in values.items()}
+        self._values.update(checked)
+        sync = getattr(self._backend, "sync", None)
+        if sync is not None:
+            sync(checked)
+
     def redraw(self) -> None:
         """Draw the current values (from the cache when they were drawn before) and show the result.
 
@@ -209,7 +238,7 @@ class Interactive:
         """
         key = tuple((name, _frozen(value)) for name, value in self._values.items())
         with self._lock:
-            entry = self._cache.get(key)
+            entry = self._cache.get(key) if self._caching else None
             if entry is None:
                 try:
                     document = draw(self.function, arguments(self.controls, self._values))
@@ -218,9 +247,10 @@ class Interactive:
                     self.error = traceback.format_exc()
                     self._backend.fail(self.error)
                     return
-                self._cache[key] = entry
-                if len(self._cache) > RENDER_CACHE:
-                    self._cache.popitem(last=False)
+                if self._caching:
+                    self._cache[key] = entry
+                    if len(self._cache) > RENDER_CACHE:
+                        self._cache.popitem(last=False)
             else:
                 self._cache.move_to_end(key)
             self.error = None
@@ -305,6 +335,28 @@ class Interactive:
         self.show()
 
 
+def default_backend(backend: Backend | None, delay: float) -> tuple[Backend, float]:
+    """*backend* and *delay*, or without a backend: ipywidgets in a notebook, else the live browser tab.
+
+    A backend whose inputs wait to settle themselves (``debounced = True``, as the browser page's) redraws at once.
+    """
+    if backend is None and not _platform.in_notebook():
+        if _platform.has_display():
+            from ..show import tab
+
+            backend = tab().backend()
+        else:
+            from ._recorder import Recorder
+
+            print(HEADLESS_NOTE)
+            backend = Recorder()
+    if backend is not None:
+        return backend, 0 if getattr(backend, "debounced", False) else delay
+    from ._ipywidgets import NotebookBackend
+
+    return NotebookBackend(), delay
+
+
 def explore(function: Callable[..., Any], *, backend: Backend | None = None, delay: float = DEBOUNCE_SECONDS,
              **controls: Any) -> Interactive:
     """Show *function*'s drawing beside a panel of controls, redrawn as they change.
@@ -312,20 +364,23 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
     The function returns a :class:`~svgwriter.Document` or an element; a function whose first parameter is
     not a control (a project's ``build(doc, ...)``) receives a new document there. Redraws wait for the
     controls to settle, repeated values come from a cache, and an error keeps the previous drawing with
-    the traceback under it.
+    the traceback under it. In a notebook the panel is an ipywidgets panel under the cell; from a script
+    the controls appear as inputs beside the picture in the live browser tab of :func:`~svgwriter.show`,
+    served until Ctrl+C when the script ends. Without a display (``SVGWRITER_HEADLESS`` set, a server) a
+    note says so and the returned view works without a panel.
 
     Parameters
     ----------
     function : callable
         The drawing function.
     backend : Backend, optional
-        What shows the panel. Defaults to None, ipywidgets in a notebook.
+        What shows the panel. Defaults to None: ipywidgets in a notebook, else the live browser tab.
     delay : float, optional
         Seconds to wait after the last change before redrawing. Defaults to 0.08.
     **controls : object
-        A :class:`Control` or a shorthand per parameter (see :func:`~svgwriter.tools.widgets.control`),
-        added to those declared with :func:`~svgwriter.tools.widgets.controls`. With none at all, they are
-        inferred from the function's keyword defaults.
+        A :class:`Control` or a shorthand per parameter (see :func:`~svgwriter.control`), added to those
+        declared with :func:`~svgwriter.controls` and those inferred from the function's parameters (see
+        :func:`~svgwriter.tools.widgets.controls_of`); given ones win.
 
     Returns
     -------
@@ -335,13 +390,14 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
     Raises
     ------
     ImportError
-        Without a backend when ipywidgets is not installed (``pip install pysvgwriter[widget]``).
+        In a notebook without a backend when ipywidgets is not installed (``pip install pysvgwriter[widget]``).
     TypeError
         If a control names no parameter of *function*.
 
     See Also
     --------
     sweep : Step the same parameters over time instead.
+    svgwriter.Element.explore : Controls for one element's attributes.
 
     Examples
     --------
@@ -352,10 +408,7 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
     >>> view.update(radius=30).code()
     "badge(radius=30, color='#0ea5e9')"
     """
-    if backend is None:
-        from ._ipywidgets import NotebookBackend
-
-        backend = NotebookBackend()
-    view = Interactive(function, controls_of(function, **controls), backend, delay)
+    shown, delay = default_backend(backend, delay)
+    view = Interactive(function, controls_of(function, **controls), shown, delay)
     view.show()
     return view

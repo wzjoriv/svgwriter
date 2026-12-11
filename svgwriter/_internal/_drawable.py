@@ -37,6 +37,30 @@ class Drawable:
     def _repr_png_(self) -> bytes | None:
         return self.__svgwriter__()._repr_png_()  # type: ignore[no-any-return]
 
+    def show(self, *, seconds: float | None = None, window: bool = False, viewer: Any = None) -> None:
+        """Show the picture now: inline in a notebook, else in the script's live browser tab.
+
+        Parameters
+        ----------
+        seconds : float, optional
+            Show this moment of the animation as a still. Defaults to None.
+        window : bool, optional
+            Open a desktop window with the picture as PNG instead (needs Tk). Defaults to False.
+        viewer : callable, optional
+            Takes the document to show instead. Defaults to None.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> shown = []
+        >>> svg.Color("gold").show(viewer=shown.append)
+        >>> len(shown)
+        1
+        """
+        from ..tools.show import show
+
+        show(self, seconds=seconds, window=window, viewer=viewer)
+
 
 def color_swatch(color: Any) -> Any:
     """A square of the color over a checkerboard, so transparency shows."""

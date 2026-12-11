@@ -32,6 +32,35 @@ There are two levels:
   have a short saved name and a category, and a class draws itself from typed parameters
   ([below](#draw-from-typed-parameters)). Functions that return an element become components the same way.
 
+## A shape with a property
+
+A subclass may add plain Python properties. A square is a rectangle whose `size` keeps its sides equal:
+
+```python
+import svgwriter as svg
+
+
+class Square(svg.Rect):
+    def __init__(self, x=0, y=0, size=10, **attributes):
+        super().__init__(x, y, size, size, **attributes)
+
+    @property
+    def size(self):
+        return self.width
+
+    @size.setter
+    def size(self, value):
+        self.width = self.height = value
+
+
+tile = Square(10, 10, 40, fill="gold")
+tile.size = 60            # width and height are both 60
+tile.explore(size=(10, 200))   # a slider that edits the square through its property
+```
+
+`element.explore()` gives controls for the attributes the element holds and edits the element as they move;
+a keyword naming a property, as `size=` here, edits through the property. See {doc}`widgets`.
+
 ## Function components
 
 A function that returns an element becomes a component with `@svg.component`. Calling it returns the

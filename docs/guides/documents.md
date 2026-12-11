@@ -446,6 +446,48 @@ sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change
 
 Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
 
+## Showing a drawing
+
+`doc.show()` shows a document now, and `element.show()` any element, component, chart or preset alone in a
+page fitted to it. `svg.show(a, b, c)` puts several side by side.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 120)
+doc.circle(100, 60, 40, fill="teal")
+doc.show()                                   # a notebook cell's output, or the live tab of a script
+
+for radius in (10, 20, 30):
+    svg.circle(0, 0, radius, fill="tomato").show()   # one picture per loop step
+
+svg.show(doc, svg.charts.Bar([3, 1, 2]))     # side by side
+```
+
+Where the picture goes depends on where the code runs:
+
+- **in a notebook** (Jupyter, VS Code, Colab) it appears in the cell's output, also from the middle of a
+  cell or inside a loop;
+- **in a script** the first call opens one browser tab served from `127.0.0.1:8765`, and later calls
+  update that tab in place. Earlier pictures stay in a strip above the drawing to step back through. Run the
+  script again and the open tab picks up the new run instead of a second tab opening; when the script ends
+  the tab keeps its last picture. Two scripts running at once take the next free port and get a tab each;
+- **without a browser or display** (a server, a container) the address is printed, or the picture is saved
+  to a temporary file and its path printed. `show()` never stops a script for want of a screen.
+
+`seconds=` shows one moment of an animation as a still (`doc.show(seconds=1.5)`), the frame
+`doc.at(1.5)` draws. `window=True` opens a desktop window with the picture as PNG instead of the browser;
+it needs Tk (`python3-tk` on Debian and Ubuntu, `python-tk` on Homebrew) and blocks until the window is
+closed. `viewer=` takes any function to hand the shown document to, as tests do:
+
+```python
+shown = []
+doc.show(viewer=shown.append)
+```
+
+`show()` shows a drawing; `element.animate.show(at=2)` is different: it makes an element appear two
+seconds into its animation. For controls beside the picture, see {doc}`widgets`.
+
 ## Seeing objects in notebooks
 
 In Jupyter, documents display as SVG (`_repr_svg_`) and PNG (`_repr_png_`). Every svgwriter object shows a picture when it is the last line of a notebook cell, and `doc.add(obj)`

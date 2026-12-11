@@ -5,6 +5,7 @@ Document output: text, notebook display, rendering, files, formats and animation
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
@@ -138,6 +139,37 @@ class Output:
     def _repr_html_(self) -> str:
         """Jupyter display as inline SVG, so text in the drawing stays selectable and copyable."""
         return f'<div style="{INLINE_STYLE}">{self._repr_svg_()}</div>'
+
+    def show(self, *, seconds: float | None = None, window: bool = False,
+             viewer: Callable[[Document], Any] | None = None) -> None:
+        """Show the document now: inline in a notebook, else in the script's live browser tab.
+
+        Parameters
+        ----------
+        seconds : float, optional
+            Show this moment of the animation as a still. Defaults to None.
+        window : bool, optional
+            Open a desktop window with the picture as PNG instead (needs Tk). Defaults to False.
+        viewer : callable, optional
+            Takes the document to show instead. Defaults to None.
+
+        See Also
+        --------
+        svgwriter.show : Several drawings side by side.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> _ = doc.circle(20, 20, 15, fill="teal")
+        >>> shown = []
+        >>> doc.show(viewer=shown.append)
+        >>> shown[0] is doc
+        True
+        """
+        from ..tools.show import show
+
+        show(self, seconds=seconds, window=window, viewer=viewer)
 
     def at(self, seconds: float) -> Document:
         """A static copy with every SMIL animation applied at *seconds* (and removed).
