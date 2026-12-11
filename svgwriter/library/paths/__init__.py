@@ -14,13 +14,13 @@ from ..._internal._presets import SHAPES as _SHAPES
 from ..._internal._presets import browsing as _browsing
 from ._callouts import OUTLINES as OUTLINES
 from ._callouts import Outline as Outline
-from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
+from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, RoundedRect, Spiral, Wave
 from ._drawing import drawing
 from ._functions import dashed_line, dot, outline
 from ._lines import grid, spiral, wave
 from ._parametric import Arc, Star, parametric
 from ._shapes import arrow, gear, regular_polygon, star
-from ._symbols import callout, cross, heart
+from ._symbols import callout, cross, heart, rounded_rect
 
 __all__ = [
     "Arc",
@@ -29,6 +29,7 @@ __all__ = [
     "Gear",
     "Heart",
     "RegularPolygon",
+    "RoundedRect",
     "Spiral",
     "Star",
     "Wave",
@@ -46,6 +47,7 @@ __all__ = [
     "outline",
     "parametric",
     "regular_polygon",
+    "rounded_rect",
     "spiral",
     "star",
     "swatches",
@@ -56,7 +58,7 @@ for _cls, _preview in (
         (Star, (0, 0, 20)), (Arc, {"cx": 0, "cy": 0, "rx": 20, "ry": 20, "end": 270}), (RegularPolygon, (0, 0, 20, 6)),
         (Gear, (0, 0, 20)), (Arrow, (0, 0, 40, 0)), (Heart, (0, 0, 20)), (Spiral, lambda: Spiral(0, 0, turns=3, start_radius=1, end_radius=20, fill="none", stroke="currentColor")),
         (Wave, lambda: Wave(0, 0, 60, amplitude=6, wavelength=20, fill="none", stroke="currentColor")),
-        (Cross, (0, 0, 20))):
+        (Cross, (0, 0, 20)), (RoundedRect, {"x": -30, "y": -15, "width": 60, "height": 30, "radius": (12, 12, 4, 4)})):
     _describe_component(_cls, category="shapes", preview=_preview)
 _SHAPES.seal()
 _COMPONENTS.seal()

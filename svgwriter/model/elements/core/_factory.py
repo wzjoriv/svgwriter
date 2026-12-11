@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect
     from ..structure import A, Group, Image, Switch, Symbol, Use
     from ..text import Text
+    from ._adding import AddedComponents, AddedPaths
     from ._element import Element
 
 __all__ = ["ElementFactory"]
@@ -116,6 +117,36 @@ class ElementFactory:
     @abstractmethod
     def _define(self, element: E) -> E:
         """Add *element* to the applicable ``<defs>`` and return it."""
+
+    @property
+    def paths(self) -> AddedPaths:
+        """Every shape of ``svg.paths``, drawn and added here: ``doc.paths.star(50, 50, 20)`` returns the star.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 100)
+        >>> doc.paths.rounded_rect(10, 10, 80, 40, radius=8).parent is doc.root
+        True
+        """
+        from ._adding import AddedPaths
+
+        return AddedPaths(self)
+
+    @property
+    def components(self) -> AddedComponents:
+        """Every component of ``svg.components``, made and added here: ``doc.components.charts.Bar(...)``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 100)
+        >>> doc.components.Star(50, 50, 20).parent is doc.root
+        True
+        """
+        from ._adding import AddedComponents
+
+        return AddedComponents(self)
 
     if TYPE_CHECKING:
         rect = _typed(Rect)

@@ -545,7 +545,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     """The svgwriter attributes of each component in *found* (document order), by element id.
 
     Each object is rebuilt from its parameters the way opening the file will rebuild it (components
-    inside it from their own parameters) and kept only when it draws the same. One that differs only
+    inside it from their own parameters) and kept only when it draws the same. A class whose own attributes
+    reopen it (``_opens_from_attributes``, Inkscape's stars and arcs) needs none. One that differs only
     because a layout component around it sizes it is kept when that layout checks out with it.
     """
     notes: set[str] = set()
@@ -563,7 +564,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
 
     for element in reversed(found):
         cls = maker_of(element)
-        if cls is None:
+        if cls is None or type(element).__dict__.get("_opens_from_attributes"):
             continue
         text = _encoded(element, cls, notes)
         if text is None:
