@@ -86,15 +86,12 @@ class Title(_Card):
 Title()
 
 # %% [markdown]
-# `Bars` grows a chart from Python: `update` sets each bar's height for the moment it is given. Here it
-# is at the end, fully grown.
+# `Bars` draws a ready-made chart, `svg.charts.Bar`, and animates its bars: they sit in the chart's
+# `series` part, and each wipes up from the baseline a little after the one before. These are the same
+# ready-made animations, so a saved SVG plays them with no Python.
 
 # %%
-VALUES = (0.4, 0.9, 0.6, 0.75)
-BAR = 40
-GAP = 25
-BASELINE = 160
-TALLEST = 140
+SALES = {"Q1": 40, "Q2": 90, "Q3": 60, "Q4": 75}
 
 
 class Bars(_Card):
@@ -102,20 +99,13 @@ class Bars(_Card):
 
     def build(self, doc: svg.Document) -> None:
         super().build(doc)
-        doc.line(30, BASELINE, 290, BASELINE, stroke=INK)
-        self.bars = [doc.rect(50 + i * (BAR + GAP), BASELINE, BAR, 0, fill=ACCENT) for i in range(len(VALUES))]
-
-    def update(self, seconds: float) -> None:
-        progress = min(seconds / self.duration, 1.0)
-        for bar, value in zip(self.bars, VALUES, strict=True):
-            height = value * TALLEST * progress
-            bar.y = BASELINE - height
-            bar.height = height
+        chart = doc.add(svg.charts.Bar(SALES, width=self.width, height=self.height, colors=[ACCENT]))
+        for step, bar in enumerate(chart.parts.series.find_all("rect")):
+            bar.animate.wipe("bottom", 0.6, begin=0.25 * step)
 
 
 bars = Bars()
-bars.update(Bars.duration)
-bars.document
+bars
 
 # %% [markdown]
 # `scene.save("clip.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
