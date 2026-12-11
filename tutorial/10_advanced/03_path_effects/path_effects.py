@@ -64,8 +64,8 @@ def spikes(data: svg.PathData, *, points: int = 8, depth: float = 0.5) -> svg.Pa
 
 compass = svg.circle(360, 50, 30, fill=INK).path_effect("spikes", points=8, depth=0.35)
 doc.add(compass)
-doc.text("N", x=360, y=14, font_size=14, font_weight="bold", text_anchor="middle", fill=INK,
-         font_family="Georgia, serif")
+north = doc.text("N", font_size=14, font_weight="bold", fill=INK, font_family="Georgia, serif")
+north.bottom_center = compass.top_center - (0, 4)
 doc
 
 # %% [markdown]
