@@ -51,21 +51,21 @@ doc
 
 # %% [markdown]
 # A shape has the same points as its box, and you can set them. A point plus `(dx, dy)` is a point moved that
-# far: the icon's `center` goes 34 units in from the middle of the card's left edge, and the title's
-# `center_left` sits 14 units right of the icon.
+# far: the icon's `center` goes 34 units in from the middle of the card's left edge. To put one shape next to
+# another, say so: `title.right_of(icon, gap=14)` sets the title 14 units right of the icon, centred on it.
 
 # %%
 icon = doc.circle(20, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
 icon.center = card.center_left + (34, 0)
-title = doc.text("Desk lamp", font_size=20, fill="#0f172a", font_family=FONT)
-title.center_left = icon.center_right + (14, 0)
+doc.text("Desk lamp", font_size=20, fill="#0f172a", font_family=FONT).right_of(icon, gap=14)
 doc
 
 # %% [markdown]
 # Shapes can line up with each other directly. `a.center = b.center` puts one centre on another,
-# `a.top = b.bottom + 8` puts a shape 8 units below another, `a.center = b.center + (160, 0)` puts it 160 units
-# to the right, and `doc.line(a.center_right, b.center_left)`
-# joins the right side of one shape to the left side of the next.
+# `a.below(b, gap=8)` puts a shape 8 units below another (`above`, `left_of` and `right_of` do the other sides,
+# and `align="left"` lines up left edges instead of centres), `a.center = b.center + (160, 0)` puts it 160 units
+# to the right, and `doc.line(a.center_right, b.center_left)` joins the right side of one shape to the left side
+# of the next.
 
 # %%
 parts = svg.Document(320, 120)
@@ -73,9 +73,7 @@ parts.rect(0, 0, 320, 120, fill="#f1f5f9")
 bulb = parts.circle(80, 46, 26, fill="#fef3c7", stroke="#b45309", stroke_width=2)
 spark = parts.circle(10, fill="#f59e0b")
 spark.center = bulb.center
-label = parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT)
-label.center = bulb.center
-label.top = bulb.bottom + 8
+parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT).below(bulb, gap=8)
 chip = parts.rect(80, 28, rx=14, fill="#0369a1")
 chip.center = bulb.center + (160, 0)
 parts.text("$4", font_size=14, font_weight="bold", fill="white", font_family=FONT).center = chip.center

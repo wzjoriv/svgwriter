@@ -33,8 +33,7 @@ band = doc.rect(width=header.bbox.width, height=40, fill=MAIN)
 band.bottom_left = header.bottom_left
 slot = doc.rect(60, 10, rx=5, fill="white")
 slot.center = card.top_center + (0, 20)
-event = doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT)
-event.top_center = slot.bottom_center + (0, 12)
+doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT).below(slot, gap=12)
 doc
 
 # %% [markdown]
@@ -52,12 +51,8 @@ doc
 # The name goes 30 units under the photo (room for the stars later) and the role 6 units under the name, both centred on the card.
 
 # %%
-name = doc.text(NAME, font_size=22, font_weight="bold", fill=INK, font_family=FONT)
-name.center = photo.center
-name.top = photo.bottom + 30
-role = doc.text(ROLE.upper(), font_size=13, letter_spacing=3, fill=MAIN, font_family=FONT)
-role.center = name.center
-role.top = name.bottom + 6
+name = doc.text(NAME, font_size=22, font_weight="bold", fill=INK, font_family=FONT).below(photo, gap=30)
+role = doc.text(ROLE.upper(), font_size=13, letter_spacing=3, fill=MAIN, font_family=FONT).below(name, gap=6)
 doc
 
 # %% [markdown]
