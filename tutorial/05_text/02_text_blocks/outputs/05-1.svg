@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="540" height="120" viewBox="0 0 540 120" version="1.1">
-  <rect x="0" y="0" width="540" height="120" fill="#fffbeb"/>
+  <rect x="0" y="0" width="540" height="120" fill="white"/>
   <rect x="20" y="16" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3"/>
   <g font-style="italic" font-family="Georgia, serif" font-size="14" transform="translate(20 24)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;text_fill&quot;:&quot;#78350f&quot;}" svgwriter:hash="ecc0620e866e7764">
     <text fill="#78350f"><tspan x="0" y="15.3843">The river does not</tspan><tspan x="0" y="36.3843">hurry, yet it always</tspan><tspan x="0" y="57.3843">arrives.</tspan></text>
