@@ -16,10 +16,12 @@ import svgwriter as svg
 
 doc = svg.Document(100, 100)
 ball = doc.circle(20, 50, 10, fill="tomato")
-ball.append(svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite"))
+ball += svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite")
 doc.save("ball.svg")
 doc.at(1.0)        # the ball halfway along, as a still
 ```
+
+`+=` puts an animation inside the shape it animates (`ball.append(...)` does the same).
 
 ## Presets
 
