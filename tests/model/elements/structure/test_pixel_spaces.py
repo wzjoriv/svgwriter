@@ -161,3 +161,52 @@ class TestChannels:
         assert img.to_array(alpha=True).shape == (2, 2, 4)
         img.alpha = 1.0
         assert img.alpha == 1.0 and img.channels == 3
+
+
+def _inks_profile(names):
+    from lcms2 import Profile
+    from lcms2.icc._io.colorant_tags import encode_colorant_table
+    from lcms2.icc._pcs import encode_lab_pcs
+
+    profile = Profile("Coated CMYK")
+    labs = np.array([[50.0, -20.0, 30.0], [60.0, 40.0, 10.0], [90.0, -5.0, 80.0], [5.0, 0.0, 0.0]])
+    codes = np.rint(encode_lab_pcs(labs) * 65535.0).astype(int)
+    profile.write_tag_raw("clrt", encode_colorant_table(zip(names, codes.tolist(), strict=True)))
+    return profile.to_bytes()
+
+
+def test_cmyk_k_channel_by_name():
+    pixels = svg.Pixels.from_array(np.full((2, 3, 3), [0.8, 0.3, 0.2]))
+    cmyk = pixels.to_array("cmyk")
+    black = pixels.to_array("cmyk", channel="K")
+    assert black.shape == (2, 3)
+    assert black == pytest.approx(cmyk[..., 3])
+    assert pixels.to_array("oklch", channel="lightness") == pytest.approx(pixels.to_array("oklch")[..., 0])
+
+
+def test_rgb_channel_of_grey_pixels():
+    grey = svg.Pixels.from_array(np.full((2, 2), 0.5))
+    assert grey.to_array(channel="g").shape == (2, 2)
+
+
+def test_unknown_channel_lists_the_names():
+    pixels = svg.Pixels.from_array(np.zeros((1, 1, 3)))
+    with pytest.raises(KeyError, match=r"'cmyk' has no channel 'x'.*\['c', 'm', 'y', 'k'\]"):
+        pixels.to_array("cmyk", channel="x")
+
+
+def test_profile_ink_names_from_the_colorant_table():
+    from svgwriter.model.elements.structure._pixel_spaces import names_of
+
+    names = ["Cyan", "Magenta", "Yellow", "PANTONE 185 C"]
+    data = _inks_profile(names)
+    assert names_of("cmyk", data) == tuple(names)
+    pixels = svg.Pixels.from_array(np.full((2, 2, 3), [0.8, 0.3, 0.2]))
+    spot = pixels.to_array(profile=data, channel="pantone 185 c")
+    assert spot.shape == (2, 2)
+    assert spot == pytest.approx(pixels.to_array(profile=data)[..., 3])
+
+
+def test_wrong_channel_count_names_the_channels():
+    with pytest.raises(ValueError, match=r"c, m, y, k"):
+        svg.Pixels.from_array(np.zeros((1, 1, 6)), space="cmyk")

@@ -1,16 +1,21 @@
 """
 What each colour space's channels are: names, nominal ranges and which one is a hue; the one table behind channel
 lookup by name, ``clip``, hue wrapping and hue interpolation.
+
+Channel names, hue channels and RGB ranges come from ``lcms2`` (read on first use of a space, then kept); this
+module adds only what lcms2 does not know: long spellings such as ``"lightness"``, clip bounds of the open spaces,
+and the spaces lcms2 lacks (``lab``, ``hsl``).
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from typing import Final
 
 from ._spaces import color_space
 
-__all__ = ["SPACE_INFO", "SpaceInfo", "space_info"]
+__all__ = ["SPACE_INFO", "SpaceInfo", "space_channel", "space_channel_names", "space_info"]
 
 Range = tuple[float | None, float | None]
 
@@ -41,27 +46,96 @@ _UNIT: Final[Range] = (0.0, 1.0)
 _OPEN: Final[Range] = (None, None)
 _POSITIVE: Final[Range] = (0.0, None)
 _HUE: Final[Range] = (None, None)
-_RGB: Final = (("r", "red"), ("g", "green"), ("b", "blue"))
-_OPPONENT: Final = (("l", "lightness"), ("a",), ("b",))
-_POLAR: Final = (("l", "lightness"), ("c", "chroma"), ("h", "hue"))
-_XYZ: Final = (("x",), ("y",), ("z",))
+_NO_EXTRA: Final = ((), (), ())
+_RGB_EXTRA: Final = (("red",), ("green",), ("blue",))
+_LIGHTNESS: Final = (("lightness",), (), ())
+_POLAR_EXTRA: Final = (("lightness",), ("chroma",), ("hue",))
 _RGB_SPACES: Final = ("srgb", "srgb-linear", "display-p3", "display-p3-linear", "a98-rgb", "a98-rgb-linear",
                       "rec2020", "rec2020-linear")
+_LCMS2_NAME: Final = {"a98-rgb-linear": "a98-rgb", "rec2020-linear": "rec2020"}
+"""svgwriter spaces lcms2 has only under their non-linear name; the channels are the same."""
 
-SPACE_INFO: Final[dict[str, SpaceInfo]] = {
-    **{name: SpaceInfo(name, _RGB, (_UNIT, _UNIT, _UNIT)) for name in _RGB_SPACES},
-    "lab": SpaceInfo("lab", _OPPONENT, ((0.0, 100.0), _OPEN, _OPEN)),
-    "oklab": SpaceInfo("oklab", _OPPONENT, (_UNIT, _OPEN, _OPEN)),
-    "lch": SpaceInfo("lch", _POLAR, ((0.0, 100.0), _POSITIVE, _HUE), hue=2),
-    "oklch": SpaceInfo("oklch", _POLAR, (_UNIT, _POSITIVE, _HUE), hue=2),
-    "hsl": SpaceInfo("hsl", (("h", "hue"), ("s", "saturation"), ("l", "lightness")), (_HUE, _UNIT, _UNIT), hue=0),
-    "hwb": SpaceInfo("hwb", (("h", "hue"), ("w", "whiteness"), ("b", "blackness")), (_HUE, _UNIT, _UNIT), hue=0),
-    "xyz-d65": SpaceInfo("xyz-d65", _XYZ, (_POSITIVE, _POSITIVE, _POSITIVE)),
-    "xyz-d50": SpaceInfo("xyz-d50", _XYZ, (_POSITIVE, _POSITIVE, _POSITIVE)),
+
+@dataclass(frozen=True)
+class _Row:
+    """What svgwriter alone knows of a space: extra spellings per channel, clip bounds (None: lcms2's domain) and,
+    for a space lcms2 lacks, the short names and hue index."""
+
+    extra: tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]
+    ranges: tuple[Range, Range, Range] | None = None
+    lcms2: bool = True
+    short: tuple[str, str, str] = ("", "", "")
+    hue: int | None = None
+
+
+_ROWS: Final[dict[str, _Row]] = {
+    **{name: _Row(_RGB_EXTRA) for name in _RGB_SPACES},
+    "lab": _Row(_LIGHTNESS, ((0.0, 100.0), _OPEN, _OPEN), lcms2=False, short=("l", "a", "b")),
+    "oklab": _Row(_LIGHTNESS, (_UNIT, _OPEN, _OPEN)),
+    "lch": _Row(_POLAR_EXTRA, ((0.0, 100.0), _POSITIVE, _HUE)),
+    "oklch": _Row(_POLAR_EXTRA, (_UNIT, _POSITIVE, _HUE)),
+    "hsl": _Row((("hue",), ("saturation",), ("lightness",)), (_HUE, _UNIT, _UNIT), lcms2=False, short=("h", "s", "l"),
+                hue=0),
+    "hwb": _Row((("hue",), ("whiteness",), ("blackness",)), (_HUE, _UNIT, _UNIT)),
+    "xyz-d65": _Row(_NO_EXTRA, (_POSITIVE, _POSITIVE, _POSITIVE)),
+    "xyz-d50": _Row(_NO_EXTRA, (_POSITIVE, _POSITIVE, _POSITIVE)),
 }
+
+
+def _build(name: str) -> SpaceInfo:
+    row = _ROWS[name]
+    if not row.lcms2:
+        short, hue, ranges = row.short, row.hue, row.ranges
+    else:
+        from lcms2 import spaces
+
+        from ..._internal._color._icc import channel_names, normalized_domain
+
+        space = spaces.get(_LCMS2_NAME.get(name, name))
+        short = channel_names(space)
+        circular = sorted(space.circular_device_channels)
+        hue = circular[0] if circular else None
+        ranges = row.ranges or tuple((low, high) for low, high in normalized_domain(space))
+    names = tuple((first, *(spelling for spelling in extra if spelling != first))
+                  for first, extra in zip(short, row.extra, strict=True))
+    return SpaceInfo(name, names, ranges, hue)  # type: ignore[arg-type]
+
+
+class _Table(Mapping[str, SpaceInfo]):
+    """The spaces by canonical name; each :class:`SpaceInfo` is built from lcms2 on first lookup and kept."""
+
+    def __init__(self) -> None:
+        self._built: dict[str, SpaceInfo] = {}
+
+    def __getitem__(self, name: str) -> SpaceInfo:
+        try:
+            return self._built[name]
+        except KeyError:
+            if name not in _ROWS:
+                raise
+            return self._built.setdefault(name, _build(name))
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(_ROWS)
+
+    def __len__(self) -> int:
+        return len(_ROWS)
+
+
+SPACE_INFO: Final[Mapping[str, SpaceInfo]] = _Table()
 """Every colour space by canonical name."""
 
 
 def space_info(space: str) -> SpaceInfo:
     """The :class:`SpaceInfo` of a CSS colour space name (``-`` or ``_``); ValueError if unknown."""
     return SPACE_INFO[color_space(space)]
+
+
+def space_channel_names(space: str) -> tuple[str, ...]:
+    """The short channel names of a CSS colour space, e.g. ``("l", "c", "h")`` for ``"oklch"``."""
+    return tuple(names[0] for names in space_info(space).names)
+
+
+def space_channel(space: str, name: str) -> int:
+    """The index of the channel called *name* (any case, short or long) in a CSS colour space; KeyError otherwise."""
+    return space_info(space).channel(name)
