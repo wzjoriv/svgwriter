@@ -12,6 +12,15 @@ The document, its shortcuts and its export entry points.
    ``doc.copy()`` is the same as :meth:`clone`.
 ```
 
+## Guides
+
+Guide lines for lining things up in an editor (`doc.guides`, `doc.guide`); they are never drawn.
+
+```{eval-rst}
+.. autoclass:: svgwriter.Guide
+   :members:
+```
+
 ## Named sizes
 
 `Document(size="a4")`, `Scene.size` and project files take a name or a `PageSize` from `svg.sizes`; `svgwriter sizes`

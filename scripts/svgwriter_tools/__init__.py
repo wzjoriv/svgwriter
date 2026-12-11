@@ -9,6 +9,7 @@ python scripts/dev.py svgwriter signatures write|check
 python scripts/dev.py svgwriter component-names write|check
 python scripts/dev.py svgwriter demo-notebooks build|check
 python scripts/dev.py svgwriter typing sources [--update] | stubs
+python scripts/dev.py svgwriter inkscape-install [--dry-run] [--target DIR]
 """
 
 from __future__ import annotations
@@ -170,3 +171,17 @@ def component_names(action: str = typer.Argument(..., help="write: regenerate; c
             raise typer.Exit(1)
     else:
         raise typer.BadParameter("write or check")
+
+
+@app.command("inkscape-install")
+def inkscape_install(dry_run: bool = typer.Option(False, help="List what would be copied without copying."),
+                     target: Path | None = typer.Option(None, help="Extensions folder; Inkscape's user folder when omitted.")) -> None:
+    """Copy plugins/inkscape into Inkscape's user extensions folder (restart Inkscape afterwards)."""
+    import sys
+
+    from ._inkscape import install, target_folder
+
+    folder = target or target_folder()
+    for path in install(folder, dry_run=dry_run):
+        typer.echo(f"{'would write' if dry_run else 'wrote'} {path}")
+    typer.echo(f"if Inkscape's Python lacks svgwriter, set SVGWRITER_PYTHON={sys.executable}")

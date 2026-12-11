@@ -14,6 +14,8 @@ __all__ = [
     "EFFECT_DPI",
     "EFFECT_PIXELS",
     "GRADIENT_PIXELS",
+    "GUIDE_HORIZONTAL",
+    "GUIDE_VERTICAL",
     "HEADING_LEVELS",
     "IDENTIFIER_SEPARATORS",
     "INLINE_STYLE",
@@ -88,3 +90,6 @@ BUILTIN_SIZES: Final = {
     "apple-touch-icon": (180, 180),
     "icon": (512, 512),
 }
+
+GUIDE_HORIZONTAL: Final = 0.0
+GUIDE_VERTICAL: Final = 90.0

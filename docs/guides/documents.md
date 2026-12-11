@@ -314,7 +314,8 @@ writes each top-level element as a Feature.
 
 ## Layers
 
-Layers are what Inkscape's Layers panel shows, and they work in any document ([Working with Inkscape files](inkscape.md) covers the rest of what Inkscape stores).
+Layers split a drawing into named, stackable parts that editors list in their Layers panel. SVG files store
+them as Inkscape layers, DXF files as DXF layers, and plotter exports draw one pass per layer.
 
 `doc.layer(label)` returns the layer with that name at the insertion point, adding it when it is missing.
 Use it with `with` to draw into it; inside a layer it finds or adds a sublayer. `doc.layers` lists every
@@ -331,7 +332,7 @@ with doc.layer("Shapes"):
     with doc.layer("Labels"):
         doc.text("A", x=46, y=55)
 print(list(doc.layers))                 # ['Background', 'Shapes', 'Labels']
-print(svg.inkscape.is_layer(doc.layers["Shapes"]))
+print(isinstance(doc.layers["Shapes"], svg.Layer))   # True
 ```
 
 A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
@@ -352,6 +353,51 @@ print({name: (layer.visible, layer.locked) for name, layer in doc.layers.items()
 
 Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
 plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.
+
+## Guides
+
+Guides are lines for lining things up in an editor; they are never drawn. `doc.guides` lists them as
+{class}`~svgwriter.Guide` values in the drawing's own coordinates (y down), and assigning a list replaces them.
+`doc.guide(x=...)` adds a vertical guide, `doc.guide(y=...)` a horizontal one, and
+`doc.guide(x, y, angle=...)` a slanted one. SVG files store them where Inkscape shows them; other formats
+leave them out.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 100)
+doc.rect(20, 20, 160, 60, fill="lightsteelblue")
+doc.guide(x=20, label="margin")
+doc.guide(y=50)
+doc.guide(100, 50, angle=45, color="#ff0000")
+print([(g.x, g.y, g.angle) for g in doc.guides])
+for x1, y1, x2, y2 in [(20, 0, 20, 100), (0, 50, 200, 50), (50, 0, 150, 100)]:     # guides are for the editor:
+    doc.line(x1, y1, x2, y2, stroke="red", stroke_width=0.5, stroke_dasharray="4 2")   # sketched here as dashed lines
+```
+
+## Connectors
+
+A {class}`~svgwriter.Connector` is a line that joins two objects and stays attached to them in editors.
+`doc.connector(a, b)` draws it from the edge of one object's box to the edge of the other's, straight or,
+with `kind="elbow"`, as horizontal and vertical runs; it takes every `Path` attribute (`stroke`,
+`marker_end`, ...). `start`, `end` and `kind` can be reassigned, and `redraw()` follows objects that moved.
+
+SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
+with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes
+(a connector with markers is drawn as a plain shape, as PowerPoint's own arrowheads differ).
+`wire.detach()` returns a plain `Path` with the same outline.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 100)
+a = doc.rect(10, 10, 50, 30, rx=4, fill="gold")
+b = doc.circle(160, 70, 20, fill="teal")
+wire = doc.connector(a, b, kind="elbow", stroke="crimson", stroke_width=3, fill="none")
+print(wire.start is a, wire.end is b, wire.d)
+b.translate(0, -30)
+wire.redraw()                            # follow the moved circle
+```
 
 
 ## Attributes

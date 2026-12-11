@@ -10,6 +10,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import escape
 
+from ...._internal._constants import (
+    CONNECTION_END,
+    CONNECTION_START,
+    CONNECTOR_KINDS,
+    CONNECTOR_TYPE,
+)
 from ...._internal._losses import lost
 from . import require
 from ._constants import (
@@ -22,11 +28,16 @@ from ._constants import (
     EMU_PER_UNIT,
     GENERIC_FONTS,
     LINE_HEIGHT,
+    MARKER_PROPERTIES,
     MATH_FONT,
     MC_NS,
     P_NS,
     PAGE_SIZE_NS,
     PAGE_SIZE_URI,
+    SITE_BOTTOM,
+    SITE_LEFT,
+    SITE_RIGHT,
+    SITE_TOP,
     SLIDE_MAX_EMU,
     SLIDE_MIN_EMU,
 )
@@ -37,6 +48,7 @@ if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
     from ....document import Document
     from ....model.color.color import Color
+    from ....model.elements.core import Element
     from ....model.pathdata.data import PathData
     from ._layout import Equation, TextBox
     from ._pptx_text import TextParagraph, TextRun
@@ -100,18 +112,31 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     for scene, (_, equations), animated, boxes in zip(scenes, parts, animations, blocks, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
         place = _Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
+        glued: dict[str, Any] = {}
+        wires: list[Item] = []
         for item in scene.painted():
             if isinstance(item, tuple):
                 image, matrix = item
                 picture = slide.shapes.add_picture(io.BytesIO(image.encode("png")),
                                                    *place.emu(*pixel_box(image, matrix)))
                 animated.attach(picture, image)
+                _glue_targets(glued, picture, image)
+            elif _is_wire(item.source):
+                wires.append(item)
             else:
-                animated.attach(_freeform(slide, item, place), item.source)
+                shape = _freeform(slide, item, place)
+                animated.attach(shape, item.source)
+                _glue_targets(glued, shape, item.source)
         for run in scene.texts:
-            animated.attach(_textbox(slide, run, place), run.source)
+            shape = _textbox(slide, run, place)
+            animated.attach(shape, run.source)
+            _glue_targets(glued, shape, run.source)
         for box in boxes:
-            animated.attach(_text_frame(slide, box, place), box.source)
+            shape = _text_frame(slide, box, place)
+            animated.attach(shape, box.source)
+            _glue_targets(glued, shape, box.source)
+        for item in wires:
+            animated.attach(_connector(slide, item, place, glued), item.source)
         for equation in equations:
             _equation(slide, equation, place)
         dropped += animated.write(slide, (width, height))
@@ -342,6 +367,62 @@ def _freeform(slide: Any, item: Item, place: _Place) -> Any:
     if item.link:
         shape.click_action.hyperlink.address = item.link
     return shape
+
+
+def _glue_targets(glued: dict[str, Any], shape: Any, source: Any) -> None:
+    """Remember *shape* as the first drawn shape of *source* and of each ancestor with an id."""
+    node = source
+    while shape is not None and node is not None:
+        name = node.attributes.get("id")
+        if name is not None:
+            glued.setdefault(str(name), shape)
+        node = node.parent
+
+
+def _is_wire(source: Element | None) -> bool:
+    """Whether *source* is a connector PowerPoint can draw natively: two ends and no markers."""
+    if source is None or CONNECTOR_TYPE not in source.attributes:
+        return False
+    if not (CONNECTION_START in source.attributes and CONNECTION_END in source.attributes):
+        return False
+    return not any(source.get(name) not in (None, "none") for name in MARKER_PROPERTIES)
+
+
+def _connector(slide: Any, item: Item, place: _Place, glued: dict[str, Any]) -> Any:
+    """A connector glued to the shapes drawn for its ends; a freeform when an end was not drawn."""
+    shapes_module = require("pptx.enum.shapes")
+    from ....ops import to_skia
+
+    source = item.source
+    assert source is not None
+    ends = [glued.get(str(source.attributes[name]).lstrip("#")) for name in (CONNECTION_START, CONNECTION_END)]
+    outline = to_skia(item.data)
+    if ends[0] is None or ends[1] is None or outline.countPoints() < 2:
+        return _freeform(slide, item, place)
+    first, last = outline.getPoint(0), outline.getPoint(outline.countPoints() - 1)
+    x1, y1, _, _ = place.emu(first.x(), first.y(), 0, 0)
+    x2, y2, _, _ = place.emu(last.x(), last.y(), 0, 0)
+    elbow = source.attributes[CONNECTOR_TYPE] == CONNECTOR_KINDS["elbow"]
+    kind = shapes_module.MSO_CONNECTOR.ELBOW if elbow else shapes_module.MSO_CONNECTOR.STRAIGHT
+    connector = slide.shapes.add_connector(kind, x1, y1, x2, y2)
+    dx, dy = x2 - x1, y2 - y1
+    sites = (SITE_RIGHT, SITE_LEFT) if dx >= 0 else (SITE_LEFT, SITE_RIGHT)
+    if abs(dy) > abs(dx):
+        sites = (SITE_BOTTOM, SITE_TOP) if dy >= 0 else (SITE_TOP, SITE_BOTTOM)
+    connector.begin_connect(ends[0], sites[0])
+    connector.end_connect(ends[1], sites[1])
+    element = connector._element
+    style = element.find(f"{{{P_NS}}}style")
+    if style is not None:
+        element.remove(style)
+    if item.stroke is None or item.stroke_width <= 0:
+        connector.line.fill.background()
+    else:
+        _paint(connector.line.fill, item.stroke, item.stroke_opacity)
+        connector.line.width = round(item.stroke_width * place.scale)
+        line_style(element.spPr.find(_a("ln")), item.stroke_width, item.dashes, item.linecap, item.linejoin,
+                   item.miter_limit)
+    return connector
 
 
 def _geometry_xml(data: PathData, x0: float, y0: float, scale: float, width: int, height: int) -> str:

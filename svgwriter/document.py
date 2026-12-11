@@ -10,8 +10,8 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ._document.access import Access
+from ._document.aids import DrawingAids
 from ._document.building import Building
-from ._document.inkscape import InkscapeData
 from ._document.output import Output
 from ._document.sizes import PageSize, resolve_size
 from ._document.sizing import Sizing
@@ -35,7 +35,7 @@ __all__ = ["Document"]
 E = TypeVar("E", bound=Element)
 
 
-class Document(Building, Sizing, Theming, Typography, Output, Access, InkscapeData, ElementFactory):
+class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAids, ElementFactory):
     """An SVG document under construction.
 
     Shortcut methods (``doc.circle(...)``, ``doc.linear_gradient(...)``)

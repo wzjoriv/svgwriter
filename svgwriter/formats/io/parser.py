@@ -13,6 +13,7 @@ from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
+from ...model.elements.shapes import Connector, Path
 from ...model.elements.structure import Group, Layer
 from ._component import is_component_uri, restore
 from ._inkscape import read_transform_centers
@@ -123,6 +124,8 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
     else:
         if cls is Group and attributes.get("inkscape:groupmode") == "layer":
             cls = Layer
+        elif cls is Path and "inkscape:connector-type" in attributes:
+            cls = Connector
         element = cls.from_attributes(attributes)
     if components is not None and any(key.startswith("{") and is_component_uri(key[1:]) for key in node.attrib):
         components.append((element, node))
