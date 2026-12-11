@@ -1,0 +1,81 @@
+"""Ink and profile colours in PDF and EPS: their own values written directly."""
+
+from __future__ import annotations
+
+import re
+import zlib
+
+import pytest
+
+import svgwriter as svg
+
+lcms2 = pytest.importorskip("lcms2")
+
+INK = svg.Color([0, 0.6, 0.9, 0], space="cmyk")
+BLACK = svg.Color([0, 0, 0, 1], space="cmyk")
+
+
+def _streams(pdf: bytes) -> bytes:
+    found = []
+    for match in re.finditer(rb"stream\r?\n(.*?)endstream", pdf, re.S):
+        try:
+            found.append(zlib.decompress(match.group(1)))
+        except zlib.error:
+            continue
+    return b"\n".join(found)
+
+
+def _document() -> svg.Document:
+    doc = svg.Document(20, 20)
+    doc.rect(0, 0, 10, 10, fill=INK, stroke=BLACK)
+    gradient = doc.add(svg.LinearGradient(svg.Stop(0, INK), svg.Stop(1, BLACK)))
+    doc.rect(0, 10, 20, 10, fill=gradient)
+    return doc
+
+
+def _press() -> bytes:
+    return lcms2.Profile.from_space(lcms2.spaces.cmyk).to_bytes()
+
+
+def test_screen_pdf_writes_ink_as_device_cmyk() -> None:
+    pdf = svg.export.export(_document(), "pdf")
+    content = _streams(pdf)
+    assert b"0 0.6 0.9 0 k" in content and b"0 0 0 1 K" in content
+    assert b"/ColorSpace /DeviceCMYK" in pdf and b"/C0 [0 0.6 0.9 0]" in pdf
+
+
+def test_profile_colour_is_iccbased_on_screen() -> None:
+    doc = svg.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=svg.Color([1, 0, 0], profile=lcms2.Profile.srgb()))
+    pdf = svg.export.export(doc, "pdf")
+    assert b"/ICCBased" in pdf
+    assert b"/SWICC0 cs 1 0 0 scn" in _streams(pdf)
+
+
+def test_press_pdf_keeps_ink_and_black_plate() -> None:
+    pdf = svg.export.export(_document(), "pdf", icc=_press())
+    content = _streams(pdf)
+    assert b"0 0.6 0.9 0 k" in content
+    assert b"0 0 0 1 K" in content
+    assert b"/C0 [0 0.6 0.9 0]\n/C1 [0 0 0 1]" in pdf
+
+
+def test_srgb_only_pdf_is_unchanged() -> None:
+    doc = svg.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill="#e57e22")
+    content = _streams(svg.export.export(doc, "pdf"))
+    assert b".898 .4941 .1333 rg" in content and b" k\n" not in content
+
+
+def test_filtered_ink_keeps_its_srgb_view() -> None:
+    doc = svg.Document(10, 10)
+    blur = doc.add(svg.Filter(svg.FeGaussianBlur(std_deviation=1)))
+    doc.rect(0, 0, 10, 10, fill=INK, filter=blur)
+    assert b"0 0.6 0.9 0 k" not in _streams(svg.export.export(doc, "pdf"))
+
+
+def test_eps_sets_ink_with_setcmykcolor() -> None:
+    text = svg.export.export(_document(), "eps")
+    text = text.decode() if isinstance(text, bytes) else text
+    assert "0 0.6 0.9 0 setcmykcolor" in text and "0 0 0 1 setcmykcolor" in text
+    assert "/ColorSpace /DeviceCMYK" in text

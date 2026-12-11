@@ -9,6 +9,7 @@ from collections.abc import Iterator
 from dataclasses import InitVar, dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._color._sentinels import DeviceTable, active_table, takes_sentinel
 from ..._internal._constants import (
     COMPONENT_NS,
     COMPONENT_PREFIX,
@@ -148,6 +149,7 @@ class Writer:
         self._components: dict[int, list[tuple[str, str]]] = {}
         self._profiles: dict[bytes, str] = {}
         self._lead: list[str] = []
+        self._table: DeviceTable | None = None
 
     def _value(self, name: str, value: Any) -> str:
         if self.options.compact_paths and isinstance(value, PathData):
@@ -172,6 +174,10 @@ class Writer:
                 namespace, _, local = key[1:].partition("}")
                 key = f"{names[namespace]}:{local}"
             elif key in attributes:
+                continue
+            if self._table is not None and isinstance(value, Color) and value._space.device and not value.shape \
+                    and takes_sentinel(element, key):
+                attributes[key] = self._table.hex(value)
                 continue
             attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
         if INKSCAPE_NS in names and not self.options.plain:
@@ -295,6 +301,7 @@ class Writer:
         if opts.doctype:
             yield DOCTYPE + (opts.newline or "\n")
         declared, names = self._namespaces(element)
+        self._table = active_table() if opts.plain else None
         self._profiles, self._lead = ({}, []) if opts.plain else profile_plan(element)
         if self._lead and XLINK_NS not in names:
             declared["xmlns:xlink"] = XLINK_NS

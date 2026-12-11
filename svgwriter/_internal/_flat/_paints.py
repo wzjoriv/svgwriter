@@ -47,12 +47,17 @@ def _paint(element: Element, name: str, default: str, rules: list) -> Color | No
 def _stops(server: Element, rules: list) -> list[tuple[float, Color]]:
     """The ``(offset, colour)`` stops of a gradient, offsets clamped to ``0..1``."""
     from ...model.attributes.cascade import computed
-    from ...model.color.color import as_color
     from ...model.units.lengths import Length
 
     return [(min(max(float(Length.parse(stop.get("offset", 0)).value) / (PERCENT if "%" in str(stop.get("offset", ""))
-             else 1.0), 0.0), 1.0), as_color(str(computed(stop, "stop-color", "black", rules))))
+             else 1.0), 0.0), 1.0), _stop_color(computed(stop, "stop-color", "black", rules)))
             for stop in server.iter("stop")]
+
+
+def _stop_color(value: object) -> Color:
+    from ...model.color.color import Color, as_color
+
+    return value if isinstance(value, Color) else as_color(str(value))
 
 
 def _mean_color(stops: list[tuple[float, Color]]) -> Color:

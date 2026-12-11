@@ -237,7 +237,12 @@ def _paints(source: Element, opacity: float) -> tuple[skia.Paint | None, skia.Pa
 
 
 def _solid(color: Color, alpha: float) -> skia.Paint:
+    from ..._internal._color._sentinels import active_table
+
     red, green, blue, own = color.rgba
+    table = active_table() if color._space.device else None
+    if table is not None:
+        red, green, blue = table.rgb(color)
     paint = skia.Paint(AntiAlias=True)
     paint.setColor4f(skia.Color4f(red, green, blue, own * alpha))
     return paint

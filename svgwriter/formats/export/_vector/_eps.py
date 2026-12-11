@@ -95,18 +95,30 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
     ])
 
 
-def _rgb(color: Color) -> str:
-    return " ".join(_n(v) for v in color.rgb)
+def _ink(color: Color) -> bool:
+    """Whether *color* is ink PostScript sets directly: ``"cmyk"`` or a CMYK profile's values."""
+    space = color.space
+    return space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black"))
+
+
+def _rgb(color: Color, ink: bool | None = None) -> str:
+    return " ".join(_n(v) for v in (color._channels if (_ink(color) if ink is None else ink) else color.rgb))
+
+
+def _set_color(color: Color) -> str:
+    """``setcmykcolor`` for ink, ``setrgbcolor`` for every other colour."""
+    return f"{_rgb(color)} {'setcmykcolor' if _ink(color) else 'setrgbcolor'}"
 
 
 def _function(stops: list[tuple[float, Color]]) -> str:
     """A PostScript color function through the stops (exponential pieces stitched together)."""
     points = list(stops)
+    ink = _ink_stops(stops)
     if points[0][0] > 0:
         points.insert(0, (0.0, points[0][1]))
     if points[-1][0] < 1:
         points.append((1.0, points[-1][1]))
-    pieces = [f"<< /FunctionType 2 /Domain [0 1] /C0 [{_rgb(a)}] /C1 [{_rgb(b)}] /N 1 >>"
+    pieces = [f"<< /FunctionType 2 /Domain [0 1] /C0 [{_rgb(a, ink)}] /C1 [{_rgb(b, ink)}] /N 1 >>"
               for (_, a), (_, b) in zip(points, points[1:], strict=False)]
     if len(pieces) == 1:
         return pieces[0]
@@ -116,13 +128,17 @@ def _function(stops: list[tuple[float, Color]]) -> str:
             f"/Encode [{encode}] >>")
 
 
+def _ink_stops(stops: list[tuple[float, Color]]) -> bool:
+    return all(_ink(color) and color.space is stops[0][1].space for _, color in stops)
+
+
 def _shfill(shading: Shading, height: float) -> str:
     """``concat`` into gradient space, then an axial or radial ``shfill`` (PostScript level 3)."""
     flip = Matrix(1, 0, 0, -1, 0, height) @ shading.matrix
     kind = AXIAL if shading.kind == "axial" else RADIAL
     coords = " ".join(_n(v) for v in shading.coords)
     return (f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat\n"
-            f"<< /ShadingType {kind} /ColorSpace /DeviceRGB /Coords [{coords}] /Extend [true true] "
+            f"<< /ShadingType {kind} /ColorSpace /{'DeviceCMYK' if _ink_stops(shading.stops) else 'DeviceRGB'} /Coords [{coords}] /Extend [true true] "
             f"/Function {_function(shading.stops)} >> shfill")
 
 
@@ -138,8 +154,7 @@ def _text(run: TextRun, height: float) -> str:
     from ....ops.text import text_outline
 
     flip = Matrix(1, 0, 0, -1, 0, height)
-    color = run.fill.rgb if run.fill is not None else (0.0, 0.0, 0.0)
-    paint = f"{_n(color[0])} {_n(color[1])} {_n(color[2])} setrgbcolor"
+    paint = _set_color(run.fill) if run.fill is not None else "0 0 0 setrgbcolor"
     if run.text.isascii():
         frame = flip @ run.matrix @ Matrix.scale(1, -1)
         escaped = "".join(PS_ESCAPES.get(char, char) for char in run.text)
@@ -233,12 +248,10 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
             lines += ["gsave", path, "eoclip" if item.evenodd else "clip", _shfill(item.shading, scene.height),
                       "grestore"]
         elif item.fill is not None:
-            r, g, b = item.fill.rgb
-            lines += [path, f"{_n(r)} {_n(g)} {_n(b)} setrgbcolor", "eofill" if item.evenodd else "fill"]
+            lines += [path, _set_color(item.fill), "eofill" if item.evenodd else "fill"]
         if item.stroke is not None and item.stroke_width > 0:
-            r, g, b = item.stroke.rgb
             dashes = " ".join(_n(d) for d in item.dashes)
-            lines += [path, f"{_n(r)} {_n(g)} {_n(b)} setrgbcolor", f"{_n(item.stroke_width)} setlinewidth",
+            lines += [path, _set_color(item.stroke), f"{_n(item.stroke_width)} setlinewidth",
                       f"{EPS_CAPS.get(item.linecap, 0)} setlinecap {EPS_JOINS.get(item.linejoin, 0)} setlinejoin",
                       f"{_n(item.miter_limit)} setmiterlimit [{dashes}] 0 setdash", "stroke"]
     lines += [_text(run, scene.height) for run in scene.texts]

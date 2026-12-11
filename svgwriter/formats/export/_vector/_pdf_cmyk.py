@@ -32,6 +32,7 @@ from ._pdf_objects import Name, Ref, Stream, _decode, _Lexer, _stream_raw
 
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import OutputProfile
+    from ...._internal._color._sentinels import DeviceTable
     from ....document import Document
 
 __all__ = ["kept_images", "to_cmyk"]
@@ -56,6 +57,7 @@ class _Separation:
     target: OutputProfile
     intent: str | None
     first_new: int
+    device: DeviceTable | None = None
     colors: dict[tuple[float, float, float], tuple[float, ...]] = field(default_factory=dict)
     added: list[bytes] = field(default_factory=list)
     profiles: dict[bytes, Ref] = field(default_factory=dict)
@@ -77,12 +79,17 @@ class _Separation:
         """Convert every colour not seen yet in one LittleCMS call."""
         from ...._internal._color._icc_output import colors_to_profile
 
-        missing = sorted({color for color in rgb if color not in self.colors})
+        missing = sorted({color for color in rgb if color not in self.colors
+                          and (self.device is None or self.device.lookup(color) is None)})
         if missing:
             values = colors_to_profile(np.array(missing), self.target, self.intent)
             self.colors.update(zip(missing, (tuple(float(v) for v in row) for row in values), strict=True))
 
     def numbers(self, rgb: tuple[float, float, float]) -> list[float]:
+        from ._pdf_device import press_values
+
+        if self.device is not None and (color := self.device.lookup(rgb)) is not None:
+            return press_values(color, self.target)
         self.ink([rgb])
         return [round(v, CMYK_PRECISION) for v in self.colors[rgb]]
 
@@ -125,7 +132,7 @@ def kept_images(documents: Iterable[Document]) -> dict[bytes, bytes]:
 
 
 def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
-            kept: dict[bytes, bytes] | None = None) -> bytes:
+            kept: dict[bytes, bytes] | None = None, device: DeviceTable | None = None) -> bytes:
     """Rewrite a skia PDF so its page colours are CMYK ink for *target*.
 
     Solid fills and strokes (``rg``/``RG``) become ``k``/``K``, gradient shadings and images
@@ -144,6 +151,8 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
         A rendering intent name. Defaults to relative colorimetric with black point compensation.
     kept : dict of bytes to bytes, optional
         Original JPEG files by pixel digest, from :func:`kept_images`. Defaults to None.
+    device : DeviceTable, optional
+        The stand-ins of ink and profile colours, written as *target* ink directly. Defaults to None.
 
     Returns
     -------
@@ -166,7 +175,7 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
     from ._pdf_objects import _objects
 
     spans, objects = _spans(data), _objects(data)
-    separation = _Separation(target, intent, max(spans) + 1)
+    separation = _Separation(target, intent, max(spans) + 1, device)
     masks, contents = _mask_objects(objects), _page_contents(objects)
     edits: dict[int, list[_Edit]] = {}
     shadings: dict[int, Any] = {}
@@ -331,6 +340,12 @@ def _cmyk_shading(objects: dict[int, Any], value: dict[str, Any], separation: _S
     shading = _resolved(objects, value.get("Shading", value))
     if not isinstance(shading, dict) or _resolved(objects, shading.get("ColorSpace")) != _RGB:
         return None
+    if separation.device is not None:
+        from ._pdf_device import press_shading
+
+        shading = press_shading(objects, shading, separation)
+        if shading.get("ColorSpace") == _CMYK:
+            return {**value, "Shading": shading} if "Shading" in value else shading
     function = _cmyk_function(objects, shading.get("Function"), separation)
     if function is None:
         tagged = {**shading, "ColorSpace": separation.srgb()}

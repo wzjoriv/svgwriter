@@ -184,7 +184,7 @@ def resolve_profiles(root: Element) -> None:
     for element in root.iter():
         for name in ICC_PAINTS:
             value = element.attributes.get(name)
-            if value is None:
+            if value is None or getattr(getattr(value, "space", None), "device", False):
                 continue
             text = value.svg_value() if hasattr(value, "svg_value") else str(value)
             if "icc-color" in text.lower():
