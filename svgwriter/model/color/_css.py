@@ -10,6 +10,7 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 from ._channels import ColorChannels
 from ._constants import CSS_FUNCTIONS, DEGREES
+from ._space import SRGB
 from ._spaces import color_space
 
 if TYPE_CHECKING:
@@ -111,6 +112,19 @@ class ColorText(ColorChannels):
         else:
             text = self.hex[:7]
         return f"{text} {self._icc}" if self._icc else text
+
+    def __repr__(self) -> str:
+        from .color import parse_color as _parse
+
+        if self._channels.ndim != 1:
+            return f"Color(shape={self.shape}, space={str(self._space)!r}, alpha={self.has_alpha})"
+        if self._space is SRGB and self._alpha is None and (self._name or _parse(self.hex) == self):
+            return f"Color({self._name or self.hex!r})"
+        values = self._channels.tolist()
+        if self._space is SRGB and all(0.0 <= v <= 1.0 for v in values):
+            return f"Color({', '.join(map(repr, [*values, *([] if self._alpha is None else [self._alpha])]))})"
+        alpha = "" if self._alpha is None else f", alpha={self._alpha!r}"
+        return f"Color({values!r}, space={str(self._space)!r}{alpha})".replace("'", '"')
 
     def __str__(self) -> str:
         return self.svg_value()

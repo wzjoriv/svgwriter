@@ -9,7 +9,7 @@ from numbers import Real
 from typing import TYPE_CHECKING, Any
 
 from ._channels import ColorChannels
-from ._vector_maths import VectorMaths
+from ._vector_maths import VectorMaths, mixed_spaces
 
 if TYPE_CHECKING:
     from ...types import ArrayLike, ColorLike, ColorSpaceName
@@ -52,9 +52,11 @@ class ColorMaths(ColorChannels, VectorMaths):
         if other.__class__ is float or other.__class__ is int or (isinstance(other, Real) and
                                                                   not isinstance(other, bool)):
             value = float(other)
-            theirs: Sequence[float] = (value, value, value)
+            theirs: Sequence[float] = (value,) * len(mine)
         elif isinstance(other, Color) and other._channels.ndim == 1:
-            theirs = other._values(space)
+            if other._space != space:
+                raise mixed_spaces(operation, other._space, space)
+            theirs = other._values()
         elif isinstance(other, Color) or hasattr(other, "__len__") or hasattr(other, "__array__"):
             return VectorMaths._arithmetic(self, other, operation, reflected)
         else:
@@ -66,8 +68,9 @@ class ColorMaths(ColorChannels, VectorMaths):
     def __add__(self, other: Any) -> Any:
         """Channel by channel in this color's space: ``color + other``.
 
-        `other` is a color (converted to this space), a number, or an array: one whose last axis
-        has 3 entries applies per channel, any other applies per color. Alpha is this color's.
+        `other` is a color in the same space, a number, or an array: one whose last axis has one entry per
+        channel applies per channel, any other applies per color. Alpha is this color's. Colours in different
+        spaces raise ``TypeError``: convert one first with :meth:`to`.
 
         Examples
         --------
@@ -76,6 +79,8 @@ class ColorMaths(ColorChannels, VectorMaths):
         ('#ff00ff', '#404040')
         >>> (svg.Color.parse("oklch(0.6 0.1 30)") + [0.1, 0, 0]).to_css("oklch")
         'oklch(0.7 0.1 30)'
+        >>> (svg.Color([0, 0, 0, 1], space="cmyk") * 0.5).channels.tolist()
+        [0.0, 0.0, 0.0, 0.5]
         """
         return self._arithmetic(other, _add, False)
 
