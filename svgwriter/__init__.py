@@ -145,6 +145,7 @@ if TYPE_CHECKING:
     from ._internal._platform import capabilities
     from .formats.io import write_async
     from .formats.io.parser import Strictness, parse, parse_file
+    from .model.elements.structure import Pixels
 
 __version__ = "2.28.0"
 __author__ = "Josue N Rivera"
@@ -154,6 +155,7 @@ _LAZY = {
     "latex": ("_internal._latex", "latex"),
     "parse": ("formats.io.parser", "parse"),
     "parse_file": ("formats.io.parser", "parse_file"),
+    "Pixels": ("model.elements.structure", "Pixels"),
     "Strictness": ("formats.io.parser", "Strictness"),
     "write_async": ("formats.io", "write_async"),
 }
@@ -201,6 +203,7 @@ __all__ = [
     "PageSize",
     "PaintKeyword",
     "PathData",
+    "Pixels",
     "PreserveAspectRatio",
     "Quantity",
     "SerializeOptions",

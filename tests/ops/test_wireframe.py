@@ -4,7 +4,7 @@ import svgwriter as svg
 def _doc():
     doc = svg.Document(width=120, height=60)
     doc.rect(5, 5, 40, 30, fill="crimson", filter=svg.filters.drop_shadow(), opacity=0.5).as_role("box")
-    doc.add(svg.Image(svg.Pixels.solid(4, 4, "teal").rgba(), 60, 5, 20, 20)) if hasattr(svg, "Pixels") else None
+    doc.add(svg.Image(svg.Pixels.from_array([[[0.0, 0.5, 0.5]] * 4] * 4), 60, 5, 20, 20))
     doc.text("Hi", x=60, y=50, font_size=14).animate.fade_in()
     return doc
 

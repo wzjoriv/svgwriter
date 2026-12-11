@@ -36,6 +36,17 @@ if TYPE_CHECKING:
 __all__ = ["Gradient", "Stop"]
 
 
+def _expanded(stops: tuple[Any, ...]) -> tuple[Any, ...]:
+    """Stops as given, or one stop per color when a single 1-D Color stands in for them."""
+    from ...color import Color
+
+    if len(stops) == 1 and isinstance(stops[0], Color):
+        from ._stop_colors import stops_from_colors
+
+        return tuple(stops_from_colors(stops[0]))
+    return stops
+
+
 class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category.GRADIENT):
     """``<stop>``: one color stop of a gradient.
 
@@ -183,7 +194,8 @@ class Gradient(
     Parameters
     ----------
     *stops : Stop
-        Color stops.
+        Color stops, or one 1-D :class:`~svgwriter.Color` of two or more colors, evenly spaced, whose
+        alpha becomes ``stop-opacity`` (``from_colors`` takes offsets).
     gradient_units : {"objectBoundingBox", "userSpaceOnUse"}, optional
         Coordinate system of the gradient vector. Defaults to None.
     spread_method : {"pad", "reflect", "repeat"}, optional
@@ -217,7 +229,7 @@ class Gradient(
         spread_method: SpreadMethod | None = None,
         **kwargs: Any,
     ) -> None:
-        super().__init__(*stops, **kwargs)
+        super().__init__(*_expanded(stops), **kwargs)
         self._assign(gradient_units=gradient_units, spread_method=spread_method)
 
     transform_attribute: ClassVar[str] = "gradientTransform"

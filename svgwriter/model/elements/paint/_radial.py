@@ -38,7 +38,7 @@ class RadialGradient(Gradient, tag="radialGradient"):
     Parameters
     ----------
     *stops : Stop
-        Color stops.
+        Color stops, or one 1-D :class:`~svgwriter.Color` of two or more colors, evenly spaced.
     cx, cy : length, optional
         Center of the outer circle.
     r : length, optional

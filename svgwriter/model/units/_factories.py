@@ -5,9 +5,16 @@ Unit factories: ``mm(5)``, ``5 * mm``, ``length(5, "mm")``, ``deg(30)``, ``angle
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, cast, overload
 
 from .angles import Angle
 from .lengths import Length, Unit
+from .quantities import relative_error
+
+if TYPE_CHECKING:
+    import numpy as np
+
+    from ...types import ArrayLike
 
 __all__ = [
     "AngleUnit",
@@ -38,6 +45,19 @@ __all__ = [
     "um",
     "yd",
 ]
+
+
+def _is_array(value: object) -> bool:
+    """Whether *value* holds several numbers: an ndarray, list or tuple."""
+    if isinstance(value, (list, tuple)):
+        return True
+    return type(value).__module__ == "numpy" and getattr(value, "ndim", 0) > 0
+
+
+def _scaled(values: object, factor: float) -> np.ndarray:
+    import numpy as np
+
+    return np.asarray(values, dtype=float) * factor
 
 
 def length(value: float, unit: Unit | str = Unit.NONE) -> Length:
@@ -119,15 +139,41 @@ class LengthUnit(Length):
     ('5mm', '1.6063in', '12in')
     >>> svg.inch == 96, str(svg.units.mi(1))
     (True, '63360in')
+
+    An array, list or tuple of numbers gives a float array in user units (pixels) instead, ready for
+    point arrays, polylines and batches; ``em``, ``ex`` and ``percent`` need an element to resolve
+    against, so they raise for arrays:
+
+    >>> svg.inch([1, 2])
+    array([ 96., 192.])
+    >>> import numpy as np
+    >>> np.array([0.0, 25.4]) * svg.mm
+    array([ 0., 96.])
     """
 
     __slots__ = ()
+    __array_ufunc__ = None
 
     def __init__(self, unit: Unit | str) -> None:
         super().__init__(1.0, unit)
 
-    def __call__(self, value: float) -> Length:
-        return Length(float(value) * self.value, self.unit)
+    @overload
+    def __call__(self, value: float) -> Length: ...
+
+    @overload
+    def __call__(self, value: ArrayLike) -> np.ndarray: ...
+
+    def __call__(self, value: float | ArrayLike) -> Any:
+        if _is_array(value):
+            if not self.absolute:
+                raise relative_error(self)
+            return _scaled(value, self.to_user_units())
+        return Length(float(cast(float, value)) * self.value, self.unit)
+
+    def __mul__(self, other: object) -> Any:
+        return self(other) if _is_array(other) else super().__mul__(other)
+
+    __rmul__ = __mul__
 
     def __repr__(self) -> str:
         return f"LengthUnit({str(self.unit)!r})" if self.value == 1 else f"LengthUnit({self.value:g}{self.unit})"
@@ -147,15 +193,38 @@ class AngleUnit(Angle):
     >>> import svgwriter as svg
     >>> str(30 * svg.deg), str(svg.turn(0.5)), str(svg.turn)
     ('30deg', '0.5turn', '1turn')
+
+    An array, list or tuple of numbers gives a float array in degrees, the unit every angle
+    argument takes:
+
+    >>> svg.turn([0.25, 0.5])
+    array([ 90., 180.])
+    >>> import numpy as np
+    >>> np.array([0.0, np.pi]) * svg.rad
+    array([  0., 180.])
     """
 
     __slots__ = ()
+    __array_ufunc__ = None
 
     def __init__(self, unit: str) -> None:
         super().__init__(1.0, unit)
 
-    def __call__(self, value: float) -> Angle:
-        return Angle(float(value) * self.value, self.unit)
+    @overload
+    def __call__(self, value: float) -> Angle: ...
+
+    @overload
+    def __call__(self, value: ArrayLike) -> np.ndarray: ...
+
+    def __call__(self, value: float | ArrayLike) -> Any:
+        if _is_array(value):
+            return _scaled(value, self.degrees)
+        return Angle(float(cast(float, value)) * self.value, self.unit)
+
+    def __mul__(self, other: object) -> Any:
+        return self(other) if _is_array(other) else super().__mul__(other)
+
+    __rmul__ = __mul__
 
     def __repr__(self) -> str:
         return f"AngleUnit({self.unit!r})"
