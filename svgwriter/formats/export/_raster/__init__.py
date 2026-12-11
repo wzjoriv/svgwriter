@@ -96,7 +96,7 @@ def _raster(format: str) -> Callable[..., bytes]:
         if isinstance(pixels, int):
             pixels = (pixels, pixels)
         if dpi is None and scale is None and pixels is None:
-            dpi = export_hints(document.root).dpi
+            dpi = export_hints(document).dpi
         scale = dpi_scale(document, dpi, units_per_inch) if dpi is not None else 1.0 if scale is None else scale
         animated = _animation_encoders()
         if animate and format in animated:

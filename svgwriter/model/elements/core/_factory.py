@@ -16,7 +16,7 @@ from ...._internal._component_state import constructor_signature
 if TYPE_CHECKING:
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
-    from ..shapes import Circle, Ellipse, Line, Path, Polygon, Polyline, Rect
+    from ..shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect
     from ..structure import A, Group, Image, Switch, Symbol, Use
     from ..text import Text
     from ._element import Element
@@ -30,7 +30,7 @@ R = TypeVar("R")
 PLACED: Final = {
     "rect": ("shapes", "Rect"), "circle": ("shapes", "Circle"), "ellipse": ("shapes", "Ellipse"),
     "line": ("shapes", "Line"), "polyline": ("shapes", "Polyline"), "polygon": ("shapes", "Polygon"),
-    "path": ("shapes", "Path"), "text": ("text", "Text"), "group": ("structure", "Group"),
+    "path": ("shapes", "Path"), "connector": ("shapes", "Connector"), "text": ("text", "Text"), "group": ("structure", "Group"),
     "link": ("structure", "A"), "switch": ("structure", "Switch"), "use": ("structure", "Use"),
     "image": ("structure", "Image"),
 }
@@ -125,6 +125,7 @@ class ElementFactory:
         polyline = _typed(Polyline)
         polygon = _typed(Polygon)
         path = _typed(Path)
+        connector = _typed(Connector)
         text = _typed(Text)
         group = _typed(Group)
         link = _typed(A)

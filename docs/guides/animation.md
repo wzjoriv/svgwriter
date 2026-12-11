@@ -312,7 +312,7 @@ end = svg.circle(50, 50, 30, fill="teal")
 frames = [svg.interpolate(start, end, i / 10) for i in range(11)]
 print(frames[5].tag, frames[5].get("fill"))
 row = svg.Document(600, 100)              # the morph in six steps
-row += [el.translate(100 * n, 0) for n, el in enumerate([start, *frames[2:9:2], end])]
+row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
 ```
 
 In an `update` callback this gives morphs and tweens per frame, for instance

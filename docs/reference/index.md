@@ -24,11 +24,11 @@ paths
 presets
 registry
 theme
-inkscape
 video
 show
 widgets
 project
+host
 errors
 types
 ```

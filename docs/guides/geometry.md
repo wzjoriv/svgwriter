@@ -75,9 +75,8 @@ results = [
     svg.Matrix.translate(5, 0) @ dot,                   # matrix in the parent frame
     dot + svg.circle(20, 0, 8, fill="gold"),            # a <g> holding both
 ]
-row = svg.Document(340, 60)                             # the results side by side
-for n, el in enumerate(results):
-    row.add(el.place(30 + 55 * n, 30))
+row = svg.Document(340, 60)
+row += svg.HStack(*results, gap=24, padding=10, align="center")  # the results side by side
 dot += (1, 1)                   # in place
 ```
 

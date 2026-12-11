@@ -21,7 +21,7 @@ and more.
 import svgwriter as svg
 
 doc = svg.Document()                                    # sized to its content when saved or shown
-doc.rect(0, 0, 160, 60, rx=12, fill=svg.LinearGradient.horizontal("gold", "tomato"))
+doc.rect(width=160, height=60, rx=12, fill=svg.LinearGradient.horizontal("gold", "tomato"))
 doc.circle(30, 30, 18, fill=(1, 1, 1, 0.8))             # colors: names, CSS, or 0-1 tuples (alpha too)
 doc += svg.paths.star(0, 0, 10, points=5, fill="navy").place(30, 30).rotate(15)
 title = doc.text("svgwriter", x=104, y=35, font_size=15.3, text_anchor="middle")
@@ -41,11 +41,11 @@ together by their edges and points.
 import svgwriter as svg
 
 doc = svg.Document()
-card = doc.rect(0, 0, 120, 60, rx=8, fill="lavender")
-dot = doc.circle(0, 0, 6, fill="tomato")
+card = doc.rect(width=120, height=60, rx=8, fill="lavender")
+dot = doc.circle(6, fill="tomato")
 dot.center = card.center_left                 # points: center, top_left, center_right, ...
 
-label = doc.text("Hello", x=0, y=0)
+label = doc.text("Hello")
 label.top = card.bottom + 8                   # edges: top, bottom, left, right
 label.left = card.left
 

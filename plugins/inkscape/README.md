@@ -15,6 +15,11 @@ Three effects under **Extensions > svgwriter** (Inkscape 1.2 or newer):
    folder, for example `extensions/svgwriter/`. Inkscape shows the folder's location under
    **Edit > Preferences > System > User extensions**. Restart Inkscape.
 
+   From a clone of the repository, `python scripts/dev.py svgwriter inkscape-install` does this copy
+   (to `%APPDATA%\inkscape\extensions\svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter`
+   on Linux); add `--dry-run` to see the files first or `--target DIR` for another folder. It also prints
+   the `SVGWRITER_PYTHON` value for the Python it ran with.
+
 2. **Give the extensions a Python with svgwriter.** svgwriter needs Python 3.10 or newer
    with binary packages (skia-python, numpy, uharfbuzz). Pick one of these:
 
@@ -89,6 +94,13 @@ the colours and fonts of the chosen theme. Type a role name to give the selected
 that role first.
 
 ## Developing
+
+The files here are a thin adapter. `svgwriter_extension.py` handles Inkscape's side: finding a Python
+with svgwriter (the `SVGWRITER_PYTHON` relaunch, which has to work before svgwriter can be imported),
+reading Inkscape's arguments and showing errors in its dialog. Everything else (loading the drawing,
+running code, saving, theming, giving the drawing back) is `svgwriter.tools.host`, shared with adapters for
+other apps, so a fix there reaches every app. Each effect is an `.inx` file (the dialog) and a short
+script that maps the dialog's fields onto `svgwriter.tools.host`.
 
 The scripts follow Inkscape's extension protocol without needing `inkex`: Inkscape calls
 `python <script>.py --param=value ... <drawing.svg>` and reads the new drawing from standard

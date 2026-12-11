@@ -61,7 +61,7 @@ from .core import (
 from .filters import *  # noqa: F403
 from .filters import __all__ as _filters_all
 from .paint import ClipPath, Gradient, LinearGradient, Marker, Mask, Pattern, RadialGradient, Stop
-from .shapes import Circle, Ellipse, Line, Path, Polygon, Polyline, Rect, Shape
+from .shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect, Shape
 from .structure import (
     A,
     ColorProfile,
@@ -122,6 +122,7 @@ __all__ = [
     "Category",
     "Circle",
     "ClipPath",
+    "Connector",
     "ColorProfile",
     "ConditionalAttributes",
     "Container",

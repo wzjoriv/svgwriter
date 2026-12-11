@@ -5,10 +5,14 @@ Inkscape's document units and export hints (``inkscape:document-units``, ``inksc
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
+from ..._internal._editor import namedview
 from ...model.elements.core import Element
 from ._constants import DOCUMENT_UNITS, EXPORT_FILENAME, EXPORT_XDPI, EXPORT_YDPI
-from .guides import namedview
+
+if TYPE_CHECKING:
+    from ...document import Document
 
 __all__ = ["ExportHints", "export_hints", "set_export_hints"]
 
@@ -31,7 +35,8 @@ class ExportHints:
 
     See Also
     --------
-    svgwriter.Document.export_hints : Read or set them on a document.
+    export_hints : Read them from a document.
+    set_export_hints : Store them on a document.
 
     Examples
     --------
@@ -45,13 +50,16 @@ class ExportHints:
     units: str | None = None
 
 
-def export_hints(root: Element) -> ExportHints:
+def export_hints(target: Document | Element) -> ExportHints:
     """The export hints stored on a document's ``<svg>`` and ``<sodipodi:namedview>``.
+
+    Raster exports (``doc.save("a.png")``) use the stored resolution when no
+    ``scale``, ``dpi`` or ``size`` is given.
 
     Parameters
     ----------
-    root : Element
-        A document's ``<svg>``.
+    target : Document or Element
+        A document, or its ``<svg>``.
 
     Returns
     -------
@@ -61,9 +69,11 @@ def export_hints(root: Element) -> ExportHints:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.inkscape.export_hints(svg.svg(inkscape_export_xdpi=150)).dpi
+    >>> from svgwriter.formats.inkscape import export_hints
+    >>> export_hints(svg.svg(inkscape_export_xdpi=150)).dpi
     150.0
     """
+    root = target.root
     dpi = root.attributes.get(EXPORT_XDPI)
     filename = root.attributes.get(EXPORT_FILENAME)
     view = namedview(root)
@@ -72,24 +82,27 @@ def export_hints(root: Element) -> ExportHints:
                        None if units is None else str(units))
 
 
-def set_export_hints(root: Element, hints: ExportHints) -> None:
+def set_export_hints(target: Document | Element, hints: ExportHints) -> None:
     """Store export hints on a document; None fields remove the hint.
 
     Parameters
     ----------
-    root : Element
-        A document's ``<svg>``.
+    target : Document or Element
+        A document, or its ``<svg>``.
     hints : ExportHints
         The hints to write.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> root = svg.svg()
-    >>> svg.inkscape.set_export_hints(root, svg.inkscape.ExportHints(dpi=300, units="mm"))
-    >>> root.attributes["inkscape:export-xdpi"], svg.inkscape.export_hints(root).units
-    (300, 'mm')
+    >>> from svgwriter.formats.inkscape import ExportHints, export_hints, set_export_hints
+    >>> doc = svg.Document(10, 10)
+    >>> set_export_hints(doc, ExportHints(dpi=192, units="mm"))
+    >>> png = doc.export("png")
+    >>> export_hints(doc).units, int.from_bytes(png[16:20], "big")
+    ('mm', 20)
     """
+    root = target.root
     for name, value in ((EXPORT_XDPI, hints.dpi), (EXPORT_YDPI, hints.dpi), (EXPORT_FILENAME, hints.filename)):
         if value is None:
             root.attributes.pop(name, None)

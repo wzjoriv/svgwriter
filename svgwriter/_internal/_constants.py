@@ -97,6 +97,22 @@ __all__ = [
     "LATIN_EXTENDED_ADDITIONAL",
     "LINK_CACHE",
     "SODIPODI_NS",
+    "CONNECTION_END",
+    "CONNECTION_START",
+    "CONNECTOR_ATTRIBUTES",
+    "CONNECTOR_CURVATURE",
+    "CONNECTOR_KINDS",
+    "CONNECTOR_TYPE",
+    "GUIDE_COLOR",
+    "GUIDE_LOCKED",
+    "GUIDE_ORIENTATION",
+    "GUIDE_POSITION",
+    "GUIDE_PRECISION",
+    "GUIDE_TAG",
+    "HALF_TURN",
+    "NAMEDVIEW_TAG",
+    "XML_FALSE",
+    "XML_TRUE",
     "COMPONENT_ATTRIBUTES",
     "COMPONENT_LIMITS",
     "COMPONENT_NS",
@@ -231,6 +247,22 @@ XML_NS: Final = "http://www.w3.org/XML/1998/namespace"
 INKSCAPE_NS: Final = "http://www.inkscape.org/namespaces/inkscape"
 INKSCAPE_LABEL: Final = "inkscape:label"
 SODIPODI_NS: Final = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+XML_TRUE: Final = "true"
+XML_FALSE: Final = "false"
+HALF_TURN: Final = 180.0
+NAMEDVIEW_TAG: Final = "namedview"
+GUIDE_TAG: Final = "guide"
+GUIDE_POSITION: Final = "position"
+GUIDE_ORIENTATION: Final = "orientation"
+GUIDE_COLOR: Final = "inkscape:color"
+GUIDE_LOCKED: Final = "inkscape:locked"
+GUIDE_PRECISION: Final = 9
+CONNECTOR_TYPE: Final = "inkscape:connector-type"
+CONNECTION_START: Final = "inkscape:connection-start"
+CONNECTION_END: Final = "inkscape:connection-end"
+CONNECTOR_CURVATURE: Final = "inkscape:connector-curvature"
+CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END)
+CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal"}
 KNOWN_NAMESPACES: Final = {
     "xlink": XLINK_NS,
     "inkscape": INKSCAPE_NS,
@@ -529,7 +561,7 @@ BUILTIN_EVENTS: Final = {
 """The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
-NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}-filtered-\d+\Z")
+NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 """A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
