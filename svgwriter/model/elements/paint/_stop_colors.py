@@ -25,7 +25,7 @@ def _stop_list(colors: Color) -> Color:
         raise ValueError("a gradient needs at least two stops; pass a 1-D Color of two or more colors")
     if len(colors.shape) > 1:
         raise ValueError(f"gradient stops need a 1-D Color, got shape {colors.shape}")
-    if colors.color.shape[0] < 2:
+    if colors.channels.shape[0] < 2:
         raise ValueError("a gradient needs at least two stops")
     return colors
 
@@ -37,7 +37,7 @@ def stops_from_colors(colors: Color, offsets: ArrayLike | None = None) -> list[S
     """
     from ._servers import Stop
 
-    count = _stop_list(colors).color.shape[0]
+    count = _stop_list(colors).channels.shape[0]
     places = np.linspace(0.0, 1.0, count) if offsets is None else np.asarray(offsets, dtype=float)
     if places.shape != (count,):
         raise ValueError(f"offsets needs one value per stop ({count}), got shape {places.shape}")

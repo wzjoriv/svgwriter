@@ -155,7 +155,7 @@ class TestClone:
     def test_clone_copies_pixels_and_anchor(self) -> None:
         img = svg.Image(np.zeros((2, 2, 3)), anchor=(0, 0))
         c = img.clone()
-        c.pixels._raw()[0, 0] = 1
+        c.color[0, 0] = svg.colors.white
         assert img.to_array().max() == 0 and c.to_array().max() == 1 and c.anchor == (0, 0)
 
     def test_linked_clone_is_a_use(self) -> None:

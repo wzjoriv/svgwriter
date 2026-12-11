@@ -15,6 +15,9 @@ __all__ = [
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
     "COLOR_CHANNELS",
+    "GAMUT_EPSILON",
+    "GAMUT_JND",
+    "GAMUT_STEPS",
     "COLOR_SPACES",
     "CONTRAST_OFFSET",
     "CONVERT_CACHE",
@@ -51,7 +54,6 @@ __all__ = [
     "PERCENT_MAX",
     "PERCENT_REFERENCE",
     "POLAR_SPACES",
-    "HUE_CHANNEL",
     "HUE_METHODS",
     "COLOR_SPACE_NAMES",
     "REC2020_ALPHA",
@@ -113,6 +115,12 @@ yellow ffff00 yellowgreen 9acd32
 CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
 """Channels of a colour in any CSS colour space, before alpha."""
+GAMUT_JND: Final = 0.02
+"""Just noticeable OKLab distance below which CSS Color 4 gamut mapping accepts a clipped colour."""
+GAMUT_EPSILON: Final = 0.0001
+"""Chroma precision at which CSS Color 4 gamut mapping stops its search."""
+GAMUT_STEPS: Final = 24
+"""Fixed number of halvings of the chroma search, enough to reach the precision for any chroma."""
 PERCENT_MAX: Final = 100.0
 HEX_SHORT: Final = frozenset({3, 4})
 HEX_LONG: Final = frozenset({6, 8})
@@ -148,8 +156,6 @@ COLOR_SPACE_NAMES: Final = {"srgb": "srgb", "srgb-linear": "srgb-linear", "displ
 """Each CSS ``color-mix()`` space name and the colour space it means."""
 POLAR_SPACES: Final = frozenset({"lch", "oklch"})
 """The lab-like spaces whose third channel is a hue in degrees."""
-HUE_CHANNEL: Final = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}
-"""The hue's channel index in each polar space, the spaces where a hue interpolation method applies."""
 HUE_METHODS: Final = frozenset({"shorter", "longer", "increasing", "decreasing"})
 """The CSS Color 4 hue interpolation methods."""
 CSS_FUNCTIONS: Final = frozenset({"lab", "lch", "oklab", "oklch"})

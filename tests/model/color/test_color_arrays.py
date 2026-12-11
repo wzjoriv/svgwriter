@@ -34,7 +34,7 @@ class TestShapes:
 
     def test_grid_with_alpha_last(self):
         grid = svg.Color(np.random.default_rng(1).random((2, 3, 4)))
-        assert grid.shape == (2, 3) and grid.color.shape == (2, 3, 3) and grid.alpha.shape == (2, 3)
+        assert grid.shape == (2, 3) and grid.channels.shape == (2, 3, 3) and grid.alpha.shape == (2, 3)
         assert grid[1].shape == (3,) and type(grid[1, 2]) is svg.Color
         assert grid[1, 2].a == pytest.approx(grid.alpha[1, 2])
         assert np.asarray(grid).shape == (2, 3, 4) and len(list(grid)) == 2
@@ -59,10 +59,10 @@ class TestShapes:
         with pytest.raises(ValueError, match="twice"):
             svg.Color(np.zeros((2, 4)), alpha=0.5)
 
-    def test_read_only_and_unhashable(self):
+    def test_writable_channels_and_unhashable(self):
         colors = svg.Color(np.zeros((2, 3)))
-        with pytest.raises(ValueError):
-            colors.color[0, 0] = 1
+        colors.channels[0, 0] = 1
+        assert colors[0].hex == "#ff0000"
         with pytest.raises(TypeError):
             hash(colors)
 
@@ -95,9 +95,9 @@ class TestMatchesColor:
         colors = svg.Color(NAMES)
         there = colors.to(space)
         assert there.space == svg.Color([0, 0, 0], space).to(space).space
-        for got, name in zip(there.color, NAMES, strict=True):
+        for got, name in zip(there.channels, NAMES, strict=True):
             np.testing.assert_allclose(got, svg.Color.parse(name).coords(space), atol=1e-6)
-        np.testing.assert_allclose(there.to("srgb").color, colors.color, atol=1e-5)
+        np.testing.assert_allclose(there.to("srgb").channels, colors.channels, atol=1e-5)
         single = svg.Color.parse("teal").to(space)
         assert single.space == there.space and single.hex == "#008080"
 
@@ -173,7 +173,7 @@ class TestPixels:
 
     def test_grey_pixels_read_as_three_channels(self):
         colors = Pixels.from_array(np.full((2, 2), 0.5)).color
-        assert colors.color.shape == (2, 2, 3) and colors.alpha is None
+        assert colors.channels.shape == (2, 2, 3) and colors.alpha is None
 
     def test_alpha_given_twice(self):
         with pytest.raises(ValueError, match="twice"):

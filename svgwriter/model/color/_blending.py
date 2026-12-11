@@ -11,7 +11,8 @@ from typing import TYPE_CHECKING, cast
 
 from ..._internal._typing import Opacity
 from ._channels import ColorChannels
-from ._constants import DEGREES, HUE_CHANNEL, HUE_METHODS
+from ._constants import DEGREES, HUE_METHODS
+from ._space_info import SPACE_INFO
 from ._spaces import Triple, color_space, convert
 
 if TYPE_CHECKING:
@@ -218,6 +219,8 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, as_color
 
+        if other.__class__.__name__ == "ndarray":
+            raise TypeError("raw arrays are not colors; wrap them as svg.Color(array, space=\"srgb\")")
         if other.__class__.__name__ == "VectorColor" or (
                 weight.__class__ is not float and weight.__class__ is not int and not isinstance(weight, Real)):
             from ._vector import promote
@@ -228,17 +231,17 @@ class ColorBlending(ColorChannels):
         method = hue.replace("_", "-") if isinstance(hue, str) else hue
         if method not in HUE_METHODS:
             raise ValueError(f"unknown hue method {hue!r}; expected one of {sorted(HUE_METHODS)}")
-        if method != "shorter" and target not in HUE_CHANNEL:
+        hue_at = SPACE_INFO[target].hue
+        if method != "shorter" and hue_at is None:
             raise ValueError(f"hue={hue!r} needs a space with a hue (hsl, hwb, lch or oklch), not {space!r}")
         alpha = self.a + (other.a - self.a) * weight
         start, end = self.coords(space), other.coords(space)
-        hue_at = HUE_CHANNEL.get(target)
-        lost_start = target in HUE_CHANNEL and _powerless(target, start)
-        lost_end = target in HUE_CHANNEL and _powerless(target, end)
+        lost_start = hue_at is not None and _powerless(target, start)
+        lost_end = hue_at is not None and _powerless(target, end)
         start, end = _premultiplied(start, self.a, hue_at), _premultiplied(end, other.a, hue_at)
         mixed = _unpremultiplied(_lerp(start, end, weight), alpha, hue_at)
-        if target in HUE_CHANNEL:
-            index = HUE_CHANNEL[target]
+        if hue_at is not None:
+            index = hue_at
             first, second = start[index], end[index]
             if lost_start and not lost_end:
                 first = second
@@ -278,35 +281,3 @@ class ColorBlending(ColorChannels):
 
         r, g, b = (clamp(c * factor, 0.0, 1.0) for c in self.rgb)
         return Color(r, g, b, self.a)
-
-    def __add__(self, other: ColorLike) -> Color:
-        """Mix evenly with another color (``color + other``)."""
-        try:
-            return self.mix(other)
-        except (TypeError, ValueError):
-            return NotImplemented
-
-    def __radd__(self, other: ColorLike) -> Color:
-        from .color import as_color
-
-        try:
-            return as_color(other).mix(cast("Color", self))
-        except (TypeError, ValueError):
-            return NotImplemented
-
-    def __mul__(self, factor: float | Color) -> Color:
-        """Scale by a number, or multiply channel-wise by another color."""
-        from .color import Color
-
-        if isinstance(factor, Color):
-            r, g, b, a = (x * y for x, y in zip(self.rgba, factor.rgba, strict=True))
-            return Color(r, g, b, a)
-        if isinstance(factor, Real):
-            return self.scale(float(factor))
-        return NotImplemented
-
-    def __rmul__(self, factor: float) -> Color:
-        return self.scale(float(factor)) if isinstance(factor, Real) else NotImplemented
-
-    def __truediv__(self, divisor: float) -> Color:
-        return self.scale(1.0 / divisor) if isinstance(divisor, Real) else NotImplemented

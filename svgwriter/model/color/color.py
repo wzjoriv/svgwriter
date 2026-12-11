@@ -26,6 +26,7 @@ from ._constants import (
 from ._construct import ColorConstructors
 from ._css import ColorText
 from ._difference import ColorDifference
+from ._maths import ColorMaths
 from ._named import NAMED_COLORS
 from ._parsing import color_function
 from ._tones import ColorTones
@@ -65,7 +66,8 @@ def clamp(value: N, low: N, high: N) -> N:
 
 
 @dataclass(frozen=True, init=False)
-class Color(ColorConstructors, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference, Drawable):
+class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
+            Drawable):
     """An sRGB color with straight alpha; every channel is a float in ``0..1``. Also many colours at once.
 
     Colors are immutable, support ``+`` (even mix), ``*`` and ``/`` (scaling),
@@ -135,8 +137,8 @@ class Color(ColorConstructors, ColorText, ColorBlending, ColorAdjustments, Color
     (255, 136, 0, 255)
     >>> Color.from_uint8(255, 0, 0, 128).a
     0.5019607843137255
-    >>> str(Color.parse("red") + "blue")
-    '#800080'
+    >>> str(Color.parse("red") + "blue"), str(Color.parse("red").mix("blue"))
+    ('#ff00ff', '#800080')
     >>> Color.parse("rgba(0, 0, 255, 0.25)").a
     0.25
     >>> import numpy as np

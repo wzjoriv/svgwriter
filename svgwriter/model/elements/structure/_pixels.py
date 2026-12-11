@@ -160,7 +160,8 @@ class Pixels(PixelCompositing, Drawable):
         if isinstance(array, Color) and array.shape:
             if array.has_alpha and alpha is not None:
                 raise ValueError("alpha given twice: in the colors and as alpha=")
-            return cls.from_array(array.color, array.alpha if alpha is None else alpha, space=cast("ColorSpaceName", array.space))
+            return cls.from_array(array.channels, array.alpha if alpha is None else alpha,
+                                  space=cast("ColorSpaceName", array.space))
         if isinstance(array, Pixels):
             if space != SRGB_SPACE or profile is not None:
                 raise ValueError("Pixels are already sRGB; pass an array to convert from another space")
@@ -404,9 +405,11 @@ class Pixels(PixelCompositing, Drawable):
     def color(self) -> Color:
         """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for colour maths.
 
-        Assign a ``(H, W)`` color in any space to replace the pixels; its alpha replaces theirs when it
-        has one. ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent; grey
-        pixels read as three equal channels.
+        The color is bound to the pixels: writes through it (``pixels.color[mask] = "red"``,
+        ``pixels.color[..., 2] = 0``, ``pixels.color.alpha[mask] = 0.5``) edit the pixels. Assign a
+        ``(H, W)`` color in any space to replace them; its alpha replaces theirs when it has one.
+        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Grey pixels are
+        stored as three channels from the first read.
 
         Examples
         --------
@@ -418,14 +421,28 @@ class Pixels(PixelCompositing, Drawable):
         >>> pixels.color = pixels.color.to("oklab").lighten(0.25)
         >>> pixels.to_array(alpha=True)[0, 0].round(3).tolist()
         [0.75, 0.75, 0.75, 0.5]
+        >>> pixels.color[0, :2] = "red"
+        >>> pixels.to_array()[0, :, 0].round(2).tolist()
+        [1.0, 1.0, 0.75]
         """
-        from ...color import Color
+        from ...color import bound_colors
 
         raw = self._raw()
-        rgb = np.repeat(raw, 3, axis=2) if raw.shape[2] == 1 else raw
+        if raw.shape[2] == 1:
+            raw = self._color = np.ascontiguousarray(np.repeat(raw, 3, axis=2))
         alpha = self._alpha
-        return Color(rgb, alpha=None if alpha is None or (np.isscalar(alpha) and alpha == 1.0)
-                     else alpha[..., 0] if isinstance(alpha, np.ndarray) else alpha)
+        if isinstance(alpha, np.ndarray):
+            plane: Any = alpha[..., 0]
+        else:
+            plane = None if alpha == 1.0 else float(alpha)
+        return bound_colors(raw, plane, "srgb", self)
+
+    def _bind_alpha(self, alpha: Any) -> None:
+        """Take *alpha* from a bound :attr:`color` (None, a float, or an array over the leading shape) as the pixels'."""
+        if alpha is None or not isinstance(alpha, np.ndarray):
+            self._alpha = 1.0 if alpha is None else float(alpha)
+            return
+        self._alpha = alpha.reshape((1,) * (2 - alpha.ndim) + alpha.shape)[..., None]
 
     @color.setter
     def color(self, value: Color) -> None:
@@ -510,7 +527,7 @@ class Pixels(PixelCompositing, Drawable):
         """
         if self._color is None:
             return Pixels(None, source=self._source)
-        alpha = self._alpha if np.isscalar(self._alpha) else np.array(self._alpha)
+        alpha: np.ndarray | float = np.array(self._alpha) if isinstance(self._alpha, np.ndarray) else float(self._alpha)
         copy = Pixels(np.array(self._color), alpha)
         copy._original, copy._digest, copy._embed = self._original, self._digest, self._embed
         return copy

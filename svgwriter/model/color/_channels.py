@@ -48,14 +48,19 @@ class ColorChannels:
     if TYPE_CHECKING:
         __dataclass_fields__: ClassVar[dict[str, Field[Any]]]
 
+    ndim: ClassVar[int] = 0
+    """Number of leading axes: 0 for one colour."""
+    size: ClassVar[int] = 1
+    """Number of colours."""
+
     @property
-    def color(self) -> Any:
-        """The channels in :attr:`space` as a float array of shape ``shape + (3,)``.
+    def channels(self) -> Any:
+        """The channels in :attr:`space` as a float array of shape ``shape + (3,)``, without alpha.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("red").color.tolist(), svg.Color([[0, 0, 1], [1, 1, 1]]).color.shape
+        >>> svg.Color.parse("red").channels.tolist(), svg.Color([[0, 0, 1], [1, 1, 1]]).channels.shape
         ([1.0, 0.0, 0.0], (2, 3))
         """
         import numpy as np
@@ -111,7 +116,7 @@ class ColorChannels:
         >>> red = svg.Color.parse("red").to("oklch")
         >>> red.space, red.hex
         ('oklch', '#ff0000')
-        >>> svg.Color([[1, 1, 1], [0, 0, 0]]).to("lab").color[:, 0].round(2).tolist()
+        >>> svg.Color([[1, 1, 1], [0, 0, 0]]).to("lab").channels[:, 0].round(2).tolist()
         [100.0, 0.0]
         """
         from .color import Color

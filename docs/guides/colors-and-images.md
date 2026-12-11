@@ -153,7 +153,7 @@ import numpy as np
 
 palette = svg.Color(["tomato", "teal", "#ffd70080"])
 ramp = svg.colors.red.mix("blue", np.linspace(0, 1, 5), space="oklch")
-lab = palette.to("oklab")                   # channels in lab.color, shape (3, 3)
+lab = palette.to("oklab")                   # channels in lab.channels, shape (3, 3)
 print(ramp.hex, palette[2].hex, lab.shape, palette.has_alpha)
 dots = svg.batch.circles(np.arange(5) * 12, 6, 5, fill=ramp)
 faded = svg.Color(np.random.default_rng(0).random((100, 3)), alpha=0.5)
@@ -170,6 +170,55 @@ heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]), off
 values = np.random.default_rng(1).random((32, 48))
 heatmap = svg.Image(heat.at(values))       # one colour per value
 ```
+
+### Shapes, channels and alpha
+
+A colour array behaves like a numpy array over its leading axes: `shape`, `ndim`, `size` and `len`,
+slices, fancy and boolean indexes, `reshape`, `ravel`, `T`, `swapaxes`, `squeeze`, `expand_dims`,
+`copy` and `tolist`, and the numpy functions `np.flip`, `np.rot90`, `np.concatenate`, `np.stack`,
+`np.where`, `np.tile`, `np.repeat` and `np.broadcast_to` all return colours (joined colours take the
+first one's space). Assigning into an index converts the colours into the array's space. `mean` averages
+weighted by alpha (hues round the circle) and `unique` lists the distinct colours.
+
+An index that reaches past the leading axes reaches the channels and gives plain numbers:
+`colors[..., 0]` reads the first channel and `colors[..., 0] *= 1.2` edits it in place. Channels also go
+by name in the array's space (`colors["hue"]` in OKLCH, `colors["r"]` in sRGB), and `colors.channels` is
+the whole `(..., 3)` array. Alpha stays apart: one float shared by every colour stays a float through
+every operation, `colors.alpha[mask] = 0.5` spreads it into an array when needed, and `compact()` folds
+a uniform array back into one float.
+
+```python
+grid = svg.Color(np.random.default_rng(2).random((40, 60, 3))).to("oklch")
+grid[grid["l"] < 0.3] = svg.colors.navy                 # replace the darkest colours
+grid["c"] *= 1.3                                        # more chroma everywhere
+mirrored = np.flip(grid, axis=1)
+average = grid.mean()
+```
+
+`image.color` is bound to the image's pixels, so the same statements edit an image in place:
+`img.color[..., 2] = 0` removes blue, and `img.color.alpha = 0.5` fades it.
+
+### Arithmetic and compositing
+
+`+`, `-`, `*` and `/` work channel by channel in the left colour's space; a colour on the right is
+converted to that space first. Numbers apply to every channel, an array whose last axis has three
+entries applies per channel, and any other array applies per colour. Alpha always comes from the left
+colour. Results may leave the space's range (a brighter-than-white sRGB colour, a hue past 360);
+`clip()` clamps channels to the space's range and wraps hues, and `to_gamut()` brings colours inside the
+sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.
+
+```python
+warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
+lighter = (svg.Color(["teal", "tomato"]) * 1.2).clip()
+vivid = svg.Color.parse("color(display-p3 0 1 0)").to_gamut()
+```
+
+`over` draws colours over others (source-over with alpha, and an optional `opacity=`), `composite`
+takes any SVG `feComposite` operator (`"over"`, `"in"`, `"out"`, `"atop"`, `"xor"`, `"arithmetic"`
+with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`, `"darken"`,
+`"lighten"`). They broadcast, so one colour paints a whole image:
+`svg.colors.red.over(img.color, opacity=0.25)`. Raw arrays are not colours here; wrap them with
+`svg.Color(array, space="srgb")` first.
 
 ## Colour profiles
 

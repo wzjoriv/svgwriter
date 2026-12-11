@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ._named import NAMED_COLORS
 from ._space_arrays import convert_array
+from ._vector import bound_colors
 from .color import Color, as_color, clamp, parse_color
 from .paint import Paint, PaintKeyword, PaintRef, parse_paint
 

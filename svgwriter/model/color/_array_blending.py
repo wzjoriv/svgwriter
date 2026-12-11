@@ -7,8 +7,9 @@ from __future__ import annotations
 import numpy as np
 
 from ._blending import ACHROMATIC
-from ._constants import DEGREES, HUE_CHANNEL, HUE_METHODS
+from ._constants import DEGREES, HUE_METHODS
 from ._space_arrays import convert_array
+from ._space_info import SPACE_INFO
 from ._spaces import color_space
 
 __all__ = ["lighten_array", "mix_arrays"]
@@ -73,11 +74,11 @@ def mix_arrays(start: np.ndarray, start_alpha: np.ndarray, end: np.ndarray, end_
     method = hue.replace("_", "-")
     if method not in HUE_METHODS:
         raise ValueError(f"unknown hue method {hue!r}; expected one of {sorted(HUE_METHODS)}")
-    if method != "shorter" and target not in HUE_CHANNEL:
+    hue_at = SPACE_INFO[target].hue
+    if method != "shorter" and hue_at is None:
         raise ValueError(f"hue={hue!r} needs a space with a hue (hsl, hwb, lch or oklch), not {space!r}")
     weight = np.asarray(weight, dtype=float)
     alpha = start_alpha + (end_alpha - start_alpha) * weight
-    hue_at = HUE_CHANNEL.get(target)
     first = _premultiply(start, start_alpha, hue_at)
     second = _premultiply(end, end_alpha, hue_at)
     mixed = _premultiply(first + (second - first) * weight[..., None], alpha, hue_at, inverse=True)
