@@ -59,8 +59,7 @@ for index, look in enumerate(LOOKS):
     if look:
         card.effect(look)
     name = look.replace("_", " ") if look else "plain"
-    label = looks.text(name, font_size=18, font_weight="bold", fill="white")
-    label.top_center = card.bottom_center + (0, 14)
+    label = looks.text(name, font_size=18, font_weight="bold", fill="white").below(card, gap=14)
     label.effect.drop_shadow(1, 1, blur=1)
 looks.save("06_looks.svg")
 looks.save("06_looks.gif")

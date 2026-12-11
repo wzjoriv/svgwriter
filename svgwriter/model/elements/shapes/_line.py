@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...._internal._frames import take_points
@@ -32,6 +33,17 @@ if TYPE_CHECKING:
 __all__ = ["Line"]
 
 
+def _end(x1: Any, y1: Any, x2: Any, y2: Any, length: float | None, angle: float | None) -> tuple[float, float]:
+    """The end of a line *length* long from ``(x1, y1)`` at *angle* degrees."""
+    if length is None:
+        raise TypeError("line() takes angle= only with length=")
+    if x2 != 0 or y2 != 0:
+        raise TypeError("line() takes an end point or length=, not both")
+    turn = math.radians(angle or 0.0)
+    x, y = user_units(x1, None, "x"), user_units(y1, None, "y")
+    return x + length * math.cos(turn), y + length * math.sin(turn)
+
+
 class Line(Shape, tag="line"):
     """``<line>``: a straight segment between two points.
 
@@ -41,6 +53,13 @@ class Line(Shape, tag="line"):
         Start point; a point (``svg.Line(start, end)``) fills both coordinates. Defaults to 0.
     x2, y2 : length or point, optional
         End point. Defaults to 0.
+    length : float, optional
+        Draw the line this long from the start instead of giving an end;
+        place it afterwards by its points (``top_left``, ``center``, ...).
+        Defaults to None.
+    angle : float, optional
+        Direction of a `length` line in degrees, clockwise from the +x axis
+        (screen y points down), as :meth:`rotate` turns. Defaults to 0.
     **kwargs
         Presentation, core and other SVG attributes in Python spelling.
 
@@ -55,6 +74,12 @@ class Line(Shape, tag="line"):
     '<line x1="0" y1="0" x2="3" y2="4"/>'
     >>> str(svg.Line((0, 0), svg.Point(3, 4)))
     '<line x1="0" y1="0" x2="3" y2="4"/>'
+    >>> str(svg.line(length=40, angle=90))
+    '<line x1="0" y1="0" x2="0" y2="40"/>'
+    >>> rule = svg.line(length=60)
+    >>> rule.center = (100, 50)
+    >>> rule.bbox
+    BBox(x=70.0, y=50.0, width=60.0, height=0.0)
     """
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"x1", "y1", "x2", "y2"})
@@ -72,6 +97,8 @@ class Line(Shape, tag="line"):
         x2: LengthLike | PointLike = 0,
         y2: LengthLike = 0,
         *,
+        length: float | None = None,
+        angle: float | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
         fill: PaintLike = None,
@@ -153,7 +180,7 @@ class Line(Shape, tag="line"):
 
         Parameters
         ----------
-        x1, y1, x2, y2
+        x1, y1, x2, y2, length, angle
             See the class docstring.
         transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.Transformable`, :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.ConditionalAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
@@ -180,6 +207,8 @@ class Line(Shape, tag="line"):
         if is_point(x1) or is_point(y1) or is_point(x2):
             x1, y1, x2 = take_points(self, [x1, y1, x2])
             x1, y1, x2, y2 = line_ends(x1, y1, x2, y2)
+        if length is not None or angle is not None:
+            x2, y2 = _end(x1, y1, x2, y2, length, angle)
         self._assign(x1=x1, y1=y1, x2=x2, y2=y2)
 
     def _local_bbox(self) -> BBox:

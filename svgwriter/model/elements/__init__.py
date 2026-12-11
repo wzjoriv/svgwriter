@@ -17,6 +17,7 @@ animation   animate, set, animateMotion, mpath, animateColor, animateTransform
 from __future__ import annotations
 
 from ._behavior import (
+    BaselinePoints,
     ConditionalAttributes,
     CoreAttributes,
     ExternalResourcesAttribute,
@@ -110,6 +111,7 @@ __all__ = [
     "AltGlyph",
     "AltGlyphDef",
     "AltGlyphItem",
+    "BaselinePoints",
     "Animate",
     "AnimateColor",
     "AnimateMotion",

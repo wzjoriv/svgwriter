@@ -58,7 +58,7 @@ class Title(svg.Scene):
         title.bottom_left = ring.center_right + (20, 0)
         title.animate.typewriter(1.2, begin=0.4)
         subtitle = doc.text("a weekly trip round the sky", font_size=14, fill=MOON, font_family=FONT)
-        subtitle.top_left = title.bottom_left + (0, 8)
+        subtitle.below(title, gap=8, align="left")
         subtitle.animate.fade_in(0.6, begin=1.6)
         star = doc.add(svg.paths.star(350, 50, 12, 5, fill=MOON))
         star.animate.wiggle(angle=15, period=0.5)
