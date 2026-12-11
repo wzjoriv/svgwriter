@@ -32,11 +32,12 @@ svg.Image(city.rasterize(scale=0.5))
 ## A word filled with a photo
 
 `image.pixels & shape` keeps the pixels inside the shape. The shape can be anything you can draw, here bold
-text, so the city shows only through the letters.
+text, centred on the photo, so the city shows only through the letters.
 
 ```python
-BOLD = {"font_family": "Arial, Helvetica, sans-serif", "font_weight": "bold", "text_anchor": "middle"}
-word = svg.text("TOKYO", x=COLUMNS / 2, y=ROWS / 2 + 70, font_size=200, **BOLD)
+BOLD = {"font_family": "Arial, Helvetica, sans-serif", "font_weight": "bold"}
+word = svg.text("TOKYO", font_size=200, **BOLD)
+word.center = city.center
 
 filled = svg.Document(COLUMNS, ROWS)
 filled.rect(0, 0, COLUMNS, ROWS, fill="#0b1020")
@@ -53,7 +54,8 @@ the holes. The mountain photo is a little taller, so only its top rows, as many 
 
 ```python
 sky = svg.Image(mountain.rgba()[:ROWS]).pixels
-title = svg.text("FUJI", x=COLUMNS / 2, y=ROWS - 40, font_size=210, **BOLD)
+title = svg.text("FUJI", font_size=210, **BOLD)
+title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)
 poster += svg.Image((sky - title) | city.pixels)
 svg.Image(poster.rasterize(scale=0.5))

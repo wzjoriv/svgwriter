@@ -65,8 +65,9 @@ widths
 # %%
 word = "HEAVY"
 ramp = svg.Document(420, 100)
-ramp.rect(0, 0, 420, 100, fill="white")
-heavy = ramp.text(word, x=210, y=70, font_size=64, text_anchor="middle", font_family=FAMILY, fill="#7c2d12")
+strip = ramp.rect(width=420, height=100, fill="white")
+heavy = ramp.text(word, font_size=64, font_family=FAMILY, fill="#7c2d12")
+heavy.center = strip.center
 for index in range(len(word)):
     heavy[index:index + 1].wrap(font_variation_settings={"wght": low + (high - low) * index / (len(word) - 1)})
 ramp
@@ -80,17 +81,21 @@ print(f"'River' at 28 is {face.measure('River', 28):.1f} units wide")
 
 # %% [markdown]
 # The specimen: the font's name, its axes and the three pictures above, each turned into an image with
-# `rasterize` and stacked on one page.
+# `rasterize` and stacked on one page, every piece a few units under the one before.
 
 # %%
 specimen = svg.Document(460, 520)
-specimen.rect(0, 0, 460, 520, rx=16, fill="#fff7ed")
-specimen.text(FAMILY, x=20, y=42, font_size=28, font_family=FAMILY, font_variation_settings={"wght": high})
-specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) in AXES.items()) or "no axes",
-              x=20, y=64, font_size=12, fill="#9a3412", font_family=FAMILY)
-specimen += svg.Image(weights.rasterize(scale=2), 20, 80, 420, 200)
-specimen += svg.Image(widths.rasterize(scale=2), 20, 290, 420, 110)
-specimen += svg.Image(ramp.rasterize(scale=2), 20, 405, 420, 100)
+sheet = specimen.rect(width=460, height=520, rx=16, fill="#fff7ed")
+above = specimen.text(FAMILY, font_size=28, font_family=FAMILY, font_variation_settings={"wght": high})
+above.top_left = sheet.top_left + (20, 20)
+axes = specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) in AXES.items()) or "no axes",
+                     font_size=12, fill="#9a3412", font_family=FAMILY)
+axes.top_left = above.bottom_left + (0, 6)
+above = axes
+for picture in (weights, widths, ramp):
+    image = specimen.add(svg.Image(picture.rasterize(scale=2), width=picture.width, height=picture.height))
+    image.top_left = above.bottom_left + (0, 8)
+    above = image
 specimen
 
 # %% [markdown]

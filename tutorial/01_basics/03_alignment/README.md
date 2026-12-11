@@ -62,21 +62,23 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
 
-A shape has the same points as its box, and you can set them: the icon's `center` goes near the card's left
-edge, and the title's `center_left` sits 14 units right of the icon.
+A shape has the same points as its box, and you can set them. A point plus `(dx, dy)` is a point moved that
+far: the icon's `center` goes 34 units in from the middle of the card's left edge, and the title's
+`center_left` sits 14 units right of the icon.
 
 ```python
 icon = doc.circle(20, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
-icon.center = (box.left + 34, box.center.y)
+icon.center = card.center_left + (34, 0)
 title = doc.text("Desk lamp", font_size=20, fill="#0f172a", font_family=FONT)
-title.center_left = (icon.right + 14, icon.center.y)
+title.center_left = icon.center_right + (14, 0)
 doc
 ```
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
 
 Shapes can line up with each other directly. `a.center = b.center` puts one centre on another,
-`a.top = b.bottom + 8` puts a shape 8 units below another, and `doc.line(a.center_right, b.center_left)`
+`a.top = b.bottom + 8` puts a shape 8 units below another, `a.center = b.center + (160, 0)` puts it 160 units
+to the right, and `doc.line(a.center_right, b.center_left)`
 joins the right side of one shape to the left side of the next.
 
 ```python
@@ -89,7 +91,7 @@ label = parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT)
 label.center = bulb.center
 label.top = bulb.bottom + 8
 chip = parts.rect(80, 28, rx=14, fill="#0369a1")
-chip.center = (240, bulb.center.y)
+chip.center = bulb.center + (160, 0)
 parts.text("$4", font_size=14, font_weight="bold", fill="white", font_family=FONT).center = chip.center
 parts.line(bulb.center_right, chip.center_left, stroke="#94a3b8", stroke_width=2, stroke_dasharray=(4, 4))
 parts

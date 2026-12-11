@@ -62,30 +62,31 @@ A dotted band from `svg.patterns` along the bottom, for the small print.
 
 ```python
 band = poster.rect(0, HEIGHT - 70, WIDTH, 70,
-                   fill=svg.patterns.dots(gap=8, radius=1.2, color="#334155", fill="#0f1733"))
-poster.text("JAPAN  ·  HONSHU  ·  3,776 m", x=WIDTH / 2, y=HEIGHT - 30, font_size=14, letter_spacing=3,
-            text_anchor="middle", fill="#cbd5e1", font_family="Arial, Helvetica, sans-serif")
+                   fill=svg.patterns.dots(gap=8, radius=1.2, color="#334155", background="#0f1733"))
+poster.text("JAPAN  ·  HONSHU  ·  3,776 m", font_size=14, letter_spacing=3, fill="#cbd5e1",
+            font_family="Arial, Helvetica, sans-serif").center = band.center
 poster
 ```
 
 <p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="400"></p>
 
-The title gets a drop shadow so it stands out from the photo.
+The title sits over the bottom of the photo, its foot 10 units below the photo's bottom edge, and gets a drop
+shadow so it stands out from the photo.
 
 ```python
-title = poster.text("FUJI", x=WIDTH / 2, y=PHOTO + 10, font_size=96, font_weight="bold", text_anchor="middle",
-                    fill="#fef3c7", font_family="Georgia, serif")
+title = poster.text("FUJI", font_size=96, font_weight="bold", fill="#fef3c7", font_family="Georgia, serif")
+title.bottom_center = photo.bottom_center + (0, 10)
 title.filter = svg.filters.drop_shadow(0, 4, blur=4, color="black", opacity=0.6)
 poster
 ```
 
 <p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="400"></p>
 
-The line under it snows. The effect keeps it as real text and plays in a browser.
+The line 16 units under it snows. The effect keeps it as real text and plays in a browser.
 
 ```python
-line = poster.text("Come for the winter snow", x=WIDTH / 2, y=PHOTO + 52, font_size=22, text_anchor="middle",
-                   fill="#e2e8f0", font_family="Georgia, serif")
+line = poster.text("Come for the winter snow", font_size=22, fill="#e2e8f0", font_family="Georgia, serif")
+line.top_center = title.bottom_center + (0, 16)
 line.effect("snow")
 poster
 ```

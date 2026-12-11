@@ -55,8 +55,8 @@ world.add(svg.geo.draw(river, scale=60)).update(fill="none", stroke="#0284c7", s
 places = world.add(svg.geo.draw(towns, scale=60, radius=5))
 for town in places:
     town.update(fill="#b91c1c", stroke="white", stroke_width=1.5)
-    world.text(town.label, x=town.center.x + 8, y=town.center.y + 4, font_size=12, fill="#1f2937",
-               font_family=FONT)
+    name = world.text(town.label, font_size=12, fill="#1f2937", font_family=FONT)
+    name.center_left = town.center_right + (4, 0)
 world.fit(padding=30)
 box = world.root.view_box
 world.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe").to_back()

@@ -5,11 +5,11 @@
   <path d="M120 120 L34.4049 147.8115 A90 90 0 0 1 58.3908 54.3928 Z" fill="#10b981" stroke="white" stroke-width="3"/>
   <path d="M120 120 L58.3908 54.3928 A90 90 0 0 1 120 30 Z" fill="#94a3b8" stroke="white" stroke-width="3"/>
   <rect x="240" y="48" width="16" height="16" rx="4" fill="#6366f1"/>
-  <text x="264" y="61" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15">Rent  45%</text>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.8208 61.2625)">Rent  45%</text>
   <rect x="240" y="82" width="16" height="16" rx="4" fill="#f59e0b"/>
-  <text x="264" y="95" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15">Food  25%</text>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.7695 95.2625)">Food  25%</text>
   <rect x="240" y="116" width="16" height="16" rx="4" fill="#10b981"/>
-  <text x="264" y="129" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15">Travel  18%</text>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.6484 129.2625)">Travel  18%</text>
   <rect x="240" y="150" width="16" height="16" rx="4" fill="#94a3b8"/>
-  <text x="264" y="163" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15">Other  12%</text>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.2749 163.2661)">Other  12%</text>
 </svg>

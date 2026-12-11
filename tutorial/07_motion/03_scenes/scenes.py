@@ -79,7 +79,8 @@ class Title(_Card):
         super().build(doc)
         title = doc.text("svgwriter", x=self.width / 2, y=90, font_size=40, fill=INK, text_anchor="middle")
         title.animate.fade_in(1)
-        rule = doc.line(60, 110, 260, 110, stroke=ACCENT, stroke_width=4)
+        rule = doc.line(0, 0, 200, 0, stroke=ACCENT, stroke_width=4)
+        rule.top_center = title.bottom_center + (0, 14)
         rule.animate.draw(1.5)
 
 

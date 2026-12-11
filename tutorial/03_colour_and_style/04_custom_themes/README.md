@@ -21,16 +21,17 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     doc.rect(0, 0, WIDTH, HEIGHT, rx=12).as_role("background")
     doc.text("Pipeline", x=20, y=38).as_role("title")
     doc.text(f"theme: {doc.theme.name}", x=20, y=60).as_role("caption")
+    previous = None
     for index, label in enumerate(("read", "draw", "save")):
-        x = 20 + index * 100
-        doc.rect(x, 90, 80, 50).as_role("card")
-        doc.text(label, x=x + 40, y=120, text_anchor="middle").as_role("text")
-        if index:
-            doc += svg.paths.arrow(x - 18, 115, x - 2, 115, head=6)
+        box = doc.rect(20 + index * 100, 90, 80, 50).as_role("card")
+        doc.text(label).as_role("text").center = box.center
+        if previous is not None:
+            doc += svg.paths.arrow(previous.center_right + (2, 0), box.center_left - (2, 0), head=6)
+        previous = box
     for index in range(3):
         doc += svg.paths.dot(26 + index * 16, 166, 5)
-    doc.rect(220, 154, 80, 24, rx=12).as_role("shape")
-    doc.text("done", x=260, y=171, text_anchor="middle").as_role("label")
+    pill = doc.rect(220, 154, 80, 24, rx=12).as_role("shape")
+    doc.text("done").as_role("label").center = pill.center
     doc += svg.paths.star(290, 34, 14, 6)
     return doc
 

@@ -43,9 +43,10 @@ doc
 # Text can be cut out too: a gold coin with the letter "A" punched through it, sitting in the hole.
 
 # %%
-letter = svg.text("A", x=CENTER_X, y=CENTER_Y + 12, font_size=34, font_family=FONT, font_weight="bold",
-                  text_anchor="middle")
-doc += (svg.circle(CENTER_X, CENTER_Y, 26) - letter).update(fill="gold")
+coin = svg.circle(CENTER_X, CENTER_Y, 26)
+letter = svg.text("A", font_size=34, font_family=FONT, font_weight="bold")
+letter.center = coin.center
+doc += (coin - letter).update(fill="gold")
 doc
 
 # %% [markdown]

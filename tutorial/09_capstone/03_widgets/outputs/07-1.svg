@@ -2,53 +2,53 @@
   <svg x="0" width="174" height="234" viewBox="0 0 174 234" version="1.1">
     <rect x="12" y="12" width="150" height="210" rx="0" fill="#eff3fb" stroke="#2258c3" stroke-width="3"/>
     <rect x="20" y="20" width="134" height="194" rx="0" fill="none" stroke="#2258c3" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="87" y="143" fill="#1f2937" font-size="76" text-anchor="middle">&#9824;</text>
-    <g fill="#1f2937" text-anchor="middle">
-      <text x="32" y="42" font-size="22" font-weight="bold">A</text>
-      <text x="32" y="62" font-size="18">&#9824;</text>
+    <text fill="#1f2937" font-size="76" transform="translate(66.8125 139.8408)">&#9824;</text>
+    <g fill="#1f2937" transform="translate(24 41.748)">
+      <text font-size="22" font-weight="bold">A</text>
+      <text font-size="18" transform="translate(3.1196 14.8193)">&#9824;</text>
     </g>
-    <g fill="#1f2937" text-anchor="middle" transform="translate(110.0859 145.748) rotate(180 31.957 44.126)">
-      <text x="32" y="42" font-size="22" font-weight="bold">A</text>
-      <text x="32" y="62" font-size="18">&#9824;</text>
+    <g fill="#1f2937" transform="translate(134.1982 193.1807) rotate(180 7.9009 -0.4644)">
+      <text font-size="22" font-weight="bold">A</text>
+      <text font-size="18" transform="translate(3.1196 14.8193)">&#9824;</text>
     </g>
   </svg>
   <svg x="174" width="174" height="234" viewBox="0 0 174 234" version="1.1">
     <rect x="12" y="12" width="150" height="210" rx="6" fill="#fbeff1" stroke="#c3223d" stroke-width="3"/>
     <rect x="20" y="20" width="134" height="194" rx="0" fill="none" stroke="#c3223d" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="87" y="143" fill="#dc2626" font-size="76" text-anchor="middle">&#9829;</text>
-    <g fill="#dc2626" text-anchor="middle">
-      <text x="32" y="42" font-size="22" font-weight="bold">K</text>
-      <text x="32" y="62" font-size="18">&#9829;</text>
+    <text fill="#dc2626" font-size="76" transform="translate(64.4375 139.3955)">&#9829;</text>
+    <g fill="#dc2626" transform="translate(22.3564 41.748)">
+      <text font-size="22" font-weight="bold">K</text>
+      <text font-size="18" transform="translate(3.4004 14.8193)">&#9829;</text>
     </g>
-    <g fill="#dc2626" text-anchor="middle" transform="translate(108.3994 145.5371) rotate(180 32.8003 44.2314)">
-      <text x="32" y="42" font-size="22" font-weight="bold">K</text>
-      <text x="32" y="62" font-size="18">&#9829;</text>
+    <g fill="#dc2626" transform="translate(134.1553 192.9697) rotate(180 8.7441 -0.3589)">
+      <text font-size="22" font-weight="bold">K</text>
+      <text font-size="18" transform="translate(3.4004 14.8193)">&#9829;</text>
     </g>
   </svg>
   <svg x="348" width="174" height="234" viewBox="0 0 174 234" version="1.1">
     <rect x="12" y="12" width="150" height="210" rx="12" fill="#fbf5ef" stroke="#c37322" stroke-width="3"/>
     <rect x="20" y="20" width="134" height="194" rx="6" fill="none" stroke="#c37322" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="87" y="143" fill="#dc2626" font-size="76" text-anchor="middle">&#9830;</text>
-    <g fill="#dc2626" text-anchor="middle">
-      <text x="32" y="42" font-size="22" font-weight="bold">Q</text>
-      <text x="32" y="62" font-size="18">&#9830;</text>
+    <text fill="#dc2626" font-size="76" transform="translate(67.5918 139.3955)">&#9830;</text>
+    <g fill="#dc2626" transform="translate(23.0439 42.0166)">
+      <text font-size="22" font-weight="bold">Q</text>
+      <text font-size="18" transform="translate(4.2925 16.3984)">&#9830;</text>
     </g>
-    <g fill="#dc2626" text-anchor="middle" transform="translate(109.334 145.8057) rotate(180 32.333 44.0972)">
-      <text x="32" y="42" font-size="22" font-weight="bold">Q</text>
-      <text x="32" y="62" font-size="18">&#9830;</text>
+    <g fill="#dc2626" transform="translate(133.1777 191.3906) rotate(180 8.8892 0.2964)">
+      <text font-size="22" font-weight="bold">Q</text>
+      <text font-size="18" transform="translate(4.2925 16.3984)">&#9830;</text>
     </g>
   </svg>
   <svg x="522" width="174" height="234" viewBox="0 0 174 234" version="1.1">
     <rect x="12" y="12" width="150" height="210" rx="18" fill="#effbf3" stroke="#22c358" stroke-width="3"/>
     <rect x="20" y="20" width="134" height="194" rx="12" fill="none" stroke="#22c358" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="87" y="143" fill="#1f2937" font-size="76" text-anchor="middle">&#9827;</text>
-    <g fill="#1f2937" text-anchor="middle">
-      <text x="32" y="42" font-size="22" font-weight="bold">J</text>
-      <text x="32" y="62" font-size="18">&#9827;</text>
+    <text fill="#1f2937" font-size="76" transform="translate(62.0811 139.8408)">&#9827;</text>
+    <g fill="#1f2937" transform="translate(24.0044 41.748)">
+      <text font-size="22" font-weight="bold">J</text>
+      <text font-size="18" transform="translate(-0.4878 15.0879)">&#9827;</text>
     </g>
-    <g fill="#1f2937" text-anchor="middle" transform="translate(110.3276 145.748) rotate(180 31.8362 44.126)">
-      <text x="32" y="42" font-size="22" font-weight="bold">J</text>
-      <text x="32" y="62" font-size="18">&#9827;</text>
+    <g fill="#1f2937" transform="translate(139.1675 192.9121) rotate(180 5.4141 -0.3301)">
+      <text font-size="22" font-weight="bold">J</text>
+      <text font-size="18" transform="translate(-0.4878 15.0879)">&#9827;</text>
     </g>
   </svg>
 </svg>

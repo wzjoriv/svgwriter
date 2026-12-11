@@ -43,8 +43,9 @@ trail
 # %%
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
-trail.text("Summit", x=306, y=104, font_size=13, text_anchor="middle", font_family=FONT, fill="#7f1d1d")
+summit = trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
+label = trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d")
+label.bottom_center = summit.top_center - (0, 4)
 trail
 
 # %% [markdown]
@@ -76,13 +77,14 @@ for share, color in SHARES.values():
 pie
 
 # %% [markdown]
-# A legend finishes the chart.
+# A legend finishes the chart: a swatch per slice, 34 units apart, with its name lined up beside it (lesson
+# 1.3).
 
 # %%
 for row, (name, (share, color)) in enumerate(SHARES.items()):
-    y = 60 + row * 34
-    pie.rect(240, y - 12, 16, 16, rx=4, fill=color)
-    pie.text(f"{name}  {share:.0%}", x=264, y=y + 1, font_size=15, font_family=FONT, fill="#334155")
+    swatch = pie.rect(240, 48 + row * 34, 16, 16, rx=4, fill=color)
+    label = pie.text(f"{name}  {share:.0%}", font_size=15, font_family=FONT, fill="#334155")
+    label.center_left = swatch.center_right + (8, 0)
 pie
 
 # %% [markdown]

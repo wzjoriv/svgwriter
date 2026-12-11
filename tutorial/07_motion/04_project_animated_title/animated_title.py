@@ -37,7 +37,8 @@ def orbit(element: svg.Element, seconds: float, *, center: tuple[float, float] =
 
 # %% [markdown]
 # The scene builds everything once. The planet's ring draws itself, the title types out, the star wobbles
-# with the built-in `wiggle` and the moon follows our `orbit`.
+# with the built-in `wiggle` and the moon follows our `orbit` round the planet's centre. The title starts 20
+# units right of the ring, and the subtitle sits under it.
 
 # %%
 class Title(svg.Scene):
@@ -48,16 +49,16 @@ class Title(svg.Scene):
         for index in range(30):
             x, y = (index * 137) % WIDTH, (index * 71 + index * index * 7) % HEIGHT
             doc.circle(x, y, 1 + index % 2, fill=TEXT, opacity=0.6)
-        doc.circle(100, 112, 42, fill=PLANET)
+        planet = doc.circle(100, 112, 42, fill=PLANET)
         ring = doc.ellipse(100, 112, 66, 16, fill="none", stroke=MOON, stroke_width=4)
         ring.animate.draw(1.2)
         moon = doc.circle(0, 0, 9, fill=MOON)
-        moon.animate.orbit(center=(100, 112), radius=72, period=3.0)
-        title = doc.text("Space Notes", x=186, y=110, font_size=30, font_weight="bold", fill=TEXT,
-                         font_family=FONT)
+        moon.animate.orbit(center=planet.center, radius=72, period=3.0)
+        title = doc.text("Space Notes", font_size=30, font_weight="bold", fill=TEXT, font_family=FONT)
+        title.bottom_left = ring.center_right + (20, 0)
         title.animate.typewriter(1.2, begin=0.4)
-        subtitle = doc.text("a weekly trip round the sky", x=186, y=136, font_size=14, fill=MOON,
-                            font_family=FONT)
+        subtitle = doc.text("a weekly trip round the sky", font_size=14, fill=MOON, font_family=FONT)
+        subtitle.top_left = title.bottom_left + (0, 8)
         subtitle.animate.fade_in(0.6, begin=1.6)
         star = doc.add(svg.paths.star(350, 50, 12, 5, fill=MOON))
         star.animate.wiggle(angle=15, period=0.5)
