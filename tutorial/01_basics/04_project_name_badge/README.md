@@ -22,16 +22,19 @@ WIDTH, HEIGHT = 240, 330
 ```
 
 The card: a white rounded rectangle with a slot for the lanyard and a coloured header band. The header is
-rounded at every corner, so a plain band over its lower half squares off the bottom corners.
+rounded at every corner, so a plain band along its bottom squares off the bottom corners. Each piece is placed
+from the one before it: the slot 20 units into the card, the event name under the slot.
 
 ```python
 doc = svg.Document(WIDTH, HEIGHT)
 card = doc.rect(4, 4, WIDTH - 8, HEIGHT - 8, rx=16, fill="white", stroke="#cbd5e1", stroke_width=2)
 header = doc.rect(4, 4, WIDTH - 8, 130, rx=16, fill=MAIN)
-doc.rect(4, 94, WIDTH - 8, 40, fill=MAIN)
+band = doc.rect(width=header.bbox.width, height=40, fill=MAIN)
+band.bottom_left = header.bottom_left
 slot = doc.rect(60, 10, rx=5, fill="white")
-slot.center = (card.center.x, 24)
-doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT).center = (card.center.x, 50)
+slot.center = card.top_center + (0, 20)
+event = doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT)
+event.top_center = slot.bottom_center + (0, 12)
 doc
 ```
 
@@ -64,14 +67,14 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="240"></p>
 
-A ring of stars round the photo: each star starts straight above the photo's centre and is turned about that
-centre with `rotate`, a further 30 degrees each time.
+A ring of stars round the photo: each star is placed 60 units straight above the photo's centre and turned
+about that centre with `rotate`, a further 30 degrees each time.
 
 ```python
 STARS = 12
 for index in range(STARS):
     star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
-    doc += star.place(photo.center.x, photo.center.y - 60).rotate(index * 360 / STARS, about=photo.center)
+    doc += star.place(photo.center - (0, 60)).rotate(index * 360 / STARS, about=photo.center)
 doc
 ```
 
