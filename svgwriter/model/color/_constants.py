@@ -14,7 +14,9 @@ __all__ = [
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
     "COLOR_CHANNELS",
+    "BLACK_NAMES",
     "CMYK_CHANNELS",
+    "INK_TOLERANCE",
     "COMPACT_LIMIT",
     "EQUAL_DECIMALS",
     "FLOAT32_TOLERANCE",
@@ -227,6 +229,10 @@ CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
 CMYK_CHANNELS: Final = ("c", "m", "y", "k")
 """The channels of ``"cmyk"`` colours: cyan, magenta, yellow and black ink."""
+BLACK_NAMES: Final = frozenset({"k", "black"})
+"""Channel names (any case) that are black ink, kept alone on its plate by perceptual operations."""
+INK_TOLERANCE: Final = 1e-6
+"""Ink at or below which a channel counts as empty, so a colour is black ink only."""
 COMPACT_LIMIT: Final = 4096
 """Largest 1-D alpha array checked for being uniform (and then kept as one float) when a colour array is made."""
 EQUAL_DECIMALS: Final = 9

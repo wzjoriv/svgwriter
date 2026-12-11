@@ -25,6 +25,8 @@ __all__ = ["ColorArrays", "as_vector", "bound_colors", "colors_of", "equal", "in
 PER_COLOR = ("saturate", "desaturate", "hue_shift", "complement", "grayscale", "invert", "readable", "tint",
              "shade", "posterize", "sepia", "gamma", "scale")
 """Color methods applied colour by colour on an array, giving a colour array of the same shape."""
+KEEP_SPACE = frozenset(PER_COLOR) - {"readable"}
+"""The colour-by-colour methods whose result an ink or profile colour brings back into its own space."""
 PER_NUMBER = ("contrast", "delta", "delta_e2000")
 """Color methods applied colour by colour on an array, giving an array of numbers of the same shape."""
 PER_PROPERTY = ("luminance", "is_dark", "is_light", "in_gamut", "hsl", "uint8")
@@ -321,7 +323,10 @@ def _per_color(name: str, single: Callable[..., Any]) -> Callable[..., Any]:
     @functools.wraps(single)
     def method(self: Color, *args: Any, **kwargs: Any) -> Any:
         if self._channels.ndim == 1:
-            return single(self, *args, **kwargs)
+            found = single(self, *args, **kwargs)
+            if self._space.device and name in KEEP_SPACE and found._space != self._space:
+                return found.to(self._space)
+            return found
         found = [single(color, *args, **kwargs) for color in self._each()]
         if found and isinstance(found[0], _color()):
             channels = np.array([color._values(self._space) for color in found]).reshape(self._channels.shape)
