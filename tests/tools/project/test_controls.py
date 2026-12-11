@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 import svgwriter as svg
-from svgwriter.tools.project._form import controls_form
+from svgwriter.tools._live import controls_form
 
 MAIN = '''import svgwriter as svg
 
@@ -103,6 +103,6 @@ class TestFormEdgeCases:
         assert controls_form(controls, {}).count("class='field'") == 40
 
     def test_long_labels_clip_instead_of_spilling(self) -> None:
-        from svgwriter.tools.project._constants import PAGE_STYLE
+        from svgwriter.tools._live import PAGE_STYLE
 
         assert "white-space:nowrap;overflow:hidden;text-overflow:ellipsis" in PAGE_STYLE
