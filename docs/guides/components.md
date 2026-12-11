@@ -32,7 +32,7 @@ There are two levels:
   have a short saved name and a category, and a class draws itself from typed parameters
   ([below](#draw-from-typed-parameters)). Functions that return an element become components the same way.
 
-### A shape with a property
+## A shape with a property
 
 A subclass may add plain Python properties. A square is a rectangle whose `size` keeps its sides equal:
 
