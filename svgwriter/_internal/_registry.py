@@ -22,6 +22,8 @@ __all__ = ["Catalogue", "Registry", "chainable", "owner_of"]
 T = TypeVar("T")
 S = TypeVar("S")
 
+REGISTRIES: list[Registry[Any]] = []
+
 
 def owner_of(item: object) -> str:
     """Where *item* is defined, as ``module.qualname``, or what it is for an instance."""
@@ -75,6 +77,7 @@ class Registry(Generic[T], Drawable):
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
         self._plugins_loaded = False
+        REGISTRIES.append(self)
 
     @overload
     def register(self, item: T, /, *, name: str | None = None, replace: bool = False) -> T: ...

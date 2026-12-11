@@ -6,10 +6,11 @@ gradients and patterns in ``<defs>``, role path effects redrawing their shapes a
 from __future__ import annotations
 
 from collections.abc import Generator
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
+from ._constants import ROLE_FILTER_KEY
 from ._recipes import Held, apply_held, defs_of, hold, quiet, retheme
 from ._specs import paint_id
 from .theme import Theme
@@ -25,8 +26,12 @@ __all__ = ["theme_output"]
 def theme_output(theme: Theme, roles: list[str], root: Element) -> Generator[bool, None, None]:
     """Hold, for the block, *theme*'s colors in themed presets and the paints and effects of the *roles* in use.
 
-    Yields whether the tree changed.
+    Yields whether the tree changed. Layouts are arranged before role effects apply and held so for the block:
+    they place their children as they do before output (role effects are not measured), and a layout's
+    background redrawn by a path effect keeps its final size and stays its background.
     """
+    from ..layout import settled
+
     paints = [(role, prop, paint) for role in roles for prop, paint in theme._paints.get(role, {}).items()]
     effects = {Theme.class_name(role): (role, theme._effects[role]) for role in roles if role in theme._effects}
     path_effects = {Theme.class_name(role): (role, theme._path_effects[role]) for role in roles
@@ -35,17 +40,22 @@ def theme_output(theme: Theme, roles: list[str], root: Element) -> Generator[boo
     existing = defs_of(root)
     before = {id(child) for child in existing.children} if existing is not None else set()
     counts = dict(root.__dict__.get("_id_counts", {}))
+    arranged = ExitStack()
     try:
         retheme(theme, root, held)
         with quiet():
             for role, prop, paint in paints:
                 _place_paint(root, paint.build(theme, f"roles.{role}.{prop}"), paint_id(role, prop), held)
-            if path_effects:
-                _apply_path_effects(theme, path_effects, root, held)
+            if effects or path_effects:
+                arranged.enter_context(settled(root))
             if effects:
                 _apply_effects(theme, effects, root, held)
-        yield bool(held or paints)
+            if path_effects:
+                _apply_path_effects(theme, path_effects, root, held)
+        with arranged:
+            yield bool(held or paints)
     finally:
+        arranged.close()
         apply_held(held)
         now = defs_of(root)
         if now is not None:
@@ -136,6 +146,8 @@ def _apply_effects(theme: Theme, effects: dict[str, tuple[str, RoleEffect]], roo
                 hold(element, held)
                 element.attributes = dict(element.attributes)
                 element.attributes["filter"] = shared[role].url  # type: ignore[attr-defined]  # an attribute, below the element's own values
+                element.__dict__[ROLE_FILTER_KEY] = True
+                held.append(lambda element=element: element.__dict__.pop(ROLE_FILTER_KEY, None))
             else:
                 hold(element, held)
                 element.attributes = dict(element.attributes)

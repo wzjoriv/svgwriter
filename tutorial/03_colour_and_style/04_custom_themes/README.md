@@ -13,7 +13,6 @@ The diagram from the previous lesson, drawn only with roles, here in the dark th
 
 ```python
 WIDTH, HEIGHT = 320, 190
-SHADOW = 4
 
 
 def card(theme: svg.Theme | str = "light") -> svg.Document:
@@ -24,8 +23,7 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     doc.text(f"theme: {doc.theme.name}", x=20, y=60).as_role("caption")
     for index, label in enumerate(("read", "draw", "save")):
         x = 20 + index * 100
-        doc.rect(x + SHADOW, 90 + SHADOW, 80, 50, rx=8).as_role("shadow")
-        doc.rect(x, 90, 80, 50, rx=8).as_role("box")
+        doc.rect(x, 90, 80, 50).as_role("card")
         doc.text(label, x=x + 40, y=120, text_anchor="middle").as_role("text")
         if index:
             doc += svg.paths.arrow(x - 18, 115, x - 2, 115, head=6)
@@ -40,11 +38,12 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
 card("dark")
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="320"></p>
 
 `replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
 A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
-colour that stays readable on the pink.
+colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
+and the cards float higher, with a pink edge.
 
 ```python
 brand = svg.themes.get("dark").replace(
@@ -56,12 +55,15 @@ brand = svg.themes.get("dark").replace(
         "accent": "=mix({palette.primary}, {palette.background}, 0.4, 'oklch')",
     },
     fonts={"family": "Georgia, serif"},
-    roles={"box": {"stroke": "{palette.primary}", "stroke-width": "=max(2, {fonts.sizes.text} / 8)"}},
+    roles={
+        "card": {"stroke": "{palette.primary}", "effect": {"name": "elevation", "level": 2}},
+        "title": {"effect": {"name": "long_shadow", "length": 3, "color": "{palette.accent}"}},
+    },
 )
 card(brand)
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="320"></p>
 
 Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
 rewrites the values you changed.
@@ -79,6 +81,10 @@ accent = "{palette.primary}"
 [roles.title]
 fill = "{palette.primary}"
 font-size = "={fonts.sizes.title} * 1.1"
+effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
+
+[roles.card]
+effect = "none"       # flat cards: no elevation shadow
 """
 night = svg.Theme.from_toml(NIGHT)
 dusk = night.replace(name="dusk", palette={"primary": "#f59e0b"})
@@ -99,9 +105,13 @@ accent = "{palette.primary}"
 [roles.title]
 fill = "{palette.primary}"
 font-size = "={fonts.sizes.title} * 1.1"
+effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
+
+[roles.card]
+effect = "none"       # flat cards: no elevation shadow
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="320"></p>
 
 `with theme:` makes a theme the default for every document created inside the block.
 

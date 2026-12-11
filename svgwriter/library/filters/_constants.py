@@ -15,6 +15,9 @@ __all__ = [
     "DEFAULT_OFFSET",
     "DISPLACE_FREQUENCY",
     "DISPLACE_SCALE",
+    "ELEVATION_AMBIENT",
+    "ELEVATION_KEY",
+    "ELEVATION_REGION",
     "EMBOSS_KERNEL",
     "FADE_AMOUNT",
     "FALLBACK_INK",
@@ -88,6 +91,12 @@ FALLBACK_SHADOW: Final = "rgba(0,0,0,0.35)"
 FALLBACK_INK: Final = "black"
 
 LONG_SHADOW_LENGTH: Final = 24.0
+ELEVATION_KEY: Final = (2.0, 2.5, 1.0)
+"""Per elevation level: the key shadow's drop, blur and opacity (a soft light from above)."""
+ELEVATION_AMBIENT: Final = (0.5, 0.75, 0.6)
+"""Per elevation level: the ambient shadow's drop, blur and opacity (the tight contact shade)."""
+ELEVATION_REGION: Final = {"x": "-50%", "y": "-50%", "width": "200%", "height": "300%"}
+"""The elevation filter region: room below the element for the shadow to fall and spread."""
 OUTLINE_WIDTH: Final = 2.0
 
 EMBOSS_KERNEL: Final = (-2.0, -1.0, 0.0, -1.0, 1.0, 1.0, 0.0, 1.0, 2.0)

@@ -136,10 +136,10 @@ class Pixels(PixelCompositing, Drawable):
 
         Notes
         -----
-        Without a profile, ``"cmyk"`` is the naive ``device-cmyk()``
-        conversion of CSS Color 5: no ink limits or paper colour, so it suits
-        made-up colours, not print separations; pass the printer's profile
-        for those.
+        Without a profile, ``"cmyk"`` is ink on the built-in "Coated CMYK"
+        press (close to ISO 12647-2 PC1) of LittleCMS, converted with
+        relative colorimetric intent; its first use takes a few seconds.
+        Pass the printer's profile for its own separations.
 
         Examples
         --------
@@ -150,8 +150,8 @@ class Pixels(PixelCompositing, Drawable):
         ((1, 2, 3), (1, 2, 1))
         >>> svg.Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
         (1, 5, 1)
-        >>> svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").to_array().tolist()
-        [[[1.0, 0.0, 0.0]]]
+        >>> print(svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").to_array().round(2))
+        [[[0.89 0.12 0.15]]]
         >>> print(svg.Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").to_array().round(2))
         [[[0.83 0.54 0.43]]]
         """
@@ -221,8 +221,8 @@ class Pixels(PixelCompositing, Drawable):
         >>> px = svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)
         >>> print(px.to_array("oklch").round(3))
         [[[ 0.628  0.258 29.234]]]
-        >>> print(px.to_array("cmyk", alpha=True))
-        [[[0.  1.  1.  0.  0.5]]]
+        >>> print(px.to_array("cmyk", alpha=True).round(2))
+        [[[0.   0.99 1.   0.   0.5 ]]]
         """
         if space == SRGB_SPACE and profile is None:
             values = np.array(self._raw())

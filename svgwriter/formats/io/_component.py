@@ -45,6 +45,7 @@ from ..._internal._constants import (
     DEFAULT_PRECISION,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
+    ROLE_FILTER_KEY,
     SVG_NS,
 )
 from ..._internal._errors import ComponentWarning
@@ -74,6 +75,9 @@ _REFERENCE_RE: Final = re.compile(r"url\(\s*['\"]?#[^)]*\)")
 _FREE: Final = PRESENTATION_ATTRIBUTES | {"class", "style", "transform"}
 """Attributes of the component itself left out of the fingerprint: moving or restyling it keeps it a component."""
 _SKIPPED: Final = frozenset({"id", "href"})
+_ROLE_CORNERS: Final = frozenset({"rx", "ry"})
+"""Corner radii a theme writes on role elements that lack them (a rounded ``card``); a redraw outside the theme
+has none, so checking that a redraw matches leaves them out (the fingerprint keeps them)."""
 _PAINTS: Final = frozenset({"fill", "stroke"})
 _FALLBACK_RE: Final = re.compile(r"(url\([^)]*\))\s+\S+\s*\Z")
 """A paint reference followed by the solid colour a notebook output adds for viewers without the paint server."""
@@ -131,6 +135,24 @@ def _adopt(rebuilt: Element, source: Element) -> None:
     rebuilt.attributes.update({key: value for key, value in source.attributes.items() if _free(key)})
 
 
+def _unthemed(node: Element) -> Element:
+    """A copy of *node* without the filters role effects gave it for the output being written."""
+    copy = node.clone()
+    for original, copied in zip(node.iter(), copy.iter(), strict=True):
+        if copied.__dict__.pop(ROLE_FILTER_KEY, None) and original.__dict__.get(ROLE_FILTER_KEY):
+            copied.attributes.pop("filter", None)
+    return copy
+
+
+def _released(node: Element) -> Element:
+    """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
+    copy = node.clone()
+    for element in copy.iter():
+        if "filter" in element.attributes and any(name.startswith("role-") for name in element.classes):
+            del element.attributes["filter"]
+    return copy
+
+
 def _text(text: str | None) -> str:
     return " ".join(text.split()) if text else ""
 
@@ -158,16 +180,20 @@ def _classes(node: ET.Element) -> tuple[list[str], bool]:
     return [name for name in names if name != _INK_CLASS], filtered
 
 
+def _has_role(classes: list[str]) -> bool:
+    return any(name.startswith("role-") for name in classes)
+
+
 def _styled(node: ET.Element, classes: list[str]) -> set[str]:
     """Presentation properties a sheet or the inline style decides for *node*, so the same value as an attribute
     is only a fallback: every property for an element with a theme role, else those its ``style`` sets."""
-    if any(name.startswith("role-") for name in classes):
+    if _has_role(classes):
         return set(PRESENTATION_ATTRIBUTES)
     declared = node.attrib.get("style", "")
     return {part.partition(":")[0].strip() for part in declared.split(";") if ":" in part}
 
 
-def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
+def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool) -> None:
     out.append("<" + _split(node.tag)[1])
     attributes = []
     classes, filtered = _classes(node)
@@ -182,6 +208,8 @@ def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
             value = " ".join(classes)
         elif local in styled and local in PRESENTATION_ATTRIBUTES:
             continue
+        elif not corners and local in _ROLE_CORNERS and not root and _has_role(classes):
+            continue
         elif local in _PAINTS:
             value = _FALLBACK_RE.sub(r"\1", value)
         attributes.append(f"{local}={_value(local, value)}")
@@ -191,16 +219,20 @@ def _canonical(node: ET.Element, out: list[str], root: bool) -> None:
     if _text(node.text):
         out.append('"' + _text(node.text))
     for child in node:
-        _canonical(child, out, False)
+        _canonical(child, out, False, corners)
         if _text(child.tail):
             out.append('"' + _text(child.tail))
     out.append(">")
 
 
-def canonical(node: ET.Element) -> str:
-    """The plain content of a component, in a form that ignores formatting, ids and its own style."""
+def canonical(node: ET.Element, *, corners: bool = True) -> str:
+    """The plain content of a component, in a form that ignores formatting, ids and its own style.
+
+    With *corners* False, the corner radii of elements with a theme role are left out too, since the theme may
+    have written them; comparing a redraw uses that form, the fingerprint the full one.
+    """
     out: list[str] = []
-    _canonical(node, out, True)
+    _canonical(node, out, True, corners)
     return "\x1f".join(out)
 
 
@@ -209,23 +241,22 @@ def fingerprint(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def _written(element: Element, precision: int) -> str:
-    """The canonical form of an element already in place (and arranged), as it is being written."""
+def _written(element: Element, precision: int) -> ET.Element:
+    """An element already in place (and arranged), parsed as it is being written."""
     from .writer import to_string
 
-    return canonical(ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False,
-                                             precision=precision)))
+    return ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False, precision=precision))
 
 
 def _drawn(element: Element, precision: int, context: Element | None) -> str:
-    """The canonical form of a rebuilt *element*, arranged and styled as if it sat under *context*."""
+    """The canonical form, corner radii aside, of a rebuilt *element*, arranged and styled as if it sat under *context*."""
     if context is not None:
         object.__setattr__(element, "parent", context)
     try:
         text = element.to_string(plain=True, xml_declaration=False, pretty=False, precision=precision)
     finally:
         object.__setattr__(element, "parent", None)
-    return canonical(ET.fromstring(text))
+    return canonical(ET.fromstring(text), corners=False)
 
 
 # -- parameter values as data -------------------------------------------------------------------------
@@ -515,7 +546,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     def reopened(node: Element) -> Element:
         entry = saved.get(id(node))
         if entry is None:
-            return node.clone()
+            return _unthemed(node)
         rebuilt, _ = build(entry.cls, _Decoder(node, reopened).decode(entry.params))
         _adopt(rebuilt, node)
         return rebuilt
@@ -529,7 +560,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             continue
         params = json.loads(text)
         try:
-            original = _written(element, precision)
+            written = _written(element, precision)
+            original = canonical(written)
             key = (cls, text, original, precision)
             cached = element.__dict__.get(COMPONENT_SAVED)
             if cached is not None and cached[0] == key:
@@ -537,7 +569,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             else:
                 rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
                 _adopt(rebuilt, element)
-                verified = _drawn(rebuilt, precision, element.parent) == original
+                verified = _drawn(rebuilt, precision, element.parent) == canonical(written, corners=False)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
@@ -681,9 +713,9 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     first: _Reopened | None = None
     for name, cls in candidates:
         try:
-            rebuilt, _ = build(cls, _Decoder(element).decode(params), exact=name == names[0])
+            rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
-            same = _drawn(rebuilt, DEFAULT_PRECISION, element.parent) == shown
+            same = _drawn(rebuilt, DEFAULT_PRECISION, element.parent) == canonical(node, corners=False)
         except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
             continue
         note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None

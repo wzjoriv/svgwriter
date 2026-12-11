@@ -43,7 +43,13 @@ __all__ = ["THEMES", "themes", "Theme", "active_theme", "check_roles", "motion_d
            "remember_effect", "role_state", "set_document_theme", "theme_probe"]
 
 
-THEMES: Final[Registry[Theme]] = Registry("theme")
+def _builtin_themes() -> None:
+    from ._builtin import register_builtins
+
+    register_builtins()
+
+
+THEMES: Final[Registry[Theme]] = Registry("theme", _builtin_themes)
 """The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
 themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
 """Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""

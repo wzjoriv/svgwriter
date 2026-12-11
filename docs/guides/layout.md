@@ -12,14 +12,14 @@ card = svg.VStack(
     svg.text("Storage", font_size=16).as_role("title"),
     svg.text("42 GB of 64 GB used", font_size=12).as_role("caption"),
     svg.rect(width=0, height=8, rx=4).as_role("accent"),
-    gap=8, padding=16, align="stretch", background="surface", radius=12,
+    gap=8, padding=16, align="stretch", fill="surface", radius=12,
 )
 doc = svg.Document(theme="light")
 doc += card
 print(card.bbox)
 ```
 
-The card is one call: the background is sized to the stack, `align="stretch"` widens the bar to the
+The card is one call: its box is sized to the stack, `align="stretch"` widens the bar to the
 widest line, and the document sizes itself around the card.
 
 ## Stacks
@@ -33,9 +33,7 @@ A stack's main axis runs along its children; the cross axis runs across them.
 | `align` | `"start"`, `"center"`, `"end"`, `"stretch"` | placement across the axis (CSS `align-items`) |
 | `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`) |
 | `width`, `height` | length or None | fixed outer size; None fits the content |
-| `background` | shape, role name or colour | drawn behind the children, sized to the stack |
-| `fill`, `stroke`, `stroke_width` | paint, length | box shorthands: the stack draws its own background rect |
-| `radius` | length | rounds the background rect the stack makes |
+| `fill`, `stroke`, `stroke_width`, `radius`, `shadow` | see [the box](#the-box-fill-stroke-radius-and-shadow) | the rect behind the children, sized to the stack |
 
 `"stretch"` resizes rects, images and nested layouts to the stack's cross size; other shapes keep their
 size and sit at the start. A stretched child goes back to its own size when the stack shrinks.
@@ -46,7 +44,7 @@ edge. Spacers share the space by their `grow` weight:
 ```python
 import svgwriter as svg
 
-button = lambda label: svg.HStack(svg.text(label, font_size=12), padding=(4, 10), background="box")
+button = lambda label: svg.HStack(svg.text(label, font_size=12), padding=(4, 10), fill="box")
 bar = svg.HStack(button("Back"), svg.Spacer(), button("Save"), button("Share"),
                  width=300, gap=6, align="center")
 print([round(child.bbox.x) for child in bar if not isinstance(child, svg.Spacer)])
@@ -68,9 +66,9 @@ makes a keypad's keys equal.
 ```python
 import svgwriter as svg
 
-keys = [svg.VStack(svg.text(k, font_size=16), padding=10, align="center", background="box")
+keys = [svg.VStack(svg.text(k, font_size=16), padding=10, align="center", fill="box")
         for k in "789456123"]
-zero = svg.VStack(svg.text("0", font_size=16), padding=10, align="center", background="box")
+zero = svg.VStack(svg.text("0", font_size=16), padding=10, align="center", fill="box")
 pad = svg.Grid(*keys, zero, columns=3, gap=(6, 6))
 pad.span(zero, columns=3)
 print(pad.bbox)
@@ -89,7 +87,7 @@ may be fractions of a cell, for layouts in key units: a `columns=2.25` key is as
 ```python
 import svgwriter as svg
 
-key = lambda label: svg.VStack(svg.text(label, font_size=10), padding=4, align="center", background="box")
+key = lambda label: svg.VStack(svg.text(label, font_size=10), padding=4, align="center", fill="box")
 tab, q, w, caps, a, enter = (key(label) for label in ("Tab", "Q", "W", "Caps", "A", "Enter"))
 board = svg.Grid(tab, q, w, caps, a, enter, columns=[24] * 4, rows=[24, 24], gap=2)
 board.span(tab, columns=1.5)
@@ -110,7 +108,7 @@ joins a layout; each call replaces the earlier options.
 | `width`, `height` | the size the layout gives the child; `"50%"` is half the parent's inner box |
 | `min_width`, `max_width`, `min_height`, `max_height` | limits when the child grows, stretches or starts outside them |
 | `align` | the child's own alignment, in place of the parent's (`justify` too, in a grid) |
-| `pin`, `offset` | float the child over its parent; see [Overlays and pins](#overlays-and-pins) |
+| `pin`, `offset` | float the child over its parent; see [Boxes and pins](#boxes-and-pins) |
 
 ```python
 import svgwriter as svg
@@ -137,8 +135,8 @@ padding. While the parent fits its content there is nothing to refer to, and the
 ```python
 import svgwriter as svg
 
-half = svg.VStack(svg.text("Left", font_size=12), width="50%", padding=8, background="box")
-tile = svg.VStack(svg.text("Square", font_size=12), aspect_ratio=1, padding=8, background="surface")
+half = svg.VStack(svg.text("Left", font_size=12), width="50%", padding=8, fill="box")
+tile = svg.VStack(svg.text("Square", font_size=12), aspect_ratio=1, padding=8, fill="surface")
 page = svg.HStack(half, tile, width=400, gap=10)
 print(half.bbox.width, tile.bbox.width == tile.bbox.height)
 ```
@@ -171,11 +169,11 @@ the widest other child, so a caption never widens its card. In an `HStack` that 
 narrow down to their longest word before the row overflows, and `item(block, grow=1)` lets a block take
 the free width. Newlines always break; a word longer than the width stays whole on its own line.
 
-## Overlays and pins
+## Boxes and pins
 
-`svg.Overlay` puts its children on top of each other, later ones painted over earlier ones, each aligned
+`svg.Box` puts its children on top of each other, later ones painted over earlier ones, each aligned
 within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, `"center"` (the default),
-`"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The overlay is as large as its largest child.
+`"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The box is as large as its largest child.
 
 A pinned child floats over its parent instead of being laid out, so it does not change the parent's size or
 take room from neighbours. `pin="top_right"` puts the child's top-right corner on the parent's; a pair names
@@ -184,32 +182,102 @@ the child's point and the parent's point, so `pin=("center", "top_right")` centr
 
 `clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
 
+A row of shelf price tags puts it together. Each tag is a `Box` around one column (so the box model draws
+the paper: `padding`, `fill`, `stroke`, `radius` and a `shadow`), and the ribbon is placed on the finished
+tag's top-left corner by its points, outside the layout. The hole and the name share a column 140 wide
+with a gap that clears the ribbon, and a `TextBlock` wraps a long name to two lines inside it:
+
 ```python
 import svgwriter as svg
 
-item = svg.layout.item
-photo = svg.rect(0, 0, 160, 100).as_role("accent")
-badge = item(svg.circle(0, 0, 10).as_role("title"), pin=("center", "top_right"), offset=(-6, 6))
-card = svg.Overlay(photo, svg.text("Lagoon", font_size=14), badge, align="bottom_left", padding=8,
-                   clip=True, background="surface", radius=10)
-print(card.bbox)
+INK = "#1c1917"
+
+
+def price(dollars, cents):
+    """A big price with small cents raised beside it."""
+    return svg.HStack(svg.text(f"${dollars}", font_size=40, font_weight="800", fill=INK),
+                      svg.text(f"{cents:02d}", font_size=18, font_weight="800", fill=INK), gap=1, align="start")
+
+
+def barcode(seed):
+    return svg.HStack(*(svg.rect(0, 0, 1 + (seed * 7 + i * 5) % 3, 16, fill=INK) for i in range(22)), gap=1.2)
+
+
+def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
+    body = svg.VStack(
+        svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),        # the hole punch
+                   svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
+                                 letter_spacing=0.6, text_fill=INK),
+                   gap=16, align="center", width=140),
+        price(dollars, cents),
+        svg.text(unit, font_size=11, fill="#57534e"),
+        barcode(seed),
+        gap=6, align="center",
+    )
+    card = svg.Box(body, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
+                   radius=8, shadow="raised")
+    label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
+                    padding=(3, 8), fill=colour, radius=3)
+    corner = card.top_left
+    label.place(corner.x + 8, corner.y + 8, at="top_left")
+    return svg.group(card, label)
+
+
+shelf = svg.HStack(
+    tag("Honeycrisp apples", 2, 49, "$0.16 / oz", "LOCAL", "#fde68a", "#15803d", 1),
+    tag("Sourdough loaf", 5, 99, "$0.25 / oz", "FRESH", "#e7d3b1", "#9a3412", 2),
+    tag("Oat milk", 3, 99, "$0.06 / fl oz", "SALE", "#fef08a", "#dc2626", 3),
+    gap=18, padding=24, fill="#f5f5f4",
+)
+doc = svg.Document(theme="light")
+doc += shelf
 ```
 
-## Cards: fill, stroke and radius
+## The box: fill, stroke, radius and shadow
 
-The box shorthands draw a rounded card without building a background shape:
+Every layout (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`) has one box model: `padding` inside the
+edges, and a rect behind the children sized to the layout, drawn from these parameters.
+
+| Parameter | Values | Meaning |
+| --- | --- | --- |
+| `fill` | role name (`"surface"`), colour (`"#eef"`, `svg.Color`), gradient or pattern | the box's paint; a string that parses as a colour is a colour, any other a theme role |
+| `stroke`, `stroke_width` | paint, length | the box's outline |
+| `radius` | length | rounds the box's corners |
+| `shadow` | `"card"`, `"raised"`, `"overlay"` | the theme's elevation at that level; with no `fill`, also that role's panel |
 
 ```python
 import svgwriter as svg
 
 card = svg.VStack(svg.text("Inbox", font_size=14), svg.text("3 new", font_size=11),
                   padding=12, gap=4, fill="white", stroke="#d4d4d8", stroke_width=1, radius=10)
-print(card.background.rx)
+menu = svg.VStack(svg.text("Open"), svg.text("Save"), padding=10, gap=6, shadow="overlay")
+logo = svg.Box(svg.paths.star(0, 0, 14, 6), padding=6, fill="white", radius=4)   # one child, boxed
+doc = svg.Document(theme="light")
+doc += svg.HStack(card, menu, logo, gap=20, padding=20)
+print(card.box.rx)
 ```
 
-`radius` also rounds the rect made from a role name or colour (`background="surface", radius=10`); a
-shape given as `background` is drawn as given. The shorthands paint the box on every layout, not the
-children: colour the children themselves, and give a `TextBlock` its text colour with `text_fill=`.
+A `Box` with one child is the plain box around it: the rect fits the child plus `padding` and fits
+again whenever the child changes. The shadow tokens are the theme's `card`, `raised` and `overlay`
+[elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `light`, solid
+offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: colour the
+children themselves, and give a `TextBlock` its text colour with `text_fill=`.
+
+The named parameters cover the common case; for anything else use `.box`, the rect itself. It is `None`
+until `fill`, `stroke` or `shadow` makes one, it is never a layout slot and is always drawn first, and
+it is a plain `Rect`: what you set on it stays, because arranging only sets its `x`, `y`, `width`,
+`height` and `rx`.
+
+```python
+import svgwriter as svg
+
+card = svg.VStack(svg.text("Draft", font_size=14), padding=12, fill="surface", stroke="#a1a1aa", radius=8)
+card.box.stroke_dasharray = "4 2"                       # anything the parameters do not cover
+card.box.effect.glass()
+card.append(svg.text("grows, the box follows", font_size=11))
+```
+
+Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.
 
 ## Figures, graphs, pictures and documents
 
@@ -252,7 +320,7 @@ a new child) all show on the next read.
 import svgwriter as svg
 
 label = svg.text("OK", font_size=14)
-button = svg.HStack(label, padding=(6, 12), background="box")
+button = svg.HStack(label, padding=(6, 12), fill="box")
 print(button.bbox.width)
 label.text_content = "Continue"
 print(button.bbox.width)
@@ -298,13 +366,13 @@ tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, measure="geometr
 Because effects take room, an effect on a child grows the group around it: a glow on a key's legend makes
 the key taller and wider by the glow's reach. Two rules keep sized things at their size:
 
-- A group with a `background`, or a fixed `width` or `height` (on that axis), counts as its own box in its
+- A group with a box, or a fixed `width` or `height` (on that axis), counts as its own box in its
   parent. Its children's glows and shadows paint outside it without moving its neighbours, so a row of
   keycaps stays evenly spaced however much the legends glow.
 - Inside a group, `measure="geometry"` lays the children out by their geometry, so the effect paints over
   the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.
 
-A content-sized group without a background still grows by its children's effects, as before.
+A content-sized group without a box still grows by its children's effects, as before.
 
 ```python
 import svgwriter as svg
@@ -312,7 +380,7 @@ import svgwriter as svg
 def key(label, measure="visual"):
     legend = svg.text(label, font_size=12)
     legend.filter = svg.filters.glow(radius=3)
-    return svg.VStack(legend, padding=6, align="center", background="box", measure=measure)
+    return svg.VStack(legend, padding=6, align="center", fill="box", measure=measure)
 
 print(round(key("A").bbox.height, 1))                       # 37.4: grown by the glow
 print(round(key("A", measure="geometry").bbox.height, 1))   # 25.4: the text and padding only

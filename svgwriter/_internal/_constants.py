@@ -8,6 +8,8 @@ import re
 from typing import Final
 
 __all__ = [
+    "ELEVATION_ROLES",
+    "ROLE_FILTER_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
     "ISOLATED_LAYERS",
@@ -478,6 +480,10 @@ ANIMATED_DEFAULTS: Final = {
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
+ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
+"""Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
+ROLE_FILTER_KEY: Final = "_role_filter"
+"""Marks, while a document is written, an element whose ``filter`` its role's effect set."""
 ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"

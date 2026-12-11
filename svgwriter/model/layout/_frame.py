@@ -1,5 +1,5 @@
 """
-``Frame``: the base of layout groups (padding, size, background, lazy arranging) and ``settle``.
+``Frame``: the base of layout groups (padding, size, the box behind them, lazy arranging) and ``settle``.
 """
 
 from __future__ import annotations
@@ -10,17 +10,17 @@ from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast
 
 from ..._internal._component import keeps_constructor
+from ..._internal._constants import ELEVATION_ROLES
 from ..._internal._generation import LAYOUT_PASS, generation
 from ..._internal._typing import Self
 from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
-from ..transform.matrix import Matrix
 from ._constants import GEOMETRY, MEASURES, TOLERANCE, VISUAL
 from ._items import clamp, constrain, options, pin_point, prepare
 from ._lengths import Edges, edges, relative, resolve, user_scale
-from ._measure import _child_bbox, measuring, move, resizable, resize
+from ._measure import _child_bbox, measuring, move, resize
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike
@@ -129,7 +129,8 @@ def settled(root: Element) -> Generator[None, None, None]:
     """Arrange every layout group under *root* and keep that arrangement for the block.
 
     Measuring inside the block (output asks each group for its box while writing) reuses the
-    arrangement instead of laying the tree out again, so the tree must not change inside it.
+    arrangement instead of laying the tree out again, groups that were already arranged included, so
+    changes inside the block (output's role effects) do not move anything.
     Joins an enclosing block.
 
     Parameters
@@ -153,8 +154,11 @@ def settled(root: Element) -> Generator[None, None, None]:
     ...     stack.bbox.height
     25.0
     """
-    with _layout_pass():
+    with _layout_pass() as done:
         settle(root)
+        for element in root.iter():
+            if isinstance(element, Frame):
+                done.setdefault(id(element), element)
         yield
 
 
@@ -186,22 +190,21 @@ class Frame(Group):
     clip : bool, optional
         Clip the content to the frame's box, so nothing paints outside it and the parent
         measures the frame by its box alone. Defaults to False.
-    background : Element, str, Color or paint, optional
-        A shape sized to the frame and drawn behind the children, or a plain rect filled with
-        a paint: a theme role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a
-        :class:`~svgwriter.Color`) or a gradient or pattern. A string that parses as a colour
-        is a colour; any other string is a role name. Defaults to None.
-    fill, stroke : str, Color or paint, optional
-        Box shorthands: the frame draws its own background rect in this fill and outline
-        (``fill="white", stroke="#ddd"``), with no `background` needed. With a role name or
-        colour `background` they style the rect it makes (`fill` with a colour `background`
-        raises: give the colour once); an element `background` is drawn as given. They paint
-        the box on every layout, text blocks included (whose text takes `text_fill`). Defaults to None.
+    fill : str, Color or paint, optional
+        Fill of the frame's :attr:`box`, the rect sized to the frame behind the children: a theme
+        role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
+        or a gradient or pattern. A string that parses as a colour is a colour; any other string is
+        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
+    stroke : str, Color or paint, optional
+        Outline of the box. Defaults to None.
     stroke_width : length, optional
-        Outline width of the background rect. Defaults to None.
+        Outline width of the box. Defaults to None.
     radius : length, optional
-        Corner radius of the background rect the frame makes (from `fill`, `stroke` or a role
-        name, colour or paint `background`). Defaults to None (square corners).
+        Corner radius of the box. Defaults to None (square corners, or the shadow role's radius).
+    shadow : {"card", "raised", "overlay"}, optional
+        Elevation of the box: the theme's shadow token of that level, from the role of the same name
+        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
+        `fill`, the box also takes that role's panel look. Defaults to None.
     measure : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
@@ -224,15 +227,16 @@ class Frame(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), background="surface")
+    >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), fill="surface", shadow="card")
     >>> card.bbox
     BBox(x=0.0, y=0.0, width=56.0, height=18.0)
 
-    A rounded card from the box shorthands:
+    A rounded tile; anything the box parameters do not cover goes through :attr:`box`:
 
     >>> tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)
-    >>> tile.background.rx, tile.background.bbox.width
-    (8.0, 52.0)
+    >>> tile.box.stroke_dasharray = "4 2"
+    >>> tile.box.rx, tile.box.bbox.width, tile.box.stroke_dasharray
+    (8.0, 52.0, '4 2')
     """
 
     arranges_children: ClassVar[bool] = True
@@ -242,11 +246,9 @@ class Frame(Group):
     _arranging: bool = False
     _stamp: tuple[object, tuple[object, ...]] | None = None
     """The generation and context of the last clean arrangement; it holds while both are unchanged."""
-    _background_child: Element | None = None
-    _background_value: Any = None
-    """What `background` was given (role name, paint or element), so the box shorthands can rebuild the rect."""
-    _box: ClassVar[dict[str, Any]] = {}
-    """The box shorthands that are set (`fill`, `stroke`, `stroke_width`, `radius`); replaced, never mutated."""
+    _box_child: Rect | None = None
+    _box_options: ClassVar[dict[str, Any]] = {}
+    """The box parameters that are set (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`); replaced, never mutated."""
     _stretched: tuple[float | None, float | None] = (None, None)
     _referred: tuple[float | None, float | None] = (None, None)
     _min_width: LayoutLength | None = None
@@ -261,8 +263,8 @@ class Frame(Group):
         "padding": ("padding", 0), "width": ("width", None), "height": ("height", None),
         "min_width": ("min_width", None), "max_width": ("max_width", None), "min_height": ("min_height", None),
         "max_height": ("max_height", None), "aspect_ratio": ("aspect_ratio", None), "clip": ("clipped", False),
-        "background": ("_background_parameter", None), "fill": ("_box_fill", None),
-        "stroke": ("_box_stroke", None), "stroke_width": ("_box_stroke_width", None), "radius": ("radius", None),
+        "fill": ("_box_fill", None), "stroke": ("_box_stroke", None), "stroke_width": ("_box_stroke_width", None),
+        "radius": ("radius", None), "shadow": ("shadow", None),
         "measure": ("measure", VISUAL)}
     """Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""
 
@@ -278,17 +280,18 @@ class Frame(Group):
         max_height: LayoutLength | None = None,
         aspect_ratio: float | None = None,
         clip: bool = False,
-        background: Element | str | None = None,
         fill: PaintLike = None,
         stroke: PaintLike = None,
         stroke_width: LayoutLength | None = None,
         radius: LayoutLength | None = None,
+        shadow: str | None = None,
         measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
         Frame.made = True
         self.measure = measure
-        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius}
+        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius,
+                               "shadow": _check_shadow(shadow)}
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -306,8 +309,8 @@ class Frame(Group):
             self.aspect_ratio = aspect_ratio
         if clip:
             self.clipped = True
-        self._box = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
-        self.background = background
+        self._box_options = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
+        self._build_box()
 
     def to_params(self) -> dict[str, Any] | None:
         """The current options and children in layout order, as the constructor takes them (saved in files).
@@ -568,7 +571,7 @@ class Frame(Group):
         4.0
         """
         child = super().append(child)
-        if isinstance(child, Element) and child is not self._background_child:
+        if isinstance(child, Element) and child is not self._box_child:
             slots = self._slot_list()
             if any(item is child for item in slots):
                 slots.remove(child)
@@ -599,7 +602,7 @@ class Frame(Group):
         2.0
         """
         child = super().insert(index, child)
-        if isinstance(child, Element) and child is not self._background_child:
+        if isinstance(child, Element) and child is not self._box_child:
             slots = [item for item in self._slot_list() if item is not child]
             position = next(i for i, item in enumerate(self.children) if item is child)
             later = {id(item) for item in self.children[position + 1:]}
@@ -609,22 +612,22 @@ class Frame(Group):
         return child
 
     def __iter__(self) -> Iterator[Element]:
-        """The child elements, without the :attr:`background` (``frame[0]`` is the first child).
+        """The child elements, without the :attr:`box` (``frame[0]`` is the first child).
 
-        ``frame.children`` still lists every node, background included, in drawing order.
+        ``frame.children`` still lists every node, the box included, in drawing order.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> card = svg.VStack(svg.circle(0, 0, 2), padding=2, background="surface")
-        >>> card[0].tag, len(card), card.background.tag, len(card.children)
+        >>> card = svg.VStack(svg.circle(0, 0, 2), padding=2, fill="surface")
+        >>> card[0].tag, len(card), card.box.tag, len(card.children)
         ('circle', 1, 'rect', 2)
         """
-        background = self.background
-        return (child for child in self.children if isinstance(child, Element) and child is not background)
+        box = self.box
+        return (child for child in self.children if isinstance(child, Element) and child is not box)
 
     def __len__(self) -> int:
-        return len(self.children) - (self.background is not None)
+        return len(self.children) - (self.box is not None)
 
     def _slot_list(self) -> list[Element]:
         slots: list[Element] = vars(self).setdefault("_slots", [])
@@ -647,8 +650,8 @@ class Frame(Group):
         >>> [child.tag for child in row], [child.tag for child in row.slots]
         (['circle', 'rect'], ['rect', 'circle'])
         """
-        background = self.background
-        current = [child for child in self.children if isinstance(child, Element) and child is not background]
+        box = self.box
+        current = [child for child in self.children if isinstance(child, Element) and child is not box]
         present = {id(child) for child in current}
         slots = self._slot_list()
         known = {id(child) for child in slots}
@@ -713,79 +716,64 @@ class Frame(Group):
         return self
 
     @property
-    def background(self) -> Element | None:
-        """The shape behind the children, sized to the frame; assign a shape, a paint or None.
+    def box(self) -> Rect | None:
+        """The rect behind the children, sized to the frame and drawn first; None until a box parameter makes one.
 
-        A rect or image takes the frame's size; any other shape is scaled to fill it. A role
-        name, colour, gradient or pattern becomes a plain rect in that role or fill; a string
-        that parses as a colour (``"#eef"``, ``"tomato"``) is a colour, any other a role name.
+        `fill`, `stroke` or `shadow` make it (`stroke_width` and `radius` only style it). It is a plain
+        :class:`~svgwriter.Rect` and never a layout slot: set anything the box parameters do not cover
+        on it (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since
+        arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx``.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5)
-        >>> card.background = svg.rect(0, 0, 1, 1, rx=4, fill="white")
-        >>> card.background.bbox
-        BBox(x=0.0, y=0.0, width=40.0, height=20.0)
-        >>> card.background = "#eef"
-        >>> str(card.background.fill)
-        '#eeeeff'
+        >>> card.box is None
+        True
+        >>> card.fill = "#eef"
+        >>> card.box.bbox, str(card.box.fill)
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), '#eeeeff')
         """
-        child = self._background_child
+        child = self._box_child
         return child if child is not None and child.parent is self else None
 
-    @background.setter
-    def background(self, value: Element | str | Any | None) -> None:
-        if "fill" in self._box and value is not None and not isinstance(value, Element) and (
-                not isinstance(value, str) or _is_color(value)):
-            raise ValueError(f"background={value!r} and fill={self._box['fill']!r} both colour the box; "
-                             "give the colour once")
-        self._background_value = value
-        self._build_background()
-
-    def _build_background(self) -> None:
-        """Make the background child from the given `background` and the box shorthands."""
-        old = self.background
-        if old is not None:
-            self.remove(old)
-        value = _background_shape(self._background_value, self._box)
-        self._background_child = value
-        if value is not None:
-            self.insert(0, value)
-
-    @property
-    def _background_parameter(self) -> Any:
-        """The `background` to save: None or a role name or colour as given, else the drawn shape."""
-        value = self._background_value
-        return value if value is None or isinstance(value, str) else self.background
+    def _build_box(self) -> None:
+        """Make, restyle or remove the :attr:`box` for the box parameters; a kept rect keeps its other attributes."""
+        options = self._box_options
+        rect = self.box
+        if not any(name in options for name in BOX_MAKERS):
+            if rect is not None:
+                self.remove(rect)
+            self._box_child = None
+            return
+        if rect is None:
+            rect = Rect(0, 0, 1, 1)
+            self._box_child = rect
+            self.insert(0, rect)
+        _style_box(rect, options)
 
     def _set_box(self, name: str, value: Any) -> None:
-        box = {key: item for key, item in self._box.items() if key != name}
+        box = {key: item for key, item in self._box_options.items() if key != name}
         if value is not None:
             box[name] = value
-        if name == "fill" and value is not None and self._background_value is not None:
-            background = self._background_value
-            if not isinstance(background, Element) and (not isinstance(background, str) or _is_color(background)):
-                raise ValueError(f"fill={value!r} and background={background!r} both colour the box; "
-                                 "give the colour once")
-        self._box = box  # type: ignore[misc]
-        self._build_background()
+        self._box_options = box  # type: ignore[misc]
+        self._build_box()
 
     @property
     def _box_fill(self) -> Any:
-        return self._box.get("fill")
+        return self._box_options.get("fill")
 
     @property
     def _box_stroke(self) -> Any:
-        return self._box.get("stroke")
+        return self._box_options.get("stroke")
 
     @property
     def _box_stroke_width(self) -> Any:
-        return self._box.get("stroke_width")
+        return self._box_options.get("stroke_width")
 
     @property
     def fill(self) -> Any:  # type: ignore[override]
-        """Fill of the frame's background rect (a box shorthand), or None.
+        """Fill of the frame's :attr:`box`: a role name, colour or paint, or None.
 
         A :class:`~svgwriter.TextBlock`'s text colour is its ``text_fill``.
 
@@ -794,10 +782,10 @@ class Frame(Group):
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2)
         >>> card.fill = "white"
-        >>> str(card.background.fill), card.background.bbox.width
+        >>> str(card.box.fill), card.box.bbox.width
         ('white', 14.0)
         """
-        return self._box.get("fill")
+        return self._box_options.get("fill")
 
     @fill.setter
     def fill(self, value: Any) -> None:
@@ -805,16 +793,16 @@ class Frame(Group):
 
     @property
     def stroke(self) -> Any:  # type: ignore[override]
-        """Outline of the frame's background rect (a box shorthand), or None.
+        """Outline of the frame's :attr:`box`, or None.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 10, 10), stroke="#ddd")
-        >>> str(card.background.stroke), str(card.background.fill)
+        >>> str(card.box.stroke), str(card.box.fill)
         ('#dddddd', 'none')
         """
-        return self._box.get("stroke")
+        return self._box_options.get("stroke")
 
     @stroke.setter
     def stroke(self, value: Any) -> None:
@@ -822,15 +810,15 @@ class Frame(Group):
 
     @property
     def stroke_width(self) -> Any:  # type: ignore[override]
-        """Outline width of the frame's background rect (a box shorthand), or None.
+        """Outline width of the frame's :attr:`box`, or None.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).background.stroke_width
+        >>> svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).box.stroke_width
         2.0
         """
-        return self._box.get("stroke_width")
+        return self._box_options.get("stroke_width")
 
     @stroke_width.setter
     def stroke_width(self, value: Any) -> None:
@@ -838,23 +826,39 @@ class Frame(Group):
 
     @property
     def radius(self) -> LayoutLength | None:
-        """Corner radius of the background rect the frame makes, or None for square corners.
-
-        It rounds the rect made from the box shorthands or from a role name, colour or paint
-        `background`; an element given as `background` is drawn as given.
+        """Corner radius of the frame's :attr:`box`, or None (square, or the radius of the `shadow` role).
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, background="surface", radius=6)
-        >>> card.background.rx
+        >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="surface", radius=6)
+        >>> card.box.rx
         6.0
         """
-        return self._box.get("radius")
+        return self._box_options.get("radius")
 
     @radius.setter
     def radius(self, value: LayoutLength | None) -> None:
         self._set_box("radius", value)
+
+    @property
+    def shadow(self) -> str | None:
+        """Elevation of the frame's :attr:`box`: ``"card"``, ``"raised"``, ``"overlay"`` or None.
+
+        The theme's role of that name gives the shadow, so a theme change restyles it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.text("Hi"), padding=8, shadow="raised")
+        >>> card.box.classes
+        ['role-raised']
+        """
+        return self._box_options.get("shadow")  # type: ignore[no-any-return]
+
+    @shadow.setter
+    def shadow(self, value: str | None) -> None:
+        self._set_box("shadow", _check_shadow(value))
 
     @property
     def _stretch(self) -> tuple[float | None, float | None]:
@@ -922,7 +926,7 @@ class Frame(Group):
         constrained = bounds != [None, None] or self._aspect_ratio is not None
         if constrained:
             outer = self._constrain_outer(outer, bounds)
-        background = self.background
+        box = self.box
         items = self.slots
         flowing = [child for child in items if pin_point(child) is None]
         content = self._lay_out(flowing, outer, pad, scale)
@@ -934,8 +938,8 @@ class Frame(Group):
                 self._lay_out(flowing, [fitted[0], fitted[1]], pad, scale)
                 size = fitted
         self._size = (size[0], size[1])
-        if background is not None:
-            self._fit_background(background)
+        if box is not None:
+            self._fit_box(box)
         if len(flowing) != len(items):
             self._place_pinned([child for child in items if pin_point(child) is not None], pad, scale)
         if self._clip:
@@ -1043,14 +1047,14 @@ class Frame(Group):
 
     def _layout_box(self) -> BBox | None:
         """The box a parent layout gives this frame: :attr:`visual_bbox`, held to the frame's own
-        box on the axes its background or fixed size bounds, so children's effects paint outside."""
+        box on the axes its box or fixed size bounds, so children's effects paint outside."""
         with self._held():
             return self._painted_box(self._held_axes())
 
     def _held_axes(self) -> tuple[bool, bool]:
-        """Axes on which the frame's own box (with its background's painting) bounds it in a parent layout:
-        both with a background, else the fixed sides."""
-        if self.background is not None:
+        """Axes on which the frame's own box (with its :attr:`box`'s painting) bounds it in a parent layout:
+        both with a box, else the fixed sides."""
+        if self.box is not None:
             return True, True
         return self._width is not None, self._height is not None
 
@@ -1072,10 +1076,10 @@ class Frame(Group):
                     painted = painted.union(part)
             if any(held):
                 own = geometry
-                background = self.background
-                drawn = getattr(background, "visual_bbox", None) if background is not None else None
+                box = self.box
+                drawn = box.visual_bbox if box is not None else None
                 if drawn is not None:
-                    own = own.union(drawn)    # the background's own stroke and effects still count
+                    own = own.union(drawn)    # the box's own stroke and effects still count
                 if held[0]:
                     painted = BBox(own.x, painted.y, own.width, painted.height)
                 if held[1]:
@@ -1099,19 +1103,12 @@ class Frame(Group):
         """Place *items* in the content box and return its size; subclasses implement the layout."""
         raise NotImplementedError
 
-    def _fit_background(self, background: Element) -> None:
+    def _fit_box(self, rect: Rect) -> None:
         width, height = self._size
-        if resizable(background):
-            box = _child_bbox(background, GEOMETRY)
-            if box is not None:
-                resize(background, box, width, height)
-                move(background, BBox(box.x, box.y, width, height), 0.0, 0.0)
-            return
-        local = background.local_bbox if hasattr(background, "local_bbox") else None
-        if local is None or local.width < TOLERANCE or local.height < TOLERANCE:
-            return
-        sx, sy = width / local.width, height / local.height
-        background.matrix = Matrix(sx, 0.0, 0.0, sy, -local.x * sx, -local.y * sy)  # type: ignore[attr-defined]
+        box = _child_bbox(rect, GEOMETRY)
+        if box is not None:
+            resize(rect, box, width, height)
+            move(rect, BBox(box.x, box.y, width, height), 0.0, 0.0)
 
     def _local_bbox(self) -> BBox:
         """The frame's box: its local origin to its outer size.
@@ -1166,23 +1163,21 @@ class Frame(Group):
             yield
 
     def _duplicate(self) -> Element:
-        """The deep copy behind :meth:`clone`, keeping the layout settings and the background.
+        """The deep copy behind :meth:`clone`, keeping the layout settings and the box.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, background="surface")
+        >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="surface")
         >>> twin = card.clone()
-        >>> twin.background is twin.children[0], twin.bbox == card.bbox
+        >>> twin.box is twin.children[0], twin.bbox == card.bbox
         (True, True)
         """
         duplicate = super()._duplicate()
-        background = self.background
-        if isinstance(duplicate, Frame) and background is not None:
-            index = next(i for i, child in enumerate(self.children) if child is background)
-            duplicate._background_child = duplicate.children[index]  # type: ignore[assignment]
-            if self._background_value is background:
-                duplicate._background_value = duplicate._background_child
+        box = self.box
+        if isinstance(duplicate, Frame) and box is not None:
+            index = next(i for i, child in enumerate(self.children) if child is box)
+            duplicate._box_child = duplicate.children[index]  # type: ignore[assignment]
         if isinstance(duplicate, Frame):
             positions = {id(child): i for i, child in enumerate(self.children)}
             duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]
@@ -1191,8 +1186,10 @@ class Frame(Group):
     """Same as :meth:`clone`."""
 
 
-BOX_PAINTS = ("fill", "stroke", "stroke_width")
-"""The box shorthands that make a background rect on their own (`radius` only rounds one)."""
+BOX_MAKERS = ("fill", "stroke", "shadow")
+ROLE_PREFIX = "role-"
+"""The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""
+"""The box parameters that make a :attr:`Frame.box` (`stroke_width` and `radius` only style one)."""
 
 
 def _is_color(value: str) -> bool:
@@ -1205,30 +1202,26 @@ def _is_color(value: str) -> bool:
     return True
 
 
-def _background_shape(value: object, box: dict[str, Any] | None = None) -> Element | None:
-    """The background child for *value* and the box shorthands in *box*.
+def _check_shadow(value: str | None) -> str | None:
+    """Return *value* if it is an elevation role name or None, else raise ValueError naming them."""
+    from ._stack import check_choice
 
-    A shape is used as is; a role name or paint becomes a rect, which the shorthands (``fill``,
-    ``stroke``, ``stroke_width``, ``radius``) style; with *value* None they make a rect of their own.
-    """
-    from ..elements import Gradient, Pattern
+    return None if value is None else check_choice(value, tuple(ELEVATION_ROLES), "shadow")
 
-    box = box or {}
-    if isinstance(value, Element) and not isinstance(value, (Gradient, Pattern)):
-        return value
-    if value is None:
-        if not any(name in box for name in BOX_PAINTS):
-            return None
-        rect = Rect(0, 0, 1, 1, fill=box.get("fill", "none"))
-    elif isinstance(value, str) and not _is_color(value):
-        rect = Rect(0, 0, 1, 1).as_role(value)
-        if "fill" in box:
-            rect.fill = box["fill"]
+
+def _style_box(rect: Rect, options: dict[str, Any]) -> None:
+    """Give *rect* the roles, paints and radius of the box *options*, leaving its other attributes alone."""
+    fill, shadow = options.get("fill"), options.get("shadow")
+    role = fill if isinstance(fill, str) and not _is_color(fill) else None
+    kept = [name for name in rect.classes if not name.startswith(ROLE_PREFIX)]
+    if kept:
+        rect.attributes["class"] = " ".join(kept)
     else:
-        rect = Rect(0, 0, 1, 1, fill=value)  # type: ignore[arg-type]
-    for name in ("stroke", "stroke_width"):
-        if name in box:
-            rect.set(name, box[name])
-    if "radius" in box:
-        rect.rx = box["radius"]
-    return rect
+        rect.attributes.pop("class", None)
+    roles = [name for name in (shadow, role) if name is not None]
+    if roles:
+        rect.as_role(*roles)
+    rect.fill = None if roles and (role is not None or fill is None) else ("none" if fill is None else fill)
+    rect.stroke = options.get("stroke")
+    rect.stroke_width = options.get("stroke_width")
+    rect.rx = options.get("radius")

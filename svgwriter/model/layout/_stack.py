@@ -157,7 +157,7 @@ class Stack(Frame):
     """Children in a row or column, with a gap, alignment across and distribution along the axis.
 
     Use :class:`VStack` or :class:`HStack`; see :class:`Frame` for `padding`, `width`, `height`
-    and `background`.
+    and the box parameters (`fill`, `stroke`, `radius`, `shadow`).
 
     Parameters
     ----------
@@ -173,7 +173,7 @@ class Stack(Frame):
         Distribution of free space along the axis when the stack is larger than its content,
         like CSS ``justify-content``. Defaults to ``"start"``.
     **kwargs
-        `padding`, `width`, `height`, `background` and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
     Examples
     --------
@@ -420,7 +420,7 @@ class VStack(Stack, component="vstack"):
     --------
     >>> import svgwriter as svg
     >>> card = svg.VStack(svg.text("Total", font_size=12), svg.rect(0, 0, 80, 20, rx=4),
-    ...                   gap=6, padding=10, align="stretch", background="surface")
+    ...                   gap=6, padding=10, align="stretch", fill="surface")
     >>> card.bbox.width, card[1].bbox.width
     (100.0, 80.0)
     """

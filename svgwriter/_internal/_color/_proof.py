@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from ._icc_constants import CMYK_SCALE, GAMUT_TOLERANCE, LIGHTNESS_IGNORED, PROOF_LAB
+from ._icc_constants import GAMUT_TOLERANCE, LIGHTNESS_IGNORED, PROOF_LAB
 from ._icc_output import OutputProfile, output_profile, print_intent
 
 __all__ = ["out_of_gamut", "proof_pixels"]
@@ -45,8 +45,8 @@ def proof_pixels(rgba: np.ndarray, target: OutputProfile, intent: str | None = N
     name, bpc = print_intent(intent)
     srgb = output_profile("srgb").profile
     rgb = np.ascontiguousarray(np.clip(rgba[..., :3], 0.0, 1.0), dtype=np.float64)
-    printed = target.profile.transform(srgb.transform(rgb, target.profile, intent=name, bpc=bpc), srgb,
-                                       intent="absolute" if name == "absolute" else "relative")
+    printed = target.profile.transform(srgb.transform(rgb, target.profile, intent=name, bpc=bpc, normalized=True),
+                                       srgb, intent="absolute" if name == "absolute" else "relative", normalized=True)
     shown = np.clip(np.asarray(printed, dtype=np.float32), 0.0, 1.0)
     if warning is not None:
         shown[out_of_gamut(rgb, target)] = warning
@@ -86,7 +86,7 @@ def out_of_gamut(rgb: np.ndarray, target: OutputProfile) -> np.ndarray:
     srgb = output_profile("srgb").profile
     values = np.ascontiguousarray(rgb, dtype=np.float64)
     wanted = srgb.transform(values, PROOF_LAB, intent="relative")
-    device = srgb.transform(values, target.profile, intent="relative")
-    device = np.clip(device, 0.0, CMYK_SCALE if target.space == "CMYK" else 1.0)
-    reached = target.profile.transform(np.ascontiguousarray(device), PROOF_LAB, intent="relative")
+    device = srgb.transform(values, target.profile, intent="relative", normalized=True)
+    device = np.clip(device, 0.0, 1.0)
+    reached = target.profile.transform(np.ascontiguousarray(device), PROOF_LAB, intent="relative", normalized=True)
     return np.asarray(delta_e(wanted, reached, Kl=LIGHTNESS_IGNORED) > GAMUT_TOLERANCE)

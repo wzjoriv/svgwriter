@@ -306,8 +306,10 @@ grey = vivid.grayscale()                  # one channel, alpha kept
 print(vivid.channels, grey.channels, img.to_array("cmyk", alpha=True).shape)
 ```
 
-`space="cmyk"` takes four channels with `1` as full ink and uses the naive `device-cmyk()` formula of
-CSS Color 5. For real print data pass the printer's ICC profile instead, which goes through LittleCMS:
+`space="cmyk"` takes four channels with `1` as full ink and reads them as ink on a coated press (the
+built-in "Coated CMYK" profile of LittleCMS, close to ISO 12647-2 PC1), so pure black pixels come back as
+`0, 0, 0, 1` and the first conversion takes a few seconds while that profile is built. For the real
+press pass the printer's ICC profile instead, which goes through LittleCMS:
 `svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. Add alpha by
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.

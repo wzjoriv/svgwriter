@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="19.3548" viewBox="-2 -2 124 12" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="19.3548" viewBox="-2 -2 124 12" version="1.1">
   <defs>
     <linearGradient id="s80005d-linearGradient1" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#38bdf8"/>
       <stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
   </defs>
-  <g>
+  <g svgwriter:component="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.6}" svgwriter:hash="6ea1201e145cc61a">
     <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
     <rect x="0" y="0" width="72" height="8" rx="4" fill="url(#s80005d-linearGradient1) #1da0e0"/>
   </g>

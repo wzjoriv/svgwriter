@@ -400,7 +400,7 @@ def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> by
     """The image as its original JPEG: CMYK ink kept as is, RGB separated from its own profile."""
     from ...._internal._color._icc import load_profile
     from ...._internal._color._icc_embedded import embedded_profile
-    from ...._internal._color._icc_output import print_intent
+    from ...._internal._color._icc_output import keep_black, print_intent
 
     components, adobe = _jpeg_layout(jpeg)
     profile = embedded_profile(jpeg)
@@ -414,11 +414,14 @@ def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> by
     parsed = load_profile(profile) if profile is not None and components == 3 else None
     if parsed is None or parsed.color_space != "RGB":
         return None
+    from lcms2 import convert
+
     from ...._internal._codecs._skia import skia_rgba
 
     device = np.ascontiguousarray(skia_rgba(jpeg, managed=False)[..., :3])
     name, bpc = print_intent(separation.intent)
-    ink = np.asarray(parsed.transform(device, separation.target.profile, intent=name, bpc=bpc), dtype=np.uint8)
+    ink = np.asarray(convert(device, parsed, separation.target.profile, intent=name, bpc=bpc,
+                             **keep_black(separation.target)), dtype=np.uint8)
     return _stream({**plain, "ColorSpace": _CMYK}, np.ascontiguousarray(ink).tobytes(), compress=True)
 
 

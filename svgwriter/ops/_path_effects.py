@@ -19,6 +19,7 @@ from ..model.pathdata.data import PathData
 from ._constants import (
     DASH_INTERVALS,
     ROUGHEN_DEVIATION,
+    ROUGHEN_FIT,
     ROUGHEN_SEGMENT,
     STAMP_SPACING,
     STAMP_STYLES,
@@ -45,6 +46,9 @@ def _apply(item: Geometry, effect: Any) -> PathData:
 def roughen(item: Geometry, segment: LengthLike | None = None, deviation: LengthLike | None = None, *,
             seed: int = 0) -> PathData:
     """The outline of *item* broken into *segment*-long pieces, each end moved up to *deviation* at random.
+
+    Both shrink on small outlines, to at most 1/8 and 1/24 of the outline's smaller side (its longer side for a
+    line), so an icon keeps its shape where a card wobbles.
 
     Parameters
     ----------
@@ -78,6 +82,11 @@ def roughen(item: Geometry, segment: LengthLike | None = None, deviation: Length
     if pieces <= 0:
         raise ValueError(f"segment must be positive, got {pieces:g}")
     wobble = effect_length(deviation, item, ROUGHEN_DEVIATION)
+    data, evenodd = geometry_data(item)
+    bounds = to_skia(data, evenodd=evenodd).computeTightBounds()
+    size = min(bounds.width(), bounds.height()) or max(bounds.width(), bounds.height())
+    if size > 0:
+        pieces, wobble = min(pieces, size / ROUGHEN_FIT[0]), min(wobble, size / ROUGHEN_FIT[1])
     return _apply(item, skia.DiscretePathEffect.Make(pieces, wobble, int(seed)))
 
 

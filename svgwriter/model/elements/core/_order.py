@@ -21,11 +21,11 @@ def _orderable(parent: Element) -> list[int]:
     """Positions of *parent*'s children that take part in drawing order.
 
     Text nodes, ``<defs>``, ``<style>``, ``<title>`` and the other non-content children, and a
-    layout frame's background, keep their places.
+    layout frame's box, keep their places.
     """
     from ._element import Element
 
-    background = parent.__dict__.get("_background_child")
+    background = parent.__dict__.get("_box_child")
     return [index for index, child in enumerate(parent.children)
             if isinstance(child, Element) and child.tag not in NON_CONTENT and child is not background]
 

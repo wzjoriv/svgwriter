@@ -1,5 +1,5 @@
 """
-Pixel arrays in other colour spaces: CSS spaces, naive CMYK and ICC profiles, to and from the sRGB core.
+Pixel arrays in other colour spaces: CSS spaces, coated CMYK and ICC profiles, to and from the sRGB core.
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ...color import convert_array
-from ._constants import CHANNEL_MAX, CMYK_SPACE, SRGB_SPACE, UNIT_SPACES
+from ._constants import CHANNEL_MAX, CMYK_SPACE, COATED_INTENT, SRGB_SPACE, UNIT_SPACES
 
 if TYPE_CHECKING:
     from ....types import ColorSpaceName
@@ -32,6 +32,12 @@ def _profile(profile: bytes) -> Any:
     if parsed is None:
         raise ValueError("profile is not a readable ICC profile")
     return parsed
+
+
+def _coated() -> Any:
+    from ...._internal._color._icc import coated_cmyk
+
+    return coated_cmyk()
 
 
 def _channels(space: str, profile: Any) -> int:
@@ -114,19 +120,19 @@ def to_srgb(values: np.ndarray, space: str, profile: Any = None) -> np.ndarray:
     --------
     >>> import numpy as np
     >>> from svgwriter.model.elements.structure._pixel_spaces import to_srgb
-    >>> to_srgb(np.array([[[0.0, 1.0, 1.0, 0.0]]]), "cmyk").tolist()
-    [[[1.0, 0.0, 0.0]]]
+    >>> print(to_srgb(np.array([[[0.0, 1.0, 1.0, 0.0]]]), "cmyk").round(2))
+    [[[0.89 0.12 0.15]]]
     """
+    coated = space == CMYK_SPACE and profile is None
+    if coated:
+        profile = _coated()
     if profile is not None:
         from ...._internal._color._icc import values_to_srgb
 
-        converted = values_to_srgb(profile, values)
+        converted = values_to_srgb(profile, values, COATED_INTENT if coated else None)
         if converted is None:
             raise ValueError(f"LittleCMS cannot convert {profile.color_space} values to sRGB")
         return converted
-    if space == CMYK_SPACE:
-        black = values[..., 3:]
-        return (1 - np.minimum(1.0, values[..., :3] * (1 - black) + black)).astype(np.float32)
     return convert_array(values, space, SRGB_SPACE).astype(np.float32)  # type: ignore[arg-type]
 
 
@@ -156,20 +162,16 @@ def from_srgb(rgb: np.ndarray, space: ColorSpaceName | str, profile: bytes | Non
     --------
     >>> import numpy as np
     >>> from svgwriter.model.elements.structure._pixel_spaces import from_srgb
-    >>> from_srgb(np.array([[[1.0, 0.0, 0.0]]]), "cmyk").tolist()
-    [[[0.0, 1.0, 1.0, 0.0]]]
+    >>> print(from_srgb(np.array([[[1.0, 0.0, 0.0]]]), "cmyk").round(2))
+    [[[0.   0.99 1.   0.  ]]]
     """
     key = _space(space)
-    if profile is not None:
+    if profile is not None or key == CMYK_SPACE:
         from ...._internal._color._icc import srgb_to_values
 
-        converted = srgb_to_values(_profile(profile), rgb)
+        converted = srgb_to_values(_profile(profile) if profile is not None else _coated(), rgb,
+                                   COATED_INTENT if profile is None else None)
         if converted is None:
             raise ValueError("LittleCMS cannot convert sRGB to this profile")
         return converted
-    if key == CMYK_SPACE:
-        clipped = np.clip(rgb, 0.0, 1.0)
-        black = 1 - clipped.max(axis=-1, keepdims=True)
-        ink = np.divide(1 - clipped - black, 1 - black, out=np.zeros_like(clipped), where=black < 1)
-        return np.concatenate([ink, black], axis=-1).astype(np.float32)
     return convert_array(rgb, SRGB_SPACE, key).astype(np.float32)  # type: ignore[arg-type]

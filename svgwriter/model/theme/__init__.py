@@ -8,14 +8,11 @@ Built-in themes are ``light`` (the default), ``dark``, ``paper``, ``print``, ``m
 
 from __future__ import annotations
 
-from ._builtin import register_builtins
 from .fonts import Fonts
 from .palette import Palette
 from .theme import Theme
 
 __all__ = ["Fonts", "Palette", "Theme"]
-
-register_builtins()
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

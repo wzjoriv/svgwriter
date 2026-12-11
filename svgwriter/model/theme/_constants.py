@@ -7,6 +7,8 @@ from __future__ import annotations
 import re
 from typing import Final
 
+from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
+
 __all__ = [
     "ROLE_ATTRIBUTES",
     "ABSOLUTE_UNITS",
@@ -27,13 +29,19 @@ __all__ = [
     "DARK_KEYS",
     "DARK_MEDIA",
     "DEFAULT_THEME",
+    "CARD_BORDER_MIX",
+    "CARD_RADIUS",
     "DOCUMENT_THEME_KEY",
+    "ROLE_FILTER_KEY",
+    "ELEVATION_ROLES",
     "EFFECT_KEY",
     "EFFECT_LIBRARY",
     "EFFECT_TABLE_KEYS",
     "PATH_EFFECT_KEY",
     "PATH_EFFECT_LIBRARY",
     "EXPONENT_RE",
+    "FLAT_ELEVATION",
+    "GLOW",
     "EXTRA_ROLE_PROPERTIES",
     "EXPRESSION_MARK",
     "EXPRESSION_CACHE_SIZE",
@@ -48,6 +56,7 @@ __all__ = [
     "HEADING_TOP_STEPS",
     "GEOMETRIC_FAMILY",
     "HANDWRITING_FAMILY",
+    "HARD_ELEVATION",
     "HEX_RE",
     "LENGTH_PROPERTIES",
     "HEAVY_LINE_WIDTH",
@@ -211,6 +220,16 @@ CHART_EDGE_WIDTH: Final = 1.5
 """Width of the background-coloured edge between pie slices and around line markers."""
 SHADOW_ALPHA: Final = 0.2
 HEAVY_LINE_WIDTH: Final = 2.0
+CARD_RADIUS: Final = 8
+CARD_BORDER_MIX: Final = 0.4
+"""How far an elevated role's outline fades into its fill: the shadow does most of the separating."""
+HARD_ELEVATION: Final = {role: {"effect": {"name": "drop_shadow", "dx": 2 * level, "dy": 2 * level, "blur": 0}}
+                         for role, level in ELEVATION_ROLES.items()}
+"""Elevation as solid offset shadows, the printed look of ``mono``, ``brutalist`` and ``sketch``."""
+FLAT_ELEVATION: Final = {role: {"effect": "none"} for role in ELEVATION_ROLES}
+"""No elevation shadows, for themes that print (``print``)."""
+GLOW: Final = {"name": "glow", "radius": 3, "color": "{palette.accent}", "opacity": 0.45}
+"""The soft accent halo dark themes give their ``accent`` role."""
 
 BUILTIN_THEMES: Final = {
     "light": {"palette": {
@@ -221,51 +240,58 @@ BUILTIN_THEMES: Final = {
     "dark": {"palette": {
         "background": "#111827", "foreground": "#e5e7eb", "surface": "#1f2937",
         "primary": "#99f6e4", "on_primary": "#042f2e", "secondary": "#a5b4fc", "accent": "#b45309",
-        "success": "#4ade80", "warning": "#fbbf24", "error": "#f87171",
-    }},
+        "success": "#4ade80", "warning": "#fbbf24", "error": "#f87171", "shadow": "#00000099",
+    }, "roles": {"accent": {"effect": GLOW}}},
     "paper": {"palette": {
         "background": "#fbf7ef", "foreground": "#3b3128", "surface": "#f3ecdf",
         "primary": "#8c4a2f", "secondary": "#4a6670", "accent": "#c08a2d",
-        "success": "#4d7c3a", "warning": "#b7791f", "error": "#9b2c2c",
-    }, "fonts": {"scale": {"ratio": 1.2}}},
+        "success": "#4d7c3a", "warning": "#b7791f", "error": "#9b2c2c", "shadow": "#5a3a2229",
+    }, "fonts": {"family": SERIF_FAMILY, "scale": {"ratio": 1.2}},
+       "roles": {"card": {"rx": 3}, "raised": {"rx": 3}, "overlay": {"rx": 3}}},
     "print": {"palette": {
         "background": "#ffffff", "foreground": "#222222", "surface": "#f8f8f8", "border": "#bbbbbb",
         "muted": "#5f5f5f", "primary": "#004b8d", "secondary": "#e85d04",
         "accent": "#004b8d", "link": "#004b8d", "success": "#2e7d32", "warning": "#b45309", "error": "#b71c1c",
         "shadow": "#00000000",
-    }, "fonts": {"family": SERIF_FAMILY, "scale": {"base": 13.0, "ratio": 1.2}}},
+    }, "fonts": {"family": SERIF_FAMILY, "scale": {"base": 13.0, "ratio": 1.2}},
+       "roles": {**{role: {"rx": 0, **flat} for role, flat in FLAT_ELEVATION.items()}}},
     "mono": {"palette": {
         "background": "#ffffff", "foreground": "#000000", "surface": "#ffffff", "border": "#000000",
         "primary": "#000000", "secondary": "#000000", "accent": "#000000",
         "success": "#000000", "warning": "#000000", "error": "#000000", "shadow": "#000000",
-    }},
+    }, "roles": {role: {"rx": 0, "stroke": "{palette.border}", **hard} for role, hard in HARD_ELEVATION.items()}},
     "noir": {"palette": {
         "background": "#1c1b19", "foreground": "#e3e1dc", "surface": "#252422", "border": "#3c3a36",
         "primary": "#eae7dc", "secondary": "#bdb6a9", "accent": "#a4c2f4",
-        "success": "#7ba97c", "warning": "#ffd166", "error": "#d17a69", "shadow": "#ffffff14",
-    }},
+        "success": "#7ba97c", "warning": "#ffd166", "error": "#d17a69", "shadow": "#000000a6",
+    }, "roles": {"accent": {"effect": GLOW},
+                 "title": {"effect": {"name": "glow", "radius": 6, "color": "{palette.primary}", "opacity": 0.22}}}},
     "brutalist": {"palette": {
         "background": "#fff9c4", "foreground": "#000000", "surface": "#ffffff", "border": "#000000",
         "primary": "#1e40ff", "on_primary": "#ffffff", "secondary": "#ef4444", "accent": "#facc15", "link": "#1e40ff",
         "success": "#10b981", "warning": "#f59e0b", "error": "#ef4444", "shadow": "#000000",
     }, "fonts": {"family": GEOMETRIC_FAMILY, "weights": {"regular": 500, "bold": 800},
                  "scale": {"ratio": 1.333}},
-       "roles": {"box": {"stroke-width": HEAVY_LINE_WIDTH}, "outline": {"stroke-width": HEAVY_LINE_WIDTH}}},
+       "roles": {"box": {"stroke-width": HEAVY_LINE_WIDTH}, "outline": {"stroke-width": HEAVY_LINE_WIDTH},
+                 **{role: {"rx": 0, "stroke": "{palette.foreground}", "stroke-width": HEAVY_LINE_WIDTH,
+                           "effect": {"name": "drop_shadow", "dx": 2 + 2 * level, "dy": 2 + 2 * level, "blur": 0}}
+                    for role, level in ELEVATION_ROLES.items()}}},
     "dracula": {"palette": {
         "background": "#282a36", "foreground": "#f8f8f2", "surface": "#44475a",
         "primary": "#bd93f9", "secondary": "#ff79c6", "accent": "#8be9fd", "link": "#8be9fd",
-        "success": "#50fa7b", "warning": "#ffb86c", "error": "#ff5555",
-    }},
+        "success": "#50fa7b", "warning": "#ffb86c", "error": "#ff5555", "shadow": "#0000008c",
+    }, "roles": {"accent": {"effect": {**GLOW, "radius": 4, "opacity": 0.6}},
+                 "title": {"effect": {"name": "glow", "radius": 5, "color": "{palette.primary}", "opacity": 0.35}}}},
     "alucard": {"palette": {
         "background": "#fffbeb", "foreground": "#1f1f1f", "surface": "#f5efd5", "muted": "#6c664b",
         "primary": "#036a96", "secondary": "#a3144d", "accent": "#644ac9",
         "success": "#14710a", "warning": "#846e15", "error": "#cb3a2a",
     }},
     "one-dark": {"palette": {
-        "background": "#282c34", "foreground": "#abb2bf", "surface": "#21252b", "muted": "#9da5b4",
+        "background": "#282c34", "foreground": "#c8cdd5", "surface": "#353b45", "border": "#6b7280", "link": "#d49bea", "muted": "#9da5b4",
         "primary": "#61afef", "secondary": "#c678dd", "accent": "#56b6c2",
-        "success": "#98c379", "warning": "#e5c07b", "error": "#e06c75",
-    }},
+        "success": "#98c379", "warning": "#e5c07b", "error": "#e06c75", "shadow": "#00000080",
+    }, "roles": {"accent": {"effect": GLOW}}},
     "sketch": {"palette": {
         "background": "#fdfaf2", "foreground": "#2e2b28", "surface": "#fff6d8", "border": "#2e2b28",
         "muted": "#6b645b", "primary": "#2f5d9e", "on_primary": "#fdfaf2", "secondary": "#c2453a",
@@ -277,9 +303,13 @@ BUILTIN_THEMES: Final = {
            "shape": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
            "accent": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
            "dot": {"stroke": "{palette.foreground}", "stroke-width": 1.5},
+           **{role: {"stroke": "{palette.foreground}", "stroke-width": 1.5, "rx": 4, **SKETCH_LINE, **hard}
+              for role, hard in HARD_ELEVATION.items()},
            "line": {"stroke": "{palette.foreground}", **SKETCH_LINE},
            "arrow.line": SKETCH_LINE,
            "grid": {"stroke": "{palette.muted}", "stroke-dasharray": "3 4", "stroke-opacity": 0.5},
+           **{f"chart.series.{index}": {"stroke": "{palette.foreground}", "stroke-width": 1.2, **SKETCH_LINE}
+              for index in range(1, CHART_SERIES + 1)},
            "success": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
            "warning": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
            "error": {"stroke": "{palette.foreground}", "stroke-width": 1.5, **SKETCH_LINE},
