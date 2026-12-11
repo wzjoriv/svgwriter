@@ -9,14 +9,16 @@ import warnings
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Final
 
+from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
 from ...model.elements.structure import Group, Layer
-from ._color_profiles import reopen_colors
+from ._color_profiles import paint_fallback, reopen_colors
 from ._component import is_component_uri, restore
+from ._constants import INK_SUFFIX
 from ._inkscape import read_transform_centers
 
 if TYPE_CHECKING:
@@ -97,13 +99,21 @@ def _add_text(element: Element, text: str | None) -> None:
         element.children.append(text)
 
 
+def _ink_of(local: str) -> str:
+    paint = local.removesuffix(INK_SUFFIX)
+    return paint if paint != local and paint in ICC_PAINTS else ""
+
+
 def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
              components: list[tuple[Element, ET.Element]] | None) -> Element:
     namespace, local = _split(node.tag)
     attributes: dict[str, str] = {}
+    inks: dict[str, str] = {}
     for key, value in node.attrib.items():
         key_ns, key_local = _split(key)
-        if key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:
+        if key_ns is not None and is_component_uri(key_ns) and _ink_of(key_local):
+            inks[_ink_of(key_local)] = value
+        elif key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:
             _complain(f"dropping unsupported scripting attribute {key_local!r} on <{local}>", strictness)
         elif key_ns is None:
             attributes[key_local] = value
@@ -111,6 +121,8 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
             attributes[f"{prefixes[key_ns]}:{key_local}"] = value
         else:
             attributes[key] = value
+    for paint, ink in inks.items():
+        attributes[paint] = f"{paint_fallback(attributes.get(paint, 'black'))} {ink}"
     if "href" in attributes:
         plain = attributes.pop("href")
         attributes.setdefault("xlink:href", plain)
@@ -132,7 +144,9 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
 
             cls = Star if attributes["sodipodi:type"] == "star" else Arc
         element = cls.from_attributes(attributes)
-    if components is not None and any(key.startswith("{") and is_component_uri(key[1:]) for key in node.attrib):
+    if components is not None and any(
+            key.startswith("{") and is_component_uri(key[1:]) and not _ink_of(_split(key)[1])
+            for key in node.attrib):
         components.append((element, node))
 
     _add_text(element, node.text)

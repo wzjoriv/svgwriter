@@ -11,13 +11,13 @@ from typing import Any
 from ..._internal._color._icc import load_profile
 from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._color._profiles import profile_table
-from ..._internal._color._transforms import profile_key
+from ..._internal._color._transforms import profile_bytes, profile_key
 from ..._internal._escape import escape_attribute
-from ...model.color import Color, profile_name
+from ...model.color import Color, device_text, profile_name
 from ...model.elements.core import Element
 from ._constants import DEVICE_MARKERS, ICC_MEDIA_TYPE
 
-__all__ = ["profile_plan", "reopen_colors"]
+__all__ = ["paint_fallback", "paint_ink", "profile_plan", "reopen_colors", "uses_ink"]
 
 
 def _colors(value: Any) -> Iterator[Color]:
@@ -27,6 +27,59 @@ def _colors(value: Any) -> Iterator[Color]:
     elif isinstance(value, Mapping):
         for item in value.values():
             yield from _colors(item)
+
+
+def _marked(value: Any) -> int:
+    if not isinstance(value, str):
+        return -1
+    return min((index for marker in DEVICE_MARKERS if (index := value.find(marker)) > 0), default=-1)
+
+
+def paint_ink(value: Any, precision: int, profiles: Mapping[bytes, str]) -> str | None:
+    """The ``device-cmyk(...)`` or ``icc-color(...)`` text a paint value carries beside its sRGB fallback.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.io._color_profiles import paint_ink
+    >>> paint_ink(svg.Color([0, 0.6, 0.9, 0], space="cmyk"), 4, {})
+    'device-cmyk(0 0.6 0.9 0)'
+    >>> paint_ink("#e57e22 icc-color(press, 0, 0.6, 0.9, 0)", 4, {})
+    'icc-color(press, 0, 0.6, 0.9, 0)'
+    """
+    if isinstance(value, Color):
+        if value.shape:
+            return None
+        return device_text(value, precision, profiles) if value._space.device else value._icc
+    index = _marked(value)
+    return value[index:].strip() if index > 0 else None
+
+
+def paint_fallback(value: str) -> str:
+    """The sRGB fallback of a paint text, without any ink or profile colour after it.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.io._color_profiles import paint_fallback
+    >>> paint_fallback("#e57e22 device-cmyk(0 0.6 0.9 0)")
+    '#e57e22'
+    """
+    index = _marked(value)
+    return value[:index].strip() if index > 0 else value
+
+
+def uses_ink(root: Element) -> bool:
+    """Whether any paint under *root* carries ink or profile data, written beside it as ``<paint>-ink``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.io._color_profiles import uses_ink
+    >>> uses_ink(svg.rect(0, 0, 1, 1, fill=svg.Color([0, 0.6, 0.9, 0], space="cmyk")))
+    True
+    """
+    return any(paint_ink(element.attributes.get(key), 0, {}) is not None
+               for element in root.iter() for key in ICC_PAINTS)
 
 
 def profile_plan(root: Element) -> tuple[dict[bytes, str], list[str]]:
@@ -60,7 +113,7 @@ def profile_plan(root: Element) -> tuple[dict[bytes, str], list[str]]:
     markup = []
     for key, space in used.items():
         if key not in declared:
-            data = base64.b64encode(space.profile.to_bytes()).decode("ascii")
+            data = base64.b64encode(profile_bytes(space.profile)).decode("ascii")
             markup.append(f'<color-profile name="{escape_attribute(names[key])}" '
                           f'xlink:href="{ICC_MEDIA_TYPE};base64,{data}"/>')
     return names, markup

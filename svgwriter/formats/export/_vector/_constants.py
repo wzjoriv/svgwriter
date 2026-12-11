@@ -107,6 +107,7 @@ __all__ = [
     "RGB_COLOR_OPERATORS",
     "SPACE_OPERATORS",
     "CMYK_PRECISION",
+    "PROCESS_INKS",
     "GRADIENT_SEGMENTS",
     "JPEG_ADOBE",
     "JPEG_FRAMES",
@@ -280,6 +281,8 @@ PDF_ICC_COMPONENTS: Final = {"RGB": 3, "CMYK": 4}
 RGB_COLOR_OPERATORS: Final = frozenset({b"rg", b"RG"})
 SPACE_OPERATORS: Final = frozenset({b"cs", b"CS"})
 CMYK_PRECISION: Final = 4
+PROCESS_INKS: Final = frozenset({"c", "m", "y", "k", "cyan", "magenta", "yellow", "black", "gray", "grey"})
+"""Ink names (any case) of process plates; any other name in a profile's colorant table is a spot ink."""
 """Decimals of ink values written into page content: 1/10000 of full ink."""
 GRADIENT_SEGMENTS: Final = 8
 """Pieces each gradient blend is split into for CMYK, so the ink follows the sRGB blend between stops."""

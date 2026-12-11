@@ -214,7 +214,7 @@ def test_the_animate_option_decides_whether_animation_is_kept(fmt: str, animate:
 def test_a_tiff_reads_back_in_either_byte_order_and_compression() -> None:
     pixels = np.arange(2 * 3 * 3, dtype=np.uint8).reshape(2, 3, 3)
     little = encode_tiff(pixels, dpi=96)
-    assert (decode_tiff(little) == pixels).all()
+    assert (decode_tiff(little)[0] == pixels).all()
     raw = pixels.tobytes()
     entries = [(256, 3, 1, 3), (257, 3, 1, 2), (258, 3, 1, 8), (259, 3, 1, 1), (262, 3, 1, 1), (273, 4, 1, 0),
                (277, 3, 1, 1), (279, 4, 1, len(raw[:6]))]
@@ -223,6 +223,6 @@ def test_a_tiff_reads_back_in_either_byte_order_and_compression() -> None:
     ifd = struct.pack(">H", len(entries)) + b"".join(
         struct.pack(">HHI", tag, kind, count) + (struct.pack(">HH", value, 0) if kind == 3 else struct.pack(">I", start if tag == 273 else value))
         for tag, kind, count, value in entries) + bytes(4)
-    grey = decode_tiff(head + ifd + raw[:6])
+    grey = decode_tiff(head + ifd + raw[:6])[0]
     assert grey.shape == (2, 3, 3) and (grey[..., 0].ravel() == list(raw[:6])).all()
     assert zlib.decompress(little[-len(zlib.compress(raw)):]) == raw

@@ -18,6 +18,7 @@ __all__ = [
     "GAMUT_TOLERANCE",
     "GAMUT_WARNING",
     "ICC_PAINTS",
+    "INK_PRECISION",
     "SENTINEL_BARRIERS",
     "SENTINEL_PAINTS",
     "SENTINEL_START",
@@ -51,6 +52,8 @@ COLOR_PROFILE: Final = "color-profile"
 AUTO_PROFILE: Final = "auto"
 SRGB_PROFILE: Final = "srgb"
 ICC_PAINTS: Final = ("fill", "stroke", "stop-color", "flood-color", "lighting-color")
+INK_PRECISION: Final = 4
+"""Decimals of ink values written straight to a press."""
 SENTINEL_PAINTS: Final = frozenset({"fill", "stroke", "stop-color"})
 """Paints whose ink or profile colour reaches a PDF page as device values, through a stand-in sRGB colour."""
 SENTINEL_BARRIERS: Final = frozenset({"filter", "mask"})
