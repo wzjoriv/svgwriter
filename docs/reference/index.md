@@ -23,10 +23,10 @@ units
 paths
 presets
 theme
-inkscape
 video
 widgets
 project
+host
 errors
 types
 ```
