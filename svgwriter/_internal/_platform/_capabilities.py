@@ -24,6 +24,7 @@ from ._constants import (
     VERSION_TIMEOUT,
 )
 from ._hints import install_hint
+from ._process import run_tree
 from ._system import system
 
 __all__ = ["Capabilities", "Capability", "available", "capabilities", "capability_of", "find_executable", "missing"]
@@ -268,7 +269,7 @@ def _module_spec(module: str) -> Any:
 
 def _tool_version(path: str, flags: tuple[str, ...]) -> str | None:
     try:
-        done = subprocess.run([path, *flags], capture_output=True, timeout=VERSION_TIMEOUT, check=False)
+        done = run_tree([path, *flags], timeout=VERSION_TIMEOUT)
     except (OSError, subprocess.TimeoutExpired):
         return None
     text = (done.stdout or done.stderr).decode("utf-8", "replace").strip()

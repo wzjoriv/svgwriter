@@ -25,6 +25,7 @@ from ._fonts import (
     scans_fallback,
 )
 from ._hints import install_hint, system_packages_hint
+from ._process import Watchdog, kill_tree, open_tree, run_tree
 from ._system import (
     System,
     cache_dir,
@@ -39,6 +40,7 @@ from ._system import (
 
 __all__ = [
     "Capabilities",
+    "Watchdog",
     "Capability",
     "FontSummary",
     "System",
@@ -55,9 +57,12 @@ __all__ = [
     "has_display",
     "in_notebook",
     "install_hint",
+    "kill_tree",
     "missing",
     "open_browser",
+    "open_tree",
     "parse_os_release",
+    "run_tree",
     "scans_fallback",
     "system",
     "system_packages_hint",

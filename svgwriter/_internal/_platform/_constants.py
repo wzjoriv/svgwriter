@@ -36,6 +36,7 @@ __all__ = [
     "UNSUPPORTED_DISTROS",
     "VERSION_END",
     "VERSION_TIMEOUT",
+    "KILL_TIMEOUT",
     "WINDOWS",
     "WINGET",
     "ZYPPER",
@@ -63,6 +64,8 @@ OS_RELEASE: Final = ("/etc/os-release", "/usr/lib/os-release")
 ENV_PREFIX: Final = "SVGWRITER_"
 CACHE_NAME: Final = "svgwriter"
 VERSION_TIMEOUT: Final = 10
+KILL_TIMEOUT: Final = 10
+"""Seconds allowed for stopping a process tree."""
 VERSION_END: Final = " Copyright"
 
 DISTRO_FAMILIES: Final = {
