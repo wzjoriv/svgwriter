@@ -12,11 +12,11 @@
       <text x="115" y="177.2243" class="edge-label" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">3</text>
     </g>
     <g class="nodes" stroke="#1e1e1e">
-      <circle id="s40aa5f-node-a" cx="30" cy="324.4486" r="12" fill="#4c9be8"/>
+      <circle id="s40aa5f_node-a" cx="30" cy="324.4486" r="12" fill="#4c9be8"/>
       <text x="30" y="328.2986" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">a</text>
-      <circle id="s40aa5f-node-b" cx="370" cy="324.4486" r="12" fill="#4c9be8"/>
+      <circle id="s40aa5f_node-b" cx="370" cy="324.4486" r="12" fill="#4c9be8"/>
       <text x="370" y="328.2986" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">b</text>
-      <circle id="s40aa5f-node-c" cx="200" cy="30" r="12" fill="#4c9be8"/>
+      <circle id="s40aa5f_node-c" cx="200" cy="30" r="12" fill="#4c9be8"/>
       <text x="200" y="33.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">c</text>
     </g>
   </g>

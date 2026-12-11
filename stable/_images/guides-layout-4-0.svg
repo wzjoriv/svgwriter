@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="324" height="45" viewBox="-2 -2 324 45" version="1.1">
-  <style id="s214b1c-svgwriter-theme" type="text/css">.s214b1c-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g svgwriter:smart="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;item&quot;:{&quot;grow&quot;:1.0,&quot;max_width&quot;:240}}},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;item&quot;:{&quot;align&quot;:&quot;center&quot;}}}],&quot;padding&quot;:8,&quot;width&quot;:320,&quot;gap&quot;:8}" svgwriter:hash="da666c041d0f5ee9">
-    <text font-size="14" transform="translate(8 20.6738)">Find</text>
-    <rect x="0" y="0" width="239" height="24" rx="4" class="s214b1c-role-box" transform="translate(44.5 8.5)" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <circle cx="0" cy="0" r="6" transform="translate(298 20.5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
+  <style id="s3e07c6_svgwriter-theme" type="text/css">.s3e07c6_role-surface { fill:#f4f6f8;stroke:none }
+.s3e07c6_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="200" height="29.4062" class="s3e07c6_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(8 18.8633)">Left</text>
+    </g>
+    <g transform="translate(211)">
+      <rect x="0" y="0" width="56" height="56" class="s3e07c6_role-surface" fill="#f4f6f8" stroke="none"/>
+      <text font-size="12" transform="translate(8 18.8633)">Square</text>
+    </g>
   </g>
 </svg>

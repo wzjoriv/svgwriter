@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="26.315" viewBox="-2 -2 106.4033 14" version="1.1">
+  <style id="sa02b44_svgwriter-theme" type="text/css">.sa02b44_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sa02b44_role-chart-series-1 { fill:#0f766e;stroke:none }
+.sa02b44_role-chart-series-2 { fill:#4f46e5;stroke:none }</style>
+  <g svgwriter:component="charts.legend" svgwriter:params="{&quot;names&quot;:[&quot;North&quot;,&quot;South&quot;],&quot;swatch&quot;:&quot;square&quot;,&quot;direction&quot;:&quot;horizontal&quot;,&quot;highlight&quot;:null}" svgwriter:hash="69bf259b3a704a83">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="sa02b44_role-chart-series-1"/>
+    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa02b44_role-chart-legend">North</text>
+    <rect x="59" y="0" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="sa02b44_role-chart-series-2"/>
+    <text x="75" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa02b44_role-chart-legend">South</text>
+  </g>
+</svg>

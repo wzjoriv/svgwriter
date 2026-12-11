@@ -16,5 +16,5 @@
   <path d="M30 200 C90 220 110 130 170 140 S220 70 280 126" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6" marker-end="url(#marker1)"/>
   <circle cx="30" cy="200" r="7" fill="#b45309"/>
   <polygon points="306,112 309.5267,119.1459 317.4127,120.2918 311.7063,125.8541 313.0534,133.7082 306,130 298.9466,133.7082 300.2937,125.8541 294.5873,120.2918 302.4733,119.1459" style="fill:#dc2626" class="role-shape"/>
-  <text x="306" y="104" fill="#7f1d1d" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle">Summit</text>
+  <text fill="#7f1d1d" font-family="Arial, Helvetica, sans-serif" font-size="13" transform="translate(283.4465 107.873)">Summit</text>
 </svg>

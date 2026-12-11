@@ -1,26 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120" version="1.1">
-  <style id="s7f6754-svgwriter-theme" type="text/css">.s7f6754-role-background { fill:#111827;stroke:none }
-.s7f6754-role-pattern { fill:#99f6e4;stroke:none }
-.s7f6754-role-banner { fill:url(#role-banner-fill) }
-.s7f6754-role-panel { fill:url(#role-panel-fill);stroke:#515662 }</style>
-  <defs>
-    <linearGradient id="s7f6754-s7f6754-role-banner-fill" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#99f6e4"/>
-      <stop offset="0.2" stop-color="#93deac"/>
-      <stop offset="0.4" stop-color="#9fc271"/>
-      <stop offset="0.6" stop-color="#aea036"/>
-      <stop offset="0.8" stop-color="#b67a00"/>
-      <stop offset="1" stop-color="#b45309"/>
-    </linearGradient>
-    <pattern id="s7f6754-s7f6754-role-panel-fill" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
-      <circle cx="6.5" cy="6.5" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
-      <circle cx="0" cy="0" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
-      <circle cx="13" cy="0" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
-      <circle cx="0" cy="13" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
-      <circle cx="13" cy="13" r="1.5" fill="#99f6e4" class="s7f6754-role-pattern" stroke="none"/>
-    </pattern>
-  </defs>
-  <rect x="0" y="0" width="260" height="120" class="s7f6754-role-background" fill="#111827" stroke="none"/>
-  <rect x="16" y="16" width="110" height="88" rx="10" class="s7f6754-role-banner" fill="url(#role-banner-fill) #a6ac5c"/>
-  <rect x="140" y="16" width="104" height="88" class="s7f6754-role-panel" fill="url(#role-panel-fill) #99f6e4" stroke="#515662"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260" version="1.1">
+  <style id="s9ce67f_svgwriter-theme" type="text/css">.s9ce67f_role-background { fill:#fdfaf2;stroke:none }
+.s9ce67f_role-box { fill:#fff6d8;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round }
+.s9ce67f_role-shape { fill:#2f5d9e;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round }
+.s9ce67f_role-accent { fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round }
+.s9ce67f_role-line { fill:none;stroke:#2e2b28;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round }
+.s9ce67f_role-grid { fill:none;stroke:#6b645b;stroke-width:1px;stroke-dasharray:3 4;stroke-opacity:0.5 }
+.s9ce67f_role-dot { fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px }
+.s9ce67f_role-text { fill:#2e2b28;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:14px;font-weight:400 }
+.s9ce67f_role-title { fill:#2f5d9e;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:24px;font-weight:700 }
+.s9ce67f_role-caption { fill:#6b645b;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:11px;font-weight:400 }
+.s9ce67f_role-label { fill:#fdfaf2;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:14px;font-weight:700 }
+.s9ce67f_role-success { fill:#4e8a3e;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round }</style>
+  <rect x="0" y="0" width="420" height="260" class="s9ce67f_role-background" fill="#fdfaf2" stroke="none"/>
+  <line x1="20" y1="0" x2="20" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="60" y1="0" x2="60" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="100" y1="0" x2="100" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="140" y1="0" x2="140" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="180" y1="0" x2="180" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="220" y1="0" x2="220" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="260" y1="0" x2="260" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="300" y1="0" x2="300" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="340" y1="0" x2="340" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <line x1="380" y1="0" x2="380" y2="260" class="s9ce67f_role-grid" fill="none" stroke="#6b645b" stroke-width="1px" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <text x="24" y="40" class="s9ce67f_role-title" fill="#2f5d9e" stroke="none" font-family="'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive" font-size="24px" font-weight="700">Hand-drawn plan</text>
+  <path d="M27.9655 64.4166 L35.8966 63.5246 L43.8276 63.6606 L51.7586 63.8332 L59.6897 64.0187 L67.6207 63.0988 L75.5517 63.9867 L83.4828 64.5625 L91.4138 63.0187 L99.3448 63.0876 L107.2759 64.1944 L115.2069 63.5209 L123.1379 63.7765 L131.069 63.1329 L139 64.4992 L146.9311 63.7025 L154.8621 63.0591 L162.7931 63.0122 L170.7242 63.8987 L174.4822 68.6552 L173.6579 76.5862 L174.3714 84.5172 L173.1441 92.4483 L174.7531 100.3793 L173.9757 108.3103 L174.1414 116.2414 L174.8699 124.1724 L174.6015 132.1034 L174.6023 140.0345 L170.0345 144.7747 L162.1035 143.6528 L154.1725 144.3093 L146.2414 144.2826 L138.3104 144.1323 L130.3794 143.5953 L122.4483 143.1258 L114.5173 144.7857 L106.5863 143.2277 L98.6552 143.6961 L90.7242 144.8836 L82.7932 143.6047 L74.8622 143.2617 L66.9311 144.4963 L59.0001 143.8362 L51.0691 144.5252 L43.138 143.9567 L35.207 144.61 L27.276 143.9968 L23.2798 139.3449 L24.2793 131.4139 L23.9536 123.4829 L24.2398 115.5518 L24.4743 107.6208 L23.3268 99.6898 L24.271 91.7588 L23.9101 83.8277 L23.4449 75.8967 L23.9373 67.9657 Z" class="s9ce67f_role-box" fill="#fff6d8" stroke="#2e2b28" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="110" class="s9ce67f_role-text" fill="#2e2b28" stroke="none" font-family="'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive" font-size="14px" font-weight="400">Collect</text>
+  <path d="M176 104.8568 L183.8 103.6921 L191.6 104.5231 L199.4 104.3767 L207.2 104.946 L215 104.7797 L222.8 103.9466 L230.6 103.7213 L238.4 103.3762 L246.2 104.5827 L254 104.4549" class="s9ce67f_role-line" fill="none" stroke="#2e2b28" stroke-width="2px" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344.5493 107.9406 L343.3457 115.9042 L339.3657 122.9192 L336.0077 130.1469 L330.8755 136.2986 L324.1665 140.6156 L317.223 144.3442 L309.8508 147.3355 L301.9243 147.9721 L294.1133 147.8503 L286.6936 145.1058 L279.0671 142.9745 L273.135 137.7082 L266.5775 133.1871 L262.8733 126.1563 L258.5052 119.5524 L256.8904 111.8165 L256.6329 104 L255.7369 95.9743 L258.4411 88.4235 L261.7892 81.1966 L266.2014 74.4844 L273.0469 70.181 L278.7216 64.382 L286.2314 61.4664 L294.2166 60.9181 L301.9413 59.6409 L309.7854 60.953 L317.6421 62.6743 L324.2399 67.2733 L330.0395 72.5762 L334.808 78.7245 L339.0842 85.2162 L343.0612 92.174 L344.3526 100.0769 Z" class="s9ce67f_role-shape" fill="#2f5d9e" stroke="#2e2b28" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="284" y="110" class="s9ce67f_role-label" fill="#fdfaf2" stroke="none" font-family="'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive" font-size="14px" font-weight="700">Ship</text>
+  <path d="M27.1111 169.6709 L33.3333 169.7653 L39.5556 170.6803 L45.7778 169.1499 L52 170.5126 L58.2222 170.4909 L64.4444 169.3772 L70.6667 169.0589 L76.8889 169.968 L83.1111 169.7679 L89.3333 169.7011 L95.5555 170.9708 L101.7778 170.2254 L108 169.2563 L114.1618 170.2222 L113.4174 176.4444 L114.2068 182.6667 L114.2702 188.8889 L113.1035 195.1111 L114.6907 201.3333 L113.8917 207.5555 L114.1912 213.7778 L113.0061 220 L107.7778 219.2502 L101.5555 219.3399 L95.3333 219.6292 L89.1111 219.8418 L82.8889 219.3098 L76.6666 220.9051 L70.4444 219.2674 L64.2222 220.7449 L57.9999 219.5117 L51.7777 219.7271 L45.5555 219.8026 L39.3333 220.3349 L33.111 220.8183 L26.8888 220.2554 L24.0608 216.6666 L23.927 210.4443 L23.1657 204.2221 L24.6158 197.9999 L24.6704 191.7776 L23.0665 185.5554 L23.7819 179.3332 L24.2701 173.111 Z" class="s9ce67f_role-accent" fill="#f6d65b" stroke="#2e2b28" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M151.6284 217.2656 L155.5626 212.3387 L160.2723 208.0323 L164.3498 203.22 L168.0499 198.1059 L172.0307 193.2163 L175.2229 187.6958 L179.4549 183.0071 L184.2398 178.7608 L187.4011 173.2155 L191.6208 171.483 L195.4199 176.5178 L199.8041 181.0848 L203.855 185.9183 L206.4443 191.9211 L211.2983 196.1121 L215.5888 200.7539 L219.0516 206.058 L223.3436 210.6986 L227.076 215.7869 L228.8115 219.4445 L222.5066 219.7059 L216.2017 220.6129 L209.8967 219.0431 L203.5918 220.9502 L197.2869 220.5774 L190.9819 219.5788 L184.677 220.6598 L178.3721 219.7111 L172.0672 220.4148 L165.7622 220.0786 L159.4573 219.9193 L153.1524 219.0573 Z" class="s9ce67f_role-success" fill="#4e8a3e" stroke="#2e2b28" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="290" cy="196" r="8" class="s9ce67f_role-dot" fill="#f6d65b" stroke="#2e2b28" stroke-width="1.5px"/>
+  <text x="260" y="240" class="s9ce67f_role-caption" fill="#6b645b" stroke="none" font-family="'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive" font-size="11px" font-weight="400">a quick caption</text>
 </svg>

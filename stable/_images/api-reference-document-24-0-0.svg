@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1">
-  <rect id="sec8c0c-logo" x="0" y="0" width="5" height="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="100" height="50" viewBox="0 0 100 50" version="1.1">
+  <sodipodi:namedview>
+    <sodipodi:guide position="25,50" orientation="1,0" inkscape:locked="false"/>
+    <sodipodi:guide position="0,40" orientation="0,1" inkscape:locked="false" inkscape:label="base"/>
+  </sodipodi:namedview>
 </svg>

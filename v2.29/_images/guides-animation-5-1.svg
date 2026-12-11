@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100" viewBox="0 0 220 100" version="1.1">
+  <defs>
+    <mask id="s7ac6c4_mask1" x="9.1" y="9.1" width="91.8" height="81.8" maskUnits="userSpaceOnUse">
+      <rect x="-50.3" y="9.1" width="118.8" height="81.8" fill="url(#s7ac6c4_linearGradient1) #ffffff"/>
+    </mask>
+    <linearGradient id="s7ac6c4_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.7727" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="s7ac6c4_mask2" x="119.2" y="9.2" width="81.6" height="81.6" maskUnits="userSpaceOnUse">
+      <g mask="url(#s7ac6c4_mask3)">
+        <circle cx="160" cy="50" r="43.0264" fill="url(#s7ac6c4_radialGradient1) #ffffff"/>
+      </g>
+    </mask>
+    <radialGradient id="s7ac6c4_radialGradient1">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.6667" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="s7ac6c4_mask3" x="119.2" y="9.2" width="81.6" height="81.6" maskUnits="userSpaceOnUse">
+      <circle cx="160" cy="50" r="86.0528" fill="url(#s7ac6c4_radialGradient1) #ffffff"/>
+    </mask>
+  </defs>
+  <rect x="10" y="10" width="90" height="80" fill="steelblue" mask="url(#s7ac6c4_mask1)"/>
+  <circle cx="160" cy="50" r="40" fill="tomato" mask="url(#s7ac6c4_mask2)"/>
+</svg>

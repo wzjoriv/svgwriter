@@ -10,6 +10,8 @@ document
 elements
 geometry
 layout
+components
+charts
 batch
 color
 ops
@@ -20,12 +22,13 @@ attributes
 units
 paths
 presets
+registry
 theme
-inkscape
 video
+show
 widgets
 project
-cli
+host
 errors
 types
 ```

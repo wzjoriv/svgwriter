@@ -1,22 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="73.2975" viewBox="0.4609 7.3604 68.0312 24.9326" version="1.1">
-  <defs>
-    <filter id="s6328df-filter1" x="-16.378" y="-9.479" width="101.71" height="58.611" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood id="s6328df-feFlood1" flood-color="#ff004d" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="s6328df-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feOffset id="s6328df-feOffset1" in="feComposite1-out" dx="1.308" dy="0" result="feOffset1-out">
-        <animate attributeName="dx" values="1.308;-1.962;2.617;0;-1.308;1.962;0.654" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
-      </feOffset>
-      <feFlood id="s6328df-feFlood2" flood-color="#00e5ff" flood-opacity="1" result="feFlood2-out"/>
-      <feComposite id="s6328df-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feOffset id="s6328df-feOffset2" in="feComposite2-out" dx="-1.308" dy="0" result="feOffset2-out">
-        <animate attributeName="dx" values="-1.308;1.962;-2.617;-0;1.308;-1.962;-0.654" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
-      </feOffset>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 84 84" version="1.1">
+  <style type="text/css">.s77f7ce_filtered-1{filter:url(#s77f7ce_filter1)}.s77f7ce_filtered-2{filter:url(#s77f7ce_filter1)}</style>
+  <style id="s77f7ce_svgwriter-theme" type="text/css">.s77f7ce_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <g>
+    <filter id="s77f7ce_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s77f7ce_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="s77f7ce_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="s77f7ce_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="s77f7ce_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s77f7ce_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s77f7ce_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s77f7ce_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="s77f7ce_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="s77f7ce_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s77f7ce_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="s77f7ce_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
-        <feMergeNode in="feOffset1-out"/>
-        <feMergeNode in="feOffset2-out"/>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-  </defs>
-  <text x="0" y="30" font-size="30" filter="url(#s6328df-filter1)">Error</text>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s77f7ce_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s77f7ce_filtered-2">Aa</text>
+  </g>
 </svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="-2.5 -2.5 125 85" version="1.1">
+  <g>
+    <pattern id="sba52ae_pattern1" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3" fill="crimson"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sba52ae_pattern1) crimson" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

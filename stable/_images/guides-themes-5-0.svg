@@ -1,7 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100" version="1.1">
-  <style id="sd7b05d-svgwriter-theme" type="text/css">.sd7b05d-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.sd7b05d-role-line { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linecap:round }</style>
-  <path d="M19.9474 16.1707 L27.8421 15.7726 L35.7368 17.1015 L43.6316 15.581 L51.5263 15.626 L59.4211 16.748 L67.3158 17.3829 L75.2105 17.089 L83.1053 17.1479 L91 15.525 L98.8947 15.5758 L106.865 16.7895 L106.2879 24.6842 L107.0369 32.5789 L105.0517 40.4737 L106.9851 48.3684 L105.9725 56.2632 L106.4713 64.1579 L107.3498 72.0526 L102.0527 76.6412 L94.1579 75.5058 L86.2632 74.778 L78.3685 77.145 L70.4737 76.7996 L62.579 77.0436 L54.6843 76.6749 L46.7896 75.9205 L38.8948 77.1546 L31.0001 75.6741 L23.1054 76.0126 L16.8829 75.2106 L15.1769 67.3159 L15.4075 59.4212 L15.9126 51.5264 L17.3983 43.6317 L16.2915 35.7369 L14.5011 27.8422 L15.6646 19.9474 Z" class="sd7b05d-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-  <path d="M137.9474 14.9737 L145.8421 17.4146 L153.7368 14.9234 L161.6316 15.7563 L169.5263 15.0286 L177.4211 14.5667 L185.3158 14.7609 L193.2105 17.3391 L201.1053 15.1568 L209 15.5193 L216.8947 16.1223 L223.4705 16.7895 L222.9527 24.6842 L222.8515 32.5789 L222.5884 40.4737 L223.4332 48.3684 L224.7754 56.2632 L225.0198 64.1579 L223.2905 72.0526 L220.0527 76.4869 L212.1579 74.8089 L204.2632 75.1186 L196.3685 77.2648 L188.4737 75.6598 L180.579 76.727 L172.6843 76.5945 L164.7896 76.2004 L156.8948 76.5723 L149.0001 76.6885 L141.1054 75.3813 L132.5193 75.2106 L135.4244 67.3159 L134.5892 59.4212 L133.4861 51.5264 L133.3029 43.6317 L133.6787 35.7369 L134.6321 27.8422 L135.1452 19.9474 Z" class="sd7b05d-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-  <path d="M106 45.3797 L110 46.4251 L114 47.1974 L118 46.2549 L122 44.9256 L126 44.6959 L130 47.3102 L134 45.5808" class="sd7b05d-role-line" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="259" height="105.138" viewBox="0 0 259 105.138" version="1.1">
+  <style type="text/css">.sc57b75_filtered-1{filter:url(#sc57b75_filter1)}.sc57b75_filtered-2{filter:url(#sc57b75_filter2)}</style>
+  <style id="sc57b75_svgwriter-theme" type="text/css">.sc57b75_role-card { fill:#ffffff;stroke:#000000;stroke-width:2px }
+.sc57b75_role-overlay { fill:#fff9c4;stroke:#000000;stroke-width:2px }
+.sc57b75_role-filter-shadow { flood-color:#000000 }
+.sc57b75_role-caption { fill:#403e31;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:11px;font-weight:500 }
+.sc57b75_role-heading-4 { fill:#000000;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:18.662px;font-weight:800 }</style>
+  <defs>
+    <filter id="sc57b75_filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc57b75_feGaussianBlur1" in="SourceAlpha" stdDeviation="0" result="feGaussianBlur1-out"/>
+      <feOffset id="sc57b75_feOffset1" in="feGaussianBlur1-out" dx="4" dy="4" result="feOffset1-out"/>
+      <feFlood id="sc57b75_feFlood1" flood-opacity="1" flood-color="#000000" class="sc57b75_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sc57b75_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="sc57b75_filter2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc57b75_feGaussianBlur2" in="SourceAlpha" stdDeviation="0" result="feGaussianBlur2-out"/>
+      <feOffset id="sc57b75_feOffset2" in="feGaussianBlur2-out" dx="8" dy="8" result="feOffset2-out"/>
+      <feFlood id="sc57b75_feFlood2" flood-opacity="1" flood-color="#000000" class="sc57b75_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="sc57b75_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g>
+    <g transform="translate(17 17)">
+      <rect x="0" y="0" width="136" height="71.138" rx="0" class="sc57b75_role-card sc57b75_filtered-1" fill="#ffffff" stroke="#000000" stroke-width="2px"/>
+      <text class="sc57b75_role-heading-4" transform="translate(16 32.8942)" fill="#000000" stroke="none" font-family="Inter, system-ui, sans-serif" font-size="18.662px" font-weight="800">Storage</text>
+      <text class="sc57b75_role-caption" transform="translate(16 52.807)" fill="#403e31" stroke="none" font-family="Inter, system-ui, sans-serif" font-size="11px" font-weight="500">42 GB of 64 GB used</text>
+    </g>
+    <g transform="translate(179 17)">
+      <rect x="0" y="0" width="63" height="65.75" rx="0" class="sc57b75_role-overlay sc57b75_filtered-2" fill="#fff9c4" stroke="#000000" stroke-width="2px"/>
+      <text transform="translate(12 26.4844)">Open</text>
+      <text transform="translate(12 50.3594)">Save</text>
+    </g>
+  </g>
 </svg>

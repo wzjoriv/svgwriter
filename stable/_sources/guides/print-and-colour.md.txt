@@ -42,7 +42,8 @@ chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
 
 ## Colour profiles
 
-Every export draws in sRGB. `icc=`
+This section is about the files you write; for ICC colours inside a drawing, see
+[Colors and images](colors-and-images.md#colour-profiles). Every export draws in sRGB. `icc=`
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
 profiles are parsed once):
 
@@ -68,6 +69,16 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 
 Without the extra, `icc=` raises an `ImportError` naming it.
 
+## Channel names
+
+Ink channels have names. CMYK pixels read as `c`, `m`, `y`, `k`, so the black plate is
+`img.to_array("cmyk", channel="k")`. With the printer's ICC profile (`profile=`) the names come from
+the profile itself: a spot-colour or DeviceN profile that lists its inks gives
+`img.to_array(profile=press, channel="PANTONE 185 C")`, in any case, and one without ink names has `ch1`,
+`ch2`, and so on. Values run `0..1` per ink (`1` is full ink). A wrong name raises a `KeyError` that lists
+the names the space or profile has, and a wrong channel count in `svg.Image(array, space="cmyk")` says
+which channels it expects.
+
 ## Printing
 
 A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
@@ -92,6 +103,8 @@ preview.save("card-proof.png")
 The PDF is written in the press's ink: every fill, stroke and gradient becomes CMYK values, images are
 converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop's RIP
 prints the values as they are. Text stays text, links stay links and the page keeps its exact size.
+Pure black (black text, black rules) is written as black ink only, `0 0 0 100`, so small type prints
+from a single plate instead of a muddy four-ink mix; any other colour is separated by the profile.
 
 `intent=` chooses how colours the press cannot reach (vivid greens, saturated blues, the brightest
 screen colours) are brought into its range; the same option works for the PDF, the TIFF and the proof:

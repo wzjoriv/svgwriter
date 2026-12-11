@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-  <g font-size="16" transform="translate(20 20)" svgwriter:smart="text_block" svgwriter:params="{&quot;padding&quot;:8,&quot;width&quot;:200,&quot;text&quot;:&quot;Reef fish gather where the current brings plankton past the coral heads.&quot;}" svgwriter:hash="5494b4fbcc755318">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <g font-size="16" transform="translate(20 20)" svgwriter:component="text_block" svgwriter:params="{&quot;padding&quot;:8,&quot;width&quot;:200,&quot;text&quot;:&quot;Reef fish gather where the current brings plankton past the coral heads.&quot;}" svgwriter:hash="5494b4fbcc755318">
     <text><tspan x="8" y="23.1469">Reef fish gather where</tspan><tspan x="8" y="42.3469">the current brings</tspan><tspan x="8" y="61.5469">plankton past the coral</tspan><tspan x="8" y="80.7469">heads.</tspan></text>
   </g>
 </svg>

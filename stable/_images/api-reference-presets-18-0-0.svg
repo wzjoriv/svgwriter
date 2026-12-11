@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="-2.5 -2.5 125 85" version="1.1">
   <defs>
-    <radialGradient id="s323f01-radialGradient1" cx="0" cy="0" r="0.9">
+    <radialGradient id="s323f01_radialGradient1" cx="0" cy="0" r="0.9">
       <stop offset="0" stop-color="red"/>
       <stop offset="1" stop-color="red" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="s323f01-radialGradient2" cx="1" cy="0" r="0.9">
+    <radialGradient id="s323f01_radialGradient2" cx="1" cy="0" r="0.9">
       <stop offset="0" stop-color="gold"/>
       <stop offset="1" stop-color="gold" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="s323f01-radialGradient3" cx="1" cy="1" r="0.9">
+    <radialGradient id="s323f01_radialGradient3" cx="1" cy="1" r="0.9">
       <stop offset="0" stop-color="teal"/>
       <stop offset="1" stop-color="teal" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="s323f01-radialGradient4" cx="0" cy="1" r="0.9">
+    <radialGradient id="s323f01_radialGradient4" cx="0" cy="1" r="0.9">
       <stop offset="0" stop-color="navy"/>
       <stop offset="1" stop-color="navy" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <g>
-    <pattern id="s323f01-pattern1" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+    <pattern id="s323f01_pattern1" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
       <rect x="0" y="0" width="1" height="1" fill="#3a8e32"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient1) #ff0000"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient2) #ffd700"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient3) #008080"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient4) #000080"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01_radialGradient1) #ff0000"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01_radialGradient2) #ffd700"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01_radialGradient3) #008080"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01_radialGradient4) #000080"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s323f01-pattern1) #3a8e32" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s323f01_pattern1) #3a8e32" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

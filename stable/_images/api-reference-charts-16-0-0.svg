@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="354.0811" height="218.0381" viewBox="-1.5811 1.8693 354.0811 218.0381" version="1.1">
+  <style id="sea32aa_svgwriter-theme" type="text/css">.sea32aa_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sea32aa_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sea32aa_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.sea32aa_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;north&quot;:[1,3,2],&quot;south&quot;:[2,2,3]},&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="0efcb330f4322554">
+    <g transform="translate(21 203)">
+      <text x="54.8333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">1</text>
+      <text x="164.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">2</text>
+      <text x="274.1667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">3</text>
+    </g>
+    <g transform="translate(21 7.7)">
+      <line x1="0" y1="195.3" x2="329" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sea32aa_role-chart-grid"/>
+      <line x1="0" y1="146.475" x2="329" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sea32aa_role-chart-grid"/>
+      <line x1="0" y1="97.65" x2="329" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sea32aa_role-chart-grid"/>
+      <line x1="0" y1="48.825" x2="329" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sea32aa_role-chart-grid"/>
+      <line x1="0" y1="0" x2="329" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sea32aa_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">1.0</text>
+      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">1.5</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">2.0</text>
+      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">2.5</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sea32aa_role-chart-tick">3.0</text>
+    </g>
+    <g>
+      <path d="M75.83 203 L185.5 7.7 L295.17 105.35" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sea32aa_role-chart-line-1"/>
+      <path d="M75.83 105.35 L185.5 105.35 L295.17 7.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sea32aa_role-chart-line-2"/>
+    </g>
+  </g>
+</svg>

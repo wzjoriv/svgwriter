@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style type="text/css">.sc288ef-filtered-1{filter:url(#sc288ef-filter1)}.sc288ef-filtered-2{filter:url(#sc288ef-filter1)}.sc288ef-filtered-3{filter:url(#sc288ef-filter2)}</style>
-  <style id="sc288ef-svgwriter-theme" type="text/css">.sc288ef-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.sc288ef_filtered-1{filter:url(#sc288ef_filter1)}.sc288ef_filtered-2{filter:url(#sc288ef_filter1)}.sc288ef_filtered-3{filter:url(#sc288ef_filter2)}</style>
+  <style id="sc288ef_svgwriter-theme" type="text/css">.sc288ef_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="sc288ef-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sc288ef-feGaussianBlur1" in="SourceGraphic" stdDeviation="4" result="feGaussianBlur1-out"/>
+    <filter id="sc288ef_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc288ef_feGaussianBlur1" in="SourceGraphic" stdDeviation="4" result="feGaussianBlur1-out"/>
       <feMerge>
         <feMergeNode in="feGaussianBlur1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="sc288ef-filter2" x="114" y="-26" width="112" height="112" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sc288ef-feGaussianBlur2" in="SourceAlpha" stdDeviation="3.125" result="feGaussianBlur2-out"/>
-      <feOffset id="sc288ef-feOffset1" in="feGaussianBlur2-out" dx="2.5" dy="2.5" result="feOffset1-out">
+    <filter id="sc288ef_filter2" x="114" y="-26" width="112" height="112" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="sc288ef_feGaussianBlur2" in="SourceAlpha" stdDeviation="3.125" result="feGaussianBlur2-out"/>
+      <feOffset id="sc288ef_feOffset1" in="feGaussianBlur2-out" dx="2.5" dy="2.5" result="feOffset1-out">
         <animate attributeName="dx" values="2.5;2.5;5;2.5;2.5" dur="3s" repeatCount="indefinite"/>
         <animate attributeName="dy" values="2.5;2.5;5;2.5;2.5" dur="3s" repeatCount="indefinite"/>
       </feOffset>
-      <feFlood id="sc288ef-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc288ef-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sc288ef-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feFlood id="sc288ef_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc288ef_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sc288ef_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <circle cx="40" cy="30" r="20" fill="#0ea5e9" class="sc288ef-filtered-1"/>
-  <circle cx="110" cy="30" r="20" fill="#0ea5e9" class="sc288ef-filtered-2"/>
-  <circle cx="170" cy="30" r="20" fill="#0ea5e9" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke" class="sc288ef-filtered-3"/>
+  <circle cx="40" cy="30" r="20" fill="#0ea5e9" class="sc288ef_filtered-1"/>
+  <circle cx="110" cy="30" r="20" fill="#0ea5e9" class="sc288ef_filtered-2"/>
+  <circle cx="170" cy="30" r="20" fill="#0ea5e9" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke" class="sc288ef_filtered-3"/>
 </svg>

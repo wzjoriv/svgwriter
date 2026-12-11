@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="140" height="30" viewBox="0 0 140 30" version="1.1">
+  <g transform="translate(5 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;New&quot;}" svgwriter:hash="58b5e0e8fe6c6e84">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="teal"/>
+    <text fill="white" transform="translate(13.0469 15.4258)">New</text>
+  </g>
+  <g transform="translate(75 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;color&quot;:&quot;crimson&quot;}" svgwriter:hash="912a743473bd31d7">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="crimson"/>
+    <text fill="white" transform="translate(13.543 15.7188)">Sale</text>
+  </g>
+</svg>

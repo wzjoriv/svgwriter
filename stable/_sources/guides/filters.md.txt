@@ -174,7 +174,7 @@ text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial
 | Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor` |
 | Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
 | Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
-| Shadows and edges | `drop_shadow`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
+| Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
 | Motion | `glitch` (animated, `animate=False` keeps it still) |
 
 The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same

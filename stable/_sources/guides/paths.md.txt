@@ -85,12 +85,13 @@ print(moved.tag)
 ## Ready-made shapes
 
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
-`star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
-(sine, triangle, square), `callout` (a speech bubble), `arrow`, `cross`, `grid` (graph paper), plus the
+`star` and `regular_polygon` (optionally with rounded corners), `rounded_rect` (one radius or one per
+corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
-`Heart`, `Spiral`, `Wave`, `Callout`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
+`Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
-again ([smart objects](smart-objects.md)). Add shapes of your own with `@svg.registry.shape`.
+again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
+(and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
 `star(10, 4)`, `gear(20, teeth=8)`, `regular_polygon(10, 6)`, `heart(10)`, `cross(10)`, `dot()`), and a point
@@ -170,9 +171,10 @@ holed = (a + b).update(fill_rule="evenodd")   # overlap left empty
 merged = a | b                                # one outline, overlap filled under any rule
 print(joined.contains(28, 20), holed.contains(28, 20), merged.contains(28, 20))
 
-row = svg.Document(350, 50, view_box=(-5, 0, 350, 50))                   # the operands, then the three results
-row += [a.update(opacity=0.6), b.update(opacity=0.6)]
-row += [shape.update(fill="seagreen").translate(90 * n + 100, 0) for n, shape in enumerate([joined, holed, merged])]
+results = [shape.update(fill="seagreen") for shape in (joined, holed, merged)]
+operands = svg.Group(a.update(opacity=0.6), b.update(opacity=0.6))
+row = svg.Document(350, 50)
+row += svg.HStack(operands, *results, gap=30, padding=5)          # the operands, then the three results
 
 ```
 
@@ -218,13 +220,13 @@ quadratics with `fillet="quad"`) on any shape; fillets shrink when the sides are
 tri = svg.polygon([(0, 0), (60, 0), (0, 40)], fill="gold", stroke="black")
 print([(c.index, round(c.angle.degrees)) for c in tri.corners()])
 soft = tri.round_corners(6)                                  # every corner
-blunt = tri.round_corners(6, where=lambda c: c.angle > 120)  # only the sharpest
+blunt = tri.round_corners(6, where=lambda c: c.angle > svg.deg(120))  # only the sharpest
 one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
 
-row = svg.Document(340, 70)                                   # the four side by side
-for n, (shape, label) in enumerate([(tri, "tri"), (soft, "soft"), (blunt, "blunt"), (one, "one")]):
-    row.add(shape.update(stroke="black").translate(90 * n + 10, 10))
-    row.text(label, x=90 * n + 40, y=64, font_size=12, text_anchor="middle")
+shapes = [shape.update(stroke="black") for shape in (tri, soft, blunt, one)]
+labels = [svg.text(label, font_size=12) for label in ("tri", "soft", "blunt", "one")]
+row = svg.Document(340, 90)                                   # the four side by side, labels underneath
+row += svg.Grid(*shapes, *labels, columns=4, gap=(24, 6), padding=10, justify="center")
 ```
 
 ## Path effects

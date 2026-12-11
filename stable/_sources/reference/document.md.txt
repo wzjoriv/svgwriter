@@ -7,6 +7,18 @@ The document, its shortcuts and its export entry points.
    :members:
    :inherited-members: ElementFactory
    :special-members: __getitem__, __iter__, __len__, __iadd__
+   :exclude-members: copy
+
+   ``doc.copy()`` is the same as :meth:`clone`.
+```
+
+## Guides
+
+Guide lines for lining things up in an editor (`doc.guides`, `doc.guide`); they are never drawn.
+
+```{eval-rst}
+.. autoclass:: svgwriter.Guide
+   :members:
 ```
 
 ## Named sizes

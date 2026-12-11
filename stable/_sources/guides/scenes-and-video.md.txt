@@ -1,6 +1,6 @@
 # Scenes and video
 
-Motion driven by Python rather than written as SMIL: scenes, per-frame updates, reusable behaviours, video
+Motion driven by Python rather than written as SMIL: scenes, per-frame updates, reusable per-frame animations, video
 files in and out, and baking that motion back into SMIL so an SVG plays it in a browser. Element animation
 itself (presets, easing, tweening) is in the [Animation guide](animation.md).
 
@@ -18,7 +18,7 @@ transform preset is additive, so `update` can move an element that a preset is s
 duration defaults to the end of the last SMIL animation. Python does not run in a browser, so
 `doc.save("x.svg")` keeps only the SMIL; a scene's `save("x.svg")` bakes the Python motion into SMIL
 first (see [Baking](#baking-python-animation-into-smil)). Video, GIF, APNG and WebP exports include both,
-and `scene.at(t)` returns the frame at `t` with behaviours, `update` and SMIL applied.
+and `scene.at(t)` returns the frame at `t` with per-frame animations, `update` and SMIL applied.
 
 ```python
 import svgwriter as svg
@@ -106,17 +106,17 @@ $ python -m svgwriter render scenes.py Intro --at 1.5   # one frame to Intro.png
 `--fps`, `--duration` and `--renderer` override the scene's settings. An `.svg` file is accepted too and
 plays its SMIL. See `tutorial/07_motion/03_scenes/scenes.py`.
 
-## Behaviours
+## Per-frame animations
 
-A behaviour is Python motion you can reuse: a function of the element and the time in seconds that a
-scene runs before every frame. Decorate it with `@svg.registry.behavior`; the element and the time come
-first, and every option is keyword-only with a default (checked when the function is decorated, as for
-animation presets):
+A per-frame animation is Python motion you can reuse: a function of the element and the time in seconds
+that a scene runs before every frame. Register it with `@svg.registry.animation(per_frame=True)`, the
+registry of the ready-made animations; the element and the time come first, and every option is
+keyword-only with a default (checked when the function is decorated):
 
 ```python
 import math
 
-@svg.registry.behavior
+@svg.registry.animation(per_frame=True)
 def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     """Rock about the anchor by up to *angle* degrees."""
     element.matrix = element.home.matrix
@@ -129,33 +129,33 @@ class Garden(svg.Scene):
     def build(self, doc):
         stem = doc.rect(76, 30, 8, 60, fill="seagreen", anchor="bottom")
         stem.animate.sway(angle=15)                        # by name, once it is in the scene
-        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.behaviors.bob, height=6)
+        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.per_frame.bob, height=6)
 
     def update(self, seconds):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
 motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's colour
-svg.registry.behavior.unregister("sway")
+svg.registry.animation.unregister("sway")
 ```
 
 `self.attach(element, function, **options)` is typed with the function's own options, so editors
 complete and check them, and it returns the element; `element.animate.<name>(...)` does the same by
 name once the element is in a scene's document (outside one it raises `ValueError`). There it shows only
-the behaviour's options (`element.animate.bob(height=, period=)`), in editors and `inspect.signature` alike. Behaviours run in
+the animation's options (`element.animate.bob(height=, period=)`), in editors and `inspect.signature` alike. They run in
 the order they were attached, all before `update(seconds)`, so `update` sees their result.
 
-`element.home` is a copy of the element taken when its first behaviour is attached. Start each frame
+`element.home` is a copy of the element taken when its first per-frame animation is attached. Start each frame
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in behaviours `wiggle`, `bob` and `breathe` (in `svg.video.behaviors`) work this way, about the
-element's anchor. `@svg.registry.behavior(name=..., replace=True)`, `svg.registry.behavior.list()`,
-`svg.registry.behavior.get` and `svg.registry.behavior.unregister` follow the same rules as animation presets, and behaviours
-and animation presets share one set of names, since both are reached through `element.animate`.
+built-in per-frame animations `wiggle`, `bob` and `breathe` (in `svg.video.per_frame`) work this way,
+about the element's anchor. They share `svg.registry.animation` with the keyframe animations, so one
+`list()`, one set of names and one unknown-name error cover both, and `name=` and `replace=True` work as
+for any registry.
 
 ## Baking Python animation into SMIL
 
-`scene.bake()` returns a copy of the document whose SMIL plays what the behaviours and `update` do, so
+`scene.bake()` returns a copy of the document whose SMIL plays what the per-frame animations and `update` do, so
 the animation runs anywhere SMIL does. Saving a scene as `.svg`, `.svgz`, `.html` or `.pptx` bakes it
 automatically (no ffmpeg needed):
 

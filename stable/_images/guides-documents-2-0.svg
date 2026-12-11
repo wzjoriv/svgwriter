@@ -8,5 +8,5 @@
   <rect x="0" y="0" width="40" height="20" fill="tomato"/>
   <circle cx="0" cy="0" r="8" fill="navy"/>
   <ellipse cx="60" cy="40" rx="12" ry="6"/>
-  <rect id="s822726-logo" x="150" y="68" width="40" height="24" fill="tomato"/>
+  <rect id="s822726_logo" x="150" y="68" width="40" height="24" fill="tomato"/>
 </svg>

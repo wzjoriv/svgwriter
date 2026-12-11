@@ -1,22 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="77.0794" viewBox="-9.2427 -2.3433 112.1993 43.2413" version="1.1">
-  <style type="text/css">.s1e3982-filtered-1{filter:url(#s1e3982-filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="47.3097" viewBox="0.9272 9.7163 139.626 33.0283" version="1.1">
+  <style type="text/css">.s808267_filtered-1{filter:url(#s808267_filter1)}</style>
   <defs>
-    <filter id="s1e3982-filter1" x="-0.2179" y="-0.9" width="1.4358" height="2.8" color-interpolation-filters="sRGB">
-      <feTurbulence id="s1e3982-feTurbulence1" baseFrequency="0.0174 0.0726" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out">
-        <animate attributeName="baseFrequency" values="0.0174 0.0726;0.0261 0.1017;0.0174 0.0726" dur="4s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap id="s1e3982-feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.442" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out">
-        <animate attributeName="scale" values="3.442;6.196;3.442" dur="4s" repeatCount="indefinite"/>
-      </feDisplacementMap>
-      <feGaussianBlur id="s1e3982-feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="0.413" result="feGaussianBlur1-out"/>
-      <feGaussianBlur id="s1e3982-feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="3.442" result="feGaussianBlur2-out"/>
-      <feFlood id="s1e3982-feFlood1" flood-color="#8d939b" flood-opacity="0.45" result="feFlood1-out"/>
-      <feComposite id="s1e3982-feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feGaussianBlur1-out"/>
-      </feMerge>
+    <pattern id="s808267_pattern1" x="0" y="0" width="4.78" height="4.78" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4.78" height="4.78" fill="#f3e9d2"/>
+      <circle cx="2.39" cy="2.39" r="0.974" fill="crimson"/>
+      <circle cx="0" cy="0" r="0.974" fill="crimson"/>
+      <circle cx="4.78" cy="0" r="0.974" fill="crimson"/>
+      <circle cx="0" cy="4.78" r="0.974" fill="crimson"/>
+      <circle cx="4.78" cy="4.78" r="0.974" fill="crimson"/>
+    </pattern>
+    <filter id="s808267_filter1" x="-18.89%" y="-90%" width="137.78%" height="280%" color-interpolation-filters="sRGB">
+      <feComponentTransfer id="s808267_feComponentTransfer1" result="feComponentTransfer1-out">
+        <feFuncR type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+        <feFuncG type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+        <feFuncB type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+      </feComponentTransfer>
+      <feColorMatrix result="feComponentTransfer4-out-alpha" in="feComponentTransfer1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feTurbulence id="s808267_feTurbulence1" baseFrequency="1.0169" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="s808267_feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
+      <feComposite id="s808267_feComposite1" in="feComponentTransfer1-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.3" k4="-0.15" result="feComposite1-out"/>
+      <feComposite in="feComposite1-out" in2="feComponentTransfer4-out-alpha" operator="in"/>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="#8d939b" class="s1e3982-filtered-1">Smoke</text>
+  <text x="0" y="40" font-size="40" fill="url(#s808267_pattern1) crimson" stroke="crimson" stroke-width="0.708" class="s808267_filtered-1">RETRO</text>
 </svg>

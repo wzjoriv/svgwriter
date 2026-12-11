@@ -1,9 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
-  <style id="s72e4ba-svgwriter-theme" type="text/css">.s72e4ba-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s72e4ba-role-title { fill:#ff6600;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
-  <rect id="s72e4ba-rect1" x="10" y="10" width="100" height="40" rx="6" class="s72e4ba-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px">
-    <animate attributeName="opacity" begin="indefinite" dur="1s" fill="freeze" values="1;0"/>
-  </rect>
-  <text x="60" y="36" style="font-size:20;text-anchor:middle" class="s72e4ba-role-title" fill="#ff6600" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Brand</text>
-  <rect x="0" y="0" width="20" height="20" fill="gold"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="11.6" height="11.6" viewBox="4.2 4.2 11.6 11.6" version="1.1">
+  <circle cx="10" cy="10" r="5" opacity="0.1"/>
 </svg>

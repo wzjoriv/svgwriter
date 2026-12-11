@@ -3,16 +3,16 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Design" href="../explanation/design.html"><link rel="prev" title="Smart objects" href="smart-objects.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Write an extension" href="extensions.html"><link rel="prev" title="Extending" href="../sections/extending.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Extending svgwriter - svgwriter 2.28.0</title>
+        <title>Extending svgwriter - svgwriter 2.29.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=773b2b1b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.28.0</span>
+  <span class="sidebar-versions-label">2.29.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,65 +211,60 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Drawing</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
-<li class="toctree-l1"><a class="reference internal" href="layout.html">Layout</a></li>
-<li class="toctree-l1"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
-<li class="toctree-l1"><a class="reference internal" href="text.html">Text</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fonts.html">Making fonts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
-<li class="toctree-l1"><a class="reference internal" href="filters.html">Filters</a></li>
-<li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Documents &amp; output</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="documents.html">Documents</a></li>
-<li class="toctree-l1"><a class="reference internal" href="themes.html">Themes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="projects.html">Projects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rendering.html">Rendering</a></li>
-<li class="toctree-l1"><a class="reference internal" href="batches.html">Performance and batches</a></li>
-<li class="toctree-l1"><a class="reference internal" href="export.html">Export and import</a></li>
-<li class="toctree-l1"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Motion</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="animation.html">Animation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
-<li class="toctree-l1"><a class="reference internal" href="widgets.html">Widgets</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="units.html">Units and angles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="smart-objects.html">Smart objects</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Extending svgwriter</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../explanation/design.html">Design</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../explanation/conformance.html">Conformance</a></li>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Development</span></p>
-<ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/extending.html">Extending</a><input aria-label="Toggle navigation of Extending" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Extending svgwriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/charts.html">Charts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/batch.html">Batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/color.html">Colors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/ops.html">Geometry operations and rendering</a></li>
@@ -280,16 +275,22 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 </ul>
 
 </div></div>
@@ -332,8 +333,41 @@
         <article role="main" id="furo-main-content">
           <section id="extending-svgwriter">
 <h1>Extending svgwriter<a class="headerlink" href="#extending-svgwriter" title="Link to this heading">¶</a></h1>
-<p>Everything you can add to svgwriter lives in one place, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>, and every registry works
-the same way:</p>
+<p>Everything you can add to svgwriter lives in one place, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>: a look for any element, an
+animation, a theme, a file format. You register a function or object under a name, and it shows up where
+the built-in ones do, by that name. To ship your entries as a pip-installable package, see
+<a class="reference internal" href="extensions.html"><span class="std std-doc">Write an extension</span></a>.</p>
+<section id="your-first-entry-an-effect">
+<h2>Your first entry: an effect<a class="headerlink" href="#your-first-entry-an-effect" title="Link to this heading">¶</a></h2>
+<p>An effect styles any element. Register a function of the element and its options, and every element has
+it as <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ember</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#f97316"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="s2">"#7f1d1d"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=-</span><span class="mi">90</span><span class="p">)</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">ember</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ember"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>          <span class="c1"># tests and notebooks can clean up</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-extending-0-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>The first positional parameter is what the entry works on, and every option is keyword-only with a
+default; svgwriter checks this when the function is decorated, so a mistake shows up at once. Type your
+entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so an entry that forwards to svgwriter takes exactly
+what svgwriter takes.</p>
+</section>
+<section id="how-every-registry-works">
+<h2>How every registry works<a class="headerlink" href="#how-every-registry-works" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -343,7 +377,7 @@ the same way:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;registry.register</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;registry.register(name=...,</span> <span class="pre">replace=True)</span></code>, <code class="docutils literal notranslate"><span class="pre">registry.register(item)</span></code></p></td>
-<td><p>adds an entry, under its own name unless <code class="docutils literal notranslate"><span class="pre">name=</span></code> is given</p></td>
+<td><p>adds an entry, under its own name unless <code class="docutils literal notranslate"><span class="pre">name=</span></code> is given (<code class="docutils literal notranslate"><span class="pre">&#64;registry</span></code> alone works too)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">registry.list()</span></code></p></td>
 <td><p>every name, built-in ones first</p></td>
@@ -362,111 +396,184 @@ the same way:</p>
 <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and every lookup raises it with one message, whether by call or attribute:
 <code class="docutils literal notranslate"><span class="pre">el.effect.neonn</span></code> and <code class="docutils literal notranslate"><span class="pre">el.effect(&quot;neonn&quot;)</span></code> both say
 <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'neonn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'neon'?</span> <span class="pre">(svg.registry.effect</span> <span class="pre">adds</span> <span class="pre">one)</span></code>.</p>
+<p>The catalogues you browse (<code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, …) look entries
+up, built-in and registered alike; adding one always goes through <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">getattr(svg.registry,</span> <span class="pre">kind)</span></code> is the registry of a kind held in a variable.</p>
+</section>
+<section id="the-registries">
+<h2>The registries<a class="headerlink" href="#the-registries" title="Link to this heading">¶</a></h2>
+<p>Each table gives the registry, what one entry is, where it shows up, and the
+<a class="reference internal" href="#shipping-a-plugin-package">entry-point group</a> a package adds it through.</p>
+<p><strong>Drawing</strong>: things to draw and ways to dress them.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Registry</p></th>
-<th class="head"><p>Entries</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Entry-point group</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape</span></code></p></td>
+<td><p>a function returning an element</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape.get(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">draw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.shape</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
+<td><p>an element class or function saved with its arguments and rebuilt on opening (<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code> (<a class="reference internal" href="components.html"><span class="std std-doc">components</span></a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> (names start with the package’s import name: <code class="docutils literal notranslate"><span class="pre">avatar.face</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code></p></td>
+<td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Pattern</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.patterns.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.pattern</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code></p></td>
+<td><p>a function returning a gradient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.gradients.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.gradient</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.marker</span></code></p></td>
+<td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Marker</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.markers.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">marker_end=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.marker</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.filter</span></code></p></td>
+<td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Filter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.filters.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.filter</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.effect</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code>; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.path_effect</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Motion</strong>: what moves, what starts it, and how values blend.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
 <th class="head"><p>Entry-point group</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(motion,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>, reached as <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code></p></td>
+<td><p>a keyframe animation <code class="docutils literal notranslate"><span class="pre">f(motion,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>, or with <code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code> a per-frame one <code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.animation</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.behavior</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code>, run by a scene before every frame</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.behavior</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape</span></code></p></td>
-<td><p>functions returning an element (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.shape</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
-<td><p>page sizes for <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.size</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code></p></td>
-<td><p>functions returning that definition, joining <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code> and the others</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.pattern</span></code>, …</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element (<code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.effect</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>: a name and the SVG 1.1 event it starts on (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.event</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> making an element respond to the pointer (<code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> making an element respond to the pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.interactions</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interaction</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code> (<code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>); <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.path_effect</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
-<td><p>events starting animations (<code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code>): <code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code> with the SVG 1.1 event it starts on</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.event</span></code> (an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclasses: Python objects out (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>) and live targets drawn on (<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code>, used by <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, tweens and morphs</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> (a class) or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code> (names)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code>, <code class="docutils literal notranslate"><span class="pre">el.animate.tween</span></code>, morphs</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
-<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>), used by measuring, outlines and PNG, PDF and EPS text</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> (a path, paths, or a function returning them)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> instances, joining <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Format</span></code> subclasses (one instance each; the class line registers it), joining <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array, joining <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.renderer</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.project.Preset</span></code> starter folders (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>), joining <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.command</span></code></p></td>
-<td><p>click commands for the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command line</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.command</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.smart</span></code></p></td>
-<td><p>element subclasses saved with their arguments and rebuilt on opening; every subclass joins when defined (<a class="reference internal" href="smart-objects.html"><span class="std std-doc">smart objects</span></a>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.smart</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svg.registry.KINDS</span></code> maps each preset kind to its registry. The catalogues (what you browse: <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, …) look entries up, built-in and registered alike;
-adding one always goes through its registry, <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>.</p>
-<p>Type your entries with <code class="docutils literal notranslate"><span class="pre">svg.types</span></code>, which names every input form the API accepts (<code class="docutils literal notranslate"><span class="pre">svg.types.PointLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.ColorLike</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.types.LengthLike</span></code>, …), so a preset that forwards to svgwriter takes exactly what svgwriter takes.</p>
+<p><strong>Style</strong>: the look of a whole document.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Entry-point group</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(theme=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
+<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">font_family=</span></code>; measuring, outlines and PNG, PDF and EPS text; <code class="docutils literal notranslate"><span class="pre">svg.fonts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> (a path, paths, or a function returning them)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
+<td><p>a page size (<code class="docutils literal notranslate"><span class="pre">svg.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(size=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.size</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Input and output</strong>: files, Python objects and frames.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Entry-point group</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Format</span></code> subclass (the class line registers it)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.ext&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass, for Python objects you don’t own</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">--renderer</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.renderer</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Tools</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Entry-point group</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.project.Preset</span></code> starter folder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-
-
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">behavior</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">drift</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>
+<p>Shapes, sizes, patterns, interactions and fonts register the same way as the effect above:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">round_badge</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
@@ -480,25 +587,127 @@ adding one always goes through its registry, <code class="docutils literal notra
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pattern</span><span class="p">(</span><span class="n">mortar</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pattern_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">)</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">ember</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#f97316"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="s2">"#7f1d1d"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=-</span><span class="mi">90</span><span class="p">)</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-
-
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"poster-50x70"</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>   <span class="c1"># the size preset, by name</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">()))</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
-<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rise</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
-
-
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">glow</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"gold"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
 
-<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"poster-50x70"</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>   <span class="c1"># the size, by name</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">bricks</span><span class="p">()))</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>
+
+<span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>       <span class="c1"># measured, outlined and rendered with the file</span>
+
+<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span>
+                   <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">)]:</span>
+    <span class="nb">getattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
+  <style id="sec63cf_svgwriter-hover" type="text/css">#sec63cf_circle1:hover { stroke:orange !important;stroke-width:3 !important }</style>
+  <style id="sec63cf_svgwriter-theme" type="text/css">.sec63cf_role-shape { fill:#0f766e;stroke:none }</style>
+  <defs>
+    <pattern id="sec63cf_pattern1" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="6" fill="firebrick" stroke="white"/>
+    </pattern>
+  </defs>
+  <circle id="sec63cf_circle1" cx="30" cy="30" r="25" style="fill:url(#sec63cf_pattern1)" class="sec63cf_role-shape" fill="url(#sec63cf_pattern1) firebrick" stroke="none"/>
+  <text x="5" y="55" font-family="Brand Serif">Brand</text>
+</svg>
+</div></figure>
+</section>
+<section id="animations">
+<h2>Animations<a class="headerlink" href="#animations" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code> holds two kinds of animation, both reached as <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code> and sharing
+one set of names, one <code class="docutils literal notranslate"><span class="pre">list()</span></code> and one unknown-name error.</p>
+<p>A <strong>keyframe animation</strong> takes the element’s <code class="docutils literal notranslate"><span class="pre">svg.Motion</span></code> and returns it. It writes SMIL, so it plays in
+any browser:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">move_by</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">dot</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rise</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">(</span><span class="n">begin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-extending-2-0.svg" />
+</figure>
+<p>A <strong>per-frame animation</strong> (<code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code>) is Python that a scene runs before every frame, with the
+element and the time in seconds. Start from <code class="docutils literal notranslate"><span class="pre">element.home</span></code>, the element as it was when attached, so each
+frame is computed afresh. Saving the scene as SVG or PowerPoint bakes it into keyframes; see
+<a class="reference internal" href="scenes-and-video.html#per-frame-animations"><span class="std std-ref">Scenes and video</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drift</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Drifting</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mf">2.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">drift</span><span class="p">(</span><span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Drifting</span><span class="p">()</span><span class="o">.</span><span class="n">bake</span><span class="p">()</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>   <span class="c1"># moved 30 to the right</span>
+<span class="nb">print</span><span class="p">({</span><span class="s2">"rise"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">,</span> <span class="s2">"fade_in"</span><span class="p">,</span> <span class="s2">"wiggle"</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">list</span><span class="p">()))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"rise"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"drift"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The decorator marks the function with <code class="docutils literal notranslate"><span class="pre">drift.per_frame</span> <span class="pre">=</span> <span class="pre">True</span></code>; a package that ships a per-frame
+animation through the <code class="docutils literal notranslate"><span class="pre">svgwriter.animation</span></code> entry-point group sets that attribute itself.</p>
+</section>
+<section id="events">
+<h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
+<p>Custom events register by name with the SVG 1.1 event they start on; see
+<a class="reference internal" href="animation.html#started-by-a-click-or-hover"><span class="std std-ref">Animation</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">,</span> <span class="n">svg</span><span class="o">=</span><span class="s2">"mousedown"</span><span class="p">)</span>
+<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">()</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
+  <style id="sa9ee47_svgwriter-hover" type="text/css">#sa9ee47_circle1:hover { stroke:orange !important;stroke-width:3 !important }</style>
+  <style id="sa9ee47_svgwriter-theme" type="text/css">.sa9ee47_role-shape { fill:#0f766e;stroke:none }</style>
+  <defs>
+    <pattern id="sa9ee47_pattern1" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="6" fill="firebrick" stroke="white"/>
+    </pattern>
+  </defs>
+  <circle id="sa9ee47_circle1" cx="30" cy="30" r="25" style="fill:url(#sa9ee47_pattern1)" class="sa9ee47_role-shape" fill="url(#sa9ee47_pattern1) firebrick" stroke="none">
+    <animate attributeName="opacity" begin="indefinite" dur="1s" fill="freeze" values="1;0"/>
+  </circle>
+  <text x="5" y="55" font-family="Brand Serif">Brand</text>
+</svg>
+</div></figure>
+</section>
+<section id="interpolators">
+<h2>Interpolators<a class="headerlink" href="#interpolators" title="Link to this heading">¶</a></h2>
+<p>Tweens, morphs, <code class="docutils literal notranslate"><span class="pre">svg.interpolate</span></code> and baked scenes blend two values with an interpolator. svgwriter knows
+numbers, points, colors, matrices and path data; register one for a value type of your own with <code class="docutils literal notranslate"><span class="pre">kind=</span></code>
+(a class, whose instances match), or for one attribute with <code class="docutils literal notranslate"><span class="pre">attribute=</span></code>. Yours are tried before the
+built-in ones:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Temperature</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">celsius</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">celsius</span> <span class="o">=</span> <span class="n">celsius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Temperature(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">celsius</span><span class="si">}</span><span class="s2">)"</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">Temperature</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">temperature</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Temperature</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Temperature</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Temperature</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Temperature</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">celsius</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">celsius</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">celsius</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Temperature</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Temperature</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="mf">0.25</span><span class="p">))</span>   <span class="c1"># Temperature(15.0)</span>
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>
@@ -508,56 +717,15 @@ adding one always goes through its registry, <code class="docutils literal notra
 
 <span class="n">faint</span><span class="p">,</span> <span class="n">solid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.1</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">faint</span><span class="p">,</span> <span class="n">solid</span><span class="p">,</span> <span class="mf">0.33</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span>   <span class="c1"># blended with stepped_opacity</span>
-
-<span class="p">[</span><span class="n">brand</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Serif"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">brand</span><span class="p">)</span>       <span class="c1"># measured, outlined and rendered with the file</span>
-
-<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"rise"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span>
-                   <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"bricks"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"ember"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">),</span>
-                   <span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"stepped_opacity"</span><span class="p">)]:</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">KINDS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>            <span class="c1"># tests and notebooks can clean up</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"stepped_opacity"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60" version="1.1">
-  <style type="text/css">.sd493ed-filtered-1{filter:url(#sd493ed-filter1)}</style>
-  <style id="sd493ed-svgwriter-hover" type="text/css">#sd493ed-circle1:hover { stroke:orange !important;stroke-width:3 !important }</style>
-  <style id="sd493ed-svgwriter-theme" type="text/css">.sd493ed-role-shape { fill:#0f766e;stroke:none }</style>
-  <defs>
-    <pattern id="sd493ed-pattern1" width="12" height="6" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="12" height="6" fill="firebrick" stroke="white"/>
-    </pattern>
-    <linearGradient id="sd493ed-linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
-      <stop offset="0" stop-color="#fde68a"/>
-      <stop offset="0.1" stop-color="#fdd16c"/>
-      <stop offset="0.2" stop-color="#febc4f"/>
-      <stop offset="0.3" stop-color="#fea535"/>
-      <stop offset="0.4" stop-color="#fc8c1f"/>
-      <stop offset="0.5" stop-color="#f97316"/>
-      <stop offset="0.6" stop-color="#e1601f"/>
-      <stop offset="0.7" stop-color="#c84e22"/>
-      <stop offset="0.8" stop-color="#b03d22"/>
-      <stop offset="0.9" stop-color="#972d21"/>
-      <stop offset="1" stop-color="#7f1d1d"/>
-    </linearGradient>
-    <filter id="sd493ed-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sd493ed-feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
-      <feFlood id="sd493ed-feFlood1" flood-color="#f97316" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="sd493ed-feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <circle id="sd493ed-circle1" cx="30" cy="30" r="25" style="fill:url(#sd493ed-linearGradient1)" class="sd493ed-role-shape sd493ed-filtered-1" fill="url(#sd493ed-linearGradient1) #dc7b33" stroke="none">
-    <animateTransform attributeName="transform" from="0 0" to="0 -2" additive="sum" begin="0s" dur="0.5s" fill="freeze" type="translate"/>
-    <animateTransform attributeName="transform" from="0 0" to="0 2" additive="sum" begin="0.5s" dur="0.5s" fill="freeze" type="translate"/>
-  </circle>
-  <text x="5" y="55" font-family="Brand Serif">Brand</text>
-</svg>
-</div><img alt="What the code above draws" src="../_images/guides-extending-0-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-extending-0-2.svg" />
+<a class="reference internal image-reference" href="../_images/guides-extending-5-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-5-0.svg" style="width: 70px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-extending-5-1.svg"><img alt="What the code above draws" src="../_images/guides-extending-5-1.svg" style="width: 70px;" />
+</a>
 </figcaption>
 </figure>
 </section>
@@ -572,7 +740,7 @@ adding one always goes through its registry, <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-extending-1-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-1-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-extending-6-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -590,13 +758,13 @@ adding one always goes through its registry, <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-extending-2-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-extending-7-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-7-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>See <a class="reference internal" href="export.html#your-own-formats"><span class="std std-ref">Export and import</span></a> for reading, multi-page formats and lookups.</p>
-<p>A plugin format that reads can also recognize its files, so <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> finds it without the
-extension and <code class="docutils literal notranslate"><span class="pre">Document.from_string</span></code> without <code class="docutils literal notranslate"><span class="pre">format=</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code> asks every readable format,
-plugins included, in descending <code class="docutils literal notranslate"><span class="pre">priority</span></code>:</p>
+<p>A format that reads can also recognize its files, so <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> finds it without the extension and
+<code class="docutils literal notranslate"><span class="pre">Document.from_string</span></code> without <code class="docutils literal notranslate"><span class="pre">format=</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code> asks every readable format, plugins
+included, in descending <code class="docutils literal notranslate"><span class="pre">priority</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Tally</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"tally"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".tally"</span><span class="p">,),</span> <span class="n">priority</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">recognizes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"TALLY "</span><span class="p">)</span>
@@ -613,11 +781,30 @@ plugins included, in descending <code class="docutils literal notranslate"><span
 </pre></div>
 </div>
 </section>
-<section id="converters">
-<h2>Converters<a class="headerlink" href="#converters" title="Link to this heading">¶</a></h2>
-<p>Formats deal in files and bytes; converters deal in live Python objects. Override <code class="docutils literal notranslate"><span class="pre">to</span></code> to make an object
-(<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), and <code class="docutils literal notranslate"><span class="pre">reads</span></code> with <code class="docutils literal notranslate"><span class="pre">read</span></code> to take one in (<code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>);
-yours are asked before the built-in ones:</p>
+<section id="drawing-your-own-objects-and-converters">
+<h2>Drawing your own objects, and converters<a class="headerlink" href="#drawing-your-own-objects-and-converters" title="Link to this heading">¶</a></h2>
+<p>Formats deal in files and bytes; the next two deal in live Python objects.</p>
+<p>A class you write draws itself: give it <code class="docutils literal notranslate"><span class="pre">__svgwriter__()</span></code>, returning an element, a document or anything
+else <code class="docutils literal notranslate"><span class="pre">doc.add</span></code> takes, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code> use it. No registry is
+involved:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Sticker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+
+
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Sticker</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-extending-9-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-9-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>A <strong>converter</strong> covers what <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> cannot: types you don’t own (matplotlib figures, PIL images,
+networkx graphs, …), objects made from a document (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), and live targets drawn on
+(<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>). Override <code class="docutils literal notranslate"><span class="pre">reads</span></code> with <code class="docutils literal notranslate"><span class="pre">read</span></code> to take an object in, <code class="docutils literal notranslate"><span class="pre">to</span></code> to make one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Swatch</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
@@ -640,9 +827,14 @@ yours are asked before the built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-extending-4-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-extending-10-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> looks in this order: an element is added as it is; an object whose class has
+<code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> is drawn by it; a document is nested in a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>; anything else goes to the first converter
+that <code class="docutils literal notranslate"><span class="pre">reads</span></code> it, yours newest first, then the built-in ones (<code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, <code class="docutils literal notranslate"><span class="pre">pil</span></code>, <code class="docutils literal notranslate"><span class="pre">skia</span></code>,
+<code class="docutils literal notranslate"><span class="pre">shapely</span></code>, <code class="docutils literal notranslate"><span class="pre">ipython</span></code>). So an object’s own <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> always wins, and a converter is the fallback for
+types that have none.</p>
 <p>Override <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> with <code class="docutils literal notranslate"><span class="pre">draw_on</span></code> to add a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target,</span> <span class="pre">**options)</span></code>; the first converter
 whose <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> accepts the target draws on it, and its options are yours to choose:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Plotter</span><span class="p">:</span>
@@ -665,20 +857,6 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"plotter"</span><span class="p">)</span>
 </pre></div>
 </div>
-</section>
-<section id="events">
-<h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
-<p>Custom events register by name with the SVG 1.1 event they start on; see
-<a class="reference internal" href="animation.html#started-by-a-click-or-hover"><span class="std std-ref">Animation</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">,</span> <span class="n">svg</span><span class="o">=</span><span class="s2">"mousedown"</span><span class="p">)</span>
-<span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">()</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-extending-6-0.svg"><img alt="What the code above draws" src="../_images/guides-extending-6-0.svg" style="width: 160px;" />
-</a>
-</figure>
 </section>
 <section id="renderers">
 <h2>Renderers<a class="headerlink" href="#renderers" title="Link to this heading">¶</a></h2>
@@ -705,30 +883,19 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 </pre></div>
 </div>
 </section>
-<section id="command-line-commands">
-<h2>Command-line commands<a class="headerlink" href="#command-line-commands" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">click</span>
-
-
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">command</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">help</span><span class="o">=</span><span class="s2">"Say hello."</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"hello from a plugin"</span><span class="p">)</span>
-
-
-<span class="c1"># svgwriter hello</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">command</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
 <section id="shipping-a-plugin-package">
 <h2>Shipping a plugin package<a class="headerlink" href="#shipping-a-plugin-package" title="Link to this heading">¶</a></h2>
-<p>A package registers entries for everyone who installs it through entry points in its <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
-Each entry names an object: importing a module whose decorators or class definitions register
-themselves is enough (as for presets and formats), and an object that is not registered yet is
-registered under the entry’s name (as for themes, renderers, project presets and commands).</p>
+<p>A package registers entries for everyone who installs it through entry points in its <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>,
+one group per registry, <code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Each entry names an object: importing a module whose
+decorators or class definitions register themselves is enough (as for presets and formats), and an
+object that is not registered yet is registered under the entry’s name (as for themes, renderers and
+project presets). <a class="reference internal" href="extensions.html"><span class="std std-doc">Write an extension</span></a> walks through a whole package: its layout, the
+entry points, a test and the naming rules.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.effect"</span><span class="k">]</span>
 <span class="n">ember</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svgwriter_ember.effects:ember"</span>
+
+<span class="k">[project.entry-points.</span><span class="s2">"svgwriter.animation"</span><span class="k">]</span>
+<span class="n">drift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svgwriter_ember.motion:drift"</span><span class="w">     </span><span class="c1"># per-frame: the function sets drift.per_frame = True</span>
 
 <span class="k">[project.entry-points.</span><span class="s2">"svgwriter.theme"</span><span class="k">]</span>
 <span class="n">brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svgwriter_brand:BRAND"</span>
@@ -741,15 +908,14 @@ registered under the entry’s name (as for themes, renderers, project presets a
 
 <span class="k">[project.entry-points.</span><span class="s2">"svgwriter.project_preset"</span><span class="k">]</span>
 <span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svgwriter_badge:BADGE"</span>
-
-<span class="k">[project.entry-points.</span><span class="s2">"svgwriter.command"</span><span class="k">]</span>
-<span class="n">hello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svgwriter_hello:hello"</span>
 </pre></div>
 </div>
 <p>Entry points load the first time a registry is listed or asked for a name it does not have, so they
 cost nothing until then, and a built-in lookup such as <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;dark&quot;)</span></code> never loads them. A plugin
 that fails to import is reported once as a <code class="docutils literal notranslate"><span class="pre">RuntimeWarning</span></code> naming the entry point, and the rest of
 svgwriter keeps working.</p>
+<p>A package with a command line of its own ships it as its own console script
+(<code class="docutils literal notranslate"><span class="pre">[project.scripts]</span></code>); the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command keeps to svgwriter’s commands.</p>
 </section>
 </section>
 
@@ -758,23 +924,23 @@ svgwriter keeps working.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../explanation/design.html">
+          <a class="next-page" href="extensions.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Design</div>
+                <div class="title">Write an extension</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="smart-objects.html">
+          <a class="prev-page" href="../sections/extending.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Smart objects</div>
+                <div class="title">Extending</div>
                 
               </div>
             </a>
@@ -809,14 +975,18 @@ svgwriter keeps working.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Extending svgwriter</a><ul>
+<li><a class="reference internal" href="#your-first-entry-an-effect">Your first entry: an effect</a></li>
+<li><a class="reference internal" href="#how-every-registry-works">How every registry works</a></li>
+<li><a class="reference internal" href="#the-registries">The registries</a></li>
 <li><a class="reference internal" href="#presets">Presets</a></li>
+<li><a class="reference internal" href="#animations">Animations</a></li>
+<li><a class="reference internal" href="#events">Events</a></li>
+<li><a class="reference internal" href="#interpolators">Interpolators</a></li>
 <li><a class="reference internal" href="#themes">Themes</a></li>
 <li><a class="reference internal" href="#formats">Formats</a></li>
-<li><a class="reference internal" href="#converters">Converters</a></li>
-<li><a class="reference internal" href="#events">Events</a></li>
+<li><a class="reference internal" href="#drawing-your-own-objects-and-converters">Drawing your own objects, and converters</a></li>
 <li><a class="reference internal" href="#renderers">Renderers</a></li>
 <li><a class="reference internal" href="#project-presets">Project presets</a></li>
-<li><a class="reference internal" href="#command-line-commands">Command-line commands</a></li>
 <li><a class="reference internal" href="#shipping-a-plugin-package">Shipping a plugin package</a></li>
 </ul>
 </li>
@@ -829,11 +999,12 @@ svgwriter keeps working.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
+</div><script src="../_static/documentation_options.js?v=39e936af"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

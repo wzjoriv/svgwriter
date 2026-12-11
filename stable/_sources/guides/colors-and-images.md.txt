@@ -139,6 +139,87 @@ changes lightness and chroma, as in CSS.
 `delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `delta_e2000` is the
 CIEDE2000 formula on CIE Lab, the standard in print and colour science (about 1 is just noticeable).
 
+### Many colours at once
+
+`svg.Color` also holds many colours: pass one argument, a list of colours or an array of channels
+`(..., 3)` in a colour space (`(..., 4)` with alpha last), and the result has a `shape`, the leading
+axes. Alpha is kept apart from the channels, as in images, so `alpha=0.5` stays one float. `to`,
+`lighten`, `darken` and `mix` work on the whole array at once and give the same colours as on single
+colours; other adjustments run colour by colour. Single colours broadcast against arrays, and weights
+and amounts may be arrays too. Indexing down to one colour gives an ordinary `Color`:
+
+```python
+import numpy as np
+
+palette = svg.Color(["tomato", "teal", "#ffd70080"])
+ramp = svg.colors.red.mix("blue", np.linspace(0, 1, 5), space="oklch")
+lab = palette.to("oklab")                   # channels in lab.channels, shape (3, 3)
+print(ramp.hex, palette[2].hex, lab.shape, palette.has_alpha)
+dots = svg.batch.circles(np.arange(5) * 12, 6, 5, fill=ramp)
+faded = svg.Color(np.random.default_rng(0).random((100, 3)), alpha=0.5)
+```
+
+`np.asarray(colors)` gives the channels back, with alpha last when there is alpha. `fill=` and other
+attributes take one colour; batches take a colour array as a per-item `fill` or `stroke`.
+
+Gradients take a 1-D colour array as their stops (alpha becomes `stop-opacity`), and `at(t)`
+samples a gradient, so any gradient works as a colour map:
+
+```python
+heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]), offsets=[0, 0.4, 1])
+values = np.random.default_rng(1).random((32, 48))
+heatmap = svg.Image(heat.at(values))       # one colour per value
+```
+
+### Shapes, channels and alpha
+
+A colour array behaves like a numpy array over its leading axes: `shape`, `ndim`, `size` and `len`,
+slices, fancy and boolean indexes, `reshape`, `ravel`, `T`, `swapaxes`, `squeeze`, `expand_dims`,
+`copy` and `tolist`, and the numpy functions `np.flip`, `np.rot90`, `np.concatenate`, `np.stack`,
+`np.where`, `np.tile`, `np.repeat` and `np.broadcast_to` all return colours (joined colours take the
+first one's space). Assigning into an index converts the colours into the array's space. `mean` averages
+weighted by alpha (hues round the circle) and `unique` lists the distinct colours.
+
+An index that reaches past the leading axes reaches the channels and gives plain numbers:
+`colors[..., 0]` reads the first channel and `colors[..., 0] *= 1.2` edits it in place. Channels also go
+by name in the array's space (`colors["hue"]` in OKLCH, `colors["r"]` in sRGB), and `colors.channels` is
+the whole `(..., 3)` array. Alpha stays apart: one float shared by every colour stays a float through
+every operation, `colors.alpha[mask] = 0.5` spreads it into an array when needed, and `compact()` folds
+a uniform array back into one float.
+
+```python
+grid = svg.Color(np.random.default_rng(2).random((40, 60, 3))).to("oklch")
+grid[grid["l"] < 0.3] = svg.colors.navy                 # replace the darkest colours
+grid["c"] *= 1.3                                        # more chroma everywhere
+mirrored = np.flip(grid, axis=1)
+average = grid.mean()
+```
+
+`image.color` is bound to the image's pixels, so the same statements edit an image in place:
+`img.color[..., 2] = 0` removes blue, and `img.color.alpha = 0.5` fades it.
+
+### Arithmetic and compositing
+
+`+`, `-`, `*` and `/` work channel by channel in the left colour's space; a colour on the right is
+converted to that space first. Numbers apply to every channel, an array whose last axis has three
+entries applies per channel, and any other array applies per colour. Alpha always comes from the left
+colour. Results may leave the space's range (a brighter-than-white sRGB colour, a hue past 360);
+`clip()` clamps channels to the space's range and wraps hues, and `to_gamut()` brings colours inside the
+sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.
+
+```python
+warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
+lighter = (svg.Color(["teal", "tomato"]) * 1.2).clip()
+vivid = svg.Color.parse("color(display-p3 0 1 0)").to_gamut()
+```
+
+`over` draws colours over others (source-over with alpha, and an optional `opacity=`), `composite`
+takes any SVG `feComposite` operator (`"over"`, `"in"`, `"out"`, `"atop"`, `"xor"`, `"arithmetic"`
+with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`, `"darken"`,
+`"lighten"`). They broadcast, so one colour paints a whole image:
+`svg.colors.red.over(img.color, opacity=0.25)`. Raw arrays are not colours here; wrap them with
+`svg.Color(array, space="srgb")` first.
+
 ## Colour profiles
 
 SVG 1.1 colours are sRGB, optionally followed by an `icc-color(...)` in an ICC profile declared with
@@ -161,14 +242,16 @@ doc.rect(10, 10, 80, 80, fill=ink)
 doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
 ```
 
-`Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes.
+`svg.Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export
+with a profile (`icc=`), see [Print and colour](print-and-colour.md#colour-profiles).
 
 ## Images are numpy arrays
 
-`svg.Image(array)` embeds pixels. They are stored as `color`, a float32 sRGB `(H, W, 3)` array (or
-`(H, W, 1)` for grayscale), and `alpha`, which is the scalar `1.0` when the image is opaque,
-a float when it is uniform, and otherwise a float32 array that broadcasts against the pixels, kept in the
-shape given (a row, column or full grid) with a trailing axis, so `color * alpha` always broadcasts.
+`svg.Image(array)` embeds pixels. They are stored as float32 sRGB channels, `(H, W, 3)` (or
+`(H, W, 1)` for grayscale), read with `img.to_array()`, and `alpha`, which is the scalar `1.0` when the
+image is opaque, a float when it is uniform, and otherwise a float32 array that broadcasts against the
+pixels, kept in the shape given (a row, column or full grid) with a trailing axis. `img.color` is the
+pixels as a `(H, W)` `svg.Color` with their alpha, for colour maths.
 
 ```python
 import numpy as np
@@ -176,8 +259,8 @@ import numpy as np
 y, x = np.mgrid[0:64, 0:64] / 63
 img = svg.Image(np.dstack([x, y, 1 - x]), 10, 10, 80, 80)        # floats 0..1
 img.alpha = np.clip(1.4 - 2 * np.hypot(x - 0.5, y - 0.5), 0, 1)  # (H, W) broadcasts
-img.color[..., 0] *= 0.5                                         # edit in place
-print(img.shape, img.color.dtype, img.alpha.shape)
+img.color = img.color.darken(0.2)                                # a (64, 64) Color
+print(img.shape, img.color.shape, img.alpha.shape)
 data = img.encode("png")
 ```
 
@@ -223,11 +306,39 @@ grey = vivid.grayscale()                  # one channel, alpha kept
 print(vivid.channels, grey.channels, img.to_array("cmyk", alpha=True).shape)
 ```
 
-`space="cmyk"` takes four channels with `1` as full ink and uses the naive `device-cmyk()` formula of
-CSS Color 5. For real print data pass the printer's ICC profile instead, which goes through LittleCMS:
+`space="cmyk"` takes four channels with `1` as full ink and reads them as ink on a coated press (the
+built-in "Coated CMYK" profile of LittleCMS, close to ISO 12647-2 PC1), so pure black pixels come back as
+`0, 0, 0, 1` and the first conversion takes a few seconds while that profile is built. For the real
+press pass the printer's ICC profile instead, which goes through LittleCMS:
 `svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. Add alpha by
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
+
+#### Channel names
+
+Every channel goes by name, in any case. The short names come from the colour space itself (`r g b`,
+`l a b`, `l c h`, `h w b`, `x y z`, and `c m y k` for CMYK); the CSS long spellings work too
+(`"lightness"`, `"chroma"`, `"hue"`, `"saturation"`, `"whiteness"`). `to_array(..., channel=...)` returns
+one plane instead of all channels, and a wrong name lists the ones to write:
+
+```python
+black = img.to_array("cmyk", channel="k")          # (H, W): the black ink
+hue = img.to_array("oklch", channel="hue")
+# img.to_array("cmyk", channel="x") raises KeyError: 'cmyk' has no channel 'x'; it has ['c', 'm', 'y', 'k']
+```
+
+With a press profile the names come from the profile: a DeviceN (nCLR) profile that lists its inks
+gives `channel="PANTONE 185 C"`, matched without regard to case. A profile without ink names has
+`ch1`, `ch2` and so on. Colour arrays (`svg.Color`) always hold three channels, so a multi-ink colour
+lives in the pixel arrays, not in a colour object.
+
+`img.color` (the same as `img.pixels.color`) reads the pixels as a `(H, W)` colour array with their
+alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:
+
+```python
+img.color = img.color.to("oklch").mix("white", 0.3, space="oklch")
+softer = svg.Image(img.color.lighten(0.1))
+```
 
 ## Patterns
 

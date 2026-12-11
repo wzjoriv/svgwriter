@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/1" width="200" height="100" viewBox="-2 -2 24 12" version="1.1">
-  <g svgwriter:smart="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="4034a49be3df0cbc">
-    <rect x="0" y="0" width="20" height="4"/>
-    <rect x="0" y="0" width="10" height="4" transform="translate(10 4)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="44.6154" viewBox="-2 -2 104 23.2" version="1.1">
+  <g svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:100,&quot;text&quot;:&quot;centred&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f31a441ee8e03b92">
+    <text text-anchor="middle"><tspan x="50" y="15.1469">centred</tspan></text>
   </g>
 </svg>

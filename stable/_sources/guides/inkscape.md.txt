@@ -2,7 +2,9 @@
 
 Drawings saved by Inkscape open as ordinary documents and save back with everything Inkscape stores
 alongside the SVG: layers, object names, editable stars and arcs, connectors, guides, path effects and
-export settings. Layers also work in plain documents; see [Layers](documents.md#layers). Their `inkscape:` and `sodipodi:` attributes keep their prefixes, declared once on the
+export settings. Layers, guides, connectors and names are general svgwriter features that every document
+has ([Layers](documents.md#layers), [Guides](documents.md#guides), [Connectors](documents.md#connectors));
+SVG files store them the way Inkscape does. The `inkscape:` and `sodipodi:` attributes keep their prefixes, declared once on the
 root, so the file reads the same in Inkscape after svgwriter has edited it.
 
 ```python
@@ -71,81 +73,68 @@ arm.rotate(30)                                          # turns around the same 
 
 Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside
 (`sodipodi:type="star"` or `"arc"`). These are svgwriter's own
-[shapes that keep their parameters](../reference/paths.md#shapes-that-keep-their-parameters): read from a
-file they are plain paths, `svg.paths.parametric(path)` turns one into a `svg.paths.Star` or
-`svg.paths.Arc` in place, and the parameters are saved back so they stay editable with Inkscape's tools.
+[shapes that keep their parameters](../reference/paths.md#shapes-that-keep-their-parameters): opening a
+file reads them as `svg.paths.Star` and `svg.paths.Arc`, the way layers open as `svg.Layer` and connectors as
+`svg.Connector`, and the parameters are saved back so they stay editable with Inkscape's tools.
 
 ```python
 import svgwriter as svg
 
 doc = svg.Document.open("drawing.svg")
-star = svg.paths.parametric(doc["Logo"])
+star = doc["Logo"]                      # a svg.paths.Star
 star.sides = 6                          # redrawn, still an Inkscape star
 doc.save("drawing.svg")
 ```
 
-## Connectors
-
-A connector is a path attached to two objects (`inkscape:connection-start` and `-end`); Inkscape reroutes
-it when either object moves. `path.connects` gives the two elements, and assigning a pair attaches a path
-(it is drawn as a straight line between their centres until Inkscape reroutes it).
-
-```python
-import svgwriter as svg
-
-doc = svg.Document(200, 60)
-a, b = doc.circle(30, 30, 15, fill="gold"), doc.circle(170, 30, 15, fill="teal")
-wire = doc.path(stroke="crimson", stroke_width=3, fill="none")
-wire.connects = (a, b)
-print(wire.connects.start is a, wire.d)
-wire.connects = None                     # a plain path again
-```
-
-## Guides
-
-`doc.guides` lists Inkscape's guide lines as {class}`~svgwriter.formats.inkscape.Guide` values in the drawing's
-own coordinates (y down), and assigning a list replaces them. `doc.guide(x=...)` adds a vertical guide,
-`doc.guide(y=...)` a horizontal one, and `doc.guide(x, y, angle=...)` a slanted one.
-
-```python
-import svgwriter as svg
-
-doc = svg.Document(200, 100)
-doc.rect(20, 20, 160, 60, fill="lightsteelblue")
-doc.guide(x=20, label="margin")
-doc.guide(y=50)
-doc.guide(100, 50, angle=45, color="#ff0000")
-print([(g.x, g.y, g.angle) for g in doc.guides])
-for x1, y1, x2, y2 in [(20, 0, 20, 100), (0, 50, 200, 50), (50, 0, 150, 100)]:     # guides are for the editor:
-    doc.line(x1, y1, x2, y2, stroke="red", stroke_width=0.5, stroke_dasharray="4 2")   # sketched here as dashed lines
-```
+A path that carries the parameters but was built some other way (`svg.Path(..., attrs={"sodipodi:type":
+"star", ...})`, or parsed by another tool) becomes one with `svg.paths.parametric(path)`.
 
 ## Export hints
 
-`doc.export_hints` holds what Inkscape remembers about exporting: the bitmap resolution
-(`inkscape:export-xdpi`), the last export file name and the document units. Raster exports
+Export hints are what Inkscape alone remembers about exporting: the bitmap resolution
+(`inkscape:export-xdpi`), the last export file name and the document units. They live in
+`svg.formats.inkscape`, with the other Inkscape-only settings. Raster exports
 (`doc.save("a.png")`, JPEG, WebP, BMP) use the stored resolution when no `scale`, `dpi` or `size` is
 given.
 
 ```python
 import svgwriter as svg
+from svgwriter.formats.inkscape import ExportHints, export_hints, set_export_hints
 
 doc = svg.Document(100, 50)
 doc.rect(5, 5, 90, 40, rx=6, fill="seagreen")
 doc.text("200 x 100 px", x=50, y=30, font_size=10, text_anchor="middle", fill="white")
-doc.export_hints = svg.inkscape.ExportHints(dpi=192, units="mm")
+set_export_hints(doc, ExportHints(dpi=192, units="mm"))
 doc.save("preview.png")                  # 200 x 100 pixels
-print(doc.export_hints)
+print(export_hints(doc))
 ```
 
 ## Kept as they are
 
 Path effects (`inkscape:path-effect`, `inkscape:original-d` and the `<inkscape:path-effect>` definitions),
-`sodipodi:namedview` settings, metadata (`rdf:`, `cc:`, `dc:`) and attributes of any other namespace are
+`sodipodi:namedview` settings (`svg.formats.inkscape.namedview(doc.root)` returns the element), metadata (`rdf:`, `cc:`, `dc:`) and attributes of any other namespace are
 kept untouched, with the prefixes the file declared. svgwriter draws a path effect's result (`d`), which is
 what Inkscape saved.
 
-## The Inkscape extension
+## svgwriter inside other apps
+
+svgwriter also runs inside drawing applications, so code, themes and exporters are a menu item away. Each
+app gets a thin adapter that speaks its extension protocol; the actions themselves live in
+{mod}`svgwriter.tools.host`, the same for every app: load the drawing the app hands over, run code on it,
+save it through svgwriter, apply a theme, and give the drawing back, with errors worded for the app's
+error dialog ({class}`~svgwriter.errors.HostError`). Inkscape is the first app; others can follow with
+an adapter of their own.
+
+```python
+from svgwriter.tools import host
+
+doc = host.load(b'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"><rect id="box" width="40" height="20"/></svg>')
+host.run_code('doc["box"].rotate(10)\ndoc.circle(70, 25, 10, fill="gold")', doc, host.selected(doc, ["box"]))
+host.apply_theme(doc, "dark", role="accent", selection=host.selected(doc, ["box"]))
+host.save(doc, "from-host.png", options="dpi=192")
+```
+
+### Inkscape
 
 The `plugins/inkscape` folder of the repository (also attached to each release as
 `svgwriter-inkscape.zip`) adds three effects under **Extensions > svgwriter**:
@@ -168,5 +157,6 @@ installed on Windows, macOS or Linux, and a missing family falls back with a war
 To install, copy the folder's `.inx` and `.py` files into a folder inside Inkscape's user extensions
 folder (shown under **Edit > Preferences > System**) and restart Inkscape. The extensions need a Python
 with svgwriter: either set Inkscape's `python-interpreter` preference to one, or set the
-`SVGWRITER_PYTHON` environment variable so only the svgwriter extensions use it. The folder's
-`README.md` has the details for each system.
+`SVGWRITER_PYTHON` environment variable so only the svgwriter extensions use it
+(`host.interpreter()` prints the Python svgwriter runs in). The folder's `README.md` has the details for
+each system.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="58.4" viewBox="-2 -2 200 58.4" version="1.1">
+  <style id="s46c516_svgwriter-theme" type="text/css">.s46c516_role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g>
+    <path d="M0 8 A8 8 0 0 1 8 0 L172 0 A8 8 0 0 1 180 8 L180 19.04 L196 27.2 L180 35.36 L180 46.4 A8 8 0 0 1 172 54.4 L8 54.4 A8 8 0 0 1 0 46.4 Z" class="s46c516_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)">
+      <text><tspan x="0" y="15.1469">A longer remark that</tspan><tspan x="0" y="34.3469">needs two lines</tspan></text>
+    </g>
+  </g>
+</svg>

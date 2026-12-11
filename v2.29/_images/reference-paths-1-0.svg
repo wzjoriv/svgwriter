@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
+  <style id="s341794_svgwriter-theme" type="text/css">.s341794_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <path d="M18 10 L82 10 A8 8 0 0 1 90 18 L90 42 A8 8 0 0 1 82 50 L18 50 A8 8 0 0 1 10 42 L10 18 A8 8 0 0 1 18 10 Z" style="fill:white;stroke:black" class="s341794_role-box" fill="white" stroke="black" stroke-width="1px"/>
+  <path d="M122 10 L178 10 A12 12 0 0 1 190 22 L190 50 L110 50 L110 22 A12 12 0 0 1 122 10 Z" style="fill:steelblue" class="s341794_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+  <path d="M13 52 L187 52 A3 3 0 0 1 190 55 A3 3 0 0 1 187 58 L13 58 A3 3 0 0 1 10 55 A3 3 0 0 1 13 52 Z" style="fill:gold" class="s341794_role-box" fill="gold" stroke="#bcbfc2" stroke-width="1px"/>
+</svg>
