@@ -134,6 +134,8 @@ def test_lesson_folder_holds_only_its_files(script: Path) -> None:
 @pytest.mark.slow
 @pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: f"{script.parent.parent.name}/{script.parent.name}")
 def test_example_runs(script: Path, tmp_path: Path) -> None:
+    if "needs ffmpeg" in script.read_text(encoding="utf-8") and shutil.which("ffmpeg") is None:
+        pytest.skip("the lesson renders video, which needs ffmpeg")
     env = {**os.environ, "PYTHONPATH": str(ROOT), "SVGWRITER_HEADLESS": "1"}
     work = tmp_path / script.parent.name
     shutil.copytree(script.parent, work, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))

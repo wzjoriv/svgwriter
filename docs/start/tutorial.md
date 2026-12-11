@@ -51,7 +51,8 @@ Some lessons need an extra: `pip install "pysvgwriter[office]"` for PowerPoint, 
 | 7.1 | [Animation](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/01_animation/) | An animated title card, as SVG and GIF |
 | 7.2 | [Per-frame animations](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/02_per_frame/) | Turning gears and a wobbling sign that play in a browser |
 | 7.3 | [Scenes and video](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
-| 7.4 | [Project: animated title](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_project_animated_title/) | The opening title of a video channel |
+| 7.4 | [Make a short explainer video](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_explainer_video/) | A six-second video on the Pythagorean theorem, a cut of it and a thumbnail |
+| 7.5 | [Project: animated title](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/05_project_animated_title/) | The opening title of a video channel |
 | **8** | **[Export and interop](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/)** | |
 | 8.1 | [Formats](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
 | 8.2 | [Print sizes and units](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
