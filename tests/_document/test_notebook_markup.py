@@ -24,7 +24,7 @@ def test_every_reference_follows_its_id():
     markup = _drawing("red")._repr_svg_()
     ids = set(re.findall(r'id="([^"]+)"', markup))
     assert set(re.findall(r"url\(#([^)]+)\)", markup)) <= ids
-    assert re.search(r'begin="(s[0-9a-f]+-dot)\.end"', markup)
+    assert re.search(r'begin="(s[0-9a-f]+_dot)\.end"', markup)
 
 
 def test_saved_files_keep_their_ids():
@@ -86,7 +86,7 @@ def test_filtered_elements_show_unfiltered_where_filters_are_emptied():
     markup = doc._repr_svg_()
     assert not re.search(r'<text[^>]* filter=', markup)
     name = re.search(r'<text[^>]* class="([^"]+)"', markup)[1]
-    assert re.search(rf"\.{name}\{{filter:url\(#s[0-9a-f]+-filter1\)\}}", markup)
+    assert re.search(rf"\.{name}\{{filter:url\(#s[0-9a-f]+_filter1\)\}}", markup)
     assert " filter=" not in re.search(r"<text[^>]*>", _as_github_shows(markup))[0]
 
 
@@ -94,7 +94,7 @@ def test_paint_references_carry_a_representative_fallback():
     doc = svg.Document(width=40, height=20)
     doc.rect(0, 0, 40, 20, fill=svg.LinearGradient.horizontal("red", "blue"), stroke="url(#missing)")
     markup = doc._repr_svg_()
-    assert re.search(r'fill="url\(#s[0-9a-f]+-linearGradient1\) #800080"', markup)
+    assert re.search(r'fill="url\(#s[0-9a-f]+_linearGradient1\) #800080"', markup)
     assert 'stroke="url(#missing)"' in markup
 
 
@@ -102,7 +102,7 @@ def test_pattern_fallback_is_its_most_used_colour():
     markup = notebook_markup(
         '<svg xmlns="http://www.w3.org/2000/svg"><pattern id="p" width="4" height="4">'
         '<rect fill="red"/><rect fill="red"/><rect fill="blue"/></pattern><rect fill="url(#p)"/></svg>')
-    assert re.search(r'fill="url\(#s[0-9a-f]+-p\) red"', markup)
+    assert re.search(r'fill="url\(#s[0-9a-f]+_p\) red"', markup)
 
 
 def test_paint_fallbacks_read_back_and_render():
@@ -123,3 +123,12 @@ def test_paint_fallbacks_read_back_and_render():
 def test_from_to_animations_become_values_sanitizers_keep():
     markup = _drawing("red")._repr_svg_()
     assert 'values="4;8"' in markup and ' from="4"' not in markup
+
+
+def test_event_timing_ids_have_no_hyphen():
+    doc = svg.Document(width=100, height=40)
+    key = doc.rect(0, 0, 20, 20)
+    doc.circle(60, 20, 8).animate.on("click", key).fade_in(0.3)
+    markup = doc._repr_svg_()
+    begins = re.findall(r'begin="([^"]*)"', markup)
+    assert begins and all("-" not in value.split(".")[0] for value in begins)

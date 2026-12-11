@@ -195,7 +195,7 @@ def test_definitions_draw_a_sample_when_added_and_stay_undrawn_when_defined():
 def test_definition_preview_scopes_its_ids():
     markup = svg.filters.glow()._repr_svg_()
     ids = re.findall(r'id="([^"]+)"', markup)
-    assert ids and all(re.match(r"s[0-9a-f]{6}-", value) for value in ids)
+    assert ids and all(re.match(r"s[0-9a-f]{6}_", value) for value in ids)
 
 
 def test_registry_sheet_is_limited_and_names_the_rest():
