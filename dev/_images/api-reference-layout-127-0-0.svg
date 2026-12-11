@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="109.0909" viewBox="-2 -2 44 24" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;pin&quot;:[&quot;center&quot;,&quot;top_right&quot;,{&quot;$tuple&quot;:[0,0]}]}}]}" svgwriter:hash="253f9751cfdf79ac">
-    <rect x="0" y="0" width="40" height="20"/>
-    <circle cx="0" cy="0" r="5" transform="translate(40)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="137.5" viewBox="-2 -2 32 22" version="1.1">
+  <style id="s748e66_svgwriter-theme" type="text/css">.s748e66_role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g>
+    <rect x="0" y="0" width="28" height="18" class="s748e66_role-surface" style="opacity:0.5" fill="#f4f6f8" stroke="none" opacity="0.5"/>
+    <rect x="0" y="0" width="20" height="10" transform="translate(4 4)"/>
   </g>
 </svg>
