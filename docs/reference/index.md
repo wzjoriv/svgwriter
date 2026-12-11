@@ -26,6 +26,7 @@ registry
 theme
 inkscape
 video
+show
 widgets
 project
 errors

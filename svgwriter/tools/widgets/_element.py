@@ -110,9 +110,13 @@ def element_controls(element: Element) -> dict[str, Control]:
     return {name: item.titled(name) for name, item in found.items()}
 
 
+def _settable(element: Element, name: str) -> bool:
+    return name in _parameters(element) or isinstance(getattr(type(element), name, None), property)
+
+
 def _current(element: Element, name: str) -> Any:
-    if name in _parameters(element):
-        return element.__dict__[name]
+    if _settable(element, name):
+        return getattr(element, name)
     if name == TEXT_CONTROL:
         return element.text_content
     return element.get(name.replace("_", "-"))
@@ -123,7 +127,7 @@ def _editor(element: Element) -> Callable[..., Any]:
 
     def edit(**values: Any) -> Element:
         for name, value in values.items():
-            if name in parameters:
+            if _settable(element, name):
                 setattr(element, name, value)
             elif name == TEXT_CONTROL and not parameters:
                 element.text_content = value
@@ -148,7 +152,8 @@ def explore_element(element: Element, *, backend: Backend | None = None, delay: 
     delay : float, optional
         Seconds to wait after the last change before redrawing. Defaults to 0.08.
     **controls : object
-        Further controls or shorthands, by keyword name; they win over inferred ones of the same name.
+        Further controls or shorthands, by keyword name; they win over inferred ones of the same name. A
+        name the element's class has a property for (``size`` on a square) edits through that property.
 
     Returns
     -------

@@ -1,19 +1,21 @@
 # Widgets
 
 A drawing function with parameters becomes adjustable: `svg.explore` puts sliders, buttons and colour
-pickers beside the drawing in a notebook, `svgwriter preview` shows the same controls as a form above a
+pickers beside the drawing, in a notebook or in a script's browser tab, `element.explore()` does the same
+for one element's attributes, `svgwriter preview` shows the same controls as a form above a
 project's outputs, and `svg.sweep` steps the parameters over time into an animation. All three read one
 declaration, because a control is plain data.
 
 ## Controls
 
-Declare the controls of a function with `@svg.widgets.controls`, one per parameter. Calling the function
+Declare the controls of a function with `@svg.controls`, one per parameter (also reachable as
+`svg.widgets.controls`; `svg.control` turns one shorthand into its control). Calling the function
 directly still works; the controls only describe its parameters.
 
 ```python
 import svgwriter as svg
 
-@svg.widgets.controls(
+@svg.controls(
     size=svg.widgets.Slider(10, 80, label="size", format="{:.0f}px"),
     color=svg.widgets.Swatches(["#0ea5e9", "#f43f5e", "#22c55e"]),
     shape=svg.widgets.Segmented(["box", "dot"]),
@@ -62,7 +64,7 @@ The function's keyword defaults are the starting values, so a control only says 
 ```python
 import svgwriter as svg
 
-@svg.widgets.controls(size=svg.widgets.Slider(10, 80), glow=svg.widgets.Toggle(label="outer glow"),
+@svg.controls(size=svg.widgets.Slider(10, 80), glow=svg.widgets.Toggle(label="outer glow"),
                       ink=svg.widgets.ColorPicker())
 def ring(doc, size=40, glow=False, ink="#0ea5e9"):
     doc.circle(50, 50, size, fill=ink)       # ink arrives as a svg.Color
@@ -103,19 +105,24 @@ print(svg.widgets.Slider(0, 1, format=".0%").text(0.25))                    # 25
 Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a `ValueError` naming the problem.
 
-## Notebook panels
+## Exploring a function
 
 `svg.explore(fn)` shows the controls next to the drawing `fn(**values)` returns, a `Document` or an
-element, and redraws it as they change. It needs the `widget` extra:
+element, and redraws it as they change. In a notebook the panel appears below the cell and needs the
+`widget` extra:
 
 ```console
 $ pip install "pysvgwriter[widget]"
 ```
 
+From a script, the controls are HTML inputs beside the picture in the same browser tab `doc.show()` uses
+(see {doc}`documents`): sliders, colour pickers, menus, text boxes and switches, nothing to install. The
+script keeps serving them when it reaches its end, until Ctrl+C.
+
 ```python
 import svgwriter as svg
 
-view = svg.explore(badge)                       # the panel appears below the cell
+view = svg.explore(badge)                       # a panel below the cell, or controls in the browser tab
 view.update(size=70, color="#f43f5e")            # set values from code as well
 print(view.values)
 print(view.code())                               # badge(size=70.0, color='#f43f5e', shape='box', outline=False)
@@ -125,8 +132,11 @@ view.save("badge.svg")                           # the drawing for the current v
 The panel looks like the preview page: the drawing on the left, the controls in a column on the right
 (under the drawing when the cell is narrow), in the notebook's light or dark theme.
 
-Controls given as keywords are added to declared ones (`svg.explore(fn, size=(0, 100))`); with none
-at all, they are inferred from the function's keyword defaults. A function whose first parameter is not
+Controls are inferred from the function's parameters: a keyword default with a shorthand gives its control
+(`size=40` a slider from 0 to 80, `glow=False` a switch, `"#ff6347"` a colour picker), and a numeric
+parameter without a default (`width: float`) a slider starting at 50, so `svg.explore(svg.rect)` gives `x`,
+`y`, `width` and `height`. Declared controls and those given as keywords (`svg.explore(fn, size=(0, 100))`)
+are added to the inferred ones and win where both name a parameter. A function whose first parameter is not
 a control, such as a project's `build(doc, ...)`, receives a new document there.
 
 Redraws wait until the controls have been still for 80 ms (`delay=` changes it), and values drawn before
@@ -146,6 +156,31 @@ panel.set("shape", 1)                            # option controls send the opti
 print(view.values["shape"], len(panel.drawings))  # dot 2
 ```
 
+## Exploring an element
+
+`element.explore()` works on any element or component you already have: it reads the element as it is now
+and edits that element as the controls move, so a document holding it changes with it.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 120)
+card = doc.rect(20, 20, 160, 80, rx=8, fill="teal", opacity=0.9)
+view = card.explore(width=(40, 180))          # width gets the given range; the rest are inferred
+print(view.code())  # Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
+```
+
+| What the element holds | Control |
+| --- | --- |
+| a number (`x`, `r`, `stroke_width`) | a slider from 0 to twice the value (0 to 100 from 0) |
+| `opacity`, `fill_opacity`, `stroke_opacity` | a slider from 0 to 1 |
+| `fill`, `stroke`, `stop_color` and other paints | a colour picker (`none` and `url(#...)` are left alone) |
+| text it holds directly (`svg.text("Hi")`) | a text box named `text` |
+| a component's parameters | one control per parameter, from its current value |
+
+Keywords add controls or replace inferred ones, starting at the element's current value. `view.code()` is
+the constructor call for the current state.
+
 ## Controls in the live preview
 
 A project's entry declares controls the same way. `svgwriter preview` shows them as a form above the
@@ -155,7 +190,7 @@ outputs in place. `svgwriter build` uses the starting values, and `project.build
 ```python
 import svgwriter as svg
 
-@svg.widgets.controls(hue=(0, 360), corners=(0, 24))
+@svg.controls(hue=(0, 360), corners=(0, 24))
 def build(doc: svg.Document, hue=200, corners=12) -> None:
     doc.rect(10, 10, 200, 120, rx=corners, fill=svg.Color.from_hsl(hue, 0.7, 0.5))
 

@@ -71,9 +71,10 @@ Named sizes work in any document: `svg.Document(size="a4")` draws in millimetres
 
 ## Seeing your drawing
 
-In a Jupyter notebook, a document on the last line of a cell shows as a picture, and `svg.explore(fn)` adds
-sliders and pickers. In a plain script, `doc.save("hello.svg")` (or `.png`, `.pdf`) writes the file next to
-the script; open it in a browser or image viewer. In a project, `svgwriter preview` shows it live.
+`doc.show()` shows the drawing now: in a Jupyter notebook as the cell's output, and from a plain script in
+a browser tab that later calls update in place. `svg.explore(fn)` adds sliders and pickers beside it.
+`doc.save("hello.svg")` (or `.png`, `.pdf`) writes the file next to the script. In a project,
+`svgwriter preview` shows it live.
 
 ## Next steps
 

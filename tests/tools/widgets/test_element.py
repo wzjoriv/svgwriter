@@ -73,3 +73,23 @@ class TestEdits:
         view = svg.explore(svg.rect, backend=Recorder())
         assert view.values == {"x": 0, "y": 0, "width": 50, "height": 50}
         assert view.document.root[0].get("width") == 50
+
+
+def test_property_controls_edit_through_the_property() -> None:
+    class Square(svg.Rect):
+        def __init__(self, x=0, y=0, size=10, **attributes):
+            super().__init__(x, y, size, size, **attributes)
+
+        @property
+        def size(self):
+            return self.width
+
+        @size.setter
+        def size(self, value):
+            self.width = self.height = value
+
+    tile = Square(0, 0, 40)
+    view = tile.explore(backend=Recorder(), size=(10, 200))
+    assert view.values["size"] == 40
+    view.update(size=90)
+    assert tile.width == tile.height == 90
