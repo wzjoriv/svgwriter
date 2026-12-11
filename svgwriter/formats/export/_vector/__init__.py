@@ -103,11 +103,8 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     >>> b"/GTS_PDFX" in svg.export.export(doc, "pdf", icc=press, intent="perceptual")
     True
     """
-    from ...._internal._render._rendering import view_matrix
-    from ...._internal._typography._font_match import static_fonts
-    from ....ops.render import page_size, paint_tree
-    from .._units import unit_scale
-    from ._pdf_boxes import exact_media_boxes, page_points
+    from ...._internal._color._sentinels import device_sentinels
+    from ._pdf_boxes import exact_media_boxes
 
     stream = skia.DynamicMemoryWStream()
     metadata = skia.PDF.Metadata()
@@ -117,7 +114,38 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         metadata.fAuthor = author
     pdf_document = skia.PDF.MakeDocument(stream, metadata)
     sizes: list[tuple[float, float]] = []
-    for page in document if isinstance(document, Sequence) else [document]:
+    pages = document if isinstance(document, Sequence) else [document]
+    with device_sentinels(page.root for page in pages) as table:
+        _draw_pages(pdf_document, pages, sizes, units_per_inch, text)
+    data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
+    from ...._internal._color._icc_output import output_profile, print_intent
+
+    print_intent(intent)
+    target = output_profile(icc) if icc is not None else None
+    if table is not None and (target is None or target.space != "CMYK"):
+        from ._pdf_device import device_pdf
+
+        data = device_pdf(data, table)
+    if target is None:
+        return data
+    from ._pdf_intent import with_output_intent
+
+    if target.space == "CMYK":
+        from ._pdf_cmyk import kept_images, to_cmyk
+
+        data = to_cmyk(data, target, intent=intent, kept=kept_images(pages), device=table)
+    return with_output_intent(data, target)
+
+
+def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[float, float]],
+                units_per_inch: float, text: bool) -> None:
+    from ...._internal._render._rendering import view_matrix
+    from ...._internal._typography._font_match import static_fonts
+    from ....ops.render import page_size, paint_tree
+    from .._units import unit_scale
+    from ._pdf_boxes import page_points
+
+    for page in pages:
         with page._prepared(), static_fonts():
             width, height = page_size(page)
             points = PX_PER_PT / unit_scale(page, units_per_inch)
@@ -129,21 +157,6 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         _links(canvas, page)
         pdf_document.endPage()
     pdf_document.close()
-    data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
-    from ...._internal._color._icc_output import output_profile, print_intent
-
-    print_intent(intent)
-    if icc is None:
-        return data
-    from ._pdf_intent import with_output_intent
-
-    target = output_profile(icc)
-    if target.space == "CMYK":
-        from ._pdf_cmyk import kept_images, to_cmyk
-
-        pages = document if isinstance(document, Sequence) else [document]
-        data = to_cmyk(data, target, intent=intent, kept=kept_images(pages))
-    return with_output_intent(data, target)
 
 
 def _links(canvas: skia.Canvas, page: Document) -> None:

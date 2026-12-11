@@ -63,7 +63,8 @@ def resolve_colors(root: Element) -> None:
 
     Colours beyond hex, comma ``rgb()`` and keywords (``oklch()``, ``lab()``, ``hsl()``,
     ``color(display-p3 ...)``, alpha forms) become sRGB hex, clipped to the sRGB gamut, and their
-    alpha multiplies the matching opacity property.
+    alpha multiplies the matching opacity property. Ink and profile colours stay colours (made opaque the
+    same way), so a PDF or EPS can write their own values; they are written as their sRGB view otherwise.
 
     Parameters
     ----------
@@ -80,10 +81,17 @@ def resolve_colors(root: Element) -> None:
     ('#00c800', 0.25)
     """
     from ...model.color.color import Color
-
     for element in root.iter():
         for name in COLOR_PROPERTIES & element.attributes.keys():
-            text = _text(element.attributes[name])
+            value = element.attributes[name]
+            if isinstance(value, Color) and value.space.device:
+                color = value
+                element.attributes[name] = color.opaque
+                opacity = COLOR_OPACITIES.get(name)
+                if color.a < 1.0 and opacity is not None:
+                    element.attributes[opacity] = float(_text(element.attributes.get(opacity, 1.0))) * color.a
+                continue
+            text = _text(value)
             if text == NONE or LEGACY_COLOR_RE.match(text):
                 continue
             try:

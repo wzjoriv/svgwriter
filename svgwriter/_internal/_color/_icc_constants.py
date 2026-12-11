@@ -18,6 +18,10 @@ __all__ = [
     "GAMUT_TOLERANCE",
     "GAMUT_WARNING",
     "ICC_PAINTS",
+    "SENTINEL_BARRIERS",
+    "SENTINEL_PAINTS",
+    "SENTINEL_START",
+    "SENTINEL_STEP",
     "LIGHTNESS_IGNORED",
     "INTENTS",
     "JPEG_APP0",
@@ -47,6 +51,13 @@ COLOR_PROFILE: Final = "color-profile"
 AUTO_PROFILE: Final = "auto"
 SRGB_PROFILE: Final = "srgb"
 ICC_PAINTS: Final = ("fill", "stroke", "stop-color", "flood-color", "lighting-color")
+SENTINEL_PAINTS: Final = frozenset({"fill", "stroke", "stop-color"})
+"""Paints whose ink or profile colour reaches a PDF page as device values, through a stand-in sRGB colour."""
+SENTINEL_BARRIERS: Final = frozenset({"filter", "mask"})
+"""Attributes under which colours are composited as pixels, so they keep their sRGB view."""
+SENTINEL_START: Final = 0x01FE03
+SENTINEL_STEP: Final = 0x9E3779
+"""The first stand-in colour (24-bit) and the odd stride to the next; an odd stride visits every value once."""
 ICC_COLOR_RE: Final = re.compile(r"^(?P<head>url\([^)]*\)\s*)?(?P<color>.*?)\s*icc-color\((?P<args>[^)]*)\)\s*$",
                                  re.IGNORECASE)
 
