@@ -20,6 +20,7 @@ __all__ = [
     "ANIMATION_TAGS",
     "HOVER_STYLE",
     "BUILTIN_EVENTS",
+    "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "ID_ATTRIBUTE_RE",
     "TIMING_ATTRIBUTE_RE",
@@ -553,12 +554,14 @@ ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "
 HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""
 BUILTIN_EVENTS: Final = {
-    "click": "click", "hover": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
+    "click": "click", "hover": "mouseover", "enter": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
     "focus": "focusin", "blur": "focusout",
     **{name: name for name in ("mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout",
                                "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad")},
 }
 """The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
+BUILTIN_EVENT_BACKS: Final = {"hover": "mouseout"}
+"""The built-in events that play back: each name and the SVG 1.1 event that reverses its animations."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")

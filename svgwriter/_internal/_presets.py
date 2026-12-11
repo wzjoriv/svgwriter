@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any, Final, TypeAlias, TypeVar, overload
 
 from ._broadcast import broadcast_shape
 from ._constants import (
+    BUILTIN_EVENT_BACKS,
     BUILTIN_EVENTS,
     CONVERTER_LIBRARY,
     FILTER_LIBRARY,
@@ -933,22 +934,29 @@ class Event:
         The SVG 1.1 event it starts on in SVG and HTML, the token of a SMIL ``begin`` (``"mousedown"``).
         Defaults to None: SVG can't express the event, so SVG and HTML keep the resting state and say so in
         the export's loss warning, while a format of your own can still read the name from the model.
+    back : str, optional
+        The SVG 1.1 event that plays the animations back to where they started (``"mouseout"`` for
+        ``"hover"``). Defaults to None: the animations play once and stay.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> svg.registry.event.get("hover")
-    Event(name='hover', svg='mouseover')
+    Event(name='hover', svg='mouseover', back='mouseout')
+    >>> svg.registry.event.get("enter")
+    Event(name='enter', svg='mouseover', back=None)
     """
 
     name: str
     svg: str | None = None
+    back: str | None = None
 
 
 class EventPresets(Registry[Event]):
     """Events that start animations, by name: ``el.animate.on(name)`` takes any registered one.
 
-    The built-in ones are ``click``, ``hover``, ``leave``, ``press``, ``release``, ``focus`` and ``blur``,
+    The built-in ones are ``click``, ``hover`` (plays back when the pointer leaves), ``enter`` (plays once
+    when the pointer arrives), ``leave``, ``press``, ``release``, ``focus`` and ``blur``,
     and the SVG 1.1 event names as written (``mousemove``, ``activate``, ``load``, ...). Register one with
     a call, ``svg.registry.event(name, svg=None, replace=False)``, where *svg* is the SVG 1.1 event it
     starts on in SVG and HTML (the SMIL ``begin`` token). Each format maps the events it supports: SVG and
@@ -962,7 +970,7 @@ class EventPresets(Registry[Event]):
     --------
     >>> import svgwriter as svg
     >>> svg.registry.event("longpress", svg="mousedown")
-    Event(name='longpress', svg='mousedown')
+    Event(name='longpress', svg='mousedown', back=None)
     >>> key = svg.Document(20, 20).rect(0, 0, 20, 20, id="key")
     >>> _ = key.animate.on("longpress").pulse(0.5)
     >>> begin = key.children[-1].get("begin")
@@ -975,7 +983,8 @@ class EventPresets(Registry[Event]):
     >>> _ = svg.registry.event.unregister("longpress")
     """
 
-    def __call__(self, name: str, *, svg: str | None = None, replace: bool = False) -> Event:  # type: ignore[override]
+    def __call__(self, name: str, *, svg: str | None = None, back: str | None = None,  # type: ignore[override]
+                 replace: bool = False) -> Event:
         """Register the event *name*, started by the SVG 1.1 event *svg*, and return it.
 
         Parameters
@@ -985,6 +994,8 @@ class EventPresets(Registry[Event]):
         svg : str, optional
             The SVG 1.1 event (SMIL ``begin`` token) it starts on in SVG and HTML. Defaults to None, for
             events SVG can't express.
+        back : str, optional
+            The SVG 1.1 event that plays the animations back (``"mouseout"``). Defaults to None.
         replace : bool, optional
             Replace an event registered under the name, a built-in one included. Defaults to False.
 
@@ -998,7 +1009,7 @@ class EventPresets(Registry[Event]):
         ValueError
             If the name is taken and *replace* is False, or a name is not a single word.
         """
-        return self.register(Event(name, svg), replace=replace)
+        return self.register(Event(name, svg, back), replace=replace)
 
     def prepare(self, name: str, item: Event) -> Event:
         if not isinstance(item, Event):
@@ -1008,7 +1019,9 @@ class EventPresets(Registry[Event]):
             raise ValueError(f"event names are single words without '.', '+' or ';', not {name!r}")
         if item.svg is not None and not item.svg.isidentifier():
             raise ValueError(f"event {name!r}: svg= takes an SVG event name such as 'mousedown', not {item.svg!r}")
-        return item if item.name == name else Event(name, item.svg)
+        if item.back is not None and not item.back.isidentifier():
+            raise ValueError(f"event {name!r}: back= takes an SVG event name such as 'mouseout', not {item.back!r}")
+        return item if item.name == name else Event(name, item.svg, item.back)
 
 
 class Converter:
@@ -1196,7 +1209,8 @@ PATH_EFFECTS: Final = PathEffectPresets("path_effect")
 INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
 FONTS: Final = FontPresets("font")
 EVENTS: Final = EventPresets(
-    "event", lambda: [EVENTS.add(name, Event(name, token)) for name, token in BUILTIN_EVENTS.items()])
+    "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
+                       for name, token in BUILTIN_EVENTS.items()])
 CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
