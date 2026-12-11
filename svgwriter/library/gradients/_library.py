@@ -202,7 +202,7 @@ def iridescent(hue: float = 200.0, *, sweep: float = 300.0, angle: float = 30.0,
     7
     """
     count = IRIDESCENT_STEPS
-    colors = [Color.from_space(SPACE, (IRIDESCENT_LIGHTNESS, IRIDESCENT_CHROMA, hue + sweep * i / count))
+    colors = [Color([IRIDESCENT_LIGHTNESS, IRIDESCENT_CHROMA, hue + sweep * i / count], space=SPACE)
               for i in range(count + 1)]
     return linear([Stop(round(i / count, 4), color) for i, color in enumerate(colors)], angle, **kwargs)
 

@@ -18,6 +18,7 @@ from ._constants import (
     PERCENT_REFERENCE,
     POLAR_SPACES,
 )
+from ._space import css_space
 from ._spaces import (
     RGB_SPACES,
     Triple,
@@ -30,7 +31,6 @@ from ._spaces import (
 )
 
 if TYPE_CHECKING:
-    from ._channels import Source
     from .color import Color
 
 __all__ = ["color_function"]
@@ -138,7 +138,7 @@ def color_function(kind: str, body: str, text: str) -> Color:
     -------
     Color
         The color in sRGB, channels outside the gamut clipped to ``0..1``; lab-like functions and
-        ``color()`` also keep their space and exact channels as the color's ``source``.
+        ``color()`` instead keep their own space and exact channels.
 
     Raises
     ------
@@ -154,7 +154,7 @@ def color_function(kind: str, body: str, text: str) -> Color:
         tokens, alpha = _split(rest, text, 3)
         a, b, c = (_number(token, 1.0, text) for token in tokens)
         rgb = RGB_SPACES[space]((a, b, c))
-        source: Source | None = (CSS_SPACE_NAMES.get(space, space), (a, b, c))
+        source: tuple[str, Triple] | None = (CSS_SPACE_NAMES.get(space, space), (a, b, c))
     else:
         size, convert = FUNCTIONS[kind]
         tokens, alpha = _split(body, text, size)
@@ -162,7 +162,7 @@ def color_function(kind: str, body: str, text: str) -> Color:
             raise ValueError(f"mixed number and percent channels: {text!r}")
         rgb = convert(tokens, text)
         source = (kind, _lab_values(kind, tokens, text)) if kind in CSS_FUNCTIONS else None
+    if source is not None:
+        return Color._single(source[1], _alpha(alpha, text), css_space(source[0]))
     r, g, b = (min(max(c, 0.0), 1.0) for c in rgb)
-    if source is not None and source[0] == "srgb" and source[1] == (r, g, b):
-        source = None
-    return Color(r, g, b, _alpha(alpha, text), source=source)
+    return Color(r, g, b, _alpha(alpha, text))

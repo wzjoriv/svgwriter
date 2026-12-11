@@ -21,7 +21,7 @@ NAME, FONT = "Crumb & Co.", "Georgia, serif"
 
 def brand(hue: float) -> svg.Theme:
     """The brand theme for *hue* (degrees)."""
-    primary = svg.Color.from_space("oklch", (0.55, 0.14, hue))
+    primary = svg.Color([0.55, 0.14, hue], space="oklch")
     return svg.themes.get("light").replace(
         name="crumb",
         palette={"primary": primary.hex, "accent": primary.mix("gold", 0.6, space="oklch").hex,

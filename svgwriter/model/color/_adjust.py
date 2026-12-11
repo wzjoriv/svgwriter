@@ -22,6 +22,8 @@ HALF_TURN = DEGREES / 2
 class ColorAdjustments:
     """Saturation, hue and contrast helpers shared by :class:`~svgwriter.model.color.Color`."""
 
+    __slots__ = ()
+
     def saturate(self, amount: Opacity) -> Color:
         """Raise HSL saturation by an amount.
 
@@ -127,7 +129,7 @@ class ColorAdjustments:
         """
         from .color import Color
 
-        lightness, _, _ = self.coords("oklab")  # type: ignore[attr-defined]
+        lightness, _, _ = self._values("oklab")  # type: ignore[attr-defined]
         r, g, b = (min(max(c, 0.0), 1.0) for c in oklab_to_srgb((lightness, 0.0, 0.0)))
         return Color(r, g, b, self.a)  # type: ignore[attr-defined]
 

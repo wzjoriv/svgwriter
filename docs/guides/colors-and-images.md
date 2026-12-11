@@ -61,9 +61,9 @@ mixing, tints, shades, differences and `to_css` start from them:
 ```python
 green = svg.Color.parse("color(display-p3 0 1 0)")
 green.hex, green.space, green.in_gamut            # ('#00ff00', 'display-p3', False)
-green.coords("oklch")                             # exact OKLCH channels, unclipped
+green.to("oklch").channels                        # exact OKLCH channels, unclipped
 green.mix("white", 0.5, space="display-p3").to_css("display-p3")   # 'color(display-p3 0.5 1 0.5)'
-svg.Color.from_space("oklch", (0.7, 0.3, 145))    # build one directly
+svg.Color([0.7, 0.3, 145], space="oklch")         # build one directly
 ```
 
 Spaces are `srgb`, `srgb-linear`, `display-p3`, `a98-rgb`, `rec2020`, `xyz-d65`, `xyz-d50`, `lab`,
@@ -229,7 +229,7 @@ before `icc-color` is drawn:
 ```python
 doc = svg.Document(100, 100)
 doc.add(svg.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
-ink = svg.Color.parse("#2b6cb0").with_icc("icc-color(print, 0.9, 0.4, 0, 0.1)")
+ink = svg.Color.parse("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
 ```
 

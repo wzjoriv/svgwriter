@@ -96,7 +96,7 @@ class TestMatchesColor:
         there = colors.to(space)
         assert there.space == svg.Color([0, 0, 0], space).to(space).space
         for got, name in zip(there.channels, NAMES, strict=True):
-            np.testing.assert_allclose(got, svg.Color.parse(name).coords(space), atol=1e-6)
+            np.testing.assert_allclose(got, svg.Color.parse(name).to(space).channels, atol=1e-6)
         np.testing.assert_allclose(there.to("srgb").channels, colors.channels, atol=1e-5)
         single = svg.Color.parse("teal").to(space)
         assert single.space == there.space and single.hex == "#008080"
@@ -222,7 +222,7 @@ def test_translucent_grey_takes_the_other_hue(space):
     hue = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}[space]
     grey = svg.Color.parse("rgb(128 128 128 / 0.5)")
     blended = grey.mix("blue", 0.5, space=space)
-    assert blended.coords(space)[hue] == pytest.approx(svg.colors.blue.coords(space)[hue], abs=1e-4)
+    assert blended.to(space).channels[hue] == pytest.approx(svg.colors.blue.to(space).channels[hue], abs=1e-4)
     array = svg.Color([grey, grey]).mix("blue", 0.5, space=space)
     assert array.hex.tolist() == [blended.hex, blended.hex]
-    np.testing.assert_allclose(array.coords(space)[:, hue], blended.coords(space)[hue], atol=1e-4)
+    np.testing.assert_allclose(array.to(space).channels[:, hue], blended.to(space).channels[hue], atol=1e-4)

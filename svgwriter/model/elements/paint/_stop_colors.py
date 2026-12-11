@@ -75,7 +75,7 @@ def sample_stops(stops: Sequence[Stop], t: ArrayLike, interpolation: str | None)
     colors = [as_color(stop.get("stop-color", "black")) for stop in stops]
     opacity = np.array([color.a * float(stop.get("stop-opacity", 1.0)) for color, stop in zip(colors, stops,
                                                                                                 strict=True)])
-    channels = np.array([color.coords(space) for color in colors])
+    channels = np.array([color.to(space).channels for color in colors])
     where = np.clip(np.asarray(t, dtype=float), 0.0, 1.0)
     index = np.clip(np.searchsorted(offsets, where, side="right") - 1, 0, max(len(stops) - 2, 0))
     following = np.minimum(index + 1, len(stops) - 1)

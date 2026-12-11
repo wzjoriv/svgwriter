@@ -97,6 +97,8 @@ def ciede2000(first: Sequence[float], second: Sequence[float]) -> float:
 class ColorDifference(ColorChannels):
     """Perceptual distances shared by :class:`~svgwriter.model.color.Color`."""
 
+    __slots__ = ()
+
     def delta(self, other: ColorLike) -> float:
         """The distance to another color in OKLab (ΔE OK).
 
@@ -125,7 +127,7 @@ class ColorDifference(ColorChannels):
         """
         from .color import as_color
 
-        return math.dist(self.coords("oklab"), as_color(other).coords("oklab"))
+        return math.dist(self._values("oklab"), as_color(other)._values("oklab"))
 
     def delta_e2000(self, other: ColorLike) -> float:
         """The CIEDE2000 difference to another color (ΔE00), from their CIE Lab values.
@@ -158,4 +160,4 @@ class ColorDifference(ColorChannels):
         """
         from .color import as_color
 
-        return ciede2000(self.coords("lab"), as_color(other).coords("lab"))
+        return ciede2000(self._values("lab"), as_color(other)._values("lab"))

@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from numpy.typing import ArrayLike
 
     from ...types import ColorSpaceName
+    from ._space import ColorSpace
 
 __all__ = ["convert_array"]
 
@@ -174,7 +175,7 @@ TREE: dict[str, tuple[ArrayConvert, ArrayConvert]] = {
 """The conversions up to each space's parent and back, on ``(..., 3)`` arrays; parents come from :mod:`._spaces`."""
 
 
-def convert_array(values: ArrayLike, source: ColorSpaceName, target: ColorSpaceName) -> np.ndarray:
+def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target: ColorSpaceName | ColorSpace) -> np.ndarray:
     """Convert many colours between two CSS colour spaces at once.
 
     Parameters

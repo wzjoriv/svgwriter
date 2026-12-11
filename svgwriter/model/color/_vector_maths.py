@@ -10,12 +10,12 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from ._constants import COLOR_CHANNELS, COORD_TOLERANCE, DEGREES, GAMUT_EPSILON, GAMUT_JND, GAMUT_STEPS
+from ._space import ColorSpace, css_space
 from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
 
 if TYPE_CHECKING:
     from ...types import ArrayLike, ColorSpaceName
-    from ._vector import VectorColor
     from .color import Color
 
 __all__ = ["VectorMaths"]
@@ -29,13 +29,12 @@ def _vector_module() -> Any:
     return _vector
 
 
-def _operand(other: Any, space: ColorSpaceName) -> np.ndarray | None:
+def _operand(other: Any, space: str) -> np.ndarray | None:
     """*other* as channels to combine with colours in *space*: colours converted, numbers per colour or channel."""
     from .color import Color
 
     if isinstance(other, (Color, str)):
-        given = _vector_module().as_vector(other)
-        return convert_array(given.channels, given.space, space)
+        return _vector_module().as_vector(other)._in(space)
     try:
         values = np.asarray(other, dtype=float)
     except (TypeError, ValueError):
@@ -62,7 +61,7 @@ def _distance(first: np.ndarray, second: np.ndarray) -> np.ndarray:
     return np.linalg.norm(convert_array(first, "oklch", "oklab") - convert_array(second, "oklch", "oklab"), axis=-1)
 
 
-def gamut_map(oklch: np.ndarray, gamut: ColorSpaceName) -> np.ndarray:
+def gamut_map(oklch: np.ndarray, gamut: ColorSpaceName | ColorSpace) -> np.ndarray:
     """CSS Color 4 gamut mapping of OKLCH channels into the RGB *gamut*, as channels in that gamut, clipped."""
     lightness, chroma = oklch[..., 0], oklch[..., 1]
     target = convert_array(oklch, "oklch", gamut)
@@ -97,48 +96,48 @@ class VectorMaths:
 
 
     def _arithmetic(self, other: Any, operation: Any, reflected: bool) -> Any:
-        colors = cast("VectorColor", self)
+        colors = cast("Color", self)
         theirs = _operand(other, colors.space)
         if theirs is None:
             return NotImplemented
         mine = colors.channels
         numpy_operation = _NUMPY[operation.__name__]
         result = numpy_operation(theirs, mine) if reflected else numpy_operation(mine, theirs)
-        return _vector_module().VectorColor.made(np.array(result, dtype=float), colors._alpha, colors.space)
+        return _vector_module().vector(np.array(result, dtype=float), colors._alpha, colors.space)
 
     def clip(self) -> Color:
-        colors = cast("VectorColor", self)
-        return _vector_module().VectorColor.made(_clipped(colors.channels, colors.space), colors._alpha, colors.space)
+        colors = cast("Color", self)
+        return _vector_module().vector(_clipped(colors.channels, colors.space), colors._alpha, colors.space)
 
     def to_gamut(self, gamut: ColorSpaceName = "srgb") -> Color:
-        colors = cast("VectorColor", self)
-        name = _vector_module().canonical(gamut)
+        colors = cast("Color", self)
+        name = css_space(gamut)
         if SPACE_INFO[name].names[0][0] != "r":
             raise ValueError(f"to_gamut needs an RGB gamut such as 'srgb' or 'display-p3', not {gamut!r}")
-        mapped = gamut_map(colors.coords("oklch"), name)
+        mapped = gamut_map(colors._in("oklch"), name)
         inside = _inside(convert_array(colors.channels, colors.space, name))
         channels = np.where(inside[..., None], colors.channels, convert_array(mapped, name, colors.space))
-        return _vector_module().VectorColor.made(channels, colors._alpha, colors.space)
+        return _vector_module().vector(channels, colors._alpha, colors.space)
 
     def composite(self, backdrop: Any, operator: str = "over", *, k: Sequence[float] = (),
                   opacity: ArrayLike | None = None) -> Color:
         from ...ops.composite import composite_rgba
 
         module = _vector_module()
-        colors = cast("VectorColor", self)
+        colors = cast("Color", self)
         under = module.as_vector(backdrop)
         alpha = colors._opacity() if opacity is None else colors._opacity() * np.asarray(opacity, dtype=float)
-        source = np.concatenate([np.broadcast_to(colors.coords("srgb"), alpha.shape + (COLOR_CHANNELS,)),
+        source = np.concatenate([np.broadcast_to(colors._in("srgb"), alpha.shape + (COLOR_CHANNELS,)),
                                  np.broadcast_to(alpha, alpha.shape)[..., None]], axis=-1)
-        bottom = np.concatenate([under.coords("srgb"), under._opacity()[..., None]], axis=-1)
+        bottom = np.concatenate([under._in("srgb"), under._opacity()[..., None]], axis=-1)
         result = np.asarray(composite_rgba(source.astype(float), bottom.astype(float), operator, k=k), dtype=float)
-        channels = convert_array(result[..., :COLOR_CHANNELS], "srgb", under.space)
+        channels = convert_array(result[..., :COLOR_CHANNELS], "srgb", under._space)
         kept = result[..., COLOR_CHANNELS]
         if not (colors.has_alpha or under.has_alpha or opacity is not None) and (kept == 1).all():
             kept = None
         elif kept.ndim == 0:
             kept = float(kept)
-        return module.VectorColor.made(channels, kept, under.space)
+        return module.vector(channels, kept, under.space)
 
     def over(self, backdrop: Any, *, opacity: ArrayLike | None = None) -> Color:
         return self.composite(backdrop, "over", opacity=opacity)

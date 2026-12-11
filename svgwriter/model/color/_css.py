@@ -4,7 +4,6 @@ Color text: SVG 1.1 values, ICC specifications and CSS Color 4 in any space.
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import DEFAULT_PRECISION
@@ -15,7 +14,6 @@ from ._spaces import color_space
 
 if TYPE_CHECKING:
     from ...types import ColorSpaceName
-    from .color import Color
 
 __all__ = ["ColorText"]
 
@@ -23,29 +21,7 @@ __all__ = ["ColorText"]
 class ColorText(ColorChannels):
     """SVG and CSS text shared by :class:`~svgwriter.model.color.Color`."""
 
-    icc: str | None
-    name: str | None
-
-    def with_icc(self, spec: str) -> Color:
-        """Return the color with an ICC specification attached.
-
-        Parameters
-        ----------
-        spec : str
-            An ``icc-color(...)`` specification, written after the sRGB fallback.
-
-        Returns
-        -------
-        Color
-            A copy carrying the specification.
-
-        Examples
-        --------
-        >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").with_icc("icc-color(profile, 1)").svg_value()
-        'red icc-color(profile, 1)'
-        """
-        return replace(self, icc=spec)  # type: ignore[type-var]
+    __slots__ = ()
 
     def to_css(self, space: ColorSpaceName = "srgb", precision: int = DEFAULT_PRECISION) -> str:
         """Return CSS text for the color in a chosen space.
@@ -73,7 +49,7 @@ class ColorText(ColorChannels):
 
         See Also
         --------
-        coords : The channels themselves.
+        to : The colour in another space, with its channels.
 
         Examples
         --------
@@ -103,7 +79,7 @@ class ColorText(ColorChannels):
             values = [format_number(hue % DEGREES, precision),
                       *(f"{format_number(c * 100, precision)}%" for c in (second, third))]
             return f"{target}({' '.join(values)}{alpha})"
-        channels = " ".join(format_number(c, precision) for c in self.coords(space))
+        channels = " ".join(format_number(c, precision) for c in self._values(space))
         if target in CSS_FUNCTIONS:
             return f"{target}({channels}{alpha})"
         return f"color({name} {channels}{alpha})"
@@ -130,8 +106,11 @@ class ColorText(ColorChannels):
         >>> Color(1, 0, 0, 0.5).svg_value()
         '#ff0000'
         """
-        text = self.name if self.name and self.a == 1.0 else self.opaque.hex
-        return f"{text} {self.icc}" if self.icc else text
+        if self._name and self._alpha is None:
+            text = self._name
+        else:
+            text = self.hex[:7]
+        return f"{text} {self._icc}" if self._icc else text
 
     def __str__(self) -> str:
         return self.svg_value()

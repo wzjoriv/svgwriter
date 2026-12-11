@@ -51,7 +51,7 @@ def test_parse_rejects(bad: str) -> None:
 
 def test_floats_are_the_model() -> None:
     c = Color(1, 0.5, 0)
-    assert c.rgba == (1, 0.5, 0, 1.0) and list(c) == [1, 0.5, 0, 1.0] and c.hex == "#ff8000"
+    assert c.rgba == (1, 0.5, 0, 1.0) and list(c) == [1, 0.5, 0] and c.hex == "#ff8000"
     assert Color.from_uint8(255, 128, 0) == Color(1, 128 / 255, 0)
 
 
@@ -92,7 +92,7 @@ def test_icc_color() -> None:
     color = parse_color("#cd853f icc-color(acmecmyk, 0.11, 0.48, 0.83, 0.00)")
     assert color.uint8[:3] == (205, 133, 63)
     assert str(color) == "#cd853f icc-color(acmecmyk, 0.11, 0.48, 0.83, 0.00)"
-    assert Color(0, 0, 0).with_icc("icc-color(x, 1)").icc == "icc-color(x, 1)"
+    assert color == parse_color("#cd853f")
 
 
 def test_hsl_round_trip() -> None:

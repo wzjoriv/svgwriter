@@ -354,7 +354,7 @@ class TestNumpy:
 
     def test_color_array(self) -> None:
         np = pytest.importorskip("numpy")
-        assert np.allclose(np.asarray(svg.Color(1, 0.5, 0)), [1, 0.5, 0, 1])
+        assert np.allclose(np.asarray(svg.Color(1, 0.5, 0)), [1, 0.5, 0])
         assert svg.Rect(0, 0, 1, 1, fill=np.array([0, 0, 1.0])).get("fill").hex == "#0000ff"
 
 

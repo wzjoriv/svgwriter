@@ -111,7 +111,7 @@ def _rgba(value: object) -> np.ndarray:
     if isinstance(value, Pixels):
         return value.to_array(alpha=True)
     if isinstance(value, Color):
-        rgb = np.asarray(value.coords("srgb"), dtype=np.float32)
+        rgb = np.asarray(value.to("srgb").channels, dtype=np.float32)
         alpha = np.broadcast_to(np.asarray(1.0 if value.alpha is None else value.alpha, np.float32), rgb.shape[:-1])
         return np.concatenate([rgb, alpha[..., None]], axis=-1)
     return np.asarray(value, dtype=np.float32)
