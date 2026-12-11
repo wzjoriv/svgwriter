@@ -103,6 +103,7 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
     from svgwriter.tools.show import _show, _tab
 
     opened: list[str] = []
+    monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
     quiet = _tab.LiveTab(port=0, opener=lambda url: opened.append(url) or True, announce=lambda text: None,
                          reconnect=0, at_exit=False)
     monkeypatch.setattr(_tab, "_TAB", quiet)

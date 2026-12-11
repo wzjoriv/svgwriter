@@ -26,6 +26,7 @@ __all__ = [
     "PACMAN",
     "PYODIDE",
     "DISPLAY_VARIABLES",
+    "HEADLESS_VARIABLE",
     "TERMINAL_SHELL",
     "PYTHON_CAPABILITIES",
     "SUMMARY_FAMILY",
@@ -45,6 +46,8 @@ MACOS: Final = "macos"
 LINUX: Final = "linux"
 PYODIDE: Final = "pyodide"
 DISPLAY_VARIABLES: Final = ("DISPLAY", "WAYLAND_DISPLAY")
+HEADLESS_VARIABLE: Final = "SVGWRITER_HEADLESS"
+"""Set (to anything but empty) to treat the machine as having no display: no browser tabs or windows open."""
 """Environment variables that tell a Linux desktop session apart from a headless one."""
 TERMINAL_SHELL: Final = "TerminalInteractiveShell"
 """The IPython shell of a terminal, which shows no rich output; every other shell is a notebook front end."""

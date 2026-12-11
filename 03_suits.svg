@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="234" viewBox="0 0 696 234" version="1.1">
+  <svg x="0" width="174" height="234" viewBox="0 0 174 234" version="1.1">
+    <rect x="12" y="12" width="150" height="210" rx="0" fill="#eff3fb" stroke="#2258c3" stroke-width="3"/>
+    <rect x="20" y="20" width="134" height="194" rx="0" fill="none" stroke="#2258c3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="87" y="143" fill="#1f2937" font-size="76" text-anchor="middle">♠</text>
+    <g fill="#1f2937" text-anchor="middle">
+      <text x="32" y="42" font-size="22" font-weight="bold">A</text>
+      <text x="32" y="62" font-size="18">♠</text>
+    </g>
+    <g fill="#1f2937" text-anchor="middle" transform="translate(110.0859 145.748) rotate(180 31.957 44.126)">
+      <text x="32" y="42" font-size="22" font-weight="bold">A</text>
+      <text x="32" y="62" font-size="18">♠</text>
+    </g>
+  </svg>
+  <svg x="174" width="174" height="234" viewBox="0 0 174 234" version="1.1">
+    <rect x="12" y="12" width="150" height="210" rx="6" fill="#fbeff1" stroke="#c3223d" stroke-width="3"/>
+    <rect x="20" y="20" width="134" height="194" rx="0" fill="none" stroke="#c3223d" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="87" y="143" fill="#dc2626" font-size="76" text-anchor="middle">♥</text>
+    <g fill="#dc2626" text-anchor="middle">
+      <text x="32" y="42" font-size="22" font-weight="bold">K</text>
+      <text x="32" y="62" font-size="18">♥</text>
+    </g>
+    <g fill="#dc2626" text-anchor="middle" transform="translate(108.3994 145.5371) rotate(180 32.8003 44.2314)">
+      <text x="32" y="42" font-size="22" font-weight="bold">K</text>
+      <text x="32" y="62" font-size="18">♥</text>
+    </g>
+  </svg>
+  <svg x="348" width="174" height="234" viewBox="0 0 174 234" version="1.1">
+    <rect x="12" y="12" width="150" height="210" rx="12" fill="#fbf5ef" stroke="#c37322" stroke-width="3"/>
+    <rect x="20" y="20" width="134" height="194" rx="6" fill="none" stroke="#c37322" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="87" y="143" fill="#dc2626" font-size="76" text-anchor="middle">♦</text>
+    <g fill="#dc2626" text-anchor="middle">
+      <text x="32" y="42" font-size="22" font-weight="bold">Q</text>
+      <text x="32" y="62" font-size="18">♦</text>
+    </g>
+    <g fill="#dc2626" text-anchor="middle" transform="translate(109.334 145.8057) rotate(180 32.333 44.0972)">
+      <text x="32" y="42" font-size="22" font-weight="bold">Q</text>
+      <text x="32" y="62" font-size="18">♦</text>
+    </g>
+  </svg>
+  <svg x="522" width="174" height="234" viewBox="0 0 174 234" version="1.1">
+    <rect x="12" y="12" width="150" height="210" rx="18" fill="#effbf3" stroke="#22c358" stroke-width="3"/>
+    <rect x="20" y="20" width="134" height="194" rx="12" fill="none" stroke="#22c358" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="87" y="143" fill="#1f2937" font-size="76" text-anchor="middle">♣</text>
+    <g fill="#1f2937" text-anchor="middle">
+      <text x="32" y="42" font-size="22" font-weight="bold">J</text>
+      <text x="32" y="62" font-size="18">♣</text>
+    </g>
+    <g fill="#1f2937" text-anchor="middle" transform="translate(110.3276 145.748) rotate(180 31.8362 44.126)">
+      <text x="32" y="42" font-size="22" font-weight="bold">J</text>
+      <text x="32" y="62" font-size="18">♣</text>
+    </g>
+  </svg>
+</svg>

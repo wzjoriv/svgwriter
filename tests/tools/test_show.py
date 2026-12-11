@@ -80,7 +80,8 @@ class TestRouting:
         svg.circle(0, 0, 3).show()
         assert len(shown) == 1
 
-    def test_script_uses_the_tab(self, _no_browser) -> None:
+    def test_script_uses_the_tab(self, _no_browser, monkeypatch) -> None:
+        monkeypatch.setattr(svg._internal._platform, "has_display", lambda: True)
         svg.show(svg.circle(0, 0, 3))
         svg.show(svg.circle(0, 0, 6))
         assert len(_no_browser) == 1 and len(_tab.tab().server.views) == 2
@@ -188,7 +189,8 @@ class TestExploreInTheTab:
         assert int(_get(url + "version")) > version and live.server.values["radius"] == 12
         live.close()
 
-    def test_default_backend_outside_notebooks_is_the_tab(self, _no_browser) -> None:
+    def test_default_backend_outside_notebooks_is_the_tab(self, _no_browser, monkeypatch) -> None:
+        monkeypatch.setattr(svg._internal._platform, "has_display", lambda: True)
         view = svg.explore(lambda size=10: svg.rect(0, 0, size, size))
         assert _tab.tab().server.controls.keys() == {"size"} and view.values == {"size": 10}
 
@@ -211,3 +213,13 @@ class TestExploreInTheTab:
         live._finish()
         assert "Ctrl+C" in said[0]
         live.close()
+
+
+def test_headless_explore_says_so_and_still_works(capsys) -> None:
+    view = svg.explore(lambda size=10: svg.rect(0, 0, size, size))
+    assert "no display" in capsys.readouterr().out and view.update(size=12).values == {"size": 12}
+
+
+def test_headless_variable(monkeypatch) -> None:
+    monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
+    assert not svg._internal._platform.has_display()

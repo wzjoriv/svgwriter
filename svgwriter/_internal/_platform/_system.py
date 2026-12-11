@@ -16,6 +16,7 @@ from ._constants import (
     CACHE_NAME,
     DISPLAY_VARIABLES,
     DISTRO_FAMILIES,
+    HEADLESS_VARIABLE,
     LINUX,
     MACOS,
     MANAGER_OF,
@@ -205,7 +206,8 @@ def has_display() -> bool:
     Returns
     -------
     bool
-        False in Pyodide and on Linux without ``DISPLAY`` or ``WAYLAND_DISPLAY``; True elsewhere.
+        False with ``SVGWRITER_HEADLESS`` set, in Pyodide and on Linux without ``DISPLAY`` or
+        ``WAYLAND_DISPLAY``; True elsewhere.
 
     Examples
     --------
@@ -214,7 +216,7 @@ def has_display() -> bool:
     True
     """
     found = system().os
-    if found == PYODIDE:
+    if os.environ.get(HEADLESS_VARIABLE) or found == PYODIDE:
         return False
     return found != LINUX or any(os.environ.get(name) for name in DISPLAY_VARIABLES)
 

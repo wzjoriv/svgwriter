@@ -19,6 +19,7 @@ __all__ = [
     "ZERO_SPAN",
     "ERROR_STYLE",
     "GIF_SUFFIX",
+    "HEADLESS_NOTE",
     "IMAGE_RULE",
     "IMAGE_STYLE",
     "CONTROLS_WIDTH",
@@ -58,6 +59,8 @@ TEXT_CONTROL: Final = "text"
 OPACITY_NAMES: Final = frozenset({"opacity", "fill-opacity", "stroke-opacity", "stop-opacity", "flood-opacity"})
 
 DEBOUNCE_SECONDS: Final = 0.08
+HEADLESS_NOTE: Final = ("svgwriter: no display here, so explore shows no controls; run it in a notebook or on a "
+                         "desktop, or read .values and .code() from the returned view")
 RENDER_CACHE: Final = 64
 
 SWEEP_DURATION: Final = 2.0

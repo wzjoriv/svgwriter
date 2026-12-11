@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 from ..._internal import _platform
 from ...document import Document
-from ._constants import DEBOUNCE_SECONDS, RENDER_CACHE
+from ._constants import DEBOUNCE_SECONDS, HEADLESS_NOTE, RENDER_CACHE
 from ._control import Control
 from ._draw import arguments, draw
 from ._infer import controls_of
@@ -341,9 +341,15 @@ def default_backend(backend: Backend | None, delay: float) -> tuple[Backend, flo
     A backend whose inputs wait to settle themselves (``debounced = True``, as the browser page's) redraws at once.
     """
     if backend is None and not _platform.in_notebook():
-        from ..show import tab
+        if _platform.has_display():
+            from ..show import tab
 
-        backend = tab().backend()
+            backend = tab().backend()
+        else:
+            from ._recorder import Recorder
+
+            print(HEADLESS_NOTE)
+            backend = Recorder()
     if backend is not None:
         return backend, 0 if getattr(backend, "debounced", False) else delay
     from ._ipywidgets import NotebookBackend
@@ -360,7 +366,8 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
     controls to settle, repeated values come from a cache, and an error keeps the previous drawing with
     the traceback under it. In a notebook the panel is an ipywidgets panel under the cell; from a script
     the controls appear as inputs beside the picture in the live browser tab of :func:`~svgwriter.show`,
-    served until Ctrl+C when the script ends.
+    served until Ctrl+C when the script ends. Without a display (``SVGWRITER_HEADLESS`` set, a server) a
+    note says so and the returned view works without a panel.
 
     Parameters
     ----------
