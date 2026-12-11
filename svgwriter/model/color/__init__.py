@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ._named import NAMED_COLORS, standard_name  # noqa: F401
+from ._space import SRGB, ColorSpace, space_of  # noqa: F401
 from ._space_arrays import convert_array
 from ._space_info import space_channel, space_channel_names  # noqa: F401
 from ._svg_text import profile_name  # noqa: F401

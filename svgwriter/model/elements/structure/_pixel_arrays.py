@@ -12,6 +12,7 @@ from ._constants import CHANNEL_MAX, SRGB_SPACE
 
 if TYPE_CHECKING:
     from ....types import AlphaLike, ArrayLike, ColorSpaceName
+    from ...color import ColorSpace
     from ._pixels import Pixels
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
@@ -26,8 +27,14 @@ class PixelArrays:
 
     if TYPE_CHECKING:
         def __init__(self, color: np.ndarray | None, alpha: np.ndarray | float = 1.0,
-                     source: str | None = None) -> None: ...
+                     source: str | None = None, *, space: ColorSpace | None = None) -> None: ...
+        _space: ColorSpace
+        _alpha: np.ndarray | float
+        @property
+        def shape(self) -> tuple[int, int]: ...
+        def clone(self) -> Pixels: ...
         def _raw(self) -> np.ndarray: ...
+        def _srgb(self) -> np.ndarray: ...
         def rgba(self) -> np.ndarray: ...
         @property
         def alpha(self) -> np.ndarray | float: ...
@@ -96,32 +103,46 @@ class PixelArrays:
         ((1, 2, 3), (1, 2, 1))
         >>> svg.Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape
         (1, 5, 1)
-        >>> print(svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").to_array().round(2))
-        [[[0.89 0.12 0.15]]]
-        >>> print(svg.Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").to_array().round(2))
+        >>> ink = svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk")
+        >>> ink.color.space, ink.to_array().tolist(), ink.to_array("srgb").astype(float).round(2).tolist()
+        ('cmyk', [[[0.0, 1.0, 1.0, 0.0]]], [[[0.89, 0.12, 0.15]]])
+        >>> print(svg.Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").to_array("srgb").round(2))
         [[[0.83 0.54 0.43]]]
         """
-        from ...color import Color
+        from ...color import SRGB, Color, space_of
         from ._pixels import Pixels
 
         if isinstance(array, Color) and array.shape:
             if array.has_alpha and alpha is not None:
                 raise ValueError("alpha given twice: in the colors and as alpha=")
-            return cls.from_array(array.channels, array.alpha if alpha is None else alpha,
-                                  space=cast("ColorSpaceName", array.space))
+            if len(array.shape) != 2:
+                raise ValueError(f"expected (H, W) colours, got shape {array.shape}")
+            given = array.alpha if alpha is None else alpha
+            plane = None if given is None else _shaped_alpha(_normalize(np.asarray(given), bounded=True), array.shape)
+            channels = np.ascontiguousarray(array.channels, dtype=np.float32)
+            return cast("Pixels", cls(channels, _compact_alpha(plane), space=array.space))
         if isinstance(array, Pixels):
             if space != SRGB_SPACE or profile is not None:
-                raise ValueError("Pixels are already sRGB; pass an array to convert from another space")
-            return array.clone() if alpha is None else cls.from_array(array._raw(), alpha)
+                raise ValueError("pixels already have a colour space; pass an array to read one in another space")
+            if alpha is None:
+                return array.clone()
+            copy = array.clone()
+            copy._alpha = _compact_alpha(_shaped_alpha(_normalize(np.asarray(alpha), bounded=True), copy.shape))
+            return copy
         if space != SRGB_SPACE or profile is not None:
-            from ._pixel_spaces import split_space, to_srgb
+            from ._pixel_spaces import split_space
 
             values, embedded, key, parsed = split_space(np.asarray(array), space, profile)
-            if parsed is not None or key != SRGB_SPACE:
-                rgb = to_srgb(values, key, parsed)
-                if embedded is not None:
-                    rgb = np.concatenate([rgb, embedded.astype(np.float32)], axis=2)
-                return cls.from_array(rgb, alpha)
+            own = space_of(None if parsed is not None else key, parsed)
+            if own is not SRGB:
+                if alpha is not None:
+                    if embedded is not None:
+                        raise ValueError("alpha given twice: in the array and as alpha=")
+                    embedded = _shaped_alpha(_normalize(np.asarray(alpha), bounded=True), values.shape[:2])
+                elif embedded is not None:
+                    embedded = _normalize(embedded, bounded=True)
+                return cast("Pixels", cls(np.ascontiguousarray(values, dtype=np.float32), _compact_alpha(embedded),
+                                          space=own))
         data = _normalize(np.asarray(array))
         if data.ndim == 2:
             data = data[..., None]
@@ -136,16 +157,16 @@ class PixelArrays:
             embedded = _shaped_alpha(_normalize(np.asarray(alpha), bounded=True), color.shape[:2])
         return cast("Pixels", cls(np.ascontiguousarray(color), _compact_alpha(embedded)))
 
-    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None,
+    def to_array(self, space: PixelSpace | None = None, *, alpha: bool = False, profile: bytes | None = None,
                  channel: str | None = None) -> np.ndarray:
         """Read the pixels back as an array in a colour space.
 
         Parameters
         ----------
         space : str, optional
-            A CSS colour space or ``"cmyk"``, as in :meth:`from_array`. Defaults to ``"srgb"``,
-            which returns the stored channels (one for grayscale, else three); other spaces always
-            give three channels (CMYK four).
+            A CSS colour space or ``"cmyk"``, as in :meth:`from_array`. Defaults to None, the pixels' own
+            space: the stored channels (one for grayscale sRGB). Other spaces are converted, with three
+            channels (CMYK four).
         alpha : bool, optional
             Append alpha as the last channel, spread over the full grid. Defaults to False.
         profile : bytes, optional
@@ -180,16 +201,22 @@ class PixelArrays:
         >>> print(px.to_array("cmyk", channel="k").round(2))
         [[0.]]
         """
-        if space == SRGB_SPACE and profile is None and channel is None:
-            values = np.array(self._raw())
+        from ...color import space_of
+
+        own = self._space
+        wanted = own if space is None and profile is None else space_of(space if profile is not None else space or SRGB_SPACE, profile)
+        if wanted is own:
+            values = np.array(self._srgb() if channel is not None and own == SRGB_SPACE else self._raw())
         else:
             from ._pixel_spaces import from_srgb
 
-            values = from_srgb(self.rgba()[..., :3], space, profile)
+            values = from_srgb(self.rgba()[..., :3], space or SRGB_SPACE, profile)
         if channel is not None:
             from ._pixel_spaces import channel_of
 
-            return np.array(channel_of(values, channel, space, profile))
+            name = "cmyk" if wanted.profile is None and wanted.device else str(wanted)
+            data = wanted.profile.to_bytes() if wanted.profile is not None else None
+            return np.array(channel_of(values, channel, name, data))
         if not alpha:
             return values
         plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), values.shape[:2] + (1,))

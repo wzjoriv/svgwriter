@@ -15,7 +15,7 @@ from ._pixel_files import PixelFiles, data_uri_bytes
 
 if TYPE_CHECKING:
     from ....types import ColorSpaceName
-    from ...color import Color
+    from ...color import Color, ColorSpace
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
 
@@ -55,10 +55,14 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
     Pixels(2x3, channels=3, opaque=True)
     """
 
-    __slots__ = ("_alpha", "_color", "_digest", "_embed", "_original", "_source")
+    __slots__ = ("_alpha", "_color", "_digest", "_embed", "_original", "_source", "_space")
 
-    def __init__(self, color: np.ndarray | None, alpha: np.ndarray | float = 1.0, source: str | None = None) -> None:
+    def __init__(self, color: np.ndarray | None, alpha: np.ndarray | float = 1.0, source: str | None = None, *,
+                 space: ColorSpace | None = None) -> None:
+        from ...color import SRGB
+
         self._color = color
+        self._space = SRGB if space is None else space
         self._alpha = alpha
         self._source = source
         self._original: bytes | None = None
@@ -72,10 +76,10 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
         if self._color is None:
             assert self._source is not None
             loaded = Pixels.decode(data_uri_bytes(self._source))
-            self._color, self._alpha = loaded._color, loaded._alpha
+            self._color, self._alpha, self._space = loaded._color, loaded._alpha, loaded._space
 
     def _raw(self) -> np.ndarray:
-        """The stored ``float32`` ``(H, W, 1|3)`` sRGB channels, editable in place."""
+        """The stored ``float32`` ``(H, W, C)`` channels in the pixels' own space, editable in place."""
         self._load()
         assert self._color is not None
         return self._color
@@ -107,14 +111,14 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
         from ...color import bound_colors
 
         raw = self._raw()
-        if raw.shape[2] == 1:
+        if raw.shape[2] == 1 and self._space == "srgb":
             raw = self._color = np.ascontiguousarray(np.repeat(raw, 3, axis=2))
         alpha = self._alpha
         if isinstance(alpha, np.ndarray):
             plane: Any = alpha[..., 0]
         else:
             plane = None if alpha == 1.0 else float(alpha)
-        return bound_colors(raw, plane, "srgb", self)
+        return bound_colors(raw, plane, self._space, self)
 
     def _bind_alpha(self, alpha: Any) -> None:
         """Take *alpha* from a bound :attr:`color` (None, a float, or an array over the leading shape) as the pixels'."""
@@ -183,10 +187,21 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
         >>> svg.Pixels.from_array(np.ones((1, 1))).rgba().tolist()
         [[[1.0, 1.0, 1.0, 1.0]]]
         """
-        color = self._raw()
-        rgb = np.repeat(color, 3, axis=2) if color.shape[2] == 1 else color
+        rgb = self._srgb()
         alpha = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), rgb.shape[:2] + (1,))
         return np.concatenate([rgb, alpha], axis=2)
+
+    def _srgb(self) -> np.ndarray:
+        """The pixels as unbounded ``float32`` ``(H, W, 3)`` sRGB, converted from their own space."""
+        from ...color import SRGB
+        from ._pixel_spaces import to_srgb
+
+        color = self._raw()
+        space = self._space
+        if space is SRGB:
+            return np.repeat(color, 3, axis=2) if color.shape[2] == 1 else color
+        key = "cmyk" if space.profile is None and space.device else str(space)
+        return to_srgb(color.astype(np.float64), key, space.profile)
 
     def clone(self) -> Pixels:
         """Copy the pixel arrays.
@@ -207,7 +222,7 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
         if self._color is None:
             return Pixels(None, source=self._source)
         alpha: np.ndarray | float = np.array(self._alpha) if isinstance(self._alpha, np.ndarray) else float(self._alpha)
-        copy = Pixels(np.array(self._color), alpha)
+        copy = Pixels(np.array(self._color), alpha, space=self._space)
         copy._original, copy._digest, copy._embed = self._original, self._digest, self._embed
         return copy
 
@@ -216,7 +231,8 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
             return NotImplemented
         if self._color is None and other._color is None:
             return self._source == other._source
-        return bool(np.array_equal(self._raw(), other._raw()) and np.array_equal(self.alpha, other.alpha))
+        return bool(self._raw().shape == other._raw().shape and self._space is other._space
+                    and np.array_equal(self._raw(), other._raw()) and np.array_equal(self.alpha, other.alpha))
 
     __hash__ = None  # type: ignore[assignment]
 
@@ -239,4 +255,6 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
 
     def __repr__(self) -> str:
         rows, columns = self.shape
-        return f"Pixels({rows}x{columns}, channels={self._raw().shape[2]}, opaque={np.isscalar(self.alpha) and self.alpha == 1.0})"
+        space = "" if self._space == "srgb" else f", space={str(self._space)!r}"
+        return (f"Pixels({rows}x{columns}, channels={self._raw().shape[2]}{space}, "
+                f"opaque={np.isscalar(self.alpha) and self.alpha == 1.0})")
