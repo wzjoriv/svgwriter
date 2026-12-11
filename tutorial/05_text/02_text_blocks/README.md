@@ -21,7 +21,7 @@ STORY = ("Every spring the river wakes up. Snow melts on the hills, streams join
 block = svg.TextBlock(STORY, width=220, font_size=13, font_family=FONT)
 print(block.lines[:3])
 page = svg.Document(260, 220)
-page.rect(0, 0, 260, 220, fill="#fffbeb")
+page.rect(0, 0, 260, 220, fill="white")
 page.add(block).place(20, 20, at="top_left")
 page
 ```
@@ -38,7 +38,7 @@ lines as a multiple of the font size.
 ```python
 QUOTE = "The river does not hurry, yet it always arrives."
 quotes = svg.Document(540, 120)
-quotes.rect(0, 0, 540, 120, fill="#fffbeb")
+quotes.rect(0, 0, 540, 120, fill="white")
 for column, align in enumerate(("start", "center", "end")):
     x = 20 + column * 175
     quotes.rect(x, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
@@ -57,7 +57,7 @@ runs out of its box.
 caption = svg.TextBlock(STORY, width=220, max_lines=2, font_size=12, font_family=FONT, text_fill="#57534e")
 print(caption.lines)
 short = svg.Document(260, 60)
-short.rect(0, 0, 260, 60, fill="#fffbeb")
+short.rect(0, 0, 260, 60, fill="white")
 short.add(caption).place(20, 14, at="top_left")
 short
 ```
@@ -68,23 +68,25 @@ short
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
 
-A block has the same points as any shape (lesson 1.3), so it lines up with others: a picture card with a
-two-line caption 8 units under the picture.
+A block has the same points as any shape (lesson 1.3), so it lines up with others: a photo card (lesson 4.2),
+cropped to a rounded frame, with a two-line caption 8 units under the frame.
 
 ```python
 card = svg.group()
 card += svg.rect(180, 150, rx=10, fill="white", stroke="#d6d3d1")
-picture = card.add(svg.rect(10, 10, 160, 90, rx=6, fill=svg.LinearGradient.vertical("#7dd3fc", "#0369a1")))
-note = card.add(svg.TextBlock("Herons wait on the bank while the water rises over the stepping stones.",
+frame = svg.rect(10, 10, 160, 90, rx=6)
+photo = svg.Image.open("assets/fuji.jpg").fit(frame, mode="cover")
+card.add(svg.group(photo).clip(frame))
+note = card.add(svg.TextBlock("Snow on the far peaks feeds the river all spring.",
                               width=160, max_lines=2, font_size=12, font_family=FONT, text_fill="#1c1917"))
-note.top_left = (picture.left, picture.bottom + 8)
+note.top_left = (frame.left, frame.bottom + 8)
 preview = svg.Document(200, 170)
-preview.rect(0, 0, 200, 170, fill="#fffbeb")
+preview.rect(0, 0, 200, 170, fill="white")
 preview.add(card.clone()).place(10, 10, at="top_left")
 preview
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="200"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="200"></p>
 
 The whole page: a headline, the story split into two columns, the card beside them and the quote under them.
 
@@ -93,7 +95,7 @@ WIDTH, HEIGHT, COLUMN, GAP = 640, 330, 190, 20
 words = STORY.split()
 half = -(-len(words) // 2)
 magazine = svg.Document(WIDTH, HEIGHT)
-magazine.rect(0, 0, WIDTH, HEIGHT, fill="#fffbeb")
+magazine.rect(0, 0, WIDTH, HEIGHT, fill="white")
 headline = svg.TextBlock("Spring on the river", width=WIDTH - 40, font_size=40, font_weight="bold",
                          font_family=FONT, text_fill="#1c1917")
 magazine.add(headline).place(20, 20, at="top_left")
@@ -108,7 +110,7 @@ magazine.add(svg.TextBlock(QUOTE, width=2 * COLUMN + GAP, align="center", font_s
 magazine
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="480"></p>
 
 Save the page. Next: [5.3 Fonts and variable fonts](../03_variable_fonts/) bends one font from thin
 to bold and from narrow to wide.
