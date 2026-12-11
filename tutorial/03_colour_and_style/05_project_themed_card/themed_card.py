@@ -34,7 +34,7 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
     name = doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
                     font_family=doc.theme.fonts.family)
     doc.text("Serves 4  ·  30 min", font_size=13, fill=palette.on_primary,
-             font_family=doc.theme.fonts.family).top_left = name.bottom_left + (0, 10)
+             font_family=doc.theme.fonts.family).below(name, gap=10, align="left")
     for index, (title, detail) in enumerate(STEPS):
         box = doc.rect(20, 140 + index * 56, WIDTH - 40, 44, rx=10).as_role("box")
         bubble = doc.circle(13, fill=palette.primary.tint(0.6))
@@ -43,7 +43,7 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
                  font_family=doc.theme.fonts.family).center = bubble.center
         heading = doc.text(title, font_weight="bold").as_role("text")
         heading.bottom_left = bubble.center_right + (11, 0)
-        doc.text(detail).as_role("caption").top_left = heading.bottom_left + (0, 3)
+        doc.text(detail).as_role("caption").below(heading, gap=3, align="left")
     return doc
 
 
