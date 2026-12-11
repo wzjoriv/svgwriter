@@ -3,16 +3,16 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Conformance" href="conformance.html"><link rel="prev" title="Design" href="design.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="API reference" href="../reference/index.html"><link rel="prev" title="Key ideas" href="key-ideas.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Architecture - svgwriter 2.28.0</title>
+        <title>Architecture - svgwriter 2.29.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d6edfe9b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
     
 
@@ -174,7 +174,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.28.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -198,10 +198,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.28.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.28.0</span>
+  <span class="sidebar-versions-label">2.29.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -260,16 +260,12 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul class="current">
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/explanation.html">Explanation</a><input aria-label="Toggle navigation of Explanation" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="design.html">Design</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="conformance.html">Conformance</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -289,6 +285,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
@@ -298,14 +295,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/contributing.html">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 </ul>
 
 </div></div>
@@ -454,7 +446,7 @@ workflow builds the shipped ones). Pyright runs in basic mode as two gates: <cod
 holding only the <code class="docutils literal notranslate"><span class="pre">.py</span></code> files, which may not add errors over a committed baseline, and <code class="docutils literal notranslate"><span class="pre">typing</span> <span class="pre">stubs</span></code> on a
 copy holding only the <code class="docutils literal notranslate"><span class="pre">.pyi</span></code> files, which may have none. Element constructors are generated from their
 attribute groups between <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">region</span> <span class="pre">generated</span></code> markers and kept current by <code class="docutils literal notranslate"><span class="pre">signatures</span> <span class="pre">check</span></code>. See
-<a class="reference internal" href="../development/tools.html"><span class="doc">Developer tools</span></a>.</p>
+<a class="reference internal" href="../contributing.html"><span class="doc">the developer tools</span></a>.</p>
 </section>
 </section>
 
@@ -463,23 +455,23 @@ attribute groups between <code class="docutils literal notranslate"><span class=
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="conformance.html">
+          <a class="next-page" href="../reference/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Conformance</div>
+                <div class="title">API reference</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="design.html">
+          <a class="prev-page" href="key-ideas.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Design</div>
+                <div class="title">Key ideas</div>
                 
               </div>
             </a>
@@ -533,11 +525,12 @@ attribute groups between <code class="docutils literal notranslate"><span class=
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5d26e6eb"></script>
+</div><script src="../_static/documentation_options.js?v=39e936af"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>
