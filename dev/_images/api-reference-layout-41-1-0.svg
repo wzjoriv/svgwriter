@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="73.3333" viewBox="-2 -2 60 22" version="1.1">
-  <style type="text/css">.sdc3e24-filtered-1{filter:url(#sdc3e24-filter1)}</style>
-  <style id="sdc3e24-svgwriter-theme" type="text/css">.sdc3e24-role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.sdc3e24-role-surface { fill:#f4f6f8;stroke:none }
-.sdc3e24-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.sdc3e24_filtered-1{filter:url(#sdc3e24_filter1)}</style>
+  <style id="sdc3e24_svgwriter-theme" type="text/css">.sdc3e24_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.sdc3e24_role-surface { fill:#f4f6f8;stroke:none }
+.sdc3e24_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="sdc3e24-filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sdc3e24-feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
-      <feOffset id="sdc3e24-feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
-      <feColorMatrix id="sdc3e24-feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="sdc3e24-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sdc3e24-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sdc3e24-feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="sdc3e24-feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
-      <feOffset id="sdc3e24-feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
-      <feFlood id="sdc3e24-feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sdc3e24-role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="sdc3e24-feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+    <filter id="sdc3e24_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sdc3e24_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="sdc3e24_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="sdc3e24_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="sdc3e24_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sdc3e24_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sdc3e24_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sdc3e24_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="sdc3e24_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="sdc3e24_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sdc3e24_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="sdc3e24_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="feComposite2-out"/>
@@ -22,7 +22,7 @@
     </filter>
   </defs>
   <g>
-    <rect x="0" y="0" width="56" height="18" rx="8" class="sdc3e24-role-card sdc3e24-role-surface sdc3e24-filtered-1" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
+    <rect x="0" y="0" width="56" height="18" rx="8" class="sdc3e24_role-card sdc3e24_role-surface sdc3e24_filtered-1" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
     <rect x="0" y="0" width="40" height="10" transform="translate(8 4)"/>
   </g>
 </svg>

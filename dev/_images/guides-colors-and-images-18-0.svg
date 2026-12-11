@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 64 64" version="1.1">
   <defs>
-    <clipPath id="s6d19e7-clipPath1">
+    <clipPath id="s6d19e7_clipPath1">
       <path d="M55 30 A25 25 0 0 1 5 30 A25 25 0 0 1 55 30 Z"/>
     </clipPath>
   </defs>
   <g>
-    <g clip-path="url(#s6d19e7-clipPath1)">
+    <g clip-path="url(#s6d19e7_clipPath1)">
       <g>
         <svg x="0" y="0" width="10" height="10" viewBox="0 0 10.0 10.0" version="1.1">
           <circle cx="5" cy="5" r="3" fill="crimson"/>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="82.4012" viewBox="-1.4468 0.9162 82.9272 34.1665" version="1.1">
-  <style id="s2108cf-svgwriter-theme" type="text/css">.s2108cf-role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
-.s2108cf-role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <style id="s2108cf_svgwriter-theme" type="text/css">.s2108cf_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
+.s2108cf_role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
   <g svgwriter:component="charts.title" svgwriter:params="{&quot;title&quot;:&quot;Revenue&quot;,&quot;subtitle&quot;:&quot;2026, by quarter&quot;,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" svgwriter:hash="92a17411199a065f">
-    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s2108cf-role-chart-title">Revenue</text>
-    <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s2108cf-role-chart-subtitle">2026, by quarter</text>
+    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s2108cf_role-chart-title">Revenue</text>
+    <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s2108cf_role-chart-subtitle">2026, by quarter</text>
   </g>
 </svg>

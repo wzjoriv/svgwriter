@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="110.2128" viewBox="-2.5 -2.5 94 51.8" version="1.1">
-  <style id="sa52587-svgwriter-theme" type="text/css">.sa52587-role-surface { fill:#f4f6f8;stroke:none }</style>
+  <style id="sa52587_svgwriter-theme" type="text/css">.sa52587_role-surface { fill:#f4f6f8;stroke:none }</style>
   <g font-size="14">
-    <path d="M0 8 A8 8 0 0 1 8 0 L81 0 A8 8 0 0 1 89 8 L89 24.8 A8 8 0 0 1 81 32.8 L20.92 32.8 L16 46.8 L11.08 32.8 L8 32.8 A8 8 0 0 1 0 24.8 Z" class="sa52587-role-surface" style="stroke:#334155" fill="#f4f6f8" stroke="#334155"/>
+    <path d="M0 8 A8 8 0 0 1 8 0 L81 0 A8 8 0 0 1 89 8 L89 24.8 A8 8 0 0 1 81 32.8 L20.92 32.8 L16 46.8 L11.08 32.8 L8 32.8 A8 8 0 0 1 0 24.8 Z" class="sa52587_role-surface" style="stroke:#334155" fill="#f4f6f8" stroke="#334155"/>
     <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hello there!&quot;}" svgwriter:hash="c5d19c47237db4a8">
       <text><tspan x="0" y="13.2535">Hello there!</tspan></text>
     </g>

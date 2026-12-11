@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="124.1379" viewBox="-12 -8 58 36" version="1.1">
-  <style type="text/css">.sf4331a-filtered-1{filter:url(#sf4331a-filter1)}</style>
+  <style type="text/css">.sf4331a_filtered-1{filter:url(#sf4331a_filter1)}</style>
   <defs>
-    <filter id="sf4331a-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sf4331a-feGaussianBlur1" in="SourceGraphic" stdDeviation="6" result="feGaussianBlur1-out"/>
-      <feColorMatrix id="sf4331a-feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
+    <filter id="sf4331a_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sf4331a_feGaussianBlur1" in="SourceGraphic" stdDeviation="6" result="feGaussianBlur1-out"/>
+      <feColorMatrix id="sf4331a_feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
       <feComposite in="SourceGraphic" in2="feColorMatrix1-out" operator="atop"/>
     </filter>
   </defs>
-  <g class="sf4331a-filtered-1">
+  <g class="sf4331a_filtered-1">
     <circle cx="10" cy="10" r="8"/>
     <circle cx="24" cy="10" r="8"/>
   </g>

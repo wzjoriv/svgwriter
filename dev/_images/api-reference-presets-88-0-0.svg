@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="279.875" height="209.875" viewBox="-49.9375 -33.0625 279.875 209.875" version="1.1">
-  <style type="text/css">.s3dd53a-filtered-1{filter:url(#s3dd53a-filter1)}</style>
-  <style id="s3dd53a-svgwriter-theme" type="text/css">.s3dd53a-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.s3dd53a_filtered-1{filter:url(#s3dd53a_filter1)}</style>
+  <style id="s3dd53a_svgwriter-theme" type="text/css">.s3dd53a_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <linearGradient id="s3dd53a-linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
+    <linearGradient id="s3dd53a_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
       <stop offset="0" stop-opacity="0.45" stop-color="#ffffff"/>
       <stop offset="0.1" stop-opacity="0.384" stop-color="#ffffff"/>
       <stop offset="0.2" stop-opacity="0.318" stop-color="#ffffff"/>
@@ -15,16 +15,16 @@
       <stop offset="0.9" stop-opacity="0.384" stop-color="#ffffff"/>
       <stop offset="1" stop-opacity="0.45" stop-color="#ffffff"/>
     </linearGradient>
-    <filter id="s3dd53a-filter1" x="-71" y="-71" width="322" height="252" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s3dd53a-feGaussianBlur1" in="SourceAlpha" stdDeviation="28.125" result="feGaussianBlur1-out"/>
-      <feOffset id="s3dd53a-feOffset1" in="feGaussianBlur1-out" dx="0" dy="16.875" result="feOffset1-out"/>
-      <feFlood id="s3dd53a-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s3dd53a-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s3dd53a-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s3dd53a_filter1" x="-71" y="-71" width="322" height="252" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s3dd53a_feGaussianBlur1" in="SourceAlpha" stdDeviation="28.125" result="feGaussianBlur1-out"/>
+      <feOffset id="s3dd53a_feOffset1" in="feGaussianBlur1-out" dx="0" dy="16.875" result="feOffset1-out"/>
+      <feFlood id="s3dd53a_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s3dd53a_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s3dd53a_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect x="10" y="10" width="160" height="90" rx="14" fill="url(#s3dd53a-linearGradient1) #ffffff" stroke-opacity="0.7" stroke="#ffffff" stroke-width="3.375" class="s3dd53a-filtered-1"/>
+  <rect x="10" y="10" width="160" height="90" rx="14" fill="url(#s3dd53a_linearGradient1) #ffffff" stroke-opacity="0.7" stroke="#ffffff" stroke-width="3.375" class="s3dd53a_filtered-1"/>
 </svg>

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="158" viewBox="0 0 320 158" version="1.1">
-  <style id="s3cc13f-svgwriter-theme" type="text/css">.s3cc13f-role-background { fill:#fbf7ef;stroke:none }
-.s3cc13f-role-title { fill:#8c4a2f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }
-.s3cc13f-role-body { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:400 }
-.s3cc13f-role-heading-2 { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24.192px;font-weight:700 }
-.s3cc13f-role-heading-3 { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:20.16px;font-weight:700 }</style>
-  <rect x="0" y="0" width="320" height="158" class="s3cc13f-role-background" fill="#fbf7ef" stroke="none"/>
-  <text x="16" y="38" class="s3cc13f-role-title" fill="#8c4a2f" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">Quarterly report</text>
-  <text x="16" y="74" class="s3cc13f-role-heading-2" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24.192px" font-weight="700">Revenue</text>
-  <text x="16" y="98" class="s3cc13f-role-body" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">Up 12% on the last quarter.</text>
-  <text x="16" y="126" class="s3cc13f-role-heading-3" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="20.16px" font-weight="700">Outlook</text>
-  <text x="16" y="144" class="s3cc13f-role-body" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">Steady.</text>
+  <style id="s3cc13f_svgwriter-theme" type="text/css">.s3cc13f_role-background { fill:#fbf7ef;stroke:none }
+.s3cc13f_role-title { fill:#8c4a2f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }
+.s3cc13f_role-body { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:400 }
+.s3cc13f_role-heading-2 { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24.192px;font-weight:700 }
+.s3cc13f_role-heading-3 { fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:20.16px;font-weight:700 }</style>
+  <rect x="0" y="0" width="320" height="158" class="s3cc13f_role-background" fill="#fbf7ef" stroke="none"/>
+  <text x="16" y="38" class="s3cc13f_role-title" fill="#8c4a2f" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">Quarterly report</text>
+  <text x="16" y="74" class="s3cc13f_role-heading-2" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24.192px" font-weight="700">Revenue</text>
+  <text x="16" y="98" class="s3cc13f_role-body" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">Up 12% on the last quarter.</text>
+  <text x="16" y="126" class="s3cc13f_role-heading-3" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="20.16px" font-weight="700">Outlook</text>
+  <text x="16" y="144" class="s3cc13f_role-body" fill="#3b3128" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">Steady.</text>
 </svg>

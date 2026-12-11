@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="255.2583" height="19.4074" viewBox="-4.5703 -2.5 255.2583 19.4074" version="1.1">
-  <style id="see6469-svgwriter-theme" type="text/css">.see6469-role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.see6469-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <style id="see6469_svgwriter-theme" type="text/css">.see6469_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.see6469_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
   <g svgwriter:component="charts.axis" svgwriter:params="{&quot;domain&quot;:{&quot;$tuple&quot;:[0,87]},&quot;size&quot;:240,&quot;side&quot;:&quot;bottom&quot;,&quot;log&quot;:false,&quot;ticks&quot;:5,&quot;grid&quot;:0.0,&quot;label&quot;:null,&quot;format&quot;:null,&quot;baseline&quot;:true,&quot;nice&quot;:true}" svgwriter:hash="75c7bd8f42f1edb0">
-    <line x1="0" y1="0" x2="240" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="see6469-role-chart-axis"/>
-    <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">0</text>
-    <text x="48" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">20</text>
-    <text x="96" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">40</text>
-    <text x="144" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">60</text>
-    <text x="192" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">80</text>
-    <text x="240" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469-role-chart-tick">100</text>
+    <line x1="0" y1="0" x2="240" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="see6469_role-chart-axis"/>
+    <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">0</text>
+    <text x="48" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">20</text>
+    <text x="96" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">40</text>
+    <text x="144" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">60</text>
+    <text x="192" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">80</text>
+    <text x="240" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="see6469_role-chart-tick">100</text>
   </g>
 </svg>

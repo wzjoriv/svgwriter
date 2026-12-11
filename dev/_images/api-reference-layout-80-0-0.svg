@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="102.4566" viewBox="-11.0006 -2.5612 90.052 46.1321" version="1.1">
-  <style type="text/css">.s42714c-filtered-1{filter:url(#s42714c-filter1)}</style>
+  <style type="text/css">.s42714c_filtered-1{filter:url(#s42714c_filter1)}</style>
   <defs>
-    <filter id="s42714c-filter1" x="-0.2771" y="-0.9" width="1.5542" height="2.8" color-interpolation-filters="sRGB">
-      <feFlood id="s42714c-feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="s42714c-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="s42714c-feGaussianBlur1" in="feComposite1-out" stdDeviation="5.496" result="feGaussianBlur1-out"/>
-      <feGaussianBlur id="s42714c-feGaussianBlur2" in="feComposite1-out" stdDeviation="1.832" result="feGaussianBlur2-out"/>
-      <feColorMatrix id="s42714c-feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+    <filter id="s42714c_filter1" x="-0.2771" y="-0.9" width="1.5542" height="2.8" color-interpolation-filters="sRGB">
+      <feFlood id="s42714c_feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s42714c_feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s42714c_feGaussianBlur1" in="feComposite1-out" stdDeviation="5.496" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="s42714c_feGaussianBlur2" in="feComposite1-out" stdDeviation="1.832" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="s42714c_feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
       <feMerge>
         <feMergeNode in="feGaussianBlur1-out"/>
         <feMergeNode in="feGaussianBlur2-out"/>
@@ -15,5 +15,5 @@
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="28" fill="#feefc8" stroke="#fbbf24" stroke-width="0.611" class="s42714c-filtered-1">Neon<animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/></text>
+  <text x="0" y="30" font-size="28" fill="#feefc8" stroke="#fbbf24" stroke-width="0.611" class="s42714c_filtered-1">Neon<animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/></text>
 </svg>

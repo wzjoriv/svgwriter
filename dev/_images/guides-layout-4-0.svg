@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="404" height="60" viewBox="-2 -2 404 60" version="1.1">
-  <style id="s3e07c6-svgwriter-theme" type="text/css">.s3e07c6-role-surface { fill:#f4f6f8;stroke:none }
-.s3e07c6-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <style id="s3e07c6_svgwriter-theme" type="text/css">.s3e07c6_role-surface { fill:#f4f6f8;stroke:none }
+.s3e07c6_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
   <g>
     <g transform="translate(0.5 0.5)">
-      <rect x="0" y="0" width="200" height="29.4062" class="s3e07c6-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="0" y="0" width="200" height="29.4062" class="s3e07c6_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       <text font-size="12" transform="translate(8 18.8633)">Left</text>
     </g>
     <g transform="translate(211)">
-      <rect x="0" y="0" width="56" height="56" class="s3e07c6-role-surface" fill="#f4f6f8" stroke="none"/>
+      <rect x="0" y="0" width="56" height="56" class="s3e07c6_role-surface" fill="#f4f6f8" stroke="none"/>
       <text font-size="12" transform="translate(8 18.8633)">Square</text>
     </g>
   </g>

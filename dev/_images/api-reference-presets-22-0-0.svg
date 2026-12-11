@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="-2.5 -2.5 125 85" version="1.1">
   <g>
-    <linearGradient id="s6375f9-linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s6375f9_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="navy"/>
       <stop offset="0.2" stop-color="#004f95"/>
       <stop offset="0.4" stop-color="#00848c"/>
@@ -8,6 +8,6 @@
       <stop offset="0.8" stop-color="#8dc732"/>
       <stop offset="1" stop-color="gold"/>
     </linearGradient>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s6375f9-linearGradient1) #368a66" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s6375f9_linearGradient1) #368a66" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

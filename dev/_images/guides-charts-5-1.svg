@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="405.7072" height="269.9977" viewBox="-27.7274 -24.1105 405.7072 269.9977" version="1.1">
-  <style id="sb99dc6-svgwriter-theme" type="text/css">.sb99dc6-role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.sb99dc6-role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+  <style id="sb99dc6_svgwriter-theme" type="text/css">.sb99dc6_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.sb99dc6_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
   <g transform="translate(0 -2)">
-    <rect x="26.0833" y="105.35" width="84.5" height="97.65" rx="2" fill="#0f766e" stroke="none" class="sb99dc6-role-chart-series-1"/>
-    <rect x="138.75" y="32.1125" width="84.5" height="170.8875" rx="2" fill="#0f766e" stroke="none" class="sb99dc6-role-chart-series-1"/>
-    <rect x="251.4167" y="80.9375" width="84.5" height="122.0625" rx="2" fill="#0f766e" stroke="none" class="sb99dc6-role-chart-series-1"/>
-    <line x1="12" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="sb99dc6-role-chart-axis"/>
+    <rect x="26.0833" y="105.35" width="84.5" height="97.65" rx="2" fill="#0f766e" stroke="none" class="sb99dc6_role-chart-series-1"/>
+    <rect x="138.75" y="32.1125" width="84.5" height="170.8875" rx="2" fill="#0f766e" stroke="none" class="sb99dc6_role-chart-series-1"/>
+    <rect x="251.4167" y="80.9375" width="84.5" height="122.0625" rx="2" fill="#0f766e" stroke="none" class="sb99dc6_role-chart-series-1"/>
+    <line x1="12" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="sb99dc6_role-chart-axis"/>
   </g>
 </svg>

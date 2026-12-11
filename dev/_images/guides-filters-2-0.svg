@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 84 84" version="1.1">
-  <style type="text/css">.s497e54-filtered-1{filter:url(#s497e54-filter1)}.s497e54-filtered-2{filter:url(#s497e54-filter1)}</style>
+  <style type="text/css">.s497e54_filtered-1{filter:url(#s497e54_filter1)}.s497e54_filtered-2{filter:url(#s497e54_filter1)}</style>
   <g>
-    <filter id="s497e54-filter1">
+    <filter id="s497e54_filter1">
       <feGaussianBlur stdDeviation="1"/>
     </filter>
     <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="s497e54-filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s497e54-filtered-2">Aa</text>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s497e54_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s497e54_filtered-2">Aa</text>
   </g>
 </svg>

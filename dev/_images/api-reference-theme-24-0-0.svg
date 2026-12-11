@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40" version="1.1">
-  <style type="text/css">.seec622-filtered-1{filter:url(#seec622-filter1)}</style>
-  <style id="seec622-svgwriter-theme" type="text/css">.seec622-role-title { fill:#eae7dc;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+  <style type="text/css">.seec622_filtered-1{filter:url(#seec622_filter1)}</style>
+  <style id="seec622_svgwriter-theme" type="text/css">.seec622_role-title { fill:#eae7dc;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
   <defs>
-    <filter id="seec622-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="seec622-feGaussianBlur1" in="SourceAlpha" stdDeviation="6" result="feGaussianBlur1-out"/>
-      <feFlood id="seec622-feFlood1" flood-color="#eae7dc" flood-opacity="0.22" result="feFlood1-out"/>
-      <feComposite id="seec622-feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+    <filter id="seec622_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="seec622_feGaussianBlur1" in="SourceAlpha" stdDeviation="6" result="feGaussianBlur1-out"/>
+      <feFlood id="seec622_feFlood1" flood-color="#eae7dc" flood-opacity="0.22" result="feFlood1-out"/>
+      <feComposite id="seec622_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="5" y="30" class="seec622-role-title seec622-filtered-1" fill="#eae7dc" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Hi</text>
+  <text x="5" y="30" class="seec622_role-title seec622_filtered-1" fill="#eae7dc" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Hi</text>
 </svg>

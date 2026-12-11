@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="110" viewBox="0 0 220 110" version="1.1">
-  <style id="sa0b706-svgwriter-theme" type="text/css">.sa0b706-role-background { fill:#24201b;stroke:none }
-.sa0b706-role-box { fill:#2f2a23;stroke:#615b54;stroke-width:1px }
-.sa0b706-role-shape { fill:#e0a37a;stroke:none }
-.sa0b706-role-title { fill:#e0a37a;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }</style>
-  <rect x="0" y="0" width="220" height="110" class="sa0b706-role-background" fill="#24201b" stroke="none"/>
-  <rect x="16" y="16" width="110" height="78" rx="8" class="sa0b706-role-box" fill="#2f2a23" stroke="#615b54" stroke-width="1px"/>
-  <circle cx="170" cy="55" r="30" class="sa0b706-role-shape" fill="#e0a37a" stroke="none"/>
-  <text x="30" y="60" class="sa0b706-role-title" fill="#e0a37a" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">dark</text>
+  <style id="sa0b706_svgwriter-theme" type="text/css">.sa0b706_role-background { fill:#24201b;stroke:none }
+.sa0b706_role-box { fill:#2f2a23;stroke:#615b54;stroke-width:1px }
+.sa0b706_role-shape { fill:#e0a37a;stroke:none }
+.sa0b706_role-title { fill:#e0a37a;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="220" height="110" class="sa0b706_role-background" fill="#24201b" stroke="none"/>
+  <rect x="16" y="16" width="110" height="78" rx="8" class="sa0b706_role-box" fill="#2f2a23" stroke="#615b54" stroke-width="1px"/>
+  <circle cx="170" cy="55" r="30" class="sa0b706_role-shape" fill="#e0a37a" stroke="none"/>
+  <text x="30" y="60" class="sa0b706_role-title" fill="#e0a37a" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">dark</text>
 </svg>

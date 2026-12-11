@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="83.3564" viewBox="-2.7631 4.1364 80.78 33.6676" version="1.1">
-  <style type="text/css">.sbfedad-filtered-1{filter:url(#sbfedad-filter1)}</style>
-  <style id="sbfedad-svgwriter-theme" type="text/css">.sbfedad-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.sbfedad_filtered-1{filter:url(#sbfedad_filter1)}</style>
+  <style id="sbfedad_svgwriter-theme" type="text/css">.sbfedad_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="sbfedad-filter1" x="-0.2742" y="-0.9" width="1.5483" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sbfedad-feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
-      <feOffset id="sbfedad-feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
-      <feFlood id="sbfedad-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sbfedad-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sbfedad-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="sbfedad_filter1" x="-0.2742" y="-0.9" width="1.5483" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sbfedad_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
+      <feOffset id="sbfedad_feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
+      <feFlood id="sbfedad_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sbfedad_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sbfedad_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="sbfedad-filtered-1">NEW</text>
+  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="sbfedad_filtered-1">NEW</text>
 </svg>
