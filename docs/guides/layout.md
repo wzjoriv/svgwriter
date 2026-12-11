@@ -376,8 +376,17 @@ box, `mode="fill"` stretches; `at="top_left"` and the other point names line it 
 ```python
 import svgwriter as svg
 
-logo = svg.group(svg.circle(0, 0, 30), svg.rect(20, -10, 80, 20))
-logo.fit(svg.BBox(0, 0, 60, 60))
+page = svg.Document(120, 70)
+box = svg.BBox(5, 5, 60, 60)
+page.rect(box.x, box.y, box.width, box.height, fill="none", stroke="gray", stroke_dasharray=3)
+logo = page.group(svg.circle(0, 0, 30), svg.rect(20, -10, 80, 20), fill="teal")   # hangs off the corner
+```
+
+Fitted into the dashed box, it shrinks to the box's width and sits centred in it:
+
+```python
+logo.fit(box)
+page
 print(logo.bbox)
 ```
 
