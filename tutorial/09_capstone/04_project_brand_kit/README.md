@@ -75,7 +75,7 @@ def sheet(hue: float = 40) -> svg.Document:
     name = doc.text(NAME, font_size=32, font_weight="bold", fill=palette.primary, font_family=FONT)
     name.bottom_left = mark.center_right + (20, 0)
     motto = doc.text("bread, every morning", font_size=15, font_style="italic", fill=palette.muted, font_family=FONT)
-    motto.top_left = name.bottom_left + (0, 10)
+    motto.below(name, gap=10, align="left")
     spot = mark.bottom_left + (0, 20)
     for color in (palette.primary, palette.accent, palette.primary.shade(0.4), palette.primary.tint(0.6)):
         swatch = doc.rect(width=30, height=30, rx=6, fill=color)
