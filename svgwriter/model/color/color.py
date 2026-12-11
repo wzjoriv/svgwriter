@@ -70,8 +70,14 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
             Drawable):
     """An sRGB color with straight alpha; every channel is a float in ``0..1``. Also many colours at once.
 
-    Colors are immutable, support ``+`` (even mix), ``*`` and ``/`` (scaling),
-    and iterate as ``r, g, b, a``.
+    A single colour is immutable and iterates as ``r, g, b, a``. ``+ - * /`` work channel by channel in the
+    colour's own space (:meth:`mix` and :meth:`scale` blend and scale); arrays index, slice and assign like numpy.
+
+    ``Color(values, space="srgb", *, alpha=None)`` (a single argument, or values and a space name) takes the colour
+    array form instead: `values` is colour text, a ``Color``, a list of colours, or channels of shape
+    ``(..., 3)`` in `space` (``(..., 4)`` with alpha last) in the CSS units of
+    :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that broadcasts against
+    the leading shape.
 
     Parameters
     ----------
@@ -87,12 +93,6 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     source : tuple of (str, tuple of float), optional
         The colour space and unclipped channels the color was given in, as set by
         :meth:`from_space`, CSS Color 4 text and mixing; None for plain sRGB. Defaults to None.
-
-    ``Color(values, space="srgb", *, alpha=None)`` (a single argument, or values and a space name) takes the colour
-    array form instead: `values` is colour text, a ``Color``, a list of colours, or channels of shape
-    ``(..., 3)`` in `space` (``(..., 4)`` with alpha last) in the CSS units of
-    :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that broadcasts against
-    the leading shape.
 
     Raises
     ------
