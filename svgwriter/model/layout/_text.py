@@ -10,8 +10,9 @@ from ..._internal._component import component
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._typography._variations import run_axes
-from ..elements import Text, TSpan
+from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
+from ..transform.matrix import Point
 from ._constants import CENTER, ELLIPSIS, END, LINE_HEIGHT, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
 from ._layout import Layout
 from ._lengths import edges, user_scale
@@ -50,7 +51,7 @@ def _width(style: tuple[object, ...], line: str) -> float:
 
 
 @component("text_block")
-class TextBlock(Layout):
+class TextBlock(Layout, BaselinePoints):
     """Text that breaks into lines to fit the width it is given, as real ``<text>`` with ``<tspan>`` lines.
 
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
@@ -82,6 +83,8 @@ class TextBlock(Layout):
     -----
     A word longer than the width stays whole on its own line. In a crowded :class:`HStack` a
     text block narrows down to its longest word before the row overflows.
+    ``baseline_left``, ``baseline_center`` and ``baseline_right`` sit on the first line's
+    baseline, so a block lines up with plain text by its baseline.
 
     Examples
     --------
@@ -282,6 +285,14 @@ class TextBlock(Layout):
         text = self._text()
         return [] if text is None else [child.text_content for child in text.children
                                         if isinstance(child, TSpan)]
+
+    def _baseline_point(self) -> Point:
+        """Start of the first line's baseline in the block's own coordinates."""
+        self.settle()
+        text = self._text()
+        if text is None:
+            return Point(0.0, 0.0)
+        return text.matrix.map(*text._baseline_point())
 
     def _text(self) -> Text | None:
         return next((child for child in self.slots if isinstance(child, Text)), None)

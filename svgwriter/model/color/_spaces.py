@@ -49,7 +49,6 @@ __all__ = [
     "lab_to_xyz_d50",
     "xyz_d50_to_lab",
     "Triple",
-    "cmyk_to_srgb",
     "hsv_to_srgb",
     "hwb_to_srgb",
     "lab_to_srgb",
@@ -193,12 +192,6 @@ def hwb_to_srgb(hue: float, white: float, black: float) -> Triple:
 def hsv_to_srgb(hue: float, saturation: float, value: float) -> Triple:
     """HSV (hue in degrees, saturation and value in 0..1) to sRGB."""
     return colorsys.hsv_to_rgb((hue % DEGREES) / DEGREES, saturation, value)
-
-
-def cmyk_to_srgb(cyan: float, magenta: float, yellow: float, black: float) -> Triple:
-    """The naive ``device-cmyk`` conversion of CSS Color 5: no profile, ink limits or black generation."""
-    r, g, b = (1 - min(1.0, c * (1 - black) + black) for c in (cyan, magenta, yellow))
-    return (r, g, b)
 
 
 Convert = Callable[[Sequence[float]], Triple]

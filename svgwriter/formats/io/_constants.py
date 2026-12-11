@@ -15,6 +15,8 @@ __all__ = [
     "CHUNKS_PER_YIELD",
     "COMPONENT_SAVED",
     "DEFAULT_ENCODING",
+    "DEVICE_MARKERS",
+    "ICC_MEDIA_TYPE",
     "FOREIGN_PREFIX",
     "LEADING_ATTRIBUTES",
     "NAMESPACE_DECLARATION",
@@ -26,6 +28,8 @@ __all__ = [
 CHUNKS_PER_YIELD: Final = 64
 
 DEFAULT_ENCODING = "utf-8"
+DEVICE_MARKERS: Final = ("device-cmyk(", "icc-color(")
+ICC_MEDIA_TYPE: Final = "data:application/vnd.iccprofile"
 FOREIGN_PREFIX = "ns"
 LEADING_ATTRIBUTES: Final = (
     "id", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "width", "height", "rx", "ry", "fx", "fy",

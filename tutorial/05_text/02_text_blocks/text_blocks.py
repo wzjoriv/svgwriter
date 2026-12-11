@@ -68,8 +68,9 @@ preview
 
 # %% [markdown]
 # The whole page: the headline across the top, the story in two columns under it with the photo card beside
-# them, and the quote under a rule. Each piece is placed from the one before it, so changing a size or the
-# margin moves the rest along.
+# them, and the quote under a rule. Each piece is placed from the one before it with `below` and `right_of`
+# (`align="left"` lines up left edges, `align="top"` top edges), so changing a size or the margin moves the rest
+# along. `svg.line(length=...)` draws a rule from the origin, ready to be placed the same way.
 
 # %%
 WIDTH, HEIGHT, MARGIN, COLUMN, GAP = 670, 260, 24, 200, 20
@@ -80,18 +81,15 @@ page = magazine.rect(width=WIDTH, height=HEIGHT, fill="white")
 headline = magazine.add(svg.TextBlock("Spring on the river", width=WIDTH - 2 * MARGIN, font_size=38,
                                       font_weight="bold", font_family=FONT, text_fill="#1c1917"))
 headline.top_left = page.top_left + (MARGIN, MARGIN)
-for index in range(2):
-    part = " ".join(words[index * half:(index + 1) * half])
-    column = magazine.add(svg.TextBlock(part, width=COLUMN, font_size=13, line_height=1.45, font_family=FONT,
-                                        text_fill="#292524"))
-    column.top_left = headline.bottom_left + (index * (COLUMN + GAP), 16)
-side = magazine.add(badge.clone())
-side.center_right = page.center_right + (-MARGIN, 0)
-rule = magazine.line(0, 0, 2 * COLUMN + GAP, 0, stroke="#d6d3d1")
-rule.top_left = (headline.left, column.bottom + 16)
-quote = magazine.add(svg.TextBlock(QUOTE, width=rule.bbox.width, align="center", font_size=16, font_style="italic",
-                                   font_family=FONT, text_fill="#78350f"))
-quote.top_left = rule.bottom_left + (0, 12)
+left, right = (magazine.add(svg.TextBlock(" ".join(words[index * half:(index + 1) * half]), width=COLUMN,
+                                          font_size=13, line_height=1.45, font_family=FONT, text_fill="#292524"))
+               for index in range(2))
+left.below(headline, gap=16, align="left")
+right.right_of(left, gap=GAP, align="top")
+magazine.add(badge.clone()).center_right = page.center_right - (MARGIN, 0)
+rule = magazine.add(svg.line(length=2 * COLUMN + GAP, stroke="#d6d3d1")).below(left, gap=16, align="left")
+magazine.add(svg.TextBlock(QUOTE, width=rule.bbox.width, align="center", font_size=16, font_style="italic",
+                           font_family=FONT, text_fill="#78350f")).below(rule, gap=12)
 magazine
 
 # %% [markdown]

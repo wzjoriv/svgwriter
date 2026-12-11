@@ -82,7 +82,8 @@ class GradientStops(_Host):
             One color shaped like `t` (``()`` for a number), in sRGB. Stop offsets are clamped and
             ordered as SVG specifies, ``stop-opacity`` becomes alpha, and colors blend straight
             (not premultiplied) in sRGB, or in linear light when ``color-interpolation`` is
-            ``linearRGB``.
+            ``linearRGB``. Stops all in one CMYK or profile space blend their inks linearly, as a
+            press shading does, and the result stays in that space.
 
         Raises
         ------

@@ -146,8 +146,10 @@ class TestArithmetic:
         np.testing.assert_allclose((grid * per_colour).channels, grid.channels * per_colour[:, None])
         np.testing.assert_allclose((1 - grid).channels, 1 - grid.channels)
         np.testing.assert_allclose((-grid).channels, -grid.channels)
-        np.testing.assert_allclose((grid - svg.colors.red).channels,
+        np.testing.assert_allclose((grid - svg.colors.red.to("oklch")).channels,
                                    grid.channels - svg.colors.red.to("oklch").channels)
+        with pytest.raises(TypeError, match="cannot subtract a srgb colour from a oklch colour"):
+            grid - svg.colors.red
 
     def test_alpha_comes_from_the_left(self):
         left = svg.Color(np.zeros((2, 3)), alpha=0.5)
