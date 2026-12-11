@@ -40,11 +40,10 @@ QUOTE = "The river does not hurry, yet it always arrives."
 quotes = svg.Document(540, 120)
 quotes.rect(0, 0, 540, 120, fill="white")
 for column, align in enumerate(("start", "center", "end")):
-    x = 20 + column * 175
-    quotes.rect(x, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
+    box = quotes.rect(20 + column * 175, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
     quote = svg.TextBlock(QUOTE, width=150, align=align, line_height=1.5, font_size=14, font_style="italic",
                           font_family=FONT, text_fill="#78350f")
-    quotes.add(quote).place(x, 24, at="top_left")
+    quotes.add(quote).top_left = box.top_left + (0, 8)
 quotes
 ```
 
@@ -80,8 +79,8 @@ note = svg.TextBlock("Snow on the far peaks feeds the river.", width=110, max_li
 note.top_center = frame.bottom_center + (0, 8)
 badge += note
 preview = svg.Document(160, 150)
-preview.rect(0, 0, 160, 150, fill="white")
-preview.add(badge.clone()).center = (80, 75)
+card = preview.rect(width=160, height=150, fill="white")
+preview.add(badge.clone()).center = card.center
 preview
 ```
 

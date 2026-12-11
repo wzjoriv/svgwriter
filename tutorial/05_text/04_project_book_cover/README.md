@@ -51,10 +51,11 @@ A deep green cover with a rising moon and a river of three soft waves.
 cover = svg.Document(WIDTH, HEIGHT)
 cover.rect(0, 0, WIDTH, HEIGHT, fill=svg.LinearGradient.vertical("#064e3b", INK))
 cover.circle(WIDTH * 0.7, 190, 70, fill=GOLD, opacity=0.9)
-for index in range(3):
-    y = 300 + index * 26
-    points = [(x, y + 6 * math.sin(x / 24 + index)) for x in range(0, WIDTH + 1, 4)]
-    cover.polyline(points, fill="none", stroke=PAPER, stroke_width=2, opacity=0.6 - index * 0.15)
+with cover.group() as river:
+    for index in range(3):
+        y = 300 + index * 26
+        points = [(x, y + 6 * math.sin(x / 24 + index)) for x in range(0, WIDTH + 1, 4)]
+        cover.polyline(points, fill="none", stroke=PAPER, stroke_width=2, opacity=0.6 - index * 0.15)
 cover
 ```
 
@@ -72,11 +73,11 @@ cover
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="360"></p>
 
-A line of letters that ride the waves: each letter moves up or down on its own.
+A line of letters under the river that ride the waves: each letter moves up or down on its own.
 
 ```python
-tagline = cover.text("a novel of high water", x=WIDTH / 2, y=400, font_size=18, text_anchor="middle",
-                     font_family=SERIF, font_style="italic", fill=PAPER)
+tagline = cover.text("a novel of high water", font_size=18, font_family=SERIF, font_style="italic", fill=PAPER)
+tagline.top_center = river.bottom_center + (0, 24)
 for index, letter in enumerate(tagline):
     letter.translate(0, 4 * math.sin(index / 1.5))
 cover
@@ -84,23 +85,26 @@ cover
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
 
-The blurb stops after three lines with an ellipsis, so a longer blurb can never spill off the cover.
+The blurb goes 16 units under the tagline and stops after three lines with an ellipsis, so a longer blurb can
+never spill off the cover.
 
 ```python
 blurb = svg.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
                       font_family=SERIF, text_fill="#a7f3d0")
-cover.add(blurb).place(WIDTH / 2, 420, at="top")
+cover.add(blurb).top_center = tagline.bottom_center + (0, 16)
 cover
 ```
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
 
-The author's name is cut out of a gold bar like a stencil, so the cover shows through the letters.
+The author's name is centred on a gold bar along the bottom and cut out of it like a stencil, so the cover
+shows through the letters.
 
 ```python
-name = svg.text(AUTHOR, x=WIDTH / 2, y=HEIGHT - 26, font_size=20, letter_spacing=4, text_anchor="middle",
-                font_family=FAMILY, font_weight="bold")
-cover += (svg.rect(0, HEIGHT - 52, WIDTH, 40) - name).update(fill=GOLD)
+bar = svg.rect(0, HEIGHT - 52, WIDTH, 40)
+name = svg.text(AUTHOR, font_size=20, letter_spacing=4, font_family=FAMILY, font_weight="bold")
+name.center = bar.center
+cover += (bar - name).update(fill=GOLD)
 cover
 ```
 

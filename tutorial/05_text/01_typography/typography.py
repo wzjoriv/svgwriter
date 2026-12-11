@@ -37,13 +37,14 @@ wave[0:10].rotate(-8)
 doc
 
 # %% [markdown]
-# Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3).
+# Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3). The word is centred on its
+# plate first (lesson 1.3).
 
 # %%
-stencil = svg.rect(20, 130, 380, 70, rx=10) - svg.text("STENCIL", x=210, y=187, font_size=56,
-                                                      font_family=SANS, font_weight="bold",
-                                                      text_anchor="middle")
-doc += stencil.update(fill="#1c1917")
+plate = svg.rect(20, 130, 380, 70, rx=10)
+word = svg.text("STENCIL", font_size=56, font_family=SANS, font_weight="bold")
+word.center = plate.center
+doc += (plate - word).update(fill="#1c1917")
 doc
 
 # %% [markdown]
