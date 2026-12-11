@@ -36,62 +36,20 @@ demos
 ```
 
 ```{toctree}
-:caption: Drawing
-:maxdepth: 1
+:caption: Guides
+:maxdepth: 2
 
-guides/geometry
-guides/paths
-guides/text
-guides/fonts
-guides/colors-and-images
-guides/filters
-guides/presets
-guides/units
-guides/layout
-guides/components
-guides/charts
-```
-
-```{toctree}
-:caption: Documents & output
-:maxdepth: 1
-
-guides/documents
-guides/themes
-guides/projects
-guides/rendering
-guides/export
-guides/batches
-guides/print-and-colour
-guides/diagrams-and-office
-guides/inkscape
-guides/logos
-```
-
-```{toctree}
-:caption: Motion
-:maxdepth: 1
-
-guides/animation
-guides/scenes-and-video
-guides/widgets
-```
-
-```{toctree}
-:caption: Extending
-:maxdepth: 1
-
-guides/extending
-guides/extensions
+sections/drawing
+sections/output
+sections/motion
+sections/extending
 ```
 
 ```{toctree}
 :caption: Explanation
-:maxdepth: 1
+:maxdepth: 2
 
-explanation/design
-explanation/architecture
-explanation/conformance
+sections/explanation
 ```
 
 ```{toctree}
@@ -104,9 +62,7 @@ Command line <reference/cli>
 
 ```{toctree}
 :caption: Contributing
-:maxdepth: 1
+:maxdepth: 2
 
-contributing
-development/tools
-development/api-policy
+sections/contributing
 ```
