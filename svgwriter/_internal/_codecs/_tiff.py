@@ -73,9 +73,9 @@ def encode_tiff(pixels: np.ndarray, space: str = "RGB", *, dpi: float, profile: 
     if space not in TIFF_PHOTOMETRIC:
         raise ValueError(f"TIFF pixels must be RGB or CMYK, got {space!r}")
     rows, columns, samples = pixels.shape
-    alpha = space == "RGB" and samples == len(space) + 1
+    alpha = samples == len(space) + 1
     if samples != len(space) + alpha:
-        raise ValueError(f"{space} TIFF pixels need {len(space)} channels{' or 4' if space == 'RGB' else ''}, got {samples}")
+        raise ValueError(f"{space} TIFF pixels need {len(space)} or {len(space) + 1} channels, got {samples}")
     strip = zlib.compress(np.ascontiguousarray(pixels, dtype=np.uint8).tobytes())
     resolution = [round(dpi * TIFF_RESOLUTION_DENOMINATOR), TIFF_RESOLUTION_DENOMINATOR]
     fields: list[tuple[str, str, list[int] | bytes]] = [
@@ -148,8 +148,8 @@ def _unpack_bits(strip: bytes) -> bytes:
     return bytes(out)
 
 
-def decode_tiff(data: bytes) -> np.ndarray:
-    """Decode the first image of a baseline 8-bit TIFF to ``uint8`` RGB or RGBA pixels.
+def decode_tiff(data: bytes) -> tuple[np.ndarray, str, bytes | None]:
+    """Decode the first image of a baseline 8-bit TIFF to ``uint8`` pixels, keeping CMYK ink as stored.
 
     Parameters
     ----------
@@ -158,8 +158,9 @@ def decode_tiff(data: bytes) -> np.ndarray:
 
     Returns
     -------
-    numpy.ndarray
-        ``(H, W, 3)`` or, with an alpha channel, ``(H, W, 4)`` pixels; CMYK ink is converted naively.
+    tuple
+        ``(pixels, space, profile)``: ``(H, W, 3)`` RGB or ``(H, W, 4)`` CMYK ``uint8`` values with any alpha
+        channel last, ``"RGB"`` or ``"CMYK"``, and the embedded ICC profile or None. Grey is spread to RGB.
 
     Raises
     ------
@@ -171,8 +172,9 @@ def decode_tiff(data: bytes) -> np.ndarray:
     >>> import numpy as np
     >>> from svgwriter._internal._codecs._tiff import decode_tiff, encode_tiff
     >>> pixels = np.arange(24, dtype=np.uint8).reshape(2, 3, 4)
-    >>> bool((decode_tiff(encode_tiff(pixels, dpi=96)) == pixels).all())
-    True
+    >>> decoded, space, profile = decode_tiff(encode_tiff(pixels, "CMYK", dpi=96))
+    >>> bool((decoded == pixels).all()), space, profile
+    (True, 'CMYK', None)
     """
     order = _BYTE_ORDERS.get(bytes(data[:4]))
     if order is None:
@@ -197,12 +199,12 @@ def decode_tiff(data: bytes) -> np.ndarray:
             raise ValueError(f"TIFF compression {compression} cannot be read")
         strips.append(strip)
     pixels = np.frombuffer(b"".join(strips), np.uint8)[:rows * columns * samples].reshape(rows, columns, samples)
+    icc = fields.get(tags["icc"])
+    profile = bytes(icc) if icc else None
     if photometric == TIFF_PHOTOMETRIC["CMYK"]:
-        ink = pixels[..., :4].astype(np.float32) / 255
-        rgb = (1 - ink[..., :3]) * (1 - ink[..., 3:4])
-        return np.round(rgb * 255).astype(np.uint8)
+        return np.ascontiguousarray(pixels[..., :5]), "CMYK", profile
     if photometric in _PHOTOMETRIC_GRAY:
         grey = pixels[..., :1] if photometric else 255 - pixels[..., :1]
         rest = pixels[..., 1:2]
-        return np.concatenate([np.repeat(grey, 3, axis=2), rest], axis=2)
-    return np.ascontiguousarray(pixels[..., :4])
+        return np.concatenate([np.repeat(grey, 3, axis=2), rest], axis=2), "RGB", profile
+    return np.ascontiguousarray(pixels[..., :4]), "RGB", profile

@@ -227,3 +227,23 @@ def test_bound_colour_edits_plates_in_place():
     img.color[0, 0] = svg.Color("red")
     assert img.color.space == "cmyk" and img.to_array()[0, 0, 3] == pytest.approx(0.0, abs=1e-3)
     assert img.color.lighten(0.1).space == "cmyk"
+
+
+def test_cmyk_tiff_keeps_plates_through_an_edit(cmyk_profile):
+    values = np.random.default_rng(5).integers(0, 256, (3, 4, 4)).astype(np.uint8)
+    pixels = Pixels.from_array(values, profile=cmyk_profile)
+    tiff = pixels.encode("tiff")
+    opened = Pixels.decode(tiff)
+    assert opened.color.space.profile is not None
+    assert (np.rint(opened.to_array() * 255).astype(np.uint8) == values).all()
+    opened.color["k"] *= 0.5
+    again = Pixels.decode(opened.encode("tiff"))
+    stored = np.rint(again.to_array() * 255).astype(np.uint8)
+    assert (stored[..., :3] == values[..., :3]).all()
+    assert (stored[..., 3] == np.rint(values[..., 3] / 2)).mean() > 0.9
+
+
+def test_plain_cmyk_tiff_reopens_as_cmyk():
+    pixels = Pixels.from_array(np.full((1, 2, 4), 0.5), space="cmyk", alpha=0.5)
+    opened = Pixels.decode(pixels.encode("tiff"))
+    assert opened.color.space == "cmyk" and opened.alpha == pytest.approx(0.5, abs=0.01)

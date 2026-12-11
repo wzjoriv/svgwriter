@@ -18,6 +18,7 @@ from ._constants import DATA_URI_PREFIX, JPEG_MAGIC
 
 if TYPE_CHECKING:
     from ....types import AlphaLike, ArrayLike
+    from ...color import ColorSpace
     from ._pixels import Pixels
 
 __all__ = ["PixelFiles", "data_uri_bytes"]
@@ -34,19 +35,22 @@ class PixelFiles:
         _original: bytes | None
         _digest: bytes | None
         _embed: int | None
+        _space: ColorSpace
 
         @classmethod
-        def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None) -> Pixels: ...
+        def from_array(cls, array: ArrayLike, alpha: AlphaLike | None = None, *, space: str = "srgb",
+                       profile: bytes | None = None) -> Pixels: ...
         def _raw(self) -> np.ndarray: ...
         def _opaque(self) -> bool: ...
         def rgba(self) -> np.ndarray: ...
 
     @classmethod
     def decode(cls, data: bytes, *, profile: bytes | str | None = None, intent: str | None = None) -> Pixels:
-        """Decode encoded image bytes into sRGB.
+        """Decode encoded image bytes.
 
         Embedded colour information (ICC profile, PNG ``gAMA``/``cHRM``) is applied, so the
-        pixels look as the file intends. ICC profiles go through LittleCMS.
+        pixels look as the file intends. ICC profiles go through LittleCMS. A CMYK TIFF keeps its
+        ink values, in the space of its embedded profile (or `profile`), or ``"cmyk"`` without one.
 
         Parameters
         ----------
@@ -84,7 +88,11 @@ class PixelFiles:
         if is_pnm(data):
             return cls.from_array(decode_pnm(data))
         if is_tiff(data):
-            return cls.from_array(decode_tiff(data))
+            pixels, space, embedded = decode_tiff(data)
+            if space != "CMYK":
+                return cls.from_array(pixels)
+            chosen = profile if isinstance(profile, bytes) else embedded
+            return cls.from_array(pixels, space="cmyk") if chosen is None else cls.from_array(pixels, profile=chosen)
         return cls.from_array(_profiled_rgba(data, profile, intent))
 
     def keep_source(self, data: bytes) -> Pixels:
@@ -172,8 +180,9 @@ class PixelFiles:
 
         Parameters
         ----------
-        format : {"png", "jpeg", "webp", "bmp", "gif", "ppm"}, optional
-            Output format. Defaults to ``"png"``.
+        format : {"png", "jpeg", "webp", "bmp", "gif", "ppm", "tiff"}, optional
+            Output format. Defaults to ``"png"``. A TIFF of CMYK pixels holds their ink values and
+            profile; every other format holds the sRGB view.
         quality : int, optional
             Compression quality for lossy formats; ignored by BMP, GIF and PPM. Defaults to 90.
 
@@ -193,10 +202,29 @@ class PixelFiles:
         from ...._internal._codecs._rgba import to_uint8
         from ....ops.render import encode
 
+        if format.lower() in ("tif", "tiff"):
+            return self._tiff()
         encoder = ENCODERS.get(format.lower())
         if encoder is not None:
             return encoder(to_uint8(self.rgba()))
         return encode(self.rgba(), format, quality=quality)
+
+    def _tiff(self) -> bytes:
+        """A TIFF: CMYK ink with its profile for ink pixels, else RGB(A) from the sRGB view."""
+        from ...._internal._codecs._rgba import to_uint8
+        from ...._internal._codecs._tiff import encode_tiff
+        from ...._internal._constants import PX_PER_INCH
+
+        space = self._space
+        ink = space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black"))
+        if not ink:
+            rgba = to_uint8(self.rgba())
+            return encode_tiff(rgba[..., :3] if self._opaque() else rgba, dpi=PX_PER_INCH)
+        values = np.clip(np.rint(self._raw() * 255), 0, 255).astype(np.uint8)
+        if not self._opaque():
+            values = np.concatenate([values, to_uint8(self.rgba())[..., 3:]], axis=2)
+        return encode_tiff(values, "CMYK", dpi=PX_PER_INCH,
+                           profile=space.profile.to_bytes() if space.profile is not None else None)
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """Serialize as a ``data:`` URI.
