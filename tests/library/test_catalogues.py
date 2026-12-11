@@ -37,8 +37,8 @@ def _drawing(kind: str, name: str) -> svg.Document:
 @pytest.mark.parametrize(("kind", "name"), ENTRIES)
 class TestEveryPreset:
     def test_listed_and_named(self, kind: str, name: str) -> None:
-        assert name in svg.registry.KINDS[kind].list()
-        assert getattr(CATALOGUES[kind], name) is svg.registry.KINDS[kind].get(name)
+        assert name in getattr(svg.registry, kind).list()
+        assert getattr(CATALOGUES[kind], name) is getattr(svg.registry, kind).get(name)
 
     def test_writes_wellformed_svg(self, kind: str, name: str) -> None:
         wellformed(_drawing(kind, name).to_string())
@@ -94,7 +94,7 @@ class TestCatalogues:
             with pytest.raises(TypeError, match=f"{kind} 'broken' returned Circle"):
                 broken()
         finally:
-            svg.registry.KINDS[kind].unregister("broken")
+            getattr(svg.registry, kind).unregister("broken")
 
     def test_taken_name_names_the_owner(self) -> None:
         with pytest.raises(ValueError, match="built in"):

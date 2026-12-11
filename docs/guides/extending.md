@@ -49,7 +49,7 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 
 The catalogues you browse (`svg.effects`, `svg.patterns`, `svg.themes`, `svg.formats`, ...) look entries
 up, built-in and registered alike; adding one always goes through `svg.registry.<kind>`.
-`svg.registry.KINDS` maps each preset kind to its registry.
+`getattr(svg.registry, kind)` is the registry of a kind held in a variable.
 
 ## The registries
 
@@ -134,7 +134,7 @@ doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and r
 
 for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "bricks"),
                    ("interaction", "glow"), ("font", "Brand Serif")]:
-    svg.registry.KINDS[kind].unregister(name)
+    getattr(svg.registry, kind).unregister(name)
 ```
 
 ## Animations

@@ -7,7 +7,7 @@ import sys
 import pytest
 
 import svgwriter as svg
-from svgwriter.motion.video.behaviors import bob, breathe, wiggle
+from svgwriter.motion.video.per_frame import bob, breathe, wiggle
 
 
 def sway(element: svg.Element, seconds: float, *, angle: float = 10.0) -> None:
@@ -144,9 +144,9 @@ class TestAttach:
         assert "hover" not in svg.registry.animation.list()
 
     def test_by_name_outside_a_scene(self) -> None:
-        with pytest.raises(ValueError, match="runs in a scene"):
+        with pytest.raises(ValueError, match=r"runs only in a Scene: call it .* inside the Scene's build\(\), or use a SMIL animation"):
             svg.rect(0, 0, 4, 4).animate.wiggle()
-        with pytest.raises(ValueError, match="runs in a scene"):
+        with pytest.raises(ValueError, match=r"runs only in a Scene: call it .* inside the Scene's build\(\), or use a SMIL animation"):
             svg.Document(10, 10).rect(0, 0, 4, 4).animate.wiggle()
 
     def test_unknown_name_suggests(self) -> None:

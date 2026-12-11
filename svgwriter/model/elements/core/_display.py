@@ -133,7 +133,7 @@ class Displayable(_Host):
             return None
 
     def __str__(self) -> str:
-        return self.to_string(xml_declaration=False, pretty=False)
+        return self.to_string(xml_declaration=False, pretty=False, reopen=False)
 
     def __repr__(self) -> str:
         shown = " ".join(f"{k}={format_value(v)!r}" for k, v in self.attributes.items())

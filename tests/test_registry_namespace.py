@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import KINDS
 
 
 def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
@@ -50,8 +51,8 @@ ENTRIES: dict[str, Any] = {
 
 
 def test_every_kind_is_reachable_by_name() -> None:
-    assert set(svg.registry.KINDS) == {*ENTRIES, "size", "font", "interpolator", "event"}
-    for kind, registry in svg.registry.KINDS.items():
+    assert set(KINDS) == {*ENTRIES, "size", "font", "interpolator", "event"}
+    for kind, registry in KINDS.items():
         assert getattr(svg.registry, kind) is registry and registry.kind == kind
         assert registry.adds == f"svg.registry.{kind}" and registry.group == f"svgwriter.{kind}"
     assert "registry" in svg.__all__ and "registry" in dir(svg)
@@ -110,3 +111,9 @@ def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPat
         assert "zz_plugin" in registry.list() and registry.get("zz_plugin") is not None
     finally:
         registry.unregister("zz_plugin")
+
+
+def test_the_namespace_lists_only_the_registries_and_event() -> None:
+    names = set(dir(svg.registry))
+    assert names == {*KINDS, "callout", "component", "format", "project_preset", "renderer", "theme", "Event"}
+    assert all(name.islower() or name == "Event" for name in names)

@@ -293,7 +293,7 @@ class TestRenderAndOutlineCommands:
         assert path is not None and path.bbox.x >= 3.9
 
 
-def test_scene_at_combines_behaviors_update_and_smil() -> None:
+def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
     class Mixed(svg.Scene):
         width, height = 20, 20
 

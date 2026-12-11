@@ -28,7 +28,7 @@ def presets():
     yield integration_badge
     for kind, name in (("shape", "integration_badge"), ("animation", "integration_pop"),
                        ("animation", "integration_slide"), ("size", "integration-card")):
-        svg.registry.KINDS[kind].unregister(name)
+        getattr(svg.registry, kind).unregister(name)
 
 
 def scene(badge):

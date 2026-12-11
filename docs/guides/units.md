@@ -97,11 +97,13 @@ print(svg.units.grad(100).to("deg"))                         # 90deg
 
 `svg.length(value, unit)` and `svg.angle(value, unit)` take the unit as text, spelled short or in full
 (`"mm"`, `"millimetres"`, `"inches"`, `"degrees"`, `"gon"`, `"turns"`, ...); output always uses the
-short suffix.
+short suffix. Text also takes units with no factory, written in the nearest unit: lengths `dm`, `dam`,
+`hm`, `nm` and `twip` (a twentieth of a point), angles `arcmin` (`'`), `arcsec` (`"`), `mrad`, `urad`,
+`nrad` and `right` (a right angle), each spelled short or in full (`"arcminutes"`, `"nanometres"`, ...).
 
 ```python
 print(svg.length(1.2, "metres"), svg.length(2, "ft"), svg.Length.parse("3 inches"))
-print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"))
+print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"), svg.Angle.parse("30'"))
 ```
 
 `em`, `ex` and `%` only combine with themselves, because converting them needs a font size or a

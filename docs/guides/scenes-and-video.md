@@ -129,7 +129,7 @@ class Garden(svg.Scene):
     def build(self, doc):
         stem = doc.rect(76, 30, 8, 60, fill="seagreen", anchor="bottom")
         stem.animate.sway(angle=15)                        # by name, once it is in the scene
-        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.behaviors.bob, height=6)
+        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.per_frame.bob, height=6)
 
     def update(self, seconds):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
@@ -148,7 +148,7 @@ the order they were attached, all before `update(seconds)`, so `update` sees the
 `element.home` is a copy of the element taken when its first per-frame animation is attached. Start each frame
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in per-frame animations `wiggle`, `bob` and `breathe` (in `svg.video.behaviors`) work this way,
+built-in per-frame animations `wiggle`, `bob` and `breathe` (in `svg.video.per_frame`) work this way,
 about the element's anchor. They share `svg.registry.animation` with the keyframe animations, so one
 `list()`, one set of names and one unknown-name error cover both, and `name=` and `replace=True` work as
 for any registry.

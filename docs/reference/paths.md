@@ -105,11 +105,6 @@ effects (see the [Presets guide](../guides/presets.md)).
 ## Preset functions
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.registry
-   :members:
-```
-
-```{eval-rst}
 .. automodule:: svgwriter.library.paths
    :members:
 ```

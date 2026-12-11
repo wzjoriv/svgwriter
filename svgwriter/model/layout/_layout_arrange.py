@@ -4,23 +4,21 @@ Arranging a layout: the abstract `arrange()` hook and the pass that sizes the la
 
 from __future__ import annotations
 
+import inspect
 from abc import abstractmethod
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from ..._internal._generation import generation
 from ..._internal._typing import Self
 from ..elements.core import Element
 from ._constants import TOLERANCE
+from ._layout_children import LayoutChildren
+from ._layout_state import LayoutState
 from ._lengths import Edges, edges, relative, resolve, user_scale
 from ._measure import _child_bbox, move
 from ._pass import current, layout_pass, open_pass
 from ._pins import PIN, pin_points
 from ._sizing import constrain, prepare
-
-if TYPE_CHECKING:
-    pass
-from ._layout_children import LayoutChildren
-from ._layout_state import LayoutState
 
 __all__ = ['LayoutArranging']
 
@@ -77,6 +75,18 @@ class LayoutArranging(LayoutChildren):
         >>> Row(svg.rect(0, 0, 4, 2), svg.rect(0, 0, 6, 3)).bbox
         BBox(x=0.0, y=0.0, width=10.0, height=3.0)
         """
+
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        super().__init_subclass__(**kwargs)
+        arrange = vars(cls).get("arrange")
+        if not inspect.isfunction(arrange):
+            return
+        try:
+            inspect.signature(arrange).bind(None, [], None, None)
+        except TypeError:
+            raise TypeError(f"{cls.__name__}.arrange{inspect.signature(arrange)} has the wrong signature; write "
+                            "def arrange(self, children, width, height), which places the children and returns "
+                            "the content's width and height") from None
 
     def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         missing = _abstract(cls)

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._constants import COLOR_ALIASES
 from ..._internal._drawable import Drawable, color_swatch
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
@@ -27,7 +26,7 @@ from ._construct import ColorConstructors
 from ._css import ColorText
 from ._difference import ColorDifference
 from ._maths import ColorMaths
-from ._named import NAMED_COLORS
+from ._named import NAMED_COLORS, standard_name
 from ._parsing import color_function
 from ._tones import ColorTones
 
@@ -314,7 +313,7 @@ def parse_color(text: str) -> Color:
     if match:
         icc = match.group(1)
         source = source[: match.start()]
-    lowered = COLOR_ALIASES.get(source.lower(), source.lower())
+    lowered = standard_name(source).lower()
     if lowered in NAMED_COLORS:
         r, g, b = NAMED_COLORS[lowered]
         return replace(Color.from_uint8(r, g, b), icc=icc, name=lowered)

@@ -100,3 +100,18 @@ def test_settle_arranges_now():
     row = svg.HStack(a, b, gap=2)
     assert row.settle() is row
     assert b.matrix.map(0, 0) == svg.Point(12, 0)
+
+
+@pytest.mark.parametrize("arrange", [lambda self: (0, 0), lambda self, children: (0, 0),
+                                     lambda self, children, width, height, extra: (0, 0)])
+def test_arrange_with_the_wrong_signature_fails_at_class_creation(arrange) -> None:
+    with pytest.raises(TypeError, match=r"write def arrange\(self, children, width, height\)"):
+        type("Bad", (svg.Layout,), {"arrange": arrange})
+
+
+def test_arrange_may_take_extra_optional_parameters() -> None:
+    class Loose(svg.Layout):
+        def arrange(self, children, width, height, *rest, scale=1.0):
+            return 0.0, 0.0
+
+    assert Loose().bbox.width == 0

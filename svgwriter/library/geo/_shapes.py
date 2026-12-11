@@ -101,7 +101,7 @@ def _subpaths(data: PathData, tolerance: float) -> list[tuple[Ring, bool]]:
             else:
                 radius = max(arc.rx, arc.ry)
                 steps = _steps(radius * arc.sweep ** 2 / 8, tolerance) if radius else 1
-                points.extend((arc.point_at(i / steps).x, arc.point_at(i / steps).y) for i in range(1, steps))
+                points.extend((arc.at(i / steps).x, arc.at(i / steps).y) for i in range(1, steps))
                 points.append(end)
         current = end
     if len(points) > 1:

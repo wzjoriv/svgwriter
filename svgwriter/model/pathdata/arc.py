@@ -62,7 +62,7 @@ class CenterArc(Drawable):
 
         return center_arc_picture(self)
 
-    def point_at(self, t: float) -> Point:
+    def at(self, t: float) -> Point:
         """Return the point at parameter `t` along the arc.
 
         Parameters
@@ -80,7 +80,7 @@ class CenterArc(Drawable):
         >>> from svgwriter.model.pathdata import endpoint_to_center
         >>> from svgwriter.model.transform import Point
         >>> arc = endpoint_to_center(Point(0, 0), Point(10, 0), 5, 5, 0, False, True)
-        >>> p = arc.point_at(0.5)
+        >>> p = arc.at(0.5)
         >>> round(p.x, 6), round(p.y, 6)
         (5.0, -5.0)
         """
@@ -112,7 +112,7 @@ class CenterArc(Drawable):
         >>> len(arc.sample(4))
         5
         """
-        return [self.point_at(i / count) for i in range(count + 1)]
+        return [self.at(i / count) for i in range(count + 1)]
 
 
 def _angle(ux: float, uy: float, vx: float, vy: float) -> float:

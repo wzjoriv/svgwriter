@@ -22,6 +22,7 @@ __all__ = [
     "SAME_POINT",
     "SHOUT_SPIKES",
     "THOUGHT_DOTS",
+    "THOUGHT_CLEARANCE",
     "CALLOUT_TAIL_RATIO",
     "CROSS_THICKNESS_RATIO",
     "DASH_PATTERN",
@@ -134,6 +135,8 @@ CLOUD_BUMP: Final = 14.0
 """About how far apart the bumps of a ``"thought"`` cloud are, in user units."""
 THOUGHT_DOTS: Final = (0.45, 0.3, 0.18)
 """The radii of a ``"thought"`` trail's circles, as fractions of the cloud bump, largest first."""
+THOUGHT_CLEARANCE: Final = 0.15
+"""The gap between a ``"thought"`` cloud and its trail's first circle, as a fraction of the cloud bump."""
 SHOUT_SPIKES: Final = 16
 """How many points a ``"shout"`` burst has around its box."""
 ROUND_RADIUS: Final = 0.4

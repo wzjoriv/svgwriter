@@ -22,6 +22,7 @@ attributes
 units
 paths
 presets
+registry
 theme
 video
 widgets

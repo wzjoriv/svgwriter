@@ -29,52 +29,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Final
 
-from ..._internal._component import COMPONENTS, ComponentRegistry
-from ..._internal._presets import (
-    ANIMATIONS,
-    CONVERTERS,
-    EFFECTS,
-    EVENTS,
-    FILTERS,
-    FONTS,
-    GRADIENTS,
-    INTERACTIONS,
-    INTERPOLATORS,
-    KINDS,
-    MARKERS,
-    PATH_EFFECTS,
-    PATTERNS,
-    SHAPES,
-    SIZES,
-    AnimationPresets,
-    ConverterPresets,
-    DefinitionPresets,
-    EffectPresets,
-    Event,
-    EventPresets,
-    FontPresets,
-    InteractionPresets,
-    InterpolatorPresets,
-    PathEffectPresets,
-    ShapePresets,
-    SizePresets,
-)
+from ..._internal import _presets
+from ..._internal._component import COMPONENTS as _COMPONENTS
+from ..._internal._presets import Event
 
-animation: Final = ANIMATIONS
-shape: Final = SHAPES
-size: Final = SIZES
-pattern: Final = PATTERNS
-filter: Final = FILTERS  # noqa: A001
-gradient: Final = GRADIENTS
-marker: Final = MARKERS
-effect: Final = EFFECTS
-interaction: Final = INTERACTIONS
-path_effect: Final = PATH_EFFECTS
-interpolator: Final = INTERPOLATORS
-font: Final = FONTS
-event: Final = EVENTS
-converter: Final = CONVERTERS
-component: Final = COMPONENTS
+animation: Final = _presets.ANIMATIONS
+shape: Final = _presets.SHAPES
+size: Final = _presets.SIZES
+pattern: Final = _presets.PATTERNS
+filter: Final = _presets.FILTERS  # noqa: A001
+gradient: Final = _presets.GRADIENTS
+marker: Final = _presets.MARKERS
+effect: Final = _presets.EFFECTS
+interaction: Final = _presets.INTERACTIONS
+path_effect: Final = _presets.PATH_EFFECTS
+interpolator: Final = _presets.INTERPOLATORS
+font: Final = _presets.FONTS
+event: Final = _presets.EVENTS
+converter: Final = _presets.CONVERTERS
+component: Final = _COMPONENTS
 
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
@@ -95,20 +68,7 @@ _LAZY: Final = {
 }
 
 __all__ = [
-    "KINDS",
-    "AnimationPresets",
-    "ComponentRegistry",
-    "ConverterPresets",
-    "DefinitionPresets",
-    "EffectPresets",
     "Event",
-    "EventPresets",
-    "FontPresets",
-    "InteractionPresets",
-    "InterpolatorPresets",
-    "PathEffectPresets",
-    "ShapePresets",
-    "SizePresets",
     "animation",
     "callout",
     "component",
