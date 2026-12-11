@@ -6,6 +6,7 @@ from importlib import metadata
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._presets import KINDS
 from svgwriter._internal._registry import Registry
 from svgwriter.formats._format import FORMATS
 
@@ -87,7 +88,7 @@ class TestRegistry:
 
     def test_every_registry_lives_under_svg_registry(self) -> None:
         found = set(map(id, _kinds().values()))
-        for registry in (*svg.registry.KINDS.values(), FORMATS, svg.registry.theme, svg.registry.renderer,
+        for registry in (*KINDS.values(), FORMATS, svg.registry.theme, svg.registry.renderer,
                          svg.registry.project_preset):
             assert id(registry) in found
         assert {"format", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())
@@ -146,3 +147,14 @@ def test_every_access_style_raises_the_same_error() -> None:
 def test_accessors_list_presets_not_plumbing() -> None:
     names = dir(svg.rect(0, 0, 1, 1).effect)
     assert "neon" in names and "apply" in names and "registry" not in names and "target" not in names
+
+
+@pytest.mark.parametrize("make", [lambda: svg.Callout("x", shape="zzz"), lambda: svg.paths.callout(0, 0, 1, 1, tail=(5, 5), shape="zzz")])
+def test_unknown_callout_shape_lists_every_preset(make) -> None:
+    with pytest.raises(svg.errors.UnknownNameError) as raised:
+        make()
+    assert all(repr(name) in str(raised.value) for name in svg.registry.callout.list())
+
+
+def test_large_registry_suggests_without_listing_every_name() -> None:
+    assert "one of" not in svg.registry.effect.unknown("neonn")

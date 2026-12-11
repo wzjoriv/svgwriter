@@ -1,19 +1,19 @@
-"""# Per-frame animations
+# Per-frame animations
 
 You will build: a workshop of turning gears, a wobbling sign and a counter, written once in Python and saved
 as an SVG that plays in any browser.
 
-Run it from this folder with ``python behaviors.py``, or open ``behaviors.ipynb``.
-"""
+Run it from this folder with ``python per_frame.py``, or open ``per_frame.ipynb``.
 
+```python
 import svgwriter as svg
+```
 
-# %% [markdown]
-# A per-frame animation is a function that sets up a shape for a given time; a scene runs it before every
-# frame. `@svg.registry.animation(per_frame=True)` gives it a name, so any shape can use it as
-# `shape.animate.turn()`, beside the ready-made animations. `element.home` is the shape as it started.
+A per-frame animation is a function that sets up a shape for a given time; a scene runs it before every
+frame. `@svg.registry.animation(per_frame=True)` gives it a name, so any shape can use it as
+`shape.animate.turn()`, beside the ready-made animations. `element.home` is the shape as it started.
 
-# %%
+```python
 INK = "#1f2937"
 PAPER = "#f8fafc"
 STEEL = "#64748b"
@@ -25,13 +25,12 @@ def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
     """Turn about the anchor at *speed* degrees per second."""
     element.matrix = element.home.matrix
     element.rotate(speed * seconds)
+```
 
+The scene gives each shape its animation in `build`: the gears turn, and the sign uses the built-in
+`wiggle`. `update` still runs on every frame for anything else, here a clock showing the time.
 
-# %% [markdown]
-# The scene gives each shape its animation in `build`: the gears turn, and the sign uses the built-in
-# `wiggle`. `update` still runs on every frame for anything else, here a clock showing the time.
-
-# %%
+```python
 class Workshop(svg.Scene):
     width, height, fps, duration = 320, 180, 24, 2.0
 
@@ -52,17 +51,23 @@ class Workshop(svg.Scene):
 
 workshop = Workshop()
 workshop
+```
 
-# %% [markdown]
-# `bake()` turns the Python motion into animation a browser can play on its own, and saving the scene
-# as `.svg` or `.pptx` does the same. Next: [7.3 Scenes and video](../03_scenes/scenes.py) moves shapes frame by frame
-# and renders video.
+<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
 
-# %%
+`bake()` turns the Python motion into animation a browser can play on its own, and saving the scene
+as `.svg` or `.pptx` does the same. Next: [7.3 Scenes and video](../03_scenes/) moves shapes frame by frame
+and renders video.
+
+```python
 baked = workshop.bake()
 baked.at(1.0)
+```
 
-# %%
+<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
+
+```python
 if __name__ == "__main__":
     workshop.save("02_workshop.svg")
     workshop.save("02_workshop.pptx")
+```

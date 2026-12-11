@@ -591,3 +591,10 @@ def test_pptx_text_boxes_reopen_as_themselves() -> None:
 def _rounded(text: str) -> str:
     """The markup with numbers to 2 decimals: reopening may move a turned child by the last saved digit."""
     return re.sub(r"-?\d+\.\d+", lambda found: f"{float(found.group()):.2f}", text)
+
+
+def test_str_hides_the_reopen_data_that_saved_files_keep() -> None:
+    callout = svg.Callout("hi")
+    assert "svgwriter:" not in str(callout)
+    assert 'svgwriter:component="callout"' in callout.to_string()
+    assert "svgwriter:" not in callout.to_string(reopen=False)

@@ -91,7 +91,7 @@ def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     >>> _resolve_renderer("nope")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown renderer 'nope' (svg.registry.renderer adds one)
+    svgwriter.errors.UnknownNameError: unknown renderer 'nope'; it is one of 'skia' (svg.registry.renderer adds one)
     """
     if callable(renderer):
         return renderer

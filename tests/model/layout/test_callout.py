@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import warnings
 
 import pytest
@@ -126,3 +127,18 @@ def test_bubble_is_the_paths_callout(shape: str) -> None:
     tip = (width + 20, height / 2 + 6)
     expected = svg.paths.callout(0, 0, width, height, tail=tip, shape=shape, corner_radius=5)
     assert say.parts.bubble.d == expected.d
+
+
+@pytest.mark.parametrize("size", [(80, 40), (30, 20), (200, 60)])
+@pytest.mark.parametrize("tail", [(-20, 70), (40, 90), (150, -40), (-60, 20), (270, 130)])
+def test_thought_trail_sits_clear_of_the_cloud(size, tail) -> None:
+    from svgwriter.library.paths._callouts import thought
+    from svgwriter.model.pathdata.data import BBox
+
+    pieces = ["M" + piece for piece in str(thought(BBox(0, 0, *size), tail, 8).d).split("M") if piece]
+    cloud = svg.Path(pieces[0])
+    outline = [cloud.at(i / 600) for i in range(600)]
+    for piece in pieces[1:]:
+        box = svg.Path(piece).bbox
+        cx, cy, r = box.x + box.width / 2, box.y + box.height / 2, box.width / 2
+        assert min(math.hypot(x - cx, y - cy) for x, y in outline) > r

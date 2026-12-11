@@ -21,7 +21,7 @@ def halfway(a, b, t):
 def test_builtins_are_registered_in_order():
     assert svg.registry.interpolator.list()[:8] == [
         "number", "matrix", "path", "array", "batch", "element", "sequence", "color"]
-    assert svg.registry.KINDS["interpolator"] is INTERPOLATORS
+    assert svg.registry.interpolator is INTERPOLATORS
 
 
 def test_importing_the_library_first_keeps_builtins_built_in():

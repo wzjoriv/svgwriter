@@ -29,16 +29,4 @@ under [Composite shapes and effects](paths.md)) add your own to these catalogues
 
 ## Registries
 
-Every registry lives under `svg.registry.<kind>` (the preset kinds, `theme`, `format`, `renderer`,
-`project_preset` and `command`) and is a `Registry`; see [Extending svgwriter](../guides/extending.md).
-The catalogues `svg.themes`, `svg.renderers` and `svg.project.presets` are `Catalogue` views that look
-entries up.
-
-```{eval-rst}
-.. autoclass:: svgwriter.Registry
-   :members: register, list, get, unregister, find
-
-.. autoclass:: svgwriter.Catalogue
-   :members: list, get, find
-
-```
+Every registry and what it adds is listed in [Registries](registry.md).

@@ -24,7 +24,7 @@ def _width(family: str) -> float:
 
 
 def test_font_is_a_preset_kind():
-    assert svg.registry.KINDS["font"] is FONTS is svg.registry.font
+    assert FONTS is svg.registry.font
     assert FONTS.group == "svgwriter.font"
 
 

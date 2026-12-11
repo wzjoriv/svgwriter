@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ._named import NAMED_COLORS
+from ._named import NAMED_COLORS, standard_name  # noqa: F401
 from ._space_arrays import convert_array
 from ._space_info import space_channel, space_channel_names  # noqa: F401
 from ._vector import bound_colors  # noqa: F401

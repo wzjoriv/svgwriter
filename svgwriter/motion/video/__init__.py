@@ -19,7 +19,7 @@ Example
 
 from __future__ import annotations
 
-from . import behaviors
+from . import per_frame
 from ._ffmpeg import find_ffmpeg
 from .animation import (
     DEFAULT_FPS,
@@ -35,7 +35,7 @@ from .scene import Scene
 
 __all__ = [
     "Scene",
-    "behaviors",
+    "per_frame",
     "Video",
     "DEFAULT_FPS",
     "renderers",

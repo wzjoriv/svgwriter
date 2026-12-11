@@ -26,6 +26,7 @@ from ...attributes.names import (
 )
 from ...attributes.reference import IRI, FuncIRI
 from ...attributes.style import Style
+from ...color import standard_name
 from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
@@ -89,7 +90,7 @@ def _stroke_color(element: Element) -> Color | None:
     if stroke is None:
         return None
     try:
-        return stroke if isinstance(stroke, Color) else as_color(_standard_name(str(stroke)))
+        return stroke if isinstance(stroke, Color) else as_color(standard_name(str(stroke)))
     except (TypeError, ValueError):
         return None
 
@@ -165,13 +166,6 @@ def follow_strokes(root: Element) -> None:
     for marker in list(defs.children):
         if getattr(marker, FOLLOWS_STROKE, False) and id(marker) not in used:
             defs.remove(marker)
-
-
-def _standard_name(text: str) -> str:
-    """An svgwriter color alias (``"masooma"``) as the SVG keyword it stands for; other text unchanged."""
-    from ...._internal._constants import COLOR_ALIASES
-
-    return COLOR_ALIASES.get(text.strip().lower(), text)
 
 
 def _check_paint(key: str, text: str) -> None:
@@ -399,7 +393,7 @@ class AttributeAccess(_Host):
         if key in COLOR_ATTRIBUTES and isinstance(value, str):
             if not (key == "fill" and self.category is Category.ANIMATION):
                 _check_paint(key, value)
-                value = _standard_name(value)
+                value = standard_name(value)
         elif key in COLOR_ATTRIBUTES and not isinstance(value, AttributeAccess) and not hasattr(value, "svg_value"):
             value = as_color(value)
         if isinstance(value, Color) and value.shape:

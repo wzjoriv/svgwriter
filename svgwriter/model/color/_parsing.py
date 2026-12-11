@@ -9,7 +9,6 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from ._constants import (
-    ANGLE_UNITS,
     CHANNEL_MAX,
     COLOR_SPACES,
     CSS_FUNCTIONS,
@@ -54,10 +53,14 @@ def _number(token: str, percent: float, text: str) -> float:
 
 
 def _hue(token: str, text: str) -> float:
-    for unit, factor in ANGLE_UNITS.items():
-        if token.endswith(unit):
-            return _number(token[: -len(unit)], 1.0, text) * factor
-    return _number(token, 1.0, text)
+    if token == NONE or not token[-1:].isalpha():
+        return _number(token, 1.0, text)
+    from ..units.angles import Angle
+
+    try:
+        return Angle.parse(token).degrees
+    except ValueError:
+        raise ValueError(f"invalid hue {token!r} in {text!r}; use a number of degrees or deg, rad, grad or turn") from None
 
 
 def _alpha(token: str | None, text: str) -> float:

@@ -10,7 +10,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.motion.video.animation import _resolve_renderer
-from svgwriter.motion.video.behaviors import breathe, wiggle
+from svgwriter.motion.video.per_frame import breathe, wiggle
 
 PIXEL_TOLERANCE = 0.002
 

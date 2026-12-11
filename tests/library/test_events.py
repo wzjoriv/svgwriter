@@ -46,7 +46,7 @@ def test_built_in_events_and_their_svg_tokens():
     assert EVENTS.get("hover") == Event("hover", "mouseover")
     assert EVENTS.get("blur").svg == "focusout" and EVENTS.get("mousemove").svg == "mousemove"
     assert EVENTS.kind == "event" and EVENTS.group == "svgwriter.event"
-    assert svg.registry.KINDS["event"] is EVENTS
+    assert svg.registry.event is EVENTS
 
 
 def test_the_begin_keeps_the_event_name_and_writes_the_token():

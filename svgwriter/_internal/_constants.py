@@ -37,7 +37,6 @@ __all__ = [
     "CJK_START",
     "CLOCK_RE",
     "CM_PER_INCH",
-    "COLOR_ALIASES",
     "COLOR_GLYPH_TABLES",
     "COMPLEX_SCRIPT_START",
     "CONTAINERS",
@@ -177,6 +176,7 @@ __all__ = [
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
     "SUGGESTIONS",
+    "LIST_ALL_NAMES",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
     "FILTER_LIBRARY",
@@ -412,8 +412,6 @@ JOIN_TOLERANCE: Final = 0.01
 CHANNEL_MAX: Final = 255
 RGBA_CHANNELS: Final = 4
 
-COLOR_ALIASES: Final = {"masooma": "green"}
-
 FONT_WEIGHTS: Final = {"normal": 400, "bold": 700, "bolder": 700, "lighter": 300}
 FONT_SIZE_KEYWORDS: Final = {"xx-small": 9.0, "x-small": 10.0, "small": 13.0, "medium": 16.0, "large": 18.0,
                              "x-large": 24.0, "xx-large": 32.0, "smaller": 13.0, "larger": 19.0}
@@ -480,6 +478,8 @@ ANIMATED_DEFAULTS: Final = {
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
+LIST_ALL_NAMES: Final = 12
+"""A registry with at most this many names lists them all in its unknown-name message."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
 ROLE_FILTER_KEY: Final = "_role_filter"

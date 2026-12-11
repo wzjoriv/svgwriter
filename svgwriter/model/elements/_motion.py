@@ -34,7 +34,7 @@ from ._motion_transform import TransformPresets, timing
 from .animation import Animate, AnimateMotion, Ease, Set
 
 if TYPE_CHECKING:
-    from ...motion.video import behaviors as _behaviors
+    from ...motion.video import per_frame as _per_frame_presets
     from ...types import EaseLike, EventLike
     from ..pathdata.data import PathData
     from .core import Element
@@ -247,9 +247,9 @@ class Motion(TransformPresets):
     __slots__ = ("element",)
 
     if TYPE_CHECKING:
-        bob = _per_frame(_behaviors.bob)
-        breathe = _per_frame(_behaviors.breathe)
-        wiggle = _per_frame(_behaviors.wiggle)
+        bob = _per_frame(_per_frame_presets.bob)
+        breathe = _per_frame(_per_frame_presets.breathe)
+        wiggle = _per_frame(_per_frame_presets.wiggle)
 
     def __init__(self, element: Element) -> None:
         self.element = element
@@ -360,8 +360,9 @@ class Motion(TransformPresets):
         def attach(**options: Any) -> Motion:
             scene = scene_of(self.element)
             if scene is None:
-                raise ValueError(f"per-frame animation {name!r} runs in a scene: add the <{self.element.tag}> to a Scene's "
-                                 "document first, or call scene.attach(element, function)")
+                raise ValueError(f"per-frame animation {name!r} runs only in a Scene: call it on an element of the "
+                                 "document inside the Scene's build(), or use a SMIL animation that plays anywhere, "
+                                 "such as el.animate.rotate(10, 0.5, repeat='indefinite')")
             scene.attach(self.element, function, **options)
             return self
 

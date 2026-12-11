@@ -6,21 +6,33 @@ from __future__ import annotations
 
 from typing import Final
 
-from ._constants import NAMED_TABLE
+from ._constants import NAMED_TABLE, PARSE_ONLY_NAMES
 
 __all__ = [
     "NAMED_COLORS",
+    "standard_name",
 ]
-
-"""Extra names svgwriter accepts; they are written as the standard SVG keyword they stand for."""
 
 
 def _build() -> dict[str, tuple[int, int, int]]:
-    words = NAMED_TABLE.split()
     table = {}
-    for name, hexcode in zip(words[::2], words[1::2], strict=False):
-        table[name] = (int(hexcode[0:2], 16), int(hexcode[2:4], 16), int(hexcode[4:6], 16))
-    return table
+    for line in NAMED_TABLE.strip().splitlines():
+        hexcode, *names = line.split()
+        rgb = (int(hexcode[0:2], 16), int(hexcode[2:4], 16), int(hexcode[4:6], 16))
+        table.update(dict.fromkeys(names, rgb))
+    return dict(sorted(table.items()))
 
 
 NAMED_COLORS: Final[dict[str, tuple[int, int, int]]] = _build()
+
+
+def standard_name(text: str) -> str:
+    """The SVG keyword *text* reads as when it is a color name only svgwriter parses; other text unchanged.
+
+    Examples
+    --------
+    >>> from svgwriter.model.color._named import standard_name
+    >>> standard_name("tomato")
+    'tomato'
+    """
+    return PARSE_ONLY_NAMES.get(text.strip().lower(), text)
