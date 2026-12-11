@@ -42,25 +42,31 @@ def _render(app: Any) -> None:
     app.env.snippet_images = _tool().write_images(Path(app.srcdir) / FOLDER)
 
 
-def _display_width(svg: str) -> int | None:
-    """A width that shows a small drawing at least ``MIN_SIDE`` px on its longer side (vector, so it stays sharp)."""
+def _size(svg: str) -> tuple[float, float] | None:
     match = _SIZE.search(svg)
-    if not match:
-        return None
-    width, height = float(match[1]), float(match[2])
-    longest = max(width, height)
+    return (float(match[1]), float(match[2])) if match else None
+
+
+def _zoom(sizes: list[tuple[float, float] | None]) -> float:
+    """One zoom for every picture under a block, so their sizes compare: small drawings reach ``MIN_SIDE`` px.
+
+    The largest picture decides, capped at ``MAX_ZOOM`` (vector, so zoomed pictures stay sharp).
+    """
+    longest = max((max(size) for size in sizes if size), default=0.0)
     if longest <= 0 or longest >= MIN_SIDE:
-        return None
-    return round(width * min(MIN_SIDE / longest, MAX_ZOOM))
+        return 1.0
+    return min(MIN_SIDE / longest, MAX_ZOOM)
 
 
 def _figure(app: Any, names: list[str]) -> Any:
     """The pictures as ``<img>``; those that react to the pointer inline, as images do not get pointer events."""
     tool = _tool()
     figure = nodes.figure(classes=["snippet-result"])
-    for name in names:
-        svg = (Path(app.srcdir) / FOLDER / name).read_text(encoding="utf-8")
-        width = _display_width(svg)
+    svgs = [(Path(app.srcdir) / FOLDER / name).read_text(encoding="utf-8") for name in names]
+    sizes = [_size(svg) for svg in svgs]
+    zoom = _zoom(sizes)
+    for name, svg, size in zip(names, svgs, sizes):
+        width = round(size[0] * zoom) if size and zoom > 1 else None
         if tool.is_interactive(svg):
             markup = tool.inline_markup(svg, ALT)
             if width:
