@@ -11,7 +11,7 @@ After this module you can:
 |--:|---|---|
 | 4.1 | [Pixels](01_pixels/) | A plasma picture beside shapes, cut, masked and tinted |
 | 4.2 | [Photos](02_photos/) | A word filled with a city, a knockout poster, a duotone and a halftone |
-| 4.3 | [Photo colours](03_photo_colours/) | Five versions of an astronaut's portrait, recoloured in OKLCH |
+| 4.3 | [Photo colours](03_photo_colours/) | An astronaut's portrait recoloured in OKLCH, then edited as colours: crops, masks, maths, compositing and a colour map |
 | 4.4 | [Filters](04_filters/) | A button with a shadow and a glow on a paper texture |
 | 4.5 | [Presets](05_presets/) | Sheets of ready-made patterns, gradients, filters and markers |
 | 4.6 | [Effects](06_effects/) | Words that burn, smoke and snow, gooey blobs and an effect of your own |

@@ -136,3 +136,25 @@ def test_pixels_composite_with_elements_and_documents() -> None:
     assert ((photo - doc).rgba()[:, :5, 3] == 0).all()
     with pytest.raises(TypeError):
         photo.on_grid("not an element")
+
+
+def test_composite_accepts_colours_and_pixels():
+    rgb = np.random.default_rng(1).random((3, 4, 3))
+    rgba = np.concatenate([rgb, np.ones((3, 4, 1))], axis=-1)
+    red = np.array([1.0, 0.0, 0.0, 0.5])
+    expected = composite_rgba(red, rgba)
+    for backdrop in (svg.Color(rgb), svg.Pixels.from_array(rgb)):
+        assert composite_rgba(svg.colors.red.with_alpha(0.5), backdrop) == pytest.approx(expected, abs=1e-5)
+    assert composite_rgba(svg.Color(rgb).to("oklab"), rgba) == pytest.approx(rgba, abs=1e-4)
+
+
+@pytest.mark.parametrize("make", [np.asarray, svg.Color, Pixels.from_array])
+@pytest.mark.parametrize("effect", ["blur", "grayscale", "drop_shadow"])
+def test_images_from_colour_data_take_filters(make, effect):
+    rgb = np.random.default_rng(2).random((8, 10, 3)).astype(np.float32)
+    plain = svg.Document(10, 8)
+    plain.add(svg.Image(rgb, filter=getattr(svg.filters, effect)()))
+    doc = svg.Document(10, 8)
+    doc.add(svg.Image(make(rgb), filter=getattr(svg.filters, effect)()))
+    assert "filter=" in str(doc) and "<image" in str(doc)
+    assert doc.rasterize() == pytest.approx(plain.rasterize(), abs=2)

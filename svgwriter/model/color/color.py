@@ -119,7 +119,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     no alpha in colors, so a translucent ``fill``/``stroke``/``stop-color``/
     ``flood-color`` also writes the matching ``*-opacity`` attribute.
 
-    A colour array has a :attr:`shape` (the leading axes), :attr:`color` and :attr:`alpha` kept
+    A colour array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept
     apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.
     :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the
     single-colour methods give colour by colour; the other adjustments and measures run colour by

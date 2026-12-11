@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
+from ..model.color import Color
 from ..model.elements.filters import BlendMode, CompositeOperator
+from ..model.elements.structure import Pixels
 from ._constants import ARITHMETIC_TERMS
 
 if TYPE_CHECKING:
@@ -104,8 +106,19 @@ def _resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
     raise ValueError(f"unknown compositing operator {operator!r}; choose one of {names}")
 
 
+def _rgba(value: object) -> np.ndarray:
+    """Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""
+    if isinstance(value, Pixels):
+        return value.to_array(alpha=True)
+    if isinstance(value, Color):
+        rgb = np.asarray(value.coords("srgb"), dtype=np.float32)
+        alpha = np.broadcast_to(np.asarray(1.0 if value.alpha is None else value.alpha, np.float32), rgb.shape[:-1])
+        return np.concatenate([rgb, alpha[..., None]], axis=-1)
+    return np.asarray(value, dtype=np.float32)
+
+
 def composite_rgba(
-    source: np.ndarray, backdrop: np.ndarray, operator: Operator = CompositeOperator.OVER,
+    source: np.ndarray | Color | Pixels, backdrop: np.ndarray | Color | Pixels, operator: Operator = CompositeOperator.OVER,
     *, k: Sequence[float] = (),
 ) -> np.ndarray:
     """Composite *source* onto *backdrop*.
@@ -117,10 +130,10 @@ def composite_rgba(
 
     Parameters
     ----------
-    source : numpy.ndarray
-        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms).
-    backdrop : numpy.ndarray
-        ``(..., 4)`` RGBA underneath (``B``).
+    source : numpy.ndarray, Color or Pixels
+        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colours or pixels.
+    backdrop : numpy.ndarray, Color or Pixels
+        ``(..., 4)`` RGBA underneath (``B``), or colours or pixels.
     operator : CompositeOperator, BlendMode or str, optional
         How to combine them, as in ``feComposite`` and ``feBlend``. Defaults to ``"over"``.
     k : sequence of float, optional
@@ -156,10 +169,12 @@ def composite_rgba(
     [[[0.5, 0.0, 0.5, 1.0]]]
     >>> composite_rgba(red, np.zeros((2, 2, 4)), "in").shape
     (2, 2, 4)
+    >>> import svgwriter as svg
+    >>> composite_rgba(svg.colors.red.with_alpha(0.5), svg.Pixels.from_array(np.zeros((2, 2, 3)))).shape
+    (2, 2, 4)
     """
     rule = RULES[_resolve_operator(operator)]
-    a = np.asarray(source, dtype=np.float32)
-    b = np.asarray(backdrop, dtype=np.float32)
+    a, b = _rgba(source), _rgba(backdrop)
     aa, ab = a[..., 3:], b[..., 3:]
     color, alpha = rule(a[..., :3] * aa, aa, b[..., :3] * ab, ab, k)
     alpha = np.clip(alpha, 0, 1)

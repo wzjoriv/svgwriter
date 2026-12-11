@@ -405,6 +405,6 @@ for _name in SCALAR_ONLY:
     setattr(VectorColor, _name, _scalar_only(_name))
 
 
-def bound_colors(channels: np.ndarray, alpha: Any, space: str, owner: Any) -> Color:
+def bound_colors(channels: np.ndarray, alpha: Any, space: ColorSpaceName, owner: Any) -> Color:
     """Colours viewing *channels* in place, writing alpha changes back to *owner* (an image's pixels)."""
     return VectorColor.vector(channels, alpha, space, owner=owner)

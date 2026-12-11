@@ -1,7 +1,8 @@
 # Photo colours
 
 You will build: a strip of five versions of an astronaut's portrait, made by changing its colours in OKLCH:
-grey, bolder, softer, hue-turned and one colour kept while the rest turns grey.
+grey, bolder, softer, hue-turned and one colour kept while the rest turns grey. Then a second strip that
+works on the photo as colours: a tinted crop, a masked edit, a warm wash and a false-colour map.
 
 Run it from this folder with ``python photo_colours.py``, or open ``photo_colours.ipynb``. The photo is a NASA
 portrait of astronaut Eileen Collins and is in the public domain; see ``assets/CREDITS.md``.
@@ -109,8 +110,99 @@ strip
 
 <p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
 
-Save the strip. Next: [4.4 Filters](../04_filters/) adds shadows and glows.
+Save the strip.
 
 ```python
 strip.save("03_photo_colours.svg")
+```
+
+## The photo as colours
+
+`svg.Color` holds one colour or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
+grid of colours: index it like a numpy array and each item is one `svg.Color`.
+
+```python
+colors = astronaut.color
+one = svg.Color.parse("tomato")
+print(one.shape, colors.shape, colors[0, 0], colors.mean())
+```
+
+```text
+() (600, 480) #a5aca5 #87675e
+```
+
+`astronaut.color` is tied to the picture, so writing into it edits the photo. Work on a copy to keep the
+original: slicing crops, and `to("oklch")` gives channels you can reach by index (`c[..., 0]`) or by name
+(`c["l"]`, `c["c"]`, `c["hue"]`). Here the face is cropped, and its dark pixels get a deep blue.
+
+```python
+face = colors[60:360, 90:390].to("oklch")
+face[face["l"] < 0.35] = svg.Color.parse("#1e3a8a")
+face[..., 0] *= 1.05
+face_picture = svg.Image(face)
+face_picture
+```
+
+<p align="center"><img src="outputs/21-1.png" alt="Output of cell 21" width="304"></p>
+
+`+`, `-`, `*` and `/` work channel by channel in the left colour's space. Brightening can push values past
+what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma
+until each colour fits sRGB.
+
+```python
+brighter = (colors * 1.3).clip()
+vivid = (colors.to("oklch") * [1.0, 2.5, 1.0]).to_gamut()
+print("all inside sRGB:", vivid.in_gamut.all())
+```
+
+```text
+all inside sRGB: True
+```
+
+`over`, `blend` and `composite` lay one colour or one grid on another, broadcasting as numpy does: one warm
+colour washes the whole portrait, and `multiply` darkens it like ink.
+
+```python
+wash = svg.Color.parse("#f97316").over(colors, opacity=0.35)
+inked = svg.Color.parse("#93c5fd").blend(wash, "multiply")
+svg.Image(inked)
+```
+
+<p align="center"><img src="outputs/25-1.png" alt="Output of cell 25" width="480"></p>
+
+A gradient takes a 1-D colour array as its stops, and `gradient.at(t)` reads colours off it, so it works
+as a colour map: each pixel's lightness picks a colour along the ramp.
+
+```python
+ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
+false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
+false_colour
+```
+
+<p align="center"><img src="outputs/27-1.png" alt="Output of cell 27" width="480"></p>
+
+Units take arrays too: `svg.mm(...)` turns millimetres into pixels, here the tile size and gap of a strip
+meant for print.
+
+```python
+TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
+tiles = {"face": face_picture, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
+         "false colour": false_colour}
+maths = svg.Document(len(tiles) * (TILE + MARGIN) + MARGIN, TILE * ROWS / COLUMNS + 2 * MARGIN + 18)
+maths.rect(0, 0, maths.root.width, maths.root.height, fill="#0f172a")
+for index, (name, picture) in enumerate(tiles.items()):
+    x = MARGIN + index * (TILE + MARGIN)
+    tall = TILE * picture.shape[0] / picture.shape[1]
+    maths += svg.Image(picture.rasterize(scale=TILE / picture.shape[1]), x, MARGIN, TILE, tall)
+    maths.text(name, x=x + TILE / 2, y=TILE * ROWS / COLUMNS + MARGIN + 16, font_size=12, text_anchor="middle",
+               fill="#e2e8f0", font_family="Arial, Helvetica, sans-serif")
+maths
+```
+
+<p align="center"><img src="outputs/29-1.png" alt="Output of cell 29" width="480"></p>
+
+Save it. Next: [4.4 Filters](../04_filters/) adds shadows and glows.
+
+```python
+maths.save("03_colour_maths.svg")
 ```
