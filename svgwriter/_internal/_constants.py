@@ -177,6 +177,7 @@ __all__ = [
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
     "SUGGESTIONS",
+    "LIST_ALL_NAMES",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
     "FILTER_LIBRARY",
@@ -480,6 +481,8 @@ ANIMATED_DEFAULTS: Final = {
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
+LIST_ALL_NAMES: Final = 12
+"""A registry with at most this many names lists them all in its unknown-name message."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
 ROLE_FILTER_KEY: Final = "_role_filter"
