@@ -42,6 +42,7 @@ __all__ = [
     "D50_WHITE",
     "DARK_LUMINANCE",
     "DEGREES",
+    "DEVICE_CMYK",
     "FUNCTION_RE",
     "HEX_LONG",
     "HEX_SHORT",
@@ -259,6 +260,8 @@ FUNCTION_RE: Final = re.compile(r"^(rgba?|hsla?|hsva?|hwb|lab|lch|oklab|oklch|co
 ICC_RE: Final = re.compile(r"\s+(icc-color\([^)]*\))\s*$")
 ICC_FUNCTION: Final = "icc-color("
 """How colour text that is only an ICC colour starts."""
+DEVICE_CMYK: Final = "device-cmyk("
+"""How the ink part of colour text starts, alone or after an sRGB fallback."""
 
 SRGB_DECODE_THRESHOLD: Final = 0.04045
 SRGB_ENCODE_THRESHOLD: Final = 0.0031308
