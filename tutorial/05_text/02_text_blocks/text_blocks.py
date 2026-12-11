@@ -53,44 +53,40 @@ short.add(caption).place(20, 14, at="top_left")
 short
 
 # %% [markdown]
-# A block has the same points as any shape (lesson 1.3), so it lines up with others: a small round photo
-# (lesson 4.2) cropped to a circle, with a two-line caption centred 8 units under it.
+# A block has the same points as any shape (lesson 1.3), so it lines up with others: a small photo
+# (lesson 4.2) and a two-line caption stacked in a card with slightly rounded corners.
 
 # %%
-frame = svg.circle(40)
-photo = svg.Image.open("assets/fuji.jpg").fit(frame, mode="cover")
-badge = svg.group(svg.group(photo).clip(frame), svg.circle(40, fill="none", stroke="white", stroke_width=3))
-note = svg.TextBlock("Snow on the far peaks feeds the river.", width=110, max_lines=2, align="center",
+photo = svg.Image.open("assets/fuji.jpg").fit(svg.rect(width=160, height=90), mode="cover")
+note = svg.TextBlock("Snow on the far peaks feeds the river.", width=160, max_lines=2, align="center",
                      font_size=11, font_family=FONT, text_fill="#57534e")
-note.top_center = frame.bottom_center + (0, 8)
-badge += note
-preview = svg.Document(160, 150)
-card = preview.rect(width=160, height=150, fill="white")
+badge = svg.VStack(photo, note, gap=8, padding=10, fill="white", stroke="#d6d3d1", radius=3)
+preview = svg.Document(210, 190)
+card = preview.rect(width=210, height=190, fill="white")
 preview.add(badge.clone()).center = card.center
 preview
 
 # %% [markdown]
-# The whole page: the headline, the round photo in the top right corner, the story in two columns under the
-# headline and the quote under a rule. Each piece is placed from the one before it, so changing a size or the
+# The whole page: the headline across the top, the story in two columns under it with the photo card beside
+# them, and the quote under a rule. Each piece is placed from the one before it, so changing a size or the
 # margin moves the rest along.
 
 # %%
-WIDTH, HEIGHT, MARGIN, COLUMN, GAP = 560, 290, 24, 240, 20
+WIDTH, HEIGHT, MARGIN, COLUMN, GAP = 670, 260, 24, 200, 20
 words = STORY.split()
 half = -(-len(words) // 2)
 magazine = svg.Document(WIDTH, HEIGHT)
 page = magazine.rect(width=WIDTH, height=HEIGHT, fill="white")
-corner = magazine.add(badge.clone())
-corner.top_right = page.top_right + (-MARGIN, MARGIN)
-headline = magazine.add(svg.TextBlock("Spring on the river", width=2 * COLUMN + GAP - corner.bbox.width, font_size=34,
+headline = magazine.add(svg.TextBlock("Spring on the river", width=WIDTH - 2 * MARGIN, font_size=38,
                                       font_weight="bold", font_family=FONT, text_fill="#1c1917"))
 headline.top_left = page.top_left + (MARGIN, MARGIN)
-above = headline
 for index in range(2):
     part = " ".join(words[index * half:(index + 1) * half])
     column = magazine.add(svg.TextBlock(part, width=COLUMN, font_size=13, line_height=1.45, font_family=FONT,
                                         text_fill="#292524"))
-    column.top_left = (headline.left + index * (COLUMN + GAP), corner.bottom + 12)
+    column.top_left = headline.bottom_left + (index * (COLUMN + GAP), 16)
+side = magazine.add(badge.clone())
+side.center_right = page.center_right + (-MARGIN, 0)
 rule = magazine.line(0, 0, 2 * COLUMN + GAP, 0, stroke="#d6d3d1")
 rule.top_left = (headline.left, column.bottom + 16)
 quote = magazine.add(svg.TextBlock(QUOTE, width=rule.bbox.width, align="center", font_size=16, font_style="italic",
