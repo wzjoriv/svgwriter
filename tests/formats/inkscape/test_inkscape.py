@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 import svgwriter as svg
-from svgwriter.formats.inkscape import Guide
+from svgwriter import Guide
+from svgwriter.formats.inkscape import ExportHints, export_hints, set_export_hints
 from svgwriter.library.paths import Arc, Star
 
 DATA = Path(__file__).parent / "data"
@@ -145,19 +146,17 @@ class TestShapes:
 
 class TestConnectors:
     def test_read(self, doc: svg.Document) -> None:
-        start, end = doc["wire"].connects
-        assert start is doc["pie"] and end is doc["star"]
-        assert doc["curve"].connects is None
+        wire = doc["wire"]
+        assert isinstance(wire, svg.Connector)
+        assert wire.start is doc["pie"] and wire.end is doc["star"]
+        assert not isinstance(doc["curve"], svg.Connector)
 
-    def test_write_and_detach(self) -> None:
+    def test_write(self) -> None:
         doc = svg.Document(100, 40)
         a, b = doc.rect(0, 0, 10, 10), doc.rect(80, 0, 10, 10)
-        wire = doc.path()
-        wire.connects = (a, b)
+        wire = doc.connector(a, b)
         assert wire.get("inkscape:connection-start") == f"#{a.id}"
-        assert svg.Document.from_string(doc.to_string())[2].connects.end.id == b.id
-        wire.connects = None
-        assert "inkscape:connector-type" not in wire.attributes
+        assert svg.Document.from_string(doc.to_string())[2].end.id == b.id
 
 
 class TestGuidesAndHints:
@@ -176,12 +175,12 @@ class TestGuidesAndHints:
             doc.guide()
 
     def test_export_hints(self, doc: svg.Document) -> None:
-        hints = doc.export_hints
+        hints = export_hints(doc)
         assert (hints.dpi, hints.filename, hints.units) == (192, "drawing.png", "mm")
 
     def test_png_uses_hint(self) -> None:
         doc = svg.Document(10, 10)
-        doc.export_hints = svg.inkscape.ExportHints(dpi=192)
+        set_export_hints(doc, ExportHints(dpi=192))
         width = int.from_bytes(doc.export("png")[16:20], "big")
         explicit = int.from_bytes(doc.export("png", scale=1)[16:20], "big")
         assert (width, explicit) == (20, 10)

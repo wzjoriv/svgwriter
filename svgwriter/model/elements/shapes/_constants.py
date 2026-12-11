@@ -1,5 +1,5 @@
 """
-Constants for the shape elements: the empty point list and regular-polygon defaults.
+Constants for the shape elements: the empty point list, and regular-polygon defaults.
 """
 
 from __future__ import annotations
