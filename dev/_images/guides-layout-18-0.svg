@@ -13,7 +13,7 @@
       </feMerge>
     </filter>
   </defs>
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:8}" svgwriter:hash="9899b8dde102fab8">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:8}" svgwriter:hash="6f48131ad6096713">
     <rect x="0" y="0" width="60" height="30" rx="4" fill="white" class="sac15f1_filtered-1"/>
     <rect x="0" y="0" width="60" height="30" transform="translate(68)"/>
   </g>
