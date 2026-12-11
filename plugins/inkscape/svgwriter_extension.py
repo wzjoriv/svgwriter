@@ -1,9 +1,11 @@
-"""Shared plumbing of the svgwriter Inkscape extensions.
+"""Shared plumbing of the svgwriter Inkscape extensions: Inkscape's calling convention only.
 
 Inkscape runs an extension as ``python <script> --param=value ... <drawing.svg>``
-and reads the result from standard output. These helpers find svgwriter
+and reads the result from standard output. This module finds svgwriter
 (re-running the script with ``SVGWRITER_PYTHON`` when Inkscape's own Python
-lacks it), parse the arguments, load the drawing and write it back.
+lacks it), parses the arguments and turns svgwriter's ``HostError`` into
+Inkscape's error dialog. The actions themselves live in ``svgwriter.tools.host``,
+shared with every other app.
 """
 
 from __future__ import annotations
@@ -12,22 +14,10 @@ import argparse
 import os
 import subprocess
 import sys
-import warnings
-from collections.abc import Iterator
-from contextlib import contextmanager
-from typing import IO, Any, NoReturn
+from collections.abc import Callable
+from typing import NoReturn
 
-__all__ = [
-    "PYTHON_VARIABLE",
-    "fail",
-    "load",
-    "multiline",
-    "parser",
-    "reported_warnings",
-    "require_svgwriter",
-    "selected",
-    "write",
-]
+__all__ = ["PYTHON_VARIABLE", "fail", "multiline", "parser", "require_svgwriter", "run"]
 
 PYTHON_VARIABLE = "SVGWRITER_PYTHON"
 RELAUNCHED = "SVGWRITER_RELAUNCHED"
@@ -44,22 +34,6 @@ def fail(message: str) -> NoReturn:
     """Show *message* in Inkscape's error dialog and stop."""
     sys.stderr.write(message.rstrip() + "\n")
     raise SystemExit(1)
-
-
-@contextmanager
-def reported_warnings() -> Iterator[None]:
-    """Collect warnings (a missing font family, ...) and list each once on stderr, which Inkscape shows.
-
-    Warnings never stop the extension: svgwriter falls back (a missing family
-    resolves to a font installed on this system) and the drawing is still returned.
-    """
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        try:
-            yield
-        finally:
-            for message in dict.fromkeys(f"Warning: {warning.message}" for warning in caught):
-                sys.stderr.write(message + "\n")
 
 
 def require_svgwriter() -> None:
@@ -91,23 +65,14 @@ def multiline(text: str) -> str:
     return text.replace(NEWLINE_ESCAPE, "\n")
 
 
-def load(path: str | None) -> Any:
-    """The drawing as an svgwriter Document."""
-    import svgwriter
+def run(main: Callable[[], None]) -> None:
+    """Run an extension's *main* with svgwriter found, warnings listed and errors shown in Inkscape."""
+    require_svgwriter()
+    from svgwriter.errors import HostError
+    from svgwriter.tools import host
 
-    if path is None:
-        return svgwriter.Document.from_string(sys.stdin.buffer.read())
-    with open(path, "rb") as handle:
-        return svgwriter.Document.from_string(handle.read())
-
-
-def selected(doc: Any, ids: list[str]) -> list[Any]:
-    """The elements Inkscape had selected, in selection order."""
-    return [element for element in (doc.get_element_by_id(name) for name in ids) if element is not None]
-
-
-def write(doc: Any, stream: IO[bytes] | None = None) -> None:
-    """Send the drawing back to Inkscape as SVG on standard output."""
-    target = stream if stream is not None else sys.stdout.buffer
-    target.write(doc.to_string().encode("utf-8"))
-    target.flush()
+    with host.reported_warnings():
+        try:
+            main()
+        except HostError as error:
+            fail(str(error))
