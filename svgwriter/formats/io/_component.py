@@ -34,6 +34,7 @@ from ..._internal._component import (
     MADE_BY,
     FunctionComponent,
     Maker,
+    constructor_signature,
     find_maker,
     maker_of,
 )
@@ -428,7 +429,7 @@ def _params_of(element: Element, maker: Maker) -> dict[str, Any] | None:
         if call is None:
             return None
         args, kwargs = call
-        signature = inspect.signature(type(element))
+        signature = constructor_signature(type(element))
     bound = signature.bind_partial(*args, **kwargs)
     params = {}
     for name, value in bound.arguments.items():
@@ -458,7 +459,7 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
         if not isinstance(made, Element):
             raise TypeError(f"{cls.__name__}.from_params() did not return an element")
         return made, []
-    signature = inspect.signature(cls.function if isinstance(cls, FunctionComponent) else cls)
+    signature = inspect.signature(cls.function) if isinstance(cls, FunctionComponent) else constructor_signature(cls)
     rest = dict(params)
     edits = rest.pop("parts", None) if isinstance(cls, FunctionComponent) and "parts" not in signature.parameters else None
     positional: list[Any] = []

@@ -30,11 +30,13 @@ from ._component_state import (
     R,
     _internal,
     _qualified,
+    constructor_signature,
     record_calls,
 )
 from ._typing import P, dataclass_transform
 
 __all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "ComponentRegistry", "Preview", "FunctionComponent",
+           "constructor_signature",
            "Maker", "component", "component_class", "declare", "describe_component", "find_maker", "keeps_constructor",
            "listed", "maker_of", "recorded", "record_calls", "saved_name", "to_plain"]
 

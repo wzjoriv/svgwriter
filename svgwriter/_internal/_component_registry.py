@@ -32,6 +32,7 @@ from ._component_state import (
     _load_builtins,
     _qualified,
     _top,
+    constructor_signature,
     record_calls,
 )
 
@@ -336,7 +337,7 @@ class ComponentRegistry(Registry[Maker]):
         if isinstance(cls, FunctionComponent):
             cls = cls.function
         try:
-            found = inspect.signature(cls)
+            found = inspect.signature(cls) if not isinstance(cls, type) else constructor_signature(cls)
             signature = f"({', '.join(str(p.replace(annotation=p.empty)) for p in found.parameters.values())})"
         except (TypeError, ValueError):
             signature = "(...)"

@@ -11,6 +11,8 @@ from abc import abstractmethod
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, TypeVar
 
+from ...._internal._component_state import constructor_signature
+
 if TYPE_CHECKING:
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
@@ -61,7 +63,7 @@ class _Shortcut(Generic[P, R]):
         shortcut.__name__ = shortcut.__qualname__ = self.attribute
         shortcut.__doc__ = (f"Add a :class:`~svgwriter.{self.name}` built from the same arguments, {where}.\n\n"
                             f"Returns the new element; see :class:`~svgwriter.{self.name}` for the parameters.")
-        signature = inspect.signature(cls)
+        signature = constructor_signature(cls)
         shortcut.__signature__ = signature.replace(  # type: ignore[attr-defined]
             parameters=[inspect.Parameter("self", inspect.Parameter.POSITIONAL_ONLY), *signature.parameters.values()],
             return_annotation=self.name)
@@ -71,6 +73,7 @@ class _Shortcut(Generic[P, R]):
         if self._function is None:
             self._function = self._build()
         return self._function if owner is None else self._function.__get__(owner, owner_type)
+
 
 
 if TYPE_CHECKING:

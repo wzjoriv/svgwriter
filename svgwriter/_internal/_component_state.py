@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import functools
 import importlib
+import inspect
 import weakref
 from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeVar, cast
@@ -127,6 +128,23 @@ def _qualified(item: Any) -> str:
 
 def _top(name: str) -> str:
     return name.partition(".")[0]
+
+
+def constructor_signature(cls: type) -> inspect.Signature:
+    """The parameters *cls* is called with, read from its ``__init__`` (without ``self``).
+
+    ``inspect.signature(cls)`` reads an inherited ``__new__(*args, **kwargs)`` instead on some Python
+    versions (3.10 does for layouts), which would hide the real parameters.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> list(constructor_signature(svg.VStack).parameters)[:2]
+    ['children', 'gap']
+    """
+    signature = inspect.signature(cls.__init__)
+    return signature.replace(parameters=list(signature.parameters.values())[1:],
+                             return_annotation=inspect.Signature.empty)
 
 
 def record_calls(cls: type) -> None:
