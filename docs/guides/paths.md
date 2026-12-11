@@ -85,12 +85,13 @@ print(moved.tag)
 ## Ready-made shapes
 
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
-`star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
-(sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
+`star` and `regular_polygon` (optionally with rounded corners), `rounded_rect` (one radius or one per
+corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
-`Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
+`Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
-again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`.
+again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
+(and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
 `star(10, 4)`, `gear(20, teeth=8)`, `regular_polygon(10, 6)`, `heart(10)`, `cross(10)`, `dot()`), and a point

@@ -3,7 +3,8 @@ The typed names of the built-in components in ``svgwriter/library/components.py`
 
 ``svg.components`` resolves names at run time (``__getattr__``); this writes a ``TYPE_CHECKING`` block naming
 each built-in component, under its registered name and its class name, with its real type, and one class per
-dotted prefix (``charts``). Names packages add at run time still go through ``__getattr__``.
+dotted prefix (``charts``). The same names go into ``AddedComponents`` (``doc.components``) in
+``svgwriter/model/elements/core/_adding.py``. Names packages add at run time still go through ``__getattr__``.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ __all__ = ["block", "check", "write"]
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = ROOT / "svgwriter" / "library" / "components.py"
+VIEW = ROOT / "svgwriter" / "model" / "elements" / "core" / "_adding.py"
 BEGIN = "# -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)"
 END = "# -- end of built-in component names"
 
@@ -46,9 +48,7 @@ def _key(name: str) -> str:
     return name.replace("_", "").lower()
 
 
-def block() -> str:
-    """The generated block: built-in names with their types under ``if TYPE_CHECKING:``, nested groups for
-    dotted prefixes. stubpy carries it into the stub."""
+def _groups() -> dict[str, list[tuple[str, object]]]:
     from svgwriter._internal._component import COMPONENTS
 
     COMPONENTS.list()
@@ -56,49 +56,75 @@ def block() -> str:
     for name in sorted(COMPONENTS.builtins):
         prefix, _, local = name.rpartition(".")
         groups.setdefault(prefix, []).append((local, COMPONENTS.builtins[name]))
+    return groups
 
-    def lines(entries: list[tuple[str, object]], indent: str) -> list[str]:
-        out = []
-        for local, item in entries:
-            kind = _kind(item)
-            out.append(f"{indent}{local}: {kind}")
-            spelled = getattr(item, "__name__", None)
-            if isinstance(spelled, str) and spelled != local and _key(spelled) == _key(local):
-                out.append(f"{indent}{spelled}: {kind}")
-        return out
 
+def _lines(entries: list[tuple[str, object]], indent: str) -> list[str]:
+    out = []
+    for local, item in entries:
+        kind = _kind(item)
+        out.append(f"{indent}{local}: {kind}")
+        spelled = getattr(item, "__name__", None)
+        if isinstance(spelled, str) and spelled != local and _key(spelled) == _key(local):
+            out.append(f"{indent}{spelled}: {kind}")
+    return out
+
+
+def _group_class(prefix: str) -> str:
+    return f"_{''.join(part.title() for part in prefix.split('.'))}Components"
+
+
+def view_block() -> str:
+    """The block inside ``AddedComponents``: the top-level names typed for ``doc.components``."""
+    groups = _groups()
+    body = ["    if TYPE_CHECKING:"]
+    body += _lines(groups.get("", []), "        ")
+    body += [f"        {prefix}: svgwriter.library.components.{_group_class(prefix)}"
+             for prefix in sorted(p for p in groups if p)]
+    return "\n".join([f"    {BEGIN}", *body, f"    {END}"])
+
+
+def block() -> str:
+    """The generated block: built-in names with their types under ``if TYPE_CHECKING:``, nested groups for
+    dotted prefixes. stubpy carries it into the stub."""
+    groups = _groups()
     body = ["if TYPE_CHECKING:", "    import svgwriter", ""]
     for prefix in sorted(p for p in groups if p):
-        title = "".join(part.title() for part in prefix.split("."))
-        body += [f"    class _{title}Components:", f'        """The built-in components under ``{prefix}.``."""', ""]
-        body += lines(groups[prefix], "        ")
+        body += [f"    class {_group_class(prefix)}:", f'        """The built-in components under ``{prefix}.``."""', ""]
+        body += _lines(groups[prefix], "        ")
         body.append("")
         body.append("        def __getattr__(self, name: str) -> Any: ...")
         body.append("")
-    body += lines(groups.get("", []), "    ")
-    body += [f"    {prefix}: _{''.join(part.title() for part in prefix.split('.'))}Components"
-             for prefix in sorted(p for p in groups if p)]
+    body += _lines(groups.get("", []), "    ")
+    body += [f"    {prefix}: {_group_class(prefix)}" for prefix in sorted(p for p in groups if p)]
     return "\n".join([BEGIN, *body, END])
 
 
-def _replaced(text: str) -> str:
-    pattern = re.compile(re.escape(BEGIN) + ".*?" + re.escape(END), re.S)
+def _replaced(path: Path, text: str) -> str:
+    made = block() if path == TARGET else view_block()
+    pattern = re.compile(r"[ \t]*" + re.escape(BEGIN) + ".*?" + re.escape(END), re.S)
     if not pattern.search(text):
-        raise RuntimeError(f"{TARGET} has no generated block; add the two marker lines first")
-    return pattern.sub(lambda _: block(), text)
+        raise RuntimeError(f"{path} has no generated block; add the two marker lines first")
+    return pattern.sub(lambda _: made, text)
 
 
 def write() -> list[Path]:
-    """Rewrite the block; return the file when it changed."""
-    text = TARGET.read_text(encoding="utf-8")
-    new = _replaced(text)
-    if new == text:
-        return []
-    TARGET.write_text(new, encoding="utf-8")
-    return [TARGET]
+    """Rewrite the blocks; return the files that changed."""
+    changed = []
+    for path in (TARGET, VIEW):
+        text = path.read_text(encoding="utf-8")
+        new = _replaced(path, text)
+        if new != text:
+            path.write_bytes(new.encode("utf-8"))
+            changed.append(path)
+    return changed
 
 
 def check() -> list[Path]:
-    """The file when its block is stale."""
-    text = TARGET.read_text(encoding="utf-8")
-    return [TARGET] if _replaced(text) != text else []
+    """The files whose block is stale."""
+    stale = []
+    for path in (TARGET, VIEW):
+        text = path.read_text(encoding="utf-8")
+        if _replaced(path, text) != text:
+            stale.append(path)
+    return stale

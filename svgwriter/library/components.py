@@ -81,6 +81,8 @@ if TYPE_CHECKING:
     PptxText: Any
     regular_polygon: type[svgwriter.library.paths.RegularPolygon]
     RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
+    rounded_rect: type[svgwriter.library.paths.RoundedRect]
+    RoundedRect: type[svgwriter.library.paths.RoundedRect]
     spacer: type[svgwriter.model.layout.Spacer]
     Spacer: type[svgwriter.model.layout.Spacer]
     spiral: type[svgwriter.library.paths.Spiral]

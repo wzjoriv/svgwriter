@@ -116,7 +116,7 @@ class Star(_Shape):
     --------
     Arc : The same for ellipses and arcs.
     star : Plain stars, with rounded tips and arrays.
-    parametric : The ``Star`` or ``Arc`` behind a path read from an Inkscape file.
+    parametric : The ``Star`` or ``Arc`` behind a path built with Inkscape's parameters.
 
     Notes
     -----
@@ -136,6 +136,7 @@ class Star(_Shape):
     """
 
     shape_type = "star"
+    _opens_from_attributes = True
 
     @overload
     def __init__(
@@ -364,6 +365,7 @@ class Arc(_Shape):
     """
 
     shape_type = "arc"
+    _opens_from_attributes = True
 
     @overload
     def __init__(
@@ -513,8 +515,9 @@ class Arc(_Shape):
 def parametric(element: Element) -> Star | Arc | None:
     """The element as a :class:`Star` or :class:`Arc` when it is a parametric path, else None.
 
-    A path read from an Inkscape file keeps Inkscape's star or arc parameters; this turns that same
-    path into a ``Star`` or ``Arc`` (in place), so assigning a parameter redraws it.
+    Opening a file already reads Inkscape's stars and arcs as these classes; this turns a path that carries
+    the parameters but was built or read some other way into a ``Star`` or ``Arc`` (in place), so assigning
+    a parameter redraws it.
 
     Parameters
     ----------
@@ -533,10 +536,9 @@ def parametric(element: Element) -> Star | Arc | None:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> path = svg.parse('<path xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi='
-    ...                  '"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" sodipodi:type="star" '
-    ...                  'sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="4" sodipodi:r2="2" '
-    ...                  'sodipodi:arg1="0" sodipodi:arg2="0.6" d="M4 0"/>')
+    >>> path = svg.Path("M4 0", attrs={"sodipodi:type": "star", "sodipodi:sides": 5, "sodipodi:cx": 0,
+    ...                                "sodipodi:cy": 0, "sodipodi:r1": 4, "sodipodi:r2": 2,
+    ...                                "sodipodi:arg1": 0, "sodipodi:arg2": 0.6})
     >>> star = svg.paths.parametric(path)
     >>> star is path, type(star).__name__, star.sides
     (True, 'Star', 5)

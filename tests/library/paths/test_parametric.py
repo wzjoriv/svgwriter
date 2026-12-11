@@ -30,11 +30,17 @@ class TestStar:
         back = svg.Document.from_string(doc.to_string())["s"]
         assert isinstance(back, Star) and back.sides == 8 and back.twist == pytest.approx(5)
 
-    def test_inkscape_path_becomes_a_star_in_place(self) -> None:
+    def test_opening_reads_an_inkscape_star_as_a_star(self) -> None:
         doc = svg.Document(100, 100)
         doc.add(Star(50, 50, 40, sides=7, id="s"))
-        back = svg.Document.from_string(doc.plain().to_string())
-        path = back["s"]
+        text = doc.plain().to_string()
+        assert "svgwriter:" not in text
+        back = svg.Document.from_string(text)["s"]
+        assert type(back) is Star and back.sides == 7
+
+    def test_a_path_built_with_the_parameters_becomes_a_star_in_place(self) -> None:
+        drawn = Star(50, 50, 40, sides=7)
+        path = svg.Path(drawn.d, attrs={key: value for key, value in drawn.attributes.items() if ":" in key})
         assert type(path) is svg.Path
         assert parametric(path) is path and isinstance(path, Star) and path.sides == 7
 

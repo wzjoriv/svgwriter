@@ -251,3 +251,47 @@ class TestRegistration:
         doc = svg.Document(100, 100)
         doc += svg.Group(builder.heart(0, 0, 20), builder.cross(0, 0, 10)).place(50, 50).rotate(10)
         wellformed(str(doc))
+
+
+class TestRoundedRect:
+    def test_one_radius_rounds_every_corner(self) -> None:
+        card = builder.rounded_rect(0, 0, 80, 40, radius=8)
+        valid(card)
+        assert str(card.d).count("A") == 4
+        assert card.bbox == svg.BBox(0, 0, 80, 40)
+
+    def test_corners_take_their_own_radius(self) -> None:
+        tab = builder.rounded_rect(0, 0, 80, 40, radius=(8, 4, 0, 0))
+        assert str(tab.d) == "M8 0 L76 0 A4 4 0 0 1 80 4 L80 40 L0 40 L0 8 A8 8 0 0 1 8 0 Z"
+
+    def test_square_corners_draw_a_plain_outline(self) -> None:
+        assert str(builder.rounded_rect(0, 0, 80, 40).d) == "M0 0 L80 0 L80 40 L0 40 Z"
+
+    def test_radii_that_overflow_shrink_together_like_css(self) -> None:
+        from svgwriter.library.paths._symbols import corner_radii
+
+        assert corner_radii(100, 40, 30) == (20.0, 20.0, 20.0, 20.0)
+        assert corner_radii(40, 100, (30, 10, 0, 0)) == (30.0, 10.0, 0.0, 0.0)
+        assert corner_radii(40, 100, (60, 20, 0, 0)) == (30.0, 10.0, 0.0, 0.0)
+        pill = builder.rounded_rect(0, 0, 80, 40, radius=100)
+        assert "L80 20" not in str(pill.d)
+
+    @pytest.mark.parametrize("radius", [-1, (1, 2, 3)])
+    def test_bad_radii_raise(self, radius: object) -> None:
+        with pytest.raises(ValueError, match="radius|radii"):
+            builder.rounded_rect(0, 0, 10, 10, radius=radius)  # type: ignore[arg-type]
+
+    def test_positions_broadcast(self) -> None:
+        assert str(builder.rounded_rect([0, 100], 0, 80, 40, radius=5).d).count("Z") == 2
+
+    def test_the_class_redraws_and_reopens(self) -> None:
+        card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)
+        card.radius = (12, 12, 0, 0)
+        card.width = 100
+        assert card.bbox.width == 100
+        assert str(card.d) == str(builder.rounded_rect(0, 0, 100, 40, radius=(12, 12, 0, 0)).d)
+        doc = svg.Document(120, 60)
+        doc.add(card)
+        again = svg.Document.from_string(doc.to_string()).root[-1]
+        assert type(again) is svg.paths.RoundedRect
+        assert list(again.radius) == [12, 12, 0, 0]

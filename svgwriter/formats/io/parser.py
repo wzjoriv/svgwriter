@@ -126,6 +126,10 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
             cls = Layer
         elif cls is Path and "inkscape:connector-type" in attributes:
             cls = Connector
+        elif cls is Path and attributes.get("sodipodi:type") in ("star", "arc"):
+            from ...library.paths import Arc, Star
+
+            cls = Star if attributes["sodipodi:type"] == "star" else Arc
         element = cls.from_attributes(attributes)
     if components is not None and any(key.startswith("{") and is_component_uri(key[1:]) for key in node.attrib):
         components.append((element, node))
@@ -147,7 +151,9 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     other namespaces keep the prefix the source declared (``inkscape:label``),
     and those declarations stay on the root, so writing the tree again uses the
     same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and
-    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`.
+    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`. Inkscape layers open
+    as :class:`~svgwriter.Layer`, connectors as :class:`~svgwriter.Connector`, and stars, polygons and
+    ellipses drawn with Inkscape's tools as :class:`~svgwriter.paths.Star` and :class:`~svgwriter.paths.Arc`.
     Components saved by svgwriter come back as their classes when those are loaded (see the Components
     objects guide); anything else opens as the plain SVG it draws, with a
     :class:`~svgwriter.errors.ComponentWarning` saying why.

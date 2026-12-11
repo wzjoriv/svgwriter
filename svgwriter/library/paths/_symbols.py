@@ -1,5 +1,5 @@
 """
-Filled symbol presets: heart, callout and cross.
+Filled symbol presets: heart, callout, cross and rounded rectangles.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from ._constants import (
 if TYPE_CHECKING:
     from ...types import NumbersLike, PointLike
 
-__all__ = ["callout", "cross", "heart"]
+__all__ = ["callout", "corner_radii", "cross", "heart", "rounded_rect"]
 
 
 @overload
@@ -245,3 +245,105 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
     a, b = thickness / 2, size / 2
     outline = [(a, -b), (a, -a), (b, -a), (b, a), (a, a), (a, b), (-a, b), (-a, a), (-b, a), (-b, -a), (-a, -a), (-a, -b)]
     return Polygon([(cx + dx, cy + dy) for dx, dy in outline], **kwargs)
+
+
+def corner_radii(width: float, height: float, radius: float | tuple[float, float, float, float]) -> tuple[float, ...]:
+    """The four corner radii (top left, top right, bottom right, bottom left), shrunk together like CSS
+    ``border-radius`` when two on one side add up to more than that side.
+
+    Parameters
+    ----------
+    width, height : float
+        The rectangle's size.
+    radius : float or tuple of 4 floats
+        One radius for every corner, or one per corner.
+
+    Returns
+    -------
+    tuple of 4 floats
+        The radii that fit.
+
+    Raises
+    ------
+    ValueError
+        If a radius is negative or there are not one or four of them.
+
+    Examples
+    --------
+    >>> from svgwriter.library.paths._symbols import corner_radii
+    >>> corner_radii(100, 40, 30)
+    (20.0, 20.0, 20.0, 20.0)
+    >>> corner_radii(100, 40, (10, 0, 5, 0))
+    (10.0, 0.0, 5.0, 0.0)
+    """
+    radii = (float(radius),) * 4 if isinstance(radius, (int, float)) else tuple(float(r) for r in radius)
+    if len(radii) != 4:  # noqa: PLR2004
+        raise ValueError(f"give one radius or four (top left, top right, bottom right, bottom left), got {len(radii)}")
+    if min(radii) < 0:
+        raise ValueError(f"corner radii must not be negative, got {radii}")
+    top_left, top_right, bottom_right, bottom_left = radii
+    sides = ((width, top_left + top_right), (width, bottom_left + bottom_right),
+             (height, top_left + bottom_left), (height, top_right + bottom_right))
+    factor = min([1.0, *(side / total for side, total in sides if total > 0)])
+    return tuple(r * factor for r in radii)
+
+
+@shape(role="box")
+def rounded_rect(x: float, y: float, width: float, height: float, *,
+                 radius: float | tuple[float, float, float, float] = 0, **kwargs: Any) -> Path:
+    """Build a rectangle with round corners, each corner its own radius if you like.
+
+    Parameters
+    ----------
+    x, y : float
+        Top-left corner.
+    width, height : float
+        Size.
+    radius : float or tuple of 4 floats, optional
+        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``. Radii that do
+        not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.
+    **kwargs
+        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.
+
+    Returns
+    -------
+    Path
+        The closed outline.
+
+    Raises
+    ------
+    ValueError
+        If a radius is negative or there are not one or four of them.
+
+    See Also
+    --------
+    RoundedRect : The same shape, keeping its parameters.
+    callout : A rounded box with a tail.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> card = svg.paths.rounded_rect(0, 0, 80, 40, radius=8)
+    >>> card.bbox
+    BBox(x=0.0, y=0.0, width=80.0, height=40.0)
+    >>> tab = svg.paths.rounded_rect(0, 0, 80, 40, radius=(8, 8, 0, 0))
+    >>> pill = svg.paths.rounded_rect(0, 0, 80, 40, radius=100)
+    >>> round(pill.bbox.height, 6)
+    40.0
+    """
+    top_left, top_right, bottom_right, bottom_left = corner_radii(width, height, radius)
+    right, bottom = x + width, y + height
+    start = at = (x + top_left, y)
+    builder = PathBuilder().move_to(*at)
+    for (line_x, line_y), r, (end_x, end_y) in (
+            ((right - top_right, y), top_right, (right, y + top_right)),
+            ((right, bottom - bottom_right), bottom_right, (right - bottom_right, bottom)),
+            ((x + bottom_left, bottom), bottom_left, (x, bottom - bottom_left)),
+            ((x, y + top_left), top_left, (x + top_left, y))):
+        if (line_x, line_y) not in (at, start):
+            builder.line_to(line_x, line_y)
+        if r > 0:
+            builder.arc_to(r, r, 0, False, True, end_x, end_y)
+        at = (end_x, end_y)
+    builder.close()
+    return Path(builder, **kwargs)
