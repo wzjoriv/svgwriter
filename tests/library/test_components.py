@@ -465,7 +465,7 @@ class TestAttributeBrowsing:
 
 
 def test_typed_names_match_the_builtins() -> None:
-    """The generated names in components.py and its stub list every built-in (run `dev.py svgwriter component-names write`)."""
+    """The generated names in components.py list every built-in (run `dev.py svgwriter component-names write`)."""
     import re
     from pathlib import Path
 
@@ -479,8 +479,7 @@ def test_typed_names_match_the_builtins() -> None:
             expected.add(f"{prefix}.{spelled}" if prefix else spelled)
         if prefix:
             expected.add(prefix)
-    source = Path(svg.components.__file__)
-    for path in (source, source.with_suffix(".pyi")):
+    for path in (Path(svg.components.__file__),):
         text = path.read_text(encoding="utf-8")
         block = text[text.index("# -- built-in component names"):text.index("# -- end of built-in component names")]
         found: set[str] = set()
@@ -492,6 +491,6 @@ def test_typed_names_match_the_builtins() -> None:
                 continue
             field = re.match(r"(\s*)(\w+): ", line)
             if field:
-                nested = len(field.group(1)) > (4 if path.suffix == ".py" else 0)
+                nested = len(field.group(1)) > 4
                 found.add(f"{group}.{field.group(2)}" if nested else field.group(2))
         assert found == expected, f"{path.name} is stale: run python scripts/dev.py svgwriter component-names write"

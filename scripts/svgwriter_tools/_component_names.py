@@ -16,8 +16,6 @@ __all__ = ["block", "check", "write"]
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = ROOT / "svgwriter" / "library" / "components.py"
-STUB = TARGET.with_suffix(".pyi")
-MANUAL = ("# stubpy: manual begin", "# stubpy: manual end")
 BEGIN = "# -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)"
 END = "# -- end of built-in component names"
 
@@ -48,12 +46,9 @@ def _key(name: str) -> str:
     return name.replace("_", "").lower()
 
 
-def block(*, stub: bool = False) -> str:
-    """The generated block: built-in names with their types, nested groups for dotted prefixes.
-
-    The source gets it under ``if TYPE_CHECKING:``; the stub (*stub*) at the top level, in a manual block
-    stubpy keeps, because stubpy leaves ``TYPE_CHECKING`` declarations out of the stubs it writes.
-    """
+def block() -> str:
+    """The generated block: built-in names with their types under ``if TYPE_CHECKING:``, nested groups for
+    dotted prefixes. stubpy carries it into the stub."""
     from svgwriter._internal._component import COMPONENTS
 
     COMPONENTS.list()
@@ -83,39 +78,27 @@ def block(*, stub: bool = False) -> str:
     body += lines(groups.get("", []), "    ")
     body += [f"    {prefix}: _{''.join(part.title() for part in prefix.split('.'))}Components"
              for prefix in sorted(p for p in groups if p)]
-    if stub:
-        body = ["import svgwriter", "from typing import Any", ""] + [line[4:] for line in body[3:]]
-        return "\n".join([MANUAL[0], BEGIN, *body, END, MANUAL[1]])
     return "\n".join([BEGIN, *body, END])
 
 
-def _replaced(path: Path, text: str) -> str:
-    stub = path.suffix == ".pyi"
-    if stub:
-        pattern = re.compile(re.escape(MANUAL[0]) + r"\n" + re.escape(BEGIN) + ".*?" + re.escape(END) + r"\n"
-                             + re.escape(MANUAL[1]), re.S)
-        if not pattern.search(text):
-            return text.rstrip() + "\n\n" + block(stub=True) + "\n"
-    else:
-        pattern = re.compile(re.escape(BEGIN) + ".*?" + re.escape(END), re.S)
-        if not pattern.search(text):
-            raise RuntimeError(f"{path} has no generated block; add the two marker lines first")
-    return pattern.sub(lambda _: block(stub=stub), text)
+def _replaced(text: str) -> str:
+    pattern = re.compile(re.escape(BEGIN) + ".*?" + re.escape(END), re.S)
+    if not pattern.search(text):
+        raise RuntimeError(f"{TARGET} has no generated block; add the two marker lines first")
+    return pattern.sub(lambda _: block(), text)
 
 
 def write() -> list[Path]:
-    """Rewrite the blocks of the module and its stub; return the files that changed."""
-    changed = []
-    for path in (TARGET, STUB):
-        text = path.read_text(encoding="utf-8")
-        new = _replaced(path, text)
-        if new != text:
-            path.write_text(new, encoding="utf-8")
-            changed.append(path)
-    return changed
+    """Rewrite the block; return the file when it changed."""
+    text = TARGET.read_text(encoding="utf-8")
+    new = _replaced(text)
+    if new == text:
+        return []
+    TARGET.write_text(new, encoding="utf-8")
+    return [TARGET]
 
 
 def check() -> list[Path]:
-    """The files whose block is stale."""
-    return [path for path in (TARGET, STUB) if _replaced(path, path.read_text(encoding="utf-8"))
-            != path.read_text(encoding="utf-8")]
+    """The file when its block is stale."""
+    text = TARGET.read_text(encoding="utf-8")
+    return [TARGET] if _replaced(text) != text else []

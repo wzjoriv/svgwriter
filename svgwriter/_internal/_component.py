@@ -44,9 +44,6 @@ class _Decorator(Protocol):
     def __call__(self, target: C, /) -> C: ...
     @overload
     def __call__(self, target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
-    def __call__(self, target: Any, /) -> Any:
-        """Make *target* a component (see :func:`component`)."""
-        ...
 
 
 @overload
