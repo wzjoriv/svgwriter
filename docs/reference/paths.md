@@ -82,8 +82,9 @@ print(star.sides, round(star.angle), hexagon.flatsided, wheel.to_params())
 ```
 
 `Star` and `Arc` store their parameters under Inkscape's names too, so they stay editable with Inkscape's
-star and ellipse tools. A star or arc drawn in Inkscape is read as a plain path; `paths.parametric(path)`
-turns it into a `Star` or `Arc` in place (None for any other element).
+star and ellipse tools. Opening a file reads a star or arc drawn in Inkscape as a `Star` or `Arc`;
+`paths.parametric(path)` does the same in place for a path built or read some other way (None for any other
+element).
 
 `corner_radius` does not combine with `parametric=True`; set `rounded` instead (see also
 [Inkscape files](../guides/inkscape.md)).
