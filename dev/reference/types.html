@@ -454,6 +454,17 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.ProfileLike">
+<span class="sig-name descname"><span class="pre">ProfileLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bytes</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">os.PathLike[str]</span> <span class="pre">|</span> <span class="pre">lcms2.Profile'</span></span><a class="headerlink" href="#svgwriter.types.ProfileLike" title="Link to this definition">¶</a></dt>
+<dd><p>its bytes, a path to the file, or a loaded <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code> (<code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">profile=)</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An ICC profile</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.Coordinates">
 <span class="sig-name descname"><span class="pre">Coordinates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">collections.abc.Sequence[svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str]</span></span><a class="headerlink" href="#svgwriter.types.Coordinates" title="Link to this definition">¶</a></dt>
 <dd><p>One length or a list of them (<code class="docutils literal notranslate"><span class="pre">x=</span></code>, <code class="docutils literal notranslate"><span class="pre">dy=</span></code> on text).</p>
@@ -1012,6 +1023,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.Clock"><code class="docutils literal notranslate"><span class="pre">Clock</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorLike"><code class="docutils literal notranslate"><span class="pre">ColorLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorSpaceName"><code class="docutils literal notranslate"><span class="pre">ColorSpaceName</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ProfileLike"><code class="docutils literal notranslate"><span class="pre">ProfileLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Coordinates"><code class="docutils literal notranslate"><span class="pre">Coordinates</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.CornerFilter"><code class="docutils literal notranslate"><span class="pre">CornerFilter</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EaseLike"><code class="docutils literal notranslate"><span class="pre">EaseLike</span></code></a></li>
