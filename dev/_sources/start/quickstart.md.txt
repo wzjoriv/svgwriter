@@ -6,16 +6,18 @@
 import svgwriter as svg
 
 doc = svg.Document(200, 120)                       # width, height and a matching viewBox
-doc.rect(0, 0, 200, 120, fill="ivory")
+sky = doc.rect(0, 0, 200, 120, fill="ivory")
 sun = doc.circle(160, 30, 18, fill="gold")
 hill = doc.ellipse(60, 120, 90, 40, fill="seagreen")
-doc.text("Hello", x=100, y=70, font_size=24, text_anchor="middle")
+title = doc.text("Hello", font_size=24)
+title.center = sky.center                          # centred on the background, whatever its size
 doc.save("hello.svg")
 ```
 
 Every SVG element is a class (`svg.Circle`) with a lowercase alias (`svg.circle`). Documents and groups
 have shortcuts (`doc.circle(...)`) that build, add and return the element. Keyword arguments are SVG
-attributes in Python spelling: `stroke_width` is `stroke-width`, `class_` is `class`.
+attributes in Python spelling: `stroke_width` is `stroke-width`, `class_` is `class`. Points such as
+`sky.center` or `sun.top_left` place one element relative to another.
 
 ## Move things
 

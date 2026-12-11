@@ -1,11 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="200" height="100" viewBox="0 0 200 100" version="1.1">
-  <g inkscape:groupmode="layer" inkscape:label="Background">
-    <rect x="0" y="0" width="200" height="100" fill="#eeeeee"/>
-  </g>
-  <g inkscape:groupmode="layer" inkscape:label="Shapes">
-    <circle cx="50" cy="50" r="20" fill="teal"/>
-    <g inkscape:groupmode="layer" inkscape:label="Labels">
-      <text x="46" y="55">A</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="41" viewBox="-10.5 -40.5 81 41" version="1.1">
+  <path d="M0 0 L60 0 L60 -40 L0 -40 L0 0 Z M20 -10 L40 -10 L40 -30 L20 -30 L20 -10 Z" fill="#9ecae1" fill-rule="evenodd" stroke="#3182bd" stroke-width="1"/>
+  <polyline points="-10,-20 70,-20" fill="none" stroke="#3182bd" stroke-width="1"/>
 </svg>

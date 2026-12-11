@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:&quot;5mm&quot;,&quot;gap&quot;:{&quot;$length&quot;:[3.0,&quot;mm&quot;]}}" svgwriter:hash="eeac006454076ab2">
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="78.88" height="30.88" viewBox="-5.44 -5.44 78.88 30.88" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4}" svgwriter:hash="a08a952f6de1ff41">
+    <rect x="0" y="0" width="20" height="20" fill="gold"/>
+    <rect x="0" y="0" width="20" height="20" fill="teal" transform="translate(24)"/>
+    <rect x="0" y="0" width="20" height="20" fill="tomato" transform="translate(48)"/>
   </g>
 </svg>

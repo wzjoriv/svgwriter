@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d6edfe9b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
     
 
@@ -215,6 +215,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -258,18 +260,9 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/explanation.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/design.html">Design</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/conformance.html">Conformance</a></li>
-</ul>
-</li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -298,14 +291,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/contributing.html">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 </ul>
 
 </div></div>
@@ -535,9 +523,10 @@ is the same under either rule:</p>
 <span class="n">merged</span> <span class="o">=</span> <span class="n">a</span> <span class="o">|</span> <span class="n">b</span>                                <span class="c1"># one outline, overlap filled under any rule</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">holed</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">merged</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
 
-<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">350</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">view_box</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>                   <span class="c1"># the operands, then the three results</span>
-<span class="n">row</span> <span class="o">+=</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)]</span>
-<span class="n">row</span> <span class="o">+=</span> <span class="p">[</span><span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">90</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">shape</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">joined</span><span class="p">,</span> <span class="n">holed</span><span class="p">,</span> <span class="n">merged</span><span class="p">])]</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span> <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="p">(</span><span class="n">joined</span><span class="p">,</span> <span class="n">holed</span><span class="p">,</span> <span class="n">merged</span><span class="p">)]</span>
+<span class="n">operands</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">))</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">350</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">operands</span><span class="p">,</span> <span class="o">*</span><span class="n">results</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>          <span class="c1"># the operands, then the three results</span>
 
 </pre></div>
 </div>
@@ -594,10 +583,10 @@ quadratics with <code class="docutils literal notranslate"><span class="pre">fil
 <span class="n">blunt</span> <span class="o">=</span> <span class="n">tri</span><span class="o">.</span><span class="n">round_corners</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">angle</span> <span class="o">&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">120</span><span class="p">))</span>  <span class="c1"># only the sharpest</span>
 <span class="n">one</span> <span class="o">=</span> <span class="n">tri</span><span class="o">.</span><span class="n">round_corner</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fillet</span><span class="o">=</span><span class="s2">"quad"</span><span class="p">)</span>                  <span class="c1"># a single vertex</span>
 
-<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>                                   <span class="c1"># the four side by side</span>
-<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="n">tri</span><span class="p">,</span> <span class="s2">"tri"</span><span class="p">),</span> <span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">),</span> <span class="p">(</span><span class="n">blunt</span><span class="p">,</span> <span class="s2">"blunt"</span><span class="p">),</span> <span class="p">(</span><span class="n">one</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">)]):</span>
-    <span class="n">row</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">90</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-    <span class="n">row</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">90</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">40</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">shapes</span> <span class="o">=</span> <span class="p">[</span><span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span> <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="p">(</span><span class="n">tri</span><span class="p">,</span> <span class="n">soft</span><span class="p">,</span> <span class="n">blunt</span><span class="p">,</span> <span class="n">one</span><span class="p">)]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tri"</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">,</span> <span class="s2">"blunt"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">)]</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>                                   <span class="c1"># the four side by side, labels underneath</span>
+<span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">shapes</span><span class="p">,</span> <span class="o">*</span><span class="n">labels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -791,5 +780,6 @@ result is an outline to fill). Plugins ship them through the <code class="docuti
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

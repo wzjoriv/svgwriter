@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d6edfe9b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
     
 
@@ -215,6 +215,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -258,18 +260,9 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/explanation.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/design.html">Design</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../explanation/conformance.html">Conformance</a></li>
-</ul>
-</li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -298,14 +291,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/contributing.html">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../contributing.html">Contributing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/tools.html">Developer tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../development/api-policy.html">API policy</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
 </ul>
 
 </div></div>
@@ -795,13 +783,25 @@ the page in user units.</p>
 box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fill&quot;</span></code> stretches; <code class="docutils literal notranslate"><span class="pre">at=&quot;top_left&quot;</span></code> and the other point names line it up):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">logo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
-<span class="n">logo</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">BBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">BBox</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">logo</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>   <span class="c1"># hangs off the corner</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-layout-15-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Fitted into the dashed box, it shrinks to the box’s width and sits centred in it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logo</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+<span class="n">page</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">logo</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-layout-16-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" style="width: 160px;" />
+</a>
 </figure>
 </section>
 <section id="changes-re-lay-the-group-out">
@@ -820,7 +820,7 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
@@ -837,7 +837,7 @@ A group’s own <code class="docutils literal notranslate"><span class="pre">bbo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" />
 </figure>
 </section>
 <section id="shadows-glows-and-strokes-take-room">
@@ -857,9 +857,9 @@ by the bare geometry instead, letting effects overlap neighbours.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-18-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-19-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-18-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-19-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-19-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -912,9 +912,9 @@ the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-20-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-21-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-20-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-20-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-21-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -939,7 +939,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-22-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -1044,5 +1044,6 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

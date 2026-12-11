@@ -47,9 +47,9 @@ sky = svg.gradients.sunset()
 brand = svg.gradients.theme()                    # primary to accent of the current theme
 heat = svg.gradients.blend("navy", "crimson", "gold", angle=90)
 
-bars = svg.Document(180, 90)                     # the three as bars
-for n, gradient in enumerate([sky, brand, heat]):
-    bars.rect(10, 10 + 26 * n, 160, 22, rx=4, fill=gradient)
+bars = svg.Document(180, 90)                     # the three as bars, stacked
+bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient in (sky, brand, heat)),
+                   gap=4, padding=10)
 ```
 
 ```{svg-figure} gradient_catalogue

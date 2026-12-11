@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="99.0385" viewBox="-2 14.1538 64 31.6923" version="1.1">
-  <g transform="translate(13.8462 30) scale(0.4615)">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70" version="1.1">
+  <rect x="5" y="5" width="60" height="60" fill="none" stroke="gray" stroke-dasharray="3"/>
+  <g fill="teal">
     <circle cx="0" cy="0" r="30"/>
     <rect x="20" y="-10" width="80" height="20"/>
   </g>

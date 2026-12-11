@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="90" viewBox="0 0 180 90" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="180" height="90" viewBox="0 0 180 90" version="1.1">
   <defs>
-    <linearGradient id="s9c88e8_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="sbbb3cd_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#2b1055"/>
       <stop offset="0.05" stop-color="#481866"/>
       <stop offset="0.1" stop-color="#691e72"/>
@@ -23,7 +23,7 @@
       <stop offset="0.95" stop-color="#ffd996"/>
       <stop offset="1" stop-color="#ffe29f"/>
     </linearGradient>
-    <linearGradient id="s9c88e8_linearGradient2" x1="0" y1="0.5" x2="1" y2="0.5">
+    <linearGradient id="sbbb3cd_linearGradient2" x1="0" y1="0.5" x2="1" y2="0.5">
       <stop offset="0" stop-color="#0f766e"/>
       <stop offset="0.2" stop-color="#2e8c6b"/>
       <stop offset="0.4" stop-color="#5a9f5f"/>
@@ -31,7 +31,7 @@
       <stop offset="0.8" stop-color="#c4b931"/>
       <stop offset="1" stop-color="#fbbf24"/>
     </linearGradient>
-    <linearGradient id="s9c88e8_linearGradient3" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="sbbb3cd_linearGradient3" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="navy"/>
       <stop offset="0.1" stop-color="#390091"/>
       <stop offset="0.2" stop-color="#660092"/>
@@ -45,7 +45,9 @@
       <stop offset="1" stop-color="gold"/>
     </linearGradient>
   </defs>
-  <rect x="10" y="10" width="160" height="22" rx="4" fill="url(#s9c88e8_linearGradient1) #d97871"/>
-  <rect x="10" y="36" width="160" height="22" rx="4" fill="url(#s9c88e8_linearGradient2) #79a350"/>
-  <rect x="10" y="62" width="160" height="22" rx="4" fill="url(#s9c88e8_linearGradient3) #b83f43"/>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:10,&quot;gap&quot;:4}" svgwriter:hash="a45da96f56ef201c">
+    <rect x="0" y="0" width="160" height="22" rx="4" fill="url(#sbbb3cd_linearGradient1) #d97871" transform="translate(10 10)"/>
+    <rect x="0" y="0" width="160" height="22" rx="4" fill="url(#sbbb3cd_linearGradient2) #79a350" transform="translate(10 36)"/>
+    <rect x="0" y="0" width="160" height="22" rx="4" fill="url(#sbbb3cd_linearGradient3) #b83f43" transform="translate(10 62)"/>
+  </g>
 </svg>

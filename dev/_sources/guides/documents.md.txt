@@ -83,6 +83,11 @@ doc = svg.Document(220, 90)
 label = doc.text("Behind?", x=20, y=52, font_size=28, font_weight="bold")
 for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
     doc.circle(x, 45, 30, fill=color)
+```
+
+Each new circle covers the one before it, and all three cover the label. Reorder them:
+
+```python
 doc[1].z = 1                            # the gold circle (doc[0] is the label): in front of the others
 doc.sort(key="z")                       # gold moves to the front; the rest keep their order
 label.to_front()                        # the text was drawn first; now it is on top of everything

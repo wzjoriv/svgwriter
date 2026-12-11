@@ -170,9 +170,10 @@ holed = (a + b).update(fill_rule="evenodd")   # overlap left empty
 merged = a | b                                # one outline, overlap filled under any rule
 print(joined.contains(28, 20), holed.contains(28, 20), merged.contains(28, 20))
 
-row = svg.Document(350, 50, view_box=(-5, 0, 350, 50))                   # the operands, then the three results
-row += [a.update(opacity=0.6), b.update(opacity=0.6)]
-row += [shape.update(fill="seagreen").translate(90 * n + 100, 0) for n, shape in enumerate([joined, holed, merged])]
+results = [shape.update(fill="seagreen") for shape in (joined, holed, merged)]
+operands = svg.Group(a.update(opacity=0.6), b.update(opacity=0.6))
+row = svg.Document(350, 50)
+row += svg.HStack(operands, *results, gap=30, padding=5)          # the operands, then the three results
 
 ```
 
@@ -221,10 +222,10 @@ soft = tri.round_corners(6)                                  # every corner
 blunt = tri.round_corners(6, where=lambda c: c.angle > svg.deg(120))  # only the sharpest
 one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
 
-row = svg.Document(340, 70)                                   # the four side by side
-for n, (shape, label) in enumerate([(tri, "tri"), (soft, "soft"), (blunt, "blunt"), (one, "one")]):
-    row.add(shape.update(stroke="black").translate(90 * n + 10, 10))
-    row.text(label, x=90 * n + 40, y=64, font_size=12, text_anchor="middle")
+shapes = [shape.update(stroke="black") for shape in (tri, soft, blunt, one)]
+labels = [svg.text(label, font_size=12) for label in ("tri", "soft", "blunt", "one")]
+row = svg.Document(340, 90)                                   # the four side by side, labels underneath
+row += svg.Grid(*shapes, *labels, columns=4, gap=(24, 6), padding=10, justify="center")
 ```
 
 ## Path effects
