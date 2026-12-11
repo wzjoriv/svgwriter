@@ -25,6 +25,7 @@ presets
 registry
 theme
 video
+show
 widgets
 project
 host

@@ -103,15 +103,21 @@ def _inside_shown(value: Any, drawn: list[tuple[Any, str]]) -> bool:
 
 @contextlib.contextmanager
 def _sandbox() -> Iterator[Path]:
-    """A scratch working directory with the sample files snippets read."""
+    """A scratch working directory with the sample files snippets read, headless so ``show()`` opens nothing."""
     with tempfile.TemporaryDirectory(prefix="snippets-") as work:
         here = Path.cwd()
+        headless = os.environ.get("SVGWRITER_HEADLESS")
         (Path(work) / "sketch.excalidraw").write_bytes(SAMPLE.read_bytes())
         os.chdir(work)
+        os.environ["SVGWRITER_HEADLESS"] = "1"
         try:
             yield Path(work)
         finally:
             os.chdir(here)
+            if headless is None:
+                os.environ.pop("SVGWRITER_HEADLESS", None)
+            else:
+                os.environ["SVGWRITER_HEADLESS"] = headless
 
 
 def render_page(page: Path) -> dict[int, list[str]]:

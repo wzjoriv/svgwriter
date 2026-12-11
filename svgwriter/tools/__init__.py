@@ -7,14 +7,16 @@ cli
     The ``svgwriter`` and ``python -m svgwriter`` command line.
 project
     Design projects: ``svgwriter.toml``, presets, building and live preview.
+show
+    Look at drawings now: inline in notebooks, one live browser tab from scripts.
 widgets
     Controls for drawing functions: notebook panels, preview forms and sweeps
     over time.
 
 Notes
 -----
-The top-level package re-exports ``project`` and ``widgets``, so
-``svg.Project`` and ``svg.explore`` work without this path. The group itself
+The top-level package re-exports ``project``, ``show`` and ``widgets``, so
+``svg.Project``, ``svg.show`` and ``svg.explore`` work without this path. The group itself
 imports nothing.
 
 Examples

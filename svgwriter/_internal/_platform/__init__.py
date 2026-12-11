@@ -25,7 +25,17 @@ from ._fonts import (
     scans_fallback,
 )
 from ._hints import install_hint, system_packages_hint
-from ._system import System, cache_dir, distro_system, open_browser, parse_os_release, system, temp_dir
+from ._system import (
+    System,
+    cache_dir,
+    distro_system,
+    has_display,
+    in_notebook,
+    open_browser,
+    parse_os_release,
+    system,
+    temp_dir,
+)
 
 __all__ = [
     "Capabilities",
@@ -42,6 +52,8 @@ __all__ = [
     "font_dirs",
     "font_summary",
     "generic_candidates",
+    "has_display",
+    "in_notebook",
     "install_hint",
     "missing",
     "open_browser",

@@ -35,7 +35,7 @@ class TestInference:
 
     def test_details(self) -> None:
         assert control((0, 10, 2)).step == 2
-        assert control(40).max == 80 and control(-4).min == -8 and control(0).max == 1
+        assert control(40).max == 80 and control(-4).min == -8 and control(0).max == 100 and control(0.0).max == 1
         length = control(svg.mm(5))
         assert (length.min, length.max, length.units, length.initial) == (0, 10, "mm", 5)
         assert control(svg.Color(1, 0, 0)).initial == "#ff0000"
@@ -142,10 +142,21 @@ class TestDeclaration:
             return doc
 
         found = controls_of(card)
-        assert list(found) == ["hue", "glow"]
-        assert found["hue"].initial == 200 and found["glow"].initial is True
+        assert list(found) == ["hue", "glow", "other"]
+        assert found["hue"].initial == 200 and found["glow"].initial is True and found["hue"].max == 360
         assert found["hue"].label == "hue"
-        assert list(controls_of(card, other=(0, 5))) == ["hue", "glow", "other"]
+        assert list(controls_of(card, infer=False)) == ["hue", "glow"]
+        assert controls_of(card, other=(0, 5))["other"].max == 5
+
+    def test_required_numbers_start_midway(self) -> None:
+        def box(x: float, width: svg.Length | None = None, name=None, *, depth: float = None):
+            return svg.rect(x, 0, width, width)
+
+        found = controls_of(box)
+        assert {name: c.initial for name, c in found.items()} == {"x": 50, "width": 50}
+        assert found["x"].min == 0 and found["x"].max == 100
+        assert {n: c.initial for n, c in controls_of(svg.rect).items()} == {"x": 0, "y": 0, "width": 50, "height": 50}
+        assert controls_of(svg.rect)["x"].max == 100
 
     def test_inferred_from_defaults(self) -> None:
         def ring(doc, size=40, color="#ff0000", note=None, weird=print):

@@ -82,10 +82,10 @@ ring.center = (190, 30)
 | Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()` (or `marker_end="arrow"`), 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/guides/presets.html)) |
 | Effects | `shape.effect("neon")`, `text[4:9].effect("fire")`: glass, sticker, neon, smoke and more; text stays text; animated for GIF and video ([Filters](https://wzjoriv.github.io/svgwriter/guides/filters.html)) |
 | Animation | SMIL and `el.animate` presets, `svg.Scene` rendered to SVG, GIF or video, letter-by-letter `stagger`, soft `wipe`, `svg.interpolate(a, b, t)` morphs ([Animation](https://wzjoriv.github.io/svgwriter/guides/animation.html)) |
-| Widgets | `svg.explore(fn)` with sliders and toggles in a notebook, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/guides/widgets.html)) |
+| Widgets | `svg.explore(fn)` and `element.explore()` with sliders and toggles in a notebook or a browser tab, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/guides/widgets.html)) |
 | Formats | `doc.save("x.pdf")` (CMYK with `icc=`), `Document.open("x.pptx")`: 30+ formats chosen by name or extension, with format detection ([Export](https://wzjoriv.github.io/svgwriter/guides/export.html)) |
 | Extending | `svg.registry.<kind>` adds formats, filters, themes, effects and converters with a decorator, or from a package ([Extending](https://wzjoriv.github.io/svgwriter/guides/extending.html)) |
-| Previews | Colors, themes, easings, filters and registries all display as pictures in a notebook ([Documents](https://wzjoriv.github.io/svgwriter/guides/documents.html#seeing-objects-in-notebooks)) |
+| Previews | `doc.show()` shows a drawing now, inline in a notebook or in a live browser tab from a script; colors, themes, easings, filters and registries all display as pictures ([Documents](https://wzjoriv.github.io/svgwriter/guides/documents.html#seeing-objects-in-notebooks)) |
 | Projects | `svgwriter new my-poster --preset poster`, then `svgwriter build` and `svgwriter preview`; poster, slides, logo, icons, diagram and chart presets ([Projects](https://wzjoriv.github.io/svgwriter/guides/projects.html)) |
 
 ## Tutorial

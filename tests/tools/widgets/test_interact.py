@@ -18,15 +18,16 @@ class TestInteract:
     def test_panel_and_state(self) -> None:
         panel = Recorder()
         view = svg.explore(badge, radius=(2, 40), color=["#0ea5e9", "#f43f5e"], backend=panel, delay=0)
-        assert list(panel.controls) == ["radius", "color"] and panel.inputs == {"radius": 10, "color": "#0ea5e9"}
+        assert list(panel.controls) == ["radius", "color", "label"] and panel.controls["radius"].max == 40
+        assert panel.inputs == {"radius": 10, "color": "#0ea5e9", "label": "Hi"}
         assert panel.shown == 1 and len(panel.drawings) == 1 and panel.message is None
         panel.set("radius", 30)
         panel.set("color", 1)
-        assert view.values == {"radius": 30, "color": "#f43f5e"}
+        assert view.values == {"radius": 30, "color": "#f43f5e", "label": "Hi"}
         assert 'r="30"' in panel.drawings[-1] and "#f43f5e" in panel.drawings[-1]
         assert view.document.root[0].get("r") == 30
-        assert view.code() == "badge(radius=30, color='#f43f5e')"
-        assert repr(view) == "<Interactive badge(radius=30, color='#f43f5e')>"
+        assert view.code() == "badge(radius=30, color='#f43f5e', label='Hi')"
+        assert repr(view) == "<Interactive badge(radius=30, color='#f43f5e', label='Hi')>"
 
     def test_inferred_controls_and_document_functions(self) -> None:
         @svg.widgets.controls(size=(4, 40))
@@ -125,6 +126,7 @@ def test_missing_ipywidgets(monkeypatch) -> None:
 
     monkeypatch.delitem(sys.modules, "ipywidgets", raising=False)
     monkeypatch.setattr(builtins, "__import__", blocked)
+    monkeypatch.setattr(svg._internal._platform, "in_notebook", lambda: True)
     with pytest.raises(ImportError, match=r"pysvgwriter\[widget\]"):
         svg.explore(badge)
 

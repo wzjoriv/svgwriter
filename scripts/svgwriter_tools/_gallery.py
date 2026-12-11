@@ -196,16 +196,21 @@ def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 2
     sheet.save(target)
 
 
+EXAMPLE_TIMEOUT = 600
+"""Seconds one example script may run before the gallery build gives up on it."""
+
+
 def example_script(name: str) -> Path:
     """The script of lesson *name* (``NN_module/NN_lesson``): the one ``.py`` in ``tutorial/NN_module/NN_lesson``."""
     return next((ROOT / "tutorial" / name).glob("[!_]*.py"))
 
 
 def _run_example(picture: Picture, folder: Path, env: dict[str, str]) -> bool:
-    """Run *picture*'s example in a copy of its folder; False (after a note) when an optional one cannot run."""
+    """Run *picture*'s example headless in a copy of its folder; False (after a note) when an optional one cannot run."""
     script = example_script(picture.example)
     shutil.copytree(script.parent, folder, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
-    done = subprocess.run([sys.executable, script.name], cwd=folder, env=env, capture_output=True, text=True)
+    done = subprocess.run([sys.executable, script.name], cwd=folder, env={**env, "SVGWRITER_HEADLESS": "1"},
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=EXAMPLE_TIMEOUT)
     if not done.returncode:
         return True
     if picture.optional:

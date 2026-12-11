@@ -1,5 +1,5 @@
 """
-The preview page's controls: one labelled HTML input per declared control, read back by the page's script.
+The live page's controls: one labelled HTML input per declared control, read back by the page's script.
 """
 
 from __future__ import annotations

@@ -93,3 +93,21 @@ def _restore_registries() -> object:
     yield
     for registry, state in saved:
         registry.restore(state)
+
+
+@pytest.fixture(autouse=True)
+def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
+    """Keep ``show()`` and ``explore`` from opening a real browser or window: the live tab is a quiet one."""
+    import webbrowser
+
+    from svgwriter.tools.show import _show, _tab
+
+    opened: list[str] = []
+    monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
+    quiet = _tab.LiveTab(port=0, opener=lambda url: opened.append(url) or True, announce=lambda text: None,
+                         reconnect=0, at_exit=False)
+    monkeypatch.setattr(_tab, "_TAB", quiet)
+    monkeypatch.setattr(webbrowser, "open", lambda *args, **kwargs: pytest.fail("a test opened a browser"))
+    monkeypatch.setattr(_show, "_window", lambda document: opened.append("window"))
+    yield opened
+    quiet.close()
