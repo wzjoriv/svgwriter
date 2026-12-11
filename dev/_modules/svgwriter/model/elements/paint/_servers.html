@@ -373,6 +373,17 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Gradient"</span><span class="p">,</span> <span class="s2">"Stop"</span><span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_expanded</span><span class="p">(</span><span class="n">stops</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Stops as given, or one stop per color when a single 1-D Color stands in for them."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stops</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Color</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._stop_colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">stops_from_colors</span>
+
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">stops_from_colors</span><span class="p">(</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">stops</span>
+
+
 <div class="viewcode-block" id="Stop">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.paint.Stop">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">(</span><span class="n">PresentationAttributes</span><span class="p">,</span> <span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"stop"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">Category</span><span class="o">.</span><span class="n">GRADIENT</span><span class="p">):</span>
@@ -525,7 +536,8 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    *stops : Stop</span>
-<span class="sd">        Color stops.</span>
+<span class="sd">        Color stops, or one 1-D :class:`~svgwriter.Color` of two or more colors, evenly spaced, whose</span>
+<span class="sd">        alpha becomes ``stop-opacity`` (``from_colors`` takes offsets).</span>
 <span class="sd">    gradient_units : {"objectBoundingBox", "userSpaceOnUse"}, optional</span>
 <span class="sd">        Coordinate system of the gradient vector. Defaults to None.</span>
 <span class="sd">    spread_method : {"pad", "reflect", "repeat"}, optional</span>
@@ -559,7 +571,7 @@
         <span class="n">spread_method</span><span class="p">:</span> <span class="n">SpreadMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">stops</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">_expanded</span><span class="p">(</span><span class="n">stops</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_assign</span><span class="p">(</span><span class="n">gradient_units</span><span class="o">=</span><span class="n">gradient_units</span><span class="p">,</span> <span class="n">spread_method</span><span class="o">=</span><span class="n">spread_method</span><span class="p">)</span>
 
     <span class="n">transform_attribute</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gradientTransform"</span></div>

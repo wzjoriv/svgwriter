@@ -157,3 +157,22 @@ print(heading.lerp(10, 0.5).wrap(), svg.deg(-90).wrap())   # 0deg, 270deg
 print(svg.deg(30).sin(), svg.deg(100).clamp(0, 90), svg.deg(100).clamp(350, 20, circular=True))
 print(svg.turn(0.25).arclength(svg.mm(20)))            # 31.4159mm
 ```
+
+## Arrays of lengths and angles
+
+A unit applied to an array, list or tuple of numbers converts them all at once. Lengths come back as a
+plain float numpy array in user units (pixels) and angles as degrees, the units every coordinate and
+angle argument takes, so the result goes straight into points, polylines and batches:
+
+```python
+import numpy as np
+
+xs = svg.mm(np.arange(0, 50, 10))            # array([ 0., 37.8, 75.6, ...]) in pixels
+ys = np.array([0, 5, 0, 5, 0]) * svg.mm      # the same, written the other way round
+zigzag = svg.polyline(np.column_stack([xs, ys]), fill="none", stroke="black")
+dots = svg.batch.circles(xs, ys, 2).rotate(svg.turn([0, 0.1, 0.2, 0.3, 0.4]))
+print(svg.inch([1, 2]), svg.rad([np.pi]))    # [ 96. 192.] [180.]
+```
+
+Single numbers still give a `Length` or `Angle`. `em`, `ex` and `percent` raise
+`svg.errors.RelativeLengthError` for arrays, since they only resolve against an element.

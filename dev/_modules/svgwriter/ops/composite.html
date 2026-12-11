@@ -349,7 +349,9 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlendMode</span><span class="p">,</span> <span class="n">CompositeOperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pixels</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARITHMETIC_TERMS</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -441,10 +443,21 @@
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown compositing operator </span><span class="si">{</span><span class="n">operator</span><span class="si">!r}</span><span class="s2">; choose one of </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_rgba</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Pixels</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">):</span>
+        <span class="n">rgb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">coords</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">value</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rgb</span><span class="p">,</span> <span class="n">alpha</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="composite_rgba">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.composite_rgba">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">composite_rgba</span><span class="p">(</span>
-    <span class="n">source</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">backdrop</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">operator</span><span class="p">:</span> <span class="n">Operator</span> <span class="o">=</span> <span class="n">CompositeOperator</span><span class="o">.</span><span class="n">OVER</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">Color</span> <span class="o">|</span> <span class="n">Pixels</span><span class="p">,</span> <span class="n">backdrop</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">Color</span> <span class="o">|</span> <span class="n">Pixels</span><span class="p">,</span> <span class="n">operator</span><span class="p">:</span> <span class="n">Operator</span> <span class="o">=</span> <span class="n">CompositeOperator</span><span class="o">.</span><span class="n">OVER</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Composite *source* onto *backdrop*.</span>
@@ -456,10 +469,10 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    source : numpy.ndarray</span>
-<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms).</span>
-<span class="sd">    backdrop : numpy.ndarray</span>
-<span class="sd">        ``(..., 4)`` RGBA underneath (``B``).</span>
+<span class="sd">    source : numpy.ndarray, Color or Pixels</span>
+<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colours or pixels.</span>
+<span class="sd">    backdrop : numpy.ndarray, Color or Pixels</span>
+<span class="sd">        ``(..., 4)`` RGBA underneath (``B``), or colours or pixels.</span>
 <span class="sd">    operator : CompositeOperator, BlendMode or str, optional</span>
 <span class="sd">        How to combine them, as in ``feComposite`` and ``feBlend``. Defaults to ``"over"``.</span>
 <span class="sd">    k : sequence of float, optional</span>
@@ -495,10 +508,12 @@
 <span class="sd">    [[[0.5, 0.0, 0.5, 1.0]]]</span>
 <span class="sd">    &gt;&gt;&gt; composite_rgba(red, np.zeros((2, 2, 4)), "in").shape</span>
 <span class="sd">    (2, 2, 4)</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; composite_rgba(svg.colors.red.with_alpha(0.5), svg.Pixels.from_array(np.zeros((2, 2, 3)))).shape</span>
+<span class="sd">    (2, 2, 4)</span>
 <span class="sd">    """</span>
     <span class="n">rule</span> <span class="o">=</span> <span class="n">RULES</span><span class="p">[</span><span class="n">_resolve_operator</span><span class="p">(</span><span class="n">operator</span><span class="p">)]</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">backdrop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">_rgba</span><span class="p">(</span><span class="n">source</span><span class="p">),</span> <span class="n">_rgba</span><span class="p">(</span><span class="n">backdrop</span><span class="p">)</span>
     <span class="n">aa</span><span class="p">,</span> <span class="n">ab</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">:],</span> <span class="n">b</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">:]</span>
     <span class="n">color</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="n">rule</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">aa</span><span class="p">,</span> <span class="n">aa</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">ab</span><span class="p">,</span> <span class="n">ab</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
     <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>

@@ -439,7 +439,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">is_color_column</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Whether *value* gives one colour per item (a list of colours or an ``(..., 3|4)`` array)."""</span>
+<span class="w">    </span><span class="sd">"""Whether *value* gives one colour per item (a list of colours, a colour array or an ``(..., 3|4)`` array)."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"fiu"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="n">RGB</span><span class="p">,</span> <span class="n">RGBA</span><span class="p">)</span>
@@ -479,15 +481,17 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    value : sequence or numpy.ndarray</span>
-<span class="sd">        Colours (names, hex text or :class:`Color`) or an ``(..., 3|4)`` array, ``0..1`` floats or</span>
-<span class="sd">        ``0..255`` integers.</span>
+<span class="sd">    value : sequence, Color or numpy.ndarray</span>
+<span class="sd">        Colours (names, hex text or :class:`Color`), a :class:`Color` array in any space, or an</span>
+<span class="sd">        ``(..., 3|4)`` array, ``0..1`` floats or ``0..255`` integers.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    (numpy.ndarray, numpy.ndarray or None)</span>
 <span class="sd">        The item-shaped hex texts and alphas.</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">))</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"fiu"</span><span class="p">:</span>
         <span class="n">rgba</span> <span class="o">=</span> <span class="n">rgba_of</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="n">alpha</span> <span class="o">=</span> <span class="n">rgba</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">RGB</span><span class="p">]</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">RGBA</span> <span class="k">else</span> <span class="kc">None</span>

@@ -591,6 +591,15 @@ to the nearer end. Defaults to False (plain numeric clamping).</p></li>
 <span class="go">('30deg', '0.5turn', '1turn')</span>
 </pre></div>
 </div>
+<p>An array, list or tuple of numbers gives a float array in degrees, the unit every angle
+argument takes:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="go">array([ 90., 180.])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">])</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">rad</span>
+<span class="go">array([  0., 180.])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py class">
@@ -777,6 +786,16 @@ for (metres, feet, miles…) are written in the nearest SVG unit.</p>
 <span class="go">('5mm', '1.6063in', '12in')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inch</span> <span class="o">==</span> <span class="mi">96</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">mi</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">(True, '63360in')</span>
+</pre></div>
+</div>
+<p>An array, list or tuple of numbers gives a float array in user units (pixels) instead, ready for
+point arrays, polylines and batches; <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code> and <code class="docutils literal notranslate"><span class="pre">percent</span></code> need an element to resolve
+against, so they raise for arrays:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="go">array([ 96., 192.])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">25.4</span><span class="p">])</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span>
+<span class="go">array([ 0., 96.])</span>
 </pre></div>
 </div>
 </dd></dl>
