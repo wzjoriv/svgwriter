@@ -278,6 +278,15 @@ The curve covers the whole timeline, so a preset with several `values` (`bounce`
 `calcMode="discrete"`, and a function is sampled into 24 to 60 `values` at even times (more where it
 bends more) played linearly; `svg.Ease(curve)(t)` evaluates any of them.
 
+To give each step its own feel, pass a list with one name or bézier per interval between the values:
+
+```python
+hop = svg.Document(60, 60)
+ball = hop.circle(30, 50, 6, fill="tomato")
+ball.append(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
+                        ease=["ease-out", "ease-in"]))     # slows at the top, speeds into the floor
+```
+
 ## Playing SMIL
 
 `doc.at(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be

@@ -233,7 +233,8 @@ SortKey: TypeAlias = Callable[[Element], Any] | str
 # animation
 EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
 """A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
-EaseLike: TypeAlias = Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+EaseLike: TypeAlias = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+                       | list[Any])
 """Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
 Clock: TypeAlias = str | float
 """An animation time: seconds as a number or an SVG clock string."""
