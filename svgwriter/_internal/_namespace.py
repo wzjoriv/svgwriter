@@ -33,18 +33,19 @@ def stray(value: Any) -> bool:
     return getattr(value, "__module__", None) in _HELPER_MODULES
 
 
-def public_dir(namespace: dict[str, Any], extra: Iterable[str] = ()) -> Callable[[], list[str]]:
-    """A module ``__dir__`` listing ``__all__``, *extra* (lazy names) and every other public, non-stray name.
+def public_dir(namespace: dict[str, Any], extra: Iterable[str] = (), hidden: Iterable[str] = ()) -> Callable[[], list[str]]:
+    """A module ``__dir__`` listing ``__all__``, *extra* (lazy names) and every other public, non-stray name but *hidden*.
 
     Use as ``__dir__ = public_dir(globals())`` so ``dir(module)`` and completion show what the module
     offers, not ``annotations``, ``Any`` or ``skia``.
     """
     lazy = tuple(extra)
+    unlisted = frozenset(hidden)
 
     def __dir__() -> list[str]:
         listed = {*namespace.get("__all__", ()), *lazy}
         own = (name for name, value in namespace.items()
-               if not name.startswith("_") and name not in listed and name != "TYPE_CHECKING" and not stray(value))
+               if not name.startswith("_") and name not in listed and name not in unlisted and name != "TYPE_CHECKING" and not stray(value))
         return sorted({*listed, *own})
 
     return __dir__
