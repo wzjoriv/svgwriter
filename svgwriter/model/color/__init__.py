@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ._named import NAMED_COLORS
 from ._space_arrays import convert_array
+from ._space_info import space_channel, space_channel_names  # noqa: F401
 from ._vector import bound_colors  # noqa: F401
 from .color import Color, as_color, clamp, parse_color
 from .paint import Paint, PaintKeyword, PaintRef, parse_paint

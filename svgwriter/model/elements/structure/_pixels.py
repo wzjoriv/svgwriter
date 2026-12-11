@@ -189,7 +189,8 @@ class Pixels(PixelCompositing, Drawable):
             embedded = _shaped_alpha(_normalize(np.asarray(alpha), bounded=True), color.shape[:2])
         return cls(np.ascontiguousarray(color), _compact_alpha(embedded))
 
-    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None) -> np.ndarray:
+    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None,
+                 channel: str | None = None) -> np.ndarray:
         """Read the pixels back as an array in a colour space.
 
         Parameters
@@ -202,17 +203,23 @@ class Pixels(PixelCompositing, Drawable):
             Append alpha as the last channel, spread over the full grid. Defaults to False.
         profile : bytes, optional
             An ICC profile to convert into instead of `space`. Defaults to None.
+        channel : str, optional
+            Return just this channel as an ``(H, W)`` plane, by name and in any case: ``"k"`` for CMYK, ``"l"`` or
+            ``"lightness"`` for OKLCH, an ink such as ``"PANTONE 185 C"`` for an nCLR `profile`. Defaults to None,
+            all channels.
 
         Returns
         -------
         numpy.ndarray
-            A new ``float32`` ``(H, W, C)`` array in the space's units. Nothing is clipped, so
-            wide-gamut colours survive a round trip through :meth:`from_array`.
+            A new ``float32`` ``(H, W, C)`` array in the space's units (``(H, W)`` with `channel`). Nothing is
+            clipped, so wide-gamut colours survive a round trip through :meth:`from_array`.
 
         Raises
         ------
         ValueError
             If the space or profile is unknown.
+        KeyError
+            If `channel` is not a channel of the space; the message lists the names.
 
         Examples
         --------
@@ -223,13 +230,19 @@ class Pixels(PixelCompositing, Drawable):
         [[[ 0.628  0.258 29.234]]]
         >>> print(px.to_array("cmyk", alpha=True).round(1))
         [[[0.  1.  1.  0.  0.5]]]
+        >>> print(px.to_array("cmyk", channel="k").round(2))
+        [[0.]]
         """
-        if space == SRGB_SPACE and profile is None:
+        if space == SRGB_SPACE and profile is None and channel is None:
             values = np.array(self._raw())
         else:
             from ._pixel_spaces import from_srgb
 
             values = from_srgb(self.rgba()[..., :3], space, profile)
+        if channel is not None:
+            from ._pixel_spaces import channel_of
+
+            return np.array(channel_of(values, channel, space, profile))
         if not alpha:
             return values
         plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), values.shape[:2] + (1,))

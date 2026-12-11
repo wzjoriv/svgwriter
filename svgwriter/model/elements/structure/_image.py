@@ -413,7 +413,8 @@ class Image(
         """
         return int(self._require()._raw().shape[2])
 
-    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None) -> np.ndarray:
+    def to_array(self, space: PixelSpace = "srgb", *, alpha: bool = False, profile: bytes | None = None,
+                 channel: str | None = None) -> np.ndarray:
         """Read the pixels back as an array in a colour space.
 
         Parameters
@@ -425,12 +426,15 @@ class Image(
             Append alpha as the last channel. Defaults to False.
         profile : bytes, optional
             An ICC profile to convert into instead of `space`. Defaults to None.
+        channel : str, optional
+            Return just this channel as an ``(H, W)`` plane, by name: ``"k"`` for CMYK, ``"lightness"`` for OKLCH,
+            an ink name for an nCLR `profile`. Defaults to None, all channels.
 
         Returns
         -------
         numpy.ndarray
-            A new ``float32`` ``(H, W, C)`` array, unclipped; ``svg.Image(array, space=...)``
-            reads it back.
+            A new ``float32`` ``(H, W, C)`` array (``(H, W)`` with `channel`), unclipped;
+            ``svg.Image(array, space=...)`` reads it back.
 
         Raises
         ------
@@ -453,8 +457,10 @@ class Image(
         >>> vivid = svg.Image(lch, space="oklch")
         >>> bool(vivid.to_array()[0, 0, 0] > img.to_array()[0, 0, 0])
         True
+        >>> img.to_array("cmyk", channel="k").shape
+        (4, 4)
         """
-        return self._require().to_array(space, alpha=alpha, profile=profile)
+        return self._require().to_array(space, alpha=alpha, profile=profile, channel=channel)
 
     def grayscale(self) -> Image:
         """A grayscale copy: each pixel keeps its perceived (OKLab) lightness and alpha.
