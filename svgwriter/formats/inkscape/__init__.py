@@ -1,35 +1,20 @@
-"""Inkscape documents: layers, labels, connectors, guides and export hints.
+"""Inkscape-only settings: export hints and the ``<sodipodi:namedview>`` view settings.
 
 Files saved by Inkscape read and write back with their ``inkscape:`` and
-``sodipodi:`` data intact; this package gives that data a Python interface. Editable stars and arcs
-are native: see :class:`~svgwriter.library.paths.Star` and :class:`~svgwriter.library.paths.Arc`.
-:class:`~svgwriter.Document` exposes the common parts directly
-(``doc.layer``, ``doc.layers``, ``doc.guides``, ``doc.export_hints``).
+``sodipodi:`` data intact. What other editors share works without this
+package: layers are :class:`~svgwriter.Layer` (``doc.layer``, ``doc.layers``),
+guides are :class:`~svgwriter.Guide` (``doc.guides``), connectors are
+:class:`~svgwriter.Connector` (``doc.connector``), object names are
+``el.label`` (``doc["Logo"]``), and editable stars and arcs are
+:class:`~svgwriter.library.paths.Star` and :class:`~svgwriter.library.paths.Arc`.
 """
 
 from __future__ import annotations
 
-from .connectors import Connection, connect, connection
-from .guides import Guide, guides, namedview, set_guides
-from .hints import ExportHints, export_hints, set_export_hints
-from .layers import by_label, is_layer, layers, new_layer
+from ..._internal._editor import namedview
+from ._hints import ExportHints, export_hints, set_export_hints
 
-__all__ = [
-    "Connection",
-    "ExportHints",
-    "Guide",
-    "by_label",
-    "connect",
-    "connection",
-    "export_hints",
-    "guides",
-    "is_layer",
-    "layers",
-    "namedview",
-    "new_layer",
-    "set_export_hints",
-    "set_guides",
-]
+__all__ = ["ExportHints", "export_hints", "namedview", "set_export_hints"]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

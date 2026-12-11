@@ -31,7 +31,7 @@ library
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
     Files: ``export`` (format registry by name or extension), ``io``
-    (writers and the parser) and ``inkscape``.
+    (writers and the parser) and ``inkscape`` (Inkscape-only settings).
 motion
     ``video``: scenes, frame rendering and encoding with ffmpeg.
 tools
@@ -53,6 +53,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from . import errors, ops, types
+from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._presets import Converter
@@ -62,7 +63,7 @@ from .aliases import __all__ as _aliases_all  # noqa: E402
 from .aliases import filter as filter  # noqa: A004, E402
 from .aliases import set as set
 from .document import Document
-from .formats import Format, export, inkscape
+from .formats import Format, export
 from .formats import io as io
 from .formats.io.writer import SerializeOptions, to_string, write
 from .library import charts as charts
@@ -250,7 +251,6 @@ __all__ = [
     "gradients",
     "geo",
     "graphs",
-    "inkscape",
     "layout",
     "Grid",
     "HStack",
@@ -278,6 +278,7 @@ __all__ = [
     "errors",
     "Converter",
     "Format",
+    "Guide",
     "theme",
     "to_string",
     "types",

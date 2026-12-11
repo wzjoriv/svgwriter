@@ -1,34 +1,23 @@
 """
-Inkscape layers, guides and export hints on a document.
+Layers and guides of a document.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-from ..formats.inkscape import (
-    ExportHints,
-    Guide,
-    export_hints,
-    guides,
-    is_layer,
-    layers,
-    new_layer,
-    set_export_hints,
-    set_guides,
-)
+from .._internal._editor import guides, layers, set_guides
+from ..model.elements.structure import Layer
+from .guides import Guide
 
-if TYPE_CHECKING:
-    from ..model.elements.structure import Layer
-
-__all__ = ["InkscapeData"]
+__all__ = ["DrawingAids"]
 
 
-class InkscapeData:
-    """Layers, guides and export hints; mixed into :class:`~svgwriter.Document`."""
+class DrawingAids:
+    """Layers and guides; mixed into :class:`~svgwriter.Document`."""
 
     def layer(self, label: str, **kwargs: Any) -> Layer:
-        """The Inkscape layer called *label* at the insertion point, added if missing.
+        """The layer called *label* at the insertion point, added if missing.
 
         Use it with ``with`` to draw into the layer; inside another layer it
         finds or adds a sublayer.
@@ -36,7 +25,7 @@ class InkscapeData:
         Parameters
         ----------
         label : str
-            The name shown in Inkscape's Layers panel.
+            The layer's name, shown in an editor's Layers panel.
         **kwargs
             Attributes for a new layer's ``<g>``.
 
@@ -59,9 +48,9 @@ class InkscapeData:
         (True, 1)
         """
         for child in self.current:  # type: ignore[attr-defined]
-            if is_layer(child) and child.label == label:
-                return child  # type: ignore[no-any-return]
-        return self._place(new_layer(label, **kwargs))  # type: ignore[attr-defined, no-any-return]
+            if isinstance(child, Layer) and child.label == label:
+                return child
+        return self._place(Layer(name=label, **kwargs))  # type: ignore[attr-defined, no-any-return]
 
     @property
     def layers(self) -> dict[str, Layer]:
@@ -80,13 +69,16 @@ class InkscapeData:
 
     @property
     def guides(self) -> list[Guide]:
-        """Inkscape's guide lines, in user units; assign a list to replace them.
+        """The guide lines, in user units; assign a list to replace them.
+
+        Guides help line things up in an editor and are never drawn; SVG files
+        store them where Inkscape shows them.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 50)
-        >>> doc.guides = [svg.inkscape.Guide.vertical(25), svg.inkscape.Guide.horizontal(10, label="base")]
+        >>> doc.guides = [svg.Guide.vertical(25), svg.Guide.horizontal(10, label="base")]
         >>> [(g.x, g.y, g.angle) for g in doc.guides]
         [(25.0, 0.0, 90.0), (0.0, 10.0, 0.0)]
         """
@@ -98,7 +90,7 @@ class InkscapeData:
 
     def guide(self, x: float | None = None, y: float | None = None, *, angle: float | None = None,
               **kwargs: Any) -> Guide:
-        """Add an Inkscape guide line and return it.
+        """Add a guide line and return it.
 
         Parameters
         ----------
@@ -109,7 +101,7 @@ class InkscapeData:
             Direction in degrees, clockwise from the x axis. Defaults to None,
             which follows from the coordinates given.
         **kwargs
-            ``label``, ``color`` or ``locked`` (see :class:`~svgwriter.formats.inkscape.Guide`).
+            ``label``, ``color`` or ``locked`` (see :class:`~svgwriter.Guide`).
 
         Returns
         -------
@@ -138,25 +130,3 @@ class InkscapeData:
             line = Guide(x, y, 0.0 if angle is None else angle, **kwargs)
         self.guides = [*self.guides, line]
         return line
-
-    @property
-    def export_hints(self) -> ExportHints:
-        """Inkscape's export resolution, file name and document units; assign to change them.
-
-        Raster exports (``doc.save("a.png")``) use the stored resolution when no
-        ``scale``, ``dpi`` or ``size`` is given.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> doc = svg.Document(10, 10)
-        >>> doc.export_hints = svg.inkscape.ExportHints(dpi=192)
-        >>> png = doc.export("png")
-        >>> doc.export_hints.dpi, int.from_bytes(png[16:20], "big")
-        (192.0, 20)
-        """
-        return export_hints(self.root)  # type: ignore[attr-defined]
-
-    @export_hints.setter
-    def export_hints(self, value: ExportHints) -> None:
-        set_export_hints(self.root, value)  # type: ignore[attr-defined]

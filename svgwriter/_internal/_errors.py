@@ -12,6 +12,7 @@ __all__ = [
     "ExportLossWarning",
     "FFmpegError",
     "FFmpegNotFoundError",
+    "HostError",
     "OfficeExtraError",
     "OtherDocumentError",
     "PathSyntaxError",
@@ -177,6 +178,21 @@ class PathSyntaxError(ValueError):
     def __init__(self, message: str, position: int) -> None:
         super().__init__(f"{message} at offset {position}")
         self.position = position
+
+
+class HostError(RuntimeError):
+    """An action run from another application (an Inkscape extension, ...) that failed; the message is for its user.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.tools import host
+    >>> try:
+    ...     host.parse_options("dpi")
+    ... except svg.errors.HostError as error:
+    ...     print(error)
+    option 'dpi' needs the form name=value
+    """
 
 
 class ThemeError(ValueError):

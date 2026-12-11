@@ -41,6 +41,7 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
 | `dev.py svgwriter demo-notebooks build` | The demos' Jupyter notebooks, one beside each `main.py`. |
 | `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
 | `dev.py svgwriter snippets` | Pictures of what the docs' code snippets draw. |
+| `dev.py svgwriter inkscape-install` | Copies `plugins/inkscape` into Inkscape's user extensions folder (`%APPDATA%/inkscape/extensions/svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter` on Linux); `--dry-run` lists the files, `--target DIR` picks another folder. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |
 
 ## Documentation

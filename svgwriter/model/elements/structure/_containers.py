@@ -199,9 +199,10 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
 
 
 class Layer(Group):
-    """An Inkscape layer: a :class:`Group` with a name, visibility and a lock.
+    """A layer: a :class:`Group` with a name, visibility and a lock.
 
-    Everything a group does works on a layer. Layers are normally top-level
+    Everything a group does works on a layer. SVG files store it as an Inkscape
+    layer, DXF files as a DXF layer, and plotter exports draw one pass per layer. Layers are normally top-level
     (children of the root); Inkscape also accepts layers inside layers, and a
     layer inside a plain group is allowed.
 

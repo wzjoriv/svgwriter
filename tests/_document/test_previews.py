@@ -23,7 +23,6 @@ SKIPPED = {
     "Format": "a file format description; nothing to draw",
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
-    "Connection": "a live Inkscape connection; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",
     "Guide": "Inkscape guide metadata, shown by Inkscape itself",
     "Attr": "an attribute descriptor on element classes",

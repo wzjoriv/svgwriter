@@ -1,98 +1,98 @@
 """
-Inkscape guides: ``<sodipodi:guide>`` lines inside ``<sodipodi:namedview>``.
+What drawing editors keep in an SVG tree: layers, object names (``inkscape:label``) and guides
+(``<sodipodi:guide>`` inside ``<sodipodi:namedview>``), stored as Inkscape stores them.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-from ..._internal._constants import SODIPODI_NS
-from ..._internal._numbers import format_number
-from ...model.elements.core import Element, UnknownElement
 from ._constants import (
-    FALSE,
     GUIDE_COLOR,
     GUIDE_LOCKED,
     GUIDE_ORIENTATION,
     GUIDE_POSITION,
     GUIDE_PRECISION,
     GUIDE_TAG,
-    HALF_TURN_DEGREES,
-    HORIZONTAL,
-    LABEL,
+    HALF_TURN,
+    INKSCAPE_LABEL,
     NAMEDVIEW_TAG,
-    TRUE,
-    VERTICAL,
+    SODIPODI_NS,
+    XML_FALSE,
+    XML_TRUE,
 )
+from ._numbers import format_number
 
-__all__ = ["Guide", "guides", "namedview", "set_guides"]
+if TYPE_CHECKING:
+    from .._document.guides import Guide
+    from ..model.elements.core import Element
+    from ..model.elements.structure import Layer
 
-@dataclass(frozen=True)
-class Guide:
-    """A guide line, in the document's user units with y pointing down.
+__all__ = ["by_label", "guides", "layers", "namedview", "set_guides"]
+
+
+def layers(root: Element) -> dict[str, Layer]:
+    """Every layer and sublayer under *root*, in document order, by label.
 
     Parameters
     ----------
-    x, y : float
-        A point the line passes through.
-    angle : float, optional
-        Direction of the line in degrees, clockwise from the x axis: 0 is
-        horizontal, 90 vertical. Defaults to 0.
-    label : str, optional
-        The name shown next to the guide. Defaults to None.
-    color : str, optional
-        Guide colour, as Inkscape writes it (``"#0000ff"``). Defaults to None.
-    locked : bool, optional
-        Whether the guide can be dragged. Defaults to False.
+    root : Element
+        Where to look, usually a document's ``<svg>``.
 
-    See Also
-    --------
-    svgwriter.Document.guides : Read or replace a document's guides.
-
-    Notes
-    -----
-    Inkscape stores guide positions from the bottom-left of the ``viewBox`` with y
-    pointing up, and the orientation as the line's normal; reading and writing
-    convert both, so guides line up with the drawing's own coordinates.
+    Returns
+    -------
+    dict of str to Layer
+        Layers by ``inkscape:label`` (their id when unlabelled); when two share a
+        label, the first one is kept.
 
     Examples
     --------
-    >>> from svgwriter.formats.inkscape import Guide
-    >>> Guide.vertical(10).angle, Guide.horizontal(5, label="base").y
-    (90.0, 5)
+    >>> import svgwriter as svg
+    >>> root = svg.svg(svg.Layer(name="Back"), svg.Layer(name="Front"))
+    >>> list(layers(root))
+    ['Back', 'Front']
     """
+    from ..model.elements.structure import Layer
 
-    x: float
-    y: float
-    angle: float = HORIZONTAL
-    label: str | None = None
-    color: str | None = None
-    locked: bool = False
+    found: dict[str, Layer] = {}
+    for element in root.iter("g"):
+        if isinstance(element, Layer):
+            found.setdefault(element.label or element.id or "", element)  # type: ignore[arg-type]
+    return found
 
-    @classmethod
-    def horizontal(cls, y: float, **kwargs: object) -> Guide:
-        """A horizontal guide at height *y*.
 
-        Examples
-        --------
-        >>> from svgwriter.formats.inkscape import Guide
-        >>> Guide.horizontal(20)
-        Guide(x=0.0, y=20, angle=0.0, label=None, color=None, locked=False)
-        """
-        return cls(0.0, y, HORIZONTAL, **kwargs)  # type: ignore[arg-type]
+def by_label(root: Element, label: str) -> Element | None:
+    """The element named *label* (``inkscape:label``, an editor's object name) under *root*, if exactly one has it.
 
-    @classmethod
-    def vertical(cls, x: float, **kwargs: object) -> Guide:
-        """A vertical guide at *x*.
+    Parameters
+    ----------
+    root : Element
+        Where to look.
+    label : str
+        The readable name.
 
-        Examples
-        --------
-        >>> from svgwriter.formats.inkscape import Guide
-        >>> Guide.vertical(20).x
-        20
-        """
-        return cls(x, 0.0, VERTICAL, **kwargs)  # type: ignore[arg-type]
+    Returns
+    -------
+    Element or None
+        The element, or None when no element has that label.
+
+    Raises
+    ------
+    KeyError
+        If several elements share the label.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> root = svg.svg(svg.rect(0, 0, 1, 1, inkscape_label="Logo"))
+    >>> by_label(root, "Logo").tag
+    'rect'
+    """
+    matches = [element for element in root.iter() if element.attributes.get(INKSCAPE_LABEL) == label]
+    if len(matches) > 1:
+        raise KeyError(f"{len(matches)} elements are labelled {label!r}; give them ids to tell them apart")
+    return matches[0] if matches else None
 
 
 def _frame(root: Element) -> tuple[float, float, float]:
@@ -125,9 +125,12 @@ def namedview(root: Element, *, create: bool = False) -> Element | None:
     --------
     >>> import svgwriter as svg
     >>> root = svg.svg()
-    >>> svg.inkscape.namedview(root) is None, svg.inkscape.namedview(root, create=True).tag
+    >>> from svgwriter.formats.inkscape import namedview
+    >>> namedview(root) is None, namedview(root, create=True).tag
     (True, 'namedview')
     """
+    from ..model.elements.core import UnknownElement
+
     for child in root.children:
         if isinstance(child, UnknownElement) and child.tag == NAMEDVIEW_TAG and child.namespace == SODIPODI_NS:
             return child
@@ -140,7 +143,7 @@ def namedview(root: Element, *, create: bool = False) -> Element | None:
 
 
 def guides(root: Element) -> list[Guide]:
-    """The guides of an Inkscape document.
+    """The guides stored in a document's ``<sodipodi:namedview>``.
 
     Parameters
     ----------
@@ -156,10 +159,13 @@ def guides(root: Element) -> list[Guide]:
     --------
     >>> import svgwriter as svg
     >>> root = svg.svg(view_box="0 0 100 50")
-    >>> svg.inkscape.set_guides(root, [svg.inkscape.Guide.horizontal(10)])
-    >>> svg.inkscape.guides(root)[0].y
+    >>> set_guides(root, [svg.Guide.horizontal(10)])
+    >>> guides(root)[0].y
     10.0
     """
+    from .._document.guides import Guide
+    from ..model.elements.core import Element
+
     view = namedview(root)
     if view is None:
         return []
@@ -171,15 +177,15 @@ def guides(root: Element) -> list[Guide]:
         attributes = child.attributes
         x, y = (float(v) for v in str(attributes.get(GUIDE_POSITION, "0,0")).split(","))
         nx, ny = (float(v) for v in str(attributes.get(GUIDE_ORIENTATION, "0,1")).split(","))
-        angle = math.degrees(math.atan2(nx, ny)) % HALF_TURN_DEGREES
+        angle = math.degrees(math.atan2(nx, ny)) % HALF_TURN
         color = attributes.get(GUIDE_COLOR)
         found.append(Guide(x + left, top + height - y, angle, child.label, None if color is None else str(color),
-                           str(attributes.get(GUIDE_LOCKED, FALSE)).lower() == TRUE))
+                           str(attributes.get(GUIDE_LOCKED, XML_FALSE)).lower() == XML_TRUE))
     return found
 
 
 def set_guides(root: Element, lines: list[Guide]) -> None:
-    """Replace the guides of a document.
+    """Replace the guides stored in a document's ``<sodipodi:namedview>``.
 
     Parameters
     ----------
@@ -192,10 +198,12 @@ def set_guides(root: Element, lines: list[Guide]) -> None:
     --------
     >>> import svgwriter as svg
     >>> root = svg.svg(view_box="0 0 100 50")
-    >>> svg.inkscape.set_guides(root, [svg.inkscape.Guide.vertical(30)])
-    >>> svg.inkscape.namedview(root).children[0].attributes["position"]
+    >>> set_guides(root, [svg.Guide.vertical(30)])
+    >>> namedview(root).children[0].attributes["position"]
     '30,50'
     """
+    from ..model.elements.core import Element, UnknownElement
+
     view = namedview(root, create=True)
     assert view is not None
     view.children = [child for child in view.children if not (isinstance(child, Element) and child.tag == GUIDE_TAG)]
@@ -206,10 +214,10 @@ def set_guides(root: Element, lines: list[Guide]) -> None:
         guide.attributes.update({
             GUIDE_POSITION: f"{_text(line.x - left)},{_text(top + height - line.y)}",
             GUIDE_ORIENTATION: f"{_text(math.sin(radians))},{_text(math.cos(radians))}",
-            GUIDE_LOCKED: TRUE if line.locked else FALSE,
+            GUIDE_LOCKED: XML_TRUE if line.locked else XML_FALSE,
         })
         if line.label is not None:
-            guide.attributes[LABEL] = line.label
+            guide.attributes[INKSCAPE_LABEL] = line.label
         if line.color is not None:
             guide.attributes[GUIDE_COLOR] = line.color
         guide.parent = view

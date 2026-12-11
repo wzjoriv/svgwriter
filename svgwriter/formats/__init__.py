@@ -10,8 +10,7 @@ io
     Serialization options, writers (string, file, stream, async) and the
     parser.
 inkscape
-    Inkscape files: layers, labels, editable stars and arcs, connectors,
-    guides and export hints.
+    Inkscape-only settings: export hints and the namedview.
 
 The catalogue
 -------------
