@@ -250,7 +250,7 @@ class Registry(Generic[T], Drawable):
         return [*self.builtins, *(name for name in self.user if name not in self.builtins)]
 
     def unknown(self, name: str) -> str:
-        """The message for an unknown *name*: the closest names, every name when there are few, and what adds one.
+        """The message for an unknown *name*: the closest names (or every name, when there are few), and what adds one.
 
         Examples
         --------
@@ -261,8 +261,8 @@ class Registry(Generic[T], Drawable):
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-        if 0 < len(names) <= LIST_ALL_NAMES:
-            hint += f"{' It is' if close else '; it is'} one of {', '.join(map(repr, names))}"
+        if not close and 0 < len(names) <= LIST_ALL_NAMES:
+            hint = f"; it is one of {', '.join(map(repr, names))}"
         return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
 
     def missing(self, name: str) -> UnknownNameError:
